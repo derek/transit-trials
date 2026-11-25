@@ -124,6 +124,17 @@ Most transit-like signals turn out to be something else: two stars eclipsing eac
 3. **High-resolution imaging** to exclude a close companion.
 4. **Radial velocity** in the near-infrared, to measure the mass and confirm the planet. This is the step that turns a candidate into a planet.
 
+## Later checks (25 Nov, after this report was first written)
+
+- **TRICERATOPS false-positive probability.** Two runs gave 17% and 19%, mostly from "a nearby star is the eclipsing binary" scenarios. Those would need 6.6 to 16% eclipses on neighbours that the pixel test shows flat, so they are excluded. What remains on the target is about 7%, mostly "a planet around an unseen companion star". The tool needed two local patches to run; see [scripts/TRICERATOPS_PATCHES.md](scripts/TRICERATOPS_PATCHES.md). Raw output: `data/triceratops_run1.txt`, `data/triceratops_run2.txt` (script `scripts/tri.py`).
+- **Old photographs.** The star moves 0.16" a year. A 1983 survey plate shows nothing at the spot it occupies today, so no background star is hiding behind it ([figures/38699429_archival.png](figures/38699429_archival.png), `scripts/dssplot.py`). No star shares its motion within 1 degree.
+- **Star size cross-check.** The infrared brightness (2MASS Ks = 12.41) gives 0.166 R☉, the same as the catalogue.
+- **Second planet.** With the known transits masked, a fresh search finds nothing above the noise level. It would have caught planets bigger than roughly 2 Earth radii with periods under 15 days (`scripts/second.py`).
+- **Transit timing** is steady within ±2 minutes across seasons, so no sign of a hidden planet tugging on it.
+- **Future data.** TESS will not look at this star again until about late 2028. Gaia's next data release (DR4, 2 Dec 2026) will be checked for Gaia measurements taken during a transit and for signs of a companion star.
+
+An independent falsification pass is in [falsify/REPORT.md](falsify/REPORT.md).
+
 ## Figure
 
 **Folded light curve of TIC 38699429.** Top left: all transits stacked, binned (black). Top right: odd versus even transits. Bottom left: the full orbit, showing no secondary eclipse. Bottom right: each observing season (2018–19, 2020–21, 2022–23) separately.

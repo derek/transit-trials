@@ -11,5 +11,8 @@ Research scripts, kept as they were run (terse, not packaged). Rough order:
 7. `oos.py`: out-of-sample check on newer TESScut sectors
 8. `fit.py`: MCMC transit fit; `extra.py`: leave-one-season-out, aliases, aperture tests
 9. `figs.py`: figures
+10. `tri.py` (+ `TRICERATOPS_PATCHES.md`): false-positive probability; `dssplot.py`: archival photo check; `second.py`: second-planet and timing search
+
+The independent falsification pass has its own scripts in `../falsify/scripts/`.
 
 Requires Python 3 with numpy, scipy, pandas, astropy, astroquery, numba, wotan, batman-package, emcee, matplotlib, requests.

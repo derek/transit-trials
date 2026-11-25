@@ -79,7 +79,7 @@ cases/
     scripts/               the Python used for search, vetting and fitting
     data/                  small result files (see data/README.md)
     figures/               light-curve plots for each candidate examined
-    falsify/               independent falsification pass (in progress)
+    falsify/               independent falsification pass: REPORT.md, scripts, data, figures
 ```
 
 New cases go in `cases/<TIC id>/` with the same shape. A case is never deleted when it fails: the killed ones are the best teaching material.
@@ -90,10 +90,20 @@ New cases go in `cases/<TIC id>/` with the same shape. A case is never deleted w
 | --- | --- |
 | Search | Done (4,028 red dwarfs, Nov 2026) |
 | Vetting | Passed |
-| Falsification, round 1 | Passed every test we could run |
-| Falsification, round 2 (independent) | In progress, results will land in `cases/TIC38699429/falsify/` |
+| Falsification, round 1 | Passed every test we could run, plus TRICERATOPS, archival photos and a second-planet search |
+| Falsification, round 2 (independent) | Passed all seven attacks, see [`falsify/REPORT.md`](cases/TIC38699429/falsify/REPORT.md) |
+| Gaia DR4 check | Scheduled for 2 Dec 2026, the day Gaia's next data release comes out |
 | Confirmation | Needs new telescope time |
 | Submission | Blocked: ExoFOP requires a refereed paper first |
+
+## How likely is it to be a false alarm?
+
+Two numbers appear in this case, and they answer different questions, so they don't conflict.
+
+- **Under 1%:** the chance that the object is *not planet-sized at all* (an eclipsing pair of stars, a brown dwarf, a grazing star). Every one of those scenarios fails at least one test at 4.7 sigma or better. This is reasoned from the tests in [`falsify/REPORT.md`](cases/TIC38699429/falsify/REPORT.md), not from a formal tool.
+- **About 7%:** what the standard false-positive calculator, TRICERATOPS, leaves after removing the nearby-star scenarios our pixel tests rule out. Nearly all of that 7% is *"a planet orbiting an unseen companion star"*. That would still be a planet, just around a different star in the pair, and somewhat bigger (up to about 5 Earth radii). TRICERATOPS's raw output, before that removal, is 17 to 19%.
+
+So the honest summary is: very unlikely to be a non-planet, with a few-percent chance that it orbits a hidden companion rather than the red dwarf itself. Only sharp imaging from a big telescope can settle that.
 
 ## Notes
 
