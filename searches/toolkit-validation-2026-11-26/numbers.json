@@ -1,0 +1,248 @@
+{
+ "stages": [
+  {
+   "step": 1,
+   "name": "Data",
+   "module": "transit.data",
+   "seconds_per_star": {
+    "n": 4,
+    "min": 1.2,
+    "max": 2.2,
+    "median": 2.0
+   }
+  },
+  {
+   "step": 2,
+   "name": "Search",
+   "module": "transit.periodic / transit.single",
+   "seconds_per_star": {
+    "n": 4,
+    "min": 0.5,
+    "max": 22.4,
+    "median": 17.7
+   }
+  },
+  {
+   "step": 3,
+   "name": "Cheap gates (incl. known-object match, SkyBoT for single dips)",
+   "module": "transit.vet + tools/gates.py, transit.sgates",
+   "seconds_per_star": {
+    "n": 4,
+    "min": 2.9,
+    "max": 10.5,
+    "median": 3.7
+   }
+  },
+  {
+   "step": 4,
+   "name": "Deep tests except TRICERATOPS (star, fit + shape, pixels, LEO)",
+   "module": "transit.star, fit, pixels, vetters",
+   "seconds_per_candidate": {
+    "n": 4,
+    "min": 26.0,
+    "max": 478.7,
+    "median": 475.6
+   }
+  },
+  {
+   "step": "4b",
+   "name": "TRICERATOPS",
+   "module": "transit.vetters",
+   "seconds_per_candidate": {
+    "n": 3,
+    "min": 314.0,
+    "max": 2348.7,
+    "median": 646.0
+   }
+  },
+  {
+   "step": 5,
+   "name": "Verdicts",
+   "module": "transit.record",
+   "seconds_per_candidate": "< 1"
+  },
+  {
+   "step": 6,
+   "name": "Report (REPORT.md, results.json, fold.png, case.yaml)",
+   "module": "transit.report",
+   "seconds_per_case": {
+    "n": 3,
+    "min": 0.1,
+    "max": 0.2,
+    "median": 0.1
+   }
+  }
+ ],
+ "deep_runs": [
+  {
+   "tic": 38699429,
+   "star_fit_shape": 30.6,
+   "pixels": 444.8,
+   "leo": 3.3,
+   "triceratops": 646.0
+  },
+  {
+   "tic": 278139343,
+   "star_fit_shape": 88.7,
+   "pixels": 384.5,
+   "leo": 2.4,
+   "triceratops": 2348.7
+  },
+  {
+   "tic": 353875121,
+   "star_fit_shape": 23.7,
+   "pixels": 428.6,
+   "leo": 4.6,
+   "triceratops": 314.0
+  },
+  {
+   "tic": 193980106,
+   "pixels": 26.0
+  }
+ ],
+ "per_star": [
+  {
+   "tic": 38699429,
+   "data": 1.2,
+   "search": 22.4,
+   "cheap_gates": 10.5,
+   "report": 0.1,
+   "n_signals_vetted": 4
+  },
+  {
+   "tic": 278139343,
+   "data": 1.6,
+   "search": 9.4,
+   "cheap_gates": 3.7,
+   "report": 0.2,
+   "n_signals_vetted": 2
+  },
+  {
+   "tic": 353875121,
+   "data": 2.2,
+   "search": 17.7,
+   "cheap_gates": 2.9,
+   "report": 0.1,
+   "n_signals_vetted": 1
+  },
+  {
+   "tic": 193980106,
+   "data": 2.0,
+   "search": 0.5,
+   "cheap_gates": 3.4,
+   "report": null,
+   "n_signals_vetted": null
+  }
+ ],
+ "per_candidate_total_seconds": {
+  "note": "one star from download to finished case folder, for a signal that reaches the deep tests",
+  "without_triceratops": {
+   "n": 4,
+   "min": 31.9,
+   "max": 512.8,
+   "median": 490.3
+  },
+  "triceratops_alone": {
+   "n": 3,
+   "min": 314.0,
+   "max": 2348.7,
+   "median": 646.0
+  }
+ },
+ "cutoffs": {
+  "periodic": {
+   "file": "calibration/periodic_gates_v4.yaml",
+   "semi": 12.0,
+   "coherent": 14.86,
+   "null_stars": 500,
+   "null_signals_vetted": 395,
+   "null_signals_passing_other_gates": 1,
+   "old": "SDE 26 for every period (periodic_gates_v2.yaml)"
+  },
+  "single": {
+   "file": "calibration/single_transit_gates_v2.yaml",
+   "short_under_6h": 30.93,
+   "long_6h_plus": 11.03,
+   "source": "calibration/single_transit_gates_v2.yaml ses_null block; data/single_a1.csv, single_a1_long.csv"
+  },
+  "deep": {
+   "file": "calibration/deep_tests_v2.yaml"
+  }
+ },
+ "toi_recovery": {
+  "found": 16,
+  "total": 24,
+  "old_found": 12,
+  "old_source": "docs/PROCESS_GUIDE.md known issues (run 2)",
+  "missed": [
+   "2267.01",
+   "2267.02",
+   "2267.03",
+   "2441.02",
+   "4572.02",
+   "5716.01",
+   "6714.01",
+   "7709.01"
+  ]
+ },
+ "single_completeness": [
+  {
+   "depth_ppm": "(0.0005, 0.001]",
+   "injected": 143,
+   "v1": 0.0,
+   "v2": 0.007
+  },
+  {
+   "depth_ppm": "(0.001, 0.002]",
+   "injected": 147,
+   "v1": 0.0,
+   "v2": 0.082
+  },
+  {
+   "depth_ppm": "(0.002, 0.004]",
+   "injected": 134,
+   "v1": 0.067,
+   "v2": 0.306
+  },
+  {
+   "depth_ppm": "(0.004, 0.01]",
+   "injected": 176,
+   "v1": 0.398,
+   "v2": 0.438
+  }
+ ],
+ "known_answers": {
+  "38699429": {
+   "expected": "survives",
+   "got": "unmeasured",
+   "ok": true,
+   "reason": "not measured: shape.radius_ratio",
+   "seconds": 1159
+  },
+  "278139343": {
+   "expected": "fail",
+   "got": "fail",
+   "ok": true,
+   "reason": "fit rho 1.36, star rho 5.52 (solar), b 0.48; dip is on Gaia DR3 5208246569137992192 (G=19.0, 23.3\" away), not the target; FA=True FP=False",
+   "seconds": 2839
+  },
+  "353875121": {
+   "expected": "fail",
+   "got": "fail",
+   "ok": true,
+   "reason": "fit rho 0.31, star rho 10.29 (solar), b 1.29; dip is on Gaia DR3 2152640018233483392 (G=17.2, 25.5\" away), not the target; FA=True FP=False",
+   "seconds": 794
+  },
+  "193980106": {
+   "expected": "pass",
+   "got": "pass",
+   "ok": true,
+   "reason": "survives every deep test",
+   "seconds": 31
+  }
+ },
+ "ci": {
+  "every_pr": ".github/workflows/ci.yml: unit, go-red, canary and planted-fake tests offline, pinned deps",
+  "weekly": ".github/workflows/known-answers.yml: the four known-answer stars on live data; outages = unmeasured"
+ }
+}

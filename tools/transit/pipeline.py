@@ -1,0 +1,200 @@
+"""The whole chain, cheapest steps first: search -> cheap gates -> deep tests -> verdicts -> report.
+
+    python3 -m transit.pipeline search  --tics tics.csv --out run/ [--invert]   # stage 1, resumable
+    python3 -m transit.pipeline triage  --out run/ --gates 3                    # stage 2: vet + cheap gates
+    python3 -m transit.pipeline deep    --out run/ --tic 38699429               # stage 3: survivors only
+
+Each stage writes JSON lines into the run folder and never overwrites earlier output. A star whose
+data could not be fetched is written with error=... and becomes UNMEASURED in the verdicts table.
+"""
+import argparse, json, os, sys, time, traceback
+
+import numpy as np
+
+from . import data, periodic, vet as _vet, known as _known
+from .outcome import jsonable
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import gates  # noqa: E402  (tools/gates.py)
+
+
+def _done(path):
+    out = set()
+    if os.path.exists(path):
+        for line in open(path):
+            try:
+                out.add(int(json.loads(line)['tic']))
+            except Exception:
+                pass
+    return out
+
+
+def search_star(tic, invert=False, mask_above=None):
+    try:
+        L = data.load(tic); st = data.star(tic, gaia=False)
+        r = periodic.search(L, st, invert=invert, mask_above=mask_above)
+        r['tic'] = int(tic)
+        return r
+    except data.Unavailable as e:
+        return dict(tic=int(tic), error=f'unavailable: {e}')
+    except Exception as e:
+        return dict(tic=int(tic), error=f'{type(e).__name__}: {e}', tb=traceback.format_exc()[-800:])
+
+
+def search_many(tics, out_path, invert=False, mask_above=None, log_every=25):
+    done = _done(out_path)
+    todo = [int(t) for t in tics if int(t) not in done]
+    t0 = time.time()
+    with open(out_path, 'a') as fh:
+        for i, tic in enumerate(todo):
+            fh.write(json.dumps(jsonable(search_star(tic, invert, mask_above))) + '\n'); fh.flush()
+            if (i + 1) % log_every == 0:
+                print(f'{i + 1}/{len(todo)} {time.time() - t0:.0f}s', flush=True)
+    return out_path
+
+
+def vet_peak(tic, peak, invert=False, L=None, st=None, prepped=None):
+    L = L if L is not None else data.load(tic)
+    st = st if st is not None else data.star(tic)
+    return _vet.measure(L, st, peak, prepped=prepped, invert=invert)
+
+
+def duplicate_of(V, kept, tol=0.003):
+    """Period of an already-kept signal this one repeats (same period within tol, or n/m <= 3 of it, and
+    transits at the same times), else None. Stops one signal from getting two sets of deep tests."""
+    for K in kept:
+        for n in (1, 2, 3):
+            for m in (1, 2, 3):
+                if abs(V['P'] * m / (K['P'] * n) - 1) < tol:
+                    Pm = min(V['P'], K['P'])
+                    dt = ((V['t0'] - K['t0']) / Pm + 0.5) % 1 - 0.5
+                    if abs(dt * Pm) < max(V.get('dur_h', 2), K.get('dur_h', 2)) / 24:
+                        return K['P']
+    return None
+
+
+def triage_star(rec, cal, invert=False, sde_floor=None, kn=None):
+    """Vet every peak above sde_floor and run the periodic gates. Returns a list of dicts."""
+    tic = rec['tic']
+    out = []
+    if 'error' in rec:
+        return [dict(tic=tic, error=rec['error'], verdict='UNMEASURED')]
+    pk = [p for p in rec['peaks'] if sde_floor is None or p['sde'] > sde_floor]
+    if not pk:
+        return out
+    L = data.load(tic); st = data.star(tic)
+    prepped = periodic.prep(L, invert=invert, star=st)
+    kn = kn if kn is not None else _known.for_star(tic)
+    for p in pk:
+        V = _vet.measure(L, st, p, prepped=prepped, invert=invert)
+        known_p = [] if invert else kn['known_periods']       # the null can't match real catalogues
+        tce_p = [] if invert else kn['tce_periods']
+        res = gates.evaluate(V, st, tce_p, known_p, cal)
+        out.append(dict(tic=tic, invert=invert, peak=p, vet=V, verdict=res.verdict,
+                        outcomes=[list(o) for o in res.outcomes], star=dict(rad=st['rad'], mass=st['mass'])))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('stage', choices=['search'])
+    ap.add_argument('--tics', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--invert', action='store_true')
+    ap.add_argument('--mask-above', default=None, help='per-mode cutoffs, e.g. semi=20,coherent=22')
+    a = ap.parse_args(argv)
+    import pandas as pd
+    tics = pd.read_csv(a.tics).iloc[:, 0].astype(int).tolist()
+    os.makedirs(a.out, exist_ok=True)
+    name = 'search_inv.jsonl' if a.invert else 'search.jsonl'
+    mask = {k: float(v) for k, v in (x.split('=') for x in a.mask_above.split(','))} if a.mask_above else None
+    search_many(tics, os.path.join(a.out, name), a.invert, mask)
+
+
+if __name__ == '__main__':
+    main()
+
+
+# ---------------------------------------------------------------------------------------------
+# Stage 3: deep tests for one surviving signal
+# ---------------------------------------------------------------------------------------------
+def _sectors_for(L, tb):
+    i = np.clip(np.searchsorted(L['t'], tb), 0, len(L['t']) - 1)
+    return L['s'][i]
+
+
+def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
+    """All expensive tests for a periodic signal (V = vet record). Returns (checks, details)."""
+    from . import star as _star, fit as _fit, pixels as _pix, vetters as _vt
+    from .outcome import Check, UNMEASURED, INFO
+    L = L if L is not None else data.load(tic)
+    st = st if st is not None else data.star(tic)
+    t, f, sd, _ = periodic.prep(L, star=st)
+    s = _sectors_for(L, t)
+    P, t0, dur = V['P'], V['t0'], V['dur_h'] / 24
+    checks, det = [], {}
+    tm = det['seconds'] = {}
+    clock = time.time()
+
+    def lap(name):
+        nonlocal clock
+        now = time.time(); tm[name] = round(now - clock, 1); clock = now
+    sm = _star.measure(st)
+    det['star'] = sm
+    fr = _fit.fit_periodic(t, f, s, sd, P, t0, dur)
+    det['fit'] = {k: v for k, v in (fr or {}).items() if not k.startswith('_')}
+    checks.append(_star.density_check(fr, sm, cal_deep))
+    sh = _fit.shape_test(fr) if fr else None
+    det['shape'] = sh
+    checks.append(_fit.shape_check(sh, cal_deep))
+    lap('star_fit_shape')
+    depth = max(V.get('depth', 0) or 0, 1e-6)
+    host, cen, pd_ = _pix.run(tic, dict(kind='periodic', P=P, t0=t0, dur=dur), depth, st, cal_deep)
+    det['pixels'] = pd_
+    lap('pixels')
+    checks += [host, cen]
+    if pd_:
+        notex = [x for x in pd_.get('inside_limit', []) if not x['excluded']]
+        checks.append(Check('pixel.faint_neighbour', INFO, len(notex), '0',
+                            f"{len(pd_.get('inside_limit', []))} catalogued stars within dmag {pd_['dmag_max']:.1f}; "
+                            f"{len(notex)} not excluded by the pixels", extra=dict(not_excluded=notex[:10])))
+    checks.append(_vt.leo(tic, t, f, np.full(len(t), sd), P, t0, dur, sm, st))
+    lap('leo')
+    if run_triceratops:
+        ph = (((t - t0) / P + 0.5) % 1 - 0.5) * P
+        m = np.abs(ph) < 3 * dur
+        secs = sorted(set(int(x) for x in L['s']))[-3:]
+        checks.append(_vt.triceratops(tic, secs, ph[m], f[m], sd, P, depth,
+                                      validate_below=cal_deep['triceratops']['validate_below']))
+        lap('triceratops')
+    return checks, det
+
+
+def deep_single(tic, m, ev, cal_deep, L=None, st=None):
+    """Expensive tests for a single dip: pixels and the star. Density/LEO need >= 2 transits."""
+    from . import star as _star, pixels as _pix
+    from .outcome import Check, INFO
+    st = st if st is not None else data.star(tic)
+    t0_ = time.time()
+    sm = _star.measure(st)
+    depth = max(m.get('depth', 0) or 0, 1e-6)
+    host, cen, pd_ = _pix.run(tic, dict(kind='single', tc=m['tc'], dur=ev[1] / 24), depth, st, cal_deep)
+    checks = [host, cen]
+    if pd_:
+        notex = [x for x in pd_.get('inside_limit', []) if not x['excluded']]
+        checks.append(Check('pixel.faint_neighbour', INFO, len(notex), '0',
+                            f"{len(pd_.get('inside_limit', []))} catalogued stars within dmag {pd_['dmag_max']:.1f}; "
+                            f"{len(notex)} not excluded by the pixels", extra=dict(not_excluded=notex[:10])))
+    return checks, dict(star=sm, pixels=pd_, seconds=dict(pixels=round(time.time() - t0_, 1)))
+
+
+def overall(checks, cal_deep):
+    """'fail' if any kill test failed, 'unmeasured' if one could not be run, else 'pass'."""
+    kill = set(cal_deep['kill_tests'])
+    k = [c for c in checks if (c.extra.get('test', c.test) if isinstance(c.extra, dict) else c.test) in kill or c.test in kill]
+    if any(c.outcome == 'fail' for c in k):
+        return 'fail', '; '.join(c.reason or c.test for c in k if c.outcome == 'fail')
+    if any(c.outcome == 'unmeasured' for c in k):
+        return 'unmeasured', 'not measured: ' + ', '.join(c.test for c in k if c.outcome == 'unmeasured')
+    return 'pass', 'survives every deep test'

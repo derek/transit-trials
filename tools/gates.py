@@ -141,10 +141,14 @@ def evaluate(V, star, tce_periods, known_periods, cal, disabled=()):
         else:
             f = g['field']
             x = D[f] if f in D else _num(V.get(f))
-            if not _ok(x):
-                out.append((gid, 'unmeasured', x, f"{g['op']} {g['cut']}"))
+            cut = g.get('cut')
+            if 'cut_by' in g:                     # v4: one cutoff per search mode, each from its own null
+                key = V.get(g['cut_by']['key'])
+                cut = g['cut_by']['cuts'].get(key) if isinstance(key, str) else None
+            if not _ok(x) or cut is None:
+                out.append((gid, 'unmeasured', x, f"{g['op']} {cut}"))
             else:
-                out.append((gid, 'pass' if _compare(x, g['op'], g['cut']) else 'fail', x, f"{g['op']} {g['cut']}"))
+                out.append((gid, 'pass' if _compare(x, g['op'], cut) else 'fail', x, f"{g['op']} {cut}"))
     labels = {g['id']: g['label'] for g in cal['gates']}
     first = next((gid for gid, o, _, _ in out if o != 'pass'), None)
     return Result('PASS' if first is None else labels[first], out)

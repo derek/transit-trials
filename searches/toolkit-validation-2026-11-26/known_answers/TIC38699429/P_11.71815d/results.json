@@ -1,0 +1,483 @@
+{
+ "tic": 38699429,
+ "summary": {
+  "title": "signal every 11.7182 days",
+  "code_version": "transit@d3e1ea3+dirty",
+  "plain": "The search found a dip of about 22985 ppm every 11.7182 days (60 dips seen). Overall: unmeasured (not measured: shape.radius_ratio).",
+  "numbers": [
+   [
+    "Period (days)",
+    11.718153250084661,
+    "results.json: vet.P"
+   ],
+   [
+    "Depth (ppm)",
+    22985.14780749672,
+    "results.json: vet.depth"
+   ],
+   [
+    "Search SDE",
+    130.3096101341354,
+    "results.json: peak.sde"
+   ]
+  ]
+ },
+ "checks": [
+  {
+   "test": "search.sde",
+   "outcome": "pass",
+   "value": 130.3096101341354,
+   "cut": "> 12.0",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "novelty.known_object",
+   "outcome": "pass",
+   "value": 11.718153250084661,
+   "cut": "no period match",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "novelty.spoc_tce",
+   "outcome": "pass",
+   "value": 11.718153250084661,
+   "cut": "no period match",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.depth_positive",
+   "outcome": "pass",
+   "value": 0.02298514780749672,
+   "cut": "> 0",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.snr",
+   "outcome": "pass",
+   "value": 28.738504170962575,
+   "cut": "> 7",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.odd_even",
+   "outcome": "pass",
+   "value": 0.916605948218847,
+   "cut": "< 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.secondary",
+   "outcome": "pass",
+   "value": -0.2960666694058612,
+   "cut": "< 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.oot_chi2",
+   "outcome": "pass",
+   "value": 1.2253348737211465,
+   "cut": "< 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.rotation_alias",
+   "outcome": "pass",
+   "value": 6.541875988626809,
+   "cut": "not P,2P,P/2 with power>0.05",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.single_event",
+   "outcome": "pass",
+   "value": 0.04199586384352203,
+   "cut": "< 0.3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.consistency",
+   "outcome": "pass",
+   "value": 0.9814069286961934,
+   "cut": "> 0.5",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.season_snr",
+   "outcome": "pass",
+   "value": 12.99,
+   "cut": "each > 2",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.transit_count",
+   "outcome": "pass",
+   "value": 60.0,
+   "cut": ">= 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.size",
+   "outcome": "pass",
+   "value": 2.750088219012192,
+   "cut": "< 8",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.duration",
+   "outcome": "pass",
+   "value": 0.8498721294606714,
+   "cut": "between [0.25, 2.0]",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "stellar.density_match",
+   "outcome": "pass",
+   "value": 0.1765952615455465,
+   "cut": "< 3 sigma; b < 0.9",
+   "reason": "fit rho 27.85, star rho 29.97 (solar), b 0.51",
+   "extra": {
+    "b": 0.5089116332011596
+   }
+  },
+  {
+   "test": "shape.radius_ratio",
+   "outcome": "unmeasured",
+   "value": -0.013171696553854417,
+   "cut": "min dchi2(k>=0.3) > 9; V-flat dchi2 > 0",
+   "reason": "light curve too noisy to rule out a large body (large-k dchi2 -0.0, V-minus-flat 17.6)",
+   "extra": {
+    "dchi2_large_k": {
+     "0.3": -0.013171696553854417,
+     "0.4": 0.02729869557879283,
+     "0.5": 0.7786606654867683,
+     "0.6": 4.3678039505985,
+     "0.8": 7.829087195584634
+    },
+    "min_dchi2_large_k": -0.013171696553854417,
+    "V_minus_flat_dchi2": 17.613449549586676,
+    "flat_fraction": 0.37772009332735645
+   }
+  },
+  {
+   "test": "pixel.host",
+   "outcome": "pass",
+   "value": 356.61840019763804,
+   "cut": "target best host; others dchi2 > 9; control on target",
+   "reason": "target is the best host",
+   "extra": {
+    "best_host": 4676612253064169344,
+    "target": 4676612253064169344,
+    "sectors_used": 41,
+    "sectors_bad_registration": 4,
+    "shifts_pix": [
+     0.12,
+     0.07,
+     0.14,
+     0.08,
+     0.05,
+     0.11,
+     0.02,
+     0.13,
+     0.05,
+     0.09,
+     0.09,
+     0.09,
+     0.07,
+     0.05,
+     0.05,
+     0.07,
+     0.07,
+     0.05,
+     0.15,
+     0.07,
+     0.02,
+     0.08,
+     0.12,
+     0.04,
+     0.01,
+     0.06,
+     0.04,
+     0.09,
+     0.1,
+     0.05,
+     0.09,
+     0.04,
+     0.04,
+     0.02,
+     0.06,
+     0.12,
+     0.07,
+     0.05,
+     0.1,
+     0.07,
+     0.1
+    ],
+    "target_dchi2_vs_nodip": 750.0457501477758,
+    "control_best": 4676612253064169344,
+    "dmag_max": 4.096381747864034,
+    "ranking": [
+     {
+      "source_id": 4676612253064169344,
+      "phot_g_mean_mag": 16.80283,
+      "sep_arcsec": 2.562263608555229,
+      "chi2": 12010.00426063179,
+      "dchi2_vs_target": 0.0,
+      "dchi2_vs_nodip": 750.0457501477758
+     },
+     {
+      "source_id": 4676612459222599424,
+      "phot_g_mean_mag": 20.078474,
+      "sep_arcsec": 14.44764792221635,
+      "chi2": 12366.622660829427,
+      "dchi2_vs_target": 356.61840019763804,
+      "dchi2_vs_nodip": 393.4273499501378
+     },
+     {
+      "source_id": 4676610981752610688,
+      "phot_g_mean_mag": 20.91102,
+      "sep_arcsec": 58.10696743401863,
+      "chi2": 12478.162164297886,
+      "dchi2_vs_target": 468.1579036660969,
+      "dchi2_vs_nodip": 281.88784648167893
+     },
+     {
+      "source_id": 4676610981753849088,
+      "phot_g_mean_mag": 15.559935,
+      "sep_arcsec": 46.82462354739547,
+      "chi2": 12530.277537381638,
+      "dchi2_vs_target": 520.2732767498492,
+      "dchi2_vs_nodip": 229.77247339792666
+     },
+     {
+      "source_id": 4676612459221123456,
+      "phot_g_mean_mag": 19.849949,
+      "sep_arcsec": 38.30015777960672,
+      "chi2": 12566.371553804298,
+      "dchi2_vs_target": 556.3672931725087,
+      "dchi2_vs_nodip": 193.67845697526718
+     },
+     {
+      "source_id": 4676612287424340224,
+      "phot_g_mean_mag": 18.777395,
+      "sep_arcsec": 41.70535045627064,
+      "chi2": 12573.845890597031,
+      "dchi2_vs_target": 563.8416299652417,
+      "dchi2_vs_nodip": 186.2041201825341
+     },
+     {
+      "source_id": 4676612459222599040,
+      "phot_g_mean_mag": 14.946868,
+      "sep_arcsec": 41.09606591576677,
+      "chi2": 12587.859749717638,
+      "dchi2_vs_target": 577.8554890858486,
+      "dchi2_vs_nodip": 172.19026106192723
+     },
+     {
+      "source_id": 4676612493582337664,
+      "phot_g_mean_mag": 16.531712,
+      "sep_arcsec": 58.86876761268314,
+      "chi2": 12591.403899008874,
+      "dchi2_vs_target": 581.3996383770846,
+      "dchi2_vs_nodip": 168.64611177069128
+     }
+    ],
+    "inside_limit": [
+     {
+      "source_id": 4676612459222599424,
+      "G": 20.078474,
+      "sep": 14.44764792221635,
+      "dchi2_vs_target": 356.61840019763804,
+      "excluded": true
+     },
+     {
+      "source_id": 4676610981753849088,
+      "G": 15.559935,
+      "sep": 46.82462354739547,
+      "dchi2_vs_target": 520.2732767498492,
+      "excluded": true
+     },
+     {
+      "source_id": 4676612459221123456,
+      "G": 19.849949,
+      "sep": 38.30015777960672,
+      "dchi2_vs_target": 556.3672931725087,
+      "excluded": true
+     },
+     {
+      "source_id": 4676612287424340224,
+      "G": 18.777395,
+      "sep": 41.70535045627064,
+      "dchi2_vs_target": 563.8416299652417,
+      "excluded": true
+     },
+     {
+      "source_id": 4676612459222599040,
+      "G": 14.946868,
+      "sep": 41.09606591576677,
+      "dchi2_vs_target": 577.8554890858486,
+      "excluded": true
+     },
+     {
+      "source_id": 4676612493582337664,
+      "G": 16.531712,
+      "sep": 58.86876761268314,
+      "dchi2_vs_target": 581.3996383770846,
+      "excluded": true
+     },
+     {
+      "source_id": 4676612493582337536,
+      "G": 15.278625,
+      "sep": 48.46112164582703,
+      "dchi2_vs_target": 582.6482633900177,
+      "excluded": true
+     }
+    ]
+   }
+  },
+  {
+   "test": "pixel.centroid",
+   "outcome": "info",
+   "value": 6.136629692830059,
+   "cut": "arcsec",
+   "reason": "median offset over 41 sectors; median single-sector error 12.0\"",
+   "extra": {}
+  },
+  {
+   "test": "pixel.faint_neighbour",
+   "outcome": "info",
+   "value": 0,
+   "cut": "0",
+   "reason": "7 catalogued stars within dmag 4.1; 0 not excluded by the pixels",
+   "extra": {
+    "not_excluded": []
+   }
+  },
+  {
+   "test": "vet.leo",
+   "outcome": "pass",
+   "value": 26.853734860689688,
+   "cut": "no FA/FP flag",
+   "reason": "FA=False FP=False",
+   "extra": {
+    "metrics": {
+     "MES": 26.853734860689688,
+     "N_transit": 60.0,
+     "SHP": 0.11634551962169477,
+     "DMM": 1.0188994216219056,
+     "CHI": 56.3826709006732,
+     "sig_pri": 26.770239207166078,
+     "sig_sec": 4.040944964613113,
+     "Rp": 2.9702724986491456
+    },
+    "FA": false,
+    "FP": false
+   }
+  },
+  {
+   "test": "fpp.triceratops",
+   "outcome": "fail",
+   "value": 0.34420569252523125,
+   "cut": "FPP < 0.015 validates (failing does not rule out)",
+   "reason": "NFPP 0.26",
+   "extra": {
+    "NFPP": 0.2619592201605834,
+    "top": [
+     [
+      38699429,
+      "TP",
+      0.5961468620937665
+     ],
+     [
+      38696697,
+      "NEB",
+      0.15744108180835925
+     ],
+     [
+      38699430,
+      "NEB",
+      0.09214387156697573
+     ],
+     [
+      38699429,
+      "STP",
+      0.06871236658864148
+     ],
+     [
+      38699429,
+      "PTP",
+      0.05964744538100214
+     ]
+    ]
+   }
+  }
+ ],
+ "lists_fetched_utc": {
+  "toi": "2026-11-26T02:34:21.369247+00:00",
+  "ctoi": "2026-11-26T02:34:22.482405+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z"
+ },
+ "model": "exact model id recorded in the shared verdicts table for this run",
+ "vet": {
+  "P": 11.718153250084661,
+  "t0": 1329.5272553863786,
+  "dur_h": 1.132589288664388,
+  "depth_ppm": 23035.11890787558,
+  "snr": 28.738504170962575,
+  "sd": 0.01189039767123438,
+  "sde": 130.3096101341354,
+  "search_mode": "semi",
+  "search_iter": 0,
+  "depth": 0.02298514780749672,
+  "depth_e": 0.0007998347023236477,
+  "odd": 0.022287603509076437,
+  "odd_e": 0.0011136377752942136,
+  "even": 0.0237283258450659,
+  "even_e": 0.0011494881298045856,
+  "sec05": -0.00024292725929986325,
+  "sec05_e": 0.0008205153919803378,
+  "ntr": 60,
+  "max_ev_frac": 0.04199586384352203,
+  "depth_med_over_mean": 0.9814069286961934,
+  "oe_sig_scatter": 0.916605948218847,
+  "season_snr": [
+   12.99,
+   19.96,
+   16.19
+  ],
+  "oot_chi2": 1.2253348737211465,
+  "red_beta": 1.0306505025333883,
+  "oot_chi2_red": 1.1535381316568667,
+  "rotP": 6.541875988626809,
+  "rotPow": 0.0024811318654320673
+ },
+ "peak": {
+  "P": 11.718163727737142,
+  "t0": 1329.5250487251633,
+  "dur": 0.04719122036101617,
+  "depth": 0.023988467980161774,
+  "sde": 130.3096101341354,
+  "power": 796.3069614453968,
+  "mode": "semi",
+  "dP": 0.0010430894235948784,
+  "iter": 0,
+  "masked": []
+ },
+ "overall": [
+  "unmeasured",
+  "not measured: shape.radius_ratio"
+ ]
+}

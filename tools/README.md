@@ -4,7 +4,8 @@ Shared code, one module per job. Cutoffs are never written in here; they come fr
 
 | Module | What it does |
 | --- | --- |
-| `gates.py` | Periodic-signal triage gates G0-G4, fail-closed, driven by `calibration/periodic_gates_vN.yaml` |
+| `transit/` | **The shared search toolkit**: data, search, gates, deep tests, verdicts, reports, in one tested package ([docs/TOOLKIT.md](../docs/TOOLKIT.md)) |
+| `gates.py` | Periodic-signal triage gates G0-G4, fail-closed, driven by `calibration/periodic_gates_vN.yaml` (v3 adds one search cutoff per score type) |
 | `frozen.py` | Checks that frozen cutoff files haven't changed and the registry is append-only; `--add` registers a new version |
 | `provenance.py` | Writes `provenance.json` (git commit, input and cutoff hashes, packages, model) next to a run's output |
 | `lccache.py` | Snapshot of the project's shared download cache ([docs/data-cache.md](../docs/data-cache.md)) |

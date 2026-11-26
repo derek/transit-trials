@@ -72,6 +72,8 @@ Every run writes one row per star and test to the shared verdicts table: the val
 
 **Keep samples disjoint** so results add up: run 1 (M dwarfs, 20+ sectors), run 2 (M dwarfs, 10-19 sectors), run 3 (K dwarfs, Teff 3900-5200 K), single transits (Sun-like, Teff 5200-6500 K).
 
+**Use the shared toolkit.** From run 4 on, every search calls [`tools/transit`](../tools/transit) ([docs/TOOLKIT.md](TOOLKIT.md)) instead of writing its own scripts. It does everything below, plus a second, all-data-at-once (coherent) score that finds long periods on stars with few sectors.
+
 **Periodic search** (runs 1-3):
 - TESS-SPOC full-frame light curves, good-quality points only, 15-minute bins.
 - Detrend with a running median: 0.5 d for M dwarfs, 0.75 d for K dwarfs so 3-5 hour transits survive.
@@ -93,7 +95,7 @@ Every run writes one row per star and test to the shared verdicts table: the val
 2. For single events, apply the same gates (including the asteroid gate) to the null.
 3. The cutoff must sit above the null's maximum, or above the value a Gumbel fit predicts for the whole sample size. Record the number in a new calibration file.
 
-Values found so far: periodic M dwarfs SDE about 26 (0.1% survey false-alarm rate); periodic K dwarfs dip/bump ratio 37.2 (null maximum, `periodic_gates_v3.yaml`); single-transit Sun-like stars SES 30.9 after all gates (the maximum was 60 before the asteroid gate).
+Values found so far: shared toolkit, M dwarfs with 10-19 sectors, SDE 12.0 per-season score and 14.86 all-data score after the other gates (500-star null, `periodic_gates_v4.yaml`; re-derive on each new full sample); single dips SES 30.9 for dips under 6 h and 11.0 for 6 h or longer (`single_transit_gates_v2.yaml`); periodic M dwarfs (runs 1-2 code) SDE about 26 (0.1% survey false-alarm rate); periodic K dwarfs dip/bump ratio 37.2 (null maximum, `periodic_gates_v3.yaml`); single-transit Sun-like stars SES 30.9 after all gates (the maximum was 60 before the asteroid gate).
 
 ## Step 5. Gates, cheapest first
 
@@ -231,6 +233,8 @@ A search that finds nothing only means something together with how much it could
 | Planet run 3 gates | known planets that pass all gates | 43 of 69 (62%) |
 | Single transits (Sun-like stars) | injected dips passing gates and the SES 31 cutoff | 34% at 4,000-10,000 ppm (Saturn-sized), 8% at 2,000-4,000, 0% below 2,000 |
 | White dwarfs | injected transits passing all gates | 9% (0.5 Earth radii), 17% (0.8), 53% (1.2), 59% (2), 68% (4), 64% (11). The two-sector rule is the biggest loss: 132 of 600 |
+| Shared toolkit (26 Nov), run-2 stars | known TOIs recovered | 16 of 24 (67%); misses explained in the [validation report](../searches/toolkit-validation-2026-11-26/REPORT.md) |
+| Shared toolkit, single dips | injected dips passing gates and cutoffs | 44% at 4,000-10,000 ppm, 31% at 2,000-4,000 ppm, 8% at 1,000-2,000 ppm |
 | Circumbinary (282 binaries) | injected dips detected | 0% below 1,000 ppm, 1.5% at 1,000-2,000, 9% at 2,000-3,500, 21% at 3,500-5,000; TOI-1338 b found but not detected (23.7 vs 24.1) |
 | Gaia (DR3 sampling, preparation) | injected 1-3% transits, Sun-like stars | 23-33% reach SNR 7 (DR4-like sampling); right period in the top 10 for 30-37% |
 | TTV search (346 planets) | injected timing wobbles found | 1% at 2× the timing error, 23% at 4×, 61% at 8× (median 18 min), 75% at 16×; 0 of 1,227 noise fakes passed |
@@ -243,9 +247,11 @@ A search that finds nothing only means something together with how much it could
 
 - **Circumbinary hunt (eclipsing binaries): eclipse removal and periodicity checks.** Re-fit each binary's period and check the eclipse-timing fit before masking eclipses (a 0.3% period error and drifting eclipses both leaked through as "dips"). Any "is it strictly periodic?" gate needs a chance-coincidence correction: without one it removed every dip of the known planet TOI-1338 b. The common-mode gate should count >3σ dips across all stars within ±0.5 d, not >5σ in the identical box. Free single-dip searching only reaches ~21% completeness at 3,500-5,000 ppm on binaries; a circumbinary transit-timing model search is needed to recover planets like TOI-1338 b.
 
-- **Run 2's search is blind above about 28 days on short-baseline stars.** It recovered 12 of 24 known TOIs. Causes: `srch3.sde()` blanks the last 300 grid points (fix: blank a fixed fraction of the period range); per-season scoring gives too few transits per season for stars with 1-2-sector seasons (fix: add a fully coherent search); only 5 peaks per star (fix: 10, then mask and search again).
-- **Single-dip search completeness is about 1/3 for Saturn-sized dips** (34% of injected 4,000-10,000 ppm dips pass the gates and the SES 31 cutoff), and close to 0 below 2,000 ppm.
+- ~~Run 2's search is blind above about 28 days on short-baseline stars~~ **Fixed in the shared toolkit (26 Nov).** The new search adds an all-data score, keeps the whole period range, and keeps 6 peaks per score with mask-and-search-again. Known TOIs in run 2's stars: 16 of 24 found above the new cutoffs (was 12), including 32-35 d ones. The 8 still missed have catalogue SNR of about 7-11 or are second planets in the same star ([validation report](../searches/toolkit-validation-2026-11-26/REPORT.md)).
+- ~~Single-dip search completeness is about 1/3 for Saturn-sized dips~~ **Improved in the shared toolkit.** Two gate bugs fixed (noise estimate and a check window that included the dip itself) and a separate cutoff for long dips: 44% for 4,000-10,000 ppm (was 40%), 31% for 2,000-4,000 ppm (was 7%). Most remaining losses are dips planted in bad data (gaps, edges, scattered light), which the gates reject on purpose.
+- **The toolkit's shape test needs good photometry for faint stars.** On TIC 38699429 it cannot rule out a larger body from the standard light curve (outcome *not measured*), although the paper's own PSF photometry did. Add PSF photometry from the cutouts to `transit.fit` before relying on an automatic pass for stars fainter than about T 14.
 - **The gates lose about a third of real planets** (run 3: 43 of 69 known pass). Loosen G1's out-of-transit test by using red-noise errors there too. On 1,347 settled TOI planets the full established set failed 55-57%; the single-event gate alone failed 22-24% (it fails every signal with exactly 3 transits: make its cutoff depend on the number of transits, e.g. > max(0.3, 1.5/N)), out-of-transit chi2 16%, a flux-weighted centroid shift 12%, the V-shape ratio 9% ([vetting-test study](../searches/vetting-tests-2026-11-26/numbers.md)). Any change needs a new calibration version and Derek's go-ahead.
 - **Run 1's pixel script (`pix.py`) has a variable bug** (the PSF width overwrote the sector number) and unstable error bars. Don't reuse it; use run 2's `diffcen.py` / `hostfit.py`.
 - **Odd/even has little power at 30-minute cadence** (a 30% difference: 4.9σ with all data, 2.5σ with 30-minute data alone).
-- **Most run scripts are one-offs.** Only the periodic gates are in a shared library so far ([`tools/gates.py`](../tools/gates.py)); the search, pixel and fit code should follow, one module each, using the same calibration files.
+- ~~Most run scripts are one-offs.~~ **Fixed:** search, gates, pixels, fit, vetters, verdicts and reports are now one shared package, [`tools/transit`](../tools/transit).
+- **Pixel test: centring on a faint target slid onto brighter neighbours** (found by the toolkit's known-answer run on TIC 38699429, where it wrongly put the dip on a star 59" away). Fixed: each image is now registered on all bright Gaia stars at once, and a regression test plants exactly this case. Pixel results from earlier one-off scripts used other code and are not affected.

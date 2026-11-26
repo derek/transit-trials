@@ -16,3 +16,4 @@ matplotlib
 requests
 pyyaml
 pytest
+setuptools   # batman imports distutils, which Python 3.12+ only has through setuptools
