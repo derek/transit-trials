@@ -58,3 +58,38 @@ cbp.periodic,cbp,"Circumbinary hunt E9: dip is not one of >= 4 similar dips on o
 cbp.multi_event,cbp,"Circumbinary hunt: quadrature-summed SES of the k (2-5) strongest consistent gated dips >5 d apart. Value = best S_k / its cutoff.","> null maximum of S_k"
 stellar.ellipsoidal,stellar,"No ellipsoidal (tidal egg-shape) brightness variation at half the orbital period; value = 3-sigma upper mass limit of a companion orbiting the target (Jupiter masses). Fails if a > 3-sigma wiggle implies > 13 Mjup.","limit < 13 Mjup"
 gaia.rv_scatter,gaia,"Gaia DR3 epoch-RV scatter rules out a heavy companion orbiting the target at the transit period; value = excluded mass (Jupiter masses, 99%). Supporting test.","<= 120 Mjup"
+ttv.screened,ttv,"Planet's transits were timed (TTV search); value = number of timed transits.",
+ttv.dchi2_vs_null,ttv,"Timing wobble or drift strength (calibrated delta-chi2 vs straight-line ephemeris) / pooled noise-baseline maximum.","> 1 (above the max of own-light-curve fakes of all stars)"
+ttv.amplitude_vs_own_noise,ttv,"Fitted timing wobble / largest wobble fitted to this star's own fake transits.","> 5x"
+ttv.spot_correlation,ttv,"Timing shifts do not track transit depth (|r|); starspot crossings move both.","< 0.5"
+ttv.leave_one_sector_out,ttv,"Timing signal survives dropping any one TESS sector (min calibrated delta-chi2).","> null max"
+ttv.injection_recovery,ttv,"Injected sinusoidal timing wobble recovered by the TTV gates.",
+vet.period_alias,vet,"Shorter periods P/2..P/5 tested: the extra epochs they predict in covered data show no dip. Value = smallest exclusion in sigma.","> 5 sigma"
+search.null_flip,search,"Targeted null: the claimed signal's box-search score beats the best score of the same star's upside-down light curve at any period. Value = real score at P; threshold = flipped max.","> flipped max"
+archival.plates,archival,"Old photographic plates (DSS) checked at the star's TESS-era position for a background star it now covers. Info if the star moved too little.",
+vet.secondary_any,vet,"Strongest dip at any phase 0.2-0.8 (eccentric secondary), in sigma.",< 5 sigma
+vet.vshape,vet,"Transit depth in the outer half of the window divided by the central half (box 1.0, V ~0.33).",> 0.5
+vet.centroid_ffi,vet,"Flux-weighted centroid shift in vs out of transit from FFI light-curve moments, in sigma. Weak: moves on target when neighbours share the aperture.",< 3 sigma
+spoc.centroid,spoc,SPOC DV difference-image centroid offset from the out-of-transit centroid (tce_dicco_msky / err).,< 3 sigma
+spoc.ghost,spoc,SPOC DV halo/core aperture correlation ratio (ghost diagnostic).,<= 4
+spoc.odd_even,spoc,SPOC DV odd/even depth statistic (tce_bin_oedp_stat).,<= 5
+spoc.secondary,spoc,SPOC DV weak-secondary maximum MES (tce_ws_maxmes).,<= 7.1
+novelty.ephem_match,novelty,"Another TOI on a different star within 10 arcmin has the same period (ratio 1,2,1/2 within 0.1%) and epoch (within 2 durations).",no match
+gaia.eb_neighbour,gaia,"A Gaia DR3 vari_eclipsing_binary source 2-120 arcsec away has the same period (ratio 1,2,1/2 within 0.5%) and is bright enough to make the dip. Validated 2026-11-26 (discovery-vetting-tests): 0/1347 planets fail.",no match
+gaia.eb_target,gaia,The target itself is in Gaia DR3 vari_eclipsing_binary at the same period.,no match
+gaia.rv_katz,gaia,"Gaia DR3 RV variability, Katz et al. 2023 cut: rv_chisq_pvalue<0.01 and rv_renormalised_gof>4 and rv_nb_transits>=10 fails.",not variable
+gaia.ruwe,gaia,Gaia DR3 RUWE of the target (unresolved companion indicator).,<= 1.4 (literature) or <= 1.575 (vetting study dev cut)
+gaia.ipd_multi_peak,gaia,Gaia DR3 ipd_frac_multi_peak (percent of windows with more than one peak).,<= 16
+gaia.ipd_harmonic,gaia,Gaia DR3 ipd_gof_harmonic_amplitude.,<= 0.094
+vet.crowding_slope,vet,Slope significance of per-sector depth vs (1-CROWDSAP)/CROWDSAP. Rejected 2026-11-26 (loses 5% of planets).,z <= 3.48
+vet.sector_depth_scatter,vet,chi2/dof of per-sector depths about their mean (2% floor).,<= 19.3
+gaia.rv_epoch_scatter,gaia,"Gaia DR3 epoch radial-velocity scatter, radial_velocity_error*sqrt(2*rv_nb_transits/pi), is larger than a planet allows; fail if > 8.4157 km/s (calibration/vetting_gates_v1.yaml). Unmeasured when the star has no RVS combined-spectrum RV (rv_method_used != 1, roughly G_RVS fainter than 12). Validated 2026-11-26 (discovery-vetting-tests). Not the same as gaia.rv_scatter, which records an excluded companion mass.",<= 8.4157 km/s
+search.comet_ses,search,"Exocomet search: single-event statistic of the best comet-shaped (sharp ingress, exponential egress) dip. Value = SES.",> null max after gates (exocomet_gates_v1: 52.1)
+single.comet_asymmetry,single,"S1: comet-shaped template beats its own time-reverse (dchi2, white-noise units).",>= 9
+single.repeats,single,R1: number of other dips on the same star with the same shape and >= 50% of the SES (a train of dips is an eclipsing binary).,<= 1
+single.flare,single,C8 (exocomet search): largest upward spike within 1 d of the dip (sigma).,< 5
+single.sap_match,single,C7 (exocomet search): dip also in raw SAP flux (crowding-corrected SAP/PDC amplitude).,0.5-2
+single.depth_max,single,P1 (exocomet search): dip depth not larger than any exocomet dip seen so far.,<= 5%
+vet.depth_max,vet,Crumbling-planet search G3: mean transit depth not larger than known crumbling planets (fraction).,<= 0.03
+crumble.variability,crumble,Crumbling-planet search: depth changes between transits/sectors or a trailing tail (class variable/steady). Info only.,
+search.injection_recovery,search,"Planted repeating transit (fake planet) found above the search cutoff and through the cheap gates. Value = SDE of the recovered peak; reason gives planted period/radius and first failed gate.",SDE > cutoff and all cheap gates

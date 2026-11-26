@@ -184,3 +184,28 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 39, secondary eclipse 8, odd/even 8, one event 4"}
   completeness: Weak. The two known candidates inside the 100-day range (TOI-707.01 and .02) were not found above the cutoff; the next slices should add fake-transit injections.
   source: searches/gdwarf-south-cvz-2026-11-26/data/numbers.json
+- id: exocomets
+  name: Exocomet search
+  date: 2026-11-26
+  kind: planets
+  sample: 8,371 bright A and F stars within 150 parsecs (all TESS sectors; sectors 1-26 were searched before by Norazman et al. 2025)
+  result: Clean negative. The strongest real dips were eclipses of known eclipsing binaries, not comet tails
+  funnel:
+    - {label: Stars searched, n: 7800}
+    - {label: Dips that passed every check, n: 12}
+    - {label: Above the upside-down noise bar, n: 0}
+  completeness: Low. None of 400 fake comet dips (0.01-1% deep) cleared the bar, which a flipped stellar flare set at 52; the known Beta Pictoris comet scores 11. Pulsations of A stars leave too much noise.
+  source: searches/exocomets-crumbling-2026-11-26/REPORT.md
+  folders: [searches/exocomets-crumbling-2026-11-26/]
+- id: crumbling-planets
+  name: Crumbling-planet search
+  date: 2026-11-26
+  kind: planets
+  sample: 1,795 bright K dwarfs with 10 or more TESS sectors, orbits of 0.33-3 days, dips allowed to change depth
+  result: Clean negative. All 44 stars above the noise bar were known planets, eclipsing binaries or single deep events
+  funnel:
+    - {label: Stars searched, n: 1792}
+    - {label: Stars above the upside-down noise bar, n: 44}
+    - {label: Not known and passing every check, n: 0}
+  completeness: 145 of 200 fake crumbling planets (0.05-1% mean depth, changing from orbit to orbit) were recovered. Found the known crumbling planet BD+05 4868 Ab blind. Steady dips shallower than about 0.07% are missed.
+  source: searches/exocomets-crumbling-2026-11-26/numbers.md
