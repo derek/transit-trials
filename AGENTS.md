@@ -28,8 +28,15 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 pytest tests                    # known answers, go-red, canaries, stability, frozen cutoffs
 python3 tools/frozen.py
 git pull --rebase origin main   # several threads commit here
-# commit only your own case folder / files, then push; if rejected, pull --rebase again
+# commit only your own case folder / files on a new branch, push the branch, open a PR
 ```
+
+## How changes reach main (auto-merge)
+- `main` is protected: nothing lands without a pull request whose **`tests`** check passed (`.github/workflows/ci.yml`: full `pytest tests`, `tools/frozen.py`, website build). Direct pushes to main are refused.
+- When `tests` passes, CI merges the PR itself (merge commit) and redeploys the website. You don't merge by hand.
+- Open the PR with `gh api repos/derek/transit-trial/pulls -f title=... -f head=<branch> -f base=main -f body=...` (`gh pr create` uses GraphQL, which is blocked in Claude sessions).
+- To keep a PR from merging (it needs Derek's eyes, e.g. anything with a `publication` date or a first public claim), open it as a **draft** (`-F draft=true`) or add the label **`hold`**. Mark it ready / remove the label to let it merge.
+- If CI fails, fix the branch and push again; CI re-runs and merges once green. Never skip or weaken a test to get green.
 
 ## Where things go
 - One find = `cases/<TIC id>/` (REPORT.md in plain language, plus scripts, data, figures or a link to the search folder).
