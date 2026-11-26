@@ -32,6 +32,7 @@ facts:
   - {label: Size if on the star, value: "about 7 to 8 Earth radii (grazing, so uncertain)", source: numbers.md}
   - {label: Mass limit if on the star, value: "under 1.9 to 3.4 Jupiter masses (no egg-shape wiggle)", source: numbers.md}
   - {label: TRICERATOPS FPP, value: "0.87 raw; 0.84 after removing scenarios our tests exclude", source: numbers.md}
+triceratops: {adjusted: data/numbers.json, removed: [EB, EBx2P, PEB, PEBx2P, NTP, NEB, NEBx2P], note: "Removed scenarios are the ones our pixel, egg-shape (ellipsoidal) and Gaia velocity tests exclude (scripts/rederive.py)."}
 tests:
   - {test: known, outcome: info, result: "TOI-7871.01 from MIT's faint-star search; no other TOI, TCE or variable within 10 arcminutes; no papers; no follow-up on ExoFOP."}
   - {test: second_pipeline, outcome: pass, result: "QLP (41 sectors) and NASA's TESS-SPOC (25 sectors) both show it at about 600 ppm, signal-to-noise 17.5 and 15.7."}

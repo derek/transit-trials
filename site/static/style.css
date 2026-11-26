@@ -355,3 +355,33 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
     border: 1px solid var(--line); border-radius: 10px; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; }
   .chipselect.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 }
+
+/* TRICERATOPS false-positive panel (case pages) and chip (case cards) */
+.tripanel { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--warn); border-radius: 14px; padding: 18px 22px; }
+.tripanel.tone-good { border-left-color: var(--good); } .tripanel.tone-bad { border-left-color: var(--bad); }
+.trihead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.trihead h2 { margin: 0; }
+.badge.zone.tone-good { background: var(--good-bg); color: var(--good); }
+.badge.zone.tone-warn { background: var(--warn-bg); color: var(--warn); }
+.badge.zone.tone-bad { background: var(--bad-bg); color: var(--bad); }
+.tristats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+.tristats .stat { background: var(--card2); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.tristats .k { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.tristats .v { font: 700 1.9rem/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+.tristats .d { font-size: .88rem; color: var(--muted); }
+.tristrip { width: 100%; max-width: 560px; height: auto; display: block; margin: 8px 0 0; }
+.tristrip .z-good { fill: var(--good-bg); } .tristrip .z-warn { fill: var(--warn-bg); } .tristrip .z-bad { fill: var(--bad-bg); }
+.tristrip .lab { fill: var(--text); font: 600 13px var(--sans); }
+.tristrip .ax, .tristrip .cut { fill: var(--muted); font: 12px var(--sans); }
+.tristrip .tick { stroke: var(--faint); }
+.tristrip .dot.raw { fill: none; stroke: var(--text); stroke-width: 2; }
+.tristrip .dot.adj { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.legend > span { white-space: nowrap; }
+.legend > span:nth-last-child(-n+2) { white-space: normal; }
+.legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+.legend .dot.raw { border: 2px solid var(--text); } .legend .dot.adj { background: var(--accent); }
+.tripanel .src { font-size: .78rem; color: var(--faint); overflow-wrap: anywhere; margin-bottom: 0; }
+.trichip { display: inline-block; font: 600 .82rem var(--sans); padding: 4px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-variant-numeric: tabular-nums; }
+.trichip.tone-good { background: var(--good-bg); color: var(--good); } .trichip.tone-bad { background: var(--bad-bg); color: var(--bad); }
+.trichip abbr { text-decoration: none; }
