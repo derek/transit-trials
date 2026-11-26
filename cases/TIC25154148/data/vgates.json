@@ -1,0 +1,28 @@
+{
+ "calibration": "calibration/vetting_gates_v1.yaml",
+ "eb_neighbour": {
+  "outcome": "pass",
+  "n": 0.0,
+  "hits": [],
+  "n_gaia_ebs_within_120": 0
+ },
+ "gaia_row": {
+  "source_id": 4668849971552846720,
+  "rv_method_used": 1,
+  "radial_velocity": 4.8317475,
+  "radial_velocity_error": 0.5434852,
+  "rv_nb_transits": 29,
+  "rv_chisq_pvalue": 0.29609397,
+  "rv_renormalised_gof": 0.2357772
+ },
+ "rv_epoch_scatter": {
+  "outcome": "pass",
+  "value": 2.33521452052503,
+  "detail": "epoch scatter 2.34 km/s vs cut 8.4157"
+ },
+ "rv_katz": {
+  "outcome": "pass",
+  "value": 0.29609397,
+  "detail": "p=0.296 gof=0.24 n=29"
+ }
+}

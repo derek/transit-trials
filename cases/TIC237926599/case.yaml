@@ -1,0 +1,57 @@
+schema: 1
+id: TIC 237926599
+name: TOI-7879.01
+aka: TIC 237926599.01
+kind: planet-candidate
+verdict: lead
+order: 18
+found: {date: 2026-11-26, run: toi-revet}
+origin: toi
+sources:
+  - label: "ExoFOP-TESS: TIC 237926599 (TOI-7879.01)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=237926599
+    fetched: 2026-11-26
+    claim: "A planet candidate from MIT's QLP faint-star search, alerted July 2026: a 0.16% dip every 11.18 days, about 5 Earth radii. Still undecided, with no follow-up observations listed."
+headline: A NASA candidate about five times Earth's size, but a faint star 8 arcseconds away could be the one dimming.
+summary: |
+  NASA flagged a 0.16% dip every 11.18 days on a Sun-like star 515 parsecs away. Nobody had followed it up.
+
+  The light curve passes: two pipelines see it, odd and even dips match, and there is no second eclipse. The
+  TESS-SPOC light curve gives about 4.6 Earth radii with a shape that fits the star, though the QLP light curve
+  prefers a grazing path, so the shape isn't firmly pinned down.
+
+  The pixels narrow the source to the target or a faint star (Gaia G 17.3) only 8 arcseconds away, less than half a
+  TESS pixel. That star would need to dim by about 10%, which an eclipsing binary easily does. TRICERATOPS gives a
+  54-60% chance of a false positive. A ground-based telescope can separate stars 8 arcseconds apart, so one
+  transit observed from the ground would settle most of this.
+status_line: Candidate, not settled. Not submitted anywhere.
+facts:
+  - {label: Period, value: "11.1827 days", source: data/target.json}
+  - {label: Dip depth, value: "1,546 ± 113 ppm (0.15%, TESS-SPOC)", source: data/basic.json}
+  - {label: Star, value: "F/G-type, 1.18 solar radii, 1.09 solar masses, 515 parsecs, Gaia G 12.8", source: data/star.json}
+  - {label: Size if on the target, value: "4.6 Earth radii (4.3-5.2), TESS-SPOC", source: data/fit_tess-spoc.json}
+  - {label: Possible culprit, value: "Gaia G 17.3 star 8.0\" away; would need a 9.8% eclipse", source: data/nbr_feasibility.json}
+  - {label: TRICERATOPS FPP, value: "0.54-0.60 over three runs", source: data/fpp_adjusted.json}
+tests:
+  - {test: known, outcome: info, result: "TOI-7879.01 from MIT's faint-star search; no other TOI, NASA detection or variable star at a related period within 10 arcminutes; no papers."}
+  - {test: second_pipeline, outcome: pass, result: "TESS-SPOC (19 sectors) and QLP (30 sectors) both show it: 1,546 ± 113 and 1,735 ± 115 ppm."}
+  - {test: odd_even, outcome: pass, result: "Odd and even dips match within 1.1σ."}
+  - {test: secondary, outcome: pass, result: "No second eclipse: 85 ± 121 ppm at phase 0.5 (TESS-SPOC)."}
+  - {test: density, outcome: caveat, result: "TESS-SPOC: star density 2.9 g/cc (0.4-7.7), consistent with our 0.93, path b 0.73. QLP prefers a grazing path (b 1.06), which would allow a much larger body. The two disagree."}
+  - {test: pixels, outcome: caveat, result: "The target fits best over 11 sectors, but a G 17.3 star 8\" away is only slightly worse (Δχ² 8.2, under the cutoff of 9 needed to exclude it; two G 21 stars are also not excluded, but they are far too faint). Fake dips on the target and on a neighbour 47\" away come back where they were put."}
+  - {test: faint_neighbour, outcome: fail, result: "The G 17.3 star 8\" away is bright enough: a 9.8% eclipse would do it, and neither the pixels nor its own light curve can rule that out."}
+  - {test: companion, outcome: info, result: "RUWE 1.31 (79th percentile of similar stars). A companion star of 0.4-1.0 solar masses hosting the dip fits as well as the target, with a body of 7-13 Earth radii; 0.3 or less is disfavoured."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on either pipeline."}
+  - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.54-0.60 over three runs, mostly an eclipsing or transited companion star; nearby-star part 0.12-0.14. Validation needs under 0.015."}
+caveats:
+  - "No sectors newer than the discovery search yet, so no held-out test."
+  - "Gaia did not measure this star's speed precisely enough for the speed tests, and 11 days is too long for the egg-shape test."
+next_steps:
+  - "One seeing-limited ground-based light curve during a transit: it separates the target from the star 8 arcseconds away."
+  - "Then high-resolution imaging and spectra if it stays on the target."
+  - "Nothing is submitted to ExoFOP without Derek's go-ahead."
+figures:
+  - {src: figures/TIC237926599_summary.png, alt: "Three panels: the folded 2.4-hour dip, no dip half an orbit later, and the pixel fit where the target and a faint star 8 arcseconds away fit about equally well.", caption: "The dip, the place half an orbit later, and which star dims."}
+links:
+  - {label: Full report, href: REPORT.md}
+  - {label: Numbers and sources, href: numbers.md}
