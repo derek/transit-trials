@@ -67,6 +67,20 @@
   </div>
 </section>
 
+{% if c.get('star') %}
+<section class="wrap section" id="star">
+  <h2>The star</h2>
+  {% if c.star.get('intro') %}<p>{{ c.star.intro | md }}</p>{% endif %}
+  <dl class="deflist star">
+    {% for r in c.star.rows %}
+    <div><dt>{{ r.label }}{% if r.get('kind') == 'estimate' %} <span class="tag">estimate</span>{% elif r.get('kind') == 'not_found' %} <span class="tag">not found</span>{% endif %}</dt>
+      <dd><span class="value">{{ r.value | md }}</span>{% if r.get('note') %}<span class="note">{{ r.note | md }}</span>{% endif %}
+        <span class="src">Source: {% if r.get('source_url') %}<a href="{{ r.source_url }}">{{ r.source }}</a>{% else %}{{ r.source | md }}{% endif %}</span></dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endif %}
+
 <section class="wrap section" id="origin">
   <h2>Where it came from, and where it has gone</h2>
   <dl class="deflist">

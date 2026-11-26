@@ -1,0 +1,124 @@
+{
+ "L_TESS_erg_s": 1.24e+30,
+ "exposure_days": 642.9,
+ "n_events_real": 9,
+ "n_events_inverted": 1,
+ "n_on_target": 4,
+ "rate_on_target_per_day": 0.006222210334089834,
+ "rate_90pct": [
+  0.0021253801119784626,
+  0.014238780170208055
+ ],
+ "n_on_target_ge_1e32": 2,
+ "events": [
+  {
+   "sector": 29,
+   "btjd": 2105.3728,
+   "cadence_min": 10.0,
+   "peak_pct": 8.6,
+   "peak_sigma": 6.4,
+   "ed_s": 63.0,
+   "energy_erg": 7.8e+31,
+   "pixel_offset": 1.21,
+   "pixel_sigma": 12.0,
+   "where": "unclear"
+  },
+  {
+   "sector": 31,
+   "btjd": 2160.8866,
+   "cadence_min": 10.0,
+   "peak_pct": 6.9,
+   "peak_sigma": 5.0,
+   "ed_s": 50.0,
+   "energy_erg": 6.2e+31,
+   "pixel_offset": 5.64,
+   "pixel_sigma": 13.7,
+   "where": "off target"
+  },
+  {
+   "sector": 33,
+   "btjd": 2209.4969,
+   "cadence_min": 10.0,
+   "peak_pct": 9.6,
+   "peak_sigma": 6.2,
+   "ed_s": 57.0,
+   "energy_erg": 7.1e+31,
+   "pixel_offset": 0.16,
+   "pixel_sigma": 6.2,
+   "where": "on target"
+  },
+  {
+   "sector": 33,
+   "btjd": 2212.5246,
+   "cadence_min": 10.0,
+   "peak_pct": 24.3,
+   "peak_sigma": 15.8,
+   "ed_s": 157.0,
+   "energy_erg": 1.9e+32,
+   "pixel_offset": 0.16,
+   "pixel_sigma": 23.2,
+   "where": "on target"
+  },
+  {
+   "sector": 39,
+   "btjd": 2367.1627,
+   "cadence_min": 10.0,
+   "peak_pct": 10.5,
+   "peak_sigma": 6.3,
+   "ed_s": 63.0,
+   "energy_erg": 7.8e+31,
+   "pixel_offset": 1.93,
+   "pixel_sigma": 7.9,
+   "where": "off target"
+  },
+  {
+   "sector": 65,
+   "btjd": 3094.9725,
+   "cadence_min": 3.3,
+   "peak_pct": 16.5,
+   "peak_sigma": 5.7,
+   "ed_s": 33.0,
+   "energy_erg": 4.1e+31,
+   "pixel_offset": 1.18,
+   "pixel_sigma": 1.4,
+   "where": "unclear"
+  },
+  {
+   "sector": 67,
+   "btjd": 3126.7254,
+   "cadence_min": 3.3,
+   "peak_pct": 17.6,
+   "peak_sigma": 6.2,
+   "ed_s": 35.0,
+   "energy_erg": 4.4e+31,
+   "pixel_offset": 0.38,
+   "pixel_sigma": 14.2,
+   "where": "on target"
+  },
+  {
+   "sector": 67,
+   "btjd": 3132.3227,
+   "cadence_min": 3.3,
+   "peak_pct": 47.0,
+   "peak_sigma": 16.7,
+   "ed_s": 94.0,
+   "energy_erg": 1.2e+32,
+   "pixel_offset": 0.91,
+   "pixel_sigma": 21.6,
+   "where": "on target"
+  },
+  {
+   "sector": 67,
+   "btjd": 3134.839,
+   "cadence_min": 3.3,
+   "peak_pct": 26.7,
+   "peak_sigma": 9.5,
+   "ed_s": 53.0,
+   "energy_erg": 6.6e+31,
+   "pixel_offset": 2.54,
+   "pixel_sigma": 9.8,
+   "where": "off target"
+  }
+ ],
+ "rule": "single cadence >5 sigma above a 6-h running median of PDCSAP (quality 0 or 512 only), transits masked; same rule on the flipped light curve gives the false-alarm count; pixel check on TESScut 11x11 difference image (event frame minus median of frames 3-12 cadences either side)"
+}

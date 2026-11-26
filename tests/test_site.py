@@ -261,7 +261,16 @@ def breakers():
     def no_alt(c):
         c['figures'][0].pop('alt')
 
-    return [drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+    def star_row_without_source(c):
+        c['star'] = {'rows': [{'label': 'Spin', 'value': 'none found'}]}
+
+    def star_without_rows(c):
+        c['star'] = {'intro': 'x', 'rows': []}
+
+    def star_row_bad_kind(c):
+        c['star'] = {'rows': [{'label': 'Age', 'value': 'old', 'source': 'x.json', 'kind': 'vibes'}]}
+
+    return [star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             bad_publication, submitted_without_go_ahead, published_without_link,
@@ -398,3 +407,10 @@ def test_case_pages_show_triceratops_scores(built):
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
             assert 'id="fpp"' in read('cases', c['id'].lower().replace(' ', '-'), 'index.html'), c['id']
+
+
+def test_star_section_is_shown_with_sources_and_labels(built):
+    html = read('cases', 'tic-38699429', 'index.html')
+    assert 'id="star"' in html and 'The star' in html
+    assert '>estimate<' in html and '>not found<' in html
+    assert 'star/data/flare_summary.json' in html

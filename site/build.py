@@ -81,6 +81,14 @@ def validate_case(c, path, tests):
     for f in c['facts']:
         need(f.get('label') and f.get('value'), 'every fact needs label and value')
         need(f.get('source'), f'fact "{f.get("label")}" needs a source (the file the number comes from)')
+    star = c.get('star')
+    if star is not None:
+        need(isinstance(star, dict) and isinstance(star.get('rows'), list) and star['rows'], 'star needs a non-empty list of rows')
+        for r in star['rows']:
+            need(isinstance(r, dict) and r.get('label') and r.get('value'), 'every star row needs label and value')
+            need(r.get('source'), f'star row "{r.get("label")}" needs a source (a file, catalogue or paper)')
+            need(r.get('kind', 'measured') in ('measured', 'estimate', 'not_found'),
+                 f'star row "{r.get("label")}": kind must be measured, estimate or not_found')
     for t in c['tests']:
         need(t.get('test') in tests, f'unknown test "{t.get("test")}" (add it to site/content/tests.yaml)')
         need(t.get('outcome') in OUTCOMES, f'test "{t.get("test")}": outcome must be one of {OUTCOMES}')
@@ -155,7 +163,7 @@ def load_cases(site, tests):
         c['counts'] = {o: sum(1 for t in c['tests'] if t['outcome'] == o) for o in OUTCOMES}
         for l in c.get('links', []):
             l['url'] = repo_href(site, folder, l['href'])
-        for f in c.get('facts', []):
+        for f in c.get('facts', []) + (c.get('star') or {}).get('rows', []):
             s = f['source']
             f['source_url'] = repo_href(site, folder, s) if re.search(r'\.(md|json|jsonl|csv|txt|yaml)$|/$', s) and ' ' not in s else None
         c['repo_url'] = f'{site["repo"]}/tree/main/cases/{folder}'

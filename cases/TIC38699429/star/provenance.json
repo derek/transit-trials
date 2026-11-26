@@ -1,0 +1,46 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "fetched_utc": "2026-11-26T20:53:40Z",
+ "git_dirty": true,
+ "git_sha": "d7ec61ce52a8e10261b5f23b75c7c93fffa26523",
+ "inputs": {
+  "cases/TIC38699429/star/scripts/cats2.py": "a3a4d8aff0baa3e07e2165a07977ca9f3948bb8d5a3bc4016733b8176d5dbd73",
+  "cases/TIC38699429/star/scripts/cats3.py": "637c22cd5684f3462b4ece32f1465c4f2135e3284ae6fc74952ab4836b1ad8fd",
+  "cases/TIC38699429/star/scripts/cut.py": "fe8f12b3bff284cd2da02e52e32f34a516099b3b60a8a425cb24727184d0a5e3",
+  "cases/TIC38699429/star/scripts/erosita.sh": "5a8303c458a964ca2306b4f741723be2e8eff2784ef2887af1d4d5160a48c1c4",
+  "cases/TIC38699429/star/scripts/flareinj.py": "a167d9060dccc5eaad10da92c424d9a811699081721219ab110fce21e13225a7",
+  "cases/TIC38699429/star/scripts/flarepix.py": "432ade89a2fefaf85e2fc41a34a4201f70492aa6780b761781c3e60cbcde0e91",
+  "cases/TIC38699429/star/scripts/flares2.py": "f7d9bf79e2dd5e2c2fb5943a9e540c353f2e7d2cc9768d2482bfb0939b4ff936",
+  "cases/TIC38699429/star/scripts/gaia.py": "523f89a0173d869a373808fd3f6613079af633fc5656cdb80d7a5148d5bc7bc6",
+  "cases/TIC38699429/star/scripts/kin.py": "fdd775861c703df05e6192c9bb354078625b7fe85c8912844b695ab65934e16c",
+  "cases/TIC38699429/star/scripts/rot.py": "8184b9996cd0af38563ff96abfe487466e7e5ed4446d60fae439f10dea54de17",
+  "cases/TIC38699429/star/scripts/rot2.py": "cb5e5bc46cf264efd3ca9294f38efd0cf73ccd1b152bca0acf75f1254330b74d",
+  "cases/TIC38699429/star/scripts/summarize.py": "ab9997f5e708df881f330b636475dc5756532ec0720de6ce8c9837bc53c78148",
+  "cases/TIC38699429/star/scripts/xray.py": "3a7ae4b869bfd61df569f718003aa4a2a44321751897a46b247a5777efa4d21a"
+ },
+ "light_curves": "TESS-SPOC FFI PDCSAP via lccache, 31 sectors (1-69); TESScut 11x11 for 7 sectors",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "star-profile-TIC38699429",
+ "services": {
+  "erosita": "erosita.mpe.mpg.de/erodat",
+  "gaia": "gaia.ari.uni-heidelberg.de/tap/sync",
+  "vizier": "vizier.cfa.harvard.edu (CDS Strasbourg returned 404 via proxy)"
+ },
+ "utc": "2026-11-26T21:00:08Z"
+}
