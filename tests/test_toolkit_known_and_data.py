@@ -24,10 +24,11 @@ def test_period_ratio_up_to_10():
 
 def test_lists_unavailable_give_none(monkeypatch):
     monkeypatch.setitem(known._CACHE, 'lists', (None, None, None))
-    monkeypatch.setitem(known._CACHE, 'extra', {'t16': None})
+    monkeypatch.setitem(known._CACHE, 'extra', {'t16': None, 'nasa_ps': None})
     k = known.for_star(123)
     assert k['known_periods'] is None and k['tce_periods'] is None and k['host'] is None
-    assert k['fetched'] == {'toi': 'UNAVAILABLE', 'ctoi': 'UNAVAILABLE', 'tce': 'UNAVAILABLE', 't16': 'UNAVAILABLE'}
+    assert k['fetched'] == {'toi': 'UNAVAILABLE', 'ctoi': 'UNAVAILABLE', 'tce': 'UNAVAILABLE', 't16': 'UNAVAILABLE',
+                          'nasa_ps': 'UNAVAILABLE'}
 
 
 def test_star_in_lists(monkeypatch):
@@ -101,6 +102,40 @@ def test_t16_loader_shape(monkeypatch, tmp_path):
         f.unlink()
     with pytest.raises(ValueError):
         known.load_t16()
+
+
+def _nasa_raw(n, tic='TIC 1000'):
+    df = pd.DataFrame({'tic_id': [tic] * n, 'hostname': ['Kepler-1'] * n, 'pl_orbper': [3.5] * n,
+                       'pl_tranmid': [2458330.0] * n, 'disc_facility': ['Kepler'] * n})
+    df.attrs['fetched_utc'] = '2026-11-26T21:00:00Z'
+    return df
+
+
+def test_nasa_ps_loader_shape(monkeypatch):
+    """load_nasa_ps: TIC prefix stripped, rows without a TIC dropped, t0 in BTJD, fetched date kept."""
+    raw = pd.concat([_nasa_raw(4100), _nasa_raw(5, tic=None)], ignore_index=True)
+    raw.attrs['fetched_utc'] = '2026-11-26T21:00:00Z'
+    monkeypatch.setattr(data.lc, '_dated_list', lambda *a, **k: raw)
+    df = known.load_nasa_ps()
+    assert len(df) == 4100 and df['tic'].iloc[0] == 1000 and df['t0'].iloc[0] == pytest.approx(1330.0)
+    assert df['label'].iloc[0] == 'NASA confirmed planet of Kepler-1 P=3.5' and df.attrs['fetched_utc']
+
+
+@pytest.mark.parametrize('raw', [_nasa_raw(50), _nasa_raw(4100).drop(columns=['pl_orbper'])])
+def test_nasa_ps_broken_download_raises(monkeypatch, raw):
+    """Go red: a short or malformed list is refused (-> unmeasured), never read as 'no planets'."""
+    monkeypatch.setattr(data.lc, '_dated_list', lambda *a, **k: raw)
+    with pytest.raises(ValueError):
+        known.load_nasa_ps()
+
+
+def test_nasa_planet_counts_as_known(monkeypatch):
+    """Go red: a confirmed planet on a star that is not a TOI host is known."""
+    _lists(monkeypatch, {'t16': _extra([]), 'nasa_ps': _extra([(273132699, 24.664551, -1977.98, 'NASA confirmed planet of Kepler-257 P=24.665')])})
+    k = known.for_star(273132699)
+    assert k['host'] is True and k['known_periods'] == [24.664551] and k['fetched']['nasa_ps']
+    _lists(monkeypatch, {'t16': _extra([]), 'nasa_ps': None})
+    assert known.for_star(273132699)['known_periods'] is None
 
 
 def test_archive_outage_is_unavailable(monkeypatch):

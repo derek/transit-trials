@@ -12,7 +12,7 @@ search, and every result can be compared with every other.
 | 1. Data | `data` | Light curve and star numbers through the shared cache (`lccache`). An outage raises `Unavailable` and the star is recorded as *not measured* | < 1 s per star from cache |
 | 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent) and all data together (coherent, new). Up to 6 peaks per score, then the strongest signal is masked and the search repeated | ~5-10 s per star |
 | 2b. Search, single dips | `single` | 2-15 h boxes slid over each sector, score = depth / measured scatter (SES) | < 1 s per star |
-| 3. Cheap gates | `vet` + `tools/gates.py` (periodic), `sgates` (single) | Already known? (TOI/CTOI/TCE and extra published catalogues such as T16, at every period ratio up to 10), odd/even, secondary, seasons, size, duration, asteroid (SkyBoT), common-mode, data quality... | seconds |
+| 3. Cheap gates | `vet` + `tools/gates.py` (periodic), `sgates` (single) | Already known? (TOI/CTOI/TCE, NASA confirmed planets and published catalogues such as T16, at every period ratio up to 10), odd/even, secondary, seasons, size, duration, asteroid (SkyBoT), common-mode, data quality... | seconds |
 | 4. Deep tests | `pixels`, `star`, `fit`, `vetters` | Which star dims (difference images, faint-neighbour limit); the star's own size from Gaia + 2MASS; transit fit with free density; shape test; LEO-Vetter; TRICERATOPS | minutes, survivors only |
 | 5. Verdicts | `record` | One row per star and test in the shared verdicts table, with code version and AI model | |
 | 6. Report | `report` | A case folder: REPORT.md in plain language, results.json with every number | |
@@ -21,7 +21,8 @@ search, and every result can be compared with every other.
 
 ## Already known? Extra catalogues
 
-`known.EXTRA_LISTS` adds published candidate lists that are not on ExoFOP. The first is the T16 Planet
+`known.EXTRA_LISTS` adds lists that ExoFOP's TOI/CTOI lists don't cover: NASA's confirmed planets (Exoplanet
+Archive `pscomppars`, refreshed daily; about 3,100 host stars are not TOI hosts) and the T16 Planet
 Hunt (Roth et al. 2026, ApJS 284, 19): 11,143 repeating and 411 single-dip candidates from TESS year 1,
 of which only 19 were CTOIs on 2026-11-26. Its two tables are downloaded once from Harvard Dataverse
 (doi:10.7910/DVN/CWEUGW) into the shared cache (`lists/t16_roth2026/`, refreshed yearly). A T16 star

@@ -9,7 +9,8 @@ Every answer carries the lists' fetched_utc so a novelty claim can quote it.
 
 Extra catalogues (EXTRA_LISTS) are published candidate lists that are not (yet) on ExoFOP, such as the
 T16 Planet Hunt (Roth et al. 2026, ApJS 284, 19: 11,143 periodic + 411 single-dip candidates, of which
-only 19 were CTOIs on 2026-11-26). Each entry is (name, loader). A loader takes no arguments and returns
+only 19 were CTOIs on 2026-11-26), and NASA's confirmed planets (Exoplanet Archive pscomppars), which
+include planets from other surveys on stars that are not TOI hosts. Each entry is (name, loader). A loader takes no arguments and returns
 a DataFrame with columns tic (int), period (float days, NaN for a single dip), t0 (float BTJD or NaN) and
 label (str), with attrs['fetched_utc']; it raises if the list can't be had. Their periods join
 known_periods, their labels join names, and a listed star counts as a known host. If any loader fails,
@@ -70,7 +71,31 @@ def load_t16():
     return out
 
 
-EXTRA_LISTS = [('t16', load_t16)]
+NASA_PS_URL = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'
+NASA_PS_QUERY = 'select tic_id, hostname, pl_orbper, pl_tranmid, disc_facility from pscomppars'
+NASA_PS_MIN_ROWS = 4000      # ~6,000 confirmed planets have TIC ids; far fewer means a broken download
+
+
+def load_nasa_ps():
+    """NASA Exoplanet Archive confirmed planets (pscomppars) in the EXTRA_LISTS shape, refreshed daily."""
+    import pandas as pd
+    df = _data.lc._dated_list('nasa_pscomppars', NASA_PS_URL, 1.0, params={'query': NASA_PS_QUERY, 'format': 'csv'})
+    need = {'tic_id', 'pl_orbper', 'pl_tranmid'}
+    if len(df) < NASA_PS_MIN_ROWS or not need <= set(df.columns):
+        raise ValueError('NASA pscomppars looks wrong (%d rows, columns %s)' % (len(df), list(df.columns)[:6]))
+    tic = pd.to_numeric(df['tic_id'].astype(str).str.replace('TIC', '', regex=False).str.strip(), errors='coerce')
+    keep = tic.notna()
+    d = df[keep]
+    P = pd.to_numeric(d['pl_orbper'], errors='coerce')
+    tm = pd.to_numeric(d['pl_tranmid'], errors='coerce')
+    out = pd.DataFrame({'tic': tic[keep].astype(int).values, 'period': P.values,
+                        't0': (tm - 2457000.0).values,
+                        'label': ['NASA confirmed planet of %s P=%.5g' % (h, p) for h, p in zip(d['hostname'], P)]})
+    out.attrs['fetched_utc'] = df.attrs.get('fetched_utc', '')
+    return out
+
+
+EXTRA_LISTS = [('t16', load_t16), ('nasa_ps', load_nasa_ps)]
 
 
 def _mtime_utc(path):
