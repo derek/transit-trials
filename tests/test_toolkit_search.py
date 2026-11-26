@@ -102,3 +102,35 @@ def test_copy_of_a_stronger_planet_is_a_duplicate():
     rows = pipeline.mark_duplicates([dict(vet=copy), dict(vet=K)], t)      # order-free: the stronger one is the original
     assert [r['dup_of'] for r in rows] == [14.5, None]
     assert frac == frac                                                     # measured (not NaN)
+
+
+def _spotted(seed, Prot=0.7, amp=0.01):
+    L = fake_lc(seed)
+    t = L['t']
+    L['f'] = L['f'] * (1 + amp * np.sin(2 * np.pi * t / Prot) + 0.4 * amp * np.sin(4 * np.pi * t / Prot + 1))
+    return L
+
+
+def test_fast_rotator_spots_removed_and_planet_found():
+    """Fix 3: a 0.7-day spot wobble (1%) swamped a 3.1-day planet; prep now divides the spot pattern out."""
+    L = inject.periodic(_spotted(11), 3.1, 1501.2, 1.5, 0.004)
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    assert info['rotation'] and abs(info['rotation']['P'] / 0.7 - 1) < 0.01
+    assert sd < 2e-3                                           # the 1% wobble is gone
+    r = periodic.search(L, STAR)
+    assert found(r, 3.1, ratios=(1, 2, 0.5))
+
+
+def test_go_red_spot_removal_switched_off_misses_the_planet():
+    L = inject.periodic(_spotted(11), 3.1, 1501.2, 1.5, 0.004)
+    pp = periodic.prep(L, star=STAR, derotate=False)
+    assert pp[3]['rotation'] is None
+    assert not found(periodic.search(L, STAR, prepped=pp), 3.1, ratios=(1, 2, 0.5))
+
+
+def test_spot_removal_leaves_quiet_stars_and_transits_alone():
+    L = inject.periodic(fake_lc(12), 0.93, 1500.2, 1.0, 0.02)     # deep short-period dip, no spots
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    assert info['rotation'] is None or 'P' not in info['rotation']
+    ph = ((t - 1500.2) / 0.93 + 0.5) % 1 - 0.5
+    assert 1 - np.median(f[np.abs(ph * 0.93) < 0.01]) > 0.015     # the dip keeps its depth
