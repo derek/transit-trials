@@ -1,0 +1,43 @@
+schema: 1
+id: TIC 64143368
+name: TIC 64143368
+kind: eclipsing-binary
+verdict: survives
+order: 5
+found: {date: 2026-11-24, run: eb-search}
+headline: A deep eclipsing pair that was hiding in a brighter neighbour's light.
+summary: |
+  Two stars a little hotter than the Sun orbit every 6.62 days in a slightly oval orbit, about 1,470
+  light-years away. The orbit is almost edge-on, so the eclipses are deep: about 0.5 magnitude once
+  neighbouring light is removed. Because the orbit is oval, the second eclipse arrives slightly late,
+  at phase 0.525.
+
+  The signal first appeared in the light curve of a brighter star 22 arcseconds away and was traced to
+  this one in the pixels.
+status_line: New eclipsing binary. Survives, with a caveat about a possible very close companion.
+facts:
+  - {label: Period, value: "6.620050 days", source: searches/eb-search-2026-11-24/README.md}
+  - {label: Eclipse depth, value: "about 0.5 magnitude (deblended)", note: "shallower in the blended TESS data shown here", source: REPORT.md}
+  - {label: Orbit, value: "slightly oval (e ≈ 0.04), inclination 88.5° (almost edge-on)", source: REPORT.md}
+  - {label: Distance, value: "451 parsecs (about 1,470 light-years)", source: Gaia DR3}
+tests:
+  - {test: known, outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list; only in the unvetted machine-learning list, without a period."}
+  - {test: odd_even, outcome: pass, result: "Passes odd/even, and a real second eclipse is present."}
+  - {test: holdout, outcome: pass, result: "Out-of-sample eclipses arrive on schedule."}
+  - {test: independent, outcome: pass, result: "Ground-based ASAS-3 data (2000-09) show the 0.5 magnitude eclipses on the same schedule."}
+  - {test: pixels, outcome: caveat, result: "In a joint fit over 7 sectors the target loses the light and the bright neighbour loses none. But a free-position centroid sits about 4 arcseconds south, pulled toward a very bright star 35 arcseconds away; read as a modelling imperfection, and noted."}
+  - {test: faint_neighbour, outcome: pass, result: "A culprit could be at most 0.9 magnitudes fainter. Only 2 Gaia stars within 100 arcseconds are that bright, and both are rejected."}
+  - {test: luminosity, outcome: pass, result: "Predicted 3.2 Sun luminosities against 3.3 measured."}
+  - {test: companion, outcome: caveat, result: "Gaia saw a double image in 34% of its scans (RUWE 1.46). A companion closer than about 1 arcsecond may exist, and either star of that close pair could be the eclipsing one."}
+caveats:
+  - "A possible companion closer than about 1 arcsecond: it does not change \"there is an eclipsing binary here\", but it matters for any physical description."
+  - "This star has no NASA light curve of its own; the photometry comes from our own aperture on TESS image cut-outs."
+next_steps:
+  - "A VSX submission is drafted and waits for Derek's decision."
+figures:
+  - {src: figures/ebfit_64143368.png, caption: "Two-star eclipse fit.", alt: "Primary and secondary eclipses with the fitted model."}
+  - {src: figures/TIC64143368_finding_chart.png, caption: "Finding chart.", alt: "Sky image with the star and its bright neighbour marked."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search and reproducibility package, href: ../../searches/eb-search-2026-11-24/}
+  - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}

@@ -1,0 +1,42 @@
+schema: 1
+id: TIC 167304040
+name: TIC 167304040
+aka: ASAS J063202-6750.7
+kind: triple-star
+verdict: lead
+order: 9
+found: {date: 2026-11-24, run: etv-search}
+headline: A slow, shared drift in eclipse times. Real, but too slow to measure yet.
+summary: |
+  Two stars eclipse each other every 5.82 days in a slightly oval orbit, about 2,100 light-years away.
+  The two kinds of eclipse drift apart and together as the oval orbit slowly turns, which is expected
+  and not news. On top of that, both kinds drift together by about 30 minutes over 2019 to 2026, along
+  a curve. A third star on a long orbit would do that.
+
+  The re-test downgraded this one. The drift is real, but TESS has watched for only 6.5 years, too
+  short to see a full cycle, and nothing else confirms a third star.
+status_line: A lead, not a finding. The drift is real; the orbit is unknown.
+facts:
+  - {label: Inner pair, value: "eclipses every 5.819 days", source: REPORT.md}
+  - {label: Shared drift, value: "29.5 minutes over 2019 to 2026", source: searches/stellar-retest-2026-11-26/data/etv_headline.json}
+  - {label: Outer orbit, value: "unknown", note: "fits return anything from 9 to 27 years", source: REPORT.md}
+  - {label: Distance, value: "about 2,100 light-years", source: REPORT.md}
+tests:
+  - {test: retime, outcome: pass, result: "Re-timed from scratch (20 sectors, 140 eclipses): the same 29.5-minute shared drift."}
+  - {test: noise_ceiling, outcome: pass, result: "Largest fake wobble from the star's own noise: 1.4 minutes, against 29.5 real (21 times larger)."}
+  - {test: wobble_recovery, outcome: fail, result: "Hidden fake wobbles were found every time, but the method returned orbits from 9 to 27 years and sizes from 5 to 34 minutes. It cannot measure this orbit."}
+  - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.1 arcseconds)."}
+  - {test: faint_neighbour, outcome: pass, result: "No Gaia star within 100 arcseconds is bright enough."}
+  - {test: independent, outcome: fail, result: "None. Gaia RUWE is normal (1.12) with no acceleration solution, and Gaia's own orbit (0.756 days) does not match the eclipses and looks like a Gaia error."}
+  - {test: known, outcome: pass, result: "19 papers. One (2018) found no third body in older, noisier data; none claims one."}
+caveats:
+  - "The earlier \"about 9 years\" was over-precise. Only a real curvature in the timing can be claimed."
+  - "No independent support for a third star."
+next_steps:
+  - "Gaia DR4, or more years of TESS data."
+lesson: "A test can find a signal and still be unable to measure it. Injecting a known wobble showed the fitted period was not trustworthy, so the claim was cut back to what the data support."
+figures:
+  - {src: figures/TIC167304040_etv_retest.png, caption: "Original timing figure with the noise band.", alt: "Eclipse timing variations with the noise ceiling shaded."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}

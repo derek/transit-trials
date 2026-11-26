@@ -1,0 +1,43 @@
+schema: 1
+id: TIC 278139343
+name: TIC 278139343
+kind: impostor
+verdict: convicted
+order: 2
+found: {date: 2026-11-26, run: planet-run-2}
+headline: A planet-sized dip that turned out to belong to a faint pair of stars in the background.
+summary: |
+  This red dwarf shows a real, repeating 0.15% dip every 6.2 days. As a planet it would have been about
+  1.8 times the size of Earth. It was the only lead from a search of 3,821 red dwarfs, so it was given
+  the expensive tests on purpose.
+
+  It failed two of them independently. The dip comes from a star 160 times fainter, 23 arcseconds away,
+  and its shape does not fit the target star. The most likely explanation is two small stars eclipsing
+  each other about 5,000 light-years behind the target.
+status_line: Ruled out. A background eclipsing binary, kept as a teaching case.
+facts:
+  - {label: Target star, value: "Red dwarf, 84 parsecs away, Gaia G 14.0", source: REPORT.md}
+  - {label: Period, value: "6.2016 days", source: data/fit_278139343.json}
+  - {label: Dip depth, value: "1,476 ppm (0.15%)", note: "from the search's box-shaped fit; the stacked chart below is V-shaped and reaches about 2,500 ppm at its centre", source: data/vet10.jsonl}
+  - {label: Dip length, value: "1.9 hours, 62 transits", source: data/vet10.jsonl}
+  - {label: Real source, value: "Gaia DR3 5208246569137992192, G 19.0, 23.3 arcseconds away", source: data/hostfit.csv}
+  - {label: Distance of the real source, value: "about 1,500 parsecs", note: "17 times farther than the target", source: REPORT.md}
+tests:
+  - {test: known, outcome: info, result: "NASA's pipeline flagged it once in 2021 (a TCE) but it never became a TOI and appears in no paper. That is why it was examined."}
+  - {test: odd_even, outcome: pass, result: "Passed the light-curve screens: SNR 14, visible in all four seasons."}
+  - {test: pixels, outcome: fail, result: "The dip sits 19 arcseconds south-west of the target (8.6σ), in the same direction in 21 sectors. The best-fitting source is the faint neighbour; the target fits worse by Δχ² 192."}
+  - {test: injection, outcome: pass, result: "Control: a fake dip placed on the target is correctly found on the target, so the pixel test works."}
+  - {test: independent, outcome: fail, result: "NASA's own 2021 centroid offset (23.7 ± 10.5 arcseconds) points at the same faint star."}
+  - {test: density, outcome: fail, result: "The dip's shape implies a star of 0.08 g/cm³; the target measures 7.8 ± 0.7. The path is grazing (b ≈ 0.99)."}
+  - {test: null_run, outcome: pass, result: "The same search on all 3,821 light curves flipped upside down produced zero survivors."}
+caveats:
+  - "This search was less complete than run 1: it recovered 12 of 24 known TOIs, so its \"nothing found\" is weaker."
+  - "The faint star's true period could be 6.2 or 12.4 days."
+next_steps:
+  - "None for this star. The search's blind spot above about 28 days is listed under known issues."
+lesson: "A real, repeating, planet-shaped dip can sit on the wrong star. Only the pixel and shape tests showed it; the upside-down null test cannot detect this kind of false positive."
+figures:
+  - {src: figures/TIC278139343_summary.png, caption: "Original summary figure: the folded dip, the source position, and the density mismatch.", alt: "Three panels: folded dip, sky map with source offset, and density comparison."}
+links:
+  - {label: Full report, href: REPORT.md}
+  - {label: Process notes, href: PROCESS_NOTES.md}

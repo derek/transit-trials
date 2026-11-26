@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}The process · Transit Trial{% endblock %}
+{% block desc %}The search pipeline step by step, the frozen cutoffs, and what each search found.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>The process</h1>
+  <p class="lede">The same pipeline runs for every search. Cheap checks come first, so that expensive tests are spent only on signals that have earned them, and every cutoff is fixed before the results are looked at.</p>
+</section>
+
+<section class="wrap section">
+  <h2>The pipeline</h2>
+  <ol class="pipeline">
+    <li><span class="stepn">1</span><div><h3>Choose stars and get the data</h3><p>Pick a group of stars that no earlier search covered, so results add up instead of overlapping. Download their TESS light curves once, through a shared cache. An archive outage is recorded as <em>unmeasured</em>, never as "nothing there".</p></div></li>
+    <li><span class="stepn">2</span><div><h3>Search</h3><p>Clean each light curve and remove slow wiggles from starspots and instrument drift. For repeating dips, fold the data at about 100,000 trial periods and score how much better a box-shaped dip fits than a flat line. For one-off dips, slide boxes of 2 to 15 hours along the record.</p></div></li>
+    <li><span class="stepn">3</span><div><h3>Set the bar from a null run</h3><p>Run the identical search on every light curve flipped upside down. Dips become bumps the search ignores, so anything it "finds" is noise by construction. The detection cutoff must sit above the strongest of those.</p></div></li>
+    <li><span class="stepn">4</span><div><h3>Cheap gates, cheapest first</h3><p>Is it already known? Do odd and even dips match? Is there a second eclipse? Is it the star's rotation? Is one glitch carrying the whole signal? Seconds per star. Each gate is fail-closed: missing data cannot pass.</p></div></li>
+    <li><span class="stepn">5</span><div><h3>Expensive tests on the survivors</h3><p>Find the real source in the camera pixels. Measure the star independently and compare with the dip's shape. Check data the search never saw. Run a second vetting tool and the standard false-positive calculator. Minutes to hours per star. <a href="{{ root }}falsification/">The full list</a></p></div></li>
+    <li><span class="stepn">6</span><div><h3>Result and record</h3><p>Every test on every star goes into a shared table with its value, cutoff and outcome. The case gets a plain-language report whether it survives or not. Headline numbers are recomputed from raw output, with the source file named.</p></div></li>
+    <li><span class="stepn">7</span><div><h3>Reporting (not yet)</h3><p>Nothing leaves the project without Derek's explicit decision. The community candidate list (ExoFOP) accepts a candidate only after a refereed paper, so the realistic routes are a professional collaborator or a paper. A draft paper exists for one case; it has not been submitted.</p></div></li>
+  </ol>
+  <p><a class="btn" href="{{ root }}guide/">Read the full process guide {{ icon('arrow') }}</a></p>
+</section>
+
+<section class="wrap section">
+  <h2>The searches so far</h2>
+  <p>Each bar shows how many stars or signals were left at each stage. The scale is logarithmic, so that a step from thousands to a handful stays visible.</p>
+  <div class="runs">
+    {% for r in runs %}
+    <article class="card run" id="run-{{ r.id }}">
+      <p class="small">{{ r.date }}</p>
+      <h3>{{ r.name }}</h3>
+      <p>{{ r.sample }}</p>
+      {{ r.funnel_svg }}
+      {% for s in r.funnel %}{% if s.note is defined %}<p class="small">"{{ s.label }}": {{ s.note }}.</p>{% endif %}{% endfor %}
+      <p><strong>Result:</strong> {{ r.result }}.</p>
+      <p class="small"><strong>How complete:</strong> {{ r.completeness }}</p>
+      {% if r.cases %}<p class="small">Cases: {% for c in r.cases %}<a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>The frozen cutoffs</h2>
+  <p>Pass/fail cutoffs live in numbered files that are never edited after use. A change becomes a new version with a written reason, and a test fails if a registered file is altered. The lists below are read straight from the current files in <a href="{{ site.repo }}/tree/main/calibration">calibration/</a>.</p>
+  <div class="gatesets">
+    {% for g in gates %}
+    <details class="gateset"{% if loop.first %} open{% endif %}>
+      <summary>{{ g.name|capitalize }}, version {{ g.version }} <span class="small">({{ g.gates|length }} gates, <code>{{ g.file }}</code>)</span></summary>
+      <ol class="gates">
+        {% for x in g.gates %}<li><code>{{ x.id }}</code> {{ x.label }}</li>{% endfor %}
+      </ol>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

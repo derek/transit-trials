@@ -1,0 +1,39 @@
+schema: 1
+id: TIC 55369219
+name: HD 34001
+aka: TIC 55369219
+kind: triple-star
+verdict: survives
+order: 8
+found: {date: 2026-11-24, run: etv-search}
+headline: A bright eclipsing pair with a third star on a clean 623-day orbit.
+summary: |
+  Two stars hotter than the Sun eclipse each other every 3.96 days, about 940 light-years away.
+  (Catalogues list half that period; Gaia's own orbit confirms the longer one.) The eclipses run five
+  minutes early and five minutes late in a clean cycle of 623 days, with both kinds of eclipse moving
+  together. That is what a third star on a 623-day orbit does.
+status_line: Third-star candidate, strong. Not reported anywhere.
+facts:
+  - {label: Inner pair, value: "eclipses every 3.959 days", source: REPORT.md}
+  - {label: Timing swing, value: "±4.9 minutes (16 minutes peak to peak)", source: searches/stellar-retest-2026-11-26/data/etv_headline.json}
+  - {label: Outer orbit, value: "623 days, moderately oval (e ≈ 0.30)", source: searches/stellar-retest-2026-11-26/data/etv_headline.json}
+  - {label: Distance, value: "287 parsecs (about 940 light-years)", source: Gaia DR3}
+tests:
+  - {test: retime, outcome: pass, result: "Re-timed from scratch (30 sectors, 348 eclipses): 4.9 minutes, 623 days, as before."}
+  - {test: noise_ceiling, outcome: pass, result: "Largest fake wobble from the star's own noise: 0.36 minutes, against 16 real (47 times larger)."}
+  - {test: wobble_recovery, outcome: pass, result: "Hidden fake wobbles all found: size within 2%, period within 0.5%."}
+  - {test: pri_sec, outcome: pass, result: "Primary and secondary eclipses move together (within 0.4 minutes)."}
+  - {test: pixels, outcome: pass, result: "On target (0.8 ± 0.2 arcseconds)."}
+  - {test: faint_neighbour, outcome: pass, result: "No Gaia star within 100 arcseconds is bright enough to cause the eclipses."}
+  - {test: independent, outcome: pass, result: "Gaia DR3 acceleration solution (significance 42), RUWE 4.3."}
+  - {test: known, outcome: pass, result: "14 papers mention the star (surveys and catalogues); none claims a third star."}
+  - {test: physics, outcome: caveat, result: "Pure light-travel time would give a third star of at least about 1 Sun mass. The direct gravity effect is about as large at this orbit size, so the mass is rough."}
+caveats:
+  - "The third star's mass is only rough until a full gravity model is run."
+next_steps:
+  - "Gaia DR4 (2 December 2026): a 623-day orbit fits well inside its time span, so it could show the third star's pull directly."
+figures:
+  - {src: figures/TIC55369219_etv_retest.png, caption: "Original timing figure with the noise band.", alt: "Eclipse timing variations with the noise ceiling shaded."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}

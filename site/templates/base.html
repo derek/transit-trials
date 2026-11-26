@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{{ site.tagline }}{% endblock %}">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="{{ root }}static/style.css">
+<link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{{ root }}"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="var(--star)"/><circle cx="18.500" cy="16" r="3.600" fill="var(--bg)"/></svg><span>Transit Trial</span></a>
+    <nav aria-label="Main">
+      <ul>
+        {% set nav = [('transits/', 'How transits work'), ('process/', 'The process'), ('falsification/', 'Falsification'), ('cases/', 'Cases'), ('limits/', 'Limits')] %}
+        {% for href, label in nav %}
+        <li><a href="{{ root }}{{ href }}"{% if page.startswith(href) %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <button class="themebtn" type="button" id="theme" aria-label="Switch between dark and light theme">{{ icon('theme') }}</button>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap footgrid">
+    <div>
+      <p><strong>Transit Trial</strong> is a public record of searches through open astronomy data and of the attempts to disprove what they find.</p>
+      <p class="small">Nothing here is a confirmed planet. Candidates are candidates until a refereed paper confirms them. Nothing has been submitted to any catalogue.</p>
+    </div>
+    <div>
+      <p class="small">The analysis was done by an AI assistant (Claude, by Anthropic) at Derek's request, using public data from NASA's TESS mission (MAST), ESA's Gaia, ExoFOP and NASA ADS. No new telescope observations were made.</p>
+      <p class="small"><a href="{{ site.repo }}">Source, data and code on GitHub</a> · <a href="{{ root }}glossary/">Glossary</a> · <a href="{{ root }}guide/">Full process guide</a> · Site updated {{ site.updated }}</p>
+    </div>
+  </div>
+</footer>
+<div id="tip" class="tip" role="status" aria-live="off" hidden></div>
+<script src="{{ root }}static/app.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

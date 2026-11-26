@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "macros.html" import verdict_badge, outcome_badge, figure %}
+{% block title %}{% set c = case %}{{ c.name }}: {{ c.kind_label|lower }} · Transit Trial{% endblock %}
+{% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
+{% block main %}
+{% set c = case %}
+<section class="wrap pagehead casehead">
+  <p class="crumbs"><a href="{{ root }}cases/">Cases</a> / {{ c.id }}</p>
+  <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}</div>
+  <h1>{{ c.name }}</h1>
+  {% if c.aka is defined %}<p class="aka">Also known as {{ c.aka }}</p>{% endif %}
+  <p class="lede">{{ c.headline }}</p>
+  <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
+</section>
+
+<section class="wrap two caseintro">
+  <div class="prose">
+    <h2>What was seen</h2>
+    {{ c.summary_html }}
+    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}process/#run-{{ c.run.id }}">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p>
+  </div>
+  <div>
+    <h2 class="visually-hidden">Key numbers</h2>
+    <dl class="facts">
+      {% for f in c.facts %}
+      <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if f.note is defined %}<span class="note">{{ f.note }}</span>{% endif %}
+        <span class="src">Source: {% if f.source_url %}<a href="{{ f.source_url }}">{{ f.source }}</a>{% else %}{{ f.source }}{% endif %}</span></dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+{% if c.charts %}
+<section class="wrap section">
+  <h2>The data</h2>
+  <p class="small">Drawn from {{ c.chart_source }}. Hover or tap a point for its value. These are re-binned public data for illustration; the numbers above come from the full analysis.</p>
+  <div class="vizgrid">
+    {% for ch in c.charts %}{{ figure(ch) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <h2>The tests</h2>
+  <p class="small">Each test targets one way the find could be wrong. {{ c.tests|length }} results are listed:
+    {% for o in ['pass', 'caveat', 'fail', 'unmeasured', 'info'] %}{% if c.counts[o] %}{{ c.counts[o] }} {{ outcomes[o].label|lower }}{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}.</p>
+  <ol class="trial">
+    {% for t in c.tests %}
+    <li class="o-{{ t.outcome }}">
+      <div class="trialhead">
+        <h3>{{ t.info.name }}</h3>
+        {{ outcome_badge(t.outcome) }}
+      </div>
+      <p class="q">{{ t.info.question }} <span class="impostor">Guards against: {{ t.info.impostor|lower }}.</span></p>
+      <p>{{ t.result }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="wrap section two">
+  {% if c.caveats is defined %}
+  <div>
+    <h2>What is not settled</h2>
+    <ul class="plain">{% for x in c.caveats %}<li>{{ x }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if c.next_steps is defined %}
+  <div>
+    <h2>What would move it forward</h2>
+    <ul class="plain">{% for x in c.next_steps %}<li>{{ x }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</section>
+
+{% if c.lesson is defined %}
+<section class="wrap section"><div class="callout"><h2>Lesson for the process</h2><p>{{ c.lesson }}</p></div></section>
+{% endif %}
+
+{% if c.related is defined %}
+<section class="wrap section">
+  <h2>Other signals from the same search</h2>
+  <ul class="related">
+    {% for r in c.related %}
+    <li><span class="badge v-{{ r.verdict }}">{{ icon(site.verdicts[r.verdict].icon) }}{{ site.verdicts[r.verdict].label }}</span> <strong>{{ r.name }}</strong> {{ r.text }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if c.figures is defined %}
+<section class="wrap section">
+  <h2>Figures from the original analysis</h2>
+  <div class="gallery">
+    {% for f in c.figures %}
+    <figure><a href="{{ f.file }}"><img src="{{ f.file }}" alt="{{ f.alt }}" loading="lazy"></a><figcaption>{{ f.caption }}</figcaption></figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if c.verdict_rows %}
+<section class="wrap section">
+  <h2>Machine test log</h2>
+  <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited.</p>
+  <details class="datatable"><summary>Show {{ c.verdict_rows|length }} recorded rows</summary>
+  <div class="tablewrap"><table class="data log">
+    <thead><tr><th>Test</th><th>Outcome</th><th>Value</th><th>Cutoff</th><th>Signal</th><th>Note</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for r in c.verdict_rows %}
+    <tr{% if r.superseded %} class="superseded"{% endif %}>
+      <td><code>{{ r.test }}</code>{% if r.data_kind != 'real' %} <span class="tag">{{ r.data_kind }} data</span>{% endif %}</td>
+      <td>{{ r.outcome }}</td><td>{{ r.value }}</td><td>{{ r.threshold }}</td><td>{{ r.signal_id }}</td>
+      <td>{{ r.reason }}{% if r.superseded %} <em>Superseded: {{ r.superseded }}</em>{% endif %}</td><td>{{ r.date }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div></details>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <h2>Files</h2>
+  <ul class="links">
+    {% for l in c.links|default([]) %}<li><a href="{{ l.url }}">{{ l.label }} {{ icon('ext') }}</a></li>{% endfor %}
+    <li><a href="{{ c.repo_url }}">Case folder on GitHub {{ icon('ext') }}</a></li>
+  </ul>
+</section>
+
+<nav class="wrap pager" aria-label="Other cases">
+  {% if prev %}<a class="prev" href="{{ root }}cases/{{ prev.slug }}/"><span>Previous case</span>{{ prev.name }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a class="next" href="{{ root }}cases/{{ next.slug }}/"><span>Next case</span>{{ next.name }}</a>{% endif %}
+</nav>
+{% endblock %}

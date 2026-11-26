@@ -1,0 +1,177 @@
+# Catalogue of falsification tests. Case files refer to these by key (tests[].test).
+# impostor: the non-planet (or non-real) explanation this test is designed to expose.
+known:
+  name: Already known?
+  question: Has anyone reported this before?
+  impostor: Not new
+  how: Cross-match ExoFOP's TOI and CTOI lists, the NASA Exoplanet Archive, NASA's own detections (TCEs) at every period ratio up to 10, the literature (ADS), SIMBAD and the variable-star index.
+  fail_looks_like: Someone already reported it, or NASA's pipeline already flagged and dismissed it.
+  group: novelty
+pixels:
+  name: Right star?
+  question: Which star in the blurry TESS pixel actually dims?
+  impostor: Background eclipsing binary
+  how: Subtract in-dip images from out-of-dip images, then fit every nearby Gaia star in turn as the only source. A fake dip injected on the target must come back on the target.
+  fail_looks_like: The missing light lines up with a neighbour.
+  group: pixels
+faint_neighbour:
+  name: Faint-neighbour limit
+  question: Could a star too faint to notice be responsible?
+  impostor: Background eclipsing binary
+  how: A star cannot lose more light than it has. The dip's depth sets how faint a culprit could be; every catalogued star brighter than that is tested.
+  fail_looks_like: A bright-enough neighbour fits as well as the target.
+  group: pixels
+density:
+  name: Star density from the dip's shape
+  question: Does the dip fit the star we think it is on?
+  impostor: Wrong host star, grazing binary
+  how: How long a transit lasts, and how fast it starts and ends, fixes the density of the star being crossed. Compare with our own measurement of the star from its brightness and distance.
+  fail_looks_like: The densities disagree, or the path only grazes the star's edge.
+  group: shape
+odd_even:
+  name: Odd against even
+  question: Are alternate dips the same depth?
+  impostor: Eclipsing binary at twice the period
+  how: Two unequal stars eclipse each other alternately, giving deep, shallow, deep, shallow. Stack odd and even dips separately and compare.
+  fail_looks_like: Odd and even dips differ.
+  group: light-curve
+secondary:
+  name: Second eclipse
+  question: Is there a second dip half an orbit later?
+  impostor: Eclipsing binary
+  how: A companion that shines is hidden when it passes behind the star, causing a second, shallower dip. A planet is too dim for TESS to notice.
+  fail_looks_like: A dip at half-phase.
+  group: light-curve
+shape:
+  name: Shape test
+  question: Could a bigger object, grazing or diluted, make the same dip?
+  impostor: Grazing or diluted eclipsing binary, brown dwarf
+  how: Refit the dip forcing larger and larger companions at any grazing angle and with any amount of blended light, and see how much worse the fit gets.
+  fail_looks_like: A star-sized companion fits as well as a planet-sized one.
+  group: shape
+holdout:
+  name: Predict the future
+  question: Does it keep time in data the search never saw?
+  impostor: Statistical fluke, instrument artefact
+  how: Fix the schedule using older data only, then look at newer sectors (or older ones) that played no part in the search.
+  fail_looks_like: Dips missing, late, or a different depth.
+  group: time
+seasons:
+  name: Every season
+  question: Is the signal there in every observing season?
+  impostor: Statistical fluke
+  how: Hide each observing season in turn and predict it from the others.
+  fail_looks_like: The signal lives in one season.
+  group: time
+null_run:
+  name: Upside-down null
+  question: Could noise alone score this high?
+  impostor: Noise, instrument artefact
+  how: Flip every light curve upside down and run the identical search. Dips become bumps the search ignores, so anything it finds is a false alarm by construction. The real detection must beat the strongest of those.
+  fail_looks_like: Flipped data produce an equally strong signal.
+  group: noise
+rotation:
+  name: Not starspots
+  question: Is it the star's own rotation?
+  impostor: Starspots
+  how: Measure the star's rotation period and compare with the signal's period, its double and its half.
+  fail_looks_like: Same period as the rotation.
+  group: light-curve
+old_photos:
+  name: Old photographs
+  question: Is something hiding behind the star?
+  impostor: Background star exactly in line
+  how: Nearby stars drift across the sky. On survey plates from decades ago, the spot the star occupies today was empty or it was not.
+  fail_looks_like: A background star at today's position.
+  group: pixels
+companion:
+  name: Hidden companion
+  question: Is the star really single?
+  impostor: Unseen companion star
+  how: Gaia's quality numbers (RUWE and others) rise when a star wobbles or looks double. Compare with thousands of similar stars, and refit the dip for each possible unseen host.
+  fail_looks_like: High RUWE, a listed binary, or a companion host that fits as well.
+  group: star
+fpp:
+  name: False-positive calculator
+  question: What do the standard statistics say?
+  impostor: All of the above, weighed together
+  how: TRICERATOPS compares the planet explanation with every eclipsing-binary scenario. Reported raw, and again after removing scenarios the pixel tests exclude.
+  fail_looks_like: Above 1.5% the candidate cannot be called statistically validated.
+  group: statistics
+second_vetter:
+  name: Second opinion
+  question: Does an independent, published vetting tool agree?
+  impostor: Our own blind spots
+  how: Run LEO-Vetter (Kunimoto et al. 2025) on all data and on held-out sectors. Never used as the only vetter.
+  fail_looks_like: A false-alarm or false-positive flag.
+  group: statistics
+injection:
+  name: Make it fail on purpose
+  question: Can each test actually fail?
+  impostor: A test that cannot go red
+  how: Feed the tests fakes built to fail (an empty light curve, unequal eclipses, a second eclipse, a V shape, an oversized eclipse, a dip on the wrong star) and confirm each is caught.
+  fail_looks_like: A fake slips through.
+  group: self-check
+second_pipeline:
+  name: Second pipeline
+  question: Does different software see the same dip?
+  impostor: Processing artefact
+  how: Compare the NASA SPOC light curve with MIT's independent QLP light curve of the same star.
+  fail_looks_like: The dip is in one and not the other.
+  group: noise
+asteroid:
+  name: Asteroid check
+  question: Was an asteroid crossing the background?
+  impostor: Asteroid in the background pixels
+  how: Look up every known asteroid near the star at the time of the event (SkyBoT, as seen from TESS).
+  fail_looks_like: A known asteroid within 3 arcminutes.
+  group: noise
+independent:
+  name: Independent evidence
+  question: Does anything outside our own analysis point the same way?
+  impostor: Our own analysis errors
+  how: Gaia's orbit and acceleration solutions, NASA's own centroid measurements, ground-based surveys.
+  fail_looks_like: Nothing supports it, or something contradicts it.
+  group: independent
+luminosity:
+  name: Stars match the eclipses
+  question: Do the star sizes from the eclipse fit agree with the catalogue stars?
+  impostor: Wrong star, wrong distance
+  how: Fit the eclipses with a two-star model, then compare the brightness those stars should have with what Gaia measures.
+  fail_looks_like: Predicted and measured brightness disagree.
+  group: shape
+retime:
+  name: Re-timed from scratch
+  question: Does a fresh, independent timing give the same answer?
+  impostor: A one-off analysis error
+  how: Measure every eclipse time again with a method that follows each eclipse instead of using fixed windows.
+  fail_looks_like: The pattern changes or disappears.
+  group: time
+noise_ceiling:
+  name: Noise ceiling
+  question: How big a wobble can this star's own noise fake?
+  impostor: Starspots and noise
+  how: Copy the star's own eclipse into quiet parts of its own light curve, twelve times, and measure the "wobble". The real one must be at least five times the largest fake.
+  fail_looks_like: The real wobble is within reach of the fakes.
+  group: noise
+wobble_recovery:
+  name: Recover a hidden wobble
+  question: Would the method find and measure a wobble that is really there?
+  impostor: A method that cannot measure what it claims
+  how: Hide the best-fit wobble at full, half and quarter size in fake eclipses and recover it.
+  fail_looks_like: Missed, or the wrong period comes back.
+  group: self-check
+pri_sec:
+  name: Primary against secondary
+  question: Is it a third star or just a turning orbit?
+  impostor: A slowly turning oval orbit
+  how: A third star shifts both kinds of eclipse the same way. A turning oval orbit shifts them in opposite directions.
+  fail_looks_like: The two kinds move oppositely.
+  group: time
+physics:
+  name: Physically possible?
+  question: Does the implied third star make sense?
+  impostor: A model that fits but is impossible
+  how: Compare the third star's implied mass with the system's total brightness, and estimate the direct gravitational effect.
+  fail_looks_like: Impossible masses, meaning the simple model is wrong.
+  group: star

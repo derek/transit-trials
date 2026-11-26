@@ -1,0 +1,67 @@
+schema: 1
+id: TIC 38699429
+name: TIC 38699429.01
+kind: planet-candidate
+verdict: survives
+order: 1
+found: {date: 2026-11-25, run: planet-run-1}
+headline: A possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away.
+summary: |
+  Every 11.72 days this faint red dwarf dims by nearly 3% for about an hour and a half. If a planet
+  causes it, the planet is about three times as wide as Earth and receives about 70% of the sunlight
+  Earth does. It has passed three rounds of attempts to disprove it using public data.
+
+  It is a **planet candidate**, not a planet. Confirming it needs a measurement of its mass or sharp
+  imaging from a large telescope, which this project cannot do.
+status_line: Strong candidate. Not confirmed, not validated, not submitted anywhere.
+facts:
+  - {label: Star, value: "M5 red dwarf, 0.166 Sun radii, 0.137 Sun masses", source: paper/data/stellar.json}
+  - {label: Distance, value: "57.4 parsecs (about 190 light-years)", source: Gaia DR3 parallax}
+  - {label: Brightness, value: "TESS magnitude 15.3", source: TIC v8.2}
+  - {label: Period, value: "11.718161 ± 0.000006 days", source: paper/data/tfit.json}
+  - {label: Dip depth, value: "2.9%", note: "2.2 to 3.0% depending on how neighbouring stars' light is removed", source: paper/data/tfit.json}
+  - {label: Dip length, value: "1.43 hours", source: paper/data/tfit.json}
+  - {label: Size if a planet, value: "3.07 ± 0.14 Earth radii", source: paper/numbers.md}
+  - {label: Sunlight received, value: "0.71 × Earth's", note: "equilibrium temperature about 256 K (−17 °C) before any greenhouse warming", source: paper/numbers.md}
+  - {label: Transits seen, value: "93 of 94 individual transits show a dip", source: falsify/REPORT.md}
+tests:
+  - {test: known, outcome: pass, result: "Not a TOI or CTOI, not in the NASA Exoplanet Archive, no NASA detection (TCE) in any release, no paper in ADS."}
+  - {test: pixels, outcome: pass, result: "The dip sits on the target at about 19σ. A two-star fit that includes the faint neighbour 14 arcseconds away gives it no share of the dip."}
+  - {test: density, outcome: pass, result: "The dip's shape implies a star of 50 (+6/−8) g/cm³; our own measurement of the star gives 42 ± 4."}
+  - {test: odd_even, outcome: pass, result: "Odd and even transits agree within 0.6σ."}
+  - {test: secondary, outcome: pass, result: "No second dip anywhere in the orbit."}
+  - {test: shape, outcome: pass, result: "Flat-bottomed. Star-sized companions are excluded at 4.7 to 5.9σ even when blended light is allowed; grazing twins at 5.4 to 6.7σ."}
+  - {test: holdout, outcome: pass, result: "Timing fixed on 2018-2023 data; dips arrive on schedule in 2024-2026 data the search never used (2.46 ± 0.13%)."}
+  - {test: seasons, outcome: pass, result: "Each observing season, hidden in turn, is predicted by the others (12.7σ, 20.7σ, 15.8σ)."}
+  - {test: null_run, outcome: pass, result: "150 wrong schedules give scatter of 0.10% against the real 2.98% (29σ). The rebuilt search null puts the detection far above noise."}
+  - {test: rotation, outcome: pass, result: "No starspot rotation at this period."}
+  - {test: old_photos, outcome: pass, result: "The star moves 0.16 arcseconds a year. Photographic plates from 1983 and 1997 show nothing at the spot it occupies today."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter passes it on all data and on held-out sectors."}
+  - {test: injection, outcome: pass, result: "Injected fakes (empty data, unequal eclipses, a second eclipse, a V shape, an oversized eclipse) were each caught by at least one test."}
+  - {test: companion, outcome: caveat, result: "Gaia sees a single, steady star (RUWE 1.09). But the star is 0.34 magnitudes brighter than typical for its colour, so a faint companion closer than about 1 arcsecond is possible. Hosts below 0.09 Sun masses are excluded."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS leaves about 7.5% after removing scenarios the pixels rule out (raw 17 to 19%). Validation needs under 1.5%, so this stays a candidate."}
+caveats:
+  - "Not validated: the standard false-positive calculator leaves about 7.5%, mostly \"a planet around an unseen companion star\". That would still be planet-sized (under about 5 Earth radii)."
+  - "A companion star closer than about 1 arcsecond cannot be ruled out without high-resolution imaging."
+  - "The depth depends on how blended light is removed (2.2 to 3.0%), so the radius is about 2.7 to 3.1 Earth radii."
+  - "Four supporting checks in the paper draft are quoted from earlier runs and not yet re-derived from raw output."
+next_steps:
+  - "Gaia DR4 check on 2 December 2026."
+  - "A ground-based transit observation (a 3% dip lasting 1.4 hours is within reach of a 0.6 to 1 m telescope) or high-resolution imaging."
+  - "Radial velocities in the near-infrared to measure a mass. Only that turns a candidate into a planet."
+  - "Reporting is blocked for now: ExoFOP accepts community candidates only after a refereed paper."
+figures:
+  - {src: paper/figures/fig1.png, caption: "Figure 1 of the paper draft.", alt: "Multi-panel figure from the paper draft showing the folded transit and model."}
+  - {src: falsify/figures/falsify_summary.png, caption: "Summary of the independent falsification pass.", alt: "Summary panels of the falsification tests."}
+  - {src: figures/38699429_archival.png, caption: "Archival sky photographs: the star's present position was empty in 1983.", alt: "Old survey plates with the star's past and present positions marked."}
+links:
+  - {label: Full report, href: REPORT.md}
+  - {label: Independent falsification pass, href: falsify/REPORT.md}
+  - {label: Paper draft (PDF), href: paper/TIC38699429_paper.pdf}
+  - {label: Where every number comes from, href: paper/numbers.md}
+related:
+  - {name: TIC 353875121, verdict: convicted, text: "32.3-day signal from the same search. The dip sits on a star 25.5 arcseconds away: a background eclipsing binary."}
+  - {name: TIC 229479346, verdict: convicted, text: "4.92-day signal. The dip sits on a fainter star 32.7 arcseconds away."}
+  - {name: TIC 167723381, verdict: convicted, text: "2.09-day signal. The dip sits on a star 49 arcseconds away."}
+  - {name: TIC 167088080, verdict: lead, text: "0.98-day, 930 ppm signal, possibly Earth-sized. Kept as a weak lead: the pixel test only weakly favours the target."}
+  - {name: TIC 289623211, verdict: lead, text: "2.30-day, 450 ppm signal. Kept as a weak lead; the most likely of the three to be a statistical fluke."}
