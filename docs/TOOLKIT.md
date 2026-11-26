@@ -13,7 +13,7 @@ search, and every result can be compared with every other.
 | 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent) and all data together (coherent, new). Up to 6 peaks per score, then the strongest signal is masked and the search repeated | ~5-10 s per star |
 | 2b. Search, single dips | `single` | 2-15 h boxes slid over each sector, score = depth / measured scatter (SES) | < 1 s per star |
 | 3. Cheap gates | `vet` + `tools/gates.py` (periodic), `sgates` (single) | Already known? (TOI/CTOI/TCE at every period ratio up to 10), odd/even, secondary, seasons, size, duration, asteroid (SkyBoT), common-mode, data quality... | seconds |
-| 4. Deep tests | `pixels`, `star`, `fit`, `vetters` | Which star dims (difference images, faint-neighbour limit); the star's own size from Gaia + 2MASS; transit fit with free density; shape test; LEO-Vetter; TRICERATOPS | minutes, survivors only |
+| 4. Deep tests | `pixels`, `aperture`, `star`, `fit`, `vetters` | Which star dims (difference images, faint-neighbour limit); whether the missing light sits on the target or a pixel away (aperture-size test); the star's own size from Gaia + 2MASS; transit fit with free density; shape test; LEO-Vetter; TRICERATOPS | minutes, survivors only |
 | 5. Verdicts | `record` | One row per star and test in the shared verdicts table, with code version and AI model | |
 | 6. Report | `report` | A case folder: REPORT.md in plain language, results.json with every number | |
 

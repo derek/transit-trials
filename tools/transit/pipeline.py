@@ -158,7 +158,7 @@ def _sectors_for(L, tb):
 
 def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
     """All expensive tests for a periodic signal (V = vet record). Returns (checks, details)."""
-    from . import star as _star, fit as _fit, pixels as _pix, vetters as _vt
+    from . import star as _star, fit as _fit, pixels as _pix, vetters as _vt, aperture as _ap
     from .outcome import Check, UNMEASURED, INFO
     L = L if L is not None else data.load(tic)
     st = st if st is not None else data.star(tic)
@@ -186,6 +186,10 @@ def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
     det['pixels'] = pd_
     lap('pixels')
     checks += [host, cen]
+    if 'aperture' in cal_deep:                  # deep_tests_v3 on: our own photometry in a small and a large circle
+        ap, nbr, det['aperture'] = _ap.run(tic, dict(kind='periodic', P=P, t0=t0, dur=dur), depth, st, cal_deep)
+        checks += [ap, nbr]
+        lap('aperture')
     if pd_:
         notex = [x for x in pd_.get('inside_limit', []) if not x['excluded']]
         checks.append(Check('pixel.faint_neighbour', INFO, len(notex), '0',
@@ -205,7 +209,7 @@ def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
 
 def deep_single(tic, m, ev, cal_deep, L=None, st=None):
     """Expensive tests for a single dip: pixels and the star. Density/LEO need >= 2 transits."""
-    from . import star as _star, pixels as _pix
+    from . import star as _star, pixels as _pix, aperture as _ap
     from .outcome import Check, INFO
     st = st if st is not None else data.star(tic)
     t0_ = time.time()
@@ -218,7 +222,11 @@ def deep_single(tic, m, ev, cal_deep, L=None, st=None):
         checks.append(Check('pixel.faint_neighbour', INFO, len(notex), '0',
                             f"{len(pd_.get('inside_limit', []))} catalogued stars within dmag {pd_['dmag_max']:.1f}; "
                             f"{len(notex)} not excluded by the pixels", extra=dict(not_excluded=notex[:10])))
-    return checks, dict(star=sm, pixels=pd_, seconds=dict(pixels=round(time.time() - t0_, 1)))
+    det = dict(star=sm, pixels=pd_, seconds=dict(pixels=round(time.time() - t0_, 1)))
+    if 'aperture' in cal_deep:
+        ap, nbr, det['aperture'] = _ap.run(tic, dict(kind='single', tc=m['tc'], dur=ev[1] / 24), depth, st, cal_deep)
+        checks += [ap, nbr]
+    return checks, det
 
 
 def overall(checks, cal_deep):
