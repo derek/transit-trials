@@ -19,6 +19,16 @@
       <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
       {% for key, k in site.kinds.items() %}{% if cases|selectattr('kind', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ k.plural }}</button>{% endif %}{% endfor %}
     </div>
+    <div class="chips" data-filter="origin">
+      <span class="chiplabel" id="fl-o">Origin</span>
+      <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
+      {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ o.label }}</button>{% endif %}{% endfor %}
+    </div>
+    <div class="chips" data-filter="publication">
+      <span class="chiplabel" id="fl-p">Sent out</span>
+      <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
+      {% for key, p in site.publication.items() %}{% if pubstates[key] %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ p.label }}</button>{% endif %}{% endfor %}
+    </div>
   </div>
   <p class="small" id="casecount" aria-live="polite">Showing all {{ cases|length }} cases.</p>
   <ul class="cards" id="caselist">
@@ -31,6 +41,12 @@
     {% for key, v in site.verdicts.items() %}
     <div><dt><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></dt><dd>{{ v.text }}</dd></div>
     {% endfor %}
+  </dl>
+  <h2>Origin and publication</h2>
+  <p>Status says what our tests found. Two more labels say who first reported a signal and how far it has gone outside this project. They are kept apart on purpose: a claim can be published elsewhere and still be ruled out here.</p>
+  <dl class="deflist">
+    {% for key, v in site.origins.items() %}<div><dt>{{ v.label }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}
+    {% for key, v in site.publication.items() %}<div><dt>{{ v.label }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}
   </dl>
 </section>
 {% endblock %}

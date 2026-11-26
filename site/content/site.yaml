@@ -13,6 +13,15 @@ verdicts:
   survives: {label: Survives, icon: check, text: "Passed every test we could run. Still a candidate, not a confirmed discovery."}
   lead: {label: Lead only, icon: dash, text: "Something real is there, but the evidence does not support a firm claim."}
   convicted: {label: Ruled out, icon: cross, text: "A test showed it is something else. Kept as teaching material."}
+origins:
+  own: {label: Found here, icon: dot, text: "First noticed by one of this project's own searches."}
+  toi: {label: NASA candidate, icon: ext, text: "Already on NASA's list of TESS candidates (a TOI). We did not find it; we tested it."}
+  external: {label: Reported by others, icon: ext, text: "Claimed in someone else's paper, preprint or catalogue. We test the claim and link to the source."}
+publication:
+  none: {label: Not submitted, icon: dot, text: "Nothing has been sent anywhere outside this project."}
+  drafted: {label: Paper drafted, icon: tilde, text: "A write-up exists in the repository. It has not been sent to a journal or archive."}
+  submitted: {label: Submitted, icon: ext, text: "Sent to a journal, archive or catalogue, and waiting for a decision."}
+  published: {label: Published, icon: check, text: "Accepted and public, with a link."}
 outcomes:
   pass: {label: Passed, icon: check}
   fail: {label: Failed, icon: cross}

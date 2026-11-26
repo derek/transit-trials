@@ -102,6 +102,16 @@ def test_never_calls_a_candidate_a_planet(built):
     assert 'confirmed planets. Candidates only' in read('index.html')
 
 
+def test_origin_and_publication_are_shown(built):
+    toi = read('cases', 'tic-279475441', 'index.html')
+    assert 'Origin: NASA candidate' in toi and 'exofop.ipac.caltech.edu' in toi and 'What the source says' in toi
+    own = read('cases', 'tic-278139343', 'index.html')
+    assert 'Origin: Found here' in own and 'Publication: Not submitted' in own
+    assert 'Publication: Paper drafted' in read('cases', 'tic-38699429', 'index.html')
+    cards = read('cases', 'index.html')
+    assert 'data-origin="toi"' in cards and 'data-publication="drafted"' in cards
+
+
 def test_images_have_alt_text(built):
     for path in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True):
         for img in re.findall(r'<img\b[^>]*>', open(path, encoding='utf-8').read()):
@@ -136,6 +146,29 @@ def breakers():
         for t in c['tests']:
             t['outcome'] = 'pass'
 
+    def bad_origin(c):
+        c['origin'] = 'rumour'
+
+    def outside_origin_without_source(c):
+        c['origin'] = 'external'
+
+    def source_without_link(c):
+        c['origin'] = 'external'
+        c['sources'] = [{'label': 'A preprint', 'fetched': '2026-11-26', 'claim': 'x'}]
+
+    def source_without_claim(c):
+        c['origin'] = 'toi'
+        c['sources'] = [{'label': 'ExoFOP', 'url': 'https://example.org/x', 'fetched': '2026-11-26'}]
+
+    def bad_publication(c):
+        c['publication'] = {'state': 'famous'}
+
+    def submitted_without_go_ahead(c):
+        c['publication'] = {'state': 'submitted', 'where': 'A journal', 'date': '2026-12-01'}
+
+    def published_without_link(c):
+        c['publication'] = {'state': 'published', 'where': 'A journal', 'date': '2026-12-01', 'go_ahead': '2026-11-30'}
+
     def b_name(c):
         c['headline'] = 'TIC 278139343 b is a planet'
 
@@ -150,6 +183,8 @@ def breakers():
 
     return [drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
+            bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
+            bad_publication, submitted_without_go_ahead, published_without_link,
             lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
 
 

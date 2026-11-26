@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% from "macros.html" import verdict_badge, outcome_badge, figure %}
+{% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure %}
 {% block title %}{% set c = case %}{{ c.name }}: {{ c.kind_label|lower }} · Transit Trial{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
 {% set c = case %}
 <section class="wrap pagehead casehead">
   <p class="crumbs"><a href="{{ root }}cases/">Cases</a> / {{ c.id }}</p>
-  <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}</div>
+  <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
   <h1>{{ c.name }}</h1>
   {% if c.aka is defined %}<p class="aka">Also known as {{ c.aka }}</p>{% endif %}
   <p class="lede">{{ c.headline }}</p>
@@ -28,6 +28,25 @@
       {% endfor %}
     </dl>
   </div>
+</section>
+
+<section class="wrap section" id="origin">
+  <h2>Where it came from, and where it has gone</h2>
+  <dl class="deflist">
+    <div><dt>Origin: {{ c.origin_info.label }}</dt><dd>{{ c.origin_info.text }}
+      {% if c.sources %}
+      <ul class="sources">
+        {% for s in c.sources %}
+        <li><a href="{{ s.url }}" rel="noopener">{{ s.label }} {{ icon('ext') }}</a><span class="claim">What the source says: {{ s.claim }}</span><span class="src">Fetched {{ s.fetched }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}</dd></div>
+    <div><dt>Publication: {{ c.publication_info.label }}</dt><dd>{{ c.publication_info.text }}
+      {% set p = c.publication %}
+      {% if p.where is defined %} {{ p.where }}{% if p.date is defined %}, {{ p.date }}{% endif %}.{% endif %}
+      {% if p.note is defined %} {{ p.note }}{% endif %}
+      {% if p.url is defined %} <a href="{{ p.url }}" rel="noopener">Read it {{ icon('ext') }}</a>{% elif p.href_url is defined %} <a href="{{ p.href_url }}">See the draft {{ icon('ext') }}</a>{% endif %}</dd></div>
+  </dl>
 </section>
 
 {% if c.charts %}

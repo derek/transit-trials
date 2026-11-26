@@ -33,6 +33,13 @@ schema: 1
 id: TIC 12345678            # must match the folder name
 name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
 aka: HD 12345               # optional
+origin: own                 # optional: own (default) | toi (a NASA candidate) | external (someone else's claim)
+sources:                    # required unless origin is own: where the claim comes from
+  - {label: "Author 2026, preprint", url: "https://...", fetched: 2026-12-01, claim: "What the source itself says, in one sentence."}
+publication: {state: none}  # optional: none (default) | drafted | submitted | published
+                            # drafted: add href (path to the draft) and a note
+                            # submitted: needs where, date and go_ahead (the date Derek approved sending it)
+                            # published: also needs url
 kind: planet-candidate      # planet-candidate | single-transit | impostor | eclipsing-binary | triple-star
 verdict: survives           # survives | lead | convicted
 order: 10                   # optional sort position

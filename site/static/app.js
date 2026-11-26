@@ -65,7 +65,7 @@
   // case filters
   var list = document.getElementById('caselist');
   if (list) {
-    var state = { verdict: '', kind: '' };
+    var state = {};
     var count = document.getElementById('casecount');
     document.querySelectorAll('.chips[data-filter]').forEach(function (group) {
       group.addEventListener('click', function (ev) {
@@ -75,7 +75,7 @@
         group.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
         var n = 0, cards = list.querySelectorAll('.casecard');
         cards.forEach(function (c) {
-          var ok = (!state.verdict || c.dataset.verdict === state.verdict) && (!state.kind || c.dataset.kind === state.kind);
+          var ok = Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
           c.hidden = !ok;
           if (ok) n++;
         });
