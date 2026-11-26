@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Searches{% endblock %}
+{% block desc %}Every search this project has run: what was searched, what it found and what it could have missed.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Searches</h1>
+  <p class="lede">Every search this project has run, newest first: what was searched, what came out, and how much it could have missed. Most searches find nothing new, and those are listed too.</p>
+</section>
+
+<section class="wrap section">
+  <h2>At a glance</h2>
+  <div class="tablewrap glance"><table class="data">
+    <thead><tr><th>Search</th><th>Date</th><th>Looked at</th><th>What came out</th><th>Cases</th></tr></thead>
+    <tbody>{% for r in runs_new %}<tr><th scope="row"><a href="#run-{{ r.id }}">{{ r.name }}</a></th><td class="nowrap">{{ r.date }}</td><td>{{ r.funnel[0].n|thousands }}<span class="note">{{ r.funnel[0].label }}</span></td><td>{{ r.result }}</td><td>{{ r.cases|length or 'None' }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section class="wrap section">
+  <h2>Each search in detail</h2>
+  <p>Each bar shows how many stars or signals were left at each stage. The scale is logarithmic, so that a step from thousands to a handful stays visible.</p>
+  <div class="runs">
+    {% for r in runs_new %}
+    <article class="card run" id="run-{{ r.id }}">
+      <p class="small">{{ r.date }}</p>
+      <h3>{{ r.name }}</h3>
+      <p>{{ r.sample }}</p>
+      {{ r.funnel_svg }}
+      {% for s in r.funnel %}{% if s.note is defined %}<p class="small">"{{ s.label }}": {{ s.note }}.</p>{% endif %}{% endfor %}
+      <p><strong>Result:</strong> {{ r.result }}.</p>
+      <p class="small"><strong>What it could have missed:</strong> {{ r.completeness }}</p>
+      {% if r.cases %}<p class="small"><strong>Cases:</strong> {% for c in r.cases %}<a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      <p class="small"><strong>Full report and files:</strong> {% for f in r.all_folders %}<a href="{{ site.repo }}/{{ f.kind }}/main/{{ f.path }}">{{ f.path }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -400,6 +400,8 @@ def build():
         by_run.setdefault(c['found']['run'], []).append(c)
     for r in runs:
         r['cases'] = by_run.get(r['id'], [])
+        r['all_folders'] = [{'path': f.rstrip('/'), 'kind': 'tree' if os.path.isdir(os.path.join(ROOT, f)) else 'blob'}
+                            for f in dict.fromkeys([r['source']] + r.get('folders', []))]
         r['funnel_svg'] = Markup(chartlib.funnel(r['funnel'], 'f-' + r['id']))
     run_ids = {r['id'] for r in runs}
     for c in cases:
@@ -441,6 +443,7 @@ def build():
         ('index.html', 'index.html', {}),
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
+        ('searches/index.html', 'searches.html', {'runs_new': sorted(runs, key=lambda r: str(r['date']), reverse=True)}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),

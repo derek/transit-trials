@@ -44,21 +44,8 @@
 
 <section class="wrap section">
   <h2>The searches so far</h2>
-  <p>Each bar shows how many stars or signals were left at each stage. The scale is logarithmic, so that a step from thousands to a handful stays visible.</p>
-  <div class="runs">
-    {% for r in runs %}
-    <article class="card run" id="run-{{ r.id }}">
-      <p class="small">{{ r.date }}</p>
-      <h3>{{ r.name }}</h3>
-      <p>{{ r.sample }}</p>
-      {{ r.funnel_svg }}
-      {% for s in r.funnel %}{% if s.note is defined %}<p class="small">"{{ s.label }}": {{ s.note }}.</p>{% endif %}{% endfor %}
-      <p><strong>Result:</strong> {{ r.result }}.</p>
-      <p class="small"><strong>How complete:</strong> {{ r.completeness }}</p>
-      {% if r.cases %}<p class="small">Cases: {% for c in r.cases %}<a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
-    </article>
-    {% endfor %}
-  </div>
+  <p>{{ runs|length }} searches have run through this process, covering {{ stats.stars|thousands }} stars. Each one has a plain summary of what it looked at, what it found and what it could have missed.</p>
+  <p><a class="btn" href="{{ root }}searches/">See every search</a></p>
 </section>
 
 <section class="wrap section">
