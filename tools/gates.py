@@ -145,6 +145,9 @@ def evaluate(V, star, tce_periods, known_periods, cal, disabled=()):
             if 'cut_by' in g:                     # v4: one cutoff per search mode, each from its own null
                 key = V.get(g['cut_by']['key'])
                 cut = g['cut_by']['cuts'].get(key) if isinstance(key, str) else None
+            if 'cut_per_transit' in g:            # v5: allow k/N for N transits (exactly 3 equal dips = 0.33 each)
+                n = _num(V.get('ntr'))
+                cut = max(cut, g['cut_per_transit'] / n) if (_ok(n) and n > 0) else None
             if not _ok(x) or cut is None:
                 out.append((gid, 'unmeasured', x, f"{g['op']} {cut}"))
             else:

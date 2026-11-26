@@ -17,7 +17,7 @@ search, and every result can be compared with every other.
 | 5. Verdicts | `record` | One row per star and test in the shared verdicts table, with code version and AI model | |
 | 6. Report | `report` | A case folder: REPORT.md in plain language, results.json with every number | |
 
-`pipeline` strings them together; `inject` plants fake transits to measure what the chain recovers.
+`pipeline` strings them together (`triage_star` marks `dup_of` on a signal that re-uses a stronger signal's dips, e.g. 3 of a planet's transits refolded at an unrelated period: it is judged with that signal, never as a new candidate); `inject` plants fake transits to measure what the chain recovers.
 
 ## Cutoffs
 
@@ -25,7 +25,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 
 | File | Used for |
 | --- | --- |
-| `periodic_gates_v4.yaml` | repeating-dip gates; search cutoff per score type from the upside-down null |
+| `periodic_gates_v5.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single); search cutoff per score type from the upside-down null |
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
 | `deep_tests_v2.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out |
 
@@ -45,7 +45,7 @@ To change one, add a new version and register it (`python3 tools/frozen.py --add
 
 ```bash
 cd tools
-python3 -m transit.pipeline search --tics my_sample.csv --out run/ --mask-above semi=S,coherent=C   # S, C from periodic_gates_v4
+python3 -m transit.pipeline search --tics my_sample.csv --out run/ --mask-above semi=S,coherent=C   # S, C from periodic_gates_v5
 python3 -m transit.pipeline search --tics my_sample.csv --out run/ --invert                        # the null, same code
 ```
 then vet and gate the peaks (`pipeline.triage_star`), run the deep tests on survivors

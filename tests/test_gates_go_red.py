@@ -31,7 +31,7 @@ BREAK = {   # gate id -> (vet changes, tce periods, known periods)
     'G3_size': (dict(depth=0.05, odd=0.05, even=0.05), [], []),
     'G4_dur': (dict(dur_h=6.), [], []),
 }
-CALS = [gates.load('periodic_gates', v) for v in (1, 2, 3, 4)]
+CALS = [gates.load('periodic_gates', v) for v in (1, 2, 3, 4, 5)]
 
 
 def run(cal, gid, disabled=()):
@@ -40,12 +40,12 @@ def run(cal, gid, disabled=()):
     return gates.evaluate(V, STAR, tce, known, cal, disabled)
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
 def test_clean_signal_passes(cal):
     assert gates.evaluate(GOOD, STAR, [], [], cal).passed
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
 def test_every_gate_goes_red(cal):
     for g in cal['gates']:
         r = run(cal, g['id'])
@@ -56,7 +56,7 @@ EMPTY = [('season_snr', []), ('season_snr', [9.]), ('oot_chi2', math.nan), ('snr
          ('rotP', None), ('P', None), ('depth', 'n/a'), ('sde', None), ('depth_med_over_mean', None), ('dip_bump_ratio', None)]
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
 @pytest.mark.parametrize('key,val', EMPTY)
 def test_missing_input_never_passes(cal, key, val):
     if not any(g.get('field') == key for g in cal['gates']) and key not in ('season_snr', 'rotP', 'P', 'dur_h', 'depth', 'snr', 'oot_chi2'):
@@ -65,7 +65,7 @@ def test_missing_input_never_passes(cal, key, val):
     assert not gates.evaluate(V, STAR, [], [], cal).passed
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
 def test_missing_star_or_catalogue_never_passes(cal):
     assert not gates.evaluate(GOOD, dict(rad=math.nan, mass=math.nan), [], [], cal).passed
     assert not gates.evaluate(GOOD, STAR, None, [], cal).passed      # TCE list unavailable = unmeasured
@@ -76,7 +76,7 @@ def test_missing_star_or_catalogue_never_passes(cal):
 REDUNDANT = {'G1_depth': 'a negative depth also leaves the planet size unmeasurable, so G3 stops it'}
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
 def test_mutation_canaries(cal):
     for g in cal['gates']:
         if g['id'] in REDUNDANT:
@@ -94,3 +94,28 @@ def test_v4_cutoff_follows_search_mode():
     for bad in (None, 'other'):
         V['search_mode'] = bad                                                      # unknown mode: no cutoff
         assert gates.evaluate(V, STAR, [], [], cal).first() == ('G0_stat', 'unmeasured')
+
+
+def _single(cal, frac, ntr):
+    V = dict(GOOD, max_ev_frac=frac, ntr=ntr)
+    return dict((g, o) for g, o, _, _ in gates.evaluate(V, STAR, [], [], cal).outcomes)['G1_single']
+
+
+def test_v5_three_equal_transits_pass_g1_single():
+    """The 3-transit bug: three equal dips carry 1/3 each. v4 rejected them all; v5 must not."""
+    v4, v5 = gates.load('periodic_gates', 4), gates.load('periodic_gates', 5)
+    assert _single(v4, 0.34, 3) == 'fail'          # the bug, kept on record
+    assert _single(v5, 0.34, 3) == 'pass'
+    assert _single(v5, 0.27, 4) == 'pass'
+
+
+def test_v5_g1_single_still_goes_red():
+    v5 = gates.load('periodic_gates', 5)
+    assert _single(v5, 0.9, 3) == 'fail'           # one glitch dominating three "transits"
+    assert _single(v5, 0.45, 4) == 'fail'          # > 1.5/4 = 0.375
+    assert _single(v5, 0.31, 40) == 'fail'         # many transits: the old 0.3 still applies
+
+
+@pytest.mark.parametrize('ntr', [None, float('nan'), 0])
+def test_v5_g1_single_without_transit_count_is_unmeasured(ntr):
+    assert _single(gates.load('periodic_gates', 5), 0.1, ntr) == 'unmeasured'

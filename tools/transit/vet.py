@@ -2,6 +2,7 @@
 
 Ported from run 1-3's vet.py, plus the fields periodic_gates_v2/v3 use:
 - oe_sig_scatter: odd vs even depth, with errors from the scatter of the individual transit depths
+  (with only 2-3 transits, from the per-transit white-noise errors instead: stricter, never looser)
   (white-noise errors made odd/even fail on real planets around active stars);
 - depth_med_over_mean: median / mean single-transit depth (a "signal" built from a few glitches
   gives 0.1-0.46, real planets give similar dips);
@@ -90,6 +91,12 @@ def stats(t, f, sd, P, t0, D):
     if len(odd) >= 2 and len(even) >= 2:
         s_all = np.std(d_i - np.where(e_i % 2 == 1, np.mean(odd), np.mean(even)), ddof=2)
         err = s_all * np.sqrt(1 / len(odd) + 1 / len(even))
+        out['oe_sig_scatter'] = float(abs(np.mean(odd) - np.mean(even)) / err) if err > 0 else np.nan
+    elif len(odd) >= 1 and len(even) >= 1:
+        # 2-3 transits: no scatter to measure within a group, so fall back to the per-transit white-noise
+        # errors. Stricter than the scatter errors (more likely to fail), never looser.
+        ee = np.array([v[3] for v in evs]); eo, eev = ee[e_i % 2 == 1], ee[e_i % 2 == 0]
+        err = np.sqrt(np.sum(eo ** 2) / len(eo) ** 2 + np.sum(eev ** 2) / len(eev) ** 2)
         out['oe_sig_scatter'] = float(abs(np.mean(odd) - np.mean(even)) / err) if err > 0 else np.nan
     else:
         out['oe_sig_scatter'] = np.nan
