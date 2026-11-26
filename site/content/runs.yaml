@@ -223,3 +223,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 33, secondary eclipse 4, odd/even 3, one event 2, uneven depths 1"}
   completeness: "120 fake planets planted: 74% found, 30% passed the gates. The flatness check rejects most strong short-period fakes (49 of 50 found, 6 passed); small planets beyond 10 days not found (0 of 19). TOI-214.01 found, TOI-214.02 missed."
   source: searches/gdwarf-south-cvz-s2-2026-11-26/data/injections.json
+- id: mdwarf-north-cvz-faint
+  name: Faint red dwarfs, northern continuous-viewing zone
+  date: 2026-11-26
+  kind: planets
+  sample: 140 red (M) dwarfs within 10° of the north ecliptic pole (T mag < 13) that no earlier run had searched; 92 have TESS light curves
+  result: Clean negative. No new signal passed the gates; most strong signals were the stars' own spin
+  funnel:
+    - {label: Stars searched, n: 92, note: "48 more have no TESS-SPOC light curve yet"}
+    - {label: Signals that stood out, n: 56}
+    - {label: Not already known, n: 31}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 15, odd/even 7, secondary eclipse 5, one event 3, weak seasons 1"}
+  completeness: "No fake planets planted this run. The one known candidate in the sample (TOI-5711.01, 16.3 d) was found."
+  source: searches/mdwarf-north-cvz-2026-11-26/data/numbers.json
