@@ -1,4 +1,4 @@
-"""Is this signal already known? TOI, CTOI and NASA SPOC TCE cross-match.
+"""Is this signal already known? TOI, CTOI, NASA SPOC TCE and extra-catalogue cross-match.
 
 Periodic signals: match at every period ratio n/m with n, m <= 10 (tools/gates.period_match), because
 the search often locks on to 2-5x or 1/2-1/5 of the true period. Single dips: is the star a TOI/CTOI
@@ -6,6 +6,14 @@ host, and does any SPOC TCE of the star predict a transit within 0.3 d of the di
 
 An unavailable list gives None (-> the gate is unmeasured), never an empty list (which would pass).
 Every answer carries the lists' fetched_utc so a novelty claim can quote it.
+
+Extra catalogues (EXTRA_LISTS) are published candidate lists that are not (yet) on ExoFOP, such as the
+T16 Planet Hunt (Roth et al. 2026, ApJS 284, 19: 11,143 periodic + 411 single-dip candidates, of which
+only 19 were CTOIs on 2026-11-26). Each entry is (name, loader). A loader takes no arguments and returns
+a DataFrame with columns tic (int), period (float days, NaN for a single dip), t0 (float BTJD or NaN) and
+label (str), with attrs['fetched_utc']; it raises if the list can't be had. Their periods join
+known_periods, their labels join names, and a listed star counts as a known host. If any loader fails,
+known_periods and host are None (unmeasured), never [].
 """
 import datetime, os
 import numpy as np
@@ -13,6 +21,56 @@ import numpy as np
 from . import data as _data
 
 _CACHE = {}
+
+T16_FILES = {      # Harvard Dataverse doi:10.7910/DVN/CWEUGW, file ids of the two candidate tables
+    'periodic': 13605255,     # candidate_table.tab (TICID, P_med, Tc_med in BTJD, ...)
+    'single': 13605256,       # singleTransit_candidate_table.tab (TICID, Tc in BTJD, ...)
+}
+T16_URL = 'https://dataverse.harvard.edu/api/access/datafile/%d'
+T16_MAX_AGE_DAYS = 365       # a published, fixed catalogue: refresh yearly in case of an erratum
+
+
+def _t16_raw(kind):
+    """One T16 table as a DataFrame, cached in the shared cache under lists/t16_roth2026/."""
+    import io
+    import pandas as pd
+    lc = _data.lc
+    d = lc._p('lists', 't16_roth2026')
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, kind + '.tsv')
+    if not (os.path.exists(path) and lc._age_days(path) <= T16_MAX_AGE_DAYS):
+        try:
+            b = lc._http(T16_URL % T16_FILES[kind], allow_404=False)
+            df = pd.read_csv(io.BytesIO(b), sep='\t')
+            if 'TICID' not in df.columns or len(df) < 100:
+                raise ValueError('T16 %s table looks wrong (%d rows, columns %s)' % (kind, len(df), list(df.columns)[:5]))
+            lc._atomic_write(path, b)
+        except Exception:
+            if not os.path.exists(path):
+                raise
+            print('known: T16 %s download failed; using cached copy' % kind)
+    df = pd.read_csv(path, sep='\t')
+    df.attrs['fetched_utc'] = _mtime_utc(path)
+    return df
+
+
+def load_t16():
+    """T16 Planet Hunt candidates in the EXTRA_LISTS shape."""
+    import pandas as pd
+    a, b = _t16_raw('periodic'), _t16_raw('single')
+    pa = pd.to_numeric(a['P_med'], errors='coerce')
+    per = pd.DataFrame({'tic': a['TICID'].astype(int), 'period': pa,
+                        't0': pd.to_numeric(a['Tc_med'], errors='coerce'),
+                        'label': ['T16 Roth+2026 P=%.5g' % x for x in pa]})
+    sgl = pd.DataFrame({'tic': b['TICID'].astype(int), 'period': np.nan,
+                        't0': pd.to_numeric(b['Tc'], errors='coerce'),
+                        'label': ['T16 Roth+2026 single dip t=%.2f' % x for x in pd.to_numeric(b['Tc'], errors='coerce')]})
+    out = pd.concat([per, sgl], ignore_index=True)
+    out.attrs['fetched_utc'] = min(a.attrs['fetched_utc'], b.attrs['fetched_utc'])
+    return out
+
+
+EXTRA_LISTS = [('t16', load_t16)]
 
 
 def _mtime_utc(path):
@@ -40,10 +98,25 @@ def lists():
     return _CACHE['lists']
 
 
+def extra_lists():
+    """{name: DataFrame or None} for EXTRA_LISTS, loaded once per process. A failed loader gives None."""
+    if 'extra' in _CACHE:
+        return _CACHE['extra']
+    extra = {}
+    for name, loader in EXTRA_LISTS:
+        try:
+            extra[name] = loader()
+        except Exception as ex:
+            print('known: extra list %s unavailable (%s)' % (name, str(ex)[:120]))
+            extra[name] = None
+    _CACHE['extra'] = extra
+    return extra
+
+
 def fetched():
     toi, ctoi, tce = lists()
-    return {k: (v.attrs.get('fetched_utc', '') if v is not None else 'UNAVAILABLE')
-            for k, v in (('toi', toi), ('ctoi', ctoi), ('tce', tce))}
+    pairs = [('toi', toi), ('ctoi', ctoi), ('tce', tce)] + list(extra_lists().items())
+    return {k: (v.attrs.get('fetched_utc', '') if v is not None else 'UNAVAILABLE') for k, v in pairs}
 
 
 def for_star(tic):
@@ -59,6 +132,14 @@ def for_star(tic):
         out['known_periods'] = P
         out['host'] = bool(len(a) or len(b))
         out['names'] = [f'TOI {x}' for x in a['TOI']] + [f'CTOI {x}' for x in b['CTOI']]
+        for name, df in extra_lists().items():
+            if df is None:                  # fail closed: one missing list makes the answer unmeasured
+                out.update(known_periods=None, host=None, names=None)
+                break
+            e = df[df['tic'] == tic]
+            out['known_periods'] += [float(x) for x in e['period'] if x == x]
+            out['host'] = out['host'] or bool(len(e))
+            out['names'] += list(e['label'])
     if tce is None:
         out.update(tce_periods=None, tce_epochs=None)
     else:

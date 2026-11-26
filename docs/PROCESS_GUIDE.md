@@ -78,6 +78,8 @@ Every run writes one row per star and test to the shared verdicts table: the val
 
 ## Step 3. Choose a sample and search
 
+**Prefer candidates an amateur could follow up.** A batch can be limited to stars at TESS mag 12.5 or brighter (`transit.followup.stars`), and every survivor gets an expected ground S/N from ExoClock's small-telescope model (`transit.followup.signal`: 3,000 ppm or deeper, 6 h or shorter, S/N 6 with a 12-inch telescope). A ground telescope's 2-3" view shows whether the dip is on the target, which TESS's 21" pixels can't. It still can't weigh the object. (T16 study, 26 Nov.)
+
 **Keep samples disjoint** so results add up: run 1 (M dwarfs, 20+ sectors), run 2 (M dwarfs, 10-19 sectors), run 3 (K dwarfs, Teff 3900-5200 K), single transits (Sun-like, Teff 5200-6500 K).
 
 **Use the shared toolkit.** From run 4 on, every search calls [`tools/transit`](../tools/transit) ([docs/TOOLKIT.md](TOOLKIT.md)) instead of writing its own scripts. It does everything below, plus a second, all-data-at-once (coherent) score that finds long periods on stars with few sectors.
@@ -117,7 +119,7 @@ The cutoffs live in frozen calibration files ([calibration/](../calibration/)), 
 | Gate | What | Cutoff |
 | --- | --- | --- |
 | G0 | search statistic above the null | SDE > 26 (re-derive per sample) |
-| G0b | not a TOI, CTOI, known planet or SPOC TCE at any period ratio n/m ≤ 10 | 0.3% match |
+| G0b | not a TOI, CTOI, known planet, SPOC TCE or published catalogue candidate (T16 Planet Hunt) at any period ratio n/m ≤ 10 | 0.3% match |
 | G1 | light-curve vetting: SNR, odd/even (errors from the scatter of single transits), secondary eclipse, out-of-transit structure, rotation alias, no single event > 30% of the signal | SNR > 7; odd/even and secondary < 3σ; out-of-transit χ²/dof < 3 |
 | G1b | consistency: median / mean single-transit depth | > 0.5 |
 | G1 seasons | at least 2 seasons, each SNR > 2 (one season leaves nothing to check against) | |
