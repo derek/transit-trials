@@ -63,6 +63,7 @@ All light curves, TESScut image cutouts and star look-ups come through the share
 - Never hand-edit or delete cache files.
 - An archive error raises `lc.FetchError`. Record that star as *unmeasured*.
 - Any claim that something is new must quote the `fetched_utc` date of the TOI, CTOI, TCE or VSX list it was checked against.
+- A star with no TESS-SPOC light curve is not skipped for good: try MIT Quick-Look (QLP) light curves (`lc.lightcurve(tic, 'qlp')`), which cover many more faint stars. Run the upside-down null and fake planets on the QLP data itself, since its noise differs (first done 26 Nov, [north-pole red dwarfs](../searches/mdwarf-north-cvz-qlp-2026-11-26/README.md)).
 
 ## Step 2. Write down every test
 
@@ -248,13 +249,14 @@ A search that finds nothing only means something together with how much it could
 | Exocomets (8,371 A/F stars) | injected lopsided dips passing gates and the SES 52.1 cutoff | 0 of 400 (0.01-1% deep); at a bar of 28: 9 of 106 at 0.3-1%, 0 shallower |
 | Crumbling planets (1,795 K dwarfs) | injected changing-depth transits (0.35-2.4 d) passing all gates | 145 of 200 (78% at 0.05-0.1% mean depth, 87% at 0.1-0.2%, 58% at 0.5-1%); 0 of 7 steady TOIs at 200-730 ppm; BD+05 4868 Ab found blind |
 | Shared toolkit, Sun-like stars in the southern continuous-viewing zone (30-60 sectors) | 120 injected planets, 1.5-6 Earth radii, 1-60 d | found 74%, passed gates 30%. Short periods (< 10 d), 2.5-6 Earth radii: found 49 of 50, passed 6 (flatness check). 1.5-2.5 Earth radii beyond 10 d: 0 of 19 found ([slice 2](../searches/gdwarf-south-cvz-s2-2026-11-26/README.md)) |
+| Shared toolkit on QLP light curves, faint red dwarfs near the north ecliptic pole (T 11.4-13, 18-37 sectors) | 40 injected planets, 1-4 Earth radii, 0.5-30 d | found 30%, passed gates 28%. 2-4 Earth radii under 5 d: found 9 of 11 (8 passed); 2-4 Earth radii at 5-30 d: 2 of 11; 1-2 Earth radii: 1 of 18 ([QLP run](../searches/mdwarf-north-cvz-qlp-2026-11-26/README.md)) |
 
 ## Known issues to fix in the shared toolkit
 
 - **The flatness check (G1_oot) rejects strong short-period planets in long light curves** (G-dwarf slice 2, 26 Nov). With 30-60 sectors the folded error bars are tiny, so small leftovers count as "not flat": 37 of 88 found fake planets failed only this check. The red-noise version (`oot_chi2_red`) helps only partly. Fix before the remaining ~380 stars of that sample: a v5 gates file with a flatness test that scales with the number of transits or the dip's own SNR, calibrated on its own null and injections (needs Derek's go-ahead, as above).
 - **`periodic.prep` can clip every point** when more than half the detrended bins are exactly 1.0 (TIC 176873028: scatter 0). It should report the star as not measured with a clear reason and the detrending should be checked.
 - **The rotation gate (`G1_rot`) only checks the spin period itself.** A fast-spinning star also makes peaks at whole multiples of its spin period (TIC 219773961, spin 0.159 d: signals at exactly 4, 7, 11 and 13 times it; north-pole red dwarfs, 26 Nov). The flatness check caught them this time; before that check is relaxed (v5), add an "n × spin period" test with its own go-red test.
-- **About a third of faint (T 11.4-13) red dwarfs near the north ecliptic pole have no TESS-SPOC light curve** (48 of 140). Searching them needs QLP light curves or photometry from TESScut cutouts.
+- **The toolkit reads only TESS-SPOC light curves.** About a third of faint (T 11.4-13) red dwarfs near the north ecliptic pole have none (48 of 140), but all 48 have MIT Quick-Look (QLP) light curves. The QLP run ([searches/mdwarf-north-cvz-qlp-2026-11-26](../searches/mdwarf-north-cvz-qlp-2026-11-26/README.md)) fed them in through a column-name adapter (`scripts/qlp.py`, QLP `KSPSAP_FLUX`, `QUALITY == 0`): the v4 cutoffs held on its own upside-down null and the gates passed 11 of 12 found fake planets. Move that map into `transit.data.load(source='qlp')` with a test once the search/vetting freeze ends.
 - **A shared ~99-100 day signal on unrelated stars** (G-dwarf continuous-viewing-zone slice, 26 Nov: five stars, some also SPOC TCEs). Probably an instrument effect; all failed the gates, but a cheap "same period on many stars in this sample" check would drop them earlier.
 - **Exocomet (lopsided single-dip) search: fit pulsations and dip together, use 2-min/200-s data, and an orientation-free flare test** (see lessons 23 and 26). The current version (`searches/exocomets-crumbling-2026-11-26/`) has almost no completeness.
 - **Port the crumbling-planet search's flare mask and robust noise floor into `tools/transit`** (lesson 24), and add its changing-depth class as an option of the periodic search.

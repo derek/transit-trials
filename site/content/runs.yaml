@@ -236,3 +236,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 15, odd/even 7, secondary eclipse 5, one event 3, weak seasons 1"}
   completeness: "No fake planets planted this run. The one known candidate in the sample (TOI-5711.01, 16.3 d) was found."
   source: searches/mdwarf-north-cvz-2026-11-26/data/numbers.json
+- id: mdwarf-north-cvz-faint-qlp
+  name: Faint red dwarfs, northern continuous-viewing zone (MIT Quick-Look light curves)
+  date: 2026-11-26
+  kind: planets
+  sample: the 48 red (M) dwarfs within 10° of the north ecliptic pole that the previous run skipped because NASA's pipeline made no light curve for them; searched with MIT Quick-Look (QLP) light curves
+  result: Clean negative. Every strong signal was the star's own spin, a likely pair of stars, or the ~100-day instrument signal
+  funnel:
+    - {label: Stars searched, n: 48}
+    - {label: Signals that stood out, n: 33}
+    - {label: Not already known, n: 33, note: "none of these stars is on a NASA list"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 16, secondary eclipse 12, odd/even 5"}
+  completeness: "40 fake planets planted: 12 found, 11 passed the gates. 2-4 Earth radii under 5 days: 9 of 11 found; 1-2 Earth radii: 1 of 18. No known candidate in the sample."
+  source: searches/mdwarf-north-cvz-qlp-2026-11-26/data/injections.json
