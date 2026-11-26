@@ -16,12 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      LCCACHE_ROOT: ${{ runner.temp }}/lccache
       LCCACHE_DIR: /nonexistent
       MPLBACKEND: Agg
       TT_MODEL: human-ci            # no AI model in this run (docs/MODELS.md); nothing goes to the verdicts table
     steps:
       - uses: actions/checkout@v4
+      - name: Empty data cache in the runner temp folder, so tests cannot depend on the archives
+        run: echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
