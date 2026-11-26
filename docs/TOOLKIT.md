@@ -67,6 +67,8 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
 - Every pull request: `.github/workflows/ci.yml` runs `pytest tests`, `tools/frozen.py` and the website
   build with the hash-pinned `requirements.lock` and an empty data cache, and merges the PR if they pass. The fixtures are synthetic light curves and FITS cutouts
   built inside the tests, so no archive is needed.
+- Every pull request is also scored by `tools/scorecard.py` (fast tier, ~4 min; `tests/test_scorecard.py`): no metric may get worse than
+  `tests/scorecard_baseline.json`. Testing-flow PRs run the real-star deep tier first (`--deep`) and paste the before/after table (AGENTS.md).
 - Weekly (Mondays) and on demand: `.github/workflows/known-answers.yml` re-runs the four known-answer
   stars on live data. An archive outage shows up as *unmeasured* in the job summary and does not fail
   the job; a wrong answer does.

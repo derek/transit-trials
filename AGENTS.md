@@ -23,6 +23,14 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Look up a TIC star's Gaia data with `lc.gaia_for_tic(tic)`. The TIC's GAIA column holds **DR2** ids, which are not always the same number in DR3 (TIC 193980106); using it as a DR3 id fails silently.
 - Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
 
+## Before you open a PR: classify it (the "never get worse" rule)
+Validation scores may only stay the same or improve. The scorecard (`tools/scorecard.py`, baseline in `tests/scorecard_baseline.json`) counts known TOIs kept, planted fake planets found, false alarms on upside-down light curves and the settled-TOI answer key.
+- **Testing-flow PR**: anything that changes how a signal is found, measured or judged: `tools/transit/`, `tools/gates.py`, `tools/vetting_gates.py`, `tools/cometgates.py`, `tools/lccache.py` data handling, or a new `calibration/` file. Before opening it, run the deep tier locally on your branch: `python3 tools/scorecard.py --deep --markdown` (about an hour on 4 cores, real light curves; run it in the background). Paste the before/after table in the PR body. If any number is worse, don't open the PR: fix it, or, if you believe a trade-off is right, open it as a **draft** and ask Derek. If the archive is down the deep tier says *unmeasured*: wait and re-run, never open the PR on a partial scorecard.
+- **Results PR**: cases, search folders, reports, `site/`, docs only. No deep testing; the fast CI check covers it.
+- Every PR (both kinds) runs the fast tier in CI (`tests/test_scorecard.py`, ~4 min). Any metric worse than the baseline fails `tests`, so the PR can't merge.
+- When your PR improves a number, raise the bar in the same PR: `python3 tools/scorecard.py --deep --update-baseline` (refused if anything is worse). Never edit `tests/scorecard_baseline.json` by hand; CI also checks it is no lower than the copy on main.
+- Adding a scorecard case or metric is a testing-flow change: add it, record its first value with `--update-baseline`, and say why in the commit.
+
 ## Before you commit
 ```bash
 pytest tests                    # known answers, go-red, canaries, stability, frozen cutoffs
@@ -35,6 +43,7 @@ git pull --rebase origin main   # several threads commit here
 - `main` is protected: nothing lands without a pull request whose **`tests`** check passed (`.github/workflows/ci.yml`: full `pytest tests`, `tools/frozen.py`, website build). Direct pushes to main are refused.
 - When `tests` passes, CI merges the PR itself (merge commit) and redeploys the website. You don't merge by hand.
 - Open the PR with `gh api repos/derek/transit-trial/pulls -f title=... -f head=<branch> -f base=main -f body=...` (`gh pr create` uses GraphQL, which is blocked in Claude sessions).
+- The PR body of a testing-flow PR carries the before/after scorecard table (see above).
 - To keep a PR from merging (it needs Derek's eyes, e.g. anything with a `publication` date or a first public claim), open it as a **draft** (`-F draft=true`) or add the label **`hold`**. Mark it ready / remove the label to let it merge.
 - If CI fails, fix the branch and push again; CI re-runs and merges once green. Never skip or weaken a test to get green.
 
