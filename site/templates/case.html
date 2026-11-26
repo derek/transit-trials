@@ -110,6 +110,38 @@
 </section>
 {% endif %}
 
+{% if c.orbit_sim %}
+<section class="wrap section" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
+  <h2>Watch the orbits</h2>
+  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
+  <div class="lab orbitlab">
+    <div class="labview">
+      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
+      <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
+      <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
+      <p class="readout" id="orbit-readout" data-orbit="readout"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
+        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
+      <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
+      <input id="orbit-year" data-orbit="year" type="range" min="1990" max="2060" step="0.05" value="{{ c.orbit_sim.start_year }}">
+      <fieldset>
+        <legend>Speed</legend>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="fast" checked> Fast forward: one year a second</label>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
+      </fieldset>
+      <ul class="legend orbitkey">
+        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
+        <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
+        <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
+      </ul>
+      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the magnified strip mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
+    </form>
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap section">
   <h2>The tests</h2>
   <p class="small">Each test targets one way the find could be wrong. {{ c.tests|length }} results are listed:
@@ -202,3 +234,4 @@
   {% if next %}<a class="next" href="{{ root }}cases/{{ next.slug }}/"><span>Next case</span>{{ next.name }}</a>{% endif %}
 </nav>
 {% endblock %}
+{% block scripts %}{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% endblock %}

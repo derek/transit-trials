@@ -78,6 +78,15 @@ The build stops with a clear message if a required field is missing, a test or r
 a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a
 candidate is given a "b" name. `tests/test_site.py` makes each of those checks fail once on purpose.
 
+### orbit-sim.json (optional, three-star cases)
+If a case folder holds `orbit-sim.json`, its page gets an orbit player ("Watch the orbits", drawn by
+`site/static/orbit.js`). The file lists the fitted orbits every half year: `masses`, `radii`, `light`
+(three shares adding up to 1), `limb`, `names`, `measured_years`, `start_year`, `years`, `columns` and
+`rows`, plus `source` (the fit it came from) and `made_by` (the script that wrote it). The build
+refuses a file with missing keys, uneven years or impossible orbits. For TIC 300560295 it is written
+by `cases/TIC300560295/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
+`measured_years` are labelled as the model's forecast.
+
 ### charts.json
 
 A list of charts; two reusable types are drawn by `site/charts.py`:

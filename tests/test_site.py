@@ -456,3 +456,47 @@ def test_star_section_is_shown_with_sources_and_labels(built):
     assert 'id="star"' in html and 'The star' in html
     assert '>estimate<' in html and '>not found<' in html
     assert 'star/data/flare_summary.json' in html
+
+
+def test_orbit_player_is_only_on_cases_with_orbit_data(built):
+    with_sim = [f for f in CASE_FILES if os.path.exists(os.path.join(os.path.dirname(f), 'orbit-sim.json'))]
+    assert with_sim, 'no case has an orbit-sim.json'
+    for f in CASE_FILES:
+        slug = yaml.safe_load(open(f, encoding='utf-8'))['id'].lower().replace(' ', '-')
+        html = read('cases', slug, 'index.html')
+        if f in with_sim:
+            assert 'id="orbit-sim"' in html and re.search(r'static/orbit\.js\?v=\w+', html)
+            assert os.path.exists(os.path.join(site_build.OUT, 'cases', slug, 'orbit-sim.json'))
+            assert "forecast or back-cast, not measurements" in html
+        else:
+            assert 'id="orbit-sim"' not in html and 'orbit.js' not in html
+
+
+def test_orbit_data_matches_the_fit_it_names():
+    for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')):
+        d = json.load(open(f, encoding='utf-8'))
+        fit = json.load(open(os.path.join(ROOT, d['source']), encoding='utf-8'))
+        assert d['masses'] == pytest.approx([fit['m1'], fit['m2'], fit['m3']], abs=1e-3)
+        assert d['radii'] == pytest.approx([fit['R1'], fit['R2']], abs=1e-3)
+        assert d['light'][2] == pytest.approx(fit['l3'], abs=1e-3)
+        row = min(d['rows'], key=lambda r: abs(r[0] - fit['Tp2']))
+        assert row[7] == pytest.approx(fit['P1'], rel=2e-3) and row[14] == pytest.approx(fit['P2'], rel=2e-2)
+
+
+@pytest.mark.parametrize('breaker, why', [
+    (lambda d: d.pop('measured_years'), 'missing'),
+    (lambda d: d['rows'].pop(), 'one full row'),
+    (lambda d: d['rows'][3].__setitem__(2, 1.2), 'impossible'),
+    (lambda d: d['rows'][3].__setitem__(5, float('nan')), 'must be a number'),
+    (lambda d: d['years'].__setitem__(4, d['years'][4] + 0.1), 'evenly spaced'),
+    (lambda d: d.__setitem__('light', [0.5, 0.5, 0.5]), 'add up to 1'),
+    (lambda d: d.__setitem__('source', 'cases/nowhere/best_fit.json'), 'not in the repository'),
+])
+def test_broken_orbit_data_is_rejected(breaker, why):
+    f = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')))[0]
+    good = json.load(open(f, encoding='utf-8'))
+    site_build.check_orbit_sim(copy.deepcopy(good), 'TICx')
+    bad = copy.deepcopy(good)
+    breaker(bad)
+    with pytest.raises(site_build.SchemaError, match=why):
+        site_build.check_orbit_sim(bad, 'TICx')
