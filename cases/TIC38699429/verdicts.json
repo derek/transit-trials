@@ -1,6 +1,6 @@
 {
  "tic": 38699429,
- "exported_utc": "2026-11-26T04:25Z",
+ "exported_utc": "2026-11-26T07:31Z",
  "source": "shared verdicts table (docs/verdicts.md), exported by site/tools/export_verdicts.py",
  "rows": [
   {
@@ -332,6 +332,51 @@
    "date": "2026-11-25",
    "superseded": "",
    "meaning": "Difference-image centroid offset from the target (arcsec)."
+  },
+  {
+   "signal_id": "P=11.718161d",
+   "data_kind": "real",
+   "test": "gaia.eb_neighbour",
+   "value": 0.0,
+   "threshold": "no match",
+   "outcome": "pass",
+   "reason": "No Gaia DR3 eclipsing binary at all within 120 arcsec of the target, so no neighbour can share the 11.72 d period.",
+   "sample": "tic38699429-gaia-gates",
+   "threshold_version": "vetting_gates_v1",
+   "run_id": "2026-11-26_tic38699429-gaia-gates",
+   "date": "2026-11-26",
+   "superseded": "",
+   "meaning": "A Gaia DR3 vari_eclipsing_binary source 2-120 arcsec away has the same period (ratio 1,2,1/2 within 0.5%) and is bright enough to make the dip. Validated 2026-11-26 (discovery-vetting-tests): 0/1347 planets fail."
+  },
+  {
+   "signal_id": "P=11.718161d",
+   "data_kind": "real",
+   "test": "gaia.rv_epoch_scatter",
+   "value": "",
+   "threshold": "<= 8.4157 km/s",
+   "outcome": "unmeasured",
+   "reason": "Star too faint for Gaia velocities (G = 16.80; rv_method_used empty). No information either way.",
+   "sample": "tic38699429-gaia-gates",
+   "threshold_version": "vetting_gates_v1",
+   "run_id": "2026-11-26_tic38699429-gaia-gates",
+   "date": "2026-11-26",
+   "superseded": "",
+   "meaning": "Gaia DR3 epoch radial-velocity scatter, radial_velocity_error*sqrt(2*rv_nb_transits/pi), is larger than a planet allows; fail if > 8.4157 km/s (calibration/vetting_gates_v1.yaml). Unmeasured when the star has no RVS combined-spectrum RV (rv_method_used != 1, roughly G_RVS fainter than 12). Validated 2026-11-26 (discovery-vetting-tests). Not the same as gaia.rv_scatter, which records an excluded companion mass."
+  },
+  {
+   "signal_id": "P=11.718161d",
+   "data_kind": "real",
+   "test": "gaia.rv_katz",
+   "value": "",
+   "threshold": "Katz 2023 cut",
+   "outcome": "unmeasured",
+   "reason": "No Gaia RV for this star (G = 16.80).",
+   "sample": "tic38699429-gaia-gates",
+   "threshold_version": "vetting_gates_v1",
+   "run_id": "2026-11-26_tic38699429-gaia-gates",
+   "date": "2026-11-26",
+   "superseded": "",
+   "meaning": "Gaia DR3 RV variability, Katz et al. 2023 cut: rv_chisq_pvalue<0.01 and rv_renormalised_gof>4 and rv_nb_transits>=10 fails."
   },
   {
    "signal_id": "P=11.71816d",
