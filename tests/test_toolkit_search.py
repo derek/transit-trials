@@ -119,3 +119,80 @@ def test_unequal_seasons_planet_is_found_by_the_all_data_score():
 def test_coherent_score_covers_the_whole_period_range():
     t = fake_lc(1)['t']
     assert periodic.coherent_pmin(t, 0.5) == 0.5
+
+def _spotted(seed, Prot=0.7, amp=0.01):
+    L = fake_lc(seed)
+    t = L['t']
+    L['f'] = L['f'] * (1 + amp * np.sin(2 * np.pi * t / Prot) + 0.4 * amp * np.sin(4 * np.pi * t / Prot + 1))
+    return L
+
+
+def test_fast_rotator_spots_removed_and_planet_found():
+    """Fix 3: a 0.7-day spot wobble (1%) swamped a 3.1-day planet; prep now divides the spot pattern out."""
+    L = inject.periodic(_spotted(11), 3.1, 1501.2, 1.5, 0.004)
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    assert info['rotation'] and abs(info['rotation']['P'] / 0.7 - 1) < 0.01
+    assert sd < 2e-3                                           # the 1% wobble is gone
+    r = periodic.search(L, STAR)
+    assert found(r, 3.1, ratios=(1, 2, 0.5))
+
+
+def test_go_red_spot_removal_switched_off_misses_the_planet():
+    L = inject.periodic(_spotted(11), 3.1, 1501.2, 1.5, 0.004)
+    pp = periodic.prep(L, star=STAR, derotate=False)
+    assert pp[3]['rotation'] is None
+    assert not found(periodic.search(L, STAR, prepped=pp), 3.1, ratios=(1, 2, 0.5))
+
+
+def test_spot_removal_leaves_quiet_stars_and_transits_alone():
+    L = inject.periodic(fake_lc(12), 0.93, 1500.2, 1.0, 0.02)     # deep short-period dip, no spots
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    assert info['rotation'] is None or 'P' not in info['rotation']
+    ph = ((t - 1500.2) / 0.93 + 0.5) % 1 - 0.5
+    assert 1 - np.median(f[np.abs(ph * 0.93) < 0.01]) > 0.015     # the dip keeps its depth
+
+
+def test_strong_short_period_planet_passes_flatness_on_long_baseline():
+    """A deep 2-day planet on a 6-season star: the baseline used to sag around each transit, so the
+    out-of-transit flatness value came out ~5 (gate G1_oot: < 3). Measured with the transits bridged now."""
+    seas = tuple((365 * i, 365 * i + 108) for i in range(6))
+    L = inject.periodic(fake_lc(5, seasons=seas), 2.0, 1500.3, 1.5, 0.002)
+    r = periodic.search(L, STAR)
+    pk = max(r['peaks'], key=lambda p: p['sde'])
+    V = vet.measure(L, STAR, pk)
+    assert abs(V['P'] / 2.0 - 1) < 0.002 and V['oot_chi2'] < 2
+
+
+def test_go_red_flatness_still_catches_out_of_transit_variation():
+    """An eclipsing pair's broad brightness changes between eclipses must still fail G1_oot."""
+    seas = tuple((365 * i, 365 * i + 108) for i in range(6))
+    L = fake_lc(6, seasons=seas)
+    L['f'] = L['f'] * (1 - 0.002 * np.cos(4 * np.pi * (L['t'] - 1500.3) / 2.0))      # ellipsoidal, at P/2
+    L = inject.periodic(L, 2.0, 1500.3, 1.5, 0.004)
+    r = periodic.search(L, STAR)
+    pk = max(r['peaks'], key=lambda p: p['sde'])
+    V = vet.measure(L, STAR, pk)
+    assert V['oot_chi2'] > 3
+
+
+def test_masked_detrend_keeps_depth():
+    L = inject.periodic(fake_lc(7), 2.0, 1500.3, 1.5, 0.003)
+    t, f, sd, _ = periodic.prep(L, star=STAR, mask=(2.0, 1500.3, 1.5 / 24))
+    ph = ((t - 1500.3) / 2.0 + 0.5) % 1 - 0.5
+    assert abs((1 - np.mean(f[np.abs(ph * 2.0) < 0.02])) / 0.003 - 1) < 0.1
+
+
+def test_flat_lined_stretch_is_dropped_not_allowed_to_zero_the_noise():
+    """TIC 176873028: a stretch of identical values gave scatter 0, and the clipping then threw the real data away."""
+    L = inject.periodic(fake_lc(13), 4.13, 1500.7, 1.4, 0.004)
+    m = L['t'] < 1527                                  # first sector flat-lined
+    L['f'] = L['f'].copy(); L['f'][m] = 1.0
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    assert info['dead_points'] > 0 and t.min() > 1527 and 5e-4 < sd < 2e-3
+    assert found(periodic.search(L, STAR), 4.13, ratios=(1, 2, 0.5))
+
+
+def test_all_flat_light_curve_is_unmeasured():
+    L = fake_lc(14); L['f'] = np.ones_like(L['f'])
+    with pytest.raises(data.Unavailable):
+        periodic.prep(L, star=STAR)

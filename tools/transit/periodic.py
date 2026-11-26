@@ -57,8 +57,16 @@ def binlc(t, f, b):
     return np.bincount(inv, t) / c, np.bincount(inv, f) / c, c
 
 
-def detrend(t, f, win, cad):
-    """Two-pass running median per data segment; pass 2 ignores points > 3 sigma from pass 1."""
+def detrend(t, f, win, cad, mask=None):
+    """Two-pass running median per data segment; pass 2 ignores points > 3 sigma from pass 1.
+    mask (bool, True = in a known transit): those points are bridged by straight lines between their
+    neighbours before both passes, so a deep transit can't pull the baseline down around itself."""
+    if mask is not None and mask.any() and (~mask).sum() > 10:
+        f_in = f
+        f = f.copy()
+        f[mask] = np.interp(t[mask], t[~mask], f[~mask])
+    else:
+        f_in = None
     out = np.full_like(f, np.nan)
     br = np.where(np.diff(t) > 0.3)[0]
     n = int(win / cad) | 1
@@ -69,11 +77,61 @@ def detrend(t, f, win, cad):
         r = f[seg] - m1
         s = 1.4826 * np.median(np.abs(r))
         x = f[seg].copy(); bad = np.abs(r) > 3 * s; x[bad] = m1[bad]
-        out[seg] = f[seg] / median_filter(x, size=n, mode='nearest')
+        out[seg] = (f if f_in is None else f_in)[seg] / median_filter(x, size=n, mode='nearest')
     return out
 
 
-def prep(L, invert=False, bin_min=15.0, win=None, star=None):
+ROT_MAX_P = 3.0          # days: slower spot signals are already removed by the running median
+ROT_MIN_POWER = 0.2      # Lomb-Scargle power: only a dominant, clean rotation signal is removed
+ROT_BINS = 40
+
+
+def _profile(t, f, Pr, t_ref):
+    ph = ((t - t_ref) / Pr) % 1
+    k = np.minimum((ph * ROT_BINS).astype(int), ROT_BINS - 1)
+    prof = np.array([np.median(f[k == j]) if np.any(k == j) else np.nan for j in range(ROT_BINS)])
+    return ph, prof
+
+
+def remove_rotation(t, f, chunk=7.0):
+    """Divide out a fast rotator's spot pattern (rotation period < ROT_MAX_P days).
+
+    Done separately in every ~7-day stretch (about 10 turns of a 0.7-day star), because spots evolve and the wobble drifts out of step over
+    years (TOI-2267's 0.70-day spots: power 0.16 over all sectors, 0.21-0.76 in each). In each stretch the
+    pattern is the median flux at each rotation phase. A transit falls at a different rotation phase each
+    time, so the median ignores it; a stretch whose folded pattern is a narrow dip (a short-period transit
+    or eclipse, not spots) is left alone. Returns (flux, info), info None when nothing was removed.
+    Applied the same way to the upside-down null (prep flips the flux first)."""
+    from astropy.timeseries import LombScargle
+    out = f.copy()
+    done, skipped = [], 0
+    for a in np.arange(t[0], t[-1], chunk):
+        m = (t >= a) & (t < a + chunk)
+        if m.sum() < 3 * ROT_BINS or np.ptp(t[m]) < 0.6 * chunk:
+            continue
+        tm, fm = t[m], f[m]
+        fr, pw = LombScargle(tm, fm).autopower(minimum_frequency=1 / ROT_MAX_P, maximum_frequency=12, samples_per_peak=5)
+        i = int(np.argmax(pw))
+        if pw[i] < ROT_MIN_POWER:
+            continue
+        Pr = 1 / fr[i]
+        ph, prof = _profile(tm, fm, Pr, tm[0])
+        if np.isnan(prof).any():
+            continue
+        amp = prof.max() - prof.min()
+        if np.mean(prof < prof.max() - 0.5 * amp) < 0.3:       # narrow dip: a transit or eclipse, never removed
+            skipped += 1
+            continue
+        c = (np.arange(ROT_BINS) + 0.5) / ROT_BINS
+        model = np.interp(ph, np.r_[c - 1, c, c + 1], np.r_[prof, prof, prof])
+        out[m] = fm / model * np.median(fm)
+        done.append(Pr)
+    if not done:
+        return f, (dict(skipped_narrow_dips=skipped) if skipped else None)
+    return out, dict(P=float(np.median(done)), chunks=len(done), skipped_narrow_dips=skipped)
+
+
+def prep(L, invert=False, bin_min=15.0, win=None, star=None, derotate=True, mask=None):
     """Good cadences -> 15-min bins -> detrended -> clipped (flares up, wild points down).
     For the null, the flux is flipped FIRST, so clipping treats both runs the same way."""
     g = _data.good(L)
@@ -86,14 +144,32 @@ def prep(L, invert=False, bin_min=15.0, win=None, star=None):
         win = max(0.5, 5 * ref_duration(star or {}) * 1.6)   # >= ~5x the longest trial duration at 10 d
     b = bin_min / 1440.
     tb, fb, _ = binlc(t, f, b)
-    fl = detrend(tb, fb, win, b)
+    rot = None
+    if derotate:
+        fb, rot = remove_rotation(tb, fb)
+    mk = None
+    if mask is not None:                                  # (P, t0, dur): keep this transit out of the baseline
+        mP, mt0, md = mask
+        mk = np.abs((((tb - mt0) / mP + 0.5) % 1 - 0.5) * mP) < 0.75 * md
+    fl = detrend(tb, fb, win, b, mask=mk)
     ok = np.isfinite(fl)
+    # a stretch whose detrended scatter is 0 (flat-lined or repeated values: the running median then returns
+    # the point itself) is broken data; left in, it pulls the noise estimate to 0 and the clipping below then
+    # throws away the real data (TIC 176873028). Drop such stretches, in the null run the same way.
+    dead = np.zeros(len(tb), bool)
+    for seg in np.split(np.arange(len(tb)), np.where(np.diff(tb) > 0.3)[0] + 1):
+        x = fl[seg][ok[seg]]
+        if len(x) and np.median(np.abs(x - np.median(x))) == 0:
+            dead[seg] = True
+    ok &= ~dead
     tb, fl = tb[ok], fl[ok]
     if len(tb) < 100:
         raise _data.Unavailable('too little data after detrending')
     sd = 1.4826 * np.median(np.abs(fl - np.median(fl)))
+    if not sd > 0:
+        raise _data.Unavailable('zero scatter after detrending')
     keep = (fl < 1 + 4 * sd) & (fl > 1 - 20 * sd)
-    return tb[keep], fl[keep], float(sd), dict(win=win, bin_min=bin_min, invert=invert)
+    return tb[keep], fl[keep], float(sd), dict(win=win, bin_min=bin_min, invert=invert, rotation=rot, dead_points=int(dead.sum()))
 
 
 @njit(cache=True, fastmath=True, parallel=True)

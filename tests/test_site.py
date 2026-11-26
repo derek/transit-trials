@@ -3,6 +3,7 @@
 Needs only site/requirements.txt (Jinja2, Markdown, PyYAML); skipped if those are missing.
 """
 import copy
+import json
 import glob
 import os
 import re
@@ -277,8 +278,10 @@ def test_broken_case_is_rejected(breaker):
 
 
 def test_unmeasured_is_not_shown_as_passed(built):
-    """A case with an unmeasured test must show it as unmeasured on its page."""
-    html = read('cases', 'tic-193980106', 'index.html')
+    """A case with an unmeasured test must show it as unmeasured on its page.
+    (TIC 38699429: Gaia could not measure its velocity. Until 26 Nov 2026 this used TIC 193980106, whose
+    one unmeasured row, SIMBAD unreachable, has since been measured.)"""
+    html = read('cases', 'tic-38699429', 'index.html')
     assert 'Unmeasured' in html
 
 
@@ -298,3 +301,100 @@ def test_test_without_applies_to_is_rejected(monkeypatch):
     monkeypatch.setattr(site_build, 'load_yaml', lambda p: bad if p.endswith('tests.yaml') else real(p))
     with pytest.raises(site_build.SchemaError, match='applies_to'):
         site_build.build()
+
+
+# ---- TRICERATOPS scores on case pages (Giacalone et al. 2021 zones) ----
+
+TRI = _site_cfg()['triceratops']
+
+
+def _tri_case(tmp_path, outcome, runs, adjusted=None):
+    """A minimal case folder with TRICERATOPS run files, for go-red checks."""
+    d = tmp_path / 'TIC1'
+    (d / 'data').mkdir(parents=True)
+    for i, (fpp, nfpp) in enumerate(runs, 1):
+        (d / 'data' / f'tri_s{i}.json').write_text(json.dumps({'FPP': fpp, 'NFPP': nfpp}))
+    if adjusted:
+        (d / 'data' / 'fpp_adjusted.json').write_text(json.dumps(adjusted))
+    c = {'id': 'TIC 1', 'tests': [{'test': 'fpp', 'outcome': outcome, 'result': 'x'}]}
+    c['tri'] = site_build.load_triceratops(c, str(d), TRI)
+    return c
+
+
+def test_tri_zones_follow_the_paper():
+    z = lambda f, n: site_build.tri_zone(f, n, TRI)
+    assert z(0.0149, 0.0009) == 'validated'
+    assert z(0.015, 0.0009) == 'likely'          # on the line is not below it
+    assert z(0.0149, 0.001) == 'undecided'       # NFPP too high for either planet zone
+    assert z(0.49, 0.0) == 'likely'
+    assert z(0.5, 0.0) == 'fp_favoured'
+    assert z(0.6, 0.11) == 'nearby'
+    assert z(None, 0.0) == 'unmeasured' and z(0.01, float('nan')) == 'unmeasured'
+
+
+def test_tri_validation_line_matches_frozen_calibration(tmp_path):
+    site_build.check_tri_thresholds(TRI)                      # the real files agree
+    (tmp_path / 'deep_tests_v1.yaml').write_text('triceratops: {validate_below: 0.015}\n')
+    (tmp_path / 'deep_tests_v2.yaml').write_text('triceratops: {validate_below: 0.01}\n')
+    with pytest.raises(site_build.SchemaError, match='differs'):   # go-red: the newest version wins
+        site_build.check_tri_thresholds(TRI, str(tmp_path))
+
+
+def test_fpp_pass_outside_validation_zone_is_rejected(tmp_path):
+    ok = _tri_case(tmp_path / 'a', 'pass', [(0.004, 0.0), (0.009, 0.0)])
+    site_build.check_tri_consistency(ok)
+    for runs in ([(0.004, 0.0), (0.02, 0.0)],      # one run above 1.5%: the worst run counts
+                 [(0.004, 0.002)]):                 # FPP fine, NFPP above 0.1%
+        bad = _tri_case(tmp_path / str(len(runs)) / str(runs[-1][1]), 'pass', runs)
+        with pytest.raises(site_build.SchemaError, match='not in the validation zone'):
+            site_build.check_tri_consistency(bad)
+    site_build.check_tri_consistency(_tri_case(tmp_path / 'b', 'caveat', [(0.075, 0.0)]))
+
+
+def test_fpp_result_without_raw_output_is_rejected(tmp_path):
+    (tmp_path / 'TIC1').mkdir()
+    c = {'id': 'TIC 1', 'tests': [{'test': 'fpp', 'outcome': 'caveat', 'result': 'x'}]}
+    c['tri'] = site_build.load_triceratops(c, str(tmp_path / 'TIC1'), TRI)
+    assert c['tri'] is None
+    with pytest.raises(site_build.SchemaError, match='no TRICERATOPS run output'):
+        site_build.check_tri_consistency(c)
+
+
+def test_unmeasured_triceratops_is_never_a_pass(tmp_path):
+    d = tmp_path / 'TIC1'
+    d.mkdir()
+    (d / 'results.json').write_text(json.dumps({'checks': [
+        {'test': 'fpp.triceratops', 'outcome': 'unmeasured', 'value': None, 'extra': {}}]}))
+    c = {'id': 'TIC 1', 'tests': [{'test': 'fpp', 'outcome': 'pass', 'result': 'x'}]}
+    c['tri'] = site_build.load_triceratops(c, str(d), TRI)
+    assert c['tri']['head']['zone'] == 'unmeasured' and c['tri']['unmeasured'] == 1
+    with pytest.raises(site_build.SchemaError):
+        site_build.check_tri_consistency(c)
+    # a missing NFPP is unmeasured too, not zero
+    (d / 'results.json').write_text(json.dumps({'checks': [
+        {'test': 'fpp.triceratops', 'outcome': 'info', 'value': 0.001, 'extra': {}}]}))
+    assert site_build.load_triceratops(c, str(d), TRI)['head']['zone'] == 'unmeasured'
+
+
+def test_adjusted_scores_need_nearby_scenarios_removed_to_zero_nfpp(tmp_path):
+    c = _tri_case(tmp_path / 'a', 'caveat', [(0.17, 0.10), (0.19, 0.13)],
+                  {'fpp_adjusted': [0.075, 0.075], 'removed_scenarios': ['NTP', 'NEB', 'NEBx2P']})
+    assert [s['zone'] for s in c['tri']['sets']] == ['nearby', 'likely']
+    assert c['tri']['head']['nfpp_text'] == '0%'
+    c = _tri_case(tmp_path / 'b', 'caveat', [(0.20, 0.0005)],
+                  {'fpp_adjusted': [0.06], 'removed_scenarios': ['EB']})
+    assert c['tri']['head']['nfpp_text'] == '0.05%'     # NFPP not recomputed: the raw value is kept
+
+
+def test_case_pages_show_triceratops_scores(built):
+    html = read('cases', 'tic-38699429', 'index.html')
+    panel = html[html.index('id="fpp"'):html.index('</section>', html.index('id="fpp"'))]
+    assert 'FPP' in panel and 'NFPP' in panel and '7.5%' in panel and '17% to 19%' in panel
+    assert '“Likely planet” zone' in panel and 'Giacalone' in panel
+    assert 'records this test as “fail”' in panel      # the log's "fail" is explained next to the scores
+    cards = read('cases', 'index.html')
+    assert re.search(r'FPP</abbr> 7.5%', cards)
+    for f in CASE_FILES:                                 # every fpp result shows its numbers
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
+            assert 'id="fpp"' in read('cases', c['id'].lower().replace(' ', '-'), 'index.html'), c['id']

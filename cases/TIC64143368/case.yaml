@@ -25,7 +25,8 @@ tests:
   - {test: odd_even, outcome: pass, result: "Passes odd/even, and a real second eclipse is present."}
   - {test: holdout, outcome: pass, result: "Out-of-sample eclipses arrive on schedule."}
   - {test: independent, outcome: pass, result: "Ground-based ASAS-3 data (2000-09) show the 0.5 magnitude eclipses on the same schedule."}
-  - {test: pixels, outcome: caveat, result: "In a joint fit over 7 sectors the target loses the light and the bright neighbour loses none. But a free-position centroid sits about 4 arcseconds south, pulled toward a very bright star 35 arcseconds away; read as a modelling imperfection, and noted."}
+  - {test: pixels, outcome: pass, result: "In a joint fit over 7 sectors the target loses the light and the bright neighbour loses none. A free-position centroid sat about 4 arcseconds south, toward a very bright star 35 arcseconds away. ZTF images, sharp enough to separate all three stars, now show the eclipses on this star, so that offset was a modelling imperfection."}
+  - {test: independent, outcome: pass, result: "ZTF (a ground-based survey with about 2-arcsecond sharpness) sees the star at Gaia's position fade by 0.44 magnitudes in primary eclipse (188 red-filter exposures, 0.440 ± 0.007) and 0.36 to 0.41 in the secondary, on our schedule. (source: searches/adversarial-pass-2026-11-26/data/ztf_64143368_r.csv)"}
   - {test: faint_neighbour, outcome: pass, result: "A culprit could be at most 0.9 magnitudes fainter. Only 2 Gaia stars within 100 arcseconds are that bright, and both are rejected."}
   - {test: luminosity, outcome: pass, result: "Predicted 3.2 Sun luminosities against 3.3 measured."}
   - {test: companion, outcome: caveat, result: "Gaia saw a double image in 34% of its scans (RUWE 1.46). A companion closer than about 1 arcsecond may exist, and either star of that close pair could be the eclipsing one."}
@@ -38,6 +39,7 @@ figures:
   - {src: figures/ebfit_64143368.png, caption: "Two-star eclipse fit.", alt: "Primary and secondary eclipses with the fitted model."}
   - {src: figures/TIC64143368_finding_chart.png, caption: "Finding chart.", alt: "Sky image with the star and its bright neighbour marked."}
 links:
+  - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/adversarial-pass-2026-11-26/REPORT.md}
   - {label: Case report, href: REPORT.md}
   - {label: Search and reproducibility package, href: ../../searches/eb-search-2026-11-24/}
   - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}

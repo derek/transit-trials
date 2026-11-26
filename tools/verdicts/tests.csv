@@ -93,3 +93,7 @@ single.depth_max,single,P1 (exocomet search): dip depth not larger than any exoc
 vet.depth_max,vet,Crumbling-planet search G3: mean transit depth not larger than known crumbling planets (fraction).,<= 0.03
 crumble.variability,crumble,Crumbling-planet search: depth changes between transits/sectors or a trailing tail (class variable/steady). Info only.,
 search.injection_recovery,search,"Planted repeating transit (fake planet) found above the search cutoff and through the cheap gates. Value = SDE of the recovered peak; reason gives planted period/radius and first failed gate.",SDE > cutoff and all cheap gates
+pixel.aperture_growth,pixel,"Aperture-size test (own photometry on TESScut images): missing light inside 1 px of the target divided by that inside 2.5 px. A dip planted on the target gives ~0.47, 0.67 px away ~0.39, 1 px ~0.32, 2 px ~0.12. Info until a cutoff is frozen.",
+pixel.neighbour_aperture,pixel,"Missing light (e-/s) in a 1.5 px circle centred on a named neighbour, compared with what that circle would hold if the neighbour were the source (about 3/4 of the whole dip). Value = measured e-/s.",
+archival.ground_survey,archival,"Other telescopes' archived photometry (ZTF, DECam/NSC, ASAS-SN) folded on the schedule: is the dip or eclipse on this star? Unmeasured if no exposure falls inside a dip or the archive is unreachable.",
+imaging.high_res,imaging,"A high-resolution (speckle or adaptive-optics) image on record at ExoFOP: companion seen or not, and the contrast reached. Info only.",

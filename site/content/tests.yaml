@@ -109,7 +109,7 @@ fpp:
   question: What do the standard statistics say?
   impostor: All of the above, weighed together
   how: TRICERATOPS compares the planet explanation with every eclipsing-binary scenario. Reported raw, and again after removing scenarios the pixel tests exclude.
-  fail_looks_like: Above 1.5% the candidate cannot be called statistically validated.
+  fail_looks_like: "Validation needs FPP under 1.5% and NFPP under 0.1% (Giacalone et al. 2021). Missing that means more evidence is needed, not that the candidate is ruled out; NFPP over 10% points to a nearby star."
   group: statistics
   applies_to: [planet-candidate, single-transit, impostor]
 second_vetter:
@@ -223,4 +223,12 @@ gaia_rv_scatter:
   how: Gaia measured the star's line-of-sight speed many times. A planet tugs its star by metres per second, a stellar companion by kilometres per second. Fail if the scatter is above 8.4 km/s (calibration/vetting_gates_v1.yaml). Only bright stars have this measurement; the rest are unmeasured. On held-out settled candidates it flagged 8 of 484 real planets and 96 of 380 false positives (same results file).
   fail_looks_like: Velocity scatter of many kilometres per second.
   group: star
+  applies_to: [planet-candidate, single-transit, impostor]
+aperture:
+  name: Aperture-size test
+  question: Does the missing light sit where the star is?
+  impostor: Background eclipsing binary a pixel or more away
+  how: In our own photometry of the raw TESS images, measure the missing light inside small and large circles centred on the star. On the target, about half is already inside one pixel. A fake dip planted one, two and three pixels away shows what an off-target source would look like, and a circle centred on a suspect neighbour shows whether the light is missing there. Added 26 Nov 2026; no frozen cutoff yet.
+  fail_looks_like: The missing light keeps growing as the circle widens, or is largest in a circle centred on a neighbour.
+  group: pixels
   applies_to: [planet-candidate, single-transit, impostor]
