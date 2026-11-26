@@ -261,3 +261,16 @@
     - {label: Eclipsing binaries, n: 0, note: "no eclipse: the two equal low points per cycle are one wave at half the period"}
   completeness: Follow-up of three stars, not a search; no completeness number applies.
   source: searches/close-binary-check-qlp-2026-11-26/README.md
+- id: usp-kmdwarfs-nearest500
+  name: Ultra-short-period planets, 500 nearest orange and red dwarfs
+  date: 2026-11-26
+  kind: planets
+  sample: the 500 nearest K and M dwarfs (all within 14 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 466 have TESS light curves
+  result: Clean negative. No new signal passed the gates; the two known ultra-short-period planets (GJ 367 b, GJ 806 b) were found
+  funnel:
+    - {label: Stars searched, n: 466, note: "34 more have no TESS-SPOC light curve"}
+    - {label: Signals that stood out, n: 523}
+    - {label: Not already known, n: 442}
+    - {label: Passed the gates, n: 0, note: "first failures: too weak 178, wavy light between dips 113, odd/even 76, secondary eclipse 68, other 7"}
+  completeness: "60 fake planets planted (0.7-3 Earth radii, 0.2-1 d): 47 found, 15 passed the gates. Both known planets in range were found, but both fail the flatness check by a small margin, so they would have been rejected if new."
+  source: searches/usp-kmdwarfs-2026-11-26/README.md
