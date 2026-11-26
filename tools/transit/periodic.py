@@ -4,9 +4,10 @@ In plain words: fold the light curve at many trial periods and look for a dip th
 Two scores are computed and the stronger one is kept:
 - semi-coherent: each observing season is folded on its own and the seasons' scores are added.
   Tolerant of small period errors, good for stars watched for long continuous stretches;
-- coherent (new): all data folded together on a fine period grid. Needed for stars seen only one or
-  two sectors per season, where a 15-40 day planet gives <= 2 transits per season and the
-  semi-coherent score loses it (the main cause of run 2's 12-of-24 recovery).
+- coherent: all data folded together on a fine period grid, over the whole period range. Needed for
+  stars seen only one or two sectors per season, where a 15-40 day planet gives <= 2 transits per season
+  and the semi-coherent score loses it (the main cause of run 2's 12-of-24 recovery), and for stars
+  with unequal seasons, where the short seasons add noise but little signal (TOI-7709.01).
 Each score spectrum is turned into an SDE (how far a peak stands above the spectrum's own running
 median, in robust standard deviations). Unlike run 2 (srch3.sde), no fixed number of grid points is
 blanked at the long-period end, which had made periods above ~28 d invisible on short-baseline stars.
@@ -173,6 +174,15 @@ def sde(power, frac=0.02, wmax=2001):
     return np.nan_to_num(r / np.maximum(s, floor))
 
 
+def coherent_pmin(t, pmin):
+    """Shortest period the coherent (all data folded together) score is computed for: the whole range.
+    Until 26 Nov it started at a third of the MEDIAN season length, on the idea that the per-season score
+    covers shorter periods. It does not when the seasons are unequal: TOI-7709.01 (20.92 d; seasons of 352,
+    26 and 78 days, so coherent started at 26 d) scored 4 per season but 16 with all data together, because
+    each season adds its own best noise bump to the per-season score while the dip only adds up coherently."""
+    return pmin
+
+
 def _spectra(t, f, sd, D0, pmin, pmax):
     y = 1.0 - f
     DB0 = D0 / 6.0
@@ -192,9 +202,8 @@ def _spectra(t, f, sd, D0, pmin, pmax):
                 t0[better], k[better], dep[better] = bt[better], bk[better], bd[better]
             bestseason = np.maximum(bestseason, b)
         out.append(('semi', P, tot, t0, k, dep))
-    # coherent: periods long enough that a typical season holds < ~3 transits
-    lens = [t[i[-1]] - t[i[0]] for i in seasons(t) if len(i) > 50]
-    Pc = max(pmin, (np.median(lens) if lens else 27.0) / 3.0)
+    # coherent: all data folded together, over the whole period range (see coherent_pmin)
+    Pc = coherent_pmin(t, pmin)
     B = t[-1] - t[0]
     if Pc < pmax and len(seasons(t)) > 1:
         P = grid(B, D0, Pc, pmax)

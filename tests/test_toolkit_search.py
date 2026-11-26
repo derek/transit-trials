@@ -102,3 +102,20 @@ def test_copy_of_a_stronger_planet_is_a_duplicate():
     rows = pipeline.mark_duplicates([dict(vet=copy), dict(vet=K)], t)      # order-free: the stronger one is the original
     assert [r['dup_of'] for r in rows] == [14.5, None]
     assert frac == frac                                                     # measured (not NaN)
+
+
+def test_unequal_seasons_planet_is_found_by_the_all_data_score():
+    """TOI-7709.01: a 20.92-day planet on a star with one long season and two short ones. The per-season
+    score is weak (each season adds its own noise bump), so the all-data (coherent) score must cover this
+    period too. Before the fix it started at a third of the median season length (27 d here): a miss."""
+    L = inject.periodic(fake_lc(11, seasons=((0, 351), (1080, 1107), (1890, 1971)), cad=30 / 1440., sd=1.5e-3),
+                        20.92, 1503.3, 2.6, 0.0014)
+    r = periodic.search(L, STAR)
+    hits = [p for p in found(r, 20.92) if p['mode'] == 'coherent']
+    assert hits and hits[0]['sde'] > 15, [(p['mode'], round(p['P'], 2), round(p['sde'], 1)) for p in r['peaks']]
+    assert max(p['sde'] for p in found(r, 20.92) if p['mode'] == 'semi') < 12   # the per-season score alone misses it
+
+
+def test_coherent_score_covers_the_whole_period_range():
+    t = fake_lc(1)['t']
+    assert periodic.coherent_pmin(t, 0.5) == 0.5
