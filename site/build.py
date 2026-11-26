@@ -185,6 +185,11 @@ def load_cases(site, tests):
             data = json.load(open(cj, encoding='utf-8'))
             c['chart_source'] = data.get('data_source')
             c['charts'] = [chartlib.render(ch, f'{c["slug"]}-{ch["id"]}') for ch in data['charts']]
+        oj = os.path.join(d, 'orbit-sim.json')
+        c['orbit_sim'] = None
+        if os.path.exists(oj):
+            c['orbit_sim'] = check_orbit_sim(json.load(open(oj, encoding='utf-8')), folder)
+            c['orbit_sim']['url'] = repo_href(site, folder, 'orbit-sim.json')
         vj = os.path.join(d, 'verdicts.json')
         c['verdict_rows'], c['verdicts_exported'] = [], None
         if os.path.exists(vj):
@@ -405,6 +410,37 @@ def check_tri_consistency(c):
                               '(FPP under 1.5% and NFPP under 0.1%). Use caveat or fail.')
 
 
+ORBIT_COLUMNS = ['t', 'a1', 'e1', 'i1', 'O1', 'w1', 'M1', 'P1', 'a2', 'e2', 'i2', 'O2', 'w2', 'M2', 'P2']
+
+
+def check_orbit_sim(data, folder):
+    """The orbit player draws whatever this file says, so refuse one it would draw wrongly."""
+    def bad(why):
+        raise SchemaError(f'cases/{folder}/orbit-sim.json: {why}')
+    for key in ('masses', 'radii', 'light', 'limb', 'names', 'measured_years', 'start_year', 'years', 'rows', 'source', 'made_by'):
+        if key not in data:
+            bad(f'missing "{key}"')
+    if data.get('columns') != ORBIT_COLUMNS:
+        bad(f'columns must be {ORBIT_COLUMNS}')
+    years, rows = data['years'], data['rows']
+    if len(years) < 2 or len(years) != len(rows) or any(len(r) != len(ORBIT_COLUMNS) for r in rows):
+        bad('needs one full row per year listed')
+    gaps = {round(b - a, 6) for a, b in zip(years, years[1:])}
+    if len(gaps) != 1 or min(gaps) <= 0:
+        bad('years must be evenly spaced and increasing')
+    if any(not isinstance(v, (int, float)) or v != v for r in rows for v in r):
+        bad('every value must be a number')
+    if any(not (0 <= r[2] < 1 and 0 <= r[9] < 1 and r[1] > 0 and r[8] > 0 and r[7] > 0 and r[14] > 0) for r in rows):
+        bad('an orbit has an impossible size, period or shape')
+    if len(data['masses']) != 3 or len(data['names']) != 3 or len(data['light']) != 3 or abs(sum(data['light']) - 1) > 0.01:
+        bad('needs three masses, three names and three light shares that add up to 1')
+    for f in ('source', 'made_by'):
+        if not os.path.exists(os.path.join(ROOT, data[f])):
+            bad(f'"{f}" points at {data[f]}, which is not in the repository')
+    data['pair_period'] = rows[len(rows) // 2][7]
+    return data
+
+
 def copy_case_assets(cases):
     for c in cases:
         dst = os.path.join(OUT, 'cases', c['slug'])
@@ -417,6 +453,9 @@ def copy_case_assets(cases):
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
+        oj = os.path.join(ROOT, 'cases', c['folder'], 'orbit-sim.json')
+        if os.path.exists(oj):
+            shutil.copy(oj, os.path.join(dst, 'orbit-sim.json'))
 
 
 def load_gates():
