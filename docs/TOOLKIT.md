@@ -92,6 +92,6 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
 ## How long a candidate takes (measured 26 Nov)
 
 About 8 minutes per repeating-dip candidate without TRICERATOPS (almost all of it the pixel test), and
-13-47 minutes with it. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period).
+13-47 minutes with it. TRICERATOPS now runs by default on every candidate the other deep tests did not rule out (`deep_periodic(run_triceratops='survivors')`), so budget the longer figure for survivors; pass `run_triceratops=False` only for a quick look, and `True` to run it even on a ruled-out signal. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period).
 Details per stage: [validation report](../searches/toolkit-validation-2026-11-26/REPORT.md#how-long-does-each-candidate-take),
 numbers in `searches/toolkit-validation-2026-11-26/numbers.json`.
