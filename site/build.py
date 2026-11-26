@@ -96,6 +96,11 @@ def repo_href(site, case_dir, href):
     if re.match(r'https?://', href):
         return href
     p = os.path.normpath(os.path.join('cases', case_dir, href)).replace(os.sep, '/')
+    if not os.path.exists(os.path.join(ROOT, p)):
+        # not in the case folder: accept a path from the top of the repository (searches/..., docs/...)
+        p = os.path.normpath(href).replace(os.sep, '/')
+        if p.startswith('..') or not os.path.exists(os.path.join(ROOT, p)):
+            raise SchemaError(f'cases/{case_dir}: "{href}" is not a file in the case folder or in the repository')
     kind = 'tree' if href.endswith('/') else 'blob'
     return f'{site["repo"]}/{kind}/main/{p}'
 

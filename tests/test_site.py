@@ -63,7 +63,22 @@ def test_unlisted_search_folder_is_rejected(tmp_path):
     site_build.check_search_folders(runs, str(tmp_path))
 
 
-def test_internal_links_resolve(built):
+def test_repository_links_point_at_real_files(built):
+    repo = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))['repo']
+    n = 0
+    for page in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True):
+        for path in re.findall(re.escape(repo) + r'/(?:blob|tree)/main/([^"#?]+)', open(page, encoding='utf-8').read()):
+            n += 1
+            assert os.path.exists(os.path.join(ROOT, path)), f'{os.path.relpath(page, site_build.OUT)} links to {path}, which is not in the repository'
+    assert n > 20
+
+
+def test_missing_source_file_is_rejected():
+    with pytest.raises(site_build.SchemaError, match='not a file'):
+        site_build.repo_href({'repo': 'https://example.org/r'}, 'TIC278139343', 'data/no_such_file.json')
+
+
+
     for path in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True):
         if path.endswith('404.html'):
             continue
