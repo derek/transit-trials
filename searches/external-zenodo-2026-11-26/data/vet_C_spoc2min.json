@@ -1,0 +1,85 @@
+{
+ "key": "C",
+ "src": "spoc2min",
+ "P": 11.13274,
+ "T0": 4000.8650000002235,
+ "dur_h": 1.52,
+ "points": 16441,
+ "sectors": [
+  32
+ ],
+ "depth_ppm": 755.1340549823982,
+ "depth_err_ppm": 146.82330582243125,
+ "snr": 5.14314843105127,
+ "n_events": 2,
+ "rand_median_ppm": -23.850520284371896,
+ "per_sector": {
+  "32": {
+   "depth_ppm": 755.1340549823982,
+   "err_ppm": 145.25252700436675,
+   "n": 2
+  }
+ },
+ "odd": {
+  "depth_ppm": NaN,
+  "err_ppm": 194.61430345660065,
+  "n": 0
+ },
+ "even": {
+  "depth_ppm": 755.1340549823982,
+  "err_ppm": 190.3663958544352,
+  "n": 2
+ },
+ "odd_even_sigma": null,
+ "secondary": {
+  "depth_ppm": 318.35277238621705,
+  "err_ppm": 146.82330582243125,
+  "n": 2,
+  "sigma": 2.1682713830952305
+ },
+ "secondary_scan_max": [
+  0.5000000000000002,
+  318.35277238621705,
+  2.1682713830952305
+ ],
+ "shorter_period_tests": {
+  "P/2": {
+   "extra_epoch_depth_ppm": 318.35277238621705,
+   "n": 2,
+   "sigma_below_claimed": 2.97487704795604
+  },
+  "P/3": {
+   "extra_epoch_depth_ppm": -96.22017887731818,
+   "n": 4,
+   "sigma_below_claimed": 5.798495198639294
+  },
+  "P/4": {
+   "extra_epoch_depth_ppm": 163.84780256032016,
+   "n": 6,
+   "sigma_below_claimed": 4.027196153294507
+  },
+  "P/5": {
+   "extra_epoch_depth_ppm": -42.30666071681972,
+   "n": 9,
+   "sigma_below_claimed": 5.431295196851419
+  }
+ },
+ "events": [
+  {
+   "epoch": -164,
+   "tc": 2175.0956400002233,
+   "depth_ppm": 624.4462613246293,
+   "n_in": 36,
+   "sector": 32
+  },
+  {
+   "epoch": -162,
+   "tc": 2197.3611200002233,
+   "depth_ppm": 885.821848640167,
+   "n_in": 36,
+   "sector": 32
+  }
+ ],
+ "median_over_mean": 1.0,
+ "max_single_share": 0.5865328432716593
+}
