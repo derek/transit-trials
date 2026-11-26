@@ -53,6 +53,11 @@ facts:                      # every fact names the file its number comes from
 tests:                      # test = a key in site/content/tests.yaml
   - {test: pixels, outcome: pass, result: "One sentence saying what was measured."}
   # outcome: pass | fail | caveat | unmeasured | info
+star:                       # optional: a profile of the host star, shown as "The star"
+  intro: "One plain sentence."   # optional
+  rows:                     # every row names its source, like facts
+    - {label: Spin, value: "None found from 0.5 to 13 days", note: "optional", kind: not_found, source: star/data/rot.json}
+    # kind: measured (default) | estimate (an inference, labelled on the page) | not_found (looked, nothing there)
 caveats: ["..."]            # optional
 next_steps: ["..."]         # optional
 lesson: "..."               # optional: what this case taught the process

@@ -385,3 +385,7 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .trichip { display: inline-block; font: 600 .82rem var(--sans); padding: 4px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-variant-numeric: tabular-nums; }
 .trichip.tone-good { background: var(--good-bg); color: var(--good); } .trichip.tone-bad { background: var(--bad-bg); color: var(--bad); }
 .trichip abbr { text-decoration: none; }
+
+.deflist.star .value { color: var(--text); display: block; }
+.deflist.star .note { display: block; font-size: .85rem; margin-top: 2px; }
+.deflist.star .src { display: block; font-size: .78rem; color: var(--faint); overflow-wrap: anywhere; margin-top: 2px; }
