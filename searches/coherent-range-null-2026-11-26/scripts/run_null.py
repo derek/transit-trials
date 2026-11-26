@@ -2,7 +2,12 @@
 SDE floor vetted and judged by the current periodic gates. Resumable; archive failures are retried on
 the next call and never counted (they stay 'error' rows = unmeasured).
 
-  NUMBA_NUM_THREADS=1 python3 run_null.py TICS.csv OUTDIR [--procs 4] [--floor 12] [--real]
+  NUMBA_NUM_THREADS=1 python3 run_null.py TICS.csv OUTDIR [--procs 4] [--floor 12] [--real] [--reuse OLD_SEARCH.jsonl OLD_TOOLS_DIR]
+
+--reuse: the search of a star is copied from an earlier run when the prepared light curve (the only input
+of the search) is bit-for-bit what the earlier code (OLD_TOOLS_DIR, a checkout of that commit's tools/) made;
+otherwise it is searched again. Vetting and gates are always redone with the current code. Each search
+record says which happened (reused: true/false).
 
 --real runs the same thing on the light curves as they are (used for the known-TOI hosts).
 """
@@ -33,8 +38,42 @@ PROCS = int(A[A.index('--procs') + 1]) if '--procs' in A else 4
 CAL = gates.load('periodic_gates', 5)
 
 
+REUSE = {}
+OLD_TOOLS = None
+if '--reuse' in A:
+    i = A.index('--reuse')
+    REUSE = {json.loads(l)['tic']: json.loads(l) for l in open(A[i + 1])}
+    OLD_TOOLS = A[i + 2]
+
+
+def _old_prep_sha(tic):
+    """sha of prep() from the earlier code, computed in a separate interpreter."""
+    import subprocess
+    code = ("import sys,hashlib,numpy as np; sys.path.insert(0,%r); from transit import data,periodic; "
+            "L=data.load(%d); st=data.star(%d,gaia=False); t,f,sd,_=periodic.prep(L,invert=%r,star=st); "
+            "print(hashlib.sha256(t.tobytes()+f.tobytes()+np.float64(sd).tobytes()).hexdigest())" % (OLD_TOOLS, tic, tic, INV))
+    r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
+    return r.stdout.strip().splitlines()[-1] if r.returncode == 0 and r.stdout.strip() else None
+
+
+def _search(tic):
+    import hashlib
+    import numpy as np
+    from transit import data, periodic
+    if tic in REUSE:
+        try:
+            L = data.load(tic); st = data.star(tic, gaia=False)
+            t, f, sd, _ = periodic.prep(L, invert=INV, star=st)
+            new = hashlib.sha256(t.tobytes() + f.tobytes() + np.float64(sd).tobytes()).hexdigest()
+            if new == _old_prep_sha(tic):
+                return dict(REUSE[tic], reused=True)
+        except Exception:
+            pass
+    return dict(pipeline.search_star(tic, invert=INV), reused=False)
+
+
 def one(tic):
-    rec = pipeline.search_star(tic, invert=INV)
+    rec = _search(tic)
     if 'error' in rec:
         return rec, []
     try:
