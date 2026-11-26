@@ -49,6 +49,10 @@ tests:
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.025-0.030 over three runs, above the 0.015 validation line (the author also claims no validation)."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.21 (55th percentile of similar stars). Gaia radial velocities rule out a companion above about 8 Jupiter masses on this orbit."}
   - {test: old_photos, outcome: info, result: "The star moved 5 arcseconds since the 1954 Palomar plates. Nothing clear is at its present position, but the test is weak."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 1.0 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 5.76 days, not the 3.183-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 6.4, 9.2; each must be above 2). (source: searches/case-backfill-2026-11-26/data/results.json)"}
 related:
   - {name: "TOI-7930.01 (11.13 days)", verdict: lead, text: "About 1080 ppm (2.1 Earth radii). Called tentative by the author, but clearly confirmed in Sector 110 (1301 ± 171 ppm, about 7.6 sigma) and on the target in the pixels. Its false-positive chance is about 9%, and it narrowly misses the noise test (19.9 vs 21.5)."}
 caveats:

@@ -49,6 +49,10 @@ tests:
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.00 (58th percentile of similar stars). Gaia radial velocities rule out any companion above about 14 Jupiter masses on this orbit."}
   - {test: old_photos, outcome: unmeasured, result: "The star has moved only 2-3 arcseconds since 1979, so old plates can't show what is behind it now."}
   - {test: asteroid, outcome: pass, result: "No known asteroid within 3 arcminutes at any of the five dip times (SkyBoT)."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 0.7 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 5.18 days, not the 36.339-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 28.0, 22.1; each must be above 2). (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "Our photometry isn't corrected for the 6% light from other stars, so our depths are about 6% low."
   - "A fifth, earlier dip in Sector 66 (1750 ± 312 ppm) sits on strong scattered light. The author left it out, and so do we."

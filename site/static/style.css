@@ -220,6 +220,7 @@ table.matrix th[scope=row] { position: sticky; left: 0; background: var(--card);
 table.matrix thead th:first-child { position: sticky; left: 0; z-index: 2; }
 .cell { position: relative; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-size: 1rem; }
 .cell.o-pass { background: var(--good-bg); color: var(--good); } .cell.o-fail { background: var(--bad-bg); color: var(--bad); }
+.cell.na { color: var(--faint); font-size: .7rem; }
 .cell.o-caveat, .cell.o-unmeasured { background: var(--warn-bg); color: var(--warn); } .cell.o-info { background: var(--info-bg); color: var(--info); }
 tr.superseded { color: var(--faint); } .tag { font-size: .75rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
 table.log { min-width: 820px; font-size: .84rem; }

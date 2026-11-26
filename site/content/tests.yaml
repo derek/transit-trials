@@ -7,6 +7,7 @@ known:
   how: Cross-match ExoFOP's TOI and CTOI lists, the NASA Exoplanet Archive, NASA's own detections (TCEs) at every period ratio up to 10, the literature (ADS), SIMBAD and the variable-star index.
   fail_looks_like: Someone already reported it, or NASA's pipeline already flagged and dismissed it.
   group: novelty
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
 pixels:
   name: Right star?
   question: Which star in the blurry TESS pixel actually dims?
@@ -14,6 +15,7 @@ pixels:
   how: Subtract in-dip images from out-of-dip images, then fit every nearby Gaia star in turn as the only source. A fake dip injected on the target must come back on the target.
   fail_looks_like: The missing light lines up with a neighbour.
   group: pixels
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
 faint_neighbour:
   name: Faint-neighbour limit
   question: Could a star too faint to notice be responsible?
@@ -21,6 +23,7 @@ faint_neighbour:
   how: A star cannot lose more light than it has. The dip's depth sets how faint a culprit could be; every catalogued star brighter than that is tested.
   fail_looks_like: A bright-enough neighbour fits as well as the target.
   group: pixels
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
 density:
   name: Star density from the dip's shape
   question: Does the dip fit the star we think it is on?
@@ -28,6 +31,7 @@ density:
   how: How long a transit lasts, and how fast it starts and ends, fixes the density of the star being crossed. Compare with our own measurement of the star from its brightness and distance.
   fail_looks_like: The densities disagree, or the path only grazes the star's edge.
   group: shape
+  applies_to: [planet-candidate, single-transit, impostor]
 odd_even:
   name: Odd against even
   question: Are alternate dips the same depth?
@@ -35,6 +39,7 @@ odd_even:
   how: Two unequal stars eclipse each other alternately, giving deep, shallow, deep, shallow. Stack odd and even dips separately and compare.
   fail_looks_like: Odd and even dips differ.
   group: light-curve
+  applies_to: [planet-candidate, impostor, eclipsing-binary]
 secondary:
   name: Second eclipse
   question: Is there a second dip half an orbit later?
@@ -42,6 +47,7 @@ secondary:
   how: A companion that shines is hidden when it passes behind the star, causing a second, shallower dip. A planet is too dim for TESS to notice.
   fail_looks_like: A dip at half-phase.
   group: light-curve
+  applies_to: [planet-candidate, impostor, eclipsing-binary]
 shape:
   name: Shape test
   question: Could a bigger object, grazing or diluted, make the same dip?
@@ -49,6 +55,7 @@ shape:
   how: Refit the dip forcing larger and larger companions at any grazing angle and with any amount of blended light, and see how much worse the fit gets.
   fail_looks_like: A star-sized companion fits as well as a planet-sized one.
   group: shape
+  applies_to: [planet-candidate, single-transit, impostor]
 holdout:
   name: Predict the future
   question: Does it keep time in data the search never saw?
@@ -56,6 +63,7 @@ holdout:
   how: Fix the schedule using older data only, then look at newer sectors (or older ones) that played no part in the search.
   fail_looks_like: Dips missing, late, or a different depth.
   group: time
+  applies_to: [planet-candidate, impostor, eclipsing-binary]
 seasons:
   name: Every season
   question: Is the signal there in every observing season?
@@ -63,6 +71,7 @@ seasons:
   how: Hide each observing season in turn and predict it from the others.
   fail_looks_like: The signal lives in one season.
   group: time
+  applies_to: [planet-candidate, impostor]
 null_run:
   name: Upside-down null
   question: Could noise alone score this high?
@@ -70,6 +79,7 @@ null_run:
   how: Flip every light curve upside down and run the identical search. Dips become bumps the search ignores, so anything it finds is a false alarm by construction. The real detection must beat the strongest of those.
   fail_looks_like: Flipped data produce an equally strong signal.
   group: noise
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
 rotation:
   name: Not starspots
   question: Is it the star's own rotation?
@@ -77,6 +87,7 @@ rotation:
   how: Measure the star's rotation period and compare with the signal's period, its double and its half.
   fail_looks_like: Same period as the rotation.
   group: light-curve
+  applies_to: [planet-candidate, impostor]
 old_photos:
   name: Old photographs
   question: Is something hiding behind the star?
@@ -84,6 +95,7 @@ old_photos:
   how: Nearby stars drift across the sky. On survey plates from decades ago, the spot the star occupies today was empty or it was not.
   fail_looks_like: A background star at today's position.
   group: pixels
+  applies_to: [planet-candidate, single-transit, impostor]
 companion:
   name: Hidden companion
   question: Is the star really single?
@@ -91,6 +103,7 @@ companion:
   how: Gaia's quality numbers (RUWE and others) rise when a star wobbles or looks double. Compare with thousands of similar stars, and refit the dip for each possible unseen host.
   fail_looks_like: High RUWE, a listed binary, or a companion host that fits as well.
   group: star
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary]
 fpp:
   name: False-positive calculator
   question: What do the standard statistics say?
@@ -98,6 +111,7 @@ fpp:
   how: TRICERATOPS compares the planet explanation with every eclipsing-binary scenario. Reported raw, and again after removing scenarios the pixel tests exclude.
   fail_looks_like: Above 1.5% the candidate cannot be called statistically validated.
   group: statistics
+  applies_to: [planet-candidate, single-transit, impostor]
 second_vetter:
   name: Second opinion
   question: Does an independent, published vetting tool agree?
@@ -105,6 +119,7 @@ second_vetter:
   how: Run LEO-Vetter (Kunimoto et al. 2025) on all data and on held-out sectors. Never used as the only vetter.
   fail_looks_like: A false-alarm or false-positive flag.
   group: statistics
+  applies_to: [planet-candidate, impostor]
 injection:
   name: Make it fail on purpose
   question: Can each test actually fail?
@@ -112,6 +127,7 @@ injection:
   how: Feed the tests fakes built to fail (an empty light curve, unequal eclipses, a second eclipse, a V shape, an oversized eclipse, a dip on the wrong star) and confirm each is caught.
   fail_looks_like: A fake slips through.
   group: self-check
+  applies_to: [planet-candidate, single-transit, impostor]
 second_pipeline:
   name: Second pipeline
   question: Does different software see the same dip?
@@ -119,6 +135,7 @@ second_pipeline:
   how: Compare the NASA SPOC light curve with MIT's independent QLP light curve of the same star.
   fail_looks_like: The dip is in one and not the other.
   group: noise
+  applies_to: [planet-candidate, single-transit, impostor]
 asteroid:
   name: Asteroid check
   question: Was an asteroid crossing the background?
@@ -126,6 +143,7 @@ asteroid:
   how: Look up every known asteroid near the star at the time of the event (SkyBoT, as seen from TESS).
   fail_looks_like: A known asteroid within 3 arcminutes.
   group: noise
+  applies_to: [planet-candidate, single-transit, impostor]
 independent:
   name: Independent evidence
   question: Does anything outside our own analysis point the same way?
@@ -133,6 +151,7 @@ independent:
   how: Gaia's orbit and acceleration solutions, NASA's own centroid measurements, ground-based surveys.
   fail_looks_like: Nothing supports it, or something contradicts it.
   group: independent
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
 luminosity:
   name: Stars match the eclipses
   question: Do the star sizes from the eclipse fit agree with the catalogue stars?
@@ -140,6 +159,7 @@ luminosity:
   how: Fit the eclipses with a two-star model, then compare the brightness those stars should have with what Gaia measures.
   fail_looks_like: Predicted and measured brightness disagree.
   group: shape
+  applies_to: [eclipsing-binary, triple-star]
 retime:
   name: Re-timed from scratch
   question: Does a fresh, independent timing give the same answer?
@@ -147,6 +167,7 @@ retime:
   how: Measure every eclipse time again with a method that follows each eclipse instead of using fixed windows.
   fail_looks_like: The pattern changes or disappears.
   group: time
+  applies_to: [eclipsing-binary, triple-star]
 noise_ceiling:
   name: Noise ceiling
   question: How big a wobble can this star's own noise fake?
@@ -154,6 +175,7 @@ noise_ceiling:
   how: Copy the star's own eclipse into quiet parts of its own light curve, twelve times, and measure the "wobble". The real one must be at least five times the largest fake.
   fail_looks_like: The real wobble is within reach of the fakes.
   group: noise
+  applies_to: [triple-star]
 wobble_recovery:
   name: Recover a hidden wobble
   question: Would the method find and measure a wobble that is really there?
@@ -161,6 +183,7 @@ wobble_recovery:
   how: Hide the best-fit wobble at full, half and quarter size in fake eclipses and recover it.
   fail_looks_like: Missed, or the wrong period comes back.
   group: self-check
+  applies_to: [triple-star]
 pri_sec:
   name: Primary against secondary
   question: Is it a third star or just a turning orbit?
@@ -168,6 +191,7 @@ pri_sec:
   how: A third star shifts both kinds of eclipse the same way. A turning oval orbit shifts them in opposite directions.
   fail_looks_like: The two kinds move oppositely.
   group: time
+  applies_to: [triple-star]
 physics:
   name: Physically possible?
   question: Does the implied third star make sense?
@@ -175,6 +199,7 @@ physics:
   how: Compare the third star's implied mass with the system's total brightness, and estimate the direct gravitational effect.
   fail_looks_like: Impossible masses, meaning the simple model is wrong.
   group: star
+  applies_to: [triple-star]
 ellipsoidal:
   name: Egg-shape test
   question: Is something heavy orbiting the star itself?
@@ -182,6 +207,7 @@ ellipsoidal:
   how: A heavy companion this close tidally stretches the star, which then brightens and dims twice per orbit. Measure that wiggle in the undetrended light curve, and recover a fake one injected on purpose. Gaia's velocity scatter gives a second, weaker limit.
   fail_looks_like: A wiggle at half the period big enough to mean more than 13 Jupiter masses.
   group: star
+  applies_to: [planet-candidate, impostor]
 gaia_eb_neighbour:
   name: Gaia eclipsing binary next door?
   question: Does Gaia already list an eclipsing pair nearby with the same period?
@@ -189,6 +215,7 @@ gaia_eb_neighbour:
   how: Look within 2 arcminutes in Gaia's catalogue of eclipsing binaries for one whose period matches the dip's (or is double or half of it) and that is bright enough to cause it. Checked on settled NASA candidates the cutoff was never tuned on, it flagged 0 of 623 real planets and 62 of 502 false positives (searches/vetting-tests-2026-11-26/results/test_table_holdout.csv).
   fail_looks_like: A catalogued eclipsing binary next door, at the same period, bright enough to make the dip.
   group: pixels
+  applies_to: [planet-candidate, impostor]
 gaia_rv_scatter:
   name: Gaia velocity scatter
   question: Does the star's speed toward and away from us jump around more than a planet could cause?
@@ -196,3 +223,4 @@ gaia_rv_scatter:
   how: Gaia measured the star's line-of-sight speed many times. A planet tugs its star by metres per second, a stellar companion by kilometres per second. Fail if the scatter is above 8.4 km/s (calibration/vetting_gates_v1.yaml). Only bright stars have this measurement; the rest are unmeasured. On held-out settled candidates it flagged 8 of 484 real planets and 96 of 380 false positives (same results file).
   fail_looks_like: Velocity scatter of many kilometres per second.
   group: star
+  applies_to: [planet-candidate, single-transit, impostor]

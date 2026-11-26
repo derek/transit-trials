@@ -1,0 +1,674 @@
+{
+ "fetched": {
+  "toi": "2026-11-26T02:34:21.369247+00:00",
+  "ctoi": "2026-11-26T02:34:22.482405+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z"
+ },
+ "calibration": [
+  "calibration/vetting_gates_v1.yaml",
+  "calibration/periodic_gates_v4.yaml"
+ ],
+ "stars": {
+  "177037840": {
+   "kind": "planet",
+   "P": 11.243233986241624,
+   "ephemeris": "TOI-7900.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "pass",
+     "value": 3.387440523166579,
+     "detail": "epoch scatter 3.39 km/s vs cut 8.4157"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 1.6054413533662388,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 4.66,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 5281932436819764736,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 102.89236757024145,
+    "dec": -66.51897555980155,
+    "phot_g_mean_mag": 12.147039,
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.6004082,
+    "rv_nb_transits": 50
+   },
+   "vet": {
+    "P": 11.243532623105926,
+    "t0": 1329.9333683766763,
+    "dur_h": 3.389,
+    "depth_ppm": 340.90090277201415,
+    "snr": 8.853586926240874,
+    "rotP": 1.6054413533662388,
+    "rotPow": 0.0017843001568033086,
+    "season_snr": [
+     4.66,
+     7.8
+    ],
+    "oe_sig_scatter": 0.07195456668519133,
+    "sec_sig": null
+   }
+  },
+  "235057120": {
+   "kind": "planet",
+   "P": 13.174281238060736,
+   "ephemeris": "TOI-7552.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "pass",
+     "value": 2.1805755297711413,
+     "detail": "epoch scatter 2.18 km/s vs cut 8.4157"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 9.493206066838138,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 7.06,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 4768586087193321088,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 83.32572993376236,
+    "dec": -53.90562136055962,
+    "phot_g_mean_mag": 11.737622,
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.6628368,
+    "rv_nb_transits": 17
+   },
+   "vet": {
+    "P": 13.174281238060756,
+    "t0": 1327.9161383568337,
+    "dur_h": 3.066,
+    "depth_ppm": 437.2613856051937,
+    "snr": 12.647988013665767,
+    "rotP": 9.493206066838138,
+    "rotPow": 0.03366805462813606,
+    "season_snr": [
+     7.54,
+     7.06,
+     7.4
+    ],
+    "oe_sig_scatter": 1.3254913871378937,
+    "sec_sig": null
+   }
+  },
+  "237926599": {
+   "kind": "planet",
+   "P": 11.182743344116105,
+   "ephemeris": "TOI-7879.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 4.974784576212953,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 4.78,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 4673166452341867136,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 57.90450365364407,
+    "dec": -63.887525990152916,
+    "phot_g_mean_mag": 12.809798,
+    "rv_method_used": 2,
+    "radial_velocity_error": 1.5833323,
+    "rv_nb_transits": 38
+   },
+   "vet": {
+    "P": 11.182743344116094,
+    "t0": 1335.6124138026248,
+    "dur_h": 1.7619000000000002,
+    "depth_ppm": 1322.093216181864,
+    "snr": 14.561638469915328,
+    "rotP": 4.974784576212953,
+    "rotPow": 0.00325151554126616,
+    "season_snr": [
+     4.78,
+     9.5,
+     10.6
+    ],
+    "oe_sig_scatter": 1.6274371590956922,
+    "sec_sig": null
+   }
+  },
+  "238334463": {
+   "kind": "planet",
+   "P": 6.168225285165661,
+   "ephemeris": "TOI-7737.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 1
+    },
+    "rotation": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    },
+    "seasons": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    }
+   },
+   "gaia": {
+    "source_id": 5514505018980256896,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 120.60930718263785,
+    "dec": -49.32550768520584,
+    "phot_g_mean_mag": 12.719586,
+    "rv_method_used": 2,
+    "radial_velocity_error": 2.3423486,
+    "rv_nb_transits": 19
+   },
+   "lc_error": "KeyError('pdcsap_flux')"
+  },
+  "25154148": {
+   "kind": "planet",
+   "P": 27.483925441287084,
+   "ephemeris": "TOI-7673.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "pass",
+     "value": 2.33521452052503,
+     "detail": "epoch scatter 2.34 km/s vs cut 8.4157"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    },
+    "seasons": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    }
+   },
+   "gaia": {
+    "source_id": 4668849971552846720,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 63.107417366029026,
+    "dec": -66.76556950011455,
+    "phot_g_mean_mag": 11.948688,
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.5434852,
+    "rv_nb_transits": 29
+   },
+   "lc_error": "KeyError('pdcsap_flux')"
+  },
+  "279475441": {
+   "kind": "planet",
+   "P": 2.681220771021437,
+   "ephemeris": "TOI-7871.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "pass",
+     "value": 6.241665771779991,
+     "detail": "epoch scatter 6.24 km/s vs cut 8.4157"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 3.123667160856147,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 3.26,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 5480434967561783936,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 105.0760384088803,
+    "dec": -59.32224896271537,
+    "phot_g_mean_mag": 12.009082,
+    "rv_method_used": 1,
+    "radial_velocity_error": 2.01983,
+    "rv_nb_transits": 15
+   },
+   "vet": {
+    "P": 2.6812015977183807,
+    "t0": 1325.7509098237385,
+    "dur_h": 1.449,
+    "depth_ppm": 531.5497078894942,
+    "snr": 17.276920015547486,
+    "rotP": 3.123667160856147,
+    "rotPow": 0.054258736162505525,
+    "season_snr": [
+     8.54,
+     15.27,
+     3.26
+    ],
+    "oe_sig_scatter": 1.3708207021807677,
+    "sec_sig": null
+   }
+  },
+  "384482338": {
+   "kind": "planet",
+   "P": 3.672716136771796,
+   "ephemeris": "TOI-7766.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    },
+    "seasons": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    }
+   },
+   "gaia": {
+    "source_id": 5303882880811853312,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 136.60553412269587,
+    "dec": -57.38826192303202,
+    "phot_g_mean_mag": 12.9229555,
+    "rv_method_used": 2,
+    "radial_velocity_error": 1.1985642,
+    "rv_nb_transits": 28
+   },
+   "lc_error": "KeyError('pdcsap_flux')"
+  },
+  "4206066": {
+   "kind": "planet",
+   "P": 3.1827878402870677,
+   "ephemeris": "TOI-7930.02",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "pass",
+     "value": 1.0114545864612583,
+     "detail": "epoch scatter 1.01 km/s vs cut 8.4157"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 5.75633601526518,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 6.36,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 3220388198192519424,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 80.85982665567226,
+    "dec": -1.3269640103386409,
+    "phot_g_mean_mag": 10.512974,
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.22067308,
+    "rv_nb_transits": 33
+   },
+   "vet": {
+    "P": 3.1827878402870717,
+    "t0": 1468.4261522103793,
+    "dur_h": 1.775,
+    "depth_ppm": 384.6869464531463,
+    "snr": 11.261733801663302,
+    "rotP": 5.75633601526518,
+    "rotPow": 0.18555647303995315,
+    "season_snr": [
+     6.36,
+     9.19
+    ],
+    "oe_sig_scatter": 0.044738162147057385,
+    "sec_sig": null
+   }
+  },
+  "38699429": {
+   "kind": "planet",
+   "P": 11.718161,
+   "ephemeris": "case.yaml facts",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 6.541875988626809,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 12.68,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 4676612253064169344,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 66.18978863407786,
+    "dec": -62.008455054461145,
+    "phot_g_mean_mag": 16.80283,
+    "rv_method_used": NaN,
+    "radial_velocity_error": NaN,
+    "rv_nb_transits": NaN
+   },
+   "vet": {
+    "P": 11.718161000000014,
+    "t0": 1329.5291479570822,
+    "dur_h": 1.001,
+    "depth_ppm": 24172.55382653058,
+    "snr": 28.26274338125113,
+    "rotP": 6.541875988626809,
+    "rotPow": 0.0024811318654320673,
+    "season_snr": [
+     12.68,
+     19.46,
+     16.16
+    ],
+    "oe_sig_scatter": 0.4505316770578707,
+    "sec_sig": null
+   }
+  },
+  "402710280": {
+   "kind": "planet",
+   "P": 36.34,
+   "ephemeris": "case.yaml facts (duration: starting guess, refined)",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "pass",
+     "value": 0.6948832292403496,
+     "detail": "epoch scatter 0.69 km/s vs cut 8.4157"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 5.177236261800718,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 22.14,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 5828441289812582400,
+    "_match": "dr2_neighbourhood",
+    "ra": 248.5242026111537,
+    "dec": -63.54961908541294,
+    "phot_g_mean_mag": 9.781032,
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.17079891,
+    "rv_nb_transits": 26
+   },
+   "vet": {
+    "P": 36.339189334023814,
+    "t0": 1657.8192917291444,
+    "dur_h": 5.6,
+    "depth_ppm": 1552.3229410465667,
+    "snr": 35.29493509028062,
+    "rotP": 5.177236261800718,
+    "rotPow": 0.12325259996944324,
+    "season_snr": [
+     28.04,
+     22.14
+    ],
+    "oe_sig_scatter": NaN,
+    "sec_sig": null
+   }
+  },
+  "307036187": {
+   "kind": "impostor",
+   "P": 2.840458807904285,
+   "ephemeris": "TOI-7555.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 2.783435559561668,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 12.49,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 5221290900213530112,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 123.1622974632728,
+    "dec": -71.94841526415429,
+    "phot_g_mean_mag": 12.861474,
+    "rv_method_used": 2,
+    "radial_velocity_error": 1.7948132,
+    "rv_nb_transits": 21
+   },
+   "vet": {
+    "P": 2.840458807904281,
+    "t0": 1356.5219902492142,
+    "dur_h": 2.747,
+    "depth_ppm": 853.6587321488735,
+    "snr": 19.236918219496562,
+    "rotP": 2.783435559561668,
+    "rotPow": 0.03471017285276031,
+    "season_snr": [
+     12.49,
+     14.62
+    ],
+    "oe_sig_scatter": 0.42664774084426904,
+    "sec_sig": null
+   }
+  },
+  "45636452": {
+   "kind": "impostor",
+   "P": 26.65561501678556,
+   "ephemeris": "TOI-7761.01",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "fail",
+     "value": 17.21960506344238,
+     "detail": "epoch scatter 17.22 km/s vs cut 8.4157"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    },
+    "seasons": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only"
+    }
+   },
+   "gaia": {
+    "source_id": 5302862568373150208,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 130.85383254599165,
+    "dec": -58.51233620116562,
+    "phot_g_mean_mag": 11.901811,
+    "rv_method_used": 1,
+    "radial_velocity_error": 3.8761652,
+    "rv_nb_transits": 31
+   },
+   "lc_error": "KeyError('pdcsap_flux')"
+  },
+  "278139343": {
+   "kind": "impostor",
+   "P": 6.2016,
+   "ephemeris": "case.yaml facts",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "unmeasured",
+     "value": null,
+     "detail": "no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+    },
+    "gaia_eb_neighbour": {
+     "outcome": "pass",
+     "value": 0.0,
+     "detail": [],
+     "n_gaia_ebs_within_120": 0
+    },
+    "rotation": {
+     "outcome": "pass",
+     "value": 3.10161035834941,
+     "detail": "not P,2P,P/2 with power>0.05"
+    },
+    "seasons": {
+     "outcome": "pass",
+     "value": 4.27,
+     "detail": "each > 2"
+    }
+   },
+   "gaia": {
+    "source_id": 5208248046606743168,
+    "_match": "dr3_same_id_as_dr2",
+    "ra": 108.0240960494778,
+    "dec": -79.47122644063856,
+    "phot_g_mean_mag": 13.956599,
+    "rv_method_used": 2,
+    "radial_velocity_error": 1.6142719,
+    "rv_nb_transits": 24
+   },
+   "vet": {
+    "P": 6.201599999999996,
+    "t0": 1325.5234188811735,
+    "dur_h": 2.6599999999999993,
+    "depth_ppm": 1344.4580630459002,
+    "snr": 15.291404651279564,
+    "rotP": 3.10161035834941,
+    "rotPow": 0.003327807400474337,
+    "season_snr": [
+     8.32,
+     4.27,
+     7.29,
+     9.72
+    ],
+    "oe_sig_scatter": 2.6445188346303943,
+    "sec_sig": null
+   }
+  },
+  "193980106": {
+   "kind": "single",
+   "P": null,
+   "ephemeris": "case.yaml facts",
+   "tests": {
+    "gaia_rv_scatter": {
+     "outcome": "pass",
+     "value": 0.17085904594716875,
+     "detail": "epoch scatter 0.17 km/s vs cut 8.4157"
+    }
+   },
+   "gaia": {
+    "source_id": 2083119714778755840,
+    "_match": "dr2_neighbourhood",
+    "ra": 306.907776814556,
+    "dec": 46.73161904297196,
+    "phot_g_mean_mag": 10.628263,
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.12363382,
+    "rv_nb_transits": 3
+   }
+  }
+ }
+}

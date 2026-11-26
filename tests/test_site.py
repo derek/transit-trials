@@ -280,3 +280,21 @@ def test_unmeasured_is_not_shown_as_passed(built):
     """A case with an unmeasured test must show it as unmeasured on its page."""
     html = read('cases', 'tic-193980106', 'index.html')
     assert 'Unmeasured' in html
+
+
+def test_matrix_marks_not_applicable_cells(built):
+    """Star-pair tests on a planet candidate show "n/a"; tests that apply but were never run stay empty."""
+    html = read('falsification', 'index.html')
+    assert 'title="Does not apply to this kind of case">n/a<' in html
+    for k, t in TESTS.items():
+        assert t.get('applies_to'), f'{k} needs applies_to'
+        assert set(t['applies_to']) <= set(site_build.KINDS), k
+
+
+def test_test_without_applies_to_is_rejected(monkeypatch):
+    bad = copy.deepcopy(TESTS)
+    del bad['known']['applies_to']
+    real = site_build.load_yaml
+    monkeypatch.setattr(site_build, 'load_yaml', lambda p: bad if p.endswith('tests.yaml') else real(p))
+    with pytest.raises(site_build.SchemaError, match='applies_to'):
+        site_build.build()

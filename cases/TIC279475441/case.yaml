@@ -46,6 +46,10 @@ tests:
   - {test: ellipsoidal, outcome: pass, result: "No egg-shape wiggle: 3.9 ± 7.4 ppm, where a 0.08-solar-mass star would give about 1,000 ppm. Anything orbiting the target is under about 3 Jupiter masses. A fake 200 ppm wiggle came back at 204 ppm."}
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.87 (three runs 0.872-0.879), 0.84 after removing scenarios our tests exclude; mostly an eclipsing pair bound to the target. Validation needs under 0.015."}
   - {test: asteroid, outcome: info, result: "Not relevant: 349 repeating dips over six years, 80 degrees from the ecliptic."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 6.2 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 3.12 days, not the 2.681-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 3 observing seasons (signal-to-noise 8.5, 15.3, 3.3; each must be above 2). (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "The grazing transit fits are strongly degenerate; the two pipelines' free-density fits disagree, so the profile scan is the summary we trust."
   - "The ESA Gaia archive was offline; Gaia DR3 was read from the ARI Heidelberg mirror."

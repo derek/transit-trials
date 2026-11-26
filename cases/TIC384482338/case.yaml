@@ -44,6 +44,10 @@ tests:
   - {test: ellipsoidal, outcome: caveat, result: "No tidal stretching: 47 ± 40 ppm, so anything orbiting the target is under about 30 Jupiter masses. That rules out a star (a small one would give thousands of ppm) but not a brown dwarf. A fake 300 ppm signal came back at 341."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. Fake odd/even, secondary, V-shaped and oversized signals were all flagged."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.20-0.27 over three runs; 0.06-0.09 after removing scenarios the pixels and the egg-shape test exclude. Validation needs under 0.015."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "Not measured: the star is too faint for Gaia to have published a speed scatter (rv_method_used is not 1). (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "Only 8 sectors of QLP data and no TESS-SPOC light curve, so no held-out test and no second pipeline."
   - "The mass limit (about 30 Jupiter masses) does not separate a giant planet from a brown dwarf."

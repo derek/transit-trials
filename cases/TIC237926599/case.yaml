@@ -43,6 +43,10 @@ tests:
   - {test: companion, outcome: info, result: "RUWE 1.31 (79th percentile of similar stars). A companion star of 0.4-1.0 solar masses hosting the dip fits as well as the target, with a body of 7-13 Earth radii; 0.3 or less is disfavoured."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on either pipeline."}
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.54-0.60 over three runs, mostly an eclipsing or transited companion star; nearby-star part 0.12-0.14. Validation needs under 0.015."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "Not measured: the star is too faint for Gaia to have published a speed scatter (rv_method_used is not 1). (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 4.97 days, not the 11.183-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 3 observing seasons (signal-to-noise 4.8, 9.5, 10.6; each must be above 2). (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "No sectors newer than the discovery search yet, so no held-out test."
   - "Gaia did not measure this star's speed precisely enough for the speed tests, and 11 days is too long for the egg-shape test."

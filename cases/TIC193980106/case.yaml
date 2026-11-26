@@ -32,6 +32,7 @@ tests:
   - {test: faint_neighbour, outcome: pass, result: "No Gaia star brighter than G 18 within 30 arcseconds. Eleven neighbouring TESS stars show no dip at that time (largest 407 ppm)."}
   - {test: density, outcome: info, result: "With one transit the shape gives the period, not a check: the 131-day estimate assumes our own measured star density (1.00 ± 0.14 of the Sun's)."}
   - {test: companion, outcome: caveat, result: "Gaia RUWE 0.93 and small radial-velocity scatter disfavour a star or brown dwarf, but only roughly (three Gaia epochs)."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 0.2 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "Only one transit. The period is inferred, not measured."
   - "A brown dwarf or a faint companion star is not excluded."
