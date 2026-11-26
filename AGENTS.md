@@ -7,6 +7,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never count an outage, timeout, empty input or missing value as a pass.** It is `unmeasured`, and an unmeasured gate can't let a candidate through.
 - **Never call a candidate a planet.** It is a candidate until confirmed in a refereed paper. No "b" names.
 - **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead.
+- **Never put private material on the website.** The site at https://derek.io/transit-trial/ is public even though the repo is private; anything in `case.yaml` or `site/content/` gets published.
 - **Never commit secrets** (for example `ADS_API_TOKEN`; read it from the environment) or files over 5 MB. Bulk data stays on local disk; write down how to regenerate it.
 - **Never force-push main**, and never rewrite someone else's history.
 - **Never copy a headline number from a summary.** Recompute it from raw output and name the source file.
@@ -19,7 +20,8 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Make every new gate fail once on purpose, and add it to `tests/`.
 - Write `provenance.json` next to each run's output (`tools/provenance.py`).
 - Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`.
-- Explain results in plain language: Derek is not an astronomer.
+- Look up a TIC star's Gaia data with `lc.gaia_for_tic(tic)`. The TIC's GAIA column holds **DR2** ids, which are not always the same number in DR3 (TIC 193980106); using it as a DR3 id fails silently.
+- Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
 
 ## Before you commit
 ```bash
