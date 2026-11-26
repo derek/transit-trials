@@ -67,20 +67,29 @@
   if (list) {
     var state = {};
     var count = document.getElementById('casecount');
+    function apply() {
+      var n = 0, cards = list.querySelectorAll('.casecard');
+      cards.forEach(function (c) {
+        var ok = Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      count.textContent = n === cards.length ? 'Showing all ' + n + ' cases.' : 'Showing ' + n + ' of ' + cards.length + ' cases.';
+    }
+    // Each filter is a row of buttons on wide screens and a drop-down on phones; the two stay in step.
     document.querySelectorAll('.chips[data-filter]').forEach(function (group) {
+      var select = group.querySelector('select');
+      function choose(value) {
+        state[group.dataset.filter] = value;
+        group.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.value === value ? 'true' : 'false'); });
+        if (select) { select.value = value; select.classList.toggle('on', !!value); }
+        apply();
+      }
       group.addEventListener('click', function (ev) {
         var b = ev.target.closest('.chip');
-        if (!b) return;
-        state[group.dataset.filter] = b.dataset.value;
-        group.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-        var n = 0, cards = list.querySelectorAll('.casecard');
-        cards.forEach(function (c) {
-          var ok = Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
-          c.hidden = !ok;
-          if (ok) n++;
-        });
-        count.textContent = n === cards.length ? 'Showing all ' + n + ' cases.' : 'Showing ' + n + ' of ' + cards.length + ' cases.';
+        if (b) choose(b.dataset.value);
       });
+      if (select) select.addEventListener('change', function () { choose(select.value); });
     });
   }
 })();
