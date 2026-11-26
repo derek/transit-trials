@@ -81,3 +81,24 @@ def test_duplicate_signal_gets_one_deep_test():
     assert pipeline.duplicate_of(dict(P=23.43630, t0=1329.527, dur_h=1.4), [a]) == a['P']      # 2x alias, same transits
     assert pipeline.duplicate_of(dict(P=11.71815, t0=1335.0, dur_h=1.4), [a]) is None          # same period, other times
     assert pipeline.duplicate_of(dict(P=7.3, t0=1329.527, dur_h=1.4), [a]) is None             # different period
+
+
+def test_copy_of_a_stronger_planet_is_a_duplicate():
+    """A long period that catches 3 of a strong planet's transits is a copy, not a new 3-transit signal
+    (periodic_gates_v5 no longer rejects 3-transit signals by arithmetic). A real planet at that period is not."""
+    from transit import pipeline
+    L = fake_lc(9)
+    t = L['t']
+    K = dict(P=14.5, t0=1500.4 + 0.37 * 14.5, dur_h=3.0, snr=60)
+    copy = dict(P=14.5 * 3 + 0.001, t0=K['t0'], dur_h=3.0, snr=20)        # every 3rd transit of K: n/m alias
+    stray = dict(P=40.277, t0=K['t0'] + 14.5 * 4, dur_h=3.0, snr=20)        # not an n/m <= 3 alias
+    own = dict(P=40.277, t0=1503.1, dur_h=3.0, snr=20)
+    frac = pipeline.shared_transit_frac(stray, K, t)
+    assert pipeline.duplicate_of(copy, [K], t=t) == 14.5
+    assert pipeline.duplicate_of(own, [K], t=t) is None
+    assert pipeline.duplicate_of(stray, [K]) is None                        # without data times: old behaviour
+    rows = pipeline.mark_duplicates([dict(vet=K), dict(vet=own)], t)
+    assert [r['dup_of'] for r in rows] == [None, None]
+    rows = pipeline.mark_duplicates([dict(vet=copy), dict(vet=K)], t)      # order-free: the stronger one is the original
+    assert [r['dup_of'] for r in rows] == [14.5, None]
+    assert frac == frac                                                     # measured (not NaN)

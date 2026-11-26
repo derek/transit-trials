@@ -145,6 +145,10 @@ def syn_cases():
     # exactly three transits in one 54-day season (the 3-transit bug, fix 1)
     C.append(('3 transits, P=17', 'planet', dict(seed=201, seasons=((0, 54),), planets=[(17.0, 1505.3, None, 0.004)])))
     C.append(('3 transits, P=19.5', 'planet', dict(seed=202, seasons=((0, 54),), planets=[(19.5, 1504.1, None, 0.003)])))
+    # exactly three transits spread over two seasons (added with periodic_gates_v5: the one-season cases above
+    # also meet the deliberate ">= 2 seasons" rule, so they can't show the 3-transit fix on their own)
+    C.append(('3 transits over 2 seasons, P=40', 'planet', dict(seed=203, seasons=((0, 54), (365, 419)), planets=[(40.0, 1503.0, None, 0.004)])))
+    C.append(('3 transits over 2 seasons, P=45', 'planet', dict(seed=204, seasons=((0, 54), (365, 419)), planets=[(45.0, 1502.0, None, 0.003)])))
     # a planet on a fast-spinning spotted star (fix 3)
     C.append(('spotted star + planet P=3.1', 'planet', dict(seed=301, planets=[(3.1, 1501.2, None, 0.004)], spots=(0.7, 0.01))))
     # signals that must NOT pass
@@ -206,14 +210,18 @@ def run_syn_case(case):
     truth = [p[0] for p in a.get('planets', [])]
     found = passed = False
     fa = 0
-    for pk in res['peaks']:
-        V = vet.measure(L, SYN_STAR, pk, prepped=prepped)
-        ok, _ = quality_pass(V, SYN_STAR, cal)
+    from transit import pipeline
+    sig = [dict(vet=vet.measure(L, SYN_STAR, pk, prepped=prepped)) for pk in res['peaks']]
+    for r in sig:
+        r['ok'] = quality_pass(r['vet'], SYN_STAR, cal)[0]
+    pipeline.mark_duplicates(sig, prepped[0])
+    for r in sig:
+        V, ok = r['vet'], r['ok']
         hit = any(_match(V['P'], P) for P in truth)
         alias = any(_match(V['P'], P, ratios=gates.ratios(cal)) for P in truth)
         found |= hit
         passed |= hit and ok
-        fa += ok and not alias
+        fa += ok and not alias and r['dup_of'] is None    # a copy re-uses a stronger signal's dips: judged with it
     return dict(name=name, kind=kind, found=bool(found), passed=bool(passed), false_alarms=int(fa))
 
 
@@ -239,7 +247,7 @@ def fast(procs=4):
 # ---------------------------------------------------------------- deep tier: real light curves (lccache / MAST)
 def _deep_search_triage(args):
     tic, invert, inj = args
-    from transit import pipeline, data, periodic, inject
+    from transit import pipeline, data, periodic, inject  # noqa: F401
     cal = current_periodic_cal()
     try:
         L = data.load(tic); st = data.star(tic)
@@ -249,10 +257,12 @@ def _deep_search_triage(args):
         prepped = periodic.prep(L, invert=invert, star=st)
         from transit import vet
         out = []
-        for pk in res['peaks']:
-            V = vet.measure(L, st, pk, prepped=prepped, invert=invert)
-            ok, r = quality_pass(V, st, cal)
-            out.append(dict(P=V['P'], ok=bool(ok), verdict=r.verdict))
+        sig = [dict(vet=vet.measure(L, st, pk, prepped=prepped, invert=invert)) for pk in res['peaks']]
+        for d in sig:
+            d['ok'], d['res'] = quality_pass(d['vet'], st, cal)
+        pipeline.mark_duplicates(sig, prepped[0])
+        for d in sig:
+            out.append(dict(P=d['vet']['P'], ok=bool(d['ok']), verdict=d['res'].verdict, dup_of=d['dup_of']))
         return dict(tic=tic, signals=out)
     except Exception as e:
         return dict(tic=tic, error=repr(e)[:300])
@@ -295,7 +305,7 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7):
     for r in rn:
         if 'error' in r:
             unmeasured += 1; continue
-        m['deep_null_false_alarms'] += sum(s['ok'] for s in r['signals'])
+        m['deep_null_false_alarms'] += sum(s['ok'] and s.get('dup_of') is None for s in r['signals'])
     for j, r in zip(inj_jobs, ri):
         if 'error' in r or j[2] is None:
             unmeasured += 1; continue

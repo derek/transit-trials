@@ -60,9 +60,29 @@ def vet_peak(tic, peak, invert=False, L=None, st=None, prepped=None):
     return _vet.measure(L, st, peak, prepped=prepped, invert=invert)
 
 
-def duplicate_of(V, kept, tol=0.003):
+def shared_transit_frac(V, K, t):
+    """Share of V's transits (those with data in times `t`) that fall on one of K's transits. A strong planet's
+    dips also line up, by chance, with long periods that catch 3-4 of them (periodic_gates_v5 lets 3-transit
+    signals through, so these must be caught as copies, not counted as new signals)."""
+    t = np.asarray(t)
+    if not len(t) or not all(np.isfinite([V['P'], V['t0'], K['P'], K['t0']])):
+        return np.nan
+    w = max(V.get('dur_h', 2), K.get('dur_h', 2)) / 24
+    n0, n1 = np.floor((t.min() - V['t0']) / V['P']), np.ceil((t.max() - V['t0']) / V['P'])
+    tc = V['t0'] + V['P'] * np.arange(n0, n1 + 1)
+    idx = np.clip(np.searchsorted(t, tc), 1, len(t) - 1)
+    has = np.minimum(np.abs(t[idx] - tc), np.abs(t[idx - 1] - tc)) < w / 2
+    tc = tc[has]
+    if not len(tc):
+        return np.nan
+    dk = ((tc - K['t0']) / K['P'] + 0.5) % 1 - 0.5
+    return float(np.mean(np.abs(dk * K['P']) < w))
+
+
+def duplicate_of(V, kept, tol=0.003, t=None, max_shared=0.5):
     """Period of an already-kept signal this one repeats (same period within tol, or n/m <= 3 of it, and
-    transits at the same times), else None. Stops one signal from getting two sets of deep tests."""
+    transits at the same times), else None. Stops one signal from getting two sets of deep tests.
+    With the data times `t`, also a signal whose transits are mostly (>= max_shared) another signal's transits."""
     for K in kept:
         for n in (1, 2, 3):
             for m in (1, 2, 3):
@@ -71,7 +91,19 @@ def duplicate_of(V, kept, tol=0.003):
                     dt = ((V['t0'] - K['t0']) / Pm + 0.5) % 1 - 0.5
                     if abs(dt * Pm) < max(V.get('dur_h', 2), K.get('dur_h', 2)) / 24:
                         return K['P']
+        if t is not None and shared_transit_frac(V, K, t) >= max_shared:
+            return K['P']
     return None
+
+
+def mark_duplicates(rows, t):
+    """rows: dicts with 'vet'. Sets row['dup_of'] to the period of a stronger (higher SNR) signal whose dips it
+    re-uses (passing or not). A copy is never a separate signal: if the original fails, the copy fails with it
+    (e.g. 3 of a weak 23-day planet's dips refolded at 73.6 days must not pass where the full signal failed)."""
+    order = sorted(range(len(rows)), key=lambda i: -(rows[i]['vet'].get('snr') or 0))
+    for j, i in enumerate(order):
+        rows[i]['dup_of'] = duplicate_of(rows[i]['vet'], [rows[k]['vet'] for k in order[:j]], t=t)
+    return rows
 
 
 def triage_star(rec, cal, invert=False, sde_floor=None, kn=None):
@@ -93,7 +125,7 @@ def triage_star(rec, cal, invert=False, sde_floor=None, kn=None):
         res = gates.evaluate(V, st, tce_p, known_p, cal)
         out.append(dict(tic=tic, invert=invert, peak=p, vet=V, verdict=res.verdict,
                         outcomes=[list(o) for o in res.outcomes], star=dict(rad=st['rad'], mass=st['mass'])))
-    return out
+    return mark_duplicates(out, prepped[0])          # dup_of: copies of a stronger signal in this star
 
 
 def main(argv=None):
