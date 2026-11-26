@@ -10,6 +10,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Planet run 3 | 4,557 K dwarfs | project folder `discovery-tess-planets/candidate3/` |
 | Single-transit run | 12,820 Sun-like dwarfs | [`cases/TIC193980106/PROCESS_NOTES.md`](../cases/TIC193980106/PROCESS_NOTES.md) |
 | Stellar re-test | 6 eclipsing-binary and third-star cases | [`searches/stellar-retest-2026-11-26/PROCESS_NOTES.md`](../searches/stellar-retest-2026-11-26/PROCESS_NOTES.md) |
+| Circumbinary hunt | 282 eclipsing binaries, southern CVZ | [`searches/circumbinary-hunt-2026-11-26/PROCESS_NOTES.md`](../searches/circumbinary-hunt-2026-11-26/PROCESS_NOTES.md) |
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
 
 The detailed notes stay where they are. This page is the version to follow.
@@ -168,6 +169,8 @@ Several threads commit here. Right before committing, run `git pull --rebase ori
 ---
 
 ## Known issues to fix in the shared toolkit
+
+- **Circumbinary hunt (eclipsing binaries): eclipse removal and periodicity checks.** Re-fit each binary's period and check the eclipse-timing fit before masking eclipses (a 0.3% period error and drifting eclipses both leaked through as "dips"). Any "is it strictly periodic?" gate needs a chance-coincidence correction: without one it removed every dip of the known planet TOI-1338 b. The common-mode gate should count >3σ dips across all stars within ±0.5 d, not >5σ in the identical box. Free single-dip searching only reaches ~21% completeness at 3,500-5,000 ppm on binaries; a circumbinary transit-timing model search is needed to recover planets like TOI-1338 b.
 
 - **Run 2's search is blind above about 28 days on short-baseline stars.** It recovered 12 of 24 known TOIs. Causes: `srch3.sde()` blanks the last 300 grid points (fix: blank a fixed fraction of the period range); per-season scoring gives too few transits per season for stars with 1-2-sector seasons (fix: add a fully coherent search); only 5 peaks per star (fix: 10, then mask and search again).
 - **Single-dip search completeness is about 1/3 for Saturn-sized dips** (34% of injected 4,000-10,000 ppm dips pass the gates and the SES 31 cutoff), and close to 0 below 2,000 ppm.
