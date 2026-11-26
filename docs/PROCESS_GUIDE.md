@@ -17,6 +17,7 @@ How this project searches public data for new planets and stars, and how it trie
 | TTV search | 346 TESS planets and candidates, transit timing | [`searches/ttv-search-2026-11-26/PROCESS_NOTES.md`](../searches/ttv-search-2026-11-26/PROCESS_NOTES.md) |
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
 | Vetting-test study | 2,416 settled TOIs (1,347 planets, 990 false positives) | [`searches/vetting-tests-2026-11-26/PROCESS_NOTES.md`](../searches/vetting-tests-2026-11-26/PROCESS_NOTES.md) |
+| Exocomet + crumbling-planet searches | 8,371 A/F stars (single lopsided dips); 1,795 K dwarfs (changing-depth dips, 0.33-3 d) | [`searches/exocomets-crumbling-2026-11-26/PROCESS_NOTES.md`](../searches/exocomets-crumbling-2026-11-26/PROCESS_NOTES.md) |
 
 The detailed notes stay where they are. This page is the version to follow.
 
@@ -46,6 +47,10 @@ The detailed notes stay where they are. This page is the version to follow.
 20. **Ask Gaia about the neighbours and the velocity.** Two cheap Gaia gates catch false positives that every light-curve and SPOC test missed: a Gaia DR3 eclipsing binary within 2' at the same period (0 of 1,347 planets failed), and Gaia RV epoch scatter above 8.4 km/s (1.7% of planets failed). See step 5.
 21. **Fakes must look like the real thing before they can calibrate anything.** In the timing search the first fakes returned far fewer transits and 3× larger timing errors than the real planet: one bug turned the whole fake light curve into NaN, another fitted the fake's transit shape to data without the fake in it. Compare fake and real transit counts and error bars before trusting a null. And since fakes share the real time stamps, they cannot reveal a clock error: check that across stars instead (average the timing residuals of quiet planets per sector).
 22. **Look up every citation before writing it.** Two literature references typed from memory into the verdicts table were wrong; ADS caught them.
+23. **Flipped flares look exactly like comets.** Upside down, a flare's sudden rise and slow fade is the comet template (sharp start, slow recovery). In the exocomet search a flipped flare set the noise bar (52 instead of about 28). Any lopsided-dip search needs a flare test that works the same in both orientations.
+24. **Mask flares, broken sectors and zero-scatter sectors in both runs.** In the crumbling-planet search, flares (found in the original orientation), sectors whose flux jumps by more than 20%, and sectors whose residual scatter came out as 0 (a running median returns the central value on smooth stretches) gave single stars upside-down scores up to 5 million. Remove them identically in the real and upside-down runs before setting a cutoff.
+25. **Keep "no single event dominates" in every repeating-dip search**, even one built to allow changing depths: all 13 stars that passed the other crumbling-planet gates were one deep event folded at many periods.
+26. **Pulsating A/F stars need their pulsations fitted together with the dip.** Removing pulsations first left enough noise that 0 of 400 fake comet dips cleared the bar, and Beta Pic's real comet scores 11 in our detector.
 
 ---
 
@@ -240,10 +245,15 @@ A search that finds nothing only means something together with how much it could
 | Gaia (DR3 sampling, preparation) | injected 1-3% transits, Sun-like stars | 23-33% reach SNR 7 (DR4-like sampling); right period in the top 10 for 30-37% |
 | TTV search (346 planets) | injected timing wobbles found | 1% at 2× the timing error, 23% at 4×, 61% at 8× (median 18 min), 75% at 16×; 0 of 1,227 noise fakes passed |
 | Eclipsing-binary search | | not measured; it missed at least one known long-period binary, so no completeness is claimed |
+| Exocomets (8,371 A/F stars) | injected lopsided dips passing gates and the SES 52.1 cutoff | 0 of 400 (0.01-1% deep); at a bar of 28: 9 of 106 at 0.3-1%, 0 shallower |
+| Crumbling planets (1,795 K dwarfs) | injected changing-depth transits (0.35-2.4 d) passing all gates | 145 of 200 (78% at 0.05-0.1% mean depth, 87% at 0.1-0.2%, 58% at 0.5-1%); 0 of 7 steady TOIs at 200-730 ppm; BD+05 4868 Ab found blind |
 
 ## Known issues to fix in the shared toolkit
 
 - **A shared ~99-100 day signal on unrelated stars** (G-dwarf continuous-viewing-zone slice, 26 Nov: five stars, some also SPOC TCEs). Probably an instrument effect; all failed the gates, but a cheap "same period on many stars in this sample" check would drop them earlier.
+- **Exocomet (lopsided single-dip) search: fit pulsations and dip together, use 2-min/200-s data, and an orientation-free flare test** (see lessons 23 and 26). The current version (`searches/exocomets-crumbling-2026-11-26/`) has almost no completeness.
+- **Port the crumbling-planet search's flare mask and robust noise floor into `tools/transit`** (lesson 24), and add its changing-depth class as an option of the periodic search.
+
 - **Circumbinary transit-time search (to do).** Add a search that predicts where a circumbinary planet's dips must fall from the binary's orbit (as in QATS or CB-BLS), instead of looking for free single dips. This is what would recover TOI-1338 b.
 - **White dwarfs: one-sector stars.** 16% of white dwarfs have a single sector and can't pass the two-sector rule. Fix: split a sector into its two spacecraft orbits instead of requiring two sectors.
 

@@ -1,0 +1,145 @@
+{
+ "E_targets": 8371,
+ "E_searched": 7800,
+ "E_no_data": 571,
+ "E_sectors_searched": 36974,
+ "E_median_sector_noise_ppm": 149.86717817940988,
+ "E_real_events_measured": 3736,
+ "E_real_pass_gates": 12,
+ "E_real_max_ses_passing": 33.68037659855729,
+ "E_real_first_fail": {
+  "C1_common_mode": 1730,
+  "C2_coverage": 745,
+  "C6_centroid": 262,
+  "C5_background": 251,
+  "C3_edge": 237,
+  "C4_flags": 190,
+  "S1_asymmetry": 126,
+  "C7_sap": 117,
+  "P1_depth": 39,
+  "R1_repeats": 27,
+  "PASS": 12
+ },
+ "E_inverted_events_measured": 3546,
+ "E_inverted_pass_gates": 56,
+ "E_inverted_max_ses_passing": 52.05568325271588,
+ "E_inverted_first_fail": {
+  "C1_common_mode": 1622,
+  "C2_coverage": 765,
+  "C3_edge": 269,
+  "C6_centroid": 202,
+  "C7_sap": 183,
+  "C4_flags": 181,
+  "C5_background": 153,
+  "S1_asymmetry": 74,
+  "PASS": 56,
+  "R1_repeats": 36,
+  "P1_depth": 5
+ },
+ "E_real_above_cutoff_52.1": 0,
+ "E_real_above_28": [
+  [
+   347465421.0,
+   33.68037659855729
+  ]
+ ],
+ "E_null_top2": [
+  [
+   231061242.0,
+   3.0,
+   52.05568325271588
+  ],
+  [
+   272713187.0,
+   15.0,
+   27.9509473545819
+  ]
+ ],
+ "E_inj_recovered_cut52.1": {
+  "(0.0001, 0.0003]": "0/87",
+  "(0.0003, 0.001]": "0/118",
+  "(0.001, 0.003]": "0/89",
+  "(0.003, 0.01]": "0/106"
+ },
+ "E_inj_outcomes_cut52.1": {
+  "not found": 204,
+  "below cutoff": 104,
+  "below metrics SES": 26,
+  "C5_background": 22,
+  "C6_centroid": 21,
+  "C4_flags": 14,
+  "C7_sap": 3,
+  "C2_coverage": 3,
+  "R1_repeats": 2,
+  "S1_asymmetry": 1
+ },
+ "E_inj_recovered_cut28": {
+  "(0.0001, 0.0003]": "0/87",
+  "(0.0003, 0.001]": "0/118",
+  "(0.001, 0.003]": "0/89",
+  "(0.003, 0.01]": "9/106"
+ },
+ "E_inj_outcomes_cut28": {
+  "not found": 204,
+  "below cutoff": 95,
+  "below metrics SES": 26,
+  "C5_background": 22,
+  "C6_centroid": 21,
+  "C4_flags": 14,
+  "PASS": 9,
+  "C7_sap": 3,
+  "C2_coverage": 3,
+  "R1_repeats": 2,
+  "S1_asymmetry": 1
+ },
+ "E_betapic_2min_event": {
+  "t0": 1485.961098025441,
+  "ses": 11.122696659747906,
+  "amp_ppm": 1204.8786931847735,
+  "dchi2_rev": 239.99641891266333
+ },
+ "D_targets": 1795,
+ "D_searched": 1792,
+ "D_unmeasured": 3,
+ "D_sectors_searched": 39517,
+ "D_null_max_ratio": 4.325915615104785,
+ "D_null_2nd_ratio": 2.1383034018996265,
+ "D_null_max_tic": 240181989,
+ "D_peaks": 8960,
+ "D_peaks_above_cutoff": 179,
+ "D_stars_above_cutoff": 44,
+ "D_first_fail": {
+  "G0_ratio": 8781,
+  "G0b_known": 60,
+  "G1_secondary": 57,
+  "G1_single": 44,
+  "G1_oot": 18
+ },
+ "D_stars_failing_only_single": 13,
+ "D_inj_recovered": {
+  "(0.0005, 0.001]": "31/40",
+  "(0.001, 0.002]": "53/61",
+  "(0.002, 0.005]": "32/49",
+  "(0.005, 0.01]": "29/50"
+ },
+ "D_inj_total": "145/200",
+ "D_inj_outcomes": {
+  "PASS": 145,
+  "G1_oot": 32,
+  "G1_secondary": 10,
+  "G0_ratio": 4,
+  "G4_duration": 4,
+  "not found": 4,
+  "G1_single": 1
+ },
+ "D_known_tois_in_range": 7,
+ "D_known_tois_detected": 0,
+ "D_bd05_4868": {
+  "P": 1.2718836033500311,
+  "depth": 0.006160424269110021,
+  "tr_chi2r": 534.1003733276534,
+  "tail_sigma": 25.17970305533792,
+  "sec_sigma": -1.5200291664413614,
+  "oot_chi2r": 4.833352918408596
+ }
+}
