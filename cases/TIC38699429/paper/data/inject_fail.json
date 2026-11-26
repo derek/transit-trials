@@ -1,0 +1,115 @@
+{
+ "control: real data [all]": {
+  "FA_flag": false,
+  "FP_flag": false,
+  "messages": [
+   "Passed all FA tests",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.031069816612398382,
+  "our_even": 0.03181410310405841,
+  "our_oddeven_sigma": -0.41466859041393717
+ },
+ "control: real data [30-min only (S1-S13)]": {
+  "FA_flag": false,
+  "FP_flag": false,
+  "messages": [
+   "Passed all FA tests",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.02758129728093839,
+  "our_even": 0.027698138468085776,
+  "our_oddeven_sigma": -0.0315403531228954
+ },
+ "empty: candidate removed [all]": {
+  "FA_flag": true,
+  "FP_flag": false,
+  "messages": [
+   "FA: signal too weak",
+   "FA: events not unique in phased light curve",
+   "FA: bad transit model fit",
+   "FA: inconsistent transit SNRs",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.0006200260770374832,
+  "our_even": 0.0013374390212700371,
+  "our_oddeven_sigma": -0.3996963772190975
+ },
+ "EB at 2P: odd 2.9%, even 2.0% [all]": {
+  "FA_flag": false,
+  "FP_flag": true,
+  "messages": [
+   "Passed all FA tests",
+   "FP: odd-even transit differences"
+  ],
+  "our_odd": 0.031219464075231462,
+  "our_even": 0.022467070606050132,
+  "our_oddeven_sigma": 4.876271037136278
+ },
+ "EB at 2P: odd 2.9%, even 2.0% [30-min only (S1-S13)]": {
+  "FA_flag": false,
+  "FP_flag": false,
+  "messages": [
+   "Passed all FA tests",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.027730588914006593,
+  "our_even": 0.018337425901779336,
+  "our_oddeven_sigma": 2.5356099640861296
+ },
+ "EB at 2P: odd 2.9%, even 2.4% [all]": {
+  "FA_flag": false,
+  "FP_flag": false,
+  "messages": [
+   "Passed all FA tests",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.031219464075231462,
+  "our_even": 0.02683771539594426,
+  "our_oddeven_sigma": 2.441228705274019
+ },
+ "EB at 2P: odd 2.9%, even 2.4% [30-min only (S1-S13)]": {
+  "FA_flag": false,
+  "FP_flag": false,
+  "messages": [
+   "Passed all FA tests",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.027730588914006593,
+  "our_even": 0.022716430592168546,
+  "our_oddeven_sigma": 1.3535323283336986
+ },
+ "secondary eclipse 0.8% at phase 0.5 [all]": {
+  "FA_flag": false,
+  "FP_flag": true,
+  "messages": [
+   "Passed all FA tests",
+   "FP: significant secondary"
+  ],
+  "our_odd": 0.031069816612398382,
+  "our_even": 0.03181410310405841,
+  "our_oddeven_sigma": -0.41466859041393717
+ },
+ "V-shaped (grazing EB) 2.9% [all]": {
+  "FA_flag": false,
+  "FP_flag": false,
+  "messages": [
+   "Passed all FA tests",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.028735803761081646,
+  "our_even": 0.02897039059710038,
+  "our_oddeven_sigma": -0.1306967057867651
+ },
+ "too large: 30% eclipse [all]": {
+  "FA_flag": false,
+  "FP_flag": false,
+  "messages": [
+   "Passed all FA tests",
+   "Passed all FP tests"
+  ],
+  "our_odd": 0.2952103172100954,
+  "our_even": 0.29480185350337784,
+  "our_oddeven_sigma": 0.22756972133411052
+ }
+}

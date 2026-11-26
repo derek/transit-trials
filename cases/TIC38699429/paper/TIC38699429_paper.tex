@@ -1,0 +1,104 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath}
+\shorttitle{A sub-Neptune candidate around TIC 38699429}
+\shortauthors{Gathright}
+
+\begin{document}
+
+\title{A Habitable-Zone Sub-Neptune Candidate Transiting the Nearby M5 Dwarf TIC 38699429}
+
+\author{Derek Gathright}
+\affiliation{Independent Researcher}
+\email{derek.gathright@gmail.com}
+
+\begin{abstract}
+I report a transiting planet candidate around TIC 38699429 (Gaia DR3 4676612253064169344), an M5 dwarf at 57.4\,pc in the southern TESS continuous viewing zone. A multi-season search of TESS full-frame-image light curves of 4,028 M dwarfs found a 2.9\% deep, 1.43\,h transit every 11.71816\,d; 94 transits span 2018--2025, and the 2024--2025 sectors, unused by the search, confirm it. If it orbits the target, the companion has $R_p = 3.07 \pm 0.14\,R_\oplus$ and receives $0.71 \pm 0.11$ times Earth's insolation. The transit-derived stellar density ($50^{+6}_{-8}$\,g\,cm$^{-3}$) agrees with the value I derive from 2MASS and Gaia ($42^{+4}_{-4}$\,g\,cm$^{-3}$). The signal passes all LEO-Vetter tests; it lies on the target in pixel-level fits; its flat-bottomed shape excludes eclipses of stars and brown dwarfs, even diluted; and archival plates show no background star at the target's present position. Every scenario that survives involves a body under about $5\,R_\oplus$. The main open alternative is a planet orbiting an unresolved bound companion. TRICERATOPS gives an on-target FPP of 0.075 (0.17--0.19 before removing neighbouring-star scenarios that the pixel data exclude), above the 0.015 validation threshold, so I claim no validation. Each TESS sector alone reaches only S/N $\approx 5.7$, below the 7.1 detection threshold of the TESS pipeline, which explains why no TCE exists.
+\end{abstract}
+
+\section{Target and data}
+TIC 38699429 (2MASS J04244516$-$6200307; $T = 15.3$, $G = 16.80$, $K_s = 12.409 \pm 0.027$) has parallax $17.418 \pm 0.061$\,mas \citep{gaia16,gaia23}, so $d = 57.35 \pm 0.20$\,pc after a $+0.02$\,mas zero-point correction \citep{lindegren21} and $M_{K_s} = 8.616 \pm 0.028$. Rather than adopt the TIC values, I derive $R_\star = 0.166 \pm 0.005\,R_\odot$ \citep{mann15}, $M_\star = 0.137 \pm 0.003\,M_\odot$ \citep{mann19}, and $\rho_\star = 42.3^{+4.1}_{-3.6}$\,g\,cm$^{-3}$ by Monte Carlo. Interpolating the dwarf sequence of \citet{pecaut13} in $G_{BP}-G_{RP} = 3.62$ and in $M_{K_s}$ gives $T_{\rm eff} = 2960$ and 2970\,K; I adopt $2965 \pm 100$\,K (about M5V). No archival spectrum exists. The star is too far south for LAMOST, and the ESO archive, RAVE and Gaia RVS hold none; Gaia DR3 has only an XP spectrum.
+
+TESS \citep{ricker15} observed the star in 45 sectors between 2018 and 2025, always in full-frame images (30\,min in Sectors 1--13, 10\,min in 27--39, 200\,s from 61), never at 2\,min. The search used TESS-SPOC PDCSAP light curves \citep{caldwell20} of Sectors 1--69. For the analysis below I performed PSF photometry on TESScut images \citep{brasseur19} of 43 sectors, fitting every Gaia source near the target simultaneously; this deblends three $T \approx 14.5$--15 stars 41--48$''$ away.
+
+\section{Detection, and why no TCE exists}
+A box search \citep{kovacs02} summed over observing seasons found the signal at SDE 127 \citep{gathright_search}. I estimated what a sector-by-sector SPOC search \citep{jenkins16} would see from the 2\,h CDPP in each TESS-SPOC header, scaled to the 1.43\,h duration. The expected single-sector multiple-event statistic has a median of 5.7 (range 3.8--7.3). Only one of 24 sectors exceeds the 7.1 threshold (Fig.~\ref{fig:main}b), while all sectors together give about 28. The target never had 2\,min data, and the SPOC transit searches whose TCE lists are published on MAST (single- and multi-sector, Sectors 1--108) are, as far as I can tell, searches of 2\,min targets. Its TESS-SPOC apertures also take 20--45\% of their flux from neighbours (\texttt{CROWDSAP} 0.55--0.81), which raises the noise. None of those lists contains a TCE matching this ephemeris on this or any nearby star.
+
+To test the search threshold, I re-ran the unchanged search code on inverted light curves (flux $\to 2-$flux) of 80 randomly chosen sample stars. Inverted dips cannot be transits, so each star's top SDE is a draw from the noise. On the 65 stars where the inverted search finds only noise, the median top SDE is 7.7 and the maximum 16.4, and 9 of the 65 exceed 9. A Gumbel fit to those 65 predicts a noise maximum of $\approx 17$ across all 4,028 stars, about 850 noise-only stars above 9, and SDE $\approx 26$ for a 0.1\% survey-wide false-alarm probability. The other 15 stars are variable, and their inverted searches reach SDE 443. The SDE\,$>9$ cut is therefore not a false-alarm control on its own. In the survey, false alarms were removed by later requirements: at least two strong seasons, a contrast cut, vetting and pixel tests. The candidate's SDE of 127 lies far above the noise distribution of quiet stars, but not above what stellar variability can produce, which is why those later gates matter (Fig.~\ref{fig:main}d).
+
+\section{Transit fit}
+I fitted the PSF photometry with an exposure-integrated \texttt{batman} model \citep{kreidberg15} sampled with \texttt{emcee} \citep{dfm13}. Free parameters were $T_0$, $P$, $k = R_p/R_\star$, $b$ and $\log\rho_\star$ (no density prior), quadratic limb darkening \citep{kipping13}, and a jitter term for each cadence. Results: $P = 11.718161 \pm 0.000006$\,d, $T_0 = 2458329.5278 \pm 0.0010$\,BJD$_{\rm TDB}$, $k = 0.1700 \pm 0.0050$, $b = 0.23^{+0.20}_{-0.16}$ ($<0.57$ at 97.7\%), $T_{14} = 1.43 \pm 0.04$\,h, $a/R_\star = 71^{+3}_{-4}$ and $\rho_\star = 50^{+6}_{-8}$\,g\,cm$^{-3}$. No posterior sample is grazing ($b > 1-k$). The transit density agrees with the photometric density at $0.8\sigma$, which supports the target as host. With $R_\star$ and $T_{\rm eff}$ above: $R_p = 3.07 \pm 0.14\,R_\oplus$, $a = 0.0520$\,AU, $S = 0.71 \pm 0.11\,S_\oplus$, and $T_{\rm eq} = 256 \pm 10$\,K (zero albedo). That places it inside the conservative habitable zone \citep{kopparapu13}. A planet of this size is probably gas-rich rather than rocky; for $\sim$9\,$M_\oplus$ \citep{chen17} the radial-velocity semi-amplitude is $\sim$10\,m\,s$^{-1}$. Depths fitted separately to 2018--19, 2020--21, 2023 and the held-out 2024--25 data are 2.64, 2.93, 2.77 and 3.07\% ($\pm0.15$), consistent with one another ($\chi^2 = 4.7$ for 3 d.o.f.).
+
+\section{Vetting and false positives}
+Table~\ref{tab:tests} lists each test, its result, and whether a blended eclipsing binary (EB) would also pass it. Tests that a blended EB would pass show only that the signal is real and periodic. The argument against blends rests on the others.
+
+\textit{Flux-level vetting.} LEO-Vetter \citep{kunimoto25} passes the signal on every false-alarm and false-positive test, using all data (MES 29.2), the search sectors alone (24.3), and the held-out sectors alone (17.6). To confirm that the tests can fail, I divided out the best-fit model and injected false positives. An empty light curve fails as a false alarm. An EB at $2P$ with 2.9/2.0\% alternating depths, and a 0.8\% secondary eclipse, are both flagged. A V-shaped eclipse and a $k = 0.6$ eclipse diluted to 2.9\% both pass LEO-Vetter; they are caught only by the shape test below. Odd/even tests have little power at FFI cadence. The $2P$ EB is flagged at $4.9\sigma$ using all data, but at only $2.5\sigma$ using the 30\,min sectors alone. The real odd and even depths agree to $0.4\sigma$, which limits any odd/even difference to $\lesssim 18\%$ of the depth (3$\sigma$).
+
+\textit{Shape.} I refitted with $k$ fixed on a grid and $b$, $\rho_\star$ and a dilution factor free. Relative to $k = 0.17$, $k = 0.3, 0.4, 0.5$ and $0.6$ are worse by $\Delta\chi^2 = 7.3$, 17.9, 29.6 and 42.2. A V shape (trapezoid with no flat bottom) is worse by 55.8. Time-averaging gives $\beta \le 1.44$, so dividing these by $\beta^2 = 2.1$ still disfavours $k \ge 0.5$ at $3.7\sigma$ and a V shape at $5.2\sigma$. Run on the two injected false positives, the same test prefers large $k$ (Table~\ref{tab:tests}).
+
+\textit{Location.} In 40 sectors of difference-image PSF fits, the dip amplitude is $2.63 \pm 0.18$\,e$^-$\,s$^{-1}$ on the target, $-0.03 \pm 0.14$ on the $G = 20.1$ star at $14.4''$, and $0.00 \pm 0.12$ on the $G = 19.8$ star at $38.3''$ (errors scaled by $\sqrt{\chi^2_\nu}$). Relative to the out-of-transit centroid, the dip centroid is offset by $(+0.4 \pm 1.1, -2.2 \pm 0.8)''$ in 37 sectors, so the source lies within $\approx 5''$ (3$\sigma$). An earlier pixel-level fit found no dip on the three $T \approx 14.5$--15 stars at 41--48$''$; scenarios placing the eclipse on them would need 6.6--16\% eclipses. For a blended source to produce a 2.9\% dip with $k < 0.5$, it must supply at least $\sim$12\% of the light, so it can be at most $\approx 2.3$\,mag fainter than the target in the TESS band. With no shape constraint (a total eclipse), the limit is 3.8\,mag. Within $5''$, no Gaia DR3 source exists. VISTA VHS imaging \citep{mcmahon13} shows nothing between $2.4''$ and $12''$ to $K_s \approx 18$. The star's proper motion is 160\,mas\,yr$^{-1}$, and DSS plates from 1983 and 1997 show nothing brighter than $R_P \approx 19$ ($\Delta \approx 3.6$\,mag) at its present position. That excludes unrelated background stars bright enough to matter at separations $\gtrsim 2''$.
+
+\textit{Bound companions.} Compared with 4,882 Gaia DR3 stars of similar magnitude, colour and distance, the target is unremarkable. Its RUWE (1.09), \texttt{ipd\_gof\_harmonic\_amplitude}, astrometric excess-noise significance and corrected BP/RP excess \citep{riello21} fall at the 76th, 79th, 84th and 77th percentiles, and \texttt{ipd\_frac\_multi\_peak} $= 0$. The star sits 0.34\,mag above the main sequence for its $G-G_{RP}$ (7th percentile). That is compatible with ordinary scatter, or with a companion contributing up to $\sim$30\% of the light. An earlier analysis found no common-proper-motion companion within $1^\circ$.
+
+\textit{Companion-host test.} Hosts denser and fainter than the target change both the duration and the depth dilution. For companion masses of 0.075--0.13\,$M_\odot$, I took radius, density and $G_{RP}$ flux ratio from \citet{pecaut13}, fixed $\rho_\star$ and the dilution accordingly, and refitted $k$ and $b$. Compared with the target-host fit, $\Delta\chi^2 = 80$, 60, 40 and 26 for 0.075, 0.08, 0.085 and 0.09\,$M_\odot$; 12 and 10 for 0.095 and 0.10\,$M_\odot$; and 7--8 for 0.11--0.13\,$M_\odot$ (Fig.~\ref{fig:main}c). Companions below $0.09\,M_\odot$ are excluded even after red-noise scaling. A 0.10--0.13\,$M_\odot$ companion is disfavoured only at $\approx 2$--$3\sigma$, and around it the object would be 4.5--5\,$R_\oplus$, still a planet.
+
+\textit{FPP.} TRICERATOPS \citep{giacalone21} gave FPP $= 0.17$ and 0.19 (NFPP 0.10, 0.13) in two runs. The neighbouring-star (NEB) scenarios that dominate that total require eclipses the pixel fits exclude. Removing them post hoc leaves 0.075 in both runs, mostly from a planet transiting an unresolved bound companion (STP, 0.048--0.053 of the total). That is above the 0.015 validation threshold, so the signal remains a planet candidate.
+
+\section{Status}
+Every scenario that survives these tests involves a planet-sized body ($\lesssim 5\,R_\oplus$), orbiting either the target or a bound companion. Settling the host needs high-resolution imaging and a ground-based multi-colour transit; a 2.9\%, 1.4\,h event on an $I \approx 15$ star is within reach of 0.6--1\,m telescopes. Upcoming transits fall on 2026 December 13 11:13, December 25 04:27 and 2027 January 5 21:42\,UTC (formal $\sigma = 1.3$\,min; allow $\pm10$\,min), repeating every 11.71816\,d. TESS will not observe the star again before 2028. Gaia DR4 (2026 December) will add epoch astrometry and photometry. As of 2026 November 26 I found no prior report of this signal in ExoFOP (TOI/CTOI lists), SPOC TCE tables, the NASA Exoplanet Archive, SIMBAD, or ADS.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{(a) PSF photometry folded on the ephemeris and binned to 10\,min, with the best fit; 2024--2025 data, which the search did not use, are offset. (b) Expected (bars) and measured (points) single-sector S/N from TESS-SPOC CDPP, against SPOC's 7.1 threshold. (c) $\Delta\chi^2$ for a planet orbiting an unseen companion of given mass, compared with a planet orbiting the target; orange is divided by $\beta^2$. (d) Top SDE per star from the unchanged search run on inverted light curves of random sample stars, with the search threshold; the candidate's SDE is 127. Plotted with Python code written by Claude Code.\label{fig:main}}
+\end{figure*}
+
+\begin{deluxetable*}{p{4.3cm}p{6.6cm}p{5.2cm}}
+\tablecaption{Tests, results, and whether a blended eclipsing binary would also pass\label{tab:tests}}
+\tablehead{\colhead{Test} & \colhead{Result for TIC 38699429.01} & \colhead{Would a blended EB pass?}}
+\startdata
+Held-out 2024--25 sectors & transits at predicted times; depth $3.07 \pm 0.14\%$ & Yes (any periodic eclipse) \\
+Season-to-season depth & consistent, $\chi^2 = 4.7$/3 & Yes \\
+LEO-Vetter FA + FP & pass (all, search-only, held-out) & Yes, if V-shaped or diluted (shown by injection) \\
+Odd/even depth & agree to $0.4\sigma$; injected 30\% difference found at $4.9\sigma$ & Only if components are similar \\
+Secondary eclipse & none; injected 0.8\% flagged & Yes, if the companion star is faint \\
+Shape, free dilution & $k \ge 0.5$: $\Delta\chi^2 \ge 30$; V: 56. Injected V and diluted-$k{=}0.6$: small $k$ worse by 20 and 7 & No, unless the blended source gives $\gtrsim 12\%$ of the light \\
+Free-density fit & $50^{+6}_{-8}$ vs.\ $42^{+4}_{-4}$\,g\,cm$^{-3}$; $b<0.57$ & Usually no (wrong host density) \\
+Pixel PSF fit and centroid & dip on target; source within $5''$ & No beyond $\approx5''$; yes inside \\
+Archival plates, Gaia, VHS & no source at present position (1983, 1997); none within $5''$ & No, for unrelated background stars \\
+Gaia binarity vs.\ peers & all metrics at 76th--84th percentile & Yes, for faint or very close companions \\
+Companion-host refit & $<0.09\,M_\odot$ excluded; 0.10--0.13 disfavoured & Not applicable (planet on companion) \\
+\enddata
+\end{deluxetable*}
+
+\section*{Acknowledgments}
+This paper includes data collected by the TESS mission, obtained from MAST at STScI. It uses data from the ESA mission Gaia, processed by the Gaia DPAC; from 2MASS; and from the VISTA Hemisphere Survey. This research was inspired in format and in several tests by \citet{rabtsevich26}.
+
+AI disclosure: the search, data analysis, code, figure and first draft of this paper were produced by Claude (Anthropic), running as Claude Code, at my direction. I chose the target sample and the questions, asked for the stress tests, and take responsibility for the content. Several tests were suggested in public comments by professional astronomers on another amateur's candidate. Code, data and derived numbers are available from the author.
+
+
+\begin{thebibliography}{}
+\bibitem[Brasseur et al.(2019)]{brasseur19} Brasseur, C. E., Phillip, C., Fleming, S. W., Mullally, S. E., \& White, R. L. 2019, Astrophysics Source Code Library, ascl:1905.007
+\bibitem[Caldwell et al.(2020)]{caldwell20} Caldwell, D. A., Tenenbaum, P., Twicken, J. D., et al. 2020, RNAAS, 4, 201
+\bibitem[Chen \& Kipping(2017)]{chen17} Chen, J., \& Kipping, D. 2017, ApJ, 834, 17
+\bibitem[Foreman-Mackey et al.(2013)]{dfm13} Foreman-Mackey, D., Hogg, D. W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia Collaboration et al.(2016)]{gaia16} Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration et al.(2023)]{gaia23} Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al. 2023, A\&A, 674, A1
+\bibitem[Gathright(2026)]{gathright_search} Gathright, D. 2026, transit-trial: search and vetting record for TIC 38699429.01 (GitHub repository, in preparation)
+\bibitem[Giacalone et al.(2021)]{giacalone21} Giacalone, S., Dressing, C. D., Jensen, E. L. N., et al. 2021, AJ, 161, 24
+\bibitem[Jenkins et al.(2016)]{jenkins16} Jenkins, J. M., Twicken, J. D., McCauliff, S., et al. 2016, Proc. SPIE, 9913, 99133E
+\bibitem[Kipping(2013)]{kipping13} Kipping, D. M. 2013, MNRAS, 435, 2152
+\bibitem[Kopparapu et al.(2013)]{kopparapu13} Kopparapu, R. K., Ramirez, R., Kasting, J. F., et al. 2013, ApJ, 765, 131
+\bibitem[Kov\'acs et al.(2002)]{kovacs02} Kov\'acs, G., Zucker, S., \& Mazeh, T. 2002, A\&A, 391, 369
+\bibitem[Kreidberg(2015)]{kreidberg15} Kreidberg, L. 2015, PASP, 127, 1161
+\bibitem[Kunimoto et al.(2025)]{kunimoto25} Kunimoto, M., Bryson, S., Jaffee, D., et al. 2025, AJ, 170, 280
+\bibitem[Lindegren et al.(2021)]{lindegren21} Lindegren, L., Bastian, U., Biermann, M., et al. 2021, A\&A, 649, A4
+\bibitem[Mann et al.(2015)]{mann15} Mann, A. W., Feiden, G. A., Gaidos, E., Boyajian, T., \& von Braun, K. 2015, ApJ, 804, 64
+\bibitem[Mann et al.(2019)]{mann19} Mann, A. W., Dupuy, T., Kraus, A. L., et al. 2019, ApJ, 871, 63
+\bibitem[McMahon et al.(2013)]{mcmahon13} McMahon, R. G., Banerji, M., Gonzalez, E., et al. 2013, The Messenger, 154, 35
+\bibitem[Pecaut \& Mamajek(2013)]{pecaut13} Pecaut, M. J., \& Mamajek, E. E. 2013, ApJS, 208, 9
+\bibitem[Rabtsevich(2026)]{rabtsevich26} Rabtsevich, P. 2026, Zenodo preprint, doi:10.5281/zenodo.22967456
+\bibitem[Ricker et al.(2015)]{ricker15} Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
+\bibitem[Riello et al.(2021)]{riello21} Riello, M., De Angeli, F., Evans, D. W., et al. 2021, A\&A, 649, A3
+\end{thebibliography}
+
+\end{document}

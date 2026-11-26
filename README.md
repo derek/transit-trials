@@ -80,6 +80,7 @@ cases/
     data/                  small result files (see data/README.md)
     figures/               light-curve plots for each candidate examined
     falsify/               independent falsification pass: REPORT.md, scripts, data, figures
+    paper/                 paper draft (PDF + LaTeX), new tests, PROCESS_NOTES.md, numbers.md
 ```
 
 New cases go in `cases/<TIC id>/` with the same shape. A case is never deleted when it fails: the killed ones are the best teaching material.
@@ -92,6 +93,8 @@ New cases go in `cases/<TIC id>/` with the same shape. A case is never deleted w
 | Vetting | Passed |
 | Falsification, round 1 | Passed every test we could run, plus TRICERATOPS, archival photos and a second-planet search |
 | Falsification, round 2 (independent) | Passed all seven attacks, see [`falsify/REPORT.md`](cases/TIC38699429/falsify/REPORT.md) |
+| Round 3 (tests from a published amateur paper and from professional astronomers' advice) | Passed. LEO-Vetter, own stellar density, companion-host refits, make-every-test-fail injections, rebuilt search null. See [`paper/`](cases/TIC38699429/paper/) |
+| Paper | Draft written 26 Nov 2026 ([PDF](cases/TIC38699429/paper/TIC38699429_paper.pdf)); not submitted |
 | Gaia DR4 check | Scheduled for 2 Dec 2026, the day Gaia's next data release comes out |
 | Confirmation | Needs new telescope time |
 | Submission | Blocked: ExoFOP requires a refereed paper first |
