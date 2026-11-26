@@ -1,0 +1,56 @@
+schema: 1
+id: TIC 279475441
+name: TOI-7871.01
+aka: TIC 279475441.01
+kind: planet-candidate
+verdict: lead
+order: 12
+found: {date: 2026-11-26, run: toi-revet}
+headline: An undecided NASA candidate that is a planet if it sits on its star, but could be a pair of stars hidden in its glare.
+summary: |
+  NASA flagged this 0.06% dip every 2.68 days on a bright F-type star in July 2026, and nobody has followed it up.
+  We picked it from 5,322 undecided candidates because it has 41 sectors of data and two red flags our desk tests
+  can check: the dip is too short for a star this size, and Gaia saw the star wobble.
+
+  The dip is real, comes from the target's direction, and repeats perfectly for six years. A new egg-shape test
+  shows that anything orbiting the target itself must weigh less than about 3 Jupiters, so on the target it would
+  be a planet, skimming the very edge of the star. But the short dip fits a pair of small stars hidden within a
+  few arcseconds just as well, and TESS's pixels can't tell the two apart. TRICERATOPS puts the false-positive
+  probability at 0.84. One sharp telescope image would settle it.
+status_line: Candidate, not settled. Not submitted anywhere.
+facts:
+  - {label: Period, value: "2.68122 days", source: data/fit_qlp_rhoprior.json}
+  - {label: Dip depth, value: "603 ± 35 ppm (0.06%)", source: data/heldout.json}
+  - {label: Dip length, value: "about 1.8 hours; 5.2 hours expected if it crossed the star's middle", source: data/fit_tess-spoc_rhoprior.json}
+  - {label: Star, value: "F-type, 2.22 solar radii, 790 parsecs, Gaia G 12.0", source: data/star.json}
+  - {label: Size if on the star, value: "about 7 to 8 Earth radii (grazing, so uncertain)", source: numbers.md}
+  - {label: Mass limit if on the star, value: "under 1.9 to 3.4 Jupiter masses (no egg-shape wiggle)", source: numbers.md}
+  - {label: TRICERATOPS FPP, value: "0.87 raw; 0.84 after removing scenarios our tests exclude", source: numbers.md}
+tests:
+  - {test: known, outcome: info, result: "TOI-7871.01 from MIT's faint-star search; no other TOI, TCE or variable within 10 arcminutes; no papers; no follow-up on ExoFOP."}
+  - {test: second_pipeline, outcome: pass, result: "QLP (41 sectors) and NASA's TESS-SPOC (25 sectors) both show it at about 600 ppm, signal-to-noise 17.5 and 15.7."}
+  - {test: holdout, outcome: pass, result: "The two newest sectors (97-98), which the discovery search never used, show 585 ± 77 ppm at the predicted time."}
+  - {test: odd_even, outcome: pass, result: "Odd and even dips match: 596 vs 605 ppm."}
+  - {test: secondary, outcome: pass, result: "No secondary eclipse (−7 ± 40 ppm at phase 0.5)."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on either pipeline; injected odd/even and secondary signals are flagged."}
+  - {test: pixels, outcome: pass, result: "The dip sits 3.6 ± 1.7 arcseconds from the target over 39 sectors; the best other host (15\" away) fits worse by Δχ² 88. Fake dips put on the target and on a neighbour come back where they were put."}
+  - {test: faint_neighbour, outcome: caveat, result: "All 32 Gaia stars bright enough to cause the dip are excluded, but a star closer than about 2-4 arcseconds could hide in the target's glare."}
+  - {test: density, outcome: fail, result: "On this star the dip only fits if the body grazes the edge (impact parameter 0.97-0.98), so its size is not pinned down."}
+  - {test: companion, outcome: caveat, result: "A fainter companion star of 0.3-1.2 solar masses hosting the dip fits as well as the target. RUWE 1.75 is only the 84th percentile of 842 similar stars."}
+  - {test: ellipsoidal, outcome: pass, result: "No egg-shape wiggle: 3.9 ± 7.4 ppm, where a 0.08-solar-mass star would give about 1,000 ppm. Anything orbiting the target is under about 3 Jupiter masses. A fake 200 ppm wiggle came back at 204 ppm."}
+  - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.87 (three runs 0.872-0.879), 0.84 after removing scenarios our tests exclude; mostly an eclipsing pair bound to the target. Validation needs under 0.015."}
+  - {test: asteroid, outcome: info, result: "Not relevant: 349 repeating dips over six years, 80 degrees from the ecliptic."}
+caveats:
+  - "The grazing transit fits are strongly degenerate; the two pipelines' free-density fits disagree, so the profile scan is the summary we trust."
+  - "The ESA Gaia archive was offline; Gaia DR3 was read from the ARI Heidelberg mirror."
+next_steps:
+  - "High-resolution imaging (speckle or adaptive optics) to look for a companion within 2 arcseconds."
+  - "One or two spectra to look for a second set of lines or large velocity changes."
+  - "Nothing is submitted to ExoFOP without Derek's go-ahead."
+lesson: "A dip that is too short for its star can only be grazing or blended, and photometry alone can't tell which. The egg-shape test can still rule out a star orbiting the target itself."
+figures:
+  - {src: figures/TIC279475441_summary.png, alt: "Four panels: the folded 1.8-hour dip, a sky map showing the dip on the target, the fit quality versus host-star density, and the flat egg-shape wiggle compared with what a small star would cause.", caption: "Summary of the re-vet."}
+links:
+  - {label: Full report, href: REPORT.md}
+  - {label: Numbers and sources, href: numbers.md}
+  - {label: Process notes, href: PROCESS_NOTES.md}

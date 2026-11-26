@@ -1,0 +1,25 @@
+# Write this re-vet's results to the shared verdicts table (one row per test).
+import sys, json; sys.path.insert(0,'/mnt/project-files/shared-data'); import verdicts as vd
+N=json.load(open('numbers.json')); T=279475441; G=5480434967561783936; S='P=2.68122d'
+run=vd.Run(sample='toi-revet-TOI7871', threshold_version='periodic_gates_v2 + case rules', source='discovery-tess-planets/toi-revet/TIC279475441',
+           code_version='toi-revet scripts 2026-11-26;model=claude-opus-5-5')
+A=lambda *a,**k: run.add(T,*a,signal_id=S,gaia_dr3=G,**k)
+A('novelty.known_object','info',reason='Is TOI-7871.01 (TFOPWG PC, QLP faint-star search s1-s96); no other TOI/CTOI/TCE/VSX within 10 arcmin at any n/m<=10 ratio (TOI list 2026-11-26)')
+A('novelty.spoc_tce','info',reason='No SPOC TCE: not a 2-min target, so SPOC TPS never searched it')
+A('novelty.literature','info',reason='ADS full-text search for TOI-7871 / TIC 279475441: 0 papers (2026-11-26)')
+A('vet.snr','pass',value=17.5,threshold='> 7',reason='LEO MES on QLP, 349 transits')
+A('vet.odd_even','pass',value=0.14,threshold='< 3 sigma',reason='QLP odd 596+-46, even 605+-46 ppm; SPOC 592/662+-56')
+A('vet.secondary','pass',value=2.6,threshold='< 3 sigma',reason='LEO sig_sec 2.6 (QLP), 2.2 (SPOC); SPOC box at phase 0.5: -7+-40 ppm')
+A('vet.leo','pass',reason='No FA/FP flag on QLP or SPOC (all data). Held-out s97-98 alone: FA "inconsistent transit SNRs" at MES 7.1 (weak subset)')
+A('holdout.new_sectors','pass',value=585,threshold='dip at predicted time and depth',reason='QLP s97-98: 585+-77 ppm vs 603+-35 in s1-96, SNR 7.6')
+A('pixel.centroid','pass',value=3.6,threshold='consistent with target',reason='3.6+-1.7 arcsec (2.1 sigma) over 39 sectors; controls: fake dip on target -> 0.9", on 18.6" neighbour -> 15.4"')
+A('pixel.host','pass',reason='Target is best host; next best (G 18.4, 15") worse by dchi2 88; every Gaia star within 100" excluded')
+A('pixel.faint_neighbour','pass',value=0,threshold='0',reason='dmag<=8.05: 32 Gaia stars within 120" bright enough, all excluded by pixels; unresolved stars within ~2-4" not testable')
+A('stellar.density_match','fail',value=0.98,threshold='b < 0.9',reason='With own density 0.19 g/cc the path must be grazing (b 0.97-0.98), so the size is not pinned down; shape alone allows host densities 0.04-10 g/cc')
+A('shape.radius_ratio','unmeasured',reason='Grazing: QLP posterior allows k up to 0.5 (99th pct); shape cannot exclude a stellar-sized body on its own')
+A('stellar.ellipsoidal','pass',value=3.4,threshold='< 13 Mjup',reason='SPOC 3.9+-7.4 ppm (<1.9 Mjup), QLP raw SAP 18.5+-9.8 ppm (<3.4 Mjup); injected 200 ppm recovered as 204/219. Any body orbiting the target itself is planet-mass')
+A('gaia.rv_scatter','pass',value=114,threshold='<= 120 Mjup',reason='Gaia epoch-RV std 6.2 km/s excludes companions > 0.11 Msun on the target')
+A('gaia.companion','info',value=1.75,reason='RUWE 1.75 = 84th percentile of 842 similar stars within 7 deg; not an outlier, but a bound companion is not excluded')
+A('fpp.triceratops','fail',value=round(N['fpp_adjusted'][0],3),threshold='< 0.015 to validate',reason='Raw FPP 0.872-0.879 (3 seeds); 0.84 after removing scenarios excluded by pixels/ellipsoidal/RV. Dominated by SEBx2P (eclipsing pair around an unresolved bound companion). No high-resolution imaging exists')
+A('verdict','pass',reason='Not settled. Survives every desk test: on the target it must be a planet (< ~3 Mjup, grazing, ~7-8 Re). Cannot exclude an eclipsing pair around an unresolved companion star (TRICERATOPS FPP 0.84). Needs high-resolution imaging + spectroscopy')
+run.flush(); print('run id', run.run_id)

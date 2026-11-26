@@ -104,3 +104,16 @@
     - {label: Not already known or blended, n: 0}
   completeness: Of 600 fake planets hidden in real light curves, 53-68% of those 1.2-11 Earth radii passed every gate; 9-17% below Earth size. Found the known planet WD 1856+534 b blind.
   source: searches/white-dwarfs-2026-11-26/numbers.md
+- id: toi-revet
+  name: Re-vetting undecided NASA candidates
+  date: 2026-11-26
+  kind: planets
+  sample: One undecided TESS candidate (TOI-7871.01), chosen from 5,322 with no follow-up
+  result: Not settled. Narrowed to one question; needs a high-resolution image
+  funnel:
+    - {label: Undecided TOIs (PC or APC), n: 5322}
+    - {label: "Strong signal, 8+ sectors, bright, no follow-up yet", n: 13}
+    - {label: Re-vetted, n: 1}
+    - {label: Settled, n: 0}
+  completeness: A single target; not a search.
+  source: cases/TIC279475441/REPORT.md

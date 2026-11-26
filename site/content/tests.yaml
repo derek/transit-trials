@@ -175,3 +175,10 @@ physics:
   how: Compare the third star's implied mass with the system's total brightness, and estimate the direct gravitational effect.
   fail_looks_like: Impossible masses, meaning the simple model is wrong.
   group: star
+ellipsoidal:
+  name: Egg-shape test
+  question: Is something heavy orbiting the star itself?
+  impostor: A small star or brown dwarf grazing the target
+  how: A heavy companion this close tidally stretches the star, which then brightens and dims twice per orbit. Measure that wiggle in the undetrended light curve, and recover a fake one injected on purpose. Gaia's velocity scatter gives a second, weaker limit.
+  fail_looks_like: A wiggle at half the period big enough to mean more than 13 Jupiter masses.
+  group: star
