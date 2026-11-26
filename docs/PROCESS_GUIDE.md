@@ -1,0 +1,177 @@
+# Process guide
+
+How this project searches public data for new planets and stars, and how it tries to prove each find wrong. It merges the process notes of every run so far:
+
+| Run | Sample | Notes merged from |
+| --- | --- | --- |
+| Planet run 1 | 4,028 M dwarfs, 20+ TESS sectors | [case TIC 38699429](../cases/TIC38699429/) |
+| Paper run (round 3 on TIC 38699429.01) | 1 star | [`paper/PROCESS_NOTES.md`](../cases/TIC38699429/paper/PROCESS_NOTES.md) |
+| Planet run 2 | 3,821 M dwarfs, 10-19 sectors | [`cases/TIC278139343/PROCESS_NOTES.md`](../cases/TIC278139343/PROCESS_NOTES.md) |
+| Planet run 3 | 4,557 K dwarfs | project folder `discovery-tess-planets/candidate3/` |
+| Single-transit run | 12,820 Sun-like dwarfs | [`cases/TIC193980106/PROCESS_NOTES.md`](../cases/TIC193980106/PROCESS_NOTES.md) |
+| Stellar re-test | 6 eclipsing-binary and third-star cases | [`searches/stellar-retest-2026-11-26/PROCESS_NOTES.md`](../searches/stellar-retest-2026-11-26/PROCESS_NOTES.md) |
+| Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
+
+The detailed notes stay where they are. This page is the version to follow.
+
+---
+
+## The lessons that matter most
+
+1. **Cheap gates first.** Check that a signal isn't already known, and run the seconds-per-star tests, before any test that takes minutes. In run 3, 59 of the 90 strongest signals were already known planets or candidates.
+2. **Make every gate fail once on purpose.** A test that has never gone red may be unable to. Feed each gate a fake input it must reject. This caught real bugs: `min(8, NaN)` in Python returns 8, so a missing value passed a Gaia gate, and `not None` is `True`, so a missing catalogue answer counted as "no match".
+3. **Empty input and outages are "unmeasured", never a pass.** No data, no transits, a missing star radius, an archive that is down: the gate says *unmeasured*, and an unmeasured gate can't let a candidate through. SIMBAD going down during the single-transit run was recorded that way.
+4. **Set thresholds from a null run, not from habit.** Run the identical search on light curves turned upside down, so dips become bumps and anything "found" is noise. The detection cutoff must sit above the null's maximum. The old cutoff (SDE 9) was far too low: about 850 noise-only stars would clear it in a 4,028-star survey, and the 0.1% false-alarm level is about SDE 26. The search score alone is never enough: on active stars the upside-down flares reached a score of 984.
+5. **Make the null fair.** The real search clips upward spikes (flares). Flip the light curve first and then clip both directions the same way, or the flipped flares inflate the null. For single dips, remove asteroid crossings from the null too (see step 5).
+6. **Measure the star yourself.** Derive the star's radius from 2MASS Ks and the Gaia parallax (Mann et al. 2015, mass from Mann 2019) instead of trusting the catalogue. Then fit the transit with the stellar density free and compare it with the measured star. Report the impact parameter: a grazing transit (b > 0.9), or a density far from the measured one, is a red flag for a diluted eclipsing binary.
+7. **Find the dip's real source in the pixels.** Use a difference image and fit every Gaia star nearby as the possible source. Then state the faint-neighbour limit: the faintest star that could still cause the dip and is not ruled out.
+8. **Cross-match NASA's detections (SPOC TCEs) early, at every period ratio.** Do it before vetting, not at the end. The search often locks on to 4× or 5× the true period, so match every ratio n/m with n, m ≤ 10. Run 3 found that the old list of ratios (½, 2, ⅓, 3) let two known false positives through as "new".
+9. **Check asteroids for single dips.** An asteroid crossing the background pixels makes a fake dip. Look it up with SkyBoT and use its VOTable output: the text output returns an empty answer both for "no asteroids" and for errors.
+10. **Use more than one vetter.** LEO-Vetter caught empty data, unequal odd/even eclipses and secondary eclipses. It missed an injected V-shaped eclipse and a large diluted eclipse; only our own shape test caught those. Keep both.
+11. **Watch Gaia ID versions.** The TIC lists Gaia **DR2** ids. Usually the DR3 id is the same number, but not always (TIC 193980106). Use `lc.gaia_for_tic()`.
+12. **Gaia alone can't find periods.** On Gaia's sparse sampling the right period was the top peak for only 7% of known hot Jupiters. Use Gaia to find stars that dip, and get the period from TESS (or ZTF).
+13. **Recompute every headline number from raw output.** Never copy from a summary. List the source file next to each number (`numbers.md`).
+
+---
+
+## Step 1. Getting the data
+
+All light curves, TESScut image cutouts and star look-ups come through the shared cache, `lccache` (copy in [`tools/lccache.py`](../tools/lccache.py), guide in [docs/data-cache.md](data-cache.md)).
+
+- Check the cache first; it downloads only on a miss.
+- Bulk data (light curves, cutouts, Gaia epoch photometry) stays on each machine's local disk. It never goes in the shared project folder or in this repo: project storage is capped at 10 GB.
+- Never hand-edit or delete cache files.
+- An archive error raises `lc.FetchError`. Record that star as *unmeasured*.
+- Any claim that something is new must quote the `fetched_utc` date of the TOI, CTOI, TCE or VSX list it was checked against.
+
+## Step 2. Write down every test
+
+Every run writes one row per star and test to the shared verdicts table: the value, the cutoff, pass / fail / unmeasured / info, the code and cutoff versions, and the date ([docs/verdicts.md](verdicts.md), copy in [`tools/verdicts.py`](../tools/verdicts.py)).
+
+- Before spending effort on a star, ask `vd.checked()` / `vd.explain(tic)` what is already known about it.
+- Null runs and injection runs go in the same table, marked with `data_kind`.
+- When a cutoff later turns out too loose, mark the old rows with `vd.supersede()`. Never edit them.
+- A search's "nothing found" carries its completeness: run 2's "not shortlisted" is marked superseded because that search was blind beyond about 28 days.
+
+## Step 3. Choose a sample and search
+
+**Keep samples disjoint** so results add up: run 1 (M dwarfs, 20+ sectors), run 2 (M dwarfs, 10-19 sectors), run 3 (K dwarfs, Teff 3900-5200 K), single transits (Sun-like, Teff 5200-6500 K).
+
+**Periodic search** (runs 1-3):
+- TESS-SPOC full-frame light curves, good-quality points only, 15-minute bins.
+- Detrend with a running median: 0.5 d for M dwarfs, 0.75 d for K dwarfs so 3-5 hour transits survive.
+- Box search, scored per observing season and summed (semi-coherent). Trial durations scale with the star: reference duration 0.065 d (M) or 0.13 d (K) × (P / 10 d)^⅓.
+- Keep 10 peaks per star, and mask a found signal and search again, so second planets aren't lost.
+- On active K dwarfs the SDE statistic broke (its noise estimate fell to zero). Run 3 replaced it with the dip/bump ratio: the strongest dip at that period divided by the strongest signal at any period in the same star's flipped light curve.
+
+**Single-transit search:**
+- 30-minute bins, 2-day running median.
+- Slide boxes of 2, 3, 4, 6, 8, 11 and 15 hours; at least 70% of each box must have data.
+- Score each event as its depth divided by the measured scatter of all boxes of that length in that sector (SES). That scatter includes red noise automatically.
+- Downloads ran fastest as 4 processes × 12 threads: one 32-thread process was held up by FITS parsing.
+
+**Gaia search:** a dip-star finder that outputs a short list of allowed periods. A window must contain at least `MIN_EVENTS` separate transits, so one outlier can't make a detection. The period must then be confirmed from TESS (gate GA8).
+
+## Step 4. Set the detection threshold from a null
+
+1. Run the unchanged search on every light curve flipped upside down (flux → 2 − flux), clipping both directions as the real search does.
+2. For single events, apply the same gates (including the asteroid gate) to the null.
+3. The cutoff must sit above the null's maximum, or above the value a Gumbel fit predicts for the whole sample size. Record the number in a new calibration file.
+
+Values found so far: periodic M dwarfs SDE about 26 (0.1% survey false-alarm rate); single-transit Sun-like stars SES 30.9 after all gates (the maximum was 60 before the asteroid gate).
+
+## Step 5. Gates, cheapest first
+
+The cutoffs live in frozen calibration files ([calibration/](../calibration/)), and the periodic gates are code in [`tools/gates.py`](../tools/gates.py). Every gate is fail-closed.
+
+**Periodic signals** (`periodic_gates_v2.yaml`; v1 is what run 2 actually used):
+
+| Gate | What | Cutoff |
+| --- | --- | --- |
+| G0 | search statistic above the null | SDE > 26 (re-derive per sample) |
+| G0b | not a TOI, CTOI, known planet or SPOC TCE at any period ratio n/m ≤ 10 | 0.3% match |
+| G1 | light-curve vetting: SNR, odd/even (errors from the scatter of single transits), secondary eclipse, out-of-transit structure, rotation alias, no single event > 30% of the signal | SNR > 7; odd/even and secondary < 3σ; out-of-transit χ²/dof < 3 |
+| G1b | consistency: median / mean single-transit depth | > 0.5 |
+| G1 seasons | at least 2 seasons, each SNR > 2 (one season leaves nothing to check against) | |
+| G2 | transits observed | ≥ 3 |
+| G3 | planet size from depth and star radius | < 8 Earth radii |
+| G4 | duration vs expected for this star | ratio 0.25-2 |
+| G5 | eye check of a one-page plot, including the **full** phase fold (repeated dips at phase 0.2 or 0.25 mean the period is a multiple) | minutes |
+| G6 | pixels: dip on the target (step 7) | ~10 min per star |
+| G7 | held-out data: newer TESS sectors the search never used | dip at the predicted time and depth |
+
+Only signals that pass G0-G7 get the expensive tests in step 7.
+
+**Single events** (`single_transit_gates_v1.yaml`): K0-K1 known objects, C0-C10 data quality (camera-wide common mode, coverage, gaps, flags, background, centroid, symmetry, nearby bumps, quiet star, re-measured depth), P1-P2 physical size and duration, A1 no known asteroid within 3 arcminutes (SkyBoT, TESS observer code C57), then SES above the null.
+
+**Gaia light curves** (`discovery-gaia-dr4/scripts/gaia_gates.py`, GA0-GA8): includes the Gaia scanning-law periods (6-hour spin and 63-day precession harmonics), the DR4 per-CCD consistency (a real dip shows in at least 7 of 9 CCDs), a colour check, Gaia blend indicators, an asteroid gate using observer code 258 (Gaia), and a TESS period check.
+
+## Step 6. Prove the gates work, both ways
+
+- **Go red:** every gate stops a fake input built to fail it ([tests/test_gates_go_red.py](../tests/test_gates_go_red.py)).
+- **Fail-closed:** empty, NaN and missing inputs never pass.
+- **Mutation canaries:** switch each gate off in turn; some test must then fail. If none does, nothing protects that rule. (The canary showed the depth > 0 gate is backed up by the size gate, which is now written down.)
+- **Known answers:** the gates must reproduce what really happened on real stars ([tests/expected_values.json](../tests/expected_values.json)): 15 run-2 stars and their recorded first-failed gate, TIC 38699429.01 passing, and the two known false positives that the old period-ratio list let through.
+- **Perturbation and determinism:** nudging inputs by 0.1% doesn't flip a verdict, and the same input gives the same output.
+- **Can it go green?** Run the gates on known planets the search recovered. Run 3: 45 of 69 pass (65%), so the gates lose about a third of real planets, mostly on out-of-transit χ² and white-noise odd/even errors.
+- **Completeness per run:** recover the known TOIs in *this* sample; don't quote another run's number (run 1: 52 of 58; run 2: 12 of 24).
+- **Injection-recovery:** put fake transits into real light curves and run search plus gates (600 single transits in the single-transit run).
+
+Run `pytest tests` and `python3 tools/frozen.py` before trusting a change.
+
+## Step 7. The expensive tests (survivors only)
+
+| Test | How | Rule |
+| --- | --- | --- |
+| SPOC's own centroid | if a TCE exists, read `tce_dicco_msky` first | an offset pointing at a neighbour is a cheap early kill |
+| Pixels: which star dims? | difference image per sector, offset measured relative to the target's own position, averaged on the sky; then fit every Gaia star within 60-100" as the sole source; control: a fake dip injected on the target must come back on the target | the target must be the best host |
+| Faint-neighbour limit | a source must at least lose the light that is missing: Δmag_max = −2.5 log₁₀(lost flux / target flux); combine with the shape limit | list every catalogued star inside the limit (Gaia, VHS) and which test kills it |
+| Own star parameters | 2MASS Ks + Gaia parallax (Mann 2015/2019) for M and K dwarfs; Gaia G + bolometric correction for Sun-like stars | gives an independent density |
+| Free-density transit fit | batman + emcee, exposure-integrated, no density prior, jitter per cadence | density within 3σ of the star's; grazing fraction small |
+| Shape test | fit larger objects at any grazing angle and any dilution | brown-dwarf-sized and grazing-binary solutions excluded |
+| LEO-Vetter (Kunimoto et al. 2025) | `pip install leo-vetter`, FA and FP thresholds, on all data and on held-out sectors | must pass; never the only vetter |
+| TRICERATOPS | false-positive probability; needed two patches (see `cases/TIC38699429/scripts/TRICERATOPS_PATCHES.md`) | report raw and after removing scenarios the pixels exclude |
+| Companion host | refit with the density of each possible unseen companion star | report the masses excluded (Δχ² > 25) and disfavoured (Δχ² > 9); halve Δχ² for red noise |
+| Gaia vs peers | RUWE, ipd_frac_multi_peak, excess noise, BP/RP excess against ~5,000 similar stars | flag anything above the 97.7th percentile |
+| Old photographs | DSS plates from before the star moved to where it is now | nothing hiding behind it |
+| Why didn't NASA find it? | SPOC-style S/N from the light-curve header CDPP, compared with SPOC's 7.1 | explains a missing TCE |
+| Odd/even power | inject an eclipsing binary at twice the period | report the smallest difference detectable, not just "passed" |
+| Make every check fail once | inject an empty light curve, unequal eclipses, a secondary, a V shape and a too-large eclipse | each must be caught by at least one test |
+| Archival spectra | ESO archive, RAVE, GALAH, Gaia flags; LAMOST only north of Dec −10° | note what exists |
+
+For a single transit, add: a second pipeline (QLP), light curves of all nearby TESS stars at the event time, the Gaia RV scatter, and a period estimate that excludes every period that would have put a second transit into observed data.
+
+## Step 8. Star cases (eclipsing binaries and timing wobbles)
+
+From the stellar re-test:
+- Fit each eclipse in a window centred on its own previous time (3 passes); a fixed window clips eclipses that have moved. Widening the window must not change the result.
+- Noise ceiling: copy the star's own eclipse into quiet parts of its own light curve (12 phases) and measure the fake "wobble". A real wobble must be at least 5× the largest fake.
+- Recover an injected wobble at full, half and quarter size. If the period doesn't come back, report only "a real curvature in the timing".
+- Average the primary and secondary timings (a third star moves both the same way) and track half their difference (a turning orbit moves them oppositely).
+- Physics check: the third star's mass must fit the system's Gaia brightness.
+- Gaia's acceleration or orbit solution is independent support, but only if its period fits.
+- Two-sphere eclipse fit plus Gaia/2MASS star parameters: the predicted brightness must match Gaia's.
+- Clip gross outliers first, and check χ²r before using any fit (one fit failed silently at χ²r ~ 10¹⁰).
+
+## Step 9. Reporting
+
+- Recompute every number from raw output and list its source (`numbers.md`).
+- In the test table, add a column saying whether a background eclipsing binary would also pass each test. Those tests aren't evidence against a blend.
+- Quote list dates (`fetched_utc`) for every novelty claim.
+- Disclose the AI assistance.
+- Submission rules are in the [README](../README.md#5-submission-the-rules-for-reporting-a-candidate).
+
+## Step 10. Committing to this repo
+
+Several threads commit here. Right before committing, run `git pull --rebase origin main`. Commit only your own case folder or files, then push. If the push is rejected, pull with rebase again and retry. Never force-push main. Never commit files over 5 MB (note how to regenerate them instead), and never commit tokens. Run `pytest tests` first.
+
+---
+
+## Known issues to fix in the shared toolkit
+
+- **Run 2's search is blind above about 28 days on short-baseline stars.** It recovered 12 of 24 known TOIs. Causes: `srch3.sde()` blanks the last 300 grid points (fix: blank a fixed fraction of the period range); per-season scoring gives too few transits per season for stars with 1-2-sector seasons (fix: add a fully coherent search); only 5 peaks per star (fix: 10, then mask and search again).
+- **Single-dip search completeness is about 1/3 for Saturn-sized dips** (34% of injected 4,000-10,000 ppm dips pass the gates and the SES 31 cutoff), and close to 0 below 2,000 ppm.
+- **The gates lose about a third of real planets** (run 3: 45 of 69 known pass). Loosen G1's out-of-transit test by using red-noise errors there too.
+- **Run 1's pixel script (`pix.py`) has a variable bug** (the PSF width overwrote the sector number) and unstable error bars. Don't reuse it; use run 2's `diffcen.py` / `hostfit.py`.
+- **Odd/even has little power at 30-minute cadence** (a 30% difference: 4.9σ with all data, 2.5σ with 30-minute data alone).
+- **Most run scripts are one-offs.** Only the periodic gates are in a shared library so far ([`tools/gates.py`](../tools/gates.py)); the search, pixel and fit code should follow, one module each, using the same calibration files.

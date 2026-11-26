@@ -1,0 +1,52 @@
+name,group,meaning,threshold_hint
+verdict,verdict,"Overall conclusion for this star or signal after all tests (pass = still a candidate / survives; fail = ruled out). Reason says why.",
+search.screened,search,"Star was in this search's sample and its data were searched. Value = number of signals examined (or best statistic).",
+search.sde,search,"Strength of the best periodic box-search peak (signal detection efficiency).","run1/run2: > 9 (later found too loose; null max ~17, 0.1% FAP ~26)"
+search.seasons,search,"Signal comes from >= 2 observing seasons, none giving > 80% of it.",">= 2 seasons > 15%, max < 80%"
+search.contrast,search,"Best peak stands out from the star's other peaks (peak / median of weakest 3).","> 1.5"
+search.shortlist,search,"Did any signal of this star pass the search-stage cuts (SDE, seasons, contrast) to be shortlisted?",
+search.dip_bump_ratio,search,"Run 3 detection statistic: dip signal / strongest signal in the upside-down light curve.","> null maximum"
+search.bls_snr,search,"EB search: box-search SNR of the best period.","> 15"
+search.bls_sde,search,"EB search: box-search SDE of the best period.","> 7"
+search.ses,search,"Single-transit search: single-event statistic of the dip.","> null max after gates (30.9)"
+novelty.known_object,novelty,"Not already a TOI, CTOI, confirmed planet or catalogued variable/EB at this period (or a harmonic).","period match 0.3%"
+novelty.spoc_tce,novelty,"Not already a NASA SPOC detection (TCE) at this period or event time.","0.3% period / 0.3 d time"
+novelty.literature,novelty,"No prior claim in ADS / SIMBAD / VizieR / VSX.",
+vet.odd_even,vet,"Odd and even transits have the same depth (sigma of difference).","< 3 sigma"
+vet.secondary,vet,"No secondary eclipse at phase 0.5 (sigma).","< 3 sigma"
+vet.oot_chi2,vet,"Out-of-transit folded light curve is flat (chi2 per dof).","< 3"
+vet.rotation_alias,vet,"Period is not the star's rotation period, 2x or 1/2x.","not within 1%"
+vet.single_event,vet,"No single transit gives > 30% of the total signal.","< 0.3"
+vet.season_snr,vet,"Every season detects it (minimum season SNR).","> 2"
+vet.snr,vet,"Total transit signal-to-noise.","> 7"
+vet.depth_positive,vet,"Folded depth is a dip, not a bump.","> 0"
+vet.transit_count,vet,"Number of individual transits observed.",">= 3"
+vet.size,vet,"Implied radius (undiluted) is planet-sized (Earth radii).","run2: < 8 Re; single-transit: < 24 Re"
+vet.duration,vet,"Transit duration fits the star (observed / expected; or shortest allowed period).","0.25-2.0"
+vet.consistency,vet,"Median / mean single-transit depth (real planets give similar dips).","> 0.5"
+vet.eye,vet,"Phase-folded plot looks like a transit or eclipse.",
+vet.full_battery,vet,"Passed all automatic light-curve vetting gates of the run (summary row).",
+single.common_mode,single,"C1: not a busy time on this camera (Poisson p).",">= 0.01"
+single.coverage,single,"C2: data coverage in and around the event.",">= 70% in, >= 60% each side"
+single.edge,single,"C3: away from gaps and sector edges (days).",">= 0.5"
+single.quality_flags,single,"C4: no pointing / desaturation / exclude flags near the event (count).","0"
+single.background,single,"C5: background flat (|z|).","< 4"
+single.centroid,single,"C6: centroid steady (z).","< 5"
+single.symmetry,single,"C7: first and second half of the dip match (z).","not (> 3 sigma and > 30%)"
+single.bump,single,"C8: no opposite-sign bump within 1 d (max bump sigma).","not (2 bins > 4 or 1 bin > 6)"
+single.local_depth,single,"C9: depth re-measured locally (sigma).",">= 5"
+single.quiet_star,single,"C10: star is quiet (scatter / white-noise expectation).","< 2.5"
+single.metrics,single,"C0: metrics could be computed at the event time.",
+single.asteroid,single,"A1: no known asteroid (V <= 19) within 3' at event time (SkyBoT).",
+single.auto_gates,single,"Passed every automatic single-transit gate (summary row).",
+pixel.host,pixel,"Difference imaging / PSF host fit: the dip or eclipse is on this star, not a neighbour.",
+pixel.centroid,pixel,"Difference-image centroid offset from the target (arcsec).",
+holdout.new_sectors,holdout,"Signal recovered in data not used by the search (later sectors / other years).",
+stellar.density_match,stellar,"Transit-derived stellar density agrees with the measured star; not grazing.","< 3 sigma; b < 0.9"
+stellar.luminosity_match,stellar,"EB: luminosity predicted from the eclipse fit matches Gaia.",
+shape.radius_ratio,shape,"Transit shape rules out a large (stellar) radius ratio.",
+fpp.triceratops,fpp,"TRICERATOPS false-positive probability.","< 0.015 to validate"
+etv.screened,etv,"EB was eclipse-timed; value = ranking score.",
+etv.amplitude_vs_null,etv,"Timing wobble size / largest wobble from own-noise injections.","> 5x"
+etv.injection_recovery,etv,"Injected wobbles recovered (size and period).",
+gaia.companion,gaia,"Gaia DR3 independent sign of a companion (RUWE, acceleration, orbit).",
