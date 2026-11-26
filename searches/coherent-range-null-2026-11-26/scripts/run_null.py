@@ -14,6 +14,18 @@ import gates  # noqa: E402
 from transit import pipeline  # noqa: E402
 from transit.outcome import jsonable  # noqa: E402
 
+from transit.data import lc  # noqa: E402  (the shared cache module)
+
+# Two workarounds for 26 Nov, in this driver only (the shared cache itself is untouched):
+# 1. archive.stsci.edu dropped most connections; the same files come from MAST's download API.
+# 2. every small write to the shared cache re-measured the whole shared folder on the network mount
+#    (minutes each). Measure it once here; the cap arithmetic still runs on top of this number.
+_url = lc.lc_url
+lc.lc_url = lambda tic, source, sector: _url(tic, source, sector).replace(
+    'https://archive.stsci.edu/hlsps/', 'https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/')
+import time  # noqa: E402
+lc._usage[lc.ROOT] = [lc._dir_bytes(lc.ROOT), time.time() + 1e9]
+
 A = sys.argv
 INV = '--real' not in A
 FLOOR = float(A[A.index('--floor') + 1]) if '--floor' in A else 12.0
