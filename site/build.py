@@ -19,6 +19,7 @@ A case.yaml that breaks the schema stops the build with a message saying why.
 import csv
 import datetime
 import glob
+import hashlib
 import json
 import math
 import os
@@ -719,6 +720,11 @@ def build():
     env.filters['md'] = mdinline
     env.filters['thousands'] = lambda n: f'{n:,}'
     icons = load_yaml(os.path.join(HERE, 'content', 'icons.yaml'))
+    def asset(name):
+        # The address changes whenever the file does, so a phone never shows a new page with an old stylesheet.
+        with open(os.path.join(HERE, 'static', name), 'rb') as fh:
+            return f'static/{name}?v={hashlib.sha256(fh.read()).hexdigest()[:10]}'
+    env.globals['asset'] = asset
     env.globals.update(site=site, cases=cases, tests=tests, runs=runs, stats=stats, glossary=glossary,
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 

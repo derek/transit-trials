@@ -156,6 +156,7 @@ def test_highlights_page_lists_only_surviving_cases(built):
         else:
             assert f'id="{slug}"' not in page
     assert n >= 1 and 'href="../highlights/"' in read('cases', 'index.html')
+    assert 'badge v-survives' not in page                  # implied by being on this page
 
 
 @pytest.mark.parametrize('highlight', [
@@ -171,6 +172,13 @@ def test_incomplete_highlight_is_rejected(highlight):
     c['highlight'] = highlight
     with pytest.raises(site_build.SchemaError):
         site_build.validate_case(c, path, TESTS)
+
+
+def test_stylesheet_and_scripts_have_a_version_in_their_address(built):
+    # Without this a returning visitor's browser pairs a new page with its saved copy of the old stylesheet.
+    for page, name in [(read('index.html'), 'style.css'), (read('index.html'), 'app.js'), (read('index.html'), 'demo.js'),
+                       (read('highlights', 'index.html'), 'style.css')]:
+        assert re.search(r'static/' + re.escape(name) + r'\?v=[0-9a-f]{10}"', page), name
 
 
 def test_repository_links_point_at_real_files(built):
@@ -196,7 +204,7 @@ def test_missing_source_file_is_rejected():
         for href in re.findall(r'(?:href|src)="([^"#]+)(?:#[^"]*)?"', html):
             if re.match(r'https?:|mailto:|data:', href):
                 continue
-            target = os.path.normpath(os.path.join(os.path.dirname(path), href))
+            target = os.path.normpath(os.path.join(os.path.dirname(path), href.split("?")[0]))   # ?v= is the cache version
             if os.path.isdir(target):
                 target = os.path.join(target, 'index.html')
             assert os.path.exists(target), f'{os.path.relpath(path, site_build.OUT)} links to missing {href}'
