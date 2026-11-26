@@ -1,0 +1,274 @@
+{
+ "made_utc": "2026-11-26T22:33Z",
+ "inner_period_mean_d": 10.294157548508283,
+ "n_primary": 82,
+ "n_secondary": 87,
+ "sectors": 42,
+ "primary_timing_err_median_min": 0.37668166633943995,
+ "secondary_timing_err_median_min": 1.9733404889233441,
+ "primary_oc_ptp_min": 36.01858889516734,
+ "secondary_minus_primary_by_season_min": {
+  "2018-19": 10.045777057735181,
+  "2020-21": 3.4622658714226286,
+  "2023": 15.35190939296476,
+  "2025-26": 39.77408493567604
+ },
+ "primary_depth_pct_first_last": [
+  2.379858387253414,
+  4.5195809185318
+ ],
+ "secondary_depth_pct_first_last": [
+  0.170379955601335,
+  1.240575540461958
+ ],
+ "odd_even": {
+  "note": "eclipses 20.588 d apart compared with those in between: time, depth and width agree in every season (largest difference 1.9 sigma)",
+  "source": "scripts/events.py output; see README"
+ },
+ "secondary_phase": 0.8105,
+ "chi2": {
+  "full_model": 13036.133481591067,
+  "n_points": 12136,
+  "no_third_star": 204099.3852587515,
+  "third_light_10pct": 21139.797061418914,
+  "third_light_50pct": 17482.230134938956,
+  "rival_orientation": 16182.888737275527,
+  "multistart_n": 11,
+  "multistart_recovered_best": 3
+ },
+ "holdout": {
+  "primary_time_err_min": {
+   "mean": 1.4722222222222223,
+   "rms": 1.5115297622680879
+  },
+  "secondary_time_err_min": {
+   "mean": 0.6447368421052632,
+   "rms": 1.6965522313457404
+  },
+  "primary_depth_ratio": 1.015129616936043,
+  "secondary_depth_ratio": 0.9932647997896474,
+  "chi2_test": 3475.978943617204,
+  "n_test": 2664,
+  "chi2_test_no_third_star": 128949.16151484169
+ },
+ "posterior": {
+  "m1": {
+   "median": 0.7605505199489849,
+   "lo": 0.027545173746385876,
+   "hi": 0.030386162471122802
+  },
+  "m2": {
+   "median": 0.5480505878108283,
+   "lo": 0.020771113378549422,
+   "hi": 0.024365905130584897
+  },
+  "m3": {
+   "median": 1.1110165177433833,
+   "lo": 0.02089190168419708,
+   "hi": 0.02282668445306113
+  },
+  "M12": {
+   "median": 1.3087200838352122,
+   "lo": 0.03724815879041743,
+   "hi": 0.042410383529175366
+  },
+  "Mtot": {
+   "median": 2.4195796892484305,
+   "lo": 0.0577290825409702,
+   "hi": 0.06491456103816384
+  },
+  "R1": {
+   "median": 0.6989835973756395,
+   "lo": 0.014333928875296942,
+   "hi": 0.01295371722067018
+  },
+  "R2": {
+   "median": 0.5211444472370311,
+   "lo": 0.014118005441871806,
+   "hi": 0.012093493163566782
+  },
+  "fr": {
+   "median": 0.23344395859842448,
+   "lo": 0.02089752420586327,
+   "hi": 0.021606508483739184
+  },
+  "l3": {
+   "median": 0.8216202348155094,
+   "lo": 0.005012084710898312,
+   "hi": 0.004980169496406894
+  },
+  "P1": {
+   "median": 10.294268185369647,
+   "lo": 4.445176370992954e-06,
+   "hi": 4.278206130692297e-06
+  },
+  "e1": {
+   "median": 0.5315685651113018,
+   "lo": 0.00026114237718943833,
+   "hi": 0.00032138509067280996
+  },
+  "w1": {
+   "median": 17.314070899840107,
+   "lo": 0.11935517465036938,
+   "hi": 0.14489332046832715
+  },
+  "i1": {
+   "median": 87.08155949149831,
+   "lo": 0.012522524767845766,
+   "hi": 0.011683544849049099
+  },
+  "a1_Rsun": {
+   "median": 21.78296134326334,
+   "lo": 0.2086460176120255,
+   "hi": 0.23280280438663326
+  },
+  "P2": {
+   "median": 2127.4442468050484,
+   "lo": 5.016010442393053,
+   "hi": 4.826862395668286
+  },
+  "P2_yr": {
+   "median": 5.824624905694862,
+   "lo": 0.01373308813796914,
+   "hi": 0.013215229009358787
+  },
+  "e2": {
+   "median": 0.08687907294264524,
+   "lo": 0.0036229251743288005,
+   "hi": 0.0034241458371941785
+  },
+  "w2": {
+   "median": 205.6834133717646,
+   "lo": 2.042388332377925,
+   "hi": 2.147935491216572
+  },
+  "i2": {
+   "median": 108.46626707307871,
+   "lo": 0.24647054892471942,
+   "hi": 0.21933362012083535
+  },
+  "O2": {
+   "median": -46.62161688258038,
+   "lo": 0.5022480229465316,
+   "hi": 0.4574367035350022
+  },
+  "mutual": {
+   "median": 50.619776843879315,
+   "lo": 0.40889231033246887,
+   "hi": 0.4297687051020489
+  },
+  "a2_AU": {
+   "median": 4.345877819306091,
+   "lo": 0.03266551339228396,
+   "hi": 0.0363856156200848
+  },
+  "m3_from_light": {
+   "median": 1.093424730695869,
+   "lo": 0.001519531048742584,
+   "hi": 0.0015027771409956703
+  }
+ },
+ "chain": {
+  "steps": 1470,
+  "walkers": 40,
+  "burn": 735,
+  "autocorr_steps_max": 54.784327193583046,
+  "split_rhat_max": 1.0240951262962412
+ },
+ "systematics": {
+  "limb_darkening_solar_instead_of_cool": {
+   "m1": -0.03145103243176228,
+   "m2": -0.00047303764877837384,
+   "m3": -0.014521319536269228,
+   "R1": -0.0408504239497286,
+   "R2": 0.01994466250711524,
+   "l3": 0.012225636190875022,
+   "P2": -3.2812492997290974
+  },
+  "mutual_ld_sun": 50.45768541645014
+ },
+ "gaia_backcast": {
+  "acc": {
+   "median": 7.223376574748844,
+   "lo": 0.07809169473824973,
+   "hi": 0.11624138518338167,
+   "observed": 7.430739938317113
+  },
+  "jerk": {
+   "median": 5.273118323576237,
+   "lo": 0.15514474670291012,
+   "hi": 0.263270219113549,
+   "observed": 6.006887556677751
+  },
+  "acc_jerk_angle": {
+   "median": 37.428849595751274,
+   "lo": 0.8919832932417364,
+   "hi": 0.8778329852793973,
+   "observed": 46.69583447418003
+  },
+  "dpm": {
+   "median": 3.696536159083795,
+   "lo": 0.04600061624380869,
+   "hi": 0.05666147021612433,
+   "observed": 3.5406509288547494
+  },
+  "dpm_vs_acc_angle": {
+   "median": 1.1080059278769439,
+   "lo": 0.027787409671340857,
+   "hi": 0.02555974079094603,
+   "observed": null
+  },
+  "rms_about_line_mas": {
+   "median": 2.2048511146876386,
+   "lo": 0.02447812211868916,
+   "hi": 0.03536788012062653,
+   "observed": null
+  },
+  "rv_ptp": {
+   "median": 16.07817265085626,
+   "lo": 0.2152627968713201,
+   "hi": 0.5059534347017873,
+   "observed": 15.28
+  },
+  "rv_galah_minus_mean": {
+   "median": 1.5357131949825527,
+   "lo": 0.20212700621032953,
+   "hi": 0.2799132609714494,
+   "observed": 3.7749999999999986
+  },
+  "K3": {
+   "median": 11.472442529793524,
+   "lo": 0.17444462212396417,
+   "hi": 0.17714665397873297,
+   "observed": null
+  }
+ },
+ "eclipse_history": {
+  "primary_first_year": 2004.75,
+  "secondary_first_year": 2016.75,
+  "primary_peak_year": 2045.75,
+  "primary_peak_depth_pct": 8.8797,
+  "secondary_peak_depth_pct": 3.2488,
+  "depth_2030_pct": [
+   5.6778,
+   1.6605999999999999
+  ]
+ },
+ "secular": {
+  "e1_min": 0.464964,
+  "e1_max": 0.603686,
+  "mutual_min": 47.466524,
+  "mutual_max": 52.845245,
+  "cycle_years": 1050.0
+ },
+ "external_inputs": {
+  "gaia_dr3_nss": "Acceleration9: accel_ra 7.268+-0.056, accel_dec -1.546+-0.091 mas/yr2; deriv 4.939+-0.242, 3.418+-0.306 mas/yr3; parallax 4.0735+-0.0163 mas (searches/stellar-retest-2026-11-26/data/gaia_nss_acceleration_astro.csv)",
+  "gaia_dr3": "pm (-16.949,8.459) mas/yr, RUWE 8.40, RV 25.76+-1.16 km/s, rv_amplitude_robust 15.28 km/s over 952 d (lccache gaia_for_tic, fetched 2026-11-26T18:09Z)",
+  "gaia_dr2": "pm (-20.414, 9.187) mas/yr (VizieR I/345, fetched 2026-11-26)",
+  "galah_dr3": "sobject 170109003801395 (2017-01-09): RV 29.538+-0.168 km/s, Teff 5924+-82 K, logg 4.16, [Fe/H] -0.17, vbroad 14.9 km/s, Lbol 2.05 Lsun (VizieR J/MNRAS/506/150, fetched 2026-11-26)",
+  "wasp": "public archive wasp.cerit-sc.cz: 6 points only (2007): unusable",
+  "asassn": "asas-sn.osu.edu photometry database returned an empty light curve; Sky Patrol v2 API unreachable from this session: unmeasured",
+  "ztf": "declination -68: outside ZTF coverage",
+  "gaia_epoch_photometry": "has_epoch_photometry = 0 in DR3"
+ }
+}
