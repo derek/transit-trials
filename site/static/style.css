@@ -132,6 +132,9 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .v-lead.badge, .o-caveat.badge, .o-unmeasured.badge { background: var(--warn-bg); color: var(--warn); }
 .v-convicted.badge, .o-fail.badge { background: var(--bad-bg); color: var(--bad); }
 .o-info.badge { background: var(--info-bg); color: var(--info); }
+.badge.meta { background: transparent; color: var(--muted); border-color: var(--line); }
+.sources { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.sources li { display: grid; gap: 2px; } .sources .claim { color: var(--text); } .sources .src { font-size: .82rem; color: var(--muted); }
 .callout { background: var(--card2); border: 1px solid var(--line); border-left: 4px solid var(--star); border-radius: 12px; padding: 20px; }
 .callout > :last-child { margin-bottom: 0; }
 .callout h2, .callout h3 { font-size: 1.15rem; }

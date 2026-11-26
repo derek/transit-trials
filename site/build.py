@@ -37,6 +37,8 @@ OUT = os.path.join(HERE, '_site')
 KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
 VERDICTS = ('survives', 'lead', 'convicted')
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
+ORIGINS = ('own', 'toi', 'external')            # who first reported the signal
+PUB_STATES = ('none', 'drafted', 'submitted', 'published')
 
 
 class SchemaError(Exception):
@@ -80,6 +82,25 @@ def validate_case(c, path, tests):
         need(t.get('test') in tests, f'unknown test "{t.get("test")}" (add it to site/content/tests.yaml)')
         need(t.get('outcome') in OUTCOMES, f'test "{t.get("test")}": outcome must be one of {OUTCOMES}')
         need(t.get('result'), f'test "{t.get("test")}" needs a result sentence')
+    # Origin: who first reported it. Anything not found here must cite where the claim comes from.
+    origin = c.get('origin', 'own')
+    need(origin in ORIGINS, f'origin must be one of {ORIGINS}')
+    sources = c.get('sources', [])
+    need(isinstance(sources, list), 'sources must be a list')
+    need(origin == 'own' or sources, f'origin "{origin}" needs at least one entry in sources (the paper, preprint or catalogue page)')
+    for s in sources:
+        need(isinstance(s, dict) and s.get('label'), 'every source needs a label')
+        need(re.match(r'https://\S+$', str(s.get('url', ''))), f'source "{s.get("label")}" needs an https url')
+        need(s.get('fetched'), f'source "{s.get("label")}" needs the date it was fetched')
+        need(s.get('claim'), f'source "{s.get("label")}" needs a claim: what the source itself says, in one sentence')
+    # Publication: how far the find has gone outside the project. Nothing leaves without Derek's go-ahead.
+    pub = c.get('publication', {'state': 'none'})
+    need(isinstance(pub, dict) and pub.get('state') in PUB_STATES, f'publication.state must be one of {PUB_STATES}')
+    if pub['state'] in ('submitted', 'published'):
+        need(pub.get('where') and pub.get('date'), f'publication "{pub["state"]}" needs where and date')
+        need(pub.get('go_ahead'), 'a submitted or published case needs go_ahead: the date Derek approved sending it out')
+    if pub['state'] == 'published':
+        need(re.match(r'https://\S+$', str(pub.get('url', ''))), 'a published case needs an https url')
     if c['verdict'] == 'convicted':
         need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
     # AGENTS.md: a candidate is never called a planet, and gets no "b" name.
@@ -118,6 +139,13 @@ def load_cases(site, tests):
         c['summary_html'] = mdown(c['summary'])
         c['kind_label'] = site['kinds'][c['kind']]['label']
         c['verdict_info'] = site['verdicts'][c['verdict']]
+        c['origin'] = c.get('origin', 'own')
+        c['origin_info'] = site['origins'][c['origin']]
+        c['sources'] = c.get('sources', [])
+        c['publication'] = c.get('publication', {'state': 'none'})
+        c['publication_info'] = site['publication'][c['publication']['state']]
+        if c['publication'].get('href'):
+            c['publication']['href_url'] = repo_href(site, os.path.basename(os.path.dirname(path)), c['publication']['href'])
         for t in c['tests']:
             t['info'] = tests[t['test']]
             t['outcome_info'] = site['outcomes'][t['outcome']]
@@ -280,7 +308,7 @@ def build():
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates()}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix}),
-        ('cases/index.html', 'cases.html', {}),
+        ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
         ('glossary/index.html', 'glossary.html', {}),
