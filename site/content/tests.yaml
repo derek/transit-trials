@@ -109,7 +109,7 @@ fpp:
   question: What do the standard statistics say?
   impostor: All of the above, weighed together
   how: TRICERATOPS compares the planet explanation with every eclipsing-binary scenario. Reported raw, and again after removing scenarios the pixel tests exclude.
-  fail_looks_like: Above 1.5% the candidate cannot be called statistically validated.
+  fail_looks_like: "Validation needs FPP under 1.5% and NFPP under 0.1% (Giacalone et al. 2021). Missing that means more evidence is needed, not that the candidate is ruled out; NFPP over 10% points to a nearby star."
   group: statistics
   applies_to: [planet-candidate, single-transit, impostor]
 second_vetter:

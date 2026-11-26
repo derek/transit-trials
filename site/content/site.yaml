@@ -37,6 +37,25 @@ safeguards:
   - {name: Recompute, never copy, text: "Every headline number is recomputed from raw output, with its source file named next to it."}
   - {name: Stability, text: "Tiny nudges to the inputs do not change a result, and the same input always gives the same result."}
   - {name: Provenance, text: "Each run saves which code, data, cutoffs, packages and AI model produced it."}
+# TRICERATOPS false-positive scores, shown on each case page. Zones are the ones defined in the paper's
+# abstract and Section 4.1 (checked 2026-11-26). validated.fpp_below must equal validate_below in the newest
+# calibration/deep_tests_vN.yaml (the build checks it). FPP: chance the signal is not a planet on the target.
+# NFPP: the part of that chance coming from a different, nearby star.
+triceratops:
+  paper: {label: "Giacalone et al. 2021, AJ 161, 24", url: "https://arxiv.org/abs/2002.00691"}
+  validated: {fpp_below: 0.015, nfpp_below: 0.001}
+  likely_planet: {fpp_below: 0.5, nfpp_below: 0.001}
+  likely_nearby: {nfpp_above: 0.1}
+  zones:
+    validated: {label: Validation zone, tone: good, text: "Low enough on both scores that the paper would call it statistically validated, provided the other checks it asks for (above all, a sharp image ruling out close neighbours) are also done. Still a candidate until then."}
+    likely: {label: "“Likely planet” zone", tone: warn, text: "The paper's middle zone: the planet explanation is favoured, but the odds are not low enough to validate it. More evidence is needed. This does not rule the candidate out."}
+    undecided: {label: Not in either planet zone, tone: warn, text: "The scores fall outside the paper's planet zones without pointing at a nearby star. More evidence is needed; on its own this neither supports nor rules out the candidate."}
+    fp_favoured: {label: Non-planet favoured, tone: bad, text: "FPP is 50% or more: TRICERATOPS finds a non-planet explanation at least as likely as a planet. The paper names no zone here. On its own this does not rule a candidate out, but it weighs against it."}
+    nearby: {label: Nearby-star zone, tone: bad, text: "The paper finds that most signals with NFPP above 10% come from a different star near the target. Our own pixel tests are the better judge of that, which is why the adjusted row (when shown) removes scenarios they exclude."}
+    unmeasured: {label: Not measured, tone: warn, text: "TRICERATOPS did not produce a usable score (an archive outage, a crash or a missing value). Unmeasured never counts as a pass."}
+  cadence_note: "The paper set these lines using TESS data taken every 2 minutes. With 30-minute data it found no safe validation zone, so scores from coarse full-frame images deserve extra caution."
+  log_note: "The machine test log below records this test as “fail” because it scores only the validation line (FPP under 1.5%). Missing that line means more evidence is needed; it does not rule a candidate out."
+
 # The shared toolkit. Every number shown for it is read at build time from `numbers`, and cross-checked
 # against the raw files named here. Only the plain-language wording lives in this file.
 toolkit:
