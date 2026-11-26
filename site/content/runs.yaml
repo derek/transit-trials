@@ -1,0 +1,75 @@
+# One entry per search. funnel: counts at each stage, in order. cases: TIC folders it produced.
+- id: eb-search
+  name: Eclipsing-binary search
+  date: 2026-11-24
+  kind: stars
+  sample: 2,255 stars in two TESS sectors around RA 105°, Dec −30°
+  result: Two new eclipsing binaries
+  funnel:
+    - {label: Stars searched, n: 2255}
+    - {label: New eclipsing binaries, n: 2}
+  completeness: Not measured for this early search.
+  source: searches/eb-search-2026-11-24/
+- id: etv-search
+  name: Hidden-third-star search
+  date: 2026-11-24
+  kind: stars
+  sample: 280 known eclipsing binaries in the TESS southern continuous-viewing zone
+  result: Three third-star candidates and one lead
+  funnel:
+    - {label: Eclipsing binaries timed, n: 280}
+    - {label: Candidates after the re-test, n: 3}
+  completeness: Each star's own noise ceiling was measured in the 26 Nov re-test; the search as a whole has no completeness number yet.
+  source: searches/third-body-search-2026-11-24/
+- id: planet-run-1
+  name: Planet run 1
+  date: 2026-11-25
+  kind: planets
+  sample: 4,028 red dwarfs with 20 or more TESS sectors
+  result: One strong candidate, two weak leads, three impostors caught
+  funnel:
+    - {label: Stars searched, n: 4028}
+    - {label: Signals that stood out, n: 607}
+    - {label: Survived automatic screens, n: 6}
+    - {label: Survived the pixel test, n: 3}
+    - {label: Strong candidate, n: 1}
+  completeness: Recovered 52 of 58 known planets and candidates in the same stars (90%).
+  source: cases/TIC38699429/REPORT.md
+- id: planet-run-2
+  name: Planet run 2
+  date: 2026-11-26
+  kind: planets
+  sample: 3,821 red dwarfs with 10 to 19 TESS sectors
+  result: Clean negative. The one lead was a background eclipsing binary
+  funnel:
+    - {label: Stars searched, n: 3821}
+    - {label: Shortlisted signals, n: 234}
+    - {label: Passed the cheap screens, n: 1, note: "failed only the already-flagged-by-NASA gate; tested on purpose"}
+    - {label: Survived the expensive tests, n: 0}
+  completeness: Recovered only 12 of 24 known TOIs. The search was blind above about 28 days for stars with short observing seasons.
+  source: cases/TIC278139343/REPORT.md
+- id: planet-run-3
+  name: Planet run 3
+  date: 2026-11-26
+  kind: planets
+  sample: 4,557 orange (K) dwarfs
+  result: Negative. No surviving candidate
+  funnel:
+    - {label: Stars searched, n: 4557}
+    - {label: Surviving candidates, n: 0}
+  completeness: Of 69 known planets the search re-found, only 45 passed the gates (65%), so the gates lose about a third of real planets.
+  source: docs/PROCESS_GUIDE.md
+- id: single-transit
+  name: Single-transit run
+  date: 2026-11-26
+  kind: planets
+  sample: 12,820 Sun-like stars within 150 parsecs (62,898 light curves)
+  result: One single-transit candidate; two deep dips that are eclipsing binaries
+  funnel:
+    - {label: Stars searched, n: 12820}
+    - {label: Single dips found (score 7 or more), n: 20964}
+    - {label: Passed the automatic gates, n: 88}
+    - {label: Above the noise-only bar, n: 3}
+    - {label: Planet-sized candidate, n: 1}
+  completeness: Finds about one in three Saturn-sized single dips, and almost none shallower than 0.2%.
+  source: cases/TIC193980106/numbers.md

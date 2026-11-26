@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Limits and known issues · transit-trial{% endblock %}
+{% block desc %}What this project does not claim, what its searches miss, and the known problems still to fix.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Limits and known issues</h1>
+  <p class="lede">What this project does not claim, what its searches miss, and what is known to be wrong or unfinished.</p>
+</section>
+<section class="wrap section">
+  <ul class="cards limits">
+    {% for l in site.limits %}<li class="card"><h2>{{ l.title }}</h2><p>{{ l.text }}</p></li>{% endfor %}
+  </ul>
+</section>
+<section class="wrap section">
+  <h2>How complete each search was</h2>
+  <p>A "nothing found" only means something if the search could have found it. Each search is checked against things already known to be there.</p>
+  <div class="tablewrap"><table class="data">
+    <thead><tr><th>Search</th><th>Stars</th><th>Result</th><th>How complete</th></tr></thead>
+    <tbody>{% for r in runs %}<tr><th scope="row"><a href="{{ root }}process/#run-{{ r.id }}">{{ r.name }}</a></th><td>{{ r.funnel[0].n|thousands }}</td><td>{{ r.result }}</td><td>{{ r.completeness }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="wrap section">
+  <h2>Open questions on individual cases</h2>
+  {% for c in cases %}{% if c.caveats is defined %}
+  <h3><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a></h3>
+  <ul class="plain">{% for x in c.caveats %}<li>{{ x }}</li>{% endfor %}</ul>
+  {% endif %}{% endfor %}
+</section>
+<section class="wrap section">
+  <p>The working list of fixes is kept in the <a href="{{ root }}guide/#known-issues-to-fix-in-the-shared-toolkit">process guide</a>.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+schema: 1
+id: TIC 167208380
+name: EBLM J0629-67
+aka: TIC 167208380
+kind: triple-star
+verdict: survives
+order: 7
+found: {date: 2026-11-24, run: etv-search}
+headline: Eclipses that shift by up to two hours, the mark of a tight triple star.
+summary: |
+  A star hotter than the Sun has a small red-dwarf companion that passes in front of it every 18.32
+  days, about 2,400 light-years away. The pair was found in 2017 by the EBLM project, which noted an
+  unexplained slow drift.
+
+  In TESS data the eclipses shift by up to two hours over months, which you can see by eye in the raw
+  data, and they have become 30 to 50% deeper since 2020. Light-travel time alone cannot do this: a
+  nearby third star must be tugging the pair's orbit directly.
+status_line: Third-star candidate, the most unusual of the four. Not reported anywhere.
+facts:
+  - {label: Inner pair, value: "eclipses every 18.32 days", source: REPORT.md}
+  - {label: Timing swing, value: "127 minutes peak to peak", source: searches/stellar-retest-2026-11-26/data/etv_headline.json}
+  - {label: Eclipse depth, value: "30 to 50% deeper in 2026 than in 2020", source: REPORT.md}
+  - {label: Distance, value: "about 2,400 light-years", source: REPORT.md}
+tests:
+  - {test: retime, outcome: pass, result: "Re-timed from scratch (24 sectors, 30 eclipses): the same pattern."}
+  - {test: noise_ceiling, outcome: pass, result: "Largest fake wobble from the star's own noise: 5.9 minutes, against 127 real (21 times larger)."}
+  - {test: wobble_recovery, outcome: pass, result: "Hidden fake wobbles all found: size within 6%, period within 1%."}
+  - {test: pixels, outcome: pass, result: "On target (0.4 ± 0.2 arcseconds). The 2017 velocity orbit also ties the eclipses to this star."}
+  - {test: independent, outcome: pass, result: "Gaia DR3 sees the path curving (acceleration solution, RUWE 3.2), and its own 18.33-day orbit matches the eclipses."}
+  - {test: known, outcome: pass, result: "Only the 2017 discovery paper and catalogue listings; no third-star claim."}
+  - {test: physics, outcome: caveat, result: "Light-travel time alone would need a third star of over 70 Suns, which is impossible. The direct pull of a close third star is required, so the simple model does not give its mass."}
+caveats:
+  - "The outer orbit's period is not pinned down: TESS watches this star only part of each year."
+  - "An earlier timing method clipped eclipses that had moved this far. It was fixed to follow each eclipse; the numbers barely changed."
+next_steps:
+  - "A full gravity model, and Gaia DR4 (2 December 2026)."
+figures:
+  - {src: figures/raw_eclipses.png, caption: "The shift is visible by eye in the raw data.", alt: "Raw eclipses from different years plotted against predicted time, visibly offset."}
+  - {src: figures/TIC167208380_etv_retest.png, caption: "Original timing figure with the noise band.", alt: "Eclipse timing variations with the noise ceiling shaded."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}

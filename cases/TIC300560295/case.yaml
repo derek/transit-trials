@@ -1,0 +1,43 @@
+schema: 1
+id: TIC 300560295
+name: TIC 300560295
+aka: TYC 9179-1083-1
+kind: triple-star
+verdict: survives
+order: 6
+found: {date: 2026-11-24, run: etv-search}
+headline: An eclipsing pair whose clock runs 18 minutes fast, then 18 minutes slow, over six years.
+summary: |
+  Two stars eclipse each other every 20.59 days, about 840 light-years away. Their eclipses arrive up
+  to 18 minutes early and then 18 minutes late in a cycle of about six years. The natural explanation
+  is a hidden third star that the pair circles.
+
+  The eclipses have also doubled in depth since 2018, which means the pair's orbit is slowly tilting,
+  something a third star's pull can do. Gaia independently sees the star's path across the sky curving.
+status_line: Third-star candidate, strong. Not reported anywhere.
+facts:
+  - {label: Inner pair, value: "eclipses every 20.588 days", source: REPORT.md}
+  - {label: Timing swing, value: "±18.6 minutes (34.8 minutes peak to peak)", source: searches/stellar-retest-2026-11-26/data/etv_headline.json}
+  - {label: Outer cycle, value: "about 2,217 days (6 years)", source: searches/stellar-retest-2026-11-26/data/etv_headline.json}
+  - {label: Eclipse depth, value: "grew from about 2% to about 4% since 2018", source: REPORT.md}
+  - {label: Distance, value: "256 parsecs (about 840 light-years)", note: "the parallax may be less reliable than usual because the star wobbles in Gaia's images", source: Gaia DR3}
+tests:
+  - {test: retime, outcome: pass, result: "Re-timed from scratch (42 sectors, 86 eclipses): the same 18.6 minutes and 2,217 days."}
+  - {test: noise_ceiling, outcome: pass, result: "The largest wobble this star's own noise and starspots can fake is 1.7 minutes; the real one is 34.8 (20 times larger)."}
+  - {test: wobble_recovery, outcome: pass, result: "Hidden fake wobbles at full, half and quarter size were all found: size within 2%, period within 5%."}
+  - {test: pri_sec, outcome: pass, result: "Primary and secondary eclipses move together (within 1.2 minutes): a third star, not a turning orbit."}
+  - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.2 arcseconds) in 4 sectors. The growing depth also shows in our own pixel images."}
+  - {test: independent, outcome: pass, result: "Gaia DR3 reports RUWE 8.4 and an acceleration solution: the star's path curves."}
+  - {test: known, outcome: pass, result: "No third-star claim anywhere. It is on a 2024 planet-candidate list and ExoFOP's community list, as a false alarm for a planet."}
+  - {test: physics, outcome: caveat, result: "If the swing were only light-travel time, the third star would weigh at least 1.6 Suns and outshine the pair, which Gaia's brightness rules out. So its gravity must also shift the eclipses directly."}
+caveats:
+  - "The third star's mass cannot be read off simply; it needs a full gravity (photodynamical) model."
+next_steps:
+  - "Gaia DR4 (2 December 2026) should show the curved path more fully."
+  - "A full gravity model of the triple."
+figures:
+  - {src: figures/TIC300560295_etv_retest.png, caption: "Original timing figure with the noise band.", alt: "Eclipse timing variations with the noise ceiling shaded."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}
+  - {label: Search code, href: ../../searches/third-body-search-2026-11-24/}

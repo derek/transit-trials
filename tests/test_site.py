@@ -1,0 +1,135 @@
+"""The website must build from the committed files, and its honesty rules must hold.
+
+Needs only site/requirements.txt (Jinja2, Markdown, PyYAML); skipped if those are missing.
+"""
+import copy
+import glob
+import os
+import re
+import sys
+
+import pytest
+
+pytest.importorskip('jinja2')
+pytest.importorskip('markdown')
+yaml = pytest.importorskip('yaml')
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'site'))
+import build as site_build  # noqa: E402
+
+TESTS = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'tests.yaml'), encoding='utf-8'))
+CASE_FILES = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
+
+
+@pytest.fixture(scope='module')
+def built():
+    return site_build.build()
+
+
+def read(*parts):
+    return open(os.path.join(site_build.OUT, *parts), encoding='utf-8').read()
+
+
+def test_builds_one_page_per_case(built):
+    assert built['cases'] == len(CASE_FILES) >= 9
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        slug = c['id'].lower().replace(' ', '-')
+        html = read('cases', slug, 'index.html')
+        assert c['name'] in html and 'The trial' in html
+
+
+def test_every_case_folder_has_a_case_file():
+    for d in glob.glob(os.path.join(ROOT, 'cases', 'TIC*')):
+        assert os.path.exists(os.path.join(d, 'case.yaml')), f'{d} has no case.yaml, so it has no page'
+
+
+def test_internal_links_resolve(built):
+    for path in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True):
+        if path.endswith('404.html'):
+            continue
+        html = open(path, encoding='utf-8').read()
+        for href in re.findall(r'(?:href|src)="([^"#]+)(?:#[^"]*)?"', html):
+            if re.match(r'https?:|mailto:|data:', href):
+                continue
+            target = os.path.normpath(os.path.join(os.path.dirname(path), href))
+            if os.path.isdir(target):
+                target = os.path.join(target, 'index.html')
+            assert os.path.exists(target), f'{os.path.relpath(path, site_build.OUT)} links to missing {href}'
+
+
+def test_never_calls_a_candidate_a_planet(built):
+    """AGENTS.md: no "b" names, and nothing presented as a confirmed planet."""
+    for path in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True):
+        text = re.sub(r'<[^>]+>', ' ', open(path, encoding='utf-8').read())
+        text = text.replace('Nothing here is a confirmed planet', '')      # the footer's disclaimer
+        assert not re.search(r'TIC ?\d+ ?b\b', text), path
+        assert not re.search(r'\b(is|are) (a |an )?(new |confirmed )planets?\b', text), path
+    assert 'confirmed planets. Candidates only' in read('index.html')
+
+
+def test_images_have_alt_text(built):
+    for path in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True):
+        for img in re.findall(r'<img\b[^>]*>', open(path, encoding='utf-8').read()):
+            assert re.search(r'alt="[^"]+"', img), f'{path}: {img}'
+
+
+# ---- go-red: the schema check must be able to fail ----
+def good_case():
+    path = os.path.join(ROOT, 'cases', 'TIC278139343', 'case.yaml')
+    return yaml.safe_load(open(path, encoding='utf-8')), path
+
+
+def test_good_case_passes():
+    c, path = good_case()
+    site_build.validate_case(c, path, TESTS)
+
+
+def breakers():
+    def drop(k):
+        return lambda c: c.pop(k)
+
+    def fact_without_source(c):
+        c['facts'][0].pop('source')
+
+    def unknown_test(c):
+        c['tests'][0]['test'] = 'vibes'
+
+    def bad_outcome(c):
+        c['tests'][0]['outcome'] = 'probably'
+
+    def convicted_without_failure(c):
+        for t in c['tests']:
+            t['outcome'] = 'pass'
+
+    def b_name(c):
+        c['headline'] = 'TIC 278139343 b is a planet'
+
+    def wrong_folder(c):
+        c['id'] = 'TIC 1'
+
+    def missing_figure(c):
+        c['figures'] = [{'src': 'figures/nope.png', 'alt': 'x', 'caption': 'x'}]
+
+    def no_alt(c):
+        c['figures'][0].pop('alt')
+
+    return [drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+            bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
+            lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
+
+
+@pytest.mark.parametrize('breaker', breakers())
+def test_broken_case_is_rejected(breaker):
+    c, path = good_case()
+    c = copy.deepcopy(c)
+    breaker(c)
+    with pytest.raises(site_build.SchemaError):
+        site_build.validate_case(c, path, TESTS)
+
+
+def test_unmeasured_is_not_shown_as_passed(built):
+    """A case with an unmeasured test must show it as unmeasured on its page."""
+    html = read('cases', 'tic-193980106', 'index.html')
+    assert 'Unmeasured' in html

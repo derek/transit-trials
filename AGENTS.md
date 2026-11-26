@@ -31,5 +31,6 @@ git pull --rebase origin main   # several threads commit here
 
 ## Where things go
 - One find = `cases/<TIC id>/` (REPORT.md in plain language, plus scripts, data, figures or a link to the search folder).
+- Every case folder also gets a `case.yaml`: it is what puts the case on the website ([site/README.md](site/README.md)). The site build rejects a case with no failed test shown for a ruled-out verdict, a fact without a source, or a "b" name.
 - One search that produced several cases = `searches/<name>-<date>/`.
 - Shared code = `tools/` (one module per job, not one-off scripts). Cutoffs = `calibration/`. Tests = `tests/`.

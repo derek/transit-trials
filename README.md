@@ -8,6 +8,8 @@ The first case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Nept
 
 No new telescopes were used. Everything here comes from public archives (mainly MAST, Gaia, ExoFOP and NASA ADS), and the analysis was done with an AI assistant (Claude, by Anthropic).
 
+**Website:** the same material as an illustrated site, with an interactive transit demo and a page per case, is generated from this repo by [`site/`](site/README.md) and published with GitHub Pages.
+
 **Start here:** the [process guide](docs/PROCESS_GUIDE.md) is the step-by-step method, merged from every run's notes. AI helpers follow [AGENTS.md](AGENTS.md). Which model suits which task: [docs/MODELS.md](docs/MODELS.md) (provisional).
 
 ---
@@ -117,6 +119,7 @@ calibration/               frozen cutoff files (*_vN.yaml) and REGISTRY.csv (app
 tools/                     shared code: gates.py, frozen.py, provenance.py, lccache.py, verdicts.py
 tests/                     known-answer stars, go-red, canaries, stability, frozen-cutoff checks (pytest)
 requirements.lock          hash-pinned packages: pip install --require-hashes -r requirements.lock
+site/                      the website generator: build.py, templates, content, tests (see site/README.md)
 searches/                  code and data for searches that produced several cases (see searches/README.md)
   eb-search-2026-11-24/          eclipsing-binary search + VSX drafts
   third-body-search-2026-11-24/  eclipse-timing search for third stars

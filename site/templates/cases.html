@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import case_card %}
+{% block title %}Cases · transit-trial{% endblock %}
+{% block desc %}Every find so far, with its tests and its verdict, including the ones that were ruled out.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Cases</h1>
+  <p class="lede">Every find gets a case file: what was seen, how it was tested, and the verdict. Ruled-out cases are never deleted.</p>
+</section>
+<section class="wrap">
+  <div class="filters" role="group" aria-label="Filter cases">
+    <div class="chips" data-filter="verdict">
+      <span class="chiplabel" id="fl-v">Verdict</span>
+      <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
+      {% for key, v in site.verdicts.items() %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ v.label }}</button>{% endfor %}
+    </div>
+    <div class="chips" data-filter="kind">
+      <span class="chiplabel" id="fl-k">Type</span>
+      <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
+      {% for key, k in site.kinds.items() %}{% if cases|selectattr('kind', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ k.plural }}</button>{% endif %}{% endfor %}
+    </div>
+  </div>
+  <p class="small" id="casecount" aria-live="polite">Showing all {{ cases|length }} cases.</p>
+  <ul class="cards" id="caselist">
+    {% for c in cases %}{{ case_card(c, root) }}{% endfor %}
+  </ul>
+</section>
+<section class="wrap section">
+  <h2>What the verdicts mean</h2>
+  <dl class="deflist">
+    {% for key, v in site.verdicts.items() %}
+    <div><dt><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></dt><dd>{{ v.text }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endblock %}

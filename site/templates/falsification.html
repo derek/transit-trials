@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "macros.html" import verdict_badge %}
+{% block title %}Falsification · transit-trial{% endblock %}
+{% block desc %}Why trying to disprove a find is the core of the research, the tests used, and the safeguards against fooling ourselves.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Falsification: the trial</h1>
+  <p class="lede">Finding a dip is the easy part. Tens of thousands of light curves will always contain something that looks like a planet. The research is in what happens next: a deliberate, organised attempt to show that the find is wrong.</p>
+</section>
+
+<section class="wrap section two">
+  <div class="prose">
+    <h2>Why it comes first</h2>
+    <p>Evidence that agrees with an idea is cheap. A dip that repeats on schedule agrees with "planet", but it agrees just as well with a pair of stars in the background, and that is far more common. Piling up agreeable evidence does not tell the two apart.</p>
+    <p>A good test is one the find <em>could fail</em>. Each explanation other than a planet predicts something specific: the missing light should sit on a different star, alternate dips should differ, the shape should imply the wrong star. Every test below is aimed at one such prediction. A find earns the word "candidate" only by surviving all of them, and it loses that word the moment one fails.</p>
+    <p>So far the trial has ruled out {{ stats.convicted + stats.side_convicted }} promising signals and cut one claim back to a lead.</p>
+  </div>
+  <div class="callout">
+    <h3>Three rules the trial runs by</h3>
+    <ul class="plain">
+      <li><strong>A test that has never failed may be unable to.</strong> Every test is fed a fake built to fail it before its "pass" is believed.</li>
+      <li><strong>No answer is not a yes.</strong> An outage, a timeout or missing data is recorded as unmeasured and blocks the candidate.</li>
+      <li><strong>The bar is set before looking.</strong> Cutoffs are frozen in versioned files. Nobody loosens one to save a favourite.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section" id="impostors">
+  <h2>The usual suspects</h2>
+  <div class="cols3 explain">
+    <div><h3>Eclipsing binaries</h3><p>Two stars eclipsing each other. Alone, they give deep, alternating dips. Grazing, or blended with a brighter star, they shrink to planet size.</p></div>
+    <div><h3>A neighbour in the pixel</h3><p>TESS pixels are 21 arcseconds wide. The dip may belong to any star inside, including one 100 times fainter than the target.</p></div>
+    <div><h3>The star itself</h3><p>Starspots rotating in and out of view make regular dimmings. Flares, flipped upside down in a null test, make deep fake dips.</p></div>
+    <div><h3>The instrument</h3><p>Pointing jitter, scattered light and glitches hit many stars on the camera at the same moment.</p></div>
+    <div><h3>Asteroids</h3><p>An asteroid drifting through the background pixels changes the measured brightness once. Most one-off "dips" turned out to be these.</p></div>
+    <div><h3>Chance</h3><p>Try 100,000 periods on 4,000 stars and noise will line up somewhere. Only a null run tells you how often.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="tests">
+  <h2>The tests</h2>
+  <p>Each test, the question it asks, and what a failure looks like.</p>
+  <div class="tablewrap">
+  <table class="data tests">
+    <thead><tr><th>Test</th><th>Question</th><th>Guards against</th><th>How</th><th>Failure looks like</th></tr></thead>
+    <tbody>
+    {% for row in matrix %}{% set t = row.test %}
+    <tr id="{{ t.key }}"><th scope="row">{{ t.name }}</th><td>{{ t.question }}</td><td>{{ t.impostor }}</td><td>{{ t.how }}</td><td>{{ t.fail_looks_like }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap section" id="matrix">
+  <h2>Every case against every test</h2>
+  <p>A blank cell means the test does not apply to that kind of case or has not been run. Where a case has more than one result for a test, the least favourable is shown.</p>
+  <div class="tablewrap">
+  <table class="data matrix">
+    <thead><tr><th>Test</th>{% for c in cases %}<th><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a></th>{% endfor %}</tr></thead>
+    <tbody>
+    <tr class="verdictrow"><th scope="row">Verdict</th>{% for c in cases %}<td>{{ verdict_badge(c) }}</td>{% endfor %}</tr>
+    {% for row in matrix %}
+    <tr><th scope="row"><a href="#{{ row.test.key }}">{{ row.test.name }}</a></th>
+      {% for o in row.cells %}<td>{% if o %}<span class="cell o-{{ o }}" title="{{ outcomes[o].label }}">{{ icon(outcomes[o].icon) }}<span class="visually-hidden">{{ outcomes[o].label }}</span></span>{% endif %}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <ul class="legend">
+    {% for key, o in outcomes.items() %}<li><span class="cell o-{{ key }}">{{ icon(o.icon) }}</span>{{ o.label }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="wrap section" id="null">
+  <h2>The null run, in one picture</h2>
+  <div class="two">
+    <div class="prose">
+      <p>How strong must a signal be before it is believed? The honest way to find out is to run the search where there can be nothing to find.</p>
+      <p>Flip every light curve upside down. Real dips become bumps, which the search does not look for. Whatever it reports now is noise, flares or glitches. The strongest of those sets the bar the real search must clear.</p>
+      <p>This replaced a habitual cutoff that turned out to be far too low: about 850 noise-only stars would have cleared it in the first survey.</p>
+    </div>
+    <svg class="chart nullviz" viewBox="0 0 460 250" role="img" aria-label="Diagram: the same search is run on real and on upside-down data. The strongest result from upside-down data sets the detection bar; a real detection must score above it.">
+      <text class="tick" x="0" y="14">Real data</text>
+      <path class="nv-line" d="M0 50h70l6 3 8-5 10 4 12-3 10 2h20v26h22v-26h14l8 3 10-4 12 3 10-2 14 3 10-3 12 2h60l8-3 10 4 12-3h60"/>
+      <text class="tick" x="0" y="118">The same data, upside down</text>
+      <path class="nv-line2" d="M0 170h70l6-3 8 5 10-4 12 3 10-2h20v-26h22v26h14l8-3 10 4 12-3 10 2 14-3 10 3 12-2h60l8 3 10-4 12 3h60"/>
+      <text class="tick" x="150" y="204">a dip is now a bump: ignored</text>
+      <text class="tick" x="0" y="238">Whatever the search still "finds" here is noise. Its strongest score is the bar.</text>
+    </svg>
+  </div>
+</section>
+
+<section class="wrap section" id="safeguards">
+  <h2>Safeguards against fooling ourselves</h2>
+  <p>Tests are run by code, and code can be wrong in ways that quietly let things through. Two real bugs were caught this way: a missing value that passed a check because of how Python compares numbers, and a missing catalogue answer that counted as "no match".</p>
+  <ul class="cards safeguards">
+    {% for s in site.safeguards %}<li class="card"><h3>{{ s.name }}</h3><p>{{ s.text }}</p></li>{% endfor %}
+  </ul>
+  <p class="small">The repository runs these checks with <code>pytest tests</code> before any change is accepted.</p>
+</section>
+{% endblock %}

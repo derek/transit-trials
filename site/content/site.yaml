@@ -1,0 +1,39 @@
+title: transit-trial
+tagline: Finding new things in public sky data, then trying to prove ourselves wrong.
+repo: https://github.com/derek/transit-trial
+base_path: /transit-trial/   # where GitHub Pages serves the site (used only by the 404 page)
+updated: 2026-11-26
+kinds:
+  planet-candidate: {label: Planet candidate, plural: Planet candidates}
+  single-transit: {label: Single-transit candidate, plural: Single-transit candidates}
+  impostor: {label: Impostor, plural: Impostors}
+  eclipsing-binary: {label: Eclipsing binary, plural: Eclipsing binaries}
+  triple-star: {label: Hidden third star, plural: Hidden third stars}
+verdicts:
+  survives: {label: Survives, icon: check, text: "Passed every test we could run. Still a candidate, not a confirmed discovery."}
+  lead: {label: Lead only, icon: dash, text: "Something real is there, but the evidence does not support a firm claim."}
+  convicted: {label: Ruled out, icon: cross, text: "A test showed it is something else. Kept as teaching material."}
+outcomes:
+  pass: {label: Passed, icon: check}
+  fail: {label: Failed, icon: cross}
+  caveat: {label: Passed with a caveat, icon: tilde}
+  unmeasured: {label: Unmeasured, icon: question}
+  info: {label: Noted, icon: dot}
+safeguards:
+  - {name: Frozen cutoffs, text: "Every pass/fail cutoff lives in a numbered file with its fingerprint in a registry. A test fails if a used file is ever edited; a change becomes a new version. Nobody can quietly loosen a threshold to rescue a favourite."}
+  - {name: Known-answer stars, text: "The gate code must reproduce what really happened on 15 real stars, pass the one strong candidate, and catch two known false positives that an older rule let through."}
+  - {name: Every rule must matter, text: "Each gate is fed a fake built to fail it, and each is switched off in turn to check that some test notices. A rule nothing depends on protects nothing."}
+  - {name: Unmeasured is not a pass, text: "An archive outage, a timeout, an empty file or a missing value blocks a candidate instead of waving it through."}
+  - {name: Thresholds from a null run, text: "Detection cutoffs come from running the same search on upside-down data, not from habit. The old habitual cutoff turned out to let about 850 noise-only stars through."}
+  - {name: Recompute, never copy, text: "Every headline number is recomputed from raw output, with its source file named next to it."}
+  - {name: Stability, text: "Tiny nudges to the inputs do not change a verdict, and the same input always gives the same result."}
+  - {name: Provenance, text: "Each run saves which code, data, cutoffs, packages and AI model produced it."}
+limits:
+  - {title: "Candidates are not planets", text: "Nothing here is a confirmed planet. Confirmation needs a mass measurement or sharp imaging from large telescopes, which this project does not have. No candidate has been submitted to any catalogue."}
+  - {title: "The searches miss things", text: "Run 2 was blind above about 28 days on stars with short observing seasons and found only 12 of 24 known candidates. The single-dip search finds about one in three Saturn-sized dips and almost none below 0.2% depth. A \"nothing found\" is only as strong as the search behind it."}
+  - {title: "The gates reject real planets too", text: "In run 3, only 45 of 69 known planets the search re-found passed the gates. The gates favour not being fooled over finding everything."}
+  - {title: "TESS pixels are coarse", text: "Each pixel covers 21 arcseconds of sky. The pixel tests separate stars about 7 arcseconds or more apart; anything closer than roughly 1 to 5 arcseconds needs sharper imaging."}
+  - {title: "Star sizes carry through", text: "A planet's size is the star's size times a ratio. Any error in the star's radius is an error in the planet's."}
+  - {title: "Odd/even is weak at 30-minute sampling", text: "A 30% difference between alternate eclipses would show at only 2.5σ in 30-minute data alone."}
+  - {title: "Some scripts are one-offs", text: "Most search, pixel and fit code was written per run. Only the periodic gates are in a shared, tested library so far. One early pixel script had a bug and must not be reused."}
+  - {title: "AI did the analysis", text: "The searches, tests and write-ups were done by an AI assistant (Claude, by Anthropic) at Derek's request and reviewed by him. That is disclosed everywhere, and it is one reason the safeguards exist."}

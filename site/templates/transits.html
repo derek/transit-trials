@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}How transits work · transit-trial{% endblock %}
+{% block desc %}An interactive explanation of how a planet crossing its star makes a dip in brightness, and how other things fake it.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>How transits work</h1>
+  <p class="lede">A planet is far too faint to see next to its star. But if its orbit is lined up just right, it crosses the star's face once per orbit and blocks a little light. That small, regular dip is a <strong>transit</strong>, and it is how most known planets were found.</p>
+</section>
+
+<section class="wrap section" id="lab">
+  <h2>1. Make a dip</h2>
+  <p>Drag the sliders. The top panel shows the star and the planet as if you could see them. The bottom panel shows what a telescope actually records: brightness over time.</p>
+  <div class="lab" id="transitlab">
+    <div class="labview">
+      <canvas id="labscene" width="640" height="300" role="img" aria-label="A star with a planet crossing its face"></canvas>
+      <canvas id="labcurve" width="640" height="260" role="img" aria-labelledby="labreadout"></canvas>
+      <p class="readout" id="labreadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <fieldset>
+        <legend>Try a preset</legend>
+        <div class="chips" id="presets">
+          <button type="button" class="chip" data-preset="earth">Earth and Sun</button>
+          <button type="button" class="chip" data-preset="jupiter">Jupiter and Sun</button>
+          <button type="button" class="chip" data-preset="case1">Like TIC 38699429.01</button>
+          <button type="button" class="chip" data-preset="graze">Grazing pair of stars</button>
+        </div>
+      </fieldset>
+      <label for="c-star">Star size <output id="o-star"></output></label>
+      <input id="c-star" type="range" min="0.1" max="1.5" step="0.01" value="1">
+      <label for="c-planet">Planet size <output id="o-planet"></output></label>
+      <input id="c-planet" type="range" min="-0.5" max="1.8" step="0.01" value="1.05">
+      <label for="c-b">How far off-centre it crosses <output id="o-b"></output></label>
+      <input id="c-b" type="range" min="0" max="1.6" step="0.01" value="0.2">
+      <label class="check"><input id="c-ld" type="checkbox" checked> Star is dimmer toward its edge (limb darkening)</label>
+      <div class="labbtns"><button type="button" class="btn" id="c-play" aria-pressed="true">Pause</button></div>
+    </form>
+  </div>
+  <div class="cols3 explain">
+    <div><h3>Depth tells you size</h3><p>The fraction of light blocked is about (planet size ÷ star size)². Earth crossing the Sun blocks 0.008%. The same Earth crossing a red dwarf a fifth the Sun's size blocks 25 times more, which is why small stars are good hunting grounds.</p></div>
+    <div><h3>Shape tells you the path</h3><p>A planet crossing near the centre gives a flat-bottomed dip with steep sides. One that only clips the edge gives a shallow V. A V-shaped dip is a warning sign: big objects grazing a star make them too.</p></div>
+    <div><h3>Length tells you about the star</h3><p>How long the crossing takes depends on the star's size and density. If the dip implies a different star from the one we measured, the dip probably belongs to some other star.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="fold">
+  <h2>2. Stack many orbits to beat the noise</h2>
+  <p>Real measurements are noisy, and a single transit of a small planet is usually buried. But a planet keeps time. Cut the record into pieces one orbit long, stack them, and the noise averages away while the dip adds up. This is a <strong>phase fold</strong>.</p>
+  <div class="lab" id="foldlab">
+    <div class="labview">
+      <canvas id="foldcurve" width="640" height="300" role="img" aria-labelledby="foldreadout"></canvas>
+      <ul class="legend"><li><span class="swatch s1" aria-hidden="true"></span>Average of the stack</li><li><span class="swatch dashline" aria-hidden="true"></span>The true dip</li><li><span class="swatch tiny" aria-hidden="true"></span>Single measurements</li></ul>
+      <p class="readout" id="foldreadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <label for="f-n">Orbits stacked <output id="o-n"></output></label>
+      <input id="f-n" type="range" min="1" max="100" step="1" value="1">
+      <label for="f-depth">True depth of the dip <output id="o-depth"></output></label>
+      <input id="f-depth" type="range" min="0.05" max="3" step="0.05" value="1">
+      <label for="f-noise">Noise on each measurement <output id="o-noise"></output></label>
+      <input id="f-noise" type="range" min="0.2" max="4" step="0.1" value="2">
+      <label for="f-period">Trial period, as a fraction of the true one <output id="o-period"></output></label>
+      <input id="f-period" type="range" min="0.9" max="1.1" step="0.002" value="1">
+      <div class="labbtns"><button type="button" class="btn" id="f-reseed">New noise</button></div>
+    </form>
+  </div>
+  <p>Slide the trial period away from 1.000 and the dip smears out and vanishes. A search does exactly this, about 100,000 times per star, keeping the periods where a dip appears. The catch: with enough tries, noise alone sometimes lines up. That is why every detection threshold on this site is set from a <a href="{{ root }}falsification/#null">null run</a>.</p>
+</section>
+
+<section class="wrap section" id="blend">
+  <h2>3. The classic impostor: a blended eclipsing binary</h2>
+  <p>TESS has a wide view and coarse pixels: each one covers 21 arcseconds of sky, often holding several stars. Suppose a faint pair of stars in the background eclipse each other deeply. Mixed with the steady light of a bright star in the same pixel, their deep eclipse is watered down to a shallow dip that looks just like a planet around the bright star.</p>
+  <div class="lab" id="blendlab">
+    <div class="labview">
+      <canvas id="blendscene" width="640" height="260" role="img" aria-label="One TESS pixel containing a bright target star and a faint eclipsing pair"></canvas>
+      <canvas id="blendcurve" width="640" height="260" role="img" aria-labelledby="blendreadout"></canvas>
+      <p class="readout" id="blendreadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <label for="b-dmag">How much fainter the background pair is <output id="o-dmag"></output></label>
+      <input id="b-dmag" type="range" min="0" max="8" step="0.1" value="5.5">
+      <label for="b-ecl">Depth of the pair's own eclipse <output id="o-ecl"></output></label>
+      <input id="b-ecl" type="range" min="2" max="50" step="1" value="20">
+      <label for="b-sep">Distance from the target on the sky <output id="o-sep"></output></label>
+      <input id="b-sep" type="range" min="0" max="40" step="1" value="23">
+      <div class="chips">
+        <button type="button" class="chip" data-blend="case2">Like TIC 278139343</button>
+      </div>
+      <fieldset>
+        <legend>What the telescope sees</legend>
+        <label class="check"><input type="radio" name="b-view" value="blend" checked> The blended pixel</label>
+        <label class="check"><input type="radio" name="b-view" value="pair"> The faint pair alone</label>
+      </fieldset>
+    </form>
+  </div>
+  <div class="cols3 explain">
+    <div><h3>How to catch it: the pixels</h3><p>Subtract images taken during the dip from images taken outside it. The light that goes missing marks the real source. If that spot is on a neighbour, the case is closed. See <a href="{{ root }}cases/tic-278139343/">TIC 278139343</a>.</p></div>
+    <div><h3>How to catch it: the shape</h3><p>The pair's eclipse has its own length and V shape, set by <em>their</em> sizes. Watered down, it still does not fit the density of the bright star it pretends to belong to.</p></div>
+    <div><h3>What cannot catch it</h3><p>Checks for noise, such as the upside-down null run, pass straight through: the dip is real. That is why no single test is trusted alone.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>From dip to candidate</h2>
+  <p>A dip that survives the searches and screens still has to face <a href="{{ root }}falsification/">the trial</a>. The full list of steps, with every cutoff, is in <a href="{{ root }}process/">the process</a>. Unfamiliar words are in the <a href="{{ root }}glossary/">glossary</a>.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/demo.js" defer></script>{% endblock %}
