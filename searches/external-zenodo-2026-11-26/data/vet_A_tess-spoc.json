@@ -1,0 +1,92 @@
+{
+ "key": "A",
+ "src": "tess-spoc",
+ "P": 36.33986,
+ "T0": 3838.2008000002243,
+ "dur_h": 5.27,
+ "points": 14116,
+ "sectors": [
+  12,
+  39,
+  66
+ ],
+ "depth_ppm": 1392.9285529265533,
+ "depth_err_ppm": 102.75310037496008,
+ "snr": 13.556073226438588,
+ "n_events": 2,
+ "rand_median_ppm": -0.42090634563335894,
+ "per_sector": {
+  "39": {
+   "depth_ppm": 2030.3192828685646,
+   "err_ppm": 86.30306331060203,
+   "n": 1
+  },
+  "66": {
+   "depth_ppm": 1180.4649762792162,
+   "err_ppm": 165.08303566371856,
+   "n": 1
+  }
+ },
+ "odd": {
+  "depth_ppm": NaN,
+  "err_ppm": 91.99785530233737,
+  "n": 0
+ },
+ "even": {
+  "depth_ppm": 1392.9285529265533,
+  "err_ppm": 167.69098251784786,
+  "n": 2
+ },
+ "odd_even_sigma": null,
+ "secondary": {
+  "depth_ppm": 3.3819724476469304,
+  "err_ppm": 102.75310037496008,
+  "n": 1,
+  "sigma": 0.03291358056648073
+ },
+ "secondary_scan_max": [
+  0.5500000000000003,
+  248.79408366362821,
+  2.4212805526621057
+ ],
+ "shorter_period_tests": {
+  "P/2": {
+   "extra_epoch_depth_ppm": 3.3819724476469304,
+   "n": 1,
+   "sigma_below_claimed": 13.52315964587211
+  },
+  "P/3": {
+   "extra_epoch_depth_ppm": -62.59837384713582,
+   "n": 4,
+   "sigma_below_claimed": 14.165284759897975
+  },
+  "P/4": {
+   "extra_epoch_depth_ppm": 27.875997155015376,
+   "n": 5,
+   "sigma_below_claimed": 13.284782169981002
+  },
+  "P/5": {
+   "extra_epoch_depth_ppm": -41.559639077191015,
+   "n": 9,
+   "sigma_below_claimed": 13.960534395255237
+  }
+ },
+ "events": [
+  {
+   "epoch": -40,
+   "tc": 2384.6064000002243,
+   "depth_ppm": 2030.3192828685646,
+   "n_in": 25,
+   "sector": 39
+  },
+  {
+   "epoch": -20,
+   "tc": 3111.4036000002243,
+   "depth_ppm": 1180.4649762792162,
+   "n_in": 75,
+   "sector": 66
+  }
+ ],
+ "median_over_mean": 1.0,
+ "max_single_share": 0.6323437263291741
+}

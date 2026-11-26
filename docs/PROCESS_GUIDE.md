@@ -13,6 +13,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Circumbinary hunt | 282 eclipsing binaries, southern CVZ | [`searches/circumbinary-hunt-2026-11-26/PROCESS_NOTES.md`](../searches/circumbinary-hunt-2026-11-26/PROCESS_NOTES.md) |
 | White-dwarf search | 6,045 white dwarfs with 2-min TESS data, G < 17 | [`searches/white-dwarfs-2026-11-26/PROCESS_NOTES.md`](../searches/white-dwarfs-2026-11-26/PROCESS_NOTES.md) |
 | TOI re-vet | TOI-7871.01, an undecided TESS candidate | [`cases/TIC279475441/PROCESS_NOTES.md`](../cases/TIC279475441/PROCESS_NOTES.md) |
+| External claims check | 2 Zenodo planet claims by other researchers (TIC 402710280, TIC 4206066) | [`searches/external-zenodo-2026-11-26/PROCESS_NOTES.md`](../searches/external-zenodo-2026-11-26/PROCESS_NOTES.md) |
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
 
 The detailed notes stay where they are. This page is the version to follow.

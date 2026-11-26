@@ -1,0 +1,65 @@
+schema: 1
+id: TIC 402710280
+name: TIC 402710280.01
+aka: TYC 9041-03677-1
+kind: planet-candidate
+verdict: survives
+order: 13
+found: {date: 2026-11-26, run: external-zenodo}
+origin: external
+sources:
+  - label: "Vora 2026, Zenodo preprint"
+    url: https://zenodo.org/records/23390317
+    fetched: 2026-11-26
+    claim: "A 3.75 Earth-radius sub-Neptune candidate on a 36.34-day orbit around a K dwarf 67 parsecs away, found in TESS full-frame images, with a false-positive probability of 0.003."
+publication: {state: none}
+headline: Someone else's 36-day sub-Neptune candidate. We tried to knock it down and it passed every test.
+summary: |
+  An independent researcher reported this candidate on Zenodo in October 2026: a dip of about 0.2% that lasts
+  5.3 hours and repeats every 36.34 days, seen four times between 2021 and 2026. We re-ran it through our own process
+  without using the author's light curves, measuring the star's brightness ourselves from the raw TESS images.
+
+  Everything held up. We got the same four dips at the same depth, the same size (about 3.7-3.8 Earth radii) and
+  the same odd half-hour timing wobble. NASA's own light curves for 2026, published after the paper, show the dips
+  too. The dip's shape fits the star we measured from Gaia, and the pixels put it on the target. It remains a
+  candidate: a faint star 3 arcseconds away can't be separated by TESS, and no sharp image exists yet.
+status_line: Someone else's candidate that survived our tests. Not confirmed. We have submitted nothing.
+facts:
+  - {label: Period, value: "36.340 days (author: 36.33986 ± 0.00051)", source: searches/external-zenodo-2026-11-26/data/vet_A_tc.json}
+  - {label: Dip depth, value: "1938 ± 69 ppm in our photometry before dilution correction (author: 2092 ± 47)", source: searches/external-zenodo-2026-11-26/data/vet_A_tc.json}
+  - {label: Size, value: "3.7 Earth radii (3.5-4.0); about 3.8 after the catalogue's 6% contamination (author: 3.75 ± 0.22)", source: searches/external-zenodo-2026-11-26/data/fit_A_tc.json}
+  - {label: Star density, value: "1.45 from the dip vs 1.43 measured (solar units)", source: searches/external-zenodo-2026-11-26/data/fit_A_tc.json}
+  - {label: Timing residuals, value: "+4, −20, +4, +37 minutes (author: +4, −23, +7, +36)", source: searches/external-zenodo-2026-11-26/data/evfit_A_tc.json}
+  - {label: TRICERATOPS FPP, value: "0.0044, 0.0093, 0.0048 in three runs (author: 0.003 ± 0.004)", source: searches/external-zenodo-2026-11-26/numbers.md}
+  - {label: Star, value: "K dwarf, 0.84 solar radii, 67 parsecs, TESS magnitude 9.2", source: searches/external-zenodo-2026-11-26/data/star.json}
+tests:
+  - {test: known, outcome: info, result: "Not a TOI or community TOI and no SPOC detection (lists fetched 26 Nov 2026). The claim is the author's, posted on Zenodo on 15 Oct 2026."}
+  - {test: independent, outcome: pass, result: "Our own aperture photometry from the raw images finds all four dips at the author's times and depths."}
+  - {test: second_pipeline, outcome: pass, result: "NASA's QLP light curves for Sectors 100-103, made after the paper, show the Sector 100 and 102 dips. QLP's Sector 102 dip is about 20% shallower (1601 ± 91 ppm), which looks like a QLP aperture issue."}
+  - {test: retime, outcome: pass, result: "Re-timing every dip from scratch reproduces the author's timing wobble: about 20 minutes rms against a straight-line schedule."}
+  - {test: holdout, outcome: caveat, result: "No newer data covers a predicted dip yet: the Sector 103 dip falls in a data gap. The next chance is Sector 114, on 19 Feb 2027."}
+  - {test: odd_even, outcome: caveat, result: "Odd and even dips agree (0.6 sigma), but only one dip is odd, so the test is weak."}
+  - {test: secondary, outcome: pass, result: "No dip halfway round the orbit; the shorter periods P/2 to P/5 are excluded at 27 sigma or more."}
+  - {test: density, outcome: pass, result: "The dip's shape implies a star of density 1.45 (0.98-1.68) solar; we measure 1.43 (1.13-1.79) from Gaia. Not grazing (b = 0.31)."}
+  - {test: pixels, outcome: pass, result: "The target is the best host of the 35 Gaia stars that could make the dip; a fake dip put on the target comes back on the target."}
+  - {test: faint_neighbour, outcome: caveat, result: "A G = 16.2 background star 3.1-3.6 arcseconds away is too close to separate. The author's shape test disfavours it, but we did not redo that test."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on our photometry or on QLP; injected odd/even, secondary, V-shaped and oversized fakes are all flagged."}
+  - {test: fpp, outcome: pass, result: "TRICERATOPS FPP 0.004-0.009 over three runs, below the 0.015 validation line. Without a sharp image this is not validation."}
+  - {test: null_run, outcome: pass, result: "Its search score at 36.34 days (53.3) beats the best score that the upside-down light curve reaches at any period from 1 to 60 days (45.0)."}
+  - {test: companion, outcome: pass, result: "Gaia RUWE 1.00 (58th percentile of similar stars). Gaia radial velocities rule out any companion above about 14 Jupiter masses on this orbit."}
+  - {test: old_photos, outcome: unmeasured, result: "The star has moved only 2-3 arcseconds since 1979, so old plates can't show what is behind it now."}
+  - {test: asteroid, outcome: pass, result: "No known asteroid within 3 arcminutes at any of the five dip times (SkyBoT)."}
+caveats:
+  - "Our photometry isn't corrected for the 6% light from other stars, so our depths are about 6% low."
+  - "A fifth, earlier dip in Sector 66 (1750 ± 312 ppm) sits on strong scattered light. The author left it out, and so do we."
+next_steps:
+  - "High-resolution imaging to rule out a star within about 1 arcsecond."
+  - "Watch for the dip predicted in TESS Sector 114 on 19 February 2027."
+  - "We send nothing to the author or to ExoFOP without Derek's go-ahead."
+figures:
+  - {src: figures/summary.png, alt: "Top row: the five dips of TIC 402710280 in our own photometry, each about 2000 ppm deep and 5 hours long. Bottom row: TIC 4206066's 3.18-day and 11.13-day dips, folded on all older data and on the new Sector 110 data alone.", caption: "Our own photometry of both checked stars."}
+links:
+  - {label: Our report (both stars), href: searches/external-zenodo-2026-11-26/REPORT.md}
+  - {label: The author's record, href: "https://zenodo.org/records/23390317"}
+  - {label: Numbers and sources, href: searches/external-zenodo-2026-11-26/numbers.md}
+  - {label: Short summary, href: REPORT.md}

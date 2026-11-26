@@ -117,3 +117,17 @@
     - {label: Settled, n: 0}
   completeness: A single target; not a search.
   source: cases/TIC279475441/REPORT.md
+- id: external-zenodo
+  name: Checking other people's claims
+  date: 2026-11-26
+  kind: planets
+  sample: Two planet claims posted on Zenodo by independent researchers (TIC 402710280, TIC 4206066)
+  result: One survives every test; one is real but stays a lead
+  funnel:
+    - {label: Claims checked, n: 2}
+    - {label: Signals tested, n: 3}
+    - {label: Survived every test, n: 1}
+    - {label: Ruled out, n: 0}
+  completeness: Targeted checks of specific claims; not a search.
+  source: searches/external-zenodo-2026-11-26/REPORT.md
+

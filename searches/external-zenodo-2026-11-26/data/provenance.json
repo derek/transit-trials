@@ -1,0 +1,43 @@
+{
+ "calibration": {
+  "/home/user/transit-trial/calibration/periodic_gates_v2.yaml": "451807dcbf7596adf220e25ecea28422e0ad389bcd400061916b841acb7fd3f3"
+ },
+ "claims": [
+  "zenodo 23390317",
+  "zenodo 22967456"
+ ],
+ "command": [
+  "-c"
+ ],
+ "git_dirty": false,
+ "git_sha": "d3e1ea3a0564724b1d8c07515c4d51089eb9dd5e",
+ "inputs": {
+  "/root/.cache/lccache/tesscut/0004/tic4206066/s0110_15x15.fits": "45004461fa157a702cc0c1accc01ff455d51b806cf6788f9eafa5b6b9a862160",
+  "/root/work/data/lc_402710280_qlp.npz": "6d9396a513741b9d81fe4395bdf74672d2b51093f7274a3c7ea5b906c136aca8",
+  "/root/work/data/lc_402710280_tc.npz": "e63ed261ce28ded32c32f5b08d0f9e2a37638bf436087b0ee011d1e55149f11a",
+  "/root/work/data/lc_402710280_tess-spoc.npz": "f3b1c8f24e5aba9c403acbb3d9a12bdae4429f67c307c3b21d6c75efe886de45",
+  "/root/work/data/lc_4206066_qlp.npz": "20098ec8f25439390ef3bfa3eeb51ef13edc3601d590dde61c20db4600fa021c",
+  "/root/work/data/lc_4206066_spoc2min.npz": "ce618d91c5c2cc2a432aefeca85ec76afb1ebf17355dbc52da750dc40b36237c",
+  "/root/work/data/lc_4206066_tc.npz": "eeb9300238745f052a322f5c0f2c16661e2b3b1b7e26acb4686b9fa802e21d88",
+  "/root/work/data/lc_4206066_tess-spoc.npz": "10bac4b9c6b9dbb22368dd45ae6f49c37a94d58aaf1b38f4d6759b2edb79fe21"
+ },
+ "model": "claude-opus-5-5",
+ "note": "no repo writes by request; bulk data on local disk, regenerate with scripts/prep.py, tcphot.py",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-11-26T06:48:39Z",
+ "verdicts_run": "2026-11-26_external-zenodo_d6f9b9"
+}
