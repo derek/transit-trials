@@ -11,6 +11,8 @@ How this project searches public data for new planets and stars, and how it trie
 | Single-transit run | 12,820 Sun-like dwarfs | [`cases/TIC193980106/PROCESS_NOTES.md`](../cases/TIC193980106/PROCESS_NOTES.md) |
 | Stellar re-test | 6 eclipsing-binary and third-star cases | [`searches/stellar-retest-2026-11-26/PROCESS_NOTES.md`](../searches/stellar-retest-2026-11-26/PROCESS_NOTES.md) |
 | Circumbinary hunt | 282 eclipsing binaries, southern CVZ | [`searches/circumbinary-hunt-2026-11-26/PROCESS_NOTES.md`](../searches/circumbinary-hunt-2026-11-26/PROCESS_NOTES.md) |
+| White-dwarf search | 6,045 white dwarfs with 2-min TESS data, G < 17 | [`searches/white-dwarfs-2026-11-26/PROCESS_NOTES.md`](../searches/white-dwarfs-2026-11-26/PROCESS_NOTES.md) |
+| TOI re-vet | TOI-7871.01, an undecided TESS candidate | `cases/TIC279475441/PROCESS_NOTES.md` (in its own pull request) |
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
 
 The detailed notes stay where they are. This page is the version to follow.
@@ -31,7 +33,12 @@ The detailed notes stay where they are. This page is the version to follow.
 10. **Use more than one vetter.** LEO-Vetter caught empty data, unequal odd/even eclipses and secondary eclipses. It missed an injected V-shaped eclipse and a large diluted eclipse; only our own shape test caught those. Keep both.
 11. **Watch Gaia ID versions.** The TIC lists Gaia **DR2** ids. Usually the DR3 id is the same number, but not always (TIC 193980106). Use `lc.gaia_for_tic()`.
 12. **Gaia alone can't find periods.** On Gaia's sparse sampling the right period was the top peak for only 7% of known hot Jupiters. Use Gaia to find stars that dip, and get the period from TESS (or ZTF).
-13. **Recompute every headline number from raw output.** Never copy from a summary. List the source file next to each number (`numbers.md`).
+13. **Recompute every headline number from raw output.** Never copy from a summary. List the source file next to each number (`numbers.md`). Run 3 caught itself: two numbers read off a table by eye (45 of 69, 0.83) came out as 43 of 69 and 0.87 when re-derived.
+14. **A companion star stretches its host into an egg shape.** A star or brown dwarf in a close orbit pulls its host slightly out of round, so the brightness wobbles twice per orbit. The size of that wobble sets an upper limit on the companion's mass: roughly 1.2 × (companion mass / star mass) × (star radius / orbit size)³, about 1,000 ppm for a 0.08-solar-mass companion on TOI-7871.01's orbit, and about 13 ppm per Jupiter mass. Measure it on light curves that were **not** smoothed first (smoothing erases a wiggle that slow), with the transits masked. It only tests companions of the target itself; a blended pair elsewhere passes.
+15. **For white dwarfs, the eclipse length tells planet from star.** A white dwarf is Earth-sized, so a planet crosses it in minutes: a Jupiter-sized body at an 8-hour orbit takes about 10 minutes. A 20-minute eclipse needs a body about 0.2 solar radii across (a small star), and 40+ minutes or a second eclipse means a normal star, usually a neighbour.
+16. **Watch the crowding number.** When the target supplies only a small share of the light in its pixels (the `CROWDSAP` header value; 3-15% in all four blended white-dwarf cases), the pipeline divides by it, so a 1% dip on a neighbour looks like a 10-40% dip on the target.
+17. **Circumbinary planets need predicted transit times.** Around an eclipsing pair, the planet's transits shift in time and depth from orbit to orbit, so a search for free single dips is weak. Our hunt found the known planet TOI-1338 b but scored it 23.7 against a cutoff of 24.1, and recovered only 21% of injected 3,500-5,000 ppm dips. A search that predicts the dip times from the binary's orbit is needed.
+18. **Match positions at the right epoch.** TESS target lists give positions mostly at the Gaia epoch (2015.5/2016), not J2000. Matching only J2000 lost fast-moving white dwarfs, including the known planet host WD 1856+534 (4.2" off). Match both epochs.
 
 ---
 
@@ -154,6 +161,26 @@ From the stellar re-test:
 - Two-sphere eclipse fit plus Gaia/2MASS star parameters: the predicted brightness must match Gaia's.
 - Clip gross outliers first, and check χ²r before using any fit (one fit failed silently at χ²r ~ 10¹⁰).
 
+## Step 8b. Special searches
+
+**White dwarfs** (white-dwarf search):
+- Sample from the Gentile Fusillo et al. 2021 Gaia catalogue; which stars have 2-min data comes straight from the TESS per-sector target lists (match both position epochs, then drop matches where the TIC magnitude differs from Gaia G by more than 1).
+- Clip only upward spikes (white-dwarf transits are 10-100% deep and a two-sided clip would remove them); cap each point at ±8σ before the periodic search, in the real and null runs alike.
+- The fast folding algorithm (`riptide-ffa`) is about 40-170 times faster than a box search on unbinned 2-min data. Skip period octaves longer than a third of the data span, or short sectors crash it.
+- Pulsating white dwarfs score high in both orientations; the dip/bump ratio gate (real power / upside-down power, > 3) removes them.
+- Known answer: WD 1856+534 b was recovered blind (P 1.40800 d).
+
+**Re-vetting an undecided TOI** (TOI-7871.01):
+- Pick candidates where desk tests can decide: TFOP disposition PC or APC, SNR > 25, 8+ sectors, Tmag < 12.5, P < 30 d, and no follow-up observations on ExoFOP yet, so we don't duplicate TFOP work (13 of 5,322 qualified on 26 Nov 2026). Prefer ones with a checkable red flag.
+- Add the egg-shape test (lesson 14) and a Gaia RV-scatter limit: for `rv_method_used` = 1, the epoch scatter follows from `radial_velocity_error` and the number of epochs, and a companion must not make more scatter than that.
+- Profile the companion-host test over a grid of densities and report the allowed range, not one comparison.
+- TRICERATOPS can silently skip all background scenarios and still print a number. Check its log for "No field-star population available" and treat that number as unmeasured.
+
+**Circumbinary planets** (circumbinary hunt):
+- Remove the eclipses carefully: re-fit each binary's period from its own data first, and check the eclipse-timing fit's quality before using measured eclipse times as a mask.
+- Any "is it strictly periodic?" gate needs a chance-coincidence calculation; the first version removed every dip of TOI-1338 b.
+- The catalogue of binaries includes some hot-Jupiter hosts listed as eclipsing binaries.
+
 ## Step 9. Reporting
 
 - Recompute every number from raw output and list its source (`numbers.md`).
@@ -168,7 +195,26 @@ Several threads commit here. Right before committing, run `git pull --rebase ori
 
 ---
 
+## Known issues and limits
+
+A search that finds nothing only means something together with how much it could have found. These are the completeness numbers measured so far (source files are in each search's `numbers.md`).
+
+| Search | What was checked | Completeness |
+| --- | --- | --- |
+| Planet run 1 (M dwarfs, 20+ sectors) | known planets and candidates recovered | 52 of 58 (90%) |
+| Planet run 2 (M dwarfs, 10-19 sectors) | known TOIs recovered | 12 of 24 (50%); blind above about 28 days on short-season stars |
+| Planet run 3 (K dwarfs) | TOI candidates in the top 5 peaks | 68 of 102 (67%) |
+| Planet run 3 gates | known planets that pass all gates | 43 of 69 (62%) |
+| Single transits (Sun-like stars) | injected dips passing gates and the SES 31 cutoff | 34% at 4,000-10,000 ppm (Saturn-sized), 8% at 2,000-4,000, 0% below 2,000 |
+| White dwarfs | injected transits passing all gates | 9% (0.5 Earth radii), 17% (0.8), 53% (1.2), 59% (2), 68% (4), 64% (11). The two-sector rule is the biggest loss: 132 of 600 |
+| Circumbinary (282 binaries) | injected dips detected | 0% below 1,000 ppm, 1.5% at 1,000-2,000, 9% at 2,000-3,500, 21% at 3,500-5,000; TOI-1338 b found but not detected (23.7 vs 24.1) |
+| Gaia (DR3 sampling, preparation) | injected 1-3% transits, Sun-like stars | 23-33% reach SNR 7 (DR4-like sampling); right period in the top 10 for 30-37% |
+| Eclipsing-binary search | | not measured; it missed at least one known long-period binary, so no completeness is claimed |
+
 ## Known issues to fix in the shared toolkit
+
+- **Circumbinary transit-time search (to do).** Add a search that predicts where a circumbinary planet's dips must fall from the binary's orbit (as in QATS or CB-BLS), instead of looking for free single dips. This is what would recover TOI-1338 b.
+- **White dwarfs: one-sector stars.** 16% of white dwarfs have a single sector and can't pass the two-sector rule. Fix: split a sector into its two spacecraft orbits instead of requiring two sectors.
 
 - **Circumbinary hunt (eclipsing binaries): eclipse removal and periodicity checks.** Re-fit each binary's period and check the eclipse-timing fit before masking eclipses (a 0.3% period error and drifting eclipses both leaked through as "dips"). Any "is it strictly periodic?" gate needs a chance-coincidence correction: without one it removed every dip of the known planet TOI-1338 b. The common-mode gate should count >3σ dips across all stars within ±0.5 d, not >5σ in the identical box. Free single-dip searching only reaches ~21% completeness at 3,500-5,000 ppm on binaries; a circumbinary transit-timing model search is needed to recover planets like TOI-1338 b.
 

@@ -1,14 +1,18 @@
-# transit-trial
+# Transit Trial
 
-A plain-language, living record of how new things get found in public astronomy data (so far an exoplanet, two eclipsing binary stars and four hidden third stars), and how you try to prove yourself wrong before telling anyone.
+**Live site: https://derek.io/transit-trial/**
 
-Each candidate is treated like a defendant: the search is the accusation, and the falsification tests are the trial. Most candidates are "convicted" of being something other than a planet. The ones that survive earn the right to be called a **planet candidate**, which is still not a planet.
+Transit Trial is a plain-language record of searching public astronomy data for new things, and then testing each find as hard as we can before believing it. So far that has produced one strong planet candidate, one single-transit candidate, two new eclipsing binary stars and four stars with hidden companions, along with several searches that found nothing new and are reported as such.
 
-The first case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away, found in NASA TESS data in November 2026. The second planet search (run 2: 3,821 red dwarfs with 10-19 TESS sectors) found no surviving candidate; its one lead, **[TIC 278139343](cases/TIC278139343/)**, was convicted as a background eclipsing binary 23" away. The other six are star cases, not planets; see [Stellar cases](#stellar-cases-eclipsing-binaries-and-hidden-third-stars) below.
+Every signal starts as a suspect. Most turn out to be something other than a planet: two stars eclipsing each other, a dimming neighbour, an instrument glitch. A signal that passes every test we can run is called a **candidate**, which is still not a confirmed planet.
+
+The strongest case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away, found in NASA TESS data in November 2026. Planet search run 2 (3,821 red dwarfs with 10-19 TESS sectors) found no surviving candidate; its one lead, **[TIC 278139343](cases/TIC278139343/)**, turned out to be a background eclipsing binary 23" away. The star cases are described under [Stellar cases](#stellar-cases-eclipsing-binaries-and-hidden-third-stars) below.
 
 No new telescopes were used. Everything here comes from public archives (mainly MAST, Gaia, ExoFOP and NASA ADS), and the analysis was done with an AI assistant (Claude, by Anthropic).
 
-**Website:** the same material as an illustrated site, with an interactive transit demo and a page per case, is generated from this repo by [`site/`](site/README.md) and published with GitHub Pages.
+**Website:** the same material as an illustrated site, with interactive transit demos and a page per case, is at **https://derek.io/transit-trial/**. It is generated from this repo by [`site/`](site/README.md) and published with GitHub Pages.
+
+> **The site is public, even though this repository is private.** Anything that reaches the site (case pages, figures, numbers, the verdicts export) can be read by anyone. Don't put unpublished material there that you'd want to keep private, such as a draft paper or a submission before it is sent.
 
 **Start here:** the [process guide](docs/PROCESS_GUIDE.md) is the step-by-step method, merged from every run's notes. AI helpers follow [AGENTS.md](AGENTS.md). Which model suits which task: [docs/MODELS.md](docs/MODELS.md) (provisional).
 
@@ -74,7 +78,7 @@ So the realistic routes for an amateur-found candidate are: (1) contact the ExoF
 
 ## Stellar cases: eclipsing binaries and hidden third stars
 
-The same trial approach works for stars. Six star cases were found in November 2026 and re-tested on 26 Nov 2026 with every lesson from the planet work ([re-test report](searches/stellar-retest-2026-11-26/REPORT.md)).
+The same testing approach works for stars. Six star cases were found in November 2026 and re-tested on 26 Nov 2026 with every lesson from the planet work ([re-test report](searches/stellar-retest-2026-11-26/REPORT.md)).
 
 ### What they are
 
@@ -114,7 +118,7 @@ None of the six has been submitted anywhere. Next steps: a check against Gaia DR
 ```
 README.md                  this file
 AGENTS.md                  rules for AI helpers (CLAUDE.md points to it)
-docs/                      PROCESS_GUIDE.md, MODELS.md, data-cache.md, verdicts.md
+docs/                      PROCESS_GUIDE.md, MODELS.md, STORAGE.md, data-cache.md, verdicts.md
 calibration/               frozen cutoff files (*_vN.yaml) and REGISTRY.csv (append-only)
 tools/                     shared code: gates.py, frozen.py, provenance.py, lccache.py, verdicts.py
 tests/                     known-answer stars, go-red, canaries, stability, frozen-cutoff checks (pytest)
@@ -136,13 +140,13 @@ cases/
     figures/               light-curve plots for each candidate examined
     falsify/               independent falsification pass: REPORT.md, scripts, data, figures
     paper/                 paper draft (PDF + LaTeX), new tests, PROCESS_NOTES.md, numbers.md
-  TIC278139343/            search run 2 (a clean negative) and its one lead, convicted
+  TIC278139343/            search run 2 (a clean negative) and its one lead, ruled out
     REPORT.md              the full write-up, in plain language
     PROCESS_NOTES.md       every gate, threshold and process change since case 1
     scripts/ data/ figures/
 ```
 
-New cases go in `cases/<TIC id>/`. A planet case keeps its own scripts and data; a star case has a REPORT.md and figures and links to the search folder that holds the code. A case is never deleted when it fails: the killed ones are the best teaching material.
+New cases go in `cases/<TIC id>/`. A planet case keeps its own scripts and data; a star case has a REPORT.md and figures and links to the search folder that holds the code. A case is never deleted when it is ruled out: those are the best teaching material.
 
 ## Status of TIC 38699429.01
 
@@ -179,20 +183,24 @@ Ideas borrowed from another public project (github.com/thekni8/exoplanet-hunter)
 - **Provenance.** Each run saves which code, data, cutoffs, packages and AI model produced it.
 - **Pinned packages.** `requirements.lock` fixes every package version and its fingerprint; it was checked by a clean install that then passed all tests.
 
-Run `pytest tests` (51 checks) before trusting any change.
+Run `pytest tests` before trusting any change.
 
 ## Optimizations
 
 - **Shared download cache** (`lccache`, [docs/data-cache.md](docs/data-cache.md)). Each star's data is downloaded once. Star look-ups and the TOI/CTOI/TCE lists are shared between threads (for example, the TOI list takes 0.2 s from the cache instead of 37 s).
 - **Shared verdicts table** ([docs/verdicts.md](docs/verdicts.md)). Every test on every star is written down once, so no search repeats work and old conclusions can be checked against new cutoffs.
-- **Storage cap.** The project has 10 GB of shared storage. Bulk data (light curves, image cutouts) stays on each machine's own disk; only small look-ups are shared (cap 0.5 GB), and nothing over 5 MB goes in this repo.
+- **Storage cap** ([docs/STORAGE.md](docs/STORAGE.md)). The project has 10 GB of shared storage. Bulk data (light curves, image cutouts) stays on each machine's own disk; only small look-ups are shared (cap 0.5 GB), and nothing over 5 MB goes in this repo. A cloud database is deferred until the site needs live data, outside contributors join, or results reach millions of rows.
 - **Proposed shared toolkit.** Each run so far wrote its own search, pixel and fit scripts. The plan is one module per job in `tools/` (search, pixels, transit fit, null run, injections), all reading the same calibration files and tested the same way. The periodic gates are the first module moved (`tools/gates.py`).
 
-## Known issues
+## Known issues and limits
 
-- Run 2's search was blind above about 28 days on stars with short observing seasons (it found 12 of 24 known TOIs). Fixes are listed in the [process guide](docs/PROCESS_GUIDE.md#known-issues-to-fix-in-the-shared-toolkit).
-- The single-dip search finds only about 1 in 3 Saturn-sized single transits, and almost none below 0.2% depth.
-- The gates reject about a third of real known planets (run 3: 45 of 69 pass).
+Each search's completeness (how much it could have found) is in the [limits table](docs/PROCESS_GUIDE.md#known-issues-and-limits) of the process guide. The main ones:
+
+- Planet run 2 was blind above about 28 days on stars with short observing seasons (it found 12 of 24 known TOIs).
+- The single-dip search finds only about 1 in 3 Saturn-sized single transits, and none below 0.2% depth.
+- The circumbinary hunt needs a search that predicts transit times from the binary's orbit; without one it found the known planet TOI-1338 b just below the cutoff (23.7 vs 24.1).
+- The white-dwarf search loses most of its injected planets at the rule that a signal must appear in two sectors.
+- The gates reject more than a third of known planets (run 3: 43 of 69 pass).
 
 ## Notes
 
