@@ -1,0 +1,56 @@
+{
+ "216.01": {
+  "novelty": "fail",
+  "reason": "TOI-216: large TTVs published (Dawson et al. 2019; Nesvorny et al. 2022)",
+  "verdict": "fail",
+  "verdict_reason": "Known TTV system (TOI-216 b/c in 2:1 resonance); recovered as a known answer"
+ },
+ "2202.01": {
+  "novelty": "fail",
+  "reason": "TOI-2202 b TTVs published (Trifonov et al. 2021; Naponiello 2025 'strong')",
+  "verdict": "fail",
+  "verdict_reason": "Known TTV system; recovered as a known answer"
+ },
+ "275.01": {
+  "novelty": "fail",
+  "reason": "TOI-275 is an eclipsing binary with a known third body (Czavalinga et al. 2023); also found by this project's ETV search",
+  "verdict": "fail",
+  "verdict_reason": "Known eclipsing-binary triple, not a planet"
+ },
+ "827.01": {
+  "novelty": "fail",
+  "reason": "TOI-827 is an eclipsing binary with a known third body (Czavalinga et al. 2023); also found by this project's ETV search",
+  "verdict": "fail",
+  "verdict_reason": "Known eclipsing-binary triple, not a planet"
+ },
+ "282.01": {
+  "novelty": "fail",
+  "reason": "TOI-282 / HD 28109: three-planet system with published TTVs (Dransfield et al. 2022; Barone et al. 2025)",
+  "verdict": "fail",
+  "verdict_reason": "Known TTV system"
+ },
+ "1408.01": {
+  "novelty": "fail",
+  "reason": "TOI-1408: hot Jupiter with a resonant inner companion causing TTVs (Korth et al. 2024)",
+  "verdict": "fail",
+  "verdict_reason": "Known TTV system"
+ },
+ "1859.01": {
+  "novelty": "fail",
+  "reason": "TOI-1859 b TTV (P~2700 d, ~9 min) reported by Naponiello 2025 (arXiv:2511.16504); we measure 2,490 d, 11 min",
+  "verdict": "fail",
+  "verdict_reason": "Known TTV (Naponiello 2025); independent recovery"
+ },
+ "924.01": {
+  "novelty": "pass",
+  "reason": "No timing study found (ADS full text, 26 Nov 2026); not in Naponiello 2025, Nabbie 2026, Ivshina & Winn 2022, Wang 2024. Gaia DR3 SB1 orbit at the same period (12.122 d) shows it is a binary star (also noted by the 2023 Gaia NSS rejection paper).",
+  "verdict": "pass",
+  "verdict_reason": "Lead: eclipsing binary (Gaia SB1, P 12.12 d) whose eclipse times curve by +-9 min over 2020-2025: likely a third star. Not a planet. Outer period not measurable (injected wobble period recovered 1 of 4)."
+ },
+ "1425.01": {
+  "novelty": "pass",
+  "reason": "No timing study found (ADS full text, 26 Nov 2026); not in the TESS TTV catalogues. Listed as an eclipsing binary in a 2026 flare catalogue.",
+  "verdict": "pass",
+  "verdict_reason": "Lead: eclipsing binary with Gaia RUWE 19; both odd and even eclipses shift together by +-5 min over 2019-2025, as a third star would cause. Not a planet. Outer period not measurable (1 of 4)."
+ }
+}

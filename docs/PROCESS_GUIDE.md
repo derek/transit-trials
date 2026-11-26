@@ -14,6 +14,7 @@ How this project searches public data for new planets and stars, and how it trie
 | White-dwarf search | 6,045 white dwarfs with 2-min TESS data, G < 17 | [`searches/white-dwarfs-2026-11-26/PROCESS_NOTES.md`](../searches/white-dwarfs-2026-11-26/PROCESS_NOTES.md) |
 | TOI re-vet | TOI-7871.01, an undecided TESS candidate | [`cases/TIC279475441/PROCESS_NOTES.md`](../cases/TIC279475441/PROCESS_NOTES.md) |
 | External claims check | 2 Zenodo planet claims by other researchers (TIC 402710280, TIC 4206066) | [`searches/external-zenodo-2026-11-26/PROCESS_NOTES.md`](../searches/external-zenodo-2026-11-26/PROCESS_NOTES.md) |
+| TTV search | 346 TESS planets and candidates, transit timing | [`searches/ttv-search-2026-11-26/PROCESS_NOTES.md`](../searches/ttv-search-2026-11-26/PROCESS_NOTES.md) |
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
 | Vetting-test study | 2,416 settled TOIs (1,347 planets, 990 false positives) | [`searches/vetting-tests-2026-11-26/PROCESS_NOTES.md`](../searches/vetting-tests-2026-11-26/PROCESS_NOTES.md) |
 
@@ -43,6 +44,8 @@ The detailed notes stay where they are. This page is the version to follow.
 18. **Match positions at the right epoch.** TESS target lists give positions mostly at the Gaia epoch (2015.5/2016), not J2000. Matching only J2000 lost fast-moving white dwarfs, including the known planet host WD 1856+534 (4.2" off). Match both epochs.
 19. **Score every test on settled candidates before trusting it.** NASA's settled TOIs (confirmed/known planets vs false positives) are a free answer key. Split by star, set cutoffs on one half, score the other half once, and write the rules down first. Our full established gate set fails 55-57% of real TOI planets there; the single-event gate fails every 3-transit signal by arithmetic (each transit carries 33% > 30%).
 20. **Ask Gaia about the neighbours and the velocity.** Two cheap Gaia gates catch false positives that every light-curve and SPOC test missed: a Gaia DR3 eclipsing binary within 2' at the same period (0 of 1,347 planets failed), and Gaia RV epoch scatter above 8.4 km/s (1.7% of planets failed). See step 5.
+21. **Fakes must look like the real thing before they can calibrate anything.** In the timing search the first fakes returned far fewer transits and 3× larger timing errors than the real planet: one bug turned the whole fake light curve into NaN, another fitted the fake's transit shape to data without the fake in it. Compare fake and real transit counts and error bars before trusting a null. And since fakes share the real time stamps, they cannot reveal a clock error: check that across stars instead (average the timing residuals of quiet planets per sector).
+22. **Look up every citation before writing it.** Two literature references typed from memory into the verdicts table were wrong; ADS caught them.
 
 ---
 
@@ -195,6 +198,13 @@ From the stellar re-test:
 - Any "is it strictly periodic?" gate needs a chance-coincidence calculation; the first version removed every dip of TOI-1338 b.
 - The catalogue of binaries includes some hot-Jupiter hosts listed as eclipsing binaries.
 
+**Transit-timing variations** (TTV search):
+- Time each transit in two stages: a wide box scan first (large swings, ±9.6 h for TOI-216 c, escape a fixed window), then a fixed-shape fit around it.
+- Noise baseline: the planet's own transit injected at other orbital phases of its own light curve and timed with identical code; separate sets for calibration, held-out noise and injected wobbles. Scale each star's errors by its fakes (never down).
+- One outlier rule for real and fake alike (error > 5× median, or > 5 robust σ from a straight line); without it one bad time set the null maximum.
+- Cutoffs (`ttv_gates_v1.yaml`): calibrated Δχ² above the maximum of all fakes, wobble > 5× the star's own-fake maximum, timing not tracking depth, survives dropping a sector.
+- Cross-match the TESS timing catalogues (Ivshina & Winn 2022, Wang et al. 2024, Naponiello 2025, Nabbie et al. 2026) and check Gaia two-body orbits: an orbit at the transit period means a star.
+
 ## Step 9. Reporting
 
 - Recompute every number from raw output and list its source (`numbers.md`).
@@ -223,6 +233,7 @@ A search that finds nothing only means something together with how much it could
 | White dwarfs | injected transits passing all gates | 9% (0.5 Earth radii), 17% (0.8), 53% (1.2), 59% (2), 68% (4), 64% (11). The two-sector rule is the biggest loss: 132 of 600 |
 | Circumbinary (282 binaries) | injected dips detected | 0% below 1,000 ppm, 1.5% at 1,000-2,000, 9% at 2,000-3,500, 21% at 3,500-5,000; TOI-1338 b found but not detected (23.7 vs 24.1) |
 | Gaia (DR3 sampling, preparation) | injected 1-3% transits, Sun-like stars | 23-33% reach SNR 7 (DR4-like sampling); right period in the top 10 for 30-37% |
+| TTV search (346 planets) | injected timing wobbles found | 1% at 2× the timing error, 23% at 4×, 61% at 8× (median 18 min), 75% at 16×; 0 of 1,227 noise fakes passed |
 | Eclipsing-binary search | | not measured; it missed at least one known long-period binary, so no completeness is claimed |
 
 ## Known issues to fix in the shared toolkit
