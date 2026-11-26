@@ -41,7 +41,7 @@
 {% endif %}
 
 <section class="wrap section">
-  <h2>The trial</h2>
+  <h2>The tests</h2>
   <p class="small">Each test targets one way the find could be wrong. {{ c.tests|length }} results are listed:
     {% for o in ['pass', 'caveat', 'fail', 'unmeasured', 'info'] %}{% if c.counts[o] %}{{ c.counts[o] }} {{ outcomes[o].label|lower }}{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}.</p>
   <ol class="trial">

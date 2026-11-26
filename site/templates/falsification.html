@@ -4,7 +4,7 @@
 {% block desc %}Why trying to disprove a find is the core of the research, the tests used, and the safeguards against fooling ourselves.{% endblock %}
 {% block main %}
 <section class="wrap pagehead">
-  <h1>Falsification: the trial</h1>
+  <h1>Falsification</h1>
   <p class="lede">Finding a dip is the easy part. Tens of thousands of light curves will always contain something that looks like a planet. The research is in what happens next: a deliberate, organised attempt to show that the find is wrong.</p>
 </section>
 
@@ -12,11 +12,11 @@
   <div class="prose">
     <h2>Why it comes first</h2>
     <p>Evidence that agrees with an idea is cheap. A dip that repeats on schedule agrees with "planet", but it agrees just as well with a pair of stars in the background, and that is far more common. Piling up agreeable evidence does not tell the two apart.</p>
-    <p>A good test is one the find <em>could fail</em>. Each explanation other than a planet predicts something specific: the missing light should sit on a different star, alternate dips should differ, the shape should imply the wrong star. Every test below is aimed at one such prediction. A find earns the word "candidate" only by surviving all of them, and it loses that word the moment one fails.</p>
-    <p>So far the trial has ruled out {{ stats.convicted + stats.side_convicted }} promising signals and cut one claim back to a lead.</p>
+    <p>A good test is one the find <em>could fail</em>. Each explanation other than a planet predicts something specific: the missing light should sit on a different star, alternate dips should differ, the shape should imply the wrong star. Every test below is aimed at one such prediction. A find is called a candidate only if it passes all of them, and it stops being one when a test fails.</p>
+    <p>So far these tests have ruled out {{ stats.convicted + stats.side_convicted }} promising signals and cut one claim back to a lead.</p>
   </div>
   <div class="callout">
-    <h3>Three rules the trial runs by</h3>
+    <h3>Three rules for the tests</h3>
     <ul class="plain">
       <li><strong>A test that has never failed may be unable to.</strong> Every test is fed a fake built to fail it before its "pass" is believed.</li>
       <li><strong>No answer is not a yes.</strong> An outage, a timeout or missing data is recorded as unmeasured and blocks the candidate.</li>
@@ -26,7 +26,7 @@
 </section>
 
 <section class="wrap section" id="impostors">
-  <h2>The usual suspects</h2>
+  <h2>Common false positives</h2>
   <div class="cols3 explain">
     <div><h3>Eclipsing binaries</h3><p>Two stars eclipsing each other. Alone, they give deep, alternating dips. Grazing, or blended with a brighter star, they shrink to planet size.</p></div>
     <div><h3>A neighbour in the pixel</h3><p>TESS pixels are 21 arcseconds wide. The dip may belong to any star inside, including one 100 times fainter than the target.</p></div>
@@ -59,7 +59,7 @@
   <table class="data matrix">
     <thead><tr><th>Test</th>{% for c in cases %}<th><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a></th>{% endfor %}</tr></thead>
     <tbody>
-    <tr class="verdictrow"><th scope="row">Verdict</th>{% for c in cases %}<td>{{ verdict_badge(c) }}</td>{% endfor %}</tr>
+    <tr class="verdictrow"><th scope="row">Status</th>{% for c in cases %}<td>{{ verdict_badge(c) }}</td>{% endfor %}</tr>
     {% for row in matrix %}
     <tr><th scope="row"><a href="#{{ row.test.key }}">{{ row.test.name }}</a></th>
       {% for o in row.cells %}<td>{% if o %}<span class="cell o-{{ o }}" title="{{ outcomes[o].label }}">{{ icon(outcomes[o].icon) }}<span class="visually-hidden">{{ outcomes[o].label }}</span></span>{% endif %}</td>{% endfor %}

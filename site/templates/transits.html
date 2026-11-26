@@ -68,7 +68,7 @@
 </section>
 
 <section class="wrap section" id="blend">
-  <h2>3. The classic impostor: a blended eclipsing binary</h2>
+  <h2>3. The most common false positive: a blended eclipsing binary</h2>
   <p>TESS has a wide view and coarse pixels: each one covers 21 arcseconds of sky, often holding several stars. Suppose a faint pair of stars in the background eclipse each other deeply. Mixed with the steady light of a bright star in the same pixel, their deep eclipse is watered down to a shallow dip that looks just like a planet around the bright star.</p>
   <div class="lab" id="blendlab">
     <div class="labview">
@@ -94,15 +94,15 @@
     </form>
   </div>
   <div class="cols3 explain">
-    <div><h3>How to catch it: the pixels</h3><p>Subtract images taken during the dip from images taken outside it. The light that goes missing marks the real source. If that spot is on a neighbour, the case is closed. See <a href="{{ root }}cases/tic-278139343/">TIC 278139343</a>.</p></div>
-    <div><h3>How to catch it: the shape</h3><p>The pair's eclipse has its own length and V shape, set by <em>their</em> sizes. Watered down, it still does not fit the density of the bright star it pretends to belong to.</p></div>
-    <div><h3>What cannot catch it</h3><p>Checks for noise, such as the upside-down null run, pass straight through: the dip is real. That is why no single test is trusted alone.</p></div>
+    <div><h3>How to detect it: the pixels</h3><p>Subtract images taken during the dip from images taken outside it. The light that goes missing marks the real source. If that spot is on a neighbour, the planet explanation is ruled out. See <a href="{{ root }}cases/tic-278139343/">TIC 278139343</a>.</p></div>
+    <div><h3>How to detect it: the shape</h3><p>The pair's eclipse has its own length and V shape, set by <em>their</em> sizes. Watered down, it still does not fit the density of the bright star it appears to belong to.</p></div>
+    <div><h3>What does not detect it</h3><p>Checks for noise, such as the upside-down null run, pass straight through: the dip is real. That is why no single test is trusted alone.</p></div>
   </div>
 </section>
 
 <section class="wrap section">
   <h2>From dip to candidate</h2>
-  <p>A dip that survives the searches and screens still has to face <a href="{{ root }}falsification/">the trial</a>. The full list of steps, with every cutoff, is in <a href="{{ root }}process/">the process</a>. Unfamiliar words are in the <a href="{{ root }}glossary/">glossary</a>.</p>
+  <p>A dip that survives the searches and screens still has to pass <a href="{{ root }}falsification/">the falsification tests</a>. The full list of steps, with every cutoff, is in <a href="{{ root }}process/">the process</a>. Unfamiliar words are in the <a href="{{ root }}glossary/">glossary</a>.</p>
 </section>
 {% endblock %}
 {% block scripts %}<script src="{{ root }}static/demo.js" defer></script>{% endblock %}

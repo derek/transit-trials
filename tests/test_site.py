@@ -37,7 +37,7 @@ def test_builds_one_page_per_case(built):
         c = yaml.safe_load(open(f, encoding='utf-8'))
         slug = c['id'].lower().replace(' ', '-')
         html = read('cases', slug, 'index.html')
-        assert c['name'] in html and 'The trial' in html
+        assert c['name'] in html and 'The tests' in html
 
 
 def test_every_case_folder_has_a_case_file():

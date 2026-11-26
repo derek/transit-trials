@@ -6,7 +6,7 @@ updated: 2026-11-26
 kinds:
   planet-candidate: {label: Planet candidate, plural: Planet candidates}
   single-transit: {label: Single-transit candidate, plural: Single-transit candidates}
-  impostor: {label: Impostor, plural: Impostors}
+  impostor: {label: False positive, plural: False positives}
   eclipsing-binary: {label: Eclipsing binary, plural: Eclipsing binaries}
   triple-star: {label: Hidden third star, plural: Hidden third stars}
 verdicts:
@@ -26,7 +26,7 @@ safeguards:
   - {name: Unmeasured is not a pass, text: "An archive outage, a timeout, an empty file or a missing value blocks a candidate instead of waving it through."}
   - {name: Thresholds from a null run, text: "Detection cutoffs come from running the same search on upside-down data, not from habit. The old habitual cutoff turned out to let about 850 noise-only stars through."}
   - {name: Recompute, never copy, text: "Every headline number is recomputed from raw output, with its source file named next to it."}
-  - {name: Stability, text: "Tiny nudges to the inputs do not change a verdict, and the same input always gives the same result."}
+  - {name: Stability, text: "Tiny nudges to the inputs do not change a result, and the same input always gives the same result."}
   - {name: Provenance, text: "Each run saves which code, data, cutoffs, packages and AI model produced it."}
 limits:
   - {title: "Candidates are not planets", text: "Nothing here is a confirmed planet. Confirmation needs a mass measurement or sharp imaging from large telescopes, which this project does not have. No candidate has been submitted to any catalogue."}
