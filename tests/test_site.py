@@ -143,6 +143,36 @@ def test_searches_are_listed_newest_first(tmp_path):
         site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
 
 
+def test_highlights_page_lists_only_surviving_cases(built):
+    page = read('highlights', 'index.html')
+    import yaml
+    n = 0
+    for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')):
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        slug = str(c['id']).lower().replace(' ', '-')
+        if c.get('highlight'):
+            n += 1
+            assert c['verdict'] == 'survives' and f'id="{slug}"' in page
+        else:
+            assert f'id="{slug}"' not in page
+    assert n >= 1 and 'href="../highlights/"' in read('cases', 'index.html')
+
+
+@pytest.mark.parametrize('highlight', [
+    {'why': 'x', 'follow_up': []},                                       # no concrete next step
+    {'why': 'x', 'follow_up': [{'who': 'someone', 'what': 'y'}]},        # unknown kind of follow-up
+    {'follow_up': [{'who': 'data', 'what': 'y'}]},                       # no reason given
+])
+def test_incomplete_highlight_is_rejected(highlight):
+    import yaml
+    path = os.path.join(ROOT, 'cases', 'TIC38699429', 'case.yaml')
+    c = yaml.safe_load(open(path, encoding='utf-8'))
+    site_build.validate_case(c, path, TESTS)             # fine as it stands
+    c['highlight'] = highlight
+    with pytest.raises(site_build.SchemaError):
+        site_build.validate_case(c, path, TESTS)
+
+
 def test_repository_links_point_at_real_files(built):
     repo = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))['repo']
     n = 0
@@ -226,6 +256,10 @@ def breakers():
         for t in c['tests']:
             t['outcome'] = 'pass'
 
+    def highlight_on_a_lead(c):
+        c['verdict'] = 'lead'
+        c['highlight'] = {'why': 'x', 'follow_up': [{'who': 'data', 'what': 'y'}]}
+
     def bad_origin(c):
         c['origin'] = 'rumour'
 
@@ -272,7 +306,7 @@ def breakers():
 
     return [star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
-            bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
+            highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             bad_publication, submitted_without_go_ahead, published_without_link,
             lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
 

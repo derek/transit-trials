@@ -42,6 +42,7 @@ VERDICTS = ('survives', 'lead', 'convicted')
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
 ORIGINS = ('own', 'toi', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'submitted', 'published')
+FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
 
 
 class SchemaError(Exception):
@@ -112,6 +113,16 @@ def validate_case(c, path, tests):
         need(pub.get('go_ahead'), 'a submitted or published case needs go_ahead: the date Derek approved sending it out')
     if pub['state'] == 'published':
         need(re.match(r'https://\S+$', str(pub.get('url', ''))), 'a published case needs an https url')
+    # Highlight: puts the case on the Highlights page. Only for finds that survive, and only with a concrete next step.
+    hl = c.get('highlight')
+    if hl is not None:
+        need(isinstance(hl, dict) and hl.get('why'), 'highlight needs why: one plain sentence on why it matters')
+        need(c['verdict'] == 'survives', 'only a case whose verdict is "survives" can be a highlight')
+        steps = hl.get('follow_up')
+        need(isinstance(steps, list) and steps, 'highlight needs follow_up: at least one concrete next step')
+        for st in steps or []:
+            need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
+            need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
     if c['verdict'] == 'convicted':
         need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
     # AGENTS.md: a candidate is never called a planet, and gets no "b" name.
@@ -721,6 +732,7 @@ def build():
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
+        ('highlights/index.html', 'highlights.html', {'highlights': sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
