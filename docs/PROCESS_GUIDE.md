@@ -187,6 +187,7 @@ From the stellar re-test:
 - Gaia's acceleration or orbit solution is independent support, but only if its period fits.
 - Two-sphere eclipse fit plus Gaia/2MASS star parameters: the predicted brightness must match Gaia's.
 - Clip gross outliers first, and check χ²r before using any fit (one fit failed silently at χ²r ~ 10¹⁰).
+- **Before calling a planet-gate reject a "binary"** (close-binary check, 2026-11-26): a smooth wave at half the search period folds into a "dip" plus an equally deep "secondary eclipse", which is also what spotted, fast-spinning stars do. First fit a sine wave at half the period: if it explains the fold and the two low points are equal, there is no eclipse. Then fit its size and timing in every sector (`stellar.phase_coherence`, info only): eclipses and egg-shaped binaries stay locked, spots drift or change size. Check VSX and Gaia DR3 variability tables before calling any variable new. Three red dwarfs flagged as likely pairs in the QLP run turned out to be spotted stars this way.
 
 ## Step 8b. Special searches
 
