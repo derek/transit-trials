@@ -63,6 +63,58 @@ def test_unlisted_search_folder_is_rejected(tmp_path):
     site_build.check_search_folders(runs, str(tmp_path))
 
 
+def _site_cfg():
+    return site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))
+
+
+def test_toolkit_numbers_come_from_the_validation_file(built):
+    import json
+    cfg = _site_cfg()
+    nums = json.load(open(os.path.join(ROOT, cfg['toolkit']['numbers'])))
+    rec = nums['toi_recovery']
+    limits = read('limits', 'index.html')
+    assert f"{rec['found']} of {rec['total']}" in limits
+    process = read('process', 'index.html')
+    for key in cfg['toolkit']['stages']:
+        assert cfg['toolkit']['stages'][key]['title'] in process
+
+
+def test_toolkit_number_that_disagrees_with_raw_data_is_rejected(tmp_path):
+    import json
+    import shutil
+    cfg = _site_cfg()
+    nums = json.load(open(os.path.join(ROOT, cfg['toolkit']['numbers'])))
+    nums['toi_recovery']['found'] += 1
+    bad = tmp_path / 'numbers.json'
+    bad.write_text(json.dumps(nums))
+    cfg['toolkit']['numbers'] = os.path.relpath(str(bad), ROOT)
+    with pytest.raises(site_build.SchemaError):
+        site_build.load_toolkit(cfg)
+
+
+def test_toolkit_stage_without_wording_is_rejected():
+    cfg = _site_cfg()
+    cfg['toolkit']['stages'].pop(next(iter(cfg['toolkit']['stages'])))
+    with pytest.raises(site_build.SchemaError):
+        site_build.load_toolkit(cfg)
+
+
+def test_file_paths_in_text_become_links(built, tmp_path):
+    repo = 'https://example.org/r'
+    (tmp_path / 'calibration').mkdir()
+    (tmp_path / 'calibration' / 'gates_v1.yaml').write_text('x')
+    html = ('<p>Cutoffs in calibration/gates_v1.yaml. Folder calibration/ and missing calibration/nope.yaml.</p>'
+            '<a href="x">calibration/gates_v1.yaml</a><script>var a = "calibration/gates_v1.yaml";</script>')
+    out = site_build.linkpaths(html, repo, str(tmp_path))
+    assert f'<a class="path" href="{repo}/blob/main/calibration/gates_v1.yaml">calibration/gates_v1.yaml</a>.' in out
+    assert f'href="{repo}/tree/main/calibration"' in out
+    assert 'missing calibration/nope.yaml.' in out          # no dead links
+    assert out.count('<a ') == 3                             # nothing nested inside the existing link or the script
+    # the page Derek pointed at: the test table names its files as links
+    page = read('falsification', 'index.html')
+    assert re.search(r'<a class="path" href="[^"]+/blob/main/calibration/vetting_gates_v1\.yaml">', page)
+
+
 def test_repository_links_point_at_real_files(built):
     repo = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))['repo']
     n = 0

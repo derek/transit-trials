@@ -37,12 +37,43 @@ safeguards:
   - {name: Recompute, never copy, text: "Every headline number is recomputed from raw output, with its source file named next to it."}
   - {name: Stability, text: "Tiny nudges to the inputs do not change a result, and the same input always gives the same result."}
   - {name: Provenance, text: "Each run saves which code, data, cutoffs, packages and AI model produced it."}
+# The shared toolkit. Every number shown for it is read at build time from `numbers`, and cross-checked
+# against the raw files named here. Only the plain-language wording lives in this file.
+toolkit:
+  numbers: searches/toolkit-validation-2026-11-26/numbers.json
+  raw_recovery: searches/toolkit-validation-2026-11-26/data/toi_recovery.csv
+  raw_single: searches/toolkit-validation-2026-11-26/data/single_inject_summary.csv
+  report: searches/toolkit-validation-2026-11-26/REPORT.md
+  doc: docs/TOOLKIT.md
+  stages:          # keyed by the step number in numbers.json; a step with no entry here stops the build
+    "1": {title: Get the data, text: "Light curves and star measurements come through one shared cache, so every search sees the same files. An archive outage is recorded as <em>unmeasured</em>, never as \"nothing there\"."}
+    "2": {title: Search, text: "Two searches run on every star. For repeating dips, the data is folded at many trial periods and scored twice: once season by season, and once with all the data together, which is what finds long orbits. For one-off dips, boxes of 2 to 15 hours are slid along the record. The cutoff for each score comes from running the identical search on upside-down light curves, where any \"dip\" is noise by construction."}
+    "3": {title: "Cheap gates, cheapest first", text: "Is it already known to NASA or anyone else? Do odd and even dips match? Is there a second eclipse? Does it show up in more than one season? Is it an asteroid crossing the field? Each gate is fail-closed: missing data cannot pass."}
+    "4": {title: Deep tests on the survivors, text: "Find which star actually dims, using the camera pixels. Measure the star's size independently and check that the dip's shape agrees with it. Check whether a larger, diluted body would fit better. Run a second, independent vetting tool."}
+    "4b": {title: False-positive calculator, text: "TRICERATOPS simulates every way a blend of stars could mimic the dip and gives a probability that it is not a planet. It is the slowest step, and because it is a random simulation its answer varies from run to run. A high value means \"needs more evidence\", not \"ruled out\"."}
+    "5": {title: Record every result, text: "Each test on each star becomes one row in a shared table, with its value, its cutoff, its outcome, the code version and the AI model that ran it."}
+    "6": {title: Write the report, text: "The toolkit writes the case folder: a plain-language report, a file with every number, a chart of the dip, and the case file that puts it on this website."}
+  ci:
+    every_pr: {title: On every change, text: "Before any change is merged, the full test suite runs with pinned software versions and an empty data cache, so nothing can lean on a file that happens to be on one machine. It includes a planted fake for every gate and deep test, and a check that switching each gate off lets its fake through."}
+    weekly: {title: Every week on live data, text: "The four known-answer stars are run again from scratch against the live archives. A wrong answer fails the job. An archive outage shows up as unmeasured and does not."}
+  known_answers:
+    "38699429": "the project's 11.7-day candidate"
+    "193980106": "the single-dip candidate"
+    "278139343": "a known background eclipsing binary"
+    "353875121": "a known false positive"
+  expected: {survives: "be found and not ruled out", pass: "pass every test", fail: "be rejected"}
+  got: {survives: "Found, not ruled out", pass: "Passes every test", fail: "Rejected", unmeasured: "Found and not ruled out, but one test could not be measured, so it gets no automatic pass"}
+  open:            # still unsolved in the toolkit; source: docs/TOOLKIT.md, "Known limits"
+    - {title: "Faint stars and the shape test", text: "On faint stars the standard light curve is often too noisy for the test that asks whether a larger body would fit better. The result is unmeasured, which blocks an automatic pass. This is the case for TIC 38699429.01."}
+    - {title: "Fast-spinning, spotted stars", text: "A strong starspot signal swamps the search. Three known small planets around one such star (TOI-2267) are missed."}
+    - {title: "One miss with no explanation yet", text: "TOI-7709.01 shows clearly when the data is folded at NASA's period, but its search score is low because the whole search spectrum is noisy on that star. Under investigation."}
+    - {title: "Cutoffs come from a sample", text: "The repeating-dip cutoffs were set from a few hundred stars. Every new search has to run its own upside-down null on its own full sample before quoting a false-alarm rate."}
 limits:
   - {title: "Candidates are not planets", text: "Nothing here is a confirmed planet. Confirmation needs a mass measurement or sharp imaging from large telescopes, which this project does not have. No candidate has been submitted to any catalogue."}
-  - {title: "The searches miss things", text: "Run 2 was blind above about 28 days on stars with short observing seasons and found only 12 of 24 known candidates. The single-dip search finds about one in three Saturn-sized dips and almost none below 0.2% depth. A \"nothing found\" is only as strong as the search behind it."}
+  - {title: "The searches miss things", text: "Every search misses real signals. How much each one misses is measured against things already known to be there, and listed in the table below. A \"nothing found\" is only as strong as the search behind it."}
   - {title: "The gates reject real planets too", text: "In run 3, only 43 of 69 known planets and candidates the search re-found passed the gates. The gates favour not being fooled over finding everything."}
   - {title: "TESS pixels are coarse", text: "Each pixel covers 21 arcseconds of sky. The pixel tests separate stars about 7 arcseconds or more apart; anything closer than roughly 1 to 5 arcseconds needs sharper imaging."}
   - {title: "Star sizes carry through", text: "A planet's size is the star's size times a ratio. Any error in the star's radius is an error in the planet's."}
   - {title: "Odd/even is weak at 30-minute sampling", text: "A 30% difference between alternate eclipses would show at only 2.5σ in 30-minute data alone."}
-  - {title: "Some scripts are one-offs", text: "Most search, pixel and fit code was written per run. Only the periodic gates are in a shared, tested library so far. One early pixel script had a bug and must not be reused."}
+  - {title: "Search code was written per run", fixed: "Fixed 26 Nov 2026", text: "Search, gates, pixel tests, fits, vetting tools, records and reports are now one shared, tested package. Searches run before that date used their own scripts. One early pixel script had a bug and must not be reused."}
   - {title: "AI did the analysis", text: "The searches, tests and write-ups were done by an AI assistant (Claude, by Anthropic) at Derek's request and reviewed by him. That is disclosed everywhere, and it is one reason the safeguards exist."}

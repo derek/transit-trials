@@ -16,6 +16,7 @@ Everything on the site is generated from files in this repo:
 Adding a case folder with a case.yaml is all it takes for a new page to appear.
 A case.yaml that breaks the schema stops the build with a message saying why.
 """
+import csv
 import glob
 import json
 import os
@@ -210,6 +211,137 @@ def load_gates():
     return out
 
 
+def _duration(sec):
+    """Seconds as plain words."""
+    if sec < 1:
+        return 'under a second'
+    if sec < 90:
+        return f'{sec:.0f} seconds' if sec >= 10 else f'{sec:.1f} seconds'
+    return f'{sec / 60:.0f} minutes'
+
+
+def _timing(stage):
+    """One sentence on how long a stage took, from the measured block in numbers.json."""
+    for key, unit in (('seconds_per_star', 'star'), ('seconds_per_candidate', 'candidate'), ('seconds_per_case', 'case')):
+        v = stage.get(key)
+        if v is None:
+            continue
+        if isinstance(v, str):
+            return f'Under a second per {unit}.' if v.strip().startswith('<') else f'{v} seconds per {unit}.'
+        return (f'About {_duration(v["median"])} per {unit} '
+                f'({_duration(v["min"])} to {_duration(v["max"])} across {v["n"]} test stars).')
+    return None
+
+
+PATH_RE = re.compile(r'(?<![\w/.:-])((?:searches|cases|calibration|docs|tools|tests|site|\.github)/(?:[\w./-]*[\w/])?)')
+SKIP_INSIDE = ('a', 'script', 'style', 'svg', 'title', 'textarea', 'button')
+
+
+def linkpaths(html, repo, root=None):
+    """Turn every repository path written in a page's text into a link to that file on GitHub.
+
+    Works on finished HTML so no template can forget it. Text already inside a link (or a script, style, chart or
+    title) is left alone, and a path that does not exist in the repository stays plain text: no dead links.
+    """
+    root = root or ROOT
+
+    def link(m):
+        path = m.group(1)
+        full = os.path.join(root, path)
+        if not os.path.exists(full):
+            return path
+        kind = 'tree' if os.path.isdir(full) else 'blob'
+        return f'<a class="path" href="{repo}/{kind}/main/{path.rstrip("/")}">{path}</a>'
+
+    out, inside = [], []
+    for part in re.split(r'(<[^>]+>)', html):
+        if part.startswith('<'):
+            m = re.match(r'<(/?)([a-zA-Z0-9]+)', part)
+            if m and m.group(2).lower() in SKIP_INSIDE and not part.endswith('/>'):
+                if m.group(1):
+                    if inside and inside[-1] == m.group(2).lower():
+                        inside.pop()
+                else:
+                    inside.append(m.group(2).lower())
+            out.append(part)
+        else:
+            out.append(part if inside else PATH_RE.sub(link, part))
+    return ''.join(out)
+
+
+def load_toolkit(site):
+    """The shared toolkit's measured numbers, read from the validation run and checked against its raw files.
+
+    Fail closed: a missing file, an unknown stage or a number that disagrees with the raw data stops the build.
+    """
+    cfg = site['toolkit']
+
+    def need(cond, msg):
+        if not cond:
+            raise SchemaError(f'toolkit ({cfg["numbers"]}): {msg}')
+
+    for k in ('numbers', 'raw_recovery', 'raw_single', 'report', 'doc'):
+        need(os.path.exists(os.path.join(ROOT, cfg[k])), f'{cfg[k]} not found')
+    n = json.load(open(os.path.join(ROOT, cfg['numbers']), encoding='utf-8'))
+    for k in ('stages', 'cutoffs', 'toi_recovery', 'single_completeness', 'known_answers', 'ci', 'per_candidate_total_seconds'):
+        need(k in n, f'missing "{k}"')
+
+    stages = []
+    for st in n['stages']:
+        key = str(st['step'])
+        need(key in cfg['stages'], f'step {key} ("{st.get("name")}") has no wording in site.yaml toolkit.stages')
+        stages.append({'step': key, 'main': key.isdigit(), 'module': st.get('module', ''), 'timing': _timing(st), **cfg['stages'][key]})
+    need(sum(1 for s in stages if s['main']) >= 1, 'no stages')
+
+    # Recompute the headline counts from the raw files, and refuse to publish a mismatch.
+    rows = list(csv.DictReader(open(os.path.join(ROOT, cfg['raw_recovery']), encoding='utf-8')))
+    found = sum(1 for r in rows if r['recovered'].strip().lower() == 'true')
+    rec = n['toi_recovery']
+    need((found, len(rows)) == (rec['found'], rec['total']),
+         f'toi_recovery says {rec["found"]} of {rec["total"]} but {cfg["raw_recovery"]} has {found} of {len(rows)}')
+    raw_single = {r['db']: r for r in csv.DictReader(open(os.path.join(ROOT, cfg['raw_single']), encoding='utf-8'))}
+    single = []
+    for b in n['single_completeness']:
+        r = raw_single.get(b['depth_ppm'])
+        need(r is not None and abs(float(r['v2']) - b['v2']) < 5e-4 and abs(float(r['v1']) - b['v1']) < 5e-4 and int(r['n']) == b['injected'],
+             f'single_completeness {b["depth_ppm"]} disagrees with {cfg["raw_single"]}')
+        lo, hi = (float(x) for x in re.findall(r'[\d.]+', b['depth_ppm']))
+        single.append({'label': f'{lo * 1e6:,.0f} to {hi * 1e6:,.0f} ppm', 'pct': f'{lo * 100:g}% to {hi * 100:g}%',
+                       'injected': b['injected'], 'v1': b['v1'] * 100, 'v2': b['v2'] * 100})
+
+    answers = []
+    for tic, a in n['known_answers'].items():
+        need(tic in cfg['known_answers'], f'known-answer star {tic} has no description in site.yaml')
+        need(a['expected'] in cfg['expected'] and a['got'] in cfg['got'], f'known-answer star {tic}: unknown outcome word')
+        answers.append({'tic': tic, 'what': cfg['known_answers'][tic], 'expected': cfg['expected'][a['expected']],
+                        'got': cfg['got'][a['got']], 'exact': a['expected'] == a['got'], 'ok': bool(a['ok']),
+                        'time': _duration(a['seconds']) if a.get('seconds') else None})
+
+    ci = []
+    for key, text in n['ci'].items():
+        need(key in cfg['ci'], f'CI tier "{key}" has no wording in site.yaml toolkit.ci')
+        wf = text.split(':')[0].strip()
+        need(os.path.exists(os.path.join(ROOT, wf)), f'CI workflow {wf} not found')
+        ci.append({'file': wf, 'url': f'{site["repo"]}/blob/main/{wf}', **cfg['ci'][key]})
+
+    cut, tot = n['cutoffs'], n['per_candidate_total_seconds']
+    for k in ('periodic', 'single', 'deep'):
+        need(os.path.exists(os.path.join(ROOT, cut[k]['file'])), f'cutoff file {cut[k]["file"]} not found')
+    return {
+        'stages': stages, 'single': single, 'answers': answers, 'ci': ci, 'open': cfg['open'],
+        'answers_ok': sum(1 for a in answers if a['ok']), 'answers_exact': sum(1 for a in answers if a['exact']),
+        'recovery': {'found': rec['found'], 'total': rec['total'], 'old': rec['old_found'], 'missed': rec['missed']},
+        'cutoffs': cut,
+        'time': {'plain': _duration(tot['without_triceratops']['median']),
+                 'plain_min': _duration(tot['without_triceratops']['min']), 'plain_max': _duration(tot['without_triceratops']['max']),
+                 'n': tot['without_triceratops']['n'],
+                 'tri': _duration(tot['triceratops_alone']['median']),
+                 'tri_min': _duration(tot['triceratops_alone']['min']), 'tri_max': _duration(tot['triceratops_alone']['max'])},
+        'report_url': f'{site["repo"]}/blob/main/{cfg["report"]}', 'doc_url': f'{site["repo"]}/blob/main/{cfg["doc"]}',
+        'numbers_url': f'{site["repo"]}/blob/main/{cfg["numbers"]}', 'numbers': cfg['numbers'],
+    }
+
+
 def guide_html(site):
     text = open(os.path.join(ROOT, 'docs', 'PROCESS_GUIDE.md'), encoding='utf-8').read()
     text = re.sub(r'^# .*\n', '', text, count=1)
@@ -253,6 +385,7 @@ def build():
         t['key'] = k
     runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
     check_search_folders(runs)
+    toolkit = load_toolkit(site)
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     cases = load_cases(site, tests)
 
@@ -307,10 +440,10 @@ def build():
     pages = [
         ('index.html', 'index.html', {}),
         ('transits/index.html', 'transits.html', {}),
-        ('process/index.html', 'process.html', {'gates': load_gates()}),
+        ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
-        ('limits/index.html', 'limits.html', {}),
+        ('limits/index.html', 'limits.html', {'tk': toolkit}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
         ('glossary/index.html', 'glossary.html', {}),
         ('404.html', '404.html', {}),
@@ -326,6 +459,7 @@ def build():
         path = os.path.join(OUT, out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         html = env.get_template(tpl).render(root=root, page=out, **ctx)
+        html = linkpaths(html, site['repo'])
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(html)
     index = [{'id': c['id'], 'name': c['name'], 'kind': c['kind'], 'verdict': c['verdict'],
