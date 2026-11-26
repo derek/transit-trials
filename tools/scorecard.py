@@ -1,0 +1,383 @@
+"""Validation scorecard: the "never get worse" check.
+
+In plain words: a fixed set of tests with known right answers (real known planets, fake planets planted in
+light curves, upside-down light curves that can only give false alarms, settled TOIs). Every metric has a
+direction (more is better, or fewer is better). A change may only keep or improve every number; any number
+that gets worse blocks the pull request. The frozen best-so-far numbers are in tests/scorecard_baseline.json.
+
+Two tiers:
+  fast  every pull request, in CI, no downloads (~3 min): replays the current gates on the frozen measurements
+        of real TOIs and of the upside-down null, scores the Gaia vetting gates on the settled-TOI answer key,
+        and runs the full search -> vetting -> gates chain on synthetic light curves.
+  deep  before opening a testing-flow pull request (AGENTS.md), and weekly in CI: re-runs the real search on
+        real light curves (24 known TOIs, upside-down null stars, fake planets planted in real light curves).
+
+  python3 tools/scorecard.py                     # fast tier, compare with the baseline, exit 1 if anything is worse
+  python3 tools/scorecard.py --deep              # deep tier too (downloads through lccache; about an hour on 4 cores)
+  python3 tools/scorecard.py --deep --markdown   # before/after table to paste into the PR body
+  python3 tools/scorecard.py --update-baseline   # write the new numbers; refused unless nothing is worse
+
+The baseline only ever moves up: tests/test_scorecard.py also checks that the committed baseline is no worse
+than the one on origin/main, so a pull request can't lower the bar by editing the file.
+"""
+import argparse, glob, gzip, json, os, re, sys, time
+from multiprocessing import Pool
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import gates  # noqa: E402
+
+BASELINE = os.path.join(ROOT, 'tests', 'scorecard_baseline.json')
+TV = os.path.join(ROOT, 'searches', 'toolkit-validation-2026-11-26', 'data')
+TOI_RECOVERY = os.path.join(TV, 'toi_recovery.csv')
+NULL500 = os.path.join(TV, 'null500.csv')
+PERIOD_TOL = 0.003
+KNOWN_GATES = ('G0b_known', 'G0b_tce')     # "already known" is not a quality judgement; ignored for known answers
+
+# metric -> (tier, direction, plain-language description). +1: more is better; -1: fewer is better.
+METRICS = {
+    'toi_signals_pass':     ('fast', +1, 'known TOIs whose recorded signal passes every quality gate (of 24)'),
+    'null_false_alarms':    ('fast', -1, 'upside-down null signals (500 stars) that pass every gate: false alarms'),
+    'answer_key_planets_kept': ('fast', +1, 'settled planets the Gaia vetting gates keep (answer key)'),
+    'answer_key_fps_caught':   ('fast', +1, 'settled false positives the Gaia vetting gates catch (answer key)'),
+    'syn_planets_found':    ('fast', +1, 'synthetic planted planets the search finds'),
+    'syn_planets_pass':     ('fast', +1, 'synthetic planted planets found AND passing every gate'),
+    'syn_false_alarms':     ('fast', -1, 'synthetic signals passing every gate that are not a planted planet'),
+    'deep_toi_found':       ('deep', +1, 'known TOIs the real search finds again (of 24)'),
+    'deep_toi_pass':        ('deep', +1, 'known TOIs found AND passing every quality gate'),
+    'deep_null_false_alarms': ('deep', -1, 'upside-down real light curves: signals passing every gate'),
+    'deep_inject_found':    ('deep', +1, 'fake planets planted in real light curves that the search finds'),
+    'deep_inject_pass':     ('deep', +1, 'planted fakes found AND passing every gate'),
+}
+
+
+def current_periodic_cal():
+    """The newest registered periodic_gates version: a new vN is scored automatically."""
+    vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', 'periodic_gates_v*.yaml'))]
+    return gates.load('periodic_gates', max(vs))
+
+
+def quality_pass(V, star, cal):
+    r = gates.evaluate(V, star, [], [], cal)
+    return all(o == 'pass' for g, o, _, _ in r.outcomes if g not in KNOWN_GATES), r
+
+
+def _match(P, Ptrue, ratios=(1,)):
+    return any(abs(P / (Ptrue * k) - 1) < PERIOD_TOL for k in ratios)
+
+
+def _jsonl(path):
+    with gzip.open(path, 'rt') as fh:
+        return [json.loads(l) for l in fh if l.strip()]
+
+
+def _tois():
+    import csv
+    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period'])) for r in csv.DictReader(open(TOI_RECOVERY))]
+
+
+# ---------------------------------------------------------------- fast tier: replays of frozen real measurements
+def replay_tois(cal):
+    rows = _jsonl(os.path.join(TV, 'toi_triage.jsonl.gz'))
+    n = 0
+    for t in _tois():
+        n += any('vet' in r and r['tic'] == t['tic'] and _match(r['vet']['P'], t['P'])
+                 and quality_pass(r['vet'], r['star'], cal)[0] for r in rows)
+    return n
+
+
+def replay_null(cal):
+    rows = _jsonl(os.path.join(TV, 'periodic_null_triage.jsonl.gz'))
+    return sum(1 for r in rows if 'vet' in r and gates.evaluate(r['vet'], r['star'], [], [], cal).verdict == 'PASS')
+
+
+def answer_key():
+    import vetting_gates as vg
+    cal = vg.load(max(int(re.search(r'_v(\d+)\.yaml$', p).group(1))
+                      for p in glob.glob(os.path.join(ROOT, 'calibration', 'vetting_gates_v*.yaml'))))
+    ka = json.load(open(os.path.join(ROOT, 'tests', 'vetting_known_answers.json')))['cases']
+    kept = caught = 0
+    for c in ka:
+        outs = [vg.gaia_eb_neighbour(c['P'], c['depth'], c['target_g'], c['ebs'], cal)[0],
+                vg.gaia_rv_scatter(c['gaia'], cal)[0]]
+        if c['disposition'] in ('CP', 'KP'):
+            kept += all(o == 'pass' for o in outs)          # unmeasured is not "kept"
+        else:
+            caught += any(o == 'fail' for o in outs)
+    return kept, caught
+
+
+# ---------------------------------------------------------------- fast tier: synthetic end to end
+SYN_STAR = dict(rad=0.45, mass=0.45, teff=3500)
+
+
+def syn_lc(seed, seasons=((0, 54), (365, 419), (730, 784)), sd=1e-3, cad=10 / 1440.):
+    """A TESS-like light curve: 27-day sectors with a 1-day gap each, white noise."""
+    rng = np.random.default_rng(seed)
+    t = np.concatenate([np.arange(a, b, cad) for a, b in seasons]) + 1500
+    t = t[(t % 27.0) > 1.0]
+    n = len(t)
+    s = (1 + (t - 1500) // 27).astype(np.int16)
+    return dict(t=t, f=1 + rng.normal(0, sd, n), e=np.full(n, sd), q=np.zeros(n, np.int64), b=np.ones(n),
+                c1=np.zeros(n), c2=np.zeros(n), s=s, cam=np.ones(n, np.int16), ccd=np.ones(n, np.int16))
+
+
+def _box(L, P, t0, dur_h, depth, every=1, phase=0.0):
+    """Box-ish dips. every=2 puts the dip only on alternate cycles (for an odd/even binary)."""
+    from transit import inject
+    if every == 1:
+        return inject.periodic(L, P, t0 + phase * P, dur_h, depth)
+    return inject.periodic(L, P * every, t0 + phase * P, dur_h, depth)
+
+
+def syn_cases():
+    """(name, kind, builder args). kind 'planet' carries the planted period; others must give no passing signal.
+    Frozen: changing this list changes the baseline, so add cases with a new baseline, never edit old ones."""
+    C = []
+    k = 0
+    for P in (1.3, 3.7, 8.2, 14.5, 23.0):
+        for depth in (0.004, 0.0015):
+            k += 1
+            C.append((f'planet P={P} d={depth}', 'planet', dict(seed=100 + k, planets=[(P, 1500.4 + 0.37 * P, None, depth)])))
+    # exactly three transits in one 54-day season (the 3-transit bug, fix 1)
+    C.append(('3 transits, P=17', 'planet', dict(seed=201, seasons=((0, 54),), planets=[(17.0, 1505.3, None, 0.004)])))
+    C.append(('3 transits, P=19.5', 'planet', dict(seed=202, seasons=((0, 54),), planets=[(19.5, 1504.1, None, 0.003)])))
+    # a planet on a fast-spinning spotted star (fix 3)
+    C.append(('spotted star + planet P=3.1', 'planet', dict(seed=301, planets=[(3.1, 1501.2, None, 0.004)], spots=(0.7, 0.01))))
+    # signals that must NOT pass
+    for i in range(6):
+        C.append((f'noise {i}', 'noise', dict(seed=400 + i)))
+    C.append(('red noise', 'noise', dict(seed=410, red=0.0015)))
+    C.append(('eclipsing binary, odd/even', 'fake', dict(seed=501, eb=(4.4, 1501.0, 0.008, 0.002))))
+    C.append(('eclipsing binary, secondary', 'fake', dict(seed=502, eb2=(5.6, 1502.0, 0.006, 0.003))))
+    C.append(('one glitch', 'fake', dict(seed=503, glitch=(1620.3, 0.02, 4.0))))
+    C.append(('spotted star, no planet', 'fake', dict(seed=504, spots=(2.3, 0.01))))
+    return C
+
+
+def build_syn(a):
+    L = syn_lc(a['seed'], **({'seasons': a['seasons']} if 'seasons' in a else {}))
+    rng = np.random.default_rng(a['seed'] + 7)
+    t = L['t']
+    if 'red' in a:                                     # correlated noise: smoothed random walk
+        w = np.cumsum(rng.normal(0, 1, len(t)))
+        w = np.convolve(w - np.convolve(w, np.ones(721) / 721, 'same'), np.ones(13) / 13, 'same')
+        L['f'] = L['f'] + a['red'] * w / np.std(w)
+    if 'spots' in a:
+        Pr, amp = a['spots']
+        L['f'] = L['f'] * (1 + amp * np.sin(2 * np.pi * t / Pr) + 0.4 * amp * np.sin(4 * np.pi * t / Pr + 1))
+    for P, t0, dur, depth in a.get('planets', []):
+        L = _box(L, P, t0, dur if dur else _dur(P), depth)
+    if 'eb' in a:
+        P, t0, d1, d2 = a['eb']
+        L = _box(L, P, t0, _dur(P), d1, every=2)
+        L = _box(L, P, t0 + P, _dur(P), d2, every=2)
+    if 'eb2' in a:
+        P, t0, d1, d2 = a['eb2']
+        L = _box(L, P, t0, _dur(P), d1)
+        L = _box(L, P, t0 + P / 2, _dur(P), d2)
+    if 'glitch' in a:
+        tc, depth, dur_h = a['glitch']
+        from transit import inject
+        L = inject.single(L, tc, dur_h, depth)
+    return L
+
+
+def _dur(P, rho=None):
+    """Central-transit duration (hours) for SYN_STAR."""
+    G = 6.674e-11; Ms, Rs = SYN_STAR['mass'] * 1.989e30, SYN_STAR['rad'] * 6.957e8
+    a = (G * Ms * (P * 86400) ** 2 / (4 * np.pi ** 2)) ** (1 / 3)
+    return P * 24 / np.pi * np.arcsin(Rs / a)
+
+
+def run_syn_case(case):
+    from transit import periodic, vet
+    name, kind, a = case
+    cal = current_periodic_cal()
+    L = build_syn(a)
+    try:
+        res = periodic.search(L, SYN_STAR)
+    except Exception as e:                              # unmeasured: never a find, never a pass
+        return dict(name=name, kind=kind, found=False, passed=False, false_alarms=0, error=repr(e)[:200])
+    prepped = periodic.prep(L, star=SYN_STAR)
+    truth = [p[0] for p in a.get('planets', [])]
+    found = passed = False
+    fa = 0
+    for pk in res['peaks']:
+        V = vet.measure(L, SYN_STAR, pk, prepped=prepped)
+        ok, _ = quality_pass(V, SYN_STAR, cal)
+        hit = any(_match(V['P'], P) for P in truth)
+        alias = any(_match(V['P'], P, ratios=gates.ratios(cal)) for P in truth)
+        found |= hit
+        passed |= hit and ok
+        fa += ok and not alias
+    return dict(name=name, kind=kind, found=bool(found), passed=bool(passed), false_alarms=int(fa))
+
+
+def synthetic(procs=4):
+    cases = syn_cases()
+    with Pool(procs) as p:
+        rows = p.map(run_syn_case, cases)
+    pl = [r for r in rows if r['kind'] == 'planet']
+    return dict(syn_planets_found=sum(r['found'] for r in pl), syn_planets_pass=sum(r['passed'] for r in pl),
+                syn_false_alarms=sum(r['false_alarms'] for r in rows)), rows
+
+
+def fast(procs=4):
+    cal = current_periodic_cal()
+    kept, caught = answer_key()
+    m = dict(toi_signals_pass=replay_tois(cal), null_false_alarms=replay_null(cal),
+             answer_key_planets_kept=kept, answer_key_fps_caught=caught)
+    s, rows = synthetic(procs)
+    m.update(s)
+    return m, dict(calibration=f"periodic_gates_v{cal['version']}", synthetic=rows)
+
+
+# ---------------------------------------------------------------- deep tier: real light curves (lccache / MAST)
+def _deep_search_triage(args):
+    tic, invert, inj = args
+    from transit import pipeline, data, periodic, inject
+    cal = current_periodic_cal()
+    try:
+        L = data.load(tic); st = data.star(tic)
+        if inj:
+            L = inject.periodic(L, *inj)
+        res = periodic.search(L, st, invert=invert)
+        prepped = periodic.prep(L, invert=invert, star=st)
+        from transit import vet
+        out = []
+        for pk in res['peaks']:
+            V = vet.measure(L, st, pk, prepped=prepped, invert=invert)
+            ok, r = quality_pass(V, st, cal)
+            out.append(dict(P=V['P'], ok=bool(ok), verdict=r.verdict))
+        return dict(tic=tic, signals=out)
+    except Exception as e:
+        return dict(tic=tic, error=repr(e)[:300])
+
+
+def deep(procs=4, n_null=100, n_inject=60, seed=7):
+    """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass)."""
+    import csv
+    from transit import data
+    cal = current_periodic_cal()
+    tois = _tois()
+    null = [int(r['tic']) for r in csv.DictReader(open(NULL500))][:n_null]
+    rng = np.random.default_rng(seed)
+    inj_jobs, inj_truth = [], []
+    for i in range(n_inject):
+        tic = null[i % len(null)]
+        P = float(np.exp(rng.uniform(np.log(1.0), np.log(30.0))))
+        rp = float(rng.uniform(2.0, 6.0))
+        inj_truth.append((tic, P, rp))
+    # depth needs the star radius: look it up once (cheap, cached)
+    for tic, P, rp in inj_truth:
+        try:
+            st = data.star(tic); L = data.load(tic)
+            depth = (rp * 6371e3 / (st['rad'] * 6.957e8)) ** 2
+            t0 = float(L['t'][0] + rng.uniform(0, P))
+            inj_jobs.append((tic, False, (P, t0, 2.0, depth)))
+        except Exception:
+            inj_jobs.append((tic, False, None))
+    jobs = [(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
+    with Pool(procs) as p:
+        res = p.map(_deep_search_triage, jobs)
+    rt, rn, ri = res[:len(tois)], res[len(tois):len(tois) + len(null)], res[len(tois) + len(null):]
+    m = dict(deep_toi_found=0, deep_toi_pass=0, deep_null_false_alarms=0, deep_inject_found=0, deep_inject_pass=0)
+    unmeasured = 0
+    for t, r in zip(tois, rt):
+        if 'error' in r:
+            unmeasured += 1; continue
+        hits = [s for s in r['signals'] if _match(s['P'], t['P'])]
+        m['deep_toi_found'] += bool(hits); m['deep_toi_pass'] += any(s['ok'] for s in hits)
+    for r in rn:
+        if 'error' in r:
+            unmeasured += 1; continue
+        m['deep_null_false_alarms'] += sum(s['ok'] for s in r['signals'])
+    for j, r in zip(inj_jobs, ri):
+        if 'error' in r or j[2] is None:
+            unmeasured += 1; continue
+        hits = [s for s in r['signals'] if _match(s['P'], j[2][0])]
+        m['deep_inject_found'] += bool(hits); m['deep_inject_pass'] += any(s['ok'] for s in hits)
+    return m, dict(calibration=f"periodic_gates_v{cal['version']}", n_null=len(null), n_inject=n_inject,
+                   unmeasured=unmeasured, tois=[dict(toi=t['toi'], **r) for t, r in zip(tois, rt)])
+
+
+# ---------------------------------------------------------------- comparison
+def compare(cur, base):
+    """List of (metric, baseline, current, status). status: better / same / WORSE / unmeasured / new."""
+    out = []
+    for k, (tier, d, _) in METRICS.items():
+        if k not in cur and k not in base:
+            continue
+        b, c = base.get(k), cur.get(k)
+        if c is None:
+            out.append((k, b, c, 'not run' if b is None or tier == 'deep' else 'WORSE'))
+        elif b is None:
+            out.append((k, b, c, 'new'))
+        elif (c - b) * d > 0:
+            out.append((k, b, c, 'better'))
+        elif c == b:
+            out.append((k, b, c, 'same'))
+        else:
+            out.append((k, b, c, 'WORSE'))
+    return out
+
+
+def dominates(new, old):
+    """True when `new` is no worse than `old` on every metric `old` has (the ratchet rule)."""
+    return all(k in new and (new[k] - old[k]) * METRICS[k][1] >= 0 for k in old if k in METRICS)
+
+
+def markdown(rows):
+    s = ['| Metric | What it counts | Before (baseline) | After | |', '| --- | --- | --- | --- | --- |']
+    for k, b, c, st in rows:
+        s.append(f"| `{k}` | {METRICS[k][2]} | {b} | {c} | {st} |")
+    return '\n'.join(s)
+
+
+def load_baseline():
+    return json.load(open(BASELINE))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--deep', action='store_true')
+    ap.add_argument('--procs', type=int, default=4)
+    ap.add_argument('--markdown', action='store_true')
+    ap.add_argument('--update-baseline', action='store_true')
+    ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    cur, info = fast(a.procs)
+    if a.deep:
+        dm, dinfo = deep(a.procs)
+        cur.update(dm); info['deep'] = dinfo
+    base = load_baseline()
+    rows = compare(cur, base['metrics'])
+    if a.out:
+        json.dump(dict(metrics=cur, info=info, seconds=round(time.time() - t0)), open(a.out, 'w'), indent=1, default=str)
+    print(markdown(rows) if a.markdown else '\n'.join(f'{st:10s} {k:26s} {b} -> {c}' for k, b, c, st in rows))
+    worse = [r for r in rows if r[3] == 'WORSE']
+    if a.deep and info['deep']['unmeasured']:
+        print(f"\nUNMEASURED: {info['deep']['unmeasured']} real-star runs failed (archive down?). The deep scorecard is "
+              "incomplete; re-run later. An incomplete scorecard never counts as a pass.")
+        return 1
+    if a.update_baseline:
+        new = dict(base['metrics']); new.update(cur)
+        if worse or not dominates(new, base['metrics']):
+            print('\nRefused: a metric is worse than the baseline. The baseline only moves up.'); return 1
+        base['metrics'] = new
+        base['updated'] = time.strftime('%Y-%m-%d')
+        base['calibration'] = info['calibration']
+        json.dump(base, open(BASELINE, 'w'), indent=1); open(BASELINE, 'a').write('\n')
+        print(f'\nBaseline updated: {BASELINE}')
+    if worse:
+        print('\nWORSE than the baseline: ' + ', '.join(r[0] for r in worse))
+    return 1 if worse else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -51,6 +51,7 @@ The detailed notes stay where they are. This page is the version to follow.
 24. **Mask flares, broken sectors and zero-scatter sectors in both runs.** In the crumbling-planet search, flares (found in the original orientation), sectors whose flux jumps by more than 20%, and sectors whose residual scatter came out as 0 (a running median returns the central value on smooth stretches) gave single stars upside-down scores up to 5 million. Remove them identically in the real and upside-down runs before setting a cutoff.
 25. **Keep "no single event dominates" in every repeating-dip search**, even one built to allow changing depths: all 13 stars that passed the other crumbling-planet gates were one deep event folded at many periods.
 26. **Pulsating A/F stars need their pulsations fitted together with the dip.** Removing pulsations first left enough noise that 0 of 400 fake comet dips cleared the bar, and Beta Pic's real comet scores 11 in our detector.
+27. **Validation may only get better.** Every pull request is scored on a fixed scorecard (`tools/scorecard.py`): known TOIs kept, planted fake planets found, false alarms on upside-down light curves, and the settled-TOI answer key. Any number worse than the frozen baseline (`tests/scorecard_baseline.json`) blocks the merge; the baseline only moves up. Changes to search, measurement or gate code (a "testing-flow" PR) also run the slow real-star tier before the PR is opened and paste a before/after table in it (AGENTS.md). A trade-off (one number better, another worse) needs Derek's go-ahead.
 
 ---
 

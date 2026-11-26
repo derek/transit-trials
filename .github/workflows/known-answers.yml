@@ -1,8 +1,10 @@
 name: Known answers (live data)
 
 # The slow end-to-end check: the shared toolkit (tools/transit) re-runs its four known-answer stars on
-# live MAST / Gaia / SkyBoT data (about an hour). Weekly, and on demand from the Actions tab.
-# An archive outage is reported as "unmeasured" and does not fail the job; a wrong answer does.
+# live MAST / Gaia / SkyBoT data (about an hour), then the deep tier of tools/scorecard.py (fails on any
+# metric worse than tests/scorecard_baseline.json). Weekly, and on demand from the Actions tab.
+# An archive outage is reported as "unmeasured": it does not fail the known-answer step, but the scorecard step
+# fails when its run is incomplete (an incomplete scorecard never counts as a pass).
 on:
   schedule:
     - cron: '17 9 * * 1'          # Mondays 09:17 UTC
@@ -38,6 +40,9 @@ jobs:
           restore-keys: lccache-known-answers-
       - name: Run the known answers
         run: python3 searches/toolkit-validation-2026-11-26/scripts/ci_known_answers.py "$RUNNER_TEMP/ka" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deep scorecard (never get worse; real light curves)
+        if: always()
+        run: python3 tools/scorecard.py --deep --markdown --out "$RUNNER_TEMP/ka/scorecard.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

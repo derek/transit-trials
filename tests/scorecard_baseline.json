@@ -1,0 +1,26 @@
+{
+ "note": "Best-so-far validation scores (tools/scorecard.py). Only ever moves up: write it with python3 tools/scorecard.py --update-baseline, never by hand.",
+ "updated": "2026-11-26",
+ "calibration": "periodic_gates_v4",
+ "metrics": {
+  "toi_signals_pass": 10,
+  "null_false_alarms": 0,
+  "answer_key_planets_kept": 5,
+  "answer_key_fps_caught": 5,
+  "syn_planets_found": 12,
+  "syn_planets_pass": 9,
+  "syn_false_alarms": 0,
+  "deep_toi_found": 16,
+  "deep_toi_pass": 10,
+  "deep_null_false_alarms": 0,
+  "deep_inject_found": 59,
+  "deep_inject_pass": 36
+ },
+ "deep_sample": {
+  "n_null": 100,
+  "n_inject": 60,
+  "seed": 7,
+  "seconds_on_4_cores": 3366
+ },
+ "source": "tests/scorecard_baseline_run.json (full run output, 2026-11-26)"
+}
