@@ -152,12 +152,23 @@ def prep(L, invert=False, bin_min=15.0, win=None, star=None, derotate=True, mask
         mk = np.abs((((tb - mt0) / mP + 0.5) % 1 - 0.5) * mP) < 0.75 * md
     fl = detrend(tb, fb, win, b, mask=mk)
     ok = np.isfinite(fl)
+    # a stretch whose detrended scatter is 0 (flat-lined or repeated values: the running median then returns
+    # the point itself) is broken data; left in, it pulls the noise estimate to 0 and the clipping below then
+    # throws away the real data (TIC 176873028). Drop such stretches, in the null run the same way.
+    dead = np.zeros(len(tb), bool)
+    for seg in np.split(np.arange(len(tb)), np.where(np.diff(tb) > 0.3)[0] + 1):
+        x = fl[seg][ok[seg]]
+        if len(x) and np.median(np.abs(x - np.median(x))) == 0:
+            dead[seg] = True
+    ok &= ~dead
     tb, fl = tb[ok], fl[ok]
     if len(tb) < 100:
         raise _data.Unavailable('too little data after detrending')
     sd = 1.4826 * np.median(np.abs(fl - np.median(fl)))
+    if not sd > 0:
+        raise _data.Unavailable('zero scatter after detrending')
     keep = (fl < 1 + 4 * sd) & (fl > 1 - 20 * sd)
-    return tb[keep], fl[keep], float(sd), dict(win=win, bin_min=bin_min, invert=invert, rotation=rot)
+    return tb[keep], fl[keep], float(sd), dict(win=win, bin_min=bin_min, invert=invert, rotation=rot, dead_points=int(dead.sum()))
 
 
 @njit(cache=True, fastmath=True, parallel=True)
