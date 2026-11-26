@@ -92,3 +92,15 @@
     - {label: Planet-sized candidate, n: 1}
   completeness: Finds about one in three Saturn-sized single dips, and almost none shallower than 0.2%.
   source: cases/TIC193980106/numbers.md
+- id: white-dwarfs
+  name: White dwarf planet hunt
+  date: 2026-11-26
+  kind: planets
+  sample: 6,041 white dwarfs brighter than magnitude 17 with TESS 2-minute data
+  result: Clean negative. Nine stars stood out and all nine were explained (WD 1856+534 b, TOI 7388, known eclipsing pairs, blends)
+  funnel:
+    - {label: Stars searched, n: 6041}
+    - {label: Signals above the upside-down noise after the cheap gates, n: 9}
+    - {label: Not already known or blended, n: 0}
+  completeness: Of 600 fake planets hidden in real light curves, 53-68% of those 1.2-11 Earth radii passed every gate; 9-17% below Earth size. Found the known planet WD 1856+534 b blind.
+  source: searches/white-dwarfs-2026-11-26/numbers.md
