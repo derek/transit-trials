@@ -50,3 +50,11 @@ etv.screened,etv,"EB was eclipse-timed; value = ranking score.",
 etv.amplitude_vs_null,etv,"Timing wobble size / largest wobble from own-noise injections.","> 5x"
 etv.injection_recovery,etv,"Injected wobbles recovered (size and period).",
 gaia.companion,gaia,"Gaia DR3 independent sign of a companion (RUWE, acceleration, orbit).",
+vet.leo,vet,"LEO-Vetter (Kunimoto et al. 2025) flux-level vetting: no false-alarm (FA) or false-positive (FP) flag. Second opinion only.","no FA/FP flag"
+pixel.faint_neighbour,pixel,"Faint-neighbour limit: catalogued stars bright enough to cause the dip (dmag <= -2.5 log10 depth) that the pixel test does not exclude. Value = number not excluded.","0"
+cbp.eclipse_leftover,cbp,"Circumbinary hunt E3/E9b: dip is not a leftover of the binary's own eclipses (no dip at the same binary phase in other cycles, all-cycle and nearby-cycle folds; not part of a >=4-dip train spaced by whole binary periods).","fold < 3 sigma or < 30% of depth"
+cbp.sap_match,cbp,"Circumbinary hunt E4: dip also present in the raw SAP flux (SAP depth / PDC depth).","0.5-2"
+cbp.periodic,cbp,"Circumbinary hunt E9: dip is not one of >= 4 similar dips on one strict period (chance-corrected); strictly periodic dips are eclipses, not circumbinary transits.",
+cbp.multi_event,cbp,"Circumbinary hunt: quadrature-summed SES of the k (2-5) strongest consistent gated dips >5 d apart. Value = best S_k / its cutoff.","> null maximum of S_k"
+stellar.ellipsoidal,stellar,"No ellipsoidal (tidal egg-shape) brightness variation at half the orbital period; value = 3-sigma upper mass limit of a companion orbiting the target (Jupiter masses). Fails if a > 3-sigma wiggle implies > 13 Mjup.","limit < 13 Mjup"
+gaia.rv_scatter,gaia,"Gaia DR3 epoch-RV scatter rules out a heavy companion orbiting the target at the transit period; value = excluded mass (Jupiter masses, 99%). Supporting test.","<= 120 Mjup"
