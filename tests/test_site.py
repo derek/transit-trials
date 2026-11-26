@@ -119,7 +119,9 @@ def test_every_search_is_on_the_searches_page(built):
     page = read('searches', 'index.html')
     runs = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'runs.yaml'))
     for r in runs:
-        assert f'id="run-{r["id"]}"' in page and f'href="#run-{r["id"]}"' in page
+        assert f'href="../searches/{r["id"]}/"' in page
+        detail = read('searches', r['id'], 'index.html')                 # each search has its own page
+        assert r['name'] in detail.replace('&#39;', "'") and 'What it could have missed' in detail
     assert 'href="../searches/"' in read('cases', 'index.html')      # in the main navigation
 
 

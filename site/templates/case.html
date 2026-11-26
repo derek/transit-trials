@@ -17,7 +17,7 @@
   <div class="prose">
     <h2>What was seen</h2>
     {{ c.summary_html }}
-    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/#run-{{ c.run.id }}">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p>
+    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.id }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p>
   </div>
   <div>
     <h2 class="visually-hidden">Key numbers</h2>
