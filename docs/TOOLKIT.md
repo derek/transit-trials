@@ -10,7 +10,7 @@ search, and every result can be compared with every other.
 | Step | Module | What it does | Cost |
 | --- | --- | --- | --- |
 | 1. Data | `data` | Light curve and star numbers through the shared cache (`lccache`). An outage raises `Unavailable` and the star is recorded as *not measured* | < 1 s per star from cache |
-| 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent) and all data together (coherent, new). Up to 6 peaks per score, then the strongest signal is masked and the search repeated | ~5-10 s per star |
+| 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent) and all data together (coherent), both over the whole period range. Up to 6 peaks per score, then the strongest signal is masked and the search repeated | ~15-30 s per star |
 | 2b. Search, single dips | `single` | 2-15 h boxes slid over each sector, score = depth / measured scatter (SES) | < 1 s per star |
 | 3. Cheap gates | `vet` + `tools/gates.py` (periodic), `sgates` (single) | Already known? (TOI/CTOI/TCE at every period ratio up to 10), odd/even, secondary, seasons, size, duration, asteroid (SkyBoT), common-mode, data quality... | seconds |
 | 4. Deep tests | `pixels`, `star`, `fit`, `vetters` | Which star dims (difference images, faint-neighbour limit); the star's own size from Gaia + 2MASS; transit fit with free density; shape test; LEO-Vetter; TRICERATOPS | minutes, survivors only |
@@ -80,14 +80,18 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
 - **Fast rotators:** `periodic.prep` now divides out spot patterns faster than 3 d, separately in each 7-day stretch
   (`remove_rotation`). That cut the noise on TOI-2267's star (0.70 d) by about a quarter, but its three small planets are
   still missed: a second 0.49-d spot clock and its short seasons remain (being worked on separately).
-- **Red-noise-dominated spectra:** TOI-7709.01 is at SNR 12 in our own light curve, yet its search
-  score is only 4 because the whole spectrum is noisy on that star. Under investigation.
+- ~~TOI-7709.01 missed with no explanation~~ **Fixed (26 Nov).** The all-data (coherent) score used to start
+  at a third of the star's typical season length; this star's seasons are 352, 26 and 78 days, so 20.92 d was
+  never tried and the per-season score (4) was left to find it. The all-data score now covers every period:
+  16.5 at 20.92 d, and the signal passes every gate. The 500-star upside-down run was repeated with the wider
+  search: none of 559 upside-down signals passes the other gates, so the v5 cutoffs stand
+  ([run folder](../searches/coherent-range-null-2026-11-26/README.md)). Cost: the search takes about twice as long.
 - **The periodic cutoffs in `periodic_gates_v4.yaml` come from 500 stars.** Run the null on every new
   full sample before quoting a false-alarm rate.
 
 ## How long a candidate takes (measured 26 Nov)
 
 About 8 minutes per repeating-dip candidate without TRICERATOPS (almost all of it the pixel test), and
-13-47 minutes with it. A single dip takes about 30 seconds. The search itself takes 10-25 s per star.
+13-47 minutes with it. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period).
 Details per stage: [validation report](../searches/toolkit-validation-2026-11-26/REPORT.md#how-long-does-each-candidate-take),
 numbers in `searches/toolkit-validation-2026-11-26/numbers.json`.
