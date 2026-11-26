@@ -1,0 +1,47 @@
+{
+ "calibration": {
+  "../../calibration/deep_tests_v2.yaml": "56e312ce701264587e52a599f5ac24e067d2a325c9e42825537ae8abd95d9485",
+  "../../calibration/periodic_gates_v4.yaml": "d227443d07616c3856ab1701cb430fbe7394f9e425d0841a485f0bc8b8500b55",
+  "../../calibration/single_transit_gates_v2.yaml": "99e152674b6ec395284ba888b51ac51c56eaa03e63f0d714179f4520600941c4"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "d3e1ea3a0564724b1d8c07515c4d51089eb9dd5e",
+ "inputs": {
+  "data/null500.csv": "48236c33b6e43e67ef9420e1fd7703d7f1e6cf45b4b80d255e4b1850457965ad",
+  "data/run2_tois.csv": "a44f308247e0e8fa64323932dbe971ecb275057ce561143ed19249f091ef1bd3",
+  "data/single_a1.csv": "8be653bf772d80887384d0ebbe551b01f7676382e6d4790d3c76f4f107cdf0eb",
+  "data/single_a1_long.csv": "23ceac8d02718d0d9598310db42228f07421d49d644d78e8dfd447cbde2d19d3",
+  "data/single_events.csv": "78212ee87721352a12393c0c9664e7d9ea61ac0190a6d83497e1d9d2a9050e62",
+  "data/single_events_long.csv": "4850364da6948825a59d6c426df6248f43c06ca5dcd5a853f02016bb3c018060",
+  "data/single_inject.csv": "a8211502770af56f6f5380107876833fae9fe2196fa67ab8c74662467a8e8ad9",
+  "data/single_inject_summary.csv": "f71229a43d1335bfe1791b506e82c29aafcd5f216a826d2b73c45edb051e362a",
+  "data/single_long_pass.csv": "144b2f5db66cb1cffd9858d4e36f236ec83692202f12bbf71a7a1697a24a9fb6",
+  "data/single_samples.json": "c88e9e2d547160f5c364ca7fd32d53159fda75a148103e75bdf315b7e088bb7d",
+  "data/toi_hosts.csv": "db7527f3a2436ebeda39e76dbf1095f9e6abe5116bc0da8d6faef460e8339765",
+  "data/toi_recovery.csv": "7b38b4a16184bf2f44c73ddc769a061831d220ab01ee7178438f3ba17d24c4c4"
+ },
+ "known_answers_ok": "4 of 4",
+ "model": "exact model id in the shared verdicts table (sample toolkit-validation-2026-11-26)",
+ "note": "known_answers/ produced by scripts/known_answers.py --record; numbers.json by scripts/build_numbers.py",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "toolkit-validation-2026-11-26",
+ "toi_recovered": "16 of 24",
+ "utc": "2026-11-26T08:06:49Z"
+}

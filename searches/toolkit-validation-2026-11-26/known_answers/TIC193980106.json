@@ -1,0 +1,425 @@
+[
+ {
+  "event": [
+   3575.83186887359,
+   6.0,
+   0.006733070966894239,
+   39.70984099141514,
+   83
+  ],
+  "metrics": {
+   "tc": 3575.838813318034,
+   "sector": 83,
+   "cam": 3,
+   "ccd": 1,
+   "cov_in": 0.9999812280257174,
+   "cov_L": 0.9999812280257174,
+   "cov_R": 0.9999812280257174,
+   "edge_d": 8.537721893588241,
+   "n_badflag": 0,
+   "dep_z": 43.23192833811475,
+   "bkg_z": -0.3780231657858784,
+   "cen_z": 0.504496214806433,
+   "depth": 0.00679587488091596,
+   "asym_z": 0.0,
+   "bump_max": 3.8952406070728234,
+   "flare_n": 0,
+   "var_ratio": 1.9677636385408703,
+   "ok": true
+  },
+  "cheap": [
+   {
+    "test": "K0",
+    "outcome": "pass",
+    "value": false,
+    "cut": "not known",
+    "reason": "",
+    "extra": {
+     "test": "novelty.known_object"
+    }
+   },
+   {
+    "test": "K1",
+    "outcome": "pass",
+    "value": false,
+    "cut": "not known",
+    "reason": "",
+    "extra": {
+     "test": "novelty.spoc_tce"
+    }
+   },
+   {
+    "test": "C0",
+    "outcome": "pass",
+    "value": null,
+    "cut": "metrics computed",
+    "reason": "",
+    "extra": {
+     "test": "single.metrics"
+    }
+   },
+   {
+    "test": "C1",
+    "outcome": "pass",
+    "value": 1.0,
+    "cut": ">= 0.01",
+    "reason": "",
+    "extra": {
+     "test": "single.common_mode"
+    }
+   },
+   {
+    "test": "C2",
+    "outcome": "pass",
+    "value": 1.4285446114653106,
+    "cut": ">= 1.0",
+    "reason": "",
+    "extra": {
+     "test": "single.coverage"
+    }
+   },
+   {
+    "test": "C3",
+    "outcome": "pass",
+    "value": 8.537721893588241,
+    "cut": ">= 0.5",
+    "reason": "",
+    "extra": {
+     "test": "single.edge"
+    }
+   },
+   {
+    "test": "C4",
+    "outcome": "pass",
+    "value": 0.0,
+    "cut": "== 0",
+    "reason": "",
+    "extra": {
+     "test": "single.quality_flags"
+    }
+   },
+   {
+    "test": "C5",
+    "outcome": "pass",
+    "value": -0.3780231657858784,
+    "cut": "abs< 4",
+    "reason": "",
+    "extra": {
+     "test": "single.background"
+    }
+   },
+   {
+    "test": "C6",
+    "outcome": "pass",
+    "value": 0.504496214806433,
+    "cut": "< 5",
+    "reason": "",
+    "extra": {
+     "test": "single.centroid"
+    }
+   },
+   {
+    "test": "C7",
+    "outcome": "pass",
+    "value": 0.0,
+    "cut": "< 3",
+    "reason": "",
+    "extra": {
+     "test": "single.symmetry"
+    }
+   },
+   {
+    "test": "C8",
+    "outcome": "pass",
+    "value": 0,
+    "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+    "reason": "",
+    "extra": {
+     "test": "single.bump"
+    }
+   },
+   {
+    "test": "C10",
+    "outcome": "pass",
+    "value": 1.9677636385408703,
+    "cut": "< 2.5",
+    "reason": "",
+    "extra": {
+     "test": "single.quiet_star"
+    }
+   },
+   {
+    "test": "C9",
+    "outcome": "pass",
+    "value": 43.23192833811475,
+    "cut": ">= 5",
+    "reason": "",
+    "extra": {
+     "test": "single.local_depth"
+    }
+   },
+   {
+    "test": "P1",
+    "outcome": "pass",
+    "value": 8.831421650278,
+    "cut": "< 24",
+    "reason": "",
+    "extra": {
+     "test": "vet.size"
+    }
+   },
+   {
+    "test": "P2",
+    "outcome": "pass",
+    "value": 37.54910292129862,
+    "cut": "< 3000",
+    "reason": "",
+    "extra": {
+     "test": "vet.duration"
+    }
+   },
+   {
+    "test": "A1",
+    "outcome": "pass",
+    "value": 0,
+    "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+    "reason": "OK_C57",
+    "extra": {
+     "hits": [],
+     "test": "single.asteroid"
+    }
+   },
+   {
+    "test": "SES",
+    "outcome": "pass",
+    "value": 39.70984099141514,
+    "cut": "> 11.03",
+    "reason": "",
+    "extra": {
+     "test": "search.ses"
+    }
+   }
+  ],
+  "deep": [
+   {
+    "test": "pixel.host",
+    "outcome": "pass",
+    "value": 176.3099811671691,
+    "cut": "target best host; others dchi2 > 9; control on target",
+    "reason": "target is the best host",
+    "extra": {
+     "best_host": 2083119714778755840,
+     "target": 2083119714778755840,
+     "sectors_used": 1,
+     "sectors_bad_registration": 0,
+     "shifts_pix": [
+      0.07
+     ],
+     "target_dchi2_vs_nodip": 1962.8106729246774,
+     "control_best": 2083119714778755840,
+     "dmag_max": 5.419386563849736,
+     "ranking": [
+      {
+       "source_id": 2083119714778755840,
+       "phot_g_mean_mag": 10.628263,
+       "sep_arcsec": 1.0582214581394083,
+       "chi2": 5014.482827926833,
+       "dchi2_vs_target": 0.0,
+       "dchi2_vs_nodip": 1962.8106729246774
+      },
+      {
+       "source_id": 2083119719088269568,
+       "phot_g_mean_mag": 19.368904,
+       "sep_arcsec": 4.262642618661643,
+       "chi2": 5190.792809094002,
+       "dchi2_vs_target": 176.3099811671691,
+       "dchi2_vs_nodip": 1786.5006917575083
+      },
+      {
+       "source_id": 2083119719080104704,
+       "phot_g_mean_mag": 18.657742,
+       "sep_arcsec": 9.764890380908888,
+       "chi2": 5211.095418283327,
+       "dchi2_vs_target": 196.61259035649346,
+       "dchi2_vs_nodip": 1766.198082568184
+      },
+      {
+       "source_id": 2083119719080100352,
+       "phot_g_mean_mag": 20.315468,
+       "sep_arcsec": 8.812730530706483,
+       "chi2": 5253.063010688973,
+       "dchi2_vs_target": 238.58018276213988,
+       "dchi2_vs_nodip": 1724.2304901625375
+      },
+      {
+       "source_id": 2083119714782198016,
+       "phot_g_mean_mag": 18.574648,
+       "sep_arcsec": 11.020019117189799,
+       "chi2": 5329.72061700562,
+       "dchi2_vs_target": 315.2377890787866,
+       "dchi2_vs_nodip": 1647.5728838458908
+      },
+      {
+       "source_id": 2083119719080113536,
+       "phot_g_mean_mag": 19.30771,
+       "sep_arcsec": 12.805279864694748,
+       "chi2": 5372.249044485856,
+       "dchi2_vs_target": 357.7662165590227,
+       "dchi2_vs_nodip": 1605.0444563656547
+      },
+      {
+       "source_id": 2083119719080839424,
+       "phot_g_mean_mag": 20.989218,
+       "sep_arcsec": 10.660264972723214,
+       "chi2": 5558.241535750125,
+       "dchi2_vs_target": 543.7587078232918,
+       "dchi2_vs_nodip": 1419.0519651013856
+      },
+      {
+       "source_id": 2083119714780680320,
+       "phot_g_mean_mag": 18.5356,
+       "sep_arcsec": 15.786190553634544,
+       "chi2": 5918.275971257192,
+       "dchi2_vs_target": 903.7931433303593,
+       "dchi2_vs_nodip": 1059.0175295943181
+      }
+     ],
+     "inside_limit": [
+      {
+       "source_id": 2083119753447963520,
+       "G": 12.824049,
+       "sep": 51.49194064166253,
+       "dchi2_vs_target": 1760.7112589879298,
+       "excluded": true
+      }
+     ]
+    }
+   },
+   {
+    "test": "pixel.centroid",
+    "outcome": "info",
+    "value": 2.9738094449530683,
+    "cut": "arcsec",
+    "reason": "median offset over 1 sectors; median single-sector error 1.9\"",
+    "extra": {}
+   },
+   {
+    "test": "pixel.faint_neighbour",
+    "outcome": "info",
+    "value": 0,
+    "cut": "0",
+    "reason": "1 catalogued stars within dmag 5.4; 0 not excluded by the pixels",
+    "extra": {
+     "not_excluded": []
+    }
+   }
+  ],
+  "details": {
+   "star": {
+    "dist_pc": 140.35968328722828,
+    "method": "Gaia G + Andrae2018 BC(Teff), TIC Teff +-100 K, TIC mass +-10%",
+    "R": 0.9692900513535024,
+    "R_e": 0.03849336249383778,
+    "M": 0.9903569401261554,
+    "M_e": 0.09949202804103696,
+    "rho": 1.082441041554404,
+    "rho_e": 0.16896997176428324,
+    "extinction_ignored": false
+   },
+   "pixels": {
+    "best_host": 2083119714778755840,
+    "target": 2083119714778755840,
+    "sectors_used": 1,
+    "sectors_bad_registration": 0,
+    "shifts_pix": [
+     0.07
+    ],
+    "target_dchi2_vs_nodip": 1962.8106729246774,
+    "control_best": 2083119714778755840,
+    "dmag_max": 5.419386563849736,
+    "ranking": [
+     {
+      "source_id": 2083119714778755840,
+      "phot_g_mean_mag": 10.628263,
+      "sep_arcsec": 1.0582214581394083,
+      "chi2": 5014.482827926833,
+      "dchi2_vs_target": 0.0,
+      "dchi2_vs_nodip": 1962.8106729246774
+     },
+     {
+      "source_id": 2083119719088269568,
+      "phot_g_mean_mag": 19.368904,
+      "sep_arcsec": 4.262642618661643,
+      "chi2": 5190.792809094002,
+      "dchi2_vs_target": 176.3099811671691,
+      "dchi2_vs_nodip": 1786.5006917575083
+     },
+     {
+      "source_id": 2083119719080104704,
+      "phot_g_mean_mag": 18.657742,
+      "sep_arcsec": 9.764890380908888,
+      "chi2": 5211.095418283327,
+      "dchi2_vs_target": 196.61259035649346,
+      "dchi2_vs_nodip": 1766.198082568184
+     },
+     {
+      "source_id": 2083119719080100352,
+      "phot_g_mean_mag": 20.315468,
+      "sep_arcsec": 8.812730530706483,
+      "chi2": 5253.063010688973,
+      "dchi2_vs_target": 238.58018276213988,
+      "dchi2_vs_nodip": 1724.2304901625375
+     },
+     {
+      "source_id": 2083119714782198016,
+      "phot_g_mean_mag": 18.574648,
+      "sep_arcsec": 11.020019117189799,
+      "chi2": 5329.72061700562,
+      "dchi2_vs_target": 315.2377890787866,
+      "dchi2_vs_nodip": 1647.5728838458908
+     },
+     {
+      "source_id": 2083119719080113536,
+      "phot_g_mean_mag": 19.30771,
+      "sep_arcsec": 12.805279864694748,
+      "chi2": 5372.249044485856,
+      "dchi2_vs_target": 357.7662165590227,
+      "dchi2_vs_nodip": 1605.0444563656547
+     },
+     {
+      "source_id": 2083119719080839424,
+      "phot_g_mean_mag": 20.989218,
+      "sep_arcsec": 10.660264972723214,
+      "chi2": 5558.241535750125,
+      "dchi2_vs_target": 543.7587078232918,
+      "dchi2_vs_nodip": 1419.0519651013856
+     },
+     {
+      "source_id": 2083119714780680320,
+      "phot_g_mean_mag": 18.5356,
+      "sep_arcsec": 15.786190553634544,
+      "chi2": 5918.275971257192,
+      "dchi2_vs_target": 903.7931433303593,
+      "dchi2_vs_nodip": 1059.0175295943181
+     }
+    ],
+    "inside_limit": [
+     {
+      "source_id": 2083119753447963520,
+      "G": 12.824049,
+      "sep": 51.49194064166253,
+      "dchi2_vs_target": 1760.7112589879298,
+      "excluded": true
+     }
+    ]
+   },
+   "seconds": {
+    "pixels": 26.0
+   }
+  },
+  "overall": [
+   "pass",
+   "survives every deep test"
+  ]
+ }
+]

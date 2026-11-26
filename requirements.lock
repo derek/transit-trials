@@ -1367,3 +1367,9 @@ wotan==2.1.1 \
     --hash=sha256:7a8204bcc09173f7e2946a4a441b6dd3037c556d172e98928db3743021dcc67e \
     --hash=sha256:be071b00fad529fe0993b115795b9a22c9f0103d2070aef5412799827d2ce9b0
     # via -r requirements.in
+
+# The following packages are considered to be unsafe in a requirements file:
+setuptools==84.2.1 \
+    --hash=sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
+    # via -r requirements.in

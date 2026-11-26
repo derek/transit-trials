@@ -25,8 +25,14 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      LCCACHE_ROOT: ${{ runner.temp }}/lccache   # empty cache: tests must not need the archives
+      LCCACHE_DIR: /nonexistent                  # use the lccache/verdicts snapshots in tools/
+      MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # tools/frozen.py compares calibration/REGISTRY.csv with origin/main (append-only)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'

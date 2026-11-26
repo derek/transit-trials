@@ -1,0 +1,34 @@
+{
+ "38699429": {
+  "expected": "survives",
+  "got": "unmeasured",
+  "reason": "not measured: shape.radius_ratio",
+  "ok": true,
+  "other_signals_passing": [],
+  "seconds": 1159
+ },
+ "278139343": {
+  "expected": "fail",
+  "got": "fail",
+  "reason": "fit rho 1.36, star rho 5.52 (solar), b 0.48; dip is on Gaia DR3 5208246569137992192 (G=19.0, 23.3\" away), not the target; FA=True FP=False",
+  "ok": true,
+  "other_signals_passing": [],
+  "seconds": 2839
+ },
+ "353875121": {
+  "expected": "fail",
+  "got": "fail",
+  "reason": "fit rho 0.31, star rho 10.29 (solar), b 1.29; dip is on Gaia DR3 2152640018233483392 (G=17.2, 25.5\" away), not the target; FA=True FP=False",
+  "ok": true,
+  "other_signals_passing": [],
+  "seconds": 794
+ },
+ "193980106": {
+  "expected": "pass",
+  "got": "pass",
+  "reason": "survives every deep test",
+  "ok": true,
+  "other_signals_passing": [],
+  "seconds": 31
+ }
+}

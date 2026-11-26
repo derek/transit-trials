@@ -1,0 +1,160 @@
+"""Turn a candidate's results into a plain-language case folder: cases/TIC<id>/ (or any folder).
+
+    report.write_case(folder, tic, summary, checks, fetched, lc_fold=(phase_h, flux), model=MODEL_ID)
+
+Writes REPORT.md (what was found, every test in a table with what it means, whether a background
+eclipsing binary would also pass it, and the list dates used for the novelty claim), results.json
+(every number, machine-readable: the source for every figure in REPORT.md) and fold.png.
+Never calls a candidate a planet.
+"""
+import json, os
+
+from .outcome import PASS, FAIL, UNMEASURED, INFO, jsonable
+
+PLAIN = {
+    'search.sde': ('Search strength', 'How far the dip stands above the noise of the search itself', 'yes'),
+    'search.ses': ('Single-dip strength', 'How far the dip stands above the noise in that sector', 'yes'),
+    'novelty.known_object': ('Not already known', 'Not a TOI/CTOI at this period or any ratio up to 10', 'yes'),
+    'novelty.spoc_tce': ('Not a NASA detection', 'No SPOC TCE at this period (any ratio up to 10) or dip time', 'yes'),
+    'vet.depth_positive': ('Is a dip', 'The folded signal goes down, not up', 'yes'),
+    'vet.snr': ('Signal-to-noise', 'Total transit signal over the noise', 'yes'),
+    'vet.odd_even': ('Odd = even', 'Alternate dips have the same depth (unequal = eclipsing pair at twice the period)', 'often'),
+    'vet.secondary': ('No secondary eclipse', 'Nothing dims at half-phase', 'often'),
+    'vet.oot_chi2': ('Flat outside the dips', 'No other structure in the folded light curve', 'yes'),
+    'vet.rotation_alias': ('Not the star spinning', 'Period is not the star\'s rotation, 2x or 1/2x', 'yes'),
+    'vet.single_event': ('Not one glitch', 'No single dip gives > 30% of the signal', 'yes'),
+    'vet.consistency': ('Dips look alike', 'Median / mean single-dip depth', 'yes'),
+    'vet.season_snr': ('Seen every season', 'Each observing season detects it on its own', 'yes'),
+    'vet.transit_count': ('Enough dips', 'At least 3 transits observed', 'yes'),
+    'vet.size': ('Planet-sized', 'Size from depth and star size (assuming no dilution)', 'yes'),
+    'vet.duration': ('Duration fits the star', 'Dip length vs what this star and period predict', 'often'),
+    'pixel.host': ('Dip is on this star', 'Difference images: which Gaia star dims', 'no: this is the test that catches it'),
+    'pixel.centroid': ('Image offset', 'Shift of the dimming spot from the target (arcsec)', 'n/a'),
+    'pixel.faint_neighbour': ('Faint neighbours', 'Stars bright enough to cause the dip that the pixels do not exclude', 'n/a'),
+    'stellar.density_match': ('Shape fits the star', 'Star density from the transit shape vs the measured star', 'often not'),
+    'shape.radius_ratio': ('Not a big diluted object', 'Larger objects at any dilution and grazing angle fit worse', 'often not'),
+    'vet.leo': ('LEO-Vetter', 'Independent automatic vetter, second opinion', 'often'),
+    'fpp.triceratops': ('False-alarm odds (TRICERATOPS)', 'Probability it is not a planet on the target; < 1.5% validates', 'partly'),
+}
+MARK = {PASS: 'pass', FAIL: '**FAIL**', UNMEASURED: 'not measured', INFO: 'info'}
+
+
+def _fmt(v):
+    if isinstance(v, float):
+        return f'{v:.4g}'
+    return '' if v is None else str(v)
+
+
+def _table(checks):
+    rows = ['| Test | What it checks | Result | Value | Cutoff | Would a background eclipsing binary pass it too? |',
+            '| --- | --- | --- | --- | --- | --- |']
+    for c in checks:
+        test = c['extra'].get('test', c['test']) if isinstance(c.get('extra'), dict) else c['test']
+        name, what, beb = PLAIN.get(test, (test, '', ''))
+        rows.append(f"| {name} | {what} | {MARK.get(c['outcome'], c['outcome'])} | {_fmt(c['value'])} | {c['cut']} | {beb} |"
+                    + (f"\n|  | ↳ {c['reason']} |  |  |  |  |" if c.get('reason') else ''))
+    return '\n'.join(rows)
+
+
+def write_case(folder, tic, summary, checks, fetched, lc_fold=None, model='', extra=None, site=None):
+    """site=dict(kind='periodic'|'single', run_id=..., date=..., overall=pipeline.overall()[0]) also writes
+    case.yaml for the website (required for every folder under cases/)."""
+    os.makedirs(folder, exist_ok=True)
+    ch = [c.as_dict() if hasattr(c, 'as_dict') else c for c in checks]
+    res = dict(tic=int(tic), summary=summary, checks=ch, lists_fetched_utc=fetched, model=model, **(extra or {}))
+    with open(os.path.join(folder, 'results.json'), 'w') as fh:
+        json.dump(jsonable(res), fh, indent=1)
+    fails = [c for c in ch if c['outcome'] == FAIL]
+    unm = [c for c in ch if c['outcome'] == UNMEASURED]
+    if fails:
+        status = 'Ruled out as a planet candidate: ' + '; '.join(c['reason'] or c['test'] for c in fails[:3])
+    elif unm:
+        status = 'Still a candidate, but not every test could be run (see "not measured" rows). It cannot be called a strong candidate yet.'
+    else:
+        status = 'Survives every test so far. It is a planet *candidate*, not a planet: that needs follow-up observations and a refereed paper.'
+    fig = ''
+    if lc_fold is not None:
+        try:
+            import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+            x, y = lc_fold
+            fig_, ax = plt.subplots(figsize=(7, 3.5))
+            ax.plot(x, y, '.', ms=1.5, color='0.4', alpha=0.5)
+            ax.set_xlabel('hours from mid-dip'); ax.set_ylabel('relative brightness'); ax.set_title(f'TIC {tic}')
+            fig_.tight_layout(); fig_.savefig(os.path.join(folder, 'fold.png'), dpi=120); plt.close(fig_)
+            fig = '\n![folded light curve](fold.png)\n'
+        except Exception:
+            fig = ''
+    s = summary
+    lines = [f"# TIC {tic}: {s.get('title', 'transit candidate check')}", '',
+             f"**Status:** {status}", '',
+             '## What was found', '', s.get('plain', ''), '',
+             '| Number | Value | Source |', '| --- | --- | --- |']
+    for k, v, src in s.get('numbers', []):
+        lines.append(f'| {k} | {_fmt(v)} | {src} |')
+    lines += ['', fig, '## Every test', '',
+              'Tests run cheapest first. "Not measured" means the data or an archive was missing; it never counts as a pass.', '',
+              _table(ch), '',
+              '## Novelty check', '',
+              'Compared against these lists (date each copy was fetched): ' +
+              ', '.join(f'{k.upper()} {v}' for k, v in (fetched or {}).items()) + '.', '',
+              '## How this was made', '',
+              f"Generated by the shared toolkit (`tools/transit`, {s.get('code_version', '')}). AI model: {model}. "
+              'Every number above is in `results.json`, recomputed from the raw output of that run.', '']
+    with open(os.path.join(folder, 'REPORT.md'), 'w') as fh:
+        fh.write('\n'.join(lines))
+    if site:
+        write_case_yaml(folder, tic, site['kind'], checks, summary, site['run_id'], site['date'], site['overall'])
+    return os.path.join(folder, 'REPORT.md')
+
+
+# ---- website files (site/README.md): case.yaml for a case folder, an entry for site/content/runs.yaml ----
+SITE_TEST = {   # toolkit / verdicts test name -> key in site/content/tests.yaml
+    'novelty.known_object': 'known', 'novelty.spoc_tce': 'known', 'G0b_known': 'known', 'G0b_tce': 'known', 'K0': 'known',
+    'pixel.host': 'pixels', 'pixel.faint_neighbour': 'faint_neighbour', 'stellar.density_match': 'density',
+    'vet.odd_even': 'odd_even', 'G1_oe': 'odd_even', 'vet.secondary': 'secondary', 'G1_sec': 'secondary',
+    'shape.radius_ratio': 'shape', 'vet.season_snr': 'seasons', 'G1_seasons': 'seasons',
+    'vet.rotation_alias': 'rotation', 'G1_rot': 'rotation', 'fpp.triceratops': 'fpp', 'vet.leo': 'second_vetter',
+    'A1': 'asteroid', 'single.asteroid': 'asteroid'}
+SITE_KIND = {'periodic': 'planet-candidate', 'single': 'single-transit'}
+
+
+def case_yaml(tic, kind, checks, summary, run_id, date, overall, facts_source='results.json'):
+    """The dict for cases/TIC<n>/case.yaml. `overall` is pipeline.overall()'s outcome (kill tests only):
+    fail -> convicted (kind impostor), unmeasured -> lead, pass -> survives. Never a 'b' name. Only tests the site knows are listed; the
+    full list stays in REPORT.md / results.json."""
+    ch = [c.as_dict() if hasattr(c, 'as_dict') else c for c in checks]
+    verdict = {FAIL: 'convicted', UNMEASURED: 'lead', PASS: 'survives'}[overall]
+    tests, seen = [], set()
+    for c in ch:
+        key = SITE_TEST.get(c['test'])
+        if key is None or (key, c['outcome']) in seen:
+            continue
+        seen.add((key, c['outcome']))
+        o = c['outcome'] if c['outcome'] in (PASS, FAIL, UNMEASURED, 'info') else 'info'
+        tests.append(dict(test=key, outcome=o, result=(c.get('reason') or c['test'])[:300]))
+    status = {'convicted': 'Ruled out.', 'lead': 'Lead. Not every test could be run; not confirmed, not submitted anywhere.',
+              'survives': 'Candidate. Not confirmed, not submitted anywhere.'}[verdict]
+    return dict(schema=1, id=f'TIC {int(tic)}', name=f'TIC {int(tic)}' + ('.01' if kind == 'periodic' and verdict != 'convicted' else ''),
+                kind='impostor' if verdict == 'convicted' else SITE_KIND.get(kind, 'planet-candidate'),
+                verdict=verdict, found=dict(date=str(date), run=run_id),
+                headline=summary.get('title', 'Transit signal checked by the shared toolkit.'),
+                summary=summary.get('plain', ''), status_line=status,
+                facts=[dict(label=k, value=_fmt(v), source=src or facts_source) for k, v, src in summary.get('numbers', [])],
+                tests=tests, links=[dict(label='Full report', href='REPORT.md')])
+
+
+def write_case_yaml(folder, *a, **k):
+    import yaml
+    d = case_yaml(*a, **k)
+    with open(os.path.join(folder, 'case.yaml'), 'w') as fh:
+        yaml.safe_dump(d, fh, sort_keys=False, allow_unicode=True, width=110)
+    return d
+
+
+def run_entry(run_id, name, date, kind, sample, result, funnel, completeness, source, cases=()):
+    """One item for site/content/runs.yaml (append it to that list in the same PR as the search folder)."""
+    e = dict(id=run_id, name=name, date=str(date), kind=kind, sample=sample, result=result,
+             funnel=[dict(label=l, n=int(n)) for l, n in funnel], completeness=completeness, source=source)
+    if cases:
+        e['cases'] = [f'TIC{int(c)}' for c in cases]
+    return e

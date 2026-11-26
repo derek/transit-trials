@@ -1,0 +1,489 @@
+{
+ "tic": 353875121,
+ "summary": {
+  "title": "signal every 32.3060 days",
+  "code_version": "transit@d3e1ea3+dirty",
+  "plain": "The search found a dip of about 4279 ppm every 32.3060 days (27 dips seen). Overall: fail (fit rho 0.31, star rho 10.29 (solar), b 1.29; dip is on Gaia DR3 2152640018233483392 (G=17.2, 25.5\" away), not the target; FA=True FP=False).",
+  "numbers": [
+   [
+    "Period (days)",
+    32.30598742716339,
+    "results.json: vet.P"
+   ],
+   [
+    "Depth (ppm)",
+    4279.120960595573,
+    "results.json: vet.depth"
+   ],
+   [
+    "Search SDE",
+    15.028053747860955,
+    "results.json: peak.sde"
+   ]
+  ]
+ },
+ "checks": [
+  {
+   "test": "search.sde",
+   "outcome": "pass",
+   "value": 15.028053747860955,
+   "cut": "> 12.0",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "novelty.known_object",
+   "outcome": "pass",
+   "value": 32.30598742716339,
+   "cut": "no period match",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "novelty.spoc_tce",
+   "outcome": "fail",
+   "value": 32.30598742716339,
+   "cut": "no period match",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.depth_positive",
+   "outcome": "pass",
+   "value": 0.004279120960595573,
+   "cut": "> 0",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.snr",
+   "outcome": "pass",
+   "value": 14.644419622911737,
+   "cut": "> 7",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.odd_even",
+   "outcome": "pass",
+   "value": 0.8872817778106439,
+   "cut": "< 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.secondary",
+   "outcome": "pass",
+   "value": 2.536883574045814,
+   "cut": "< 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.oot_chi2",
+   "outcome": "pass",
+   "value": 1.6219555548928213,
+   "cut": "< 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.rotation_alias",
+   "outcome": "pass",
+   "value": 2.74551425446998,
+   "cut": "not P,2P,P/2 with power>0.05",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.single_event",
+   "outcome": "pass",
+   "value": 0.15598610626772008,
+   "cut": "< 0.3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.consistency",
+   "outcome": "pass",
+   "value": 1.025745010508915,
+   "cut": "> 0.5",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.season_snr",
+   "outcome": "pass",
+   "value": 2.35,
+   "cut": "each > 2",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.transit_count",
+   "outcome": "pass",
+   "value": 27.0,
+   "cut": ">= 3",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.size",
+   "outcome": "pass",
+   "value": 2.1354944959356295,
+   "cut": "< 8",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "vet.duration",
+   "outcome": "pass",
+   "value": 0.8923466718776037,
+   "cut": "between [0.25, 2.0]",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "stellar.density_match",
+   "outcome": "fail",
+   "value": 10.765898716176677,
+   "cut": "< 3 sigma; b < 0.9",
+   "reason": "fit rho 0.31, star rho 10.29 (solar), b 1.29",
+   "extra": {
+    "b": 1.2864901773361233
+   }
+  },
+  {
+   "test": "shape.radius_ratio",
+   "outcome": "unmeasured",
+   "value": -0.12176768221638667,
+   "cut": "min dchi2(k>=0.3) > 9; V-flat dchi2 > 0",
+   "reason": "light curve too noisy to rule out a large body (large-k dchi2 -0.1, V-minus-flat 1.5)",
+   "extra": {
+    "dchi2_large_k": {
+     "0.3": -0.04785924040493228,
+     "0.4": -0.10876600020856131,
+     "0.5": -0.12176768221638667,
+     "0.6": -0.05045257453616614,
+     "0.8": -0.049986541233920434
+    },
+    "min_dchi2_large_k": -0.12176768221638667,
+    "V_minus_flat_dchi2": 1.4963091456747861,
+    "flat_fraction": 0.21410621271550856
+   }
+  },
+  {
+   "test": "pixel.host",
+   "outcome": "fail",
+   "value": 521.3237674858765,
+   "cut": "target best host; others dchi2 > 9; control on target",
+   "reason": "dip is on Gaia DR3 2152640018233483392 (G=17.2, 25.5\" away), not the target",
+   "extra": {
+    "best_host": 2152640018233483392,
+    "target": 2152640052593221888,
+    "sectors_used": 30,
+    "sectors_bad_registration": 2,
+    "shifts_pix": [
+     0.04,
+     0.07,
+     0.05,
+     0.04,
+     0.09,
+     0.01,
+     0.03,
+     0.07,
+     0.05,
+     0.11,
+     0.11,
+     0.05,
+     0.1,
+     0.02,
+     0.07,
+     0.01,
+     0.14,
+     0.09,
+     0.03,
+     0.05,
+     0.03,
+     0.02,
+     0.03,
+     0.02,
+     0.02,
+     0.09,
+     0.79,
+     0.01,
+     0.04,
+     0.05,
+     0.04
+    ],
+    "target_dchi2_vs_nodip": 983.4538096306669,
+    "control_best": 2152640052593221888,
+    "dmag_max": 5.921613592170226,
+    "ranking": [
+     {
+      "source_id": 2152640018233483392,
+      "phot_g_mean_mag": 17.180311,
+      "sep_arcsec": 25.475415337059907,
+      "chi2": 4601.3044119304805,
+      "dchi2_vs_target": -521.3237674858765,
+      "dchi2_vs_nodip": 1504.7775771165434
+     },
+     {
+      "source_id": 2152640052593221888,
+      "phot_g_mean_mag": 15.132274,
+      "sep_arcsec": 2.286956644119087,
+      "chi2": 5122.628179416357,
+      "dchi2_vs_target": 0.0,
+      "dchi2_vs_nodip": 983.4538096306669
+     },
+     {
+      "source_id": 2152640048296937472,
+      "phot_g_mean_mag": 18.16059,
+      "sep_arcsec": 22.057527413426733,
+      "chi2": 5148.3239902141,
+      "dchi2_vs_target": 25.695810797743434,
+      "dchi2_vs_nodip": 957.7579988329235
+     },
+     {
+      "source_id": 2152640117016393984,
+      "phot_g_mean_mag": 18.522089,
+      "sep_arcsec": 54.403922094274606,
+      "chi2": 5167.11891378416,
+      "dchi2_vs_target": 44.49073436780327,
+      "dchi2_vs_nodip": 938.9630752628636
+     },
+     {
+      "source_id": 2152640117016403072,
+      "phot_g_mean_mag": 19.026217,
+      "sep_arcsec": 53.75501321003099,
+      "chi2": 5178.229929684272,
+      "dchi2_vs_target": 55.60175026791512,
+      "dchi2_vs_nodip": 927.8520593627518
+     },
+     {
+      "source_id": 2152640048296943488,
+      "phot_g_mean_mag": 19.754139,
+      "sep_arcsec": 43.745492128212575,
+      "chi2": 5186.297994912155,
+      "dchi2_vs_target": 63.6698154957985,
+      "dchi2_vs_nodip": 919.7839941348684
+     },
+     {
+      "source_id": 2152645859389010048,
+      "phot_g_mean_mag": 17.316277,
+      "sep_arcsec": 58.62104230022145,
+      "chi2": 5187.314914383128,
+      "dchi2_vs_target": 64.68673496677093,
+      "dchi2_vs_nodip": 918.767074663896
+     },
+     {
+      "source_id": 2152640258751653248,
+      "phot_g_mean_mag": 20.157366,
+      "sep_arcsec": 47.4986648877285,
+      "chi2": 5188.082183858386,
+      "dchi2_vs_target": 65.45400444202915,
+      "dchi2_vs_nodip": 917.9998051886378
+     }
+    ],
+    "inside_limit": [
+     {
+      "source_id": 2152640018233483392,
+      "G": 17.180311,
+      "sep": 25.475415337059907,
+      "dchi2_vs_target": -521.3237674858765,
+      "excluded": false
+     },
+     {
+      "source_id": 2152640048296937472,
+      "G": 18.16059,
+      "sep": 22.057527413426733,
+      "dchi2_vs_target": 25.695810797743434,
+      "excluded": true
+     },
+     {
+      "source_id": 2152640117016393984,
+      "G": 18.522089,
+      "sep": 54.403922094274606,
+      "dchi2_vs_target": 44.49073436780327,
+      "excluded": true
+     },
+     {
+      "source_id": 2152640117016403072,
+      "G": 19.026217,
+      "sep": 53.75501321003099,
+      "dchi2_vs_target": 55.60175026791512,
+      "excluded": true
+     },
+     {
+      "source_id": 2152640048296943488,
+      "G": 19.754139,
+      "sep": 43.745492128212575,
+      "dchi2_vs_target": 63.6698154957985,
+      "excluded": true
+     },
+     {
+      "source_id": 2152645859389010048,
+      "G": 17.316277,
+      "sep": 58.62104230022145,
+      "dchi2_vs_target": 64.68673496677093,
+      "excluded": true
+     },
+     {
+      "source_id": 2152640258751653248,
+      "G": 20.157366,
+      "sep": 47.4986648877285,
+      "dchi2_vs_target": 65.45400444202915,
+      "excluded": true
+     },
+     {
+      "source_id": 2152640254455836416,
+      "G": 20.483662,
+      "sep": 55.64808857550456,
+      "dchi2_vs_target": 65.46218005590617,
+      "excluded": true
+     }
+    ]
+   }
+  },
+  {
+   "test": "pixel.centroid",
+   "outcome": "info",
+   "value": 31.850390935493362,
+   "cut": "arcsec",
+   "reason": "median offset over 31 sectors; median single-sector error 16.6\"",
+   "extra": {}
+  },
+  {
+   "test": "pixel.faint_neighbour",
+   "outcome": "info",
+   "value": 1,
+   "cut": "0",
+   "reason": "8 catalogued stars within dmag 5.9; 1 not excluded by the pixels",
+   "extra": {
+    "not_excluded": [
+     {
+      "source_id": 2152640018233483392,
+      "G": 17.180311,
+      "sep": 25.475415337059907,
+      "dchi2_vs_target": -521.3237674858765,
+      "excluded": false
+     }
+    ]
+   }
+  },
+  {
+   "test": "vet.leo",
+   "outcome": "fail",
+   "value": 12.776972719046292,
+   "cut": "no FA/FP flag",
+   "reason": "FA=True FP=False",
+   "extra": {
+    "metrics": {
+     "MES": 12.776972719046292,
+     "N_transit": 27.0,
+     "SHP": 0.2180182350148995,
+     "DMM": 0.9749589194489827,
+     "CHI": 13.34702632864842,
+     "sig_pri": 12.891062757093342,
+     "sig_sec": 5.648054846095238,
+     "Rp": 4.108481205214358
+    },
+    "FA": true,
+    "FP": false
+   }
+  },
+  {
+   "test": "fpp.triceratops",
+   "outcome": "fail",
+   "value": 0.4570991908928439,
+   "cut": "FPP < 0.015 validates (failing does not rule out)",
+   "reason": "NFPP 0.43",
+   "extra": {
+    "NFPP": 0.43175747216324434,
+    "top": [
+     [
+      353875121,
+      "TP",
+      0.45285938868666137
+     ],
+     [
+      1551413988,
+      "NEB",
+      0.21419175015326256
+     ],
+     [
+      353875117,
+      "NEB",
+      0.16299988411564753
+     ],
+     [
+      353875121,
+      "PTP",
+      0.09004142042049472
+     ],
+     [
+      1551413988,
+      "NEBx2P",
+      0.029336884527114186
+     ]
+    ]
+   }
+  }
+ ],
+ "lists_fetched_utc": {
+  "toi": "2026-11-26T02:34:21.369247+00:00",
+  "ctoi": "2026-11-26T02:34:22.482405+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z"
+ },
+ "model": "exact model id recorded in the shared verdicts table for this run",
+ "vet": {
+  "P": 32.30598742716339,
+  "t0": 1688.9140345500593,
+  "dur_h": 2.3765159168431857,
+  "depth_ppm": 4287.881467681003,
+  "snr": 14.644419622911737,
+  "sd": 0.004206082851579442,
+  "sde": 15.028053747860955,
+  "search_mode": "semi",
+  "search_iter": 0,
+  "depth": 0.004279120960595573,
+  "depth_e": 0.00029234296709086584,
+  "odd": 0.003947075976366898,
+  "odd_e": 0.00039743747210759287,
+  "even": 0.004670584520949594,
+  "even_e": 0.00043153499527971023,
+  "sec05": 0.0007398551346267102,
+  "sec05_e": 0.000291639372888836,
+  "ntr": 27,
+  "max_ev_frac": 0.15598610626772008,
+  "depth_med_over_mean": 1.025745010508915,
+  "oe_sig_scatter": 0.8872817778106439,
+  "season_snr": [
+   10.12,
+   2.35,
+   6.67,
+   9.06
+  ],
+  "oot_chi2": 1.6219555548928213,
+  "red_beta": 1.0292155767372664,
+  "oot_chi2_red": 1.5311800025894042,
+  "rotP": 2.74551425446998,
+  "rotPow": 0.004334063659686602
+ },
+ "peak": {
+  "P": 32.30394584861022,
+  "t0": 1688.9250058154885,
+  "dur": 0.14145928076447534,
+  "depth": 0.005454766907587451,
+  "sde": 15.028053747860955,
+  "power": 269.2375209174794,
+  "mode": "semi",
+  "dP": 0.005321782758485938,
+  "iter": 0,
+  "masked": []
+ },
+ "overall": [
+  "fail",
+  "fit rho 0.31, star rho 10.29 (solar), b 1.29; dip is on Gaia DR3 2152640018233483392 (G=17.2, 25.5\" away), not the target; FA=True FP=False"
+ ]
+}
