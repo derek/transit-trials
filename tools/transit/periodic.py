@@ -56,8 +56,16 @@ def binlc(t, f, b):
     return np.bincount(inv, t) / c, np.bincount(inv, f) / c, c
 
 
-def detrend(t, f, win, cad):
-    """Two-pass running median per data segment; pass 2 ignores points > 3 sigma from pass 1."""
+def detrend(t, f, win, cad, mask=None):
+    """Two-pass running median per data segment; pass 2 ignores points > 3 sigma from pass 1.
+    mask (bool, True = in a known transit): those points are bridged by straight lines between their
+    neighbours before both passes, so a deep transit can't pull the baseline down around itself."""
+    if mask is not None and mask.any() and (~mask).sum() > 10:
+        f_in = f
+        f = f.copy()
+        f[mask] = np.interp(t[mask], t[~mask], f[~mask])
+    else:
+        f_in = None
     out = np.full_like(f, np.nan)
     br = np.where(np.diff(t) > 0.3)[0]
     n = int(win / cad) | 1
@@ -68,7 +76,7 @@ def detrend(t, f, win, cad):
         r = f[seg] - m1
         s = 1.4826 * np.median(np.abs(r))
         x = f[seg].copy(); bad = np.abs(r) > 3 * s; x[bad] = m1[bad]
-        out[seg] = f[seg] / median_filter(x, size=n, mode='nearest')
+        out[seg] = (f if f_in is None else f_in)[seg] / median_filter(x, size=n, mode='nearest')
     return out
 
 
@@ -122,7 +130,7 @@ def remove_rotation(t, f, chunk=7.0):
     return out, dict(P=float(np.median(done)), chunks=len(done), skipped_narrow_dips=skipped)
 
 
-def prep(L, invert=False, bin_min=15.0, win=None, star=None, derotate=True):
+def prep(L, invert=False, bin_min=15.0, win=None, star=None, derotate=True, mask=None):
     """Good cadences -> 15-min bins -> detrended -> clipped (flares up, wild points down).
     For the null, the flux is flipped FIRST, so clipping treats both runs the same way."""
     g = _data.good(L)
@@ -138,7 +146,11 @@ def prep(L, invert=False, bin_min=15.0, win=None, star=None, derotate=True):
     rot = None
     if derotate:
         fb, rot = remove_rotation(tb, fb)
-    fl = detrend(tb, fb, win, b)
+    mk = None
+    if mask is not None:                                  # (P, t0, dur): keep this transit out of the baseline
+        mP, mt0, md = mask
+        mk = np.abs((((tb - mt0) / mP + 0.5) % 1 - 0.5) * mP) < 0.75 * md
+    fl = detrend(tb, fb, win, b, mask=mk)
     ok = np.isfinite(fl)
     tb, fl = tb[ok], fl[ok]
     if len(tb) < 100:

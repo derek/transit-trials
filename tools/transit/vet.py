@@ -138,6 +138,16 @@ def measure(L, star, peak, prepped=None, invert=False):
     P, t0, D, d, snr = refine(t, f, sd, peak['P'], max(peak['dur'], 0.02), peak.get('dP'))
     o = dict(P=P, t0=t0, dur_h=D * 24, depth_ppm=d * 1e6, snr=snr, sd=sd, sde=peak.get('sde'),
              search_mode=peak.get('mode'), search_iter=peak.get('iter'))
-    o.update(stats(t, f, sd, P, t0, D))
+    # measure on a light curve detrended with this signal's transits bridged over: a deep transit otherwise
+    # drags the running-median baseline down around itself, which shrank depths and made the out-of-transit
+    # flatness gate (G1_oot) reject most strong short-period planets on long-baseline stars (43 of 49 fakes)
+    try:
+        t2, f2, _, _ = periodic.prep(L, invert=invert, star=star, mask=(P, t0, D))
+        for Pm, t0m, dm in peak.get('masked', []):
+            keep = periodic.mask_transits(t2, Pm, t0m, dm)
+            t2, f2 = t2[keep], f2[keep]
+    except _data.Unavailable:
+        t2, f2 = t, f
+    o.update(stats(t2, f2, sd, P, t0, D))
     o['rotP'], o['rotPow'] = rotation(L)
     return o
