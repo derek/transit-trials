@@ -43,6 +43,10 @@ tests:
   - {test: companion, outcome: pass, result: "Gaia's speed scatter (3.4 km/s) excludes a companion over 63 Jupiter masses on the target. A companion star of 0.3 solar masses or less hosting the dip makes the shape worse by Δχ² 25 or more; a bigger one still gives a body under 7 Earth radii."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. Fake odd/even, secondary and oversized signals were flagged; a fake V-shaped one this shallow was not."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.058-0.066 over three runs. Validation needs under 0.015, and the pixel test it leans on is unmeasured here."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 3.4 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 1.61 days, not the 11.244-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 4.7, 7.8; each must be above 2). (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "The egg-shape test can't help at this period (11 days is too long for measurable stretching)."
   - "No sectors newer than the discovery search yet, so no held-out test."

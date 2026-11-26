@@ -35,6 +35,10 @@ tests:
   - {test: odd_even, outcome: pass, result: "Odd and even dips match within 1.1σ (7,408 vs 7,993 ppm)."}
   - {test: secondary, outcome: pass, result: "No second eclipse at phase 0.5 (−41 ± 276 ppm). A grazing eclipse of an eccentric orbit need not show one."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. It cannot see the Gaia orbit, which is why we check Gaia first."}
+  - {test: gaia_rv_scatter, outcome: fail, result: "Gaia's measured speed scatters by 17.2 km/s; the cutoff is 8.4 km/s, so the star is being swung by another star, not a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "The ESA Gaia archive was offline; Gaia DR3 was read from the ARI Heidelberg mirror."
 lesson: "Check Gaia's published orbits first: one query ruled out a candidate that passed every light-curve test, including an independent vetting tool."

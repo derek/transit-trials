@@ -43,6 +43,10 @@ tests:
   - {test: companion, outcome: pass, result: "Gaia's speed scatter (2.2 km/s) excludes a companion over 43 Jupiter masses on the target. A companion star of 0.5 solar masses or less hosting the dip makes the shape fit worse by Δχ² 21 or more; a bigger one still gives a body under 3 Earth radii."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on either pipeline. The held-out sectors alone are flagged as too few transits to judge (11 transits, signal-to-noise 9)."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.070-0.085 over three runs (nearby-star part about 0.01). Validation needs under 0.015."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 2.2 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 9.49 days, not the 13.174-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 3 observing seasons (signal-to-noise 7.5, 7.1, 7.4; each must be above 2). (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "The pixel test can't fully separate the target from a G 15.9 star 60 arcseconds away; a ground-based light curve would."
   - "Small dip, faint signal per transit: each transit alone is below the noise."

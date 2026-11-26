@@ -1,0 +1,32 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v4.yaml": "d227443d07616c3856ab1701cb430fbe7394f9e425d0841a485f0bc8b8500b55",
+  "calibration/vetting_gates_v1.yaml": "92370cce6433580dcc7dc694ef5673d855ab4a3a610cbb0e8ef15901f3fb7e59"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "51dc56454a1e6fd7d7ffa19c797eec1128bbae93",
+ "inputs": {
+  "searches/case-backfill-2026-11-26/data/results.json": "eaea6c019d19cabf09e2946c08093d8fe0421c8569e807f32fa33d7133c18e80"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "scripts": [
+  "scripts/run.py",
+  "scripts/write_verdicts.py",
+  "scripts/to_cases.py"
+ ],
+ "utc": "2026-11-26T12:17:53Z",
+ "verdicts_run": "2026-11-26_case-backfill-2026-11-26_449d4c"
+}

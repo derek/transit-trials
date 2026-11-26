@@ -426,6 +426,9 @@ def build():
     tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
     for k, t in tests.items():
         t['key'] = k
+        bad = [x for x in t.get('applies_to') or [] if x not in KINDS]
+        if not isinstance(t.get('applies_to'), list) or bad:
+            raise SchemaError(f'site/content/tests.yaml: test "{k}" needs applies_to, a list of case kinds from {KINDS}')
     runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
     check_search_folders(runs)
     toolkit = load_toolkit(site)
@@ -460,6 +463,13 @@ def build():
         for c in cases:
             outs = [t['outcome'] for t in c['tests'] if t['test'] == k]
             worst = next((o for o in ('fail', 'unmeasured', 'caveat', 'pass', 'info') if o in outs), None)
+            if worst is None:     # no result: say why the cell is empty
+                if c['kind'] not in tests[k]['applies_to']:
+                    worst = 'na'          # the test does not apply to this kind of case
+                elif c['verdict'] == 'convicted':
+                    worst = 'not_needed'  # already ruled out by another test
+                else:
+                    worst = 'not_run'     # applies, but has not been run yet
             row['cells'].append(worst)
         matrix.append(row)
 

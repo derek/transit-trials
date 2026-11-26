@@ -40,6 +40,10 @@ tests:
   - {test: ellipsoidal, outcome: unmeasured, result: "Not sensitive at this period: −192 ± 150 ppm, which only excludes companions over about 170 Jupiter masses."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag."}
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.38-0.71 over three runs (0.24-0.67 after removing nearby-star scenarios), mostly an eclipsing star on the target. Validation needs under 0.015."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "Not measured: the star is too faint for Gaia to have published a speed scatter (rv_method_used is not 1). (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 1 eclipsing binary within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "Only 8 sectors of QLP data and no TESS-SPOC light curve, so no held-out test and no second pipeline."
   - "Gaia did not measure this star's speed precisely enough for the speed tests."

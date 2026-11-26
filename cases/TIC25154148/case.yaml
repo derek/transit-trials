@@ -47,6 +47,10 @@ tests:
   - {test: companion, outcome: pass, result: "Gaia's speed scatter (2.3 km/s) excludes a companion over 86 Jupiter masses on the target. A companion star of 0.1-1.2 solar masses hosting the dip makes the shape worse by Δχ² 770 or more."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on all data; the 3 newest transits alone are too few to judge."}
   - {test: fpp, outcome: pass, result: "TRICERATOPS FPP under 0.0001 over three runs. It leans on the pixel test, which is unmeasured here, so this is not validation."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 2.3 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "Our depth is 2.7 times the catalogue's; we can't tell why from the public data."
   - "The 14-hour argument assumes a roughly circular orbit; a very eccentric orbit could stretch a dip on a smaller star."

@@ -36,6 +36,10 @@ tests:
   - {test: secondary, outcome: pass, result: "No second eclipse (61 ± 54 ppm at phase 0.5). A diluted background binary would not show one."}
   - {test: density, outcome: pass, result: "The TESS-SPOC fit gives a star density of 0.68 g/cc (0.24-1.0) against our 0.35: consistent, so the shape alone could not catch it."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on either pipeline or on held-out sectors."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "Not measured: the star is too faint for Gaia to have published a speed scatter (rv_method_used is not 1). (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 2.78 days, not the 2.840-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 12.5, 14.6; each must be above 2). (source: searches/case-backfill-2026-11-26/data/results.json)"}
 lesson: "A dip that passes every light-curve test can still be on the wrong star; the pixel test, with its fake-dip control, is what caught it."
 figures:
   - {src: figures/TIC307036187_summary.png, alt: "Three panels: the folded 3-hour dip, no dip half an orbit later, and the pixel fit where a faint star 12 arcseconds away fits better than the target.", caption: "The dip, the place half an orbit later, and which star dims: the red star (target) is not the best source."}
