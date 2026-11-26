@@ -209,3 +209,16 @@
     - {label: Not known and passing every check, n: 0}
   completeness: 145 of 200 fake crumbling planets (0.05-1% mean depth, changing from orbit to orbit) were recovered. Found the known crumbling planet BD+05 4868 Ab blind. Steady dips shallower than about 0.07% are missed.
   source: searches/exocomets-crumbling-2026-11-26/numbers.md
+- id: gdwarf-south-cvz-2
+  name: Sun-like stars, southern continuous-viewing zone (slice 2)
+  date: 2026-11-26
+  kind: planets
+  sample: The next 130 Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11
+  result: Clean negative. No new signal passed the gates
+  funnel:
+    - {label: Stars searched, n: 130, note: "1 could not be measured (toolkit bug)"}
+    - {label: Signals that stood out, n: 99}
+    - {label: Not already known, n: 43}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 33, secondary eclipse 4, odd/even 3, one event 2, uneven depths 1"}
+  completeness: "120 fake planets planted: 74% found, 30% passed the gates. The flatness check rejects most strong short-period fakes (49 of 50 found, 6 passed); small planets beyond 10 days not found (0 of 19). TOI-214.01 found, TOI-214.02 missed."
+  source: searches/gdwarf-south-cvz-s2-2026-11-26/data/injections.json

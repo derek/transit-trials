@@ -1,0 +1,50 @@
+{
+ "injections": 120,
+ "errors": 1,
+ "found_above_cut": 88,
+ "passed_cheap_gates": 36,
+ "by_size_period": {
+  "1.5-2.5 Re, 1-10 d": {
+   "n": 18,
+   "found": 12,
+   "passed_gates": 6
+  },
+  "1.5-2.5 Re, 10-60 d": {
+   "n": 19,
+   "found": 0,
+   "passed_gates": 0
+  },
+  "2.5-4 Re, 1-10 d": {
+   "n": 28,
+   "found": 27,
+   "passed_gates": 3
+  },
+  "2.5-4 Re, 10-60 d": {
+   "n": 16,
+   "found": 12,
+   "passed_gates": 12
+  },
+  "4-6 Re, 1-10 d": {
+   "n": 22,
+   "found": 22,
+   "passed_gates": 3
+  },
+  "4-6 Re, 10-60 d": {
+   "n": 16,
+   "found": 15,
+   "passed_gates": 12
+  }
+ },
+ "failed_gates_first": {
+  "G1_oot": 47,
+  "G1_sec": 5
+ },
+ "failed_gates_any": {
+  "G1_oot": 52,
+  "G1_sec": 5,
+  "G1_rot": 10
+ },
+ "found_failing_only_oot": 37,
+ "oot_chi2_median_found": 3.6413847765014644,
+ "oot_chi2_red_median_found": 3.1275897063363045
+}
