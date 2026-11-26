@@ -77,8 +77,9 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
 
 - **Shape test on faint stars:** with the standard light curve it often cannot rule out a larger body
   (*unmeasured*), e.g. TIC 38699429. PSF photometry from the cutouts would fix this; not built yet.
-- **Fast rotators:** a strong spot signal (TOI-2267's star rotates in 0.70 d) swamps the search; the
-  three known small planets of that star are missed.
+- **Fast rotators:** `periodic.prep` now divides out spot patterns faster than 3 d, separately in each 7-day stretch
+  (`remove_rotation`). That cut the noise on TOI-2267's star (0.70 d) by about a quarter, but its three small planets are
+  still missed: a second 0.49-d spot clock and its short seasons remain (being worked on separately).
 - **Red-noise-dominated spectra:** TOI-7709.01 is at SNR 12 in our own light curve, yet its search
   score is only 4 because the whole spectrum is noisy on that star. Under investigation.
 - **The periodic cutoffs in `periodic_gates_v4.yaml` come from 500 stars.** Run the null on every new
