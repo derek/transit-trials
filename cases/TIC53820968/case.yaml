@@ -29,15 +29,18 @@ tests:
   - {test: faint_neighbour, outcome: pass, result: "A culprit could be at most 3.5 magnitudes fainter than the target. All 6 Gaia stars that bright within 100 arcseconds are rejected."}
   - {test: independent, outcome: pass, result: "NASA's pipeline flagged the signal on the neighbour TIC 53820984, 62 arcseconds away, and measured its source 61.7 ± 2.5 arcseconds from that neighbour: on our star."}
   - {test: luminosity, outcome: pass, result: "Star sizes from the eclipse fit predict 2.5 (1.9 to 2.8) Sun luminosities; Gaia measures 2.9."}
+  - {test: independent, outcome: info, result: "ZTF, a ground-based survey, caught the star in primary eclipse 4 times: on average 0.035 ± 0.015 magnitudes fainter, where 0.05 is expected. That points the right way but is too thin to count as confirmation. (source: searches/adversarial-pass-2026-11-26/data/ztf_53820968_g.csv)"}
+  - {test: known, outcome: pass, result: "Second look by position, 26 Nov 2026: SIMBAD has no papers on this star and no variable star within 3 arcminutes; the three catalogued variables nearby are spotted stars, not eclipsing ones. (source: searches/adversarial-pass-2026-11-26/data/catalogue_check.log)"}
 caveats:
   - "The eclipses are grazing, so the two stars' individual sizes are uncertain. Their combined size is well measured."
-  - "Older ground data (ASAS-3, 2000-09) are too noisy to show a 4% dip: no contradiction, but no independent confirmation."
+  - "Older ground data (ASAS-3, 2000-09) are too noisy to show a 4% dip, and ZTF has only 4 exposures in eclipse: no contradiction, but no firm independent confirmation yet."
 next_steps:
   - "A submission to the variable-star index (VSX) is drafted and waits for Derek's decision."
 figures:
   - {src: figures/ebfit_53820968.png, caption: "Two-star eclipse fit.", alt: "Primary and secondary eclipses with the fitted model."}
   - {src: figures/TIC53820968_finding_chart.png, caption: "Finding chart.", alt: "Sky image with the star marked."}
 links:
+  - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/adversarial-pass-2026-11-26/REPORT.md}
   - {label: Case report, href: REPORT.md}
   - {label: Search and reproducibility package, href: ../../searches/eb-search-2026-11-24/}
   - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}

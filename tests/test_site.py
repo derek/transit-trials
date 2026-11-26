@@ -277,8 +277,10 @@ def test_broken_case_is_rejected(breaker):
 
 
 def test_unmeasured_is_not_shown_as_passed(built):
-    """A case with an unmeasured test must show it as unmeasured on its page."""
-    html = read('cases', 'tic-193980106', 'index.html')
+    """A case with an unmeasured test must show it as unmeasured on its page.
+    (TIC 38699429: Gaia could not measure its velocity. Until 26 Nov 2026 this used TIC 193980106, whose
+    one unmeasured row, SIMBAD unreachable, has since been measured.)"""
+    html = read('cases', 'tic-38699429', 'index.html')
     assert 'Unmeasured' in html
 
 

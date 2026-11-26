@@ -287,3 +287,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 6, secondary eclipse 2, odd/even 1"}
   completeness: "40 fake planets planted: 23 found, 15 passed the gates. 2-4 Earth radii under 5 days: 14 of 14 found, 8 passed; 1-2 Earth radii: 5 of 18 found. No known candidate in the sample."
   source: searches/mdwarf-south-cvz-qlp-2026-11-26/data/injections.json
+- id: adversarial-pass
+  name: Adversarial pass on the strongest survivors
+  date: 2026-11-26
+  kind: planets
+  sample: the eight strongest surviving finds (five planet candidates, two eclipsing binaries, one triple-star candidate), each given tests it had not had before
+  result: None ruled out. Two open caveats closed (TOI-7552.01's neighbour, TIC 64143368's host star), one narrowed, and one small unexplained excess noted on TOI-7552.01
+  funnel:
+    - {label: Finds re-tested, n: 8}
+    - {label: Ruled out, n: 0}
+    - {label: Caveats closed or narrowed, n: 3}
+    - {label: New caveats, n: 1, note: "TOI-7552.01: a little of the missing light appears east of the star, unexplained"}
+  completeness: Not a search, so no completeness number. A test idea that failed its own check (Gaia brightness scatter as an eclipse detector) was dropped and is written up in the process notes.
+  source: searches/adversarial-pass-2026-11-26/REPORT.md

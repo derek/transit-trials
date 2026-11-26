@@ -33,7 +33,7 @@ facts:
   - {label: TRICERATOPS FPP, value: "0.0044, 0.0093, 0.0048 in three runs (author: 0.003 ± 0.004)", source: searches/external-zenodo-2026-11-26/numbers.md}
   - {label: Star, value: "K dwarf, 0.84 solar radii, 67 parsecs, TESS magnitude 9.2", source: searches/external-zenodo-2026-11-26/data/star.json}
 tests:
-  - {test: known, outcome: info, result: "Not a TOI or community TOI and no SPOC detection (lists fetched 26 Nov 2026). The claim is the author's, posted on Zenodo on 15 Oct 2026."}
+  - {test: known, outcome: info, result: "Not a TOI or community TOI and no SPOC detection (lists fetched 26 Nov 2026). The claim is the author's, posted on Zenodo on 15 Oct 2026 and since also on arXiv (2026arXiv261026056V, found in ADS on 26 Nov 2026)."}
   - {test: independent, outcome: pass, result: "Our own aperture photometry from the raw images finds all four dips at the author's times and depths."}
   - {test: second_pipeline, outcome: pass, result: "NASA's QLP light curves for Sectors 100-103, made after the paper, show the Sector 100 and 102 dips. QLP's Sector 102 dip is about 20% shallower (1601 ± 91 ppm), which looks like a QLP aperture issue."}
   - {test: retime, outcome: pass, result: "Re-timing every dip from scratch reproduces the author's timing wobble: about 20 minutes rms against a straight-line schedule."}
@@ -42,7 +42,8 @@ tests:
   - {test: secondary, outcome: pass, result: "No dip halfway round the orbit; the shorter periods P/2 to P/5 are excluded at 27 sigma or more."}
   - {test: density, outcome: pass, result: "The dip's shape implies a star of density 1.45 (0.98-1.68) solar; we measure 1.43 (1.13-1.79) from Gaia. Not grazing (b = 0.31)."}
   - {test: pixels, outcome: pass, result: "The target is the best host of the 35 Gaia stars that could make the dip; a fake dip put on the target comes back on the target."}
-  - {test: faint_neighbour, outcome: caveat, result: "A G = 16.2 background star 3.1-3.6 arcseconds away is too close to separate. The author's shape test disfavours it, but we did not redo that test."}
+  - {test: faint_neighbour, outcome: caveat, result: "A G = 16.2 background star 2 to 3.6 arcseconds away is too close for TESS to separate. Simple arithmetic now narrows it: it is 350 times fainter than the target, so it would have to lose 74% of its light at every dip. Two ordinary stars eclipsing each other cannot exceed 50%, so only an unusual pair could do it. (source: searches/adversarial-pass-2026-11-26/data/catalogue_check.log)"}
+  - {test: aperture, outcome: pass, result: "The share of the missing light inside one pixel (0.47) matches a fake dip planted on the target (0.45 ± 0.01), not one planted a pixel away (0.30 ± 0.02) or two (0.08 ± 0.07). This rules out the stars 26 to 60 arcseconds away; it cannot speak to the one 2 to 3 arcseconds away. (source: searches/adversarial-pass-2026-11-26/data/apcal_402710280.json)"}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on our photometry or on QLP; injected odd/even, secondary, V-shaped and oversized fakes are all flagged."}
   - {test: fpp, outcome: pass, result: "TRICERATOPS FPP 0.004-0.009 over three runs, below the 0.015 validation line. Without a sharp image this is not validation."}
   - {test: null_run, outcome: pass, result: "Its search score at 36.34 days (53.3) beats the best score that the upside-down light curve reaches at any period from 1 to 60 days (45.0)."}
@@ -63,6 +64,7 @@ next_steps:
 figures:
   - {src: figures/summary.png, alt: "Top row: the five dips of TIC 402710280 in our own photometry, each about 2000 ppm deep and 5 hours long. Bottom row: TIC 4206066's 3.18-day and 11.13-day dips, folded on all older data and on the new Sector 110 data alone.", caption: "Our own photometry of both checked stars."}
 links:
+  - {label: "Adversarial pass, 26 Nov 2026", href: searches/adversarial-pass-2026-11-26/REPORT.md}
   - {label: Our report (both stars), href: searches/external-zenodo-2026-11-26/REPORT.md}
   - {label: The author's record, href: "https://zenodo.org/records/23390317"}
   - {label: Numbers and sources, href: searches/external-zenodo-2026-11-26/numbers.md}
