@@ -1,0 +1,88 @@
+# The Transit Trial website
+
+A static site, generated from the files already in this repo. No database, no server.
+
+```bash
+pip install -r site/requirements.txt
+python3 site/build.py            # writes site/_site/
+python3 site/build.py --serve    # the same, then serves http://localhost:8000
+pytest tests/test_site.py        # build, links, schema go-red checks
+```
+
+Publishing: `.github/workflows/site.yml` builds on every push to `main` and deploys to GitHub Pages.
+One-time setup: repository **Settings > Pages > Source: GitHub Actions**. (On a private repository,
+Pages needs a paid GitHub plan; on a public one it is free.) If the site is served from somewhere
+other than `/transit-trial/`, change `base_path` in `site/content/site.yaml` (only the 404 page uses it).
+
+## Adding a case
+
+1. Put the case in `cases/TIC<number>/` as usual (AGENTS.md).
+2. Add `cases/TIC<number>/case.yaml` (schema below). That alone gives the case a page, a card on the
+   home page and the case list, a column in the test matrix, and a place in its search's summary.
+3. Optional: add a recipe to `site/tools/make_charts.py` and run it to write `charts.json` (the
+   interactive charts), and run `site/tools/export_verdicts.py` to write `verdicts.json` (the machine
+   test log). Both need the shared cache / verdicts table, so they are run by hand and their output is
+   committed. The site build itself needs no network.
+4. `pytest tests/test_site.py`. A case folder without a `case.yaml` fails the test, so no case is
+   silently missing from the site.
+
+### case.yaml
+
+```yaml
+schema: 1
+id: TIC 12345678            # must match the folder name
+name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
+aka: HD 12345               # optional
+kind: planet-candidate      # planet-candidate | single-transit | impostor | eclipsing-binary | triple-star
+verdict: survives           # survives | lead | convicted
+order: 10                   # optional sort position
+found: {date: 2026-12-01, run: planet-run-4}   # run = an id in site/content/runs.yaml
+headline: One plain sentence.
+summary: |
+  A paragraph or two in plain language (Markdown allowed).
+status_line: Candidate. Not confirmed, not submitted anywhere.
+facts:                      # every fact names the file its number comes from
+  - {label: Period, value: "11.7 days", note: "optional", source: paper/data/tfit.json}
+tests:                      # test = a key in site/content/tests.yaml
+  - {test: pixels, outcome: pass, result: "One sentence saying what was measured."}
+  # outcome: pass | fail | caveat | unmeasured | info
+caveats: ["..."]            # optional
+next_steps: ["..."]         # optional
+lesson: "..."               # optional: what this case taught the process
+related:                    # optional: other signals from the same search
+  - {name: TIC 1, verdict: convicted, text: "..."}
+figures:                    # optional: existing PNGs, paths relative to the case folder
+  - {src: figures/x.png, alt: "What the picture shows.", caption: "..."}
+links:                      # optional: paths relative to the case folder, or URLs
+  - {label: Full report, href: REPORT.md}
+```
+
+The build stops with a clear message if a required field is missing, a test or run id is unknown,
+a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a
+candidate is given a "b" name. `tests/test_site.py` makes each of those checks fail once on purpose.
+
+### charts.json
+
+A list of charts; two reusable types are drawn by `site/charts.py`:
+
+- `xy`: dots with error bars. `series: [{name, x, y, e}]`, `xlabel`, `ylabel`, `zero: true` for a
+  zero line, `facets: true` for one stacked panel per series, `marks: [{x, label}]` for a vertical marker.
+- `sky`: the stars around the target on the TESS pixel grid. `stars: [{dx, dy, g, role}]` (arcseconds
+  east and north of the target; role `target`, `culprit` or `neighbour`), `points` for per-sector
+  difference-image positions.
+
+Every chart gets a hover/tap tooltip and a "show the data as a table" fallback automatically.
+
+## Other content
+
+| File | What it feeds |
+| --- | --- |
+| `site/content/tests.yaml` | the catalogue of falsification tests (name, question, what it guards against) |
+| `site/content/runs.yaml` | one entry per search: sample, funnel counts, result, completeness. Every folder in `searches/` must be claimed by a run (`source`, or the optional `folders` list) or the build fails |
+| `site/content/site.yaml` | labels, safeguards, limits |
+| `site/content/glossary.yaml` | the glossary |
+| `docs/PROCESS_GUIDE.md` | rendered as the full process guide page |
+| `calibration/*_vN.yaml` | newest version of each gate file, listed on the process page |
+
+Templates are in `site/templates/` (Jinja2), styles and scripts in `site/static/` (no external
+libraries or fonts, so the site works offline and sends nothing to third parties).

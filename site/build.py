@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Build the transit-trial website into site/_site/ (static files, no server needed).
+
+    pip install -r site/requirements.txt
+    python3 site/build.py            # build
+    python3 site/build.py --serve    # build, then serve http://localhost:8000
+
+Everything on the site is generated from files in this repo:
+  cases/<TIC>/case.yaml      one page per case (schema in site/README.md)
+  cases/<TIC>/charts.json    chart data (made by site/tools/make_charts.py)
+  cases/<TIC>/verdicts.json  machine test log (made by site/tools/export_verdicts.py)
+  site/content/*.yaml        test catalogue, search runs, glossary, safeguards, limits
+  docs/PROCESS_GUIDE.md      rendered as the full process guide
+  calibration/*.yaml         the frozen gate cutoffs shown on the process page
+
+Adding a case folder with a case.yaml is all it takes for a new page to appear.
+A case.yaml that breaks the schema stops the build with a message saying why.
+"""
+import glob
+import json
+import os
+import re
+import shutil
+import sys
+
+import markdown as md
+import yaml
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import charts as chartlib  # noqa: E402
+
+OUT = os.path.join(HERE, '_site')
+KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
+VERDICTS = ('survives', 'lead', 'convicted')
+OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
+
+
+class SchemaError(Exception):
+    pass
+
+
+def load_yaml(path):
+    with open(path, encoding='utf-8') as fh:
+        return yaml.safe_load(fh)
+
+
+def mdown(text):
+    return Markup(md.markdown(text or '', extensions=['tables', 'sane_lists']))
+
+
+def mdinline(text):
+    h = md.markdown(text or '')
+    return Markup(re.sub(r'^<p>|</p>$', '', h.strip()))
+
+
+def validate_case(c, path, tests):
+    """Fail closed: a missing or misspelt field stops the build."""
+    def need(cond, msg):
+        if not cond:
+            raise SchemaError(f'{path}: {msg}')
+
+    need(isinstance(c, dict), 'not a mapping')
+    need(c.get('schema') == 1, 'schema must be 1')
+    for k in ('id', 'name', 'kind', 'verdict', 'headline', 'summary', 'status_line', 'found', 'facts', 'tests'):
+        need(c.get(k), f'missing required field "{k}"')
+    need(re.fullmatch(r'TIC \d+', c['id']), 'id must look like "TIC 12345"')
+    folder = os.path.basename(os.path.dirname(path))
+    need(folder == c['id'].replace(' ', ''), f'id {c["id"]} does not match folder {folder}')
+    need(c['kind'] in KINDS, f'kind must be one of {KINDS}')
+    need(c['verdict'] in VERDICTS, f'verdict must be one of {VERDICTS}')
+    need(isinstance(c['found'], dict) and c['found'].get('date') and c['found'].get('run'), 'found needs date and run')
+    for f in c['facts']:
+        need(f.get('label') and f.get('value'), 'every fact needs label and value')
+        need(f.get('source'), f'fact "{f.get("label")}" needs a source (the file the number comes from)')
+    for t in c['tests']:
+        need(t.get('test') in tests, f'unknown test "{t.get("test")}" (add it to site/content/tests.yaml)')
+        need(t.get('outcome') in OUTCOMES, f'test "{t.get("test")}": outcome must be one of {OUTCOMES}')
+        need(t.get('result'), f'test "{t.get("test")}" needs a result sentence')
+    if c['verdict'] == 'convicted':
+        need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
+    # AGENTS.md: a candidate is never called a planet, and gets no "b" name.
+    text = json.dumps(c, ensure_ascii=False, default=str)
+    need(not re.search(r'TIC ?\d+ ?b\b', text), 'no "b" names: candidates are ".01" until confirmed')
+    for fig in c.get('figures', []):
+        p = os.path.join(os.path.dirname(path), fig['src'])
+        need(os.path.exists(p), f'figure not found: {fig["src"]}')
+        need(fig.get('alt'), f'figure {fig["src"]} needs alt text')
+        need(os.path.getsize(p) < 5_000_000, f'figure over 5 MB: {fig["src"]}')
+
+
+def repo_href(site, case_dir, href):
+    if re.match(r'https?://', href):
+        return href
+    p = os.path.normpath(os.path.join('cases', case_dir, href)).replace(os.sep, '/')
+    kind = 'tree' if href.endswith('/') else 'blob'
+    return f'{site["repo"]}/{kind}/main/{p}'
+
+
+def load_cases(site, tests):
+    cases = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
+        c = load_yaml(path)
+        validate_case(c, path, tests)
+        d = os.path.dirname(path)
+        folder = os.path.basename(d)
+        c['folder'] = folder
+        c['slug'] = c['id'].lower().replace(' ', '-')
+        c['tic'] = int(c['id'].split()[1])
+        c['summary_html'] = mdown(c['summary'])
+        c['kind_label'] = site['kinds'][c['kind']]['label']
+        c['verdict_info'] = site['verdicts'][c['verdict']]
+        for t in c['tests']:
+            t['info'] = tests[t['test']]
+            t['outcome_info'] = site['outcomes'][t['outcome']]
+        c['counts'] = {o: sum(1 for t in c['tests'] if t['outcome'] == o) for o in OUTCOMES}
+        for l in c.get('links', []):
+            l['url'] = repo_href(site, folder, l['href'])
+        for f in c.get('facts', []):
+            s = f['source']
+            f['source_url'] = repo_href(site, folder, s) if re.search(r'\.(md|json|jsonl|csv|txt|yaml)$|/$', s) and ' ' not in s else None
+        c['repo_url'] = f'{site["repo"]}/tree/main/cases/{folder}'
+        cj = os.path.join(d, 'charts.json')
+        c['charts'], c['chart_source'] = [], None
+        if os.path.exists(cj):
+            data = json.load(open(cj, encoding='utf-8'))
+            c['chart_source'] = data.get('data_source')
+            c['charts'] = [chartlib.render(ch, f'{c["slug"]}-{ch["id"]}') for ch in data['charts']]
+        vj = os.path.join(d, 'verdicts.json')
+        c['verdict_rows'], c['verdicts_exported'] = [], None
+        if os.path.exists(vj):
+            data = json.load(open(vj, encoding='utf-8'))
+            c['verdict_rows'] = data['rows']
+            c['verdicts_exported'] = data.get('exported_utc')
+        cases.append(c)
+    cases.sort(key=lambda c: (c.get('order', 999), c['tic']))
+    return cases
+
+
+def copy_case_assets(cases):
+    for c in cases:
+        dst = os.path.join(OUT, 'cases', c['slug'])
+        os.makedirs(dst, exist_ok=True)
+        for i, f in enumerate(c.get('figures', [])):
+            ext = os.path.splitext(f['src'])[1]
+            name = f'figure-{i + 1}{ext}'
+            shutil.copy(os.path.join(ROOT, 'cases', c['folder'], f['src']), os.path.join(dst, name))
+            f['file'] = name
+        cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
+        if os.path.exists(cj):
+            shutil.copy(cj, os.path.join(dst, 'charts.json'))
+
+
+def load_gates():
+    """Newest version of each frozen calibration file, for the process page."""
+    best = {}
+    for p in glob.glob(os.path.join(ROOT, 'calibration', '*_v*.yaml')):
+        d = load_yaml(p)
+        if not isinstance(d, dict) or 'name' not in d:
+            continue
+        if d['name'] not in best or d.get('version', 0) > best[d['name']].get('version', 0):
+            d['file'] = os.path.basename(p)
+            best[d['name']] = d
+    out = []
+    for name, d in sorted(best.items()):
+        gates = []
+        raw = d.get('gates') or []
+        if isinstance(raw, dict):                       # {id: description}
+            gates = [{'id': k, 'label': v} for k, v in raw.items()]
+        else:                                           # [{id, label, ...}]
+            gates = [{'id': g.get('id', ''), 'label': g.get('label', g.get('id', ''))}
+                     for g in raw if isinstance(g, dict)]
+        out.append({'name': name.replace('_', ' '), 'version': d.get('version'), 'file': d['file'], 'gates': gates})
+    return out
+
+
+def guide_html(site):
+    text = open(os.path.join(ROOT, 'docs', 'PROCESS_GUIDE.md'), encoding='utf-8').read()
+    text = re.sub(r'^# .*\n', '', text, count=1)
+
+    def fix(m):
+        label, href = m.group(1), m.group(2)
+        if re.match(r'https?://|#', href):
+            return m.group(0)
+        p = os.path.normpath(os.path.join('docs', href.split('#')[0])).replace(os.sep, '/')
+        frag = ('#' + href.split('#')[1]) if '#' in href else ''
+        kind = 'tree' if href.split('#')[0].endswith('/') else 'blob'
+        return f'[{label}]({site["repo"]}/{kind}/main/{p}{frag})'
+
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', fix, text)
+    h = md.markdown(text, extensions=['tables', 'sane_lists', 'toc'])
+    return Markup(h.replace('<table>', '<div class="tablewrap"><table>').replace('</table>', '</table></div>'))
+
+
+def check_search_folders(runs, searches_dir=None):
+    """Every folder in searches/ must be claimed by a run in runs.yaml (its source, or its folders list)."""
+    searches_dir = searches_dir or os.path.join(ROOT, 'searches')
+    claimed = set()
+    for r in runs:
+        for ref in [r.get('source', '')] + list(r.get('folders', [])):
+            parts = ref.strip('/').split('/')
+            if len(parts) >= 2 and parts[0] == 'searches':
+                claimed.add(parts[1])
+    if not os.path.isdir(searches_dir):
+        return
+    missing = sorted(d for d in os.listdir(searches_dir)
+                     if os.path.isdir(os.path.join(searches_dir, d)) and not d.startswith('.') and d not in claimed)
+    if missing:
+        raise SchemaError('searches/' + ', searches/'.join(missing) + ' not listed in site/content/runs.yaml: '
+                          'add a run whose source points into the folder, or add the folder to an existing run\'s "folders" list')
+
+
+def build():
+    site = load_yaml(os.path.join(HERE, 'content', 'site.yaml'))
+    tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
+    for k, t in tests.items():
+        t['key'] = k
+    runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
+    check_search_folders(runs)
+    glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
+    cases = load_cases(site, tests)
+
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    shutil.copytree(os.path.join(HERE, 'static'), os.path.join(OUT, 'static'))
+    copy_case_assets(cases)
+    open(os.path.join(OUT, '.nojekyll'), 'w').close()
+
+    by_run = {}
+    for c in cases:
+        by_run.setdefault(c['found']['run'], []).append(c)
+    for r in runs:
+        r['cases'] = by_run.get(r['id'], [])
+        r['funnel_svg'] = Markup(chartlib.funnel(r['funnel'], 'f-' + r['id']))
+    run_ids = {r['id'] for r in runs}
+    for c in cases:
+        if c['found']['run'] not in run_ids:
+            raise SchemaError(f'{c["id"]}: found.run "{c["found"]["run"]}" is not in site/content/runs.yaml')
+        c['run'] = next(r for r in runs if r['id'] == c['found']['run'])
+
+    used = [k for k in tests if any(t['test'] == k for c in cases for t in c['tests'])]
+    matrix = []
+    for k in used:
+        row = {'test': tests[k], 'cells': []}
+        for c in cases:
+            outs = [t['outcome'] for t in c['tests'] if t['test'] == k]
+            worst = next((o for o in ('fail', 'unmeasured', 'caveat', 'pass', 'info') if o in outs), None)
+            row['cells'].append(worst)
+        matrix.append(row)
+
+    stats = {
+        'stars': sum(r['funnel'][0]['n'] for r in runs),
+        'runs': len(runs),
+        'cases': len(cases),
+        'survive': sum(1 for c in cases if c['verdict'] == 'survives'),
+        'lead': sum(1 for c in cases if c['verdict'] == 'lead'),
+        'convicted': sum(1 for c in cases if c['verdict'] == 'convicted'),
+        'tests_run': sum(len(c['tests']) for c in cases),
+        'side_convicted': sum(1 for c in cases for r in c.get('related', []) if r['verdict'] == 'convicted'),
+    }
+
+    env = Environment(loader=FileSystemLoader(os.path.join(HERE, 'templates')), autoescape=True,
+                      undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+    env.filters['md'] = mdinline
+    env.filters['thousands'] = lambda n: f'{n:,}'
+    icons = load_yaml(os.path.join(HERE, 'content', 'icons.yaml'))
+    env.globals.update(site=site, cases=cases, tests=tests, runs=runs, stats=stats, glossary=glossary,
+                       icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
+
+    pages = [
+        ('index.html', 'index.html', {}),
+        ('transits/index.html', 'transits.html', {}),
+        ('process/index.html', 'process.html', {'gates': load_gates()}),
+        ('falsification/index.html', 'falsification.html', {'matrix': matrix}),
+        ('cases/index.html', 'cases.html', {}),
+        ('limits/index.html', 'limits.html', {}),
+        ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
+        ('glossary/index.html', 'glossary.html', {}),
+        ('404.html', '404.html', {}),
+    ]
+    for c in cases:
+        i = cases.index(c)
+        pages.append((f'cases/{c["slug"]}/index.html', 'case.html',
+                      {'case': c, 'prev': cases[i - 1] if i else None,
+                       'next': cases[i + 1] if i + 1 < len(cases) else None}))
+    for out, tpl, ctx in pages:
+        depth = out.count('/')
+        root = '../' * depth if out != '404.html' else site['base_path']
+        path = os.path.join(OUT, out)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        html = env.get_template(tpl).render(root=root, page=out, **ctx)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(html)
+    index = [{'id': c['id'], 'name': c['name'], 'kind': c['kind'], 'verdict': c['verdict'],
+              'headline': c['headline'], 'url': f'cases/{c["slug"]}/'} for c in cases]
+    with open(os.path.join(OUT, 'cases.json'), 'w', encoding='utf-8') as fh:
+        json.dump(index, fh, indent=1)
+    return {'pages': len(pages), 'cases': len(cases), 'out': OUT}
+
+
+if __name__ == '__main__':
+    try:
+        r = build()
+    except SchemaError as e:
+        sys.exit(f'Build stopped: {e}')
+    print(f'Built {r["pages"]} pages ({r["cases"]} cases) into {r["out"]}')
+    if '--serve' in sys.argv:
+        import functools
+        import http.server
+        h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)
+        print('Serving http://localhost:8000')
+        http.server.ThreadingHTTPServer(('', 8000), h).serve_forever()

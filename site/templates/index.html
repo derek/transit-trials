@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "macros.html" import case_card %}
+{% block title %}Transit Trial: finding things in public sky data, then trying to prove ourselves wrong{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <p class="eyebrow">An open research record</p>
+      <h1>Find something new in the sky. Then try to prove yourself wrong.</h1>
+      <p class="lede">Transit Trial searches public space-telescope data for planets and unusual stars. Every find is then put through tests designed to show it is something else: a pair of eclipsing stars, a neighbouring star, noise. Most signals do not pass. The ones that do are candidates for follow-up.</p>
+      <p class="cta"><a class="btn primary" href="{{ root }}transits/">See how a transit works {{ icon('arrow') }}</a> <a class="btn" href="{{ root }}cases/">Browse the {{ stats.cases }} cases</a></p>
+    </div>
+    <div class="herodemo" aria-hidden="true">
+      <canvas id="herocanvas" width="560" height="420"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="wrap statrow" aria-label="The project in numbers">
+  <div class="stat"><b>{{ stats.stars|thousands }}</b><span>stars searched across {{ stats.runs }} searches</span></div>
+  <div class="stat"><b>{{ stats.survive }}</b><span>finds that have survived every test so far</span></div>
+  <div class="stat"><b>{{ stats.convicted + stats.side_convicted }}</b><span>promising signals shown to be false positives</span></div>
+  <div class="stat"><b>0</b><span>confirmed planets. Candidates only, and none submitted</span></div>
+</section>
+
+<section class="wrap section">
+  <h2>The idea in three steps</h2>
+  <ol class="steps">
+    <li><span class="stepn">1</span><h3>Search</h3><p>NASA's TESS satellite records the brightness of millions of stars. A planet crossing its star blocks a sliver of light on a regular schedule. We comb tens of thousands of public light curves for those dips. <a href="{{ root }}transits/">How transits work</a></p></li>
+    <li><span class="stepn">2</span><h3>Screen</h3><p>Most dips are not planets. Cheap automatic gates throw out starspots, eclipsing pairs of stars, glitches and things already known, before any expensive test runs. <a href="{{ root }}process/">The process</a></p></li>
+    <li><span class="stepn">3</span><h3>Test it</h3><p>Whatever is left goes through tests built so that each non-planet explanation would fail one of them. A find that passes is a candidate. One that fails stays on the record. <a href="{{ root }}falsification/">Falsification</a></p></li>
+  </ol>
+</section>
+
+<section class="wrap section">
+  <div class="sectionhead"><h2>Cases</h2><a href="{{ root }}cases/">All cases {{ icon('arrow') }}</a></div>
+  <ul class="cards">
+    {% for c in cases %}{{ case_card(c, root) }}{% endfor %}
+  </ul>
+</section>
+
+<section class="wrap section two">
+  <div>
+    <h2>Why negative results stay</h2>
+    <p>A search that only reports its wins cannot be trusted. Two of the four planet searches so far found no surviving candidate, and one promising Earth-sized signal turned out to be two faint stars far in the background. Those results are published here in the same detail as the survivors.</p>
+    <p>The same goes for the method. Its blind spots, the real planets its filters throw away, and the bugs found along the way are listed under <a href="{{ root }}limits/">limits</a>.</p>
+  </div>
+  <div class="callout">
+    <h3>What "candidate" means here</h3>
+    <p>A candidate has passed every test that public data allow. It has not been confirmed. Confirmation needs new telescope observations, usually a measurement of the planet's mass, published in a refereed paper.</p>
+    <p>No find on this site has been submitted to any catalogue or journal.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/demo.js" defer></script>{% endblock %}
