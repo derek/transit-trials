@@ -115,6 +115,14 @@ def test_file_paths_in_text_become_links(built, tmp_path):
     assert re.search(r'<a class="path" href="[^"]+/blob/main/calibration/vetting_gates_v1\.yaml">', page)
 
 
+def test_every_search_is_on_the_searches_page(built):
+    page = read('searches', 'index.html')
+    runs = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'runs.yaml'))
+    for r in runs:
+        assert f'id="run-{r["id"]}"' in page and f'href="#run-{r["id"]}"' in page
+    assert 'href="../searches/"' in read('cases', 'index.html')      # in the main navigation
+
+
 def test_repository_links_point_at_real_files(built):
     repo = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))['repo']
     n = 0

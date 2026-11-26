@@ -17,7 +17,7 @@
     <a class="brand" href="{{ root }}"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="var(--star)"/><circle cx="18.500" cy="16" r="3.600" fill="var(--bg)"/></svg><span>Transit Trial</span></a>
     <nav aria-label="Main">
       <ul>
-        {% set nav = [('transits/', 'How transits work'), ('process/', 'The process'), ('falsification/', 'Falsification'), ('cases/', 'Cases'), ('limits/', 'Limits')] %}
+        {% set nav = [('transits/', 'How transits work'), ('process/', 'The process'), ('searches/', 'Searches'), ('falsification/', 'Falsification'), ('cases/', 'Cases'), ('limits/', 'Limits')] %}
         {% for href, label in nav %}
         <li><a href="{{ root }}{{ href }}"{% if page.startswith(href) %} aria-current="page"{% endif %}>{{ label }}</a></li>
         {% endfor %}

@@ -302,3 +302,6 @@ table.log { min-width: 820px; font-size: .84rem; }
 @media print { .top, .foot, .lab, .themebtn { display: none; } body { background: #fff; color: #000; } }
 
 a.path { overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; }
+.glance table { min-width: 680px; }
+.glance .note { display: block; font-size: .85rem; color: var(--muted); }
