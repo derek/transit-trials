@@ -39,6 +39,8 @@ tests:
   - {test: old_photos, outcome: pass, result: "The star moves 0.16 arcseconds a year. Photographic plates from 1983 and 1997 show nothing at the spot it occupies today."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter passes it on all data and on held-out sectors."}
   - {test: injection, outcome: pass, result: "Injected fakes (empty data, unequal eclipses, a second eclipse, a V shape, an oversized eclipse) were each caught by at least one test."}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists no eclipsing binary star anywhere within 2 arcminutes, so no neighbour can be making the dip."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "The star is too faint (Gaia G = 16.8) for Gaia to measure its velocity, so this check could not be made. It counts neither for nor against the candidate."}
   - {test: companion, outcome: caveat, result: "Gaia sees a single, steady star (RUWE 1.09). But the star is 0.34 magnitudes brighter than typical for its colour, so a faint companion closer than about 1 arcsecond is possible. Hosts below 0.09 Sun masses are excluded."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS leaves about 7.5% after removing scenarios the pixels rule out (raw 17 to 19%). Validation needs under 1.5%, so this stays a candidate."}
 caveats:
