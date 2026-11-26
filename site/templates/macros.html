@@ -16,6 +16,7 @@
   <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
   <h3><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a></h3>
   <p>{{ c.headline }}</p>
+  {% if c.tri and c.tri.sets %}<p class="trichip tone-{{ c.tri.head.zone_info.tone }}"><abbr title="False-positive probability (TRICERATOPS)">FPP</abbr> {{ c.tri.head.fpp_text }} · <abbr title="Nearby-star false-positive probability">NFPP</abbr> {{ c.tri.head.nfpp_text }} · {{ c.tri.head.zone_info.label }}</p>{% endif %}
   <p class="tally" aria-label="Test results">
     {% for o in ['pass', 'caveat', 'fail', 'unmeasured'] %}{% if c.counts[o] %}<span class="t-{{ o }}">{{ icon(outcomes[o].icon) }}{{ c.counts[o] }} {{ outcomes[o].label|lower }}</span>{% endif %}{% endfor %}
   </p>
