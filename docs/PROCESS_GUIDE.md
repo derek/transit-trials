@@ -7,7 +7,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Planet run 1 | 4,028 M dwarfs, 20+ TESS sectors | [case TIC 38699429](../cases/TIC38699429/) |
 | Paper run (round 3 on TIC 38699429.01) | 1 star | [`paper/PROCESS_NOTES.md`](../cases/TIC38699429/paper/PROCESS_NOTES.md) |
 | Planet run 2 | 3,821 M dwarfs, 10-19 sectors | [`cases/TIC278139343/PROCESS_NOTES.md`](../cases/TIC278139343/PROCESS_NOTES.md) |
-| Planet run 3 | 4,557 K dwarfs | project folder `discovery-tess-planets/candidate3/` |
+| Planet run 3 | 4,557 K dwarfs | [`searches/kdwarf-planet-search-2026-11-26/PROCESS_NOTES.md`](../searches/kdwarf-planet-search-2026-11-26/PROCESS_NOTES.md) |
 | Single-transit run | 12,820 Sun-like dwarfs | [`cases/TIC193980106/PROCESS_NOTES.md`](../cases/TIC193980106/PROCESS_NOTES.md) |
 | Stellar re-test | 6 eclipsing-binary and third-star cases | [`searches/stellar-retest-2026-11-26/PROCESS_NOTES.md`](../searches/stellar-retest-2026-11-26/PROCESS_NOTES.md) |
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
@@ -18,7 +18,7 @@ The detailed notes stay where they are. This page is the version to follow.
 
 ## The lessons that matter most
 
-1. **Cheap gates first.** Check that a signal isn't already known, and run the seconds-per-star tests, before any test that takes minutes. In run 3, 59 of the 90 strongest signals were already known planets or candidates.
+1. **Cheap gates first.** Check that a signal isn't already known, and run the seconds-per-star tests, before any test that takes minutes. In run 3, 57 of the 84 strongest signals were already known planets, candidates or SPOC detections.
 2. **Make every gate fail once on purpose.** A test that has never gone red may be unable to. Feed each gate a fake input it must reject. This caught real bugs: `min(8, NaN)` in Python returns 8, so a missing value passed a Gaia gate, and `not None` is `True`, so a missing catalogue answer counted as "no match".
 3. **Empty input and outages are "unmeasured", never a pass.** No data, no transits, a missing star radius, an archive that is down: the gate says *unmeasured*, and an unmeasured gate can't let a candidate through. SIMBAD going down during the single-transit run was recorded that way.
 4. **Set thresholds from a null run, not from habit.** Run the identical search on light curves turned upside down, so dips become bumps and anything "found" is noise. The detection cutoff must sit above the null's maximum. The old cutoff (SDE 9) was far too low: about 850 noise-only stars would clear it in a 4,028-star survey, and the 0.1% false-alarm level is about SDE 26. The search score alone is never enough: on active stars the upside-down flares reached a score of 984.
@@ -78,7 +78,7 @@ Every run writes one row per star and test to the shared verdicts table: the val
 2. For single events, apply the same gates (including the asteroid gate) to the null.
 3. The cutoff must sit above the null's maximum, or above the value a Gumbel fit predicts for the whole sample size. Record the number in a new calibration file.
 
-Values found so far: periodic M dwarfs SDE about 26 (0.1% survey false-alarm rate); single-transit Sun-like stars SES 30.9 after all gates (the maximum was 60 before the asteroid gate).
+Values found so far: periodic M dwarfs SDE about 26 (0.1% survey false-alarm rate); periodic K dwarfs dip/bump ratio 37.2 (null maximum, `periodic_gates_v3.yaml`); single-transit Sun-like stars SES 30.9 after all gates (the maximum was 60 before the asteroid gate).
 
 ## Step 5. Gates, cheapest first
 
@@ -113,8 +113,8 @@ Only signals that pass G0-G7 get the expensive tests in step 7.
 - **Mutation canaries:** switch each gate off in turn; some test must then fail. If none does, nothing protects that rule. (The canary showed the depth > 0 gate is backed up by the size gate, which is now written down.)
 - **Known answers:** the gates must reproduce what really happened on real stars ([tests/expected_values.json](../tests/expected_values.json)): 15 run-2 stars and their recorded first-failed gate, TIC 38699429.01 passing, and the two known false positives that the old period-ratio list let through.
 - **Perturbation and determinism:** nudging inputs by 0.1% doesn't flip a verdict, and the same input gives the same output.
-- **Can it go green?** Run the gates on known planets the search recovered. Run 3: 45 of 69 pass (65%), so the gates lose about a third of real planets, mostly on out-of-transit χ² and white-noise odd/even errors.
-- **Completeness per run:** recover the known TOIs in *this* sample; don't quote another run's number (run 1: 52 of 58; run 2: 12 of 24).
+- **Can it go green?** Run the gates on known planets the search recovered. Run 3: 43 of 69 pass (62%), so the gates lose more than a third of real planets, mostly on out-of-transit χ² and white-noise odd/even errors.
+- **Completeness per run:** recover the known TOIs in *this* sample; don't quote another run's number (run 1: 52 of 58; run 2: 12 of 24; run 3: 68 of 102 in the top 5 peaks).
 - **Injection-recovery:** put fake transits into real light curves and run search plus gates (600 single transits in the single-transit run).
 
 Run `pytest tests` and `python3 tools/frozen.py` before trusting a change.
@@ -171,7 +171,7 @@ Several threads commit here. Right before committing, run `git pull --rebase ori
 
 - **Run 2's search is blind above about 28 days on short-baseline stars.** It recovered 12 of 24 known TOIs. Causes: `srch3.sde()` blanks the last 300 grid points (fix: blank a fixed fraction of the period range); per-season scoring gives too few transits per season for stars with 1-2-sector seasons (fix: add a fully coherent search); only 5 peaks per star (fix: 10, then mask and search again).
 - **Single-dip search completeness is about 1/3 for Saturn-sized dips** (34% of injected 4,000-10,000 ppm dips pass the gates and the SES 31 cutoff), and close to 0 below 2,000 ppm.
-- **The gates lose about a third of real planets** (run 3: 45 of 69 known pass). Loosen G1's out-of-transit test by using red-noise errors there too.
+- **The gates lose about a third of real planets** (run 3: 43 of 69 known pass). Loosen G1's out-of-transit test by using red-noise errors there too.
 - **Run 1's pixel script (`pix.py`) has a variable bug** (the PSF width overwrote the sector number) and unstable error bars. Don't reuse it; use run 2's `diffcen.py` / `hostfit.py`.
 - **Odd/even has little power at 30-minute cadence** (a 30% difference: 4.9σ with all data, 2.5σ with 30-minute data alone).
 - **Most run scripts are one-offs.** Only the periodic gates are in a shared library so far ([`tools/gates.py`](../tools/gates.py)); the search, pixel and fit code should follow, one module each, using the same calibration files.
