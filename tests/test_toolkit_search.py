@@ -134,3 +134,33 @@ def test_spot_removal_leaves_quiet_stars_and_transits_alone():
     assert info['rotation'] is None or 'P' not in info['rotation']
     ph = ((t - 1500.2) / 0.93 + 0.5) % 1 - 0.5
     assert 1 - np.median(f[np.abs(ph * 0.93) < 0.01]) > 0.015     # the dip keeps its depth
+
+
+def test_strong_short_period_planet_passes_flatness_on_long_baseline():
+    """A deep 2-day planet on a 6-season star: the baseline used to sag around each transit, so the
+    out-of-transit flatness value came out ~5 (gate G1_oot: < 3). Measured with the transits bridged now."""
+    seas = tuple((365 * i, 365 * i + 108) for i in range(6))
+    L = inject.periodic(fake_lc(5, seasons=seas), 2.0, 1500.3, 1.5, 0.002)
+    r = periodic.search(L, STAR)
+    pk = max(r['peaks'], key=lambda p: p['sde'])
+    V = vet.measure(L, STAR, pk)
+    assert abs(V['P'] / 2.0 - 1) < 0.002 and V['oot_chi2'] < 2
+
+
+def test_go_red_flatness_still_catches_out_of_transit_variation():
+    """An eclipsing pair's broad brightness changes between eclipses must still fail G1_oot."""
+    seas = tuple((365 * i, 365 * i + 108) for i in range(6))
+    L = fake_lc(6, seasons=seas)
+    L['f'] = L['f'] * (1 - 0.002 * np.cos(4 * np.pi * (L['t'] - 1500.3) / 2.0))      # ellipsoidal, at P/2
+    L = inject.periodic(L, 2.0, 1500.3, 1.5, 0.004)
+    r = periodic.search(L, STAR)
+    pk = max(r['peaks'], key=lambda p: p['sde'])
+    V = vet.measure(L, STAR, pk)
+    assert V['oot_chi2'] > 3
+
+
+def test_masked_detrend_keeps_depth():
+    L = inject.periodic(fake_lc(7), 2.0, 1500.3, 1.5, 0.003)
+    t, f, sd, _ = periodic.prep(L, star=STAR, mask=(2.0, 1500.3, 1.5 / 24))
+    ph = ((t - 1500.3) / 2.0 + 0.5) % 1 - 0.5
+    assert abs((1 - np.mean(f[np.abs(ph * 2.0) < 0.02])) / 0.003 - 1) < 0.1

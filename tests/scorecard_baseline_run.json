@@ -5,13 +5,13 @@
   "answer_key_planets_kept": 5,
   "answer_key_fps_caught": 5,
   "syn_planets_found": 15,
-  "syn_planets_pass": 12,
+  "syn_planets_pass": 13,
   "syn_false_alarms": 0,
   "deep_toi_found": 16,
-  "deep_toi_pass": 11,
+  "deep_toi_pass": 12,
   "deep_null_false_alarms": 0,
   "deep_inject_found": 59,
-  "deep_inject_pass": 36
+  "deep_inject_pass": 41
  },
  "info": {
   "calibration": "periodic_gates_v5",
@@ -83,7 +83,7 @@
     "name": "planet P=23.0 d=0.0015",
     "kind": "planet",
     "found": true,
-    "passed": false,
+    "passed": true,
     "false_alarms": 0
    },
    {
@@ -236,7 +236,7 @@
       {
        "P": 3.689186529632747,
        "ok": false,
-       "verdict": "G1 >=2 seasons, each SNR>2",
+       "verdict": "G1 OOT chi2<3",
        "dup_of": 3.697713986498973
       },
       {
@@ -601,8 +601,8 @@
      "signals": [
       {
        "P": 35.18921508830905,
-       "ok": false,
-       "verdict": "G1 no single event>max(30%,1.5/N)",
+       "ok": true,
+       "verdict": "PASS",
        "dup_of": null
       },
       {
@@ -2044,5 +2044,5 @@
    ]
   }
  },
- "seconds": 2817
+ "seconds": 3317
 }
