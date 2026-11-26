@@ -13,7 +13,7 @@ search, and every result can be compared with every other.
 | 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent) and all data together (coherent, new). Up to 6 peaks per score, then the strongest signal is masked and the search repeated | ~5-10 s per star |
 | 2b. Search, single dips | `single` | 2-15 h boxes slid over each sector, score = depth / measured scatter (SES) | < 1 s per star |
 | 3. Cheap gates | `vet` + `tools/gates.py` (periodic), `sgates` (single) | Already known? (TOI/CTOI/TCE at every period ratio up to 10), odd/even, secondary, seasons, size, duration, asteroid (SkyBoT), common-mode, data quality... | seconds |
-| 4. Deep tests | `pixels`, `star`, `fit`, `vetters` | Which star dims (difference images, faint-neighbour limit); the star's own size from Gaia + 2MASS; transit fit with free density; shape test; LEO-Vetter; TRICERATOPS | minutes, survivors only |
+| 4. Deep tests | `pixels`, `star`, `fit`, `vetters`, `gaia_checks` | Which star dims (difference images, faint-neighbour limit); the star's own size from Gaia + 2MASS; transit fit with free density; shape test; LEO-Vetter; TRICERATOPS; Gaia companion and variability flags (information only, [DATA_SOURCES.md](DATA_SOURCES.md)) | minutes, survivors only |
 | 5. Verdicts | `record` | One row per star and test in the shared verdicts table, with code version and AI model | |
 | 6. Report | `report` | A case folder: REPORT.md in plain language, results.json with every number | |
 
@@ -27,6 +27,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | --- | --- |
 | `periodic_gates_v5.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single); search cutoff per score type from the upside-down null |
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
+| `gaia_flags_v1.yaml` | Gaia DR3 flags shown for survivors (RUWE, double image, orbits, eclipsing binaries, RV scatter, variability); information only |
 | `deep_tests_v2.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out |
 
 To change one, add a new version and register it (`python3 tools/frozen.py --add ...`).
