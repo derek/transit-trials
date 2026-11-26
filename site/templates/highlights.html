@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import verdict_badge, meta_badges %}
+{% block title %}Highlights · Transit Trial{% endblock %}
+{% block desc %}The finds that have survived every test so far, and the observation that would settle each one.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Highlights</h1>
+  <p class="lede">The finds most worth a closer look. Each has survived every test this project can run from a desk, and each has a specific observation that would settle it. None is confirmed: they are candidates until someone makes that observation.</p>
+</section>
+
+<section class="wrap">
+  <ul class="hl-list">
+    {% for c in highlights %}
+    <li class="card hl" id="{{ c.slug }}">
+      <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
+      <h2><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a></h2>
+      <div class="hl-body">
+        <div>
+          <h3>Why it matters</h3>
+          <p>{{ c.highlight.why }}</p>
+          {% if c.tri and c.tri.sets %}<p class="trichip tone-{{ c.tri.head.zone_info.tone }}"><abbr title="False-positive probability (TRICERATOPS)">FPP</abbr> {{ c.tri.head.fpp_text }} · <abbr title="Nearby-star false-positive probability">NFPP</abbr> {{ c.tri.head.nfpp_text }} · {{ c.tri.head.zone_info.label }}</p>{% endif %}
+        </div>
+        <div>
+          <h3>What would settle it</h3>
+          <ul class="hl-steps">
+            {% for s in c.highlight.follow_up %}
+            <li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %}<span class="when">{{ s.when }}</span>{% endif %}<p>{{ s.what }}</p></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="small"><a href="{{ root }}cases/{{ c.slug }}/">Full case file and tests {{ icon('arrow') }}</a></p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap section">
+  <h2>Who can do the follow-up</h2>
+  <dl class="deflist">
+    {% for key, f in site.follow_up.items() %}<div><dt><span class="who who-{{ key }}">{{ f.label }}</span></dt><dd>{{ f.text }}</dd></div>{% endfor %}
+  </dl>
+  <p class="small">A case is listed here when its file has a <code>highlight</code> entry, and only if its status is "Survives". Everything else, including what was ruled out, is on the <a href="{{ root }}cases/">Cases</a> page. Nothing on this page has been submitted anywhere.</p>
+</section>
+{% endblock %}

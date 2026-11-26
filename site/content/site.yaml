@@ -17,6 +17,11 @@ origins:
   own: {label: Found here, icon: dot, text: "First noticed by one of this project's own searches."}
   toi: {label: NASA candidate, icon: ext, text: "Already on NASA's list of TESS candidates (a TOI). We did not find it; we tested it."}
   external: {label: Reported by others, icon: ext, text: "Claimed in someone else's paper, preprint or catalogue. We test the claim and link to the source."}
+follow_up:
+  amateur: {label: Amateur telescope, text: "Within reach of a well-equipped amateur observer."}
+  professional: {label: Professional telescope, text: "Needs time on a research telescope or spectrograph."}
+  data: {label: Public data, text: "Waits for a public data release or a return visit by a space telescope. Nobody has to point anything."}
+  project: {label: More analysis here, text: "Work this project can do with data it already has."}
 publication:
   none: {label: Not submitted, icon: dot, text: "Nothing has been sent anywhere outside this project."}
   drafted: {label: Paper drafted, icon: tilde, text: "A write-up exists in the repository. It has not been sent to a journal or archive."}

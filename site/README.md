@@ -40,6 +40,11 @@ publication: {state: none}  # optional: none (default) | drafted | submitted | p
                             # drafted: add href (path to the draft) and a note
                             # submitted: needs where, date and go_ahead (the date Derek approved sending it)
                             # published: also needs url
+highlight:                  # optional: lists the case on the Highlights page. Only allowed when verdict is survives
+  why: "One plain sentence on why this find matters."
+  rank: 10                  # optional: lower comes first
+  follow_up:                # at least one concrete next step; who = amateur | professional | data | project
+    - {who: amateur, when: "25 Dec 2026", what: "What to observe and what it would show."}
 kind: planet-candidate      # planet-candidate | single-transit | impostor | eclipsing-binary | triple-star
 verdict: survives           # survives | lead | convicted
 order: 10                   # optional sort position
