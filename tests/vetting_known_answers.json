@@ -1,0 +1,243 @@
+{
+ "note": "Real TOIs from the vetting-test study (searches/vetting-tests-2026-11-26). expect_* = outcome recorded by the study code.",
+ "cases": [
+  {
+   "TOI": 419.01,
+   "tic": 279251651,
+   "disposition": "FP",
+   "P": 0.403842579347559,
+   "depth": 0.0005460513401324,
+   "target_g": 11.607886,
+   "ebs": [
+    {
+     "source_id": 5480636006390944000,
+     "frequency": 2.4762077064642094,
+     "sep": 25.3943695524299,
+     "phot_g_mean_mag": 17.465824
+    }
+   ],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.31808934,
+    "rv_nb_transits": 15,
+    "rv_chisq_pvalue": 0.9291925,
+    "rv_renormalised_gof": -1.5957218
+   },
+   "expect_eb": "fail",
+   "expect_rv": "pass",
+   "expect_katz": "pass"
+  },
+  {
+   "TOI": 543.01,
+   "tic": 53593457,
+   "disposition": "FP",
+   "P": 0.530893,
+   "depth": 0.0171681569471865,
+   "target_g": 16.45481,
+   "ebs": [
+    {
+     "source_id": 3105535580081962752,
+     "frequency": 1.8842803796465533,
+     "sep": 19.996485978878667,
+     "phot_g_mean_mag": 18.135887
+    },
+    {
+     "source_id": 3105536031053608064,
+     "frequency": 0.115756858306951,
+     "sep": 117.02147651416122,
+     "phot_g_mean_mag": 19.292955
+    }
+   ],
+   "gaia": {
+    "rv_method_used": null,
+    "radial_velocity_error": null,
+    "rv_nb_transits": null,
+    "rv_chisq_pvalue": null,
+    "rv_renormalised_gof": null
+   },
+   "expect_eb": "fail",
+   "expect_rv": "unmeasured",
+   "expect_katz": "unmeasured"
+  },
+  {
+   "TOI": 607.01,
+   "tic": 153651591,
+   "disposition": "FP",
+   "P": 2.14563244308398,
+   "depth": 0.0011221563850011,
+   "target_g": 10.557619,
+   "ebs": [
+    {
+     "source_id": 5697187948233832832,
+     "frequency": 0.2329895293701537,
+     "sep": 20.713380995671457,
+     "phot_g_mean_mag": 15.355849
+    }
+   ],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 3.0183973,
+    "rv_nb_transits": 37,
+    "rv_chisq_pvalue": 0.1452374,
+    "rv_renormalised_gof": 0.9085371
+   },
+   "expect_eb": "fail",
+   "expect_rv": "fail",
+   "expect_katz": "pass"
+  },
+  {
+   "TOI": 175.01,
+   "tic": 307210830,
+   "disposition": "CP",
+   "P": 3.690675857802184,
+   "depth": 0.0016349799840564,
+   "target_g": 10.605513,
+   "ebs": [
+    {
+     "source_id": 5271055170145701248,
+     "frequency": 3.5246266095504453,
+     "sep": 48.926494420967714,
+     "phot_g_mean_mag": 16.860645
+    }
+   ],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.1916073,
+    "rv_nb_transits": 22,
+    "rv_chisq_pvalue": 0.6371572,
+    "rv_renormalised_gof": -4.0831065
+   },
+   "expect_eb": "pass",
+   "expect_rv": "pass",
+   "expect_katz": "pass"
+  },
+  {
+   "TOI": 175.02,
+   "tic": 307210830,
+   "disposition": "CP",
+   "P": 7.4507305,
+   "depth": 0.0015661155552969,
+   "target_g": 10.605513,
+   "ebs": [
+    {
+     "source_id": 5271055170145701248,
+     "frequency": 3.5246266095504453,
+     "sep": 48.926494420967714,
+     "phot_g_mean_mag": 16.860645
+    }
+   ],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.1916073,
+    "rv_nb_transits": 22,
+    "rv_chisq_pvalue": 0.6371572,
+    "rv_renormalised_gof": -4.0831065
+   },
+   "expect_eb": "pass",
+   "expect_rv": "pass",
+   "expect_katz": "pass"
+  },
+  {
+   "TOI": 175.03,
+   "tic": 307210830,
+   "disposition": "CP",
+   "P": 2.253106161749305,
+   "depth": 0.0006077815324715,
+   "target_g": 10.605513,
+   "ebs": [
+    {
+     "source_id": 5271055170145701248,
+     "frequency": 3.5246266095504453,
+     "sep": 48.926494420967714,
+     "phot_g_mean_mag": 16.860645
+    }
+   ],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.1916073,
+    "rv_nb_transits": 22,
+    "rv_chisq_pvalue": 0.6371572,
+    "rv_renormalised_gof": -4.0831065
+   },
+   "expect_eb": "pass",
+   "expect_rv": "pass",
+   "expect_katz": "pass"
+  },
+  {
+   "TOI": 156.01,
+   "tic": 220518305,
+   "disposition": "FP",
+   "P": 14.152037719003577,
+   "depth": 0.0025200948697333,
+   "target_g": 10.69456,
+   "ebs": [],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 4.686144,
+    "rv_nb_transits": 19,
+    "rv_chisq_pvalue": 0.0,
+    "rv_renormalised_gof": 50.290337
+   },
+   "expect_eb": "pass",
+   "expect_rv": "fail",
+   "expect_katz": "fail"
+  },
+  {
+   "TOI": 236.01,
+   "tic": 9727392,
+   "disposition": "FP",
+   "P": 4.534451,
+   "depth": 0.0195580527604531,
+   "target_g": 11.634248,
+   "ebs": [],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 5.999894,
+    "rv_nb_transits": 12,
+    "rv_chisq_pvalue": 0.0,
+    "rv_renormalised_gof": 20.53526
+   },
+   "expect_eb": "pass",
+   "expect_rv": "fail",
+   "expect_katz": "fail"
+  },
+  {
+   "TOI": 116.01,
+   "tic": 238176110,
+   "disposition": "KP",
+   "P": 2.79858018416552,
+   "depth": 0.0126266894022357,
+   "target_g": 11.617521,
+   "ebs": [],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.7221205,
+    "rv_nb_transits": 20,
+    "rv_chisq_pvalue": 0.13759658,
+    "rv_renormalised_gof": 1.1133431
+   },
+   "expect_eb": "pass",
+   "expect_rv": "pass",
+   "expect_katz": "pass"
+  },
+  {
+   "TOI": 118.01,
+   "tic": 266980320,
+   "disposition": "CP",
+   "P": 6.034463389519887,
+   "depth": 0.0014653521502668,
+   "target_g": 9.655397,
+   "ebs": [],
+   "gaia": {
+    "rv_method_used": 1,
+    "radial_velocity_error": 0.14125709,
+    "rv_nb_transits": 34,
+    "rv_chisq_pvalue": 0.55856913,
+    "rv_renormalised_gof": -1.1433651
+   },
+   "expect_eb": "pass",
+   "expect_rv": "pass",
+   "expect_katz": "pass"
+  }
+ ]
+}

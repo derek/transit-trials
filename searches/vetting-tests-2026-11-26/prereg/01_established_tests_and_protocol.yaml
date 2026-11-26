@@ -1,0 +1,42 @@
+# Written 2026-11-26 06:42 UTC, BEFORE any test was scored against the answer key.
+# sha256 of this file is recorded in prereg/HASHES.txt at the time of writing.
+answer_key:
+  source: ExoFOP TOI table via lccache.toi_table(), fetched_utc 2026-11-26T02:34:21Z
+  planets: TFOPWG disposition CP or KP
+  false_positives: TFOPWG disposition FP  (subtype parsed from ExoFOP comments: off_target / on_target_or_eb / fp_unspecified)
+  false_alarms: FA, reported separately, not in the main score
+  data: TESS-SPOC FFI light curves only (lccache 'tess-spoc'); TOIs without them are dropped (bias: fainter QLP-only stars)
+  split: sha256(TIC) even -> dev, odd -> holdout. All TOIs of a star are in the same half.
+  ephemeris: catalogue P, epoch, duration, refined by a small grid (+-5 sigma_P, +-D/2 in t0) to undo period drift
+established_tests:   # thresholds inherited from calibration/periodic_gates_v2.yaml, LEO-Vetter, Robovetter or SPOC; NOT tuned here
+  E_snr:        {stat: snr, fail_if: "< 7"}
+  E_oddeven:    {stat: oe_sig_scatter, fail_if: ">= 3", source: periodic_gates_v2 G1_oe}
+  E_sec05:      {stat: sec05_sig, fail_if: ">= 3", source: periodic_gates_v2 G1_sec}
+  E_sec_any:    {stat: sec_best_sig, fail_if: ">= 5", note: "any phase 0.2-0.8; 5 sigma for the look-elsewhere effect"}
+  E_oot:        {stat: oot_chi2, fail_if: ">= 3", source: periodic_gates_v2 G1_oot}
+  E_single:     {stat: max_ev_frac, fail_if: ">= 0.3", source: G1_single}
+  E_dmm:        {stat: dmm, fail_if: "<= 0.5", source: G1b_consistency / LEO DMM}
+  E_seasons:    {stat: season_snr, fail_if: "min <= 2 (with >= 2 seasons); unmeasured if 1 season"}
+  E_ntr:        {stat: ntr, fail_if: "< 3"}
+  E_size8:      {stat: rp_re, fail_if: ">= 8", note: "our small-planet gate G3; kills hot Jupiters by design, scored but not in the combined set"}
+  E_size_leo:   {stat: rp_re, fail_if: ">= 22.4 (2 Jupiter radii)", source: LEO-Vetter candidate size}
+  E_duration:   {stat: dur_ratio, fail_if: "outside 0.25-2", source: G4}
+  E_vshape:     {stat: shape_edge_over_cen, fail_if: "< 0.5", note: "box 1.0, U-shaped transit ~0.7-0.9, triangle 0.33"}
+  E_centroid:   {stat: cen_sig, fail_if: ">= 3", note: "flux-weighted centroid shift in vs out of transit, FFI moments"}
+  E_spoc_centroid: {stat: "tce_dicco_msky/tce_dicco_msky_err", fail_if: ">= 3", note: "SPOC DV difference-image centroid; unmeasured if no TCE match"}
+  E_spoc_ghost: {stat: "tce_hap_stat/tce_cap_stat", fail_if: "> 4", source: Robovetter ghost diagnostic}
+  E_spoc_oddeven: {stat: tce_bin_oedp_stat, fail_if: "> 5"}
+  E_spoc_secondary: {stat: tce_ws_maxmes, fail_if: "> 7.1", note: "SPOC weak-secondary MES above the TPS detection threshold"}
+  E_ephem_match: {fail_if: "another TOI on a different star within 10 arcmin has P ratio 1, 2 or 1/2 (0.1%) and epochs agree within 2 durations"}
+combined_established: all E_* except E_size8; a TOI "passes every established test" if none of them FAILS (unmeasured counts as not failed)
+new_test_protocol:
+  - Candidate new tests are defined in prereg/02_new_tests.yaml BEFORE their thresholds are set.
+  - Thresholds are chosen on the DEV half only, as the loosest cut that keeps the dev planet loss <= 2%.
+  - Thresholds are then frozen (sha256 recorded) and scored ONCE on the HOLDOUT half.
+  - Adoption criteria on holdout (all must hold):
+      a) planet loss <= 3% (and its 95% upper bound <= 5%)
+      b) agreement: among FPs that established tests already catch, the new test fails them at a higher rate than planets (Fisher p < 0.01)
+      c) extra value: it fails >= 5 holdout FPs that pass every established test, and the fail rate among those FPs exceeds
+         the planet fail rate (one-sided Fisher p < 0.01)
+      d) not just a proxy for faintness or crowding: (c) still holds (p < 0.05) when planets and FPs are matched in Tmag and CROWDSAP
+  - Failed candidates are reported with their numbers, not dropped.
