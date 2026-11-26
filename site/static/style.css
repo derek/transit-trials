@@ -108,6 +108,12 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .pipeline li { display: grid; grid-template-columns: 32px 1fr; gap: 16px; position: relative; padding-bottom: 4px; }
 .pipeline li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 36px; bottom: -18px; width: 2px; background: var(--line); }
 .pipeline h3 { margin-top: .15em; }
+.pipeline .timing { color: var(--muted); margin-top: -.3em; }
+.pipeline .substep .stepn { background: var(--card2); color: var(--text); border: 1px solid var(--line); font-size: .8rem; }
+.stats3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 14px 0; }
+.stats3 .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; } .stats3 .stat b { display: block; font: 700 1.7rem var(--serif); } .stats3 .stat span { color: var(--muted); font-size: .92rem; }
+.cols3.two-up { grid-template-columns: repeat(2, 1fr); } @media (max-width: 860px) { .cols3.two-up { grid-template-columns: 1fr; } }
+.card.fixed { border-color: var(--good); }
 @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
 
 /* cards */
@@ -294,3 +300,5 @@ table.log { min-width: 820px; font-size: .84rem; }
 .footgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 @media (max-width: 760px) { .footgrid { grid-template-columns: 1fr; gap: 8px; } }
 @media print { .top, .foot, .lab, .themebtn { display: none; } body { background: #fff; color: #000; } }
+
+a.path { overflow-wrap: anywhere; }

@@ -7,18 +7,39 @@
   <p class="lede">The same pipeline runs for every search. Cheap checks come first, so that expensive tests are spent only on signals that have earned them, and every cutoff is fixed before the results are looked at.</p>
 </section>
 
-<section class="wrap section">
+<section class="wrap section" id="pipeline">
   <h2>The pipeline</h2>
+  <p>Since 26 November 2026 every transit search runs through one shared, tested toolkit, in this order. Earlier searches followed the same steps with code written for each run. The timings are measured, and are read from the toolkit's own <a href="{{ tk.numbers_url }}">validation file</a>.</p>
   <ol class="pipeline">
-    <li><span class="stepn">1</span><div><h3>Choose stars and get the data</h3><p>Pick a group of stars that no earlier search covered, so results add up instead of overlapping. Download their TESS light curves once, through a shared cache. An archive outage is recorded as <em>unmeasured</em>, never as "nothing there".</p></div></li>
-    <li><span class="stepn">2</span><div><h3>Search</h3><p>Clean each light curve and remove slow wiggles from starspots and instrument drift. For repeating dips, fold the data at about 100,000 trial periods and score how much better a box-shaped dip fits than a flat line. For one-off dips, slide boxes of 2 to 15 hours along the record.</p></div></li>
-    <li><span class="stepn">3</span><div><h3>Set the bar from a null run</h3><p>Run the identical search on every light curve flipped upside down. Dips become bumps the search ignores, so anything it "finds" is noise by construction. The detection cutoff must sit above the strongest of those.</p></div></li>
-    <li><span class="stepn">4</span><div><h3>Cheap gates, cheapest first</h3><p>Is it already known? Do odd and even dips match? Is there a second eclipse? Is it the star's rotation? Is one glitch carrying the whole signal? Seconds per star. Each gate is fail-closed: missing data cannot pass.</p></div></li>
-    <li><span class="stepn">5</span><div><h3>Expensive tests on the survivors</h3><p>Find the real source in the camera pixels. Measure the star independently and compare with the dip's shape. Check data the search never saw. Run a second vetting tool and the standard false-positive calculator. Minutes to hours per star. <a href="{{ root }}falsification/">The full list</a></p></div></li>
-    <li><span class="stepn">6</span><div><h3>Result and record</h3><p>Every test on every star goes into a shared table with its value, cutoff and outcome. The case gets a plain-language report whether it survives or not. Headline numbers are recomputed from raw output, with the source file named.</p></div></li>
-    <li><span class="stepn">7</span><div><h3>Reporting (not yet)</h3><p>Nothing leaves the project without Derek's explicit decision. The community candidate list (ExoFOP) accepts a candidate only after a refereed paper, so the realistic routes are a professional collaborator or a paper. A draft paper exists for one case; it has not been submitted.</p></div></li>
+    {% for s in tk.stages %}
+    <li{% if not s.main %} class="substep"{% endif %}><span class="stepn">{{ s.step }}</span><div><h3>{{ s.title }}</h3><p>{{ s.text|safe }}</p>{% if s.timing %}<p class="small timing">{{ s.timing }}</p>{% endif %}</div></li>
+    {% endfor %}
   </ol>
-  <p><a class="btn" href="{{ root }}guide/">Read the full process guide {{ icon('arrow') }}</a></p>
+  <p><strong>Reporting comes after, and has not happened yet.</strong> Nothing leaves the project without Derek's explicit decision. The community candidate list (ExoFOP) accepts a candidate only after a refereed paper, so the realistic routes are a professional collaborator or a paper. Each case page says how far it has gone.</p>
+  <p><a class="btn" href="{{ root }}guide/">Read the full process guide {{ icon('arrow') }}</a> <a class="btn" href="{{ tk.doc_url }}">Toolkit notes on GitHub {{ icon('ext') }}</a></p>
+</section>
+
+<section class="wrap section" id="timing">
+  <h2>How long a candidate takes</h2>
+  <div class="stats3">
+    <div class="stat"><b>{{ tk.time.plain }}</b><span>from download to finished case folder for a signal that reaches the deep tests, without the false-positive calculator ({{ tk.time.plain_min }} to {{ tk.time.plain_max }} across {{ tk.time.n }} test stars)</span></div>
+    <div class="stat"><b>{{ tk.time.tri }}</b><span>more when the false-positive calculator runs ({{ tk.time.tri_min }} to {{ tk.time.tri_max }})</span></div>
+  </div>
+  <p class="small">Most stars never get that far: they stop at the search or the cheap gates, after seconds. That ordering is what makes searching thousands of stars affordable. These timings come from a handful of test stars, so they are a guide, not a guarantee.</p>
+</section>
+
+<section class="wrap section" id="checks">
+  <h2>How the code itself is checked</h2>
+  <div class="cols3 explain two-up">
+    {% for c in tk.ci %}<div><h3>{{ c.title }}</h3><p>{{ c.text }}</p><p class="small"><a href="{{ c.url }}"><code>{{ c.file }}</code></a></p></div>{% endfor %}
+  </div>
+  <h3>Known answers</h3>
+  <p>The toolkit has to get four stars right whose answers are already known. In the validation run it was correct on {{ tk.answers_ok }} of {{ tk.answers|length }}{% if tk.answers_exact != tk.answers|length %}, though not always with a clean pass{% endif %}.</p>
+  <div class="tablewrap"><table class="data">
+    <thead><tr><th>Star</th><th>What it is</th><th>It should</th><th>What happened</th></tr></thead>
+    <tbody>{% for a in tk.answers %}<tr><th scope="row">TIC {{ a.tic }}</th><td>{{ a.what|capitalize }}</td><td>{{ a.expected|capitalize }}</td><td>{{ a.got }}.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small">Source: <a href="{{ tk.report_url }}">validation report</a>.</p>
 </section>
 
 <section class="wrap section">
@@ -43,10 +64,11 @@
 <section class="wrap section">
   <h2>The frozen cutoffs</h2>
   <p>Pass/fail cutoffs live in numbered files that are never edited after use. A change becomes a new version with a written reason, and a test fails if a registered file is altered. The lists below are read straight from the current files in <a href="{{ site.repo }}/tree/main/calibration">calibration/</a>.</p>
+  <p>The current search cutoffs, each set by the strongest signal the upside-down null run produced: a repeating dip must score above <strong>{{ tk.cutoffs.periodic.semi }}</strong> season by season or <strong>{{ tk.cutoffs.periodic.coherent }}</strong> with all data together (<code>{{ tk.cutoffs.periodic.file }}</code>). A single dip must score above <strong>{{ tk.cutoffs.single.short_under_6h }}</strong> if it lasts under 6 hours and <strong>{{ tk.cutoffs.single.long_6h_plus }}</strong> if it lasts longer (<code>{{ tk.cutoffs.single.file }}</code>). These hold for the samples they were measured on; a new search measures its own.</p>
   <div class="gatesets">
     {% for g in gates %}
     <details class="gateset"{% if loop.first %} open{% endif %}>
-      <summary>{{ g.name|capitalize }}, version {{ g.version }} <span class="small">({{ g.gates|length }} gates, <code>{{ g.file }}</code>)</span></summary>
+      <summary>{{ g.name|capitalize }}, version {{ g.version }} <span class="small">({% if g.gates %}{{ g.gates|length }} gates, {% else %}settings, {% endif %}<code>{{ g.file }}</code>)</span></summary>
       <ol class="gates">
         {% for x in g.gates %}<li><code>{{ x.id }}</code> {{ x.label }}</li>{% endfor %}
       </ol>
