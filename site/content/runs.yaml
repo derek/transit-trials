@@ -108,15 +108,18 @@
   name: Re-vetting undecided NASA candidates
   date: 2026-11-26
   kind: planets
-  sample: One undecided TESS candidate (TOI-7871.01), chosen from 5,322 with no follow-up
-  result: Not settled. Narrowed to one question; needs a high-resolution image
+  sample: "Undecided TESS candidates with a strong signal, 8+ sectors, a bright star and no follow-up: TOI-7871.01 first, then a batch of 8"
+  result: "Of 9 re-vetted, 2 ruled out (a pair of stars; a dip on a faint neighbour), 2 survive every desk test, 5 not settled. Each needs a telescope to finish"
   funnel:
     - {label: Undecided TOIs (PC or APC), n: 5322}
     - {label: "Strong signal, 8+ sectors, bright, no follow-up yet", n: 13}
-    - {label: Re-vetted, n: 1}
-    - {label: Settled, n: 0}
-  completeness: A single target; not a search.
-  source: cases/TIC279475441/REPORT.md
+    - {label: "Not already flagged or published", n: 9}
+    - {label: Re-vetted, n: 9}
+    - {label: Ruled out, n: 2}
+    - {label: Survive every desk test, n: 2}
+  completeness: "Not a search: 9 hand-picked candidates. Of the 13 that passed the filter, 2 already had TFOP notes calling them binaries, 1 is in two papers, and 1 is too shallow on a variable star to test."
+  source: searches/toi-revet-batch-2026-11-26/REPORT.md
+  folders: [searches/toi-revet-batch-2026-11-26/]
 - id: external-zenodo
   name: Checking other people's claims
   date: 2026-11-26
