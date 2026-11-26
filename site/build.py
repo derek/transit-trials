@@ -17,6 +17,7 @@ Adding a case folder with a case.yaml is all it takes for a new page to appear.
 A case.yaml that breaks the schema stops the build with a message saying why.
 """
 import csv
+import datetime
 import glob
 import json
 import os
@@ -269,6 +270,48 @@ def linkpaths(html, repo, root=None):
     return ''.join(out)
 
 
+def run_finished(run, root=None):
+    """When a search finished (UTC), or None if nobody recorded it.
+
+    Taken from the run's `finished_utc` in runs.yaml, else from the `utc` in the provenance.json of its search
+    folder. Never guessed: a commit time says when files were added, not when the search ran.
+    """
+    root = root or ROOT
+    stamp = run.get('finished_utc')
+    if not stamp:
+        for f in [run['source']] + run.get('folders', []):
+            parts = f.strip('/').split('/')
+            if parts[0] != 'searches' or len(parts) < 2:
+                continue
+            prov = os.path.join(root, parts[0], parts[1], 'provenance.json')
+            if os.path.exists(prov):
+                stamp = json.load(open(prov, encoding='utf-8')).get('utc')
+                if stamp:
+                    break
+    if not stamp:
+        return None
+    try:
+        when = datetime.datetime.fromisoformat(str(stamp).replace('Z', '+00:00'))
+    except ValueError:
+        raise SchemaError(f'run {run["id"]}: finish time "{stamp}" is not an ISO date-time')
+    if when.tzinfo is None:
+        raise SchemaError(f'run {run["id"]}: finish time "{stamp}" needs a time zone (end it with Z for UTC)')
+    return when.astimezone(datetime.timezone.utc)
+
+
+def newest_first(runs, root=None):
+    """Most recent search first. A run with no recorded time sorts by its date, after the timed runs of that day,
+    and runs that tie keep the newest-last order of runs.yaml."""
+    for i, r in enumerate(runs):
+        when = run_finished(r, root)
+        day = datetime.date.fromisoformat(str(r['date']))
+        r['when'] = f'{(when or day).day} {(when or day):%b %Y}'
+        r['when_time'] = f'{when:%H:%M} UTC' if when else None
+        r['when_iso'] = when.strftime('%Y-%m-%dT%H:%MZ') if when else str(day)
+        r['_sort'] = (when.strftime('%Y-%m-%dT%H:%M:%S') if when else str(day), i)
+    return sorted(runs, key=lambda r: r['_sort'], reverse=True)
+
+
 def load_toolkit(site):
     """The shared toolkit's measured numbers, read from the validation run and checked against its raw files.
 
@@ -443,7 +486,7 @@ def build():
         ('index.html', 'index.html', {}),
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
-        ('searches/index.html', 'searches.html', {'runs_new': sorted(runs, key=lambda r: str(r['date']), reverse=True)}),
+        ('searches/index.html', 'searches.html', {'runs_new': newest_first(runs)}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),

@@ -123,6 +123,23 @@ def test_every_search_is_on_the_searches_page(built):
     assert 'href="../searches/"' in read('cases', 'index.html')      # in the main navigation
 
 
+def test_searches_are_listed_newest_first(tmp_path):
+    import json
+    for name, utc in [('early-2026-01-02', '2026-01-02T03:00:00Z'), ('late-2026-01-02', '2026-01-02T21:30:00Z')]:
+        (tmp_path / 'searches' / name).mkdir(parents=True)
+        (tmp_path / 'searches' / name / 'provenance.json').write_text(json.dumps({'utc': utc}))
+    runs = [{'id': 'late', 'date': '2026-01-02', 'source': 'searches/late-2026-01-02/REPORT.md'},
+            {'id': 'untimed', 'date': '2026-01-02', 'source': 'cases/TIC1/REPORT.md'},
+            {'id': 'early', 'date': '2026-01-02', 'source': 'searches/early-2026-01-02/'},
+            {'id': 'older', 'date': '2026-01-01', 'source': 'cases/TIC2/REPORT.md'},
+            {'id': 'stated', 'date': '2026-01-03', 'source': 'cases/TIC3/REPORT.md', 'finished_utc': '2026-01-03T01:00:00Z'}]
+    out = site_build.newest_first(runs, str(tmp_path))
+    assert [r['id'] for r in out] == ['stated', 'late', 'early', 'untimed', 'older']
+    assert out[1]['when_time'] == '21:30 UTC' and out[3]['when_time'] is None      # never a made-up time
+    with pytest.raises(site_build.SchemaError):
+        site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
+
+
 def test_repository_links_point_at_real_files(built):
     repo = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))['repo']
     n = 0

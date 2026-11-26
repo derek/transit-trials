@@ -85,7 +85,7 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
 | File | What it feeds |
 | --- | --- |
 | `site/content/tests.yaml` | the catalogue of falsification tests (name, question, what it guards against) |
-| `site/content/runs.yaml` | one entry per search: sample, funnel counts, result, completeness. Every folder in `searches/` must be claimed by a run (`source`, or the optional `folders` list) or the build fails |
+| `site/content/runs.yaml` | one entry per search: sample, funnel counts, result, completeness. Every folder in `searches/` must be claimed by a run (`source`, or the optional `folders` list) or the build fails. The Searches page lists runs newest first by finish time: the `utc` in the search folder's `provenance.json`, or an optional `finished_utc: 2026-12-01T14:30:00Z` on the run; without either, only the date is shown |
 | `site/content/site.yaml` | labels, safeguards, limits |
 | `site/content/glossary.yaml` | the glossary |
 | `docs/PROCESS_GUIDE.md` | rendered as the full process guide page |
