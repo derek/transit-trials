@@ -274,3 +274,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: too weak 178, wavy light between dips 113, odd/even 76, secondary eclipse 68, other 7"}
   completeness: "60 fake planets planted (0.7-3 Earth radii, 0.2-1 d): 47 found, 15 passed the gates. Both known planets in range were found, but both fail the flatness check by a small margin, so they would have been rejected if new."
   source: searches/usp-kmdwarfs-2026-11-26/README.md
+- id: mdwarf-south-cvz-faint-qlp
+  name: Faint red dwarfs, southern continuous-viewing zone (MIT Quick-Look light curves)
+  date: 2026-11-26
+  kind: planets
+  sample: the 42 red (M) dwarfs within 10° of the south ecliptic pole that had never been searched because NASA's pipeline made no light curve for them; searched with MIT Quick-Look (QLP) light curves
+  result: Clean negative. The strong signals came from two spotted, spinning stars and the ~100-day instrument signal
+  funnel:
+    - {label: Stars searched, n: 42}
+    - {label: Signals that stood out, n: 10, note: "on 3 stars; 1 was a copy of a stronger signal"}
+    - {label: Not already known, n: 9, note: "none of these stars is on a NASA list"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 6, secondary eclipse 2, odd/even 1"}
+  completeness: "40 fake planets planted: 23 found, 15 passed the gates. 2-4 Earth radii under 5 days: 14 of 14 found, 8 passed; 1-2 Earth radii: 5 of 18 found. No known candidate in the sample."
+  source: searches/mdwarf-south-cvz-qlp-2026-11-26/data/injections.json
