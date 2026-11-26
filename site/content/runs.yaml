@@ -143,3 +143,16 @@
     - {label: Added to the toolkit as gates, n: 2}
   completeness: "Held-out half: the Gaia eclipsing-binary neighbour test failed 0 of 623 planets and caught 62 of 502 false positives; the velocity-scatter test failed 8 of 484 planets and caught 96 of 380."
   source: searches/vetting-tests-2026-11-26/README.md
+- id: ttv-search
+  name: Transit-timing search for hidden planets
+  date: 2026-11-26
+  kind: planets
+  sample: 346 known TESS planets and candidates on 338 stars, each with strong single transits and years of TESS data
+  result: No new planet. Two eclipsing star pairs (TOI-924, TOI-1425) whose eclipse times drift as a third star would cause
+  funnel:
+    - {label: Planets and candidates timed, n: 346, note: "28 could not be measured (too few usable transits or no light curve)"}
+    - {label: Above the noise-only cutoff, n: 11}
+    - {label: Passed all timing checks, n: 9, note: "seven already published: TOI-216, TOI-2202, HD 28109, TOI-1408, TOI-1859, and the star triples TOI-275 and TOI-827"}
+    - {label: New leads (third stars, not planets), n: 2}
+  completeness: Of fake timing wobbles hidden in the stars' own data, 61% were found at 8 times the timing error (median 18 minutes), 23% at 4 times and 1% at 2 times. None of 1,227 noise-only fakes passed. Missed published small wobbles (TOI-1611, 6.5 minutes) and TOI-270.
+  source: searches/ttv-search-2026-11-26/REPORT.md
