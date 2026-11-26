@@ -1,10 +1,10 @@
 # transit-trial
 
-A plain-language, living record of how a new exoplanet gets found in public data, and how you try to prove yourself wrong before telling anyone.
+A plain-language, living record of how new things get found in public astronomy data (so far an exoplanet, two eclipsing binary stars and four hidden third stars), and how you try to prove yourself wrong before telling anyone.
 
 Each candidate is treated like a defendant: the search is the accusation, and the falsification tests are the trial. Most candidates are "convicted" of being something other than a planet. The ones that survive earn the right to be called a **planet candidate**, which is still not a planet.
 
-The first case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away, found in NASA TESS data in November 2026.
+The first case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away, found in NASA TESS data in November 2026. The other six are star cases, not planets; see [Stellar cases](#stellar-cases-eclipsing-binaries-and-hidden-third-stars) below.
 
 No new telescopes were used. Everything here comes from public archives (mainly MAST, Gaia, ExoFOP and NASA ADS), and the analysis was done with an AI assistant (Claude, by Anthropic).
 
@@ -68,12 +68,56 @@ So the realistic routes for an amateur-found candidate are: (1) contact the ExoF
 
 ---
 
+## Stellar cases: eclipsing binaries and hidden third stars
+
+The same trial approach works for stars. Six star cases were found in November 2026 and re-tested on 26 Nov 2026 with every lesson from the planet work ([re-test report](searches/stellar-retest-2026-11-26/REPORT.md)).
+
+### What they are
+
+- An **eclipsing binary** is two stars orbiting each other, lined up so that each passes in front of the other. The light dips twice per orbit. The dips are usually much deeper than a planet's, and there is a second dip half an orbit later.
+- A **hidden third star** shows up in eclipse timing. If a third star circles an eclipsing pair, the pair moves towards and away from us, so its light takes a little more or less time to arrive, and the third star's gravity also tugs the orbit. The eclipses then come early, then late, then early again, by minutes to hours. This is called an **eclipse timing variation (ETV)**.
+
+### How a star case is tried
+
+| Question | Test | What failure would look like |
+| --- | --- | --- |
+| Is the eclipse on the right star? | Difference images in every sector; every Gaia star within 100" tested as the source | The missing light comes from a neighbour |
+| Could a faint neighbour do it? | A star can't lose more light than it has: anything fainter than −2.5 log₁₀(depth) magnitudes is ruled out; every brighter one is tested | A bright-enough neighbour fits as well as the target |
+| Do the stars match the eclipses? | Temperatures, distance and brightness from Gaia and 2MASS vs star sizes from a two-star eclipse fit | Predicted and measured brightness disagree |
+| Could noise or starspots fake the timing wobble? | Copy the star's own eclipse into its own light curve at quiet times and measure the "wobble" (12 times); the real one must be at least 5× the largest | Real wobble within reach of the fakes |
+| Does the method find a wobble that is really there? | Hide the best-fit wobble (full, half, quarter size) and recover it | Missed, or the wrong period comes back |
+| Is it a turning orbit instead? | Primary and secondary eclipses: a third star shifts both the same way, a turning oval orbit shifts them oppositely | They move in opposite directions |
+| Is it physically possible? | Third-star mass from the wobble vs the system's brightness; size of the direct-gravity effect | Impossible masses (then the light-travel model alone is wrong) |
+| Already known? | ADS, SIMBAD, VSX, VizieR, NASA's TCE lists, TOI and CTOI lists; Gaia's own orbit and acceleration solutions | Someone reported it |
+
+### Status of the star cases
+
+| Case | What | Status after re-test (26 Nov 2026) |
+| --- | --- | --- |
+| [TIC 53820968](cases/TIC53820968/) | New eclipsing binary, 4.99 d, two Sun-like stars | Survives every test. NASA's own pipeline independently points at it. VSX draft ready |
+| [TIC 64143368](cases/TIC64143368/) | New eclipsing binary, 6.62 d, deep eclipses | Survives. Caveat: possible companion closer than 1" |
+| [TIC 300560295](cases/TIC300560295/) | Third star, ~6-year orbit | Survives, strong. Gaia also sees it |
+| [TIC 167208380](cases/TIC167208380/) (EBLM J0629-67) | Third star tugging a pair by up to 2 hours; orbit tilting | Survives. The most unusual; likely a tight triple |
+| [TIC 55369219](cases/TIC55369219/) (HD 34001) | Third star, 623-day orbit | Survives, strong. Gaia also sees it |
+| [TIC 167304040](cases/TIC167304040/) | Slow common timing drift | Survives only as a lead: drift is real, orbit unknown, no independent support |
+
+None of the six has been submitted anywhere. Next steps: a check against Gaia DR4 on 2 Dec 2026 (most useful for HD 34001), and full gravity models of the triples.
+
+---
+
 ## Repository layout
 
 ```
 README.md                  this file
+searches/                  code and data for searches that produced several cases (see searches/README.md)
+  eb-search-2026-11-24/          eclipsing-binary search + VSX drafts
+  third-body-search-2026-11-24/  eclipse-timing search for third stars
+  stellar-retest-2026-11-26/     re-test of all six star cases: REPORT.md, PROCESS_NOTES.md, scripts, data, figures
 cases/
-  TIC38699429/             first case
+  TIC53820968/ TIC64143368/        eclipsing binaries: REPORT.md + figures
+  TIC300560295/ TIC167208380/
+  TIC55369219/ TIC167304040/       hidden-third-star candidates: REPORT.md + figures
+  TIC38699429/             first (planet) case
     REPORT.md              the full write-up, in plain language
     CTOI_TIC38699429_draft.md   values ready for the ExoFOP form, once allowed
     scripts/               the Python used for search, vetting and fitting
@@ -83,7 +127,7 @@ cases/
     paper/                 paper draft (PDF + LaTeX), new tests, PROCESS_NOTES.md, numbers.md
 ```
 
-New cases go in `cases/<TIC id>/` with the same shape. A case is never deleted when it fails: the killed ones are the best teaching material.
+New cases go in `cases/<TIC id>/`. A planet case keeps its own scripts and data; a star case has a REPORT.md and figures and links to the search folder that holds the code. A case is never deleted when it fails: the killed ones are the best teaching material.
 
 ## Status of TIC 38699429.01
 
