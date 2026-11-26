@@ -143,13 +143,17 @@
           ctx.fillText('What is happening (to scale)', 10, 10);
         }
       }
-      var c = setup(cv), g = c.ctx, box = { x: 72, y: opts.hero ? c.h * 0.58 : 14, w: c.w - 92, h: (opts.hero ? c.h * 0.42 : c.h) - 58 };
+      var c = setup(cv), g = c.ctx, box = opts.hero ? { x: 58, y: c.h * 0.6, w: c.w - 116, h: c.h * 0.4 - 58 } : { x: 72, y: 14, w: c.w - 92, h: c.h - 58 };
       if (!opts.hero) { g.clearRect(0, 0, c.w, c.h); g.fillStyle = C.bg2; g.fillRect(0, 0, c.w, c.h); }
       var fmin = Math.min.apply(null, st.model.f), depth = 1 - fmin;
       var lo = -Math.max(depth * 1.25, 0.00012) * 100, hi = -lo * 0.18;
       var hpr = hoursPerRadius(st.rs), xr = [-X * hpr, X * hpr];
       var a = axes(g, box, xr, [lo, hi], ticks(xr[0], xr[1], 6), ticks(lo, hi, opts.hero ? 2 : 4),
-        'Hours from mid-transit (10-day orbit)', 'Brightness change', pct);
+        'Hours from mid-transit (10-day orbit)', opts.hero ? '' : 'Brightness change', pct);
+      if (opts.hero) {   // the side label would push the chart off-centre, so it goes above the chart instead
+        g.fillStyle = C.muted; g.font = '12px system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'bottom';
+        g.fillText('Brightness change', 12, box.y - 10);
+      }
       g.strokeStyle = C.s1; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
       st.model.x.forEach(function (xx, i) { var px = a.X(xx * hpr), py = a.Y((st.model.f[i] - 1) * 100); if (i) g.lineTo(px, py); else g.moveTo(px, py); });
       g.stroke();
@@ -740,7 +744,7 @@
     var cv = document.getElementById('herocanvas');
     if (!cv) return;
     var lab = transitLab({ scene: 'herocanvas', curve: 'herocanvas', hero: true });
-    lab.st.rs = 0.9; lab.st.rp = 12; lab.st.b = 0.25;
+    lab.st.rs = 0.9; lab.st.rp = 12; lab.st.b = 0;   // straight across the middle of the star
     lab.start();
     redraws.push(lab.draw);
   }
