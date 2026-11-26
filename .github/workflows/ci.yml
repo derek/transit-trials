@@ -1,8 +1,9 @@
 name: CI
 
-# Runs the full test suite, the frozen-cutoff check and the website build on
-# every pull request. Branch protection on main requires the "tests" job, so
-# nothing reaches main untested.
+# Runs the test suite, the frozen-cutoff check and the website build on every
+# pull request. A website-only pull request runs just the website tests; any
+# other change runs the full suite. Branch protection on main requires the
+# "tests" job, so nothing reaches main untested.
 #
 # If "tests" passes, the "auto-merge" job merges the pull request (merge
 # commit, same as before) and then starts the website deploy. Draft pull
@@ -45,8 +46,25 @@ jobs:
         run: |
           pip install --require-hashes -r requirements.lock
           pip install -r site/requirements.txt
-      - name: Tests
+      - name: Decide which tests this change needs
+        # A pull request that only touches the website (site/ and its own test file) runs the website
+        # tests. Anything else, and every push to main, runs the full suite. See tools/ci_scope.py.
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          scope=full
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            scope=$(git diff --name-only "$BASE_SHA"...HEAD | python3 tools/ci_scope.py)
+          fi
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "Test scope: $scope"
+      - name: Tests (full suite)
+        if: steps.scope.outputs.scope != 'site'
         run: pytest tests -q
+      - name: Tests (website only)
+        if: steps.scope.outputs.scope == 'site'
+        run: pytest tests/test_site.py tests/test_ci_scope.py -q
       - name: Frozen cutoffs unchanged
         run: python3 tools/frozen.py
       - name: Website builds
