@@ -60,7 +60,11 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; gap: 12px; min-height: 56px; }
 .brand { display: flex; align-items: center; gap: 8px; font: 600 1.1rem var(--serif); color: var(--text); text-decoration: none; margin-right: auto; white-space: nowrap; }
-.top nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+.top nav { display: flex; align-items: center; gap: 18px; }
+.navgroup { display: flex; align-items: center; gap: 6px; }
+.navgroup + .navgroup { border-left: 1px solid var(--line); padding-left: 18px; }
+.navlabel { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint, var(--muted)); white-space: nowrap; }
+.top nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .top nav a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: .95rem; white-space: nowrap; }
 .top nav a:hover { color: var(--text); background: var(--card); }
 .top nav a[aria-current] { color: var(--text); background: var(--card2); }
@@ -68,7 +72,11 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .themebtn:hover { color: var(--text); }
 @media (max-width: 860px) {
   .bar { flex-wrap: wrap; padding-top: 6px; }
-  .top nav { order: 3; width: 100%; margin: 0 -16px; padding: 0 12px 6px; width: calc(100% + 32px); }
+  .top nav { order: 3; width: 100%; padding: 0 0 8px; flex-direction: column; align-items: stretch; gap: 2px; }
+  .navgroup + .navgroup { border-left: 0; padding-left: 0; }
+  .navlabel { flex: none; width: 6.6rem; }
+  .top nav ul { flex-wrap: wrap; }
+  .top nav a { padding: 7px 9px; }
   .top { position: static; }
 }
 
@@ -325,11 +333,11 @@ a.path { overflow-wrap: anywhere; }
   .glance .g-cases { order: 5; margin-top: 6px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
   .glance .g-word { display: inline; } .glance .g-none { display: none; }
 }
-@media (max-width: 860px) {
-  /* The menu scrolls sideways on a phone; fade its right edge so it is clear there is more. */
-  .top nav ul { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 24px; }
 }
 .caselist li { padding: 10px 0; border-bottom: 1px solid var(--line); } .caselist li:last-child { border-bottom: 0; }
 .caselist .badge { margin-right: 6px; }
 h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .caselist { list-style: none; padding-left: 0; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.door h2 { margin-top: 4px; } .door .cta { margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 860px) { .doors { grid-template-columns: 1fr; } }
