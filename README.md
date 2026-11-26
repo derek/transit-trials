@@ -4,7 +4,12 @@ A plain-language, living record of how a new exoplanet gets found in public data
 
 Each candidate is treated like a defendant: the search is the accusation, and the falsification tests are the trial. Most candidates are "convicted" of being something other than a planet. The ones that survive earn the right to be called a **planet candidate**, which is still not a planet.
 
-The first case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away, found in NASA TESS data in November 2026.
+Cases so far:
+
+| Case | Search | Verdict |
+| --- | --- | --- |
+| **[TIC 38699429.01](cases/TIC38699429/)** | Run 1: 4,028 red dwarfs with 20+ TESS sectors (Nov 2026) | Survived: strong planet candidate, a possible sub-Neptune in the habitable zone of a red dwarf 190 light-years away |
+| **[TIC 278139343](cases/TIC278139343/)** | Run 2: 3,821 red dwarfs with 10-19 sectors (Nov 2026) | Convicted: a background eclipsing binary 23" away. Run 2 found no surviving candidate (a clean negative) |
 
 No new telescopes were used. Everything here comes from public archives (mainly MAST, Gaia, ExoFOP and NASA ADS), and the analysis was done with an AI assistant (Claude, by Anthropic).
 
@@ -44,7 +49,7 @@ This is the core of the project. Each test is designed so that a specific non-pl
 | Is the star the size we think? | The transit's shape gives the star's density; compare with the catalogue | Densities disagree, pointing to a different host |
 | Does it predict the future? | Fix the timing on old data, then check newer data the search never saw | Dips missing or late |
 | Is it the instrument? | Flip the data upside down and search again. Noise makes bumps as often as dips, so a real dip should have no equally strong "bump" twin | Flipped data gives an equally strong signal |
-| Is it already known? | Check ExoFOP, NASA Exoplanet Archive, NASA's own detections (TCEs), the literature (ADS), SIMBAD | Someone already reported it |
+| Is it already known? | Check ExoFOP, NASA Exoplanet Archive, NASA's own detections (TCEs), the literature (ADS), SIMBAD. Since case 2 the TCE check runs first, and SPOC's own centroid offset is read when a TCE exists | Someone already reported it |
 | Hidden companion star? | Gaia's measure of how "wobbly" the star looks (RUWE) | High RUWE or a listed binary |
 
 A candidate that passes all of these is a strong **planet candidate**. It is still not confirmed, because some explanations can only be ruled out with new observations.
@@ -80,6 +85,10 @@ cases/
     data/                  small result files (see data/README.md)
     figures/               light-curve plots for each candidate examined
     falsify/               independent falsification pass: REPORT.md, scripts, data, figures
+  TIC278139343/            second case (search run 2, a clean negative)
+    REPORT.md              the full write-up, in plain language
+    PROCESS_NOTES.md       every gate, threshold and process change since case 1
+    scripts/ data/ figures/
 ```
 
 New cases go in `cases/<TIC id>/` with the same shape. A case is never deleted when it fails: the killed ones are the best teaching material.
