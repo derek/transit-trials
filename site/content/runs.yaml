@@ -53,12 +53,28 @@
   date: 2026-11-26
   kind: planets
   sample: 4,557 orange (K) dwarfs
-  result: Negative. No surviving candidate
+  result: Clean negative. No new signal passed the gates
   funnel:
     - {label: Stars searched, n: 4557}
-    - {label: Surviving candidates, n: 0}
-  completeness: Of 69 known planets the search re-found, only 45 passed the gates (65%), so the gates lose about a third of real planets.
-  source: docs/PROCESS_GUIDE.md
+    - {label: Signals that stood out, n: 322}
+    - {label: Not already known, n: 171}
+    - {label: Passed the gates, n: 0, note: "195 signals that were new at the time were put through the gates; 193 failed the first light-curve gate and 2 the consistency gate"}
+  completeness: Found 68 of the 102 known planet candidates in these stars among its top five signals. Of 69 known planets and candidates put through the same gates, 43 passed (62%), so the gates lose more than a third of real planets.
+  source: searches/kdwarf-planet-search-2026-11-26/numbers.md
+- id: circumbinary
+  name: Circumbinary planet hunt
+  date: 2026-11-26
+  kind: planets
+  sample: 282 eclipsing binaries, mostly in the TESS southern continuous-viewing zone (planets that would orbit both stars)
+  result: Clean negative. Four stars stood out and all four were explained
+  funnel:
+    - {label: Eclipsing binaries searched, n: 282, note: "one of the 282 could not be measured"}
+    - {label: Dips examined, n: 1838}
+    - {label: Passed the per-dip checks, n: 188}
+    - {label: Stars above the noise-only cutoff, n: 4, note: "two were the binary's own eclipses, one a background eclipsing binary already flagged by NASA's pipeline, one a camera glitch"}
+    - {label: Candidates, n: 0}
+  completeness: Low. The one known circumbinary planet in the sample, TOI-1338 b, scored 23.7 against a cutoff of 24.1 and was missed. Of 846 fake dips, 21% of the deepest (Jupiter-sized) were recovered, 9% of the next size down, and almost none shallower than 0.2%.
+  source: searches/circumbinary-hunt-2026-11-26/numbers.md
 - id: single-transit
   name: Single-transit run
   date: 2026-11-26
