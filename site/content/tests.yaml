@@ -224,3 +224,11 @@ gaia_rv_scatter:
   fail_looks_like: Velocity scatter of many kilometres per second.
   group: star
   applies_to: [planet-candidate, single-transit, impostor]
+aperture:
+  name: Aperture-size test
+  question: Does the missing light sit where the star is?
+  impostor: Background eclipsing binary a pixel or more away
+  how: In our own photometry of the raw TESS images, measure the missing light inside small and large circles centred on the star. On the target, about half is already inside one pixel. A fake dip planted one, two and three pixels away shows what an off-target source would look like, and a circle centred on a suspect neighbour shows whether the light is missing there. Added 26 Nov 2026; no frozen cutoff yet.
+  fail_looks_like: The missing light keeps growing as the circle widens, or is largest in a circle centred on a neighbour.
+  group: pixels
+  applies_to: [planet-candidate, single-transit, impostor]
