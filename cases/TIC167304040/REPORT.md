@@ -1,0 +1,24 @@
+# TIC 167304040 (ASAS J063202-6750.7): eclipsing pair with a slow timing drift
+
+**Status: survives as "probably a third star, orbit unknown". The weakest of the four triple candidates.**
+
+## What it is
+Two stars eclipsing each other every **5.819 days** in a slightly oval orbit, about 2,100 light-years away. Their eclipse times show two things:
+1. The two kinds of eclipse slowly drift apart and together. That is the oval orbit turning, which is expected and not news.
+2. On top of that, **both** kinds of eclipse drift together by about 30 minutes over 2019-2026, along a curve. That common drift is what a third star on a long orbit would do.
+
+## How we tried to kill it (26 Nov 2026)
+| Test | Result |
+|---|---|
+| Re-timed from scratch (20 sectors, 140 eclipses) | 29.5 min common drift, as on 24 Nov |
+| Biggest wobble this star's own noise can fake (12 trials) | 1.4 min, vs 29.5 min real (21×) |
+| Hidden fake wobbles | Found every time, **but** the method returned orbits from 9 to 27 years and sizes from 5 to 34 minutes. TESS has only 6.5 years of data, too short for a full cycle |
+| On the right star? Pixel test, 4 sectors | On target (0.9 ± 0.1"); no Gaia star within 100" is bright enough |
+| Independent evidence | None. Gaia RUWE is normal (1.12) and there's no acceleration solution. Gaia's own orbit (0.756 d) doesn't match the eclipses and looks like a Gaia error |
+| Already known? | 19 papers. Kim+2018 found no apsidal motion or third body in older, noisier data; Tang+2025 measured the orbit shape. No third-star claim |
+
+## Verdict
+The drift is real (not noise, not the turning orbit), and a long-period third star is the natural explanation. But the earlier "about 9 years" was over-precise: the orbit can't be measured yet, and nothing else confirms a third star. Treat it as a lead, not a finding. Gaia DR4 or more years of TESS data are needed.
+
+## Files
+`figures/TIC167304040_etv_retest.png`, `figures/TIC167304040_timing_2026-11-24.png`. Data and code: [`searches/stellar-retest-2026-11-26/`](../../searches/stellar-retest-2026-11-26/).
