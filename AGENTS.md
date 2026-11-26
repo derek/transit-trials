@@ -16,6 +16,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 ## Always
 - Get data through `lccache` ([docs/data-cache.md](docs/data-cache.md)); check the cache before downloading.
 - Write one verdicts row per star and test ([docs/verdicts.md](docs/verdicts.md)), and include your model id in `code_version` ([docs/MODELS.md](docs/MODELS.md)).
+- Run TRICERATOPS on every survivor: any candidate that the star, fit, pixel and LEO-Vetter tests did not rule out (step 7 of [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md)). `tools/transit` `deep_periodic` does this by default; it skips only candidates already ruled out. Report FPP and NFPP together.
 - Set detection cutoffs from an upside-down (null) run of the same search on the same sample.
 - Make every new gate fail once on purpose, and add it to `tests/`.
 - Write `provenance.json` next to each run's output (`tools/provenance.py`).
