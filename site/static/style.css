@@ -254,6 +254,21 @@ table.log { min-width: 820px; font-size: .84rem; }
 .guide .tablewrap { max-height: none; margin-bottom: 1em; }
 .guide li { margin-bottom: .45em; }
 
+/* page contents */
+.toc ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; counter-reset: toc; padding: 0; margin: 6px 0 0; }
+.toc li { counter-increment: toc; }
+.toc a { display: inline-flex; gap: 7px; align-items: center; min-height: 38px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); text-decoration: none; font-size: .9rem; }
+.toc a::before { content: counter(toc); color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc a:hover { border-color: var(--accent); }
+.swatch.sq { border-radius: 1px; }
+.swatch.col { width: 6px; height: 14px; border-radius: 1px; } .swatch.col.short { height: 6px; align-self: flex-end; margin-bottom: 3px; }
+.labctl .check { flex-wrap: nowrap; }
+.swatch.okc { background: var(--good); } .swatch.noc { background: var(--bad); }
+.mark { display: inline-block; width: 12px; height: 12px; box-sizing: border-box; font-weight: 700; line-height: 12px; text-align: center; }
+.mark.ring { border: 2px solid var(--text); border-radius: 50%; }
+.mark.diamond { border: 2px solid var(--bad); transform: rotate(45deg) scale(.82); }
+.mark.plus { color: var(--s1); font-size: 17px; } .mark.x { color: var(--bad); font-size: 16px; }
+.labctl input:disabled { opacity: .4; }
 /* labs */
 .lab { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 18px 0 26px; }
 .lab > * { min-width: 0; }

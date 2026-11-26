@@ -7,6 +7,19 @@
   <p class="lede">A planet is far too faint to see next to its star. But if its orbit is lined up just right, it crosses the star's face once per orbit and blocks a little light. That small, regular dip is a <strong>transit</strong>, and it is how most known planets were found.</p>
 </section>
 
+<nav class="wrap toc" aria-label="On this page">
+  <ol>
+    <li><a href="#lab">Make a dip</a></li>
+    <li><a href="#fold">Stack many orbits</a></li>
+    <li><a href="#nullrun">Flip it upside down</a></li>
+    <li><a href="#blend">A blended pair of stars</a></li>
+    <li><a href="#pixels">Find the real source</a></li>
+    <li><a href="#oddeven">Odd against even</a></li>
+    <li><a href="#single">One dip, many periods</a></li>
+    <li><a href="#timing">A third star and the clock</a></li>
+  </ol>
+</nav>
+
 <section class="wrap section" id="lab">
   <h2>1. Make a dip</h2>
   <p>Drag the sliders. The top panel shows the star and the planet as if you could see them. The bottom panel shows what a telescope actually records: brightness over time.</p>
@@ -67,8 +80,35 @@
   <p>Slide the trial period away from 1.000 and the dip smears out and vanishes. A search does exactly this, about 100,000 times per star, keeping the periods where a dip appears. The catch: with enough tries, noise alone sometimes lines up. That is why every detection threshold on this site is set from a <a href="{{ root }}falsification/#null">null run</a>.</p>
 </section>
 
+<section class="wrap section" id="nullrun">
+  <h2>3. Flip it upside down to learn what noise can do</h2>
+  <p>A search always returns a best period, even for a star with nothing orbiting it. So how high does a score have to be before it means something? Here is a trick: turn the record upside down and search it again. Dips become bumps, so the search can no longer find a real transit, but the noise looks the same either way up. The best score from the flipped record is what noise alone can do. This is the <strong>null run</strong>.</p>
+  <div class="lab" id="nulllab">
+    <div class="labview">
+      <canvas id="nullcurve" width="640" height="230" role="img" aria-label="Brightness of a star over 27 days, shown either as recorded or flipped upside down"></canvas>
+      <canvas id="nullscore" width="640" height="270" role="img" aria-labelledby="nullreadout"></canvas>
+      <ul class="legend"><li><span class="swatch s1" aria-hidden="true"></span>Search score, right way up</li><li><span class="swatch s2" aria-hidden="true"></span>Search score, upside down</li><li><span class="swatch dashline" aria-hidden="true"></span>Highest upside-down score</li></ul>
+      <p class="readout" id="nullreadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <label for="n-depth">Depth of the real dip <output id="o-ndepth"></output></label>
+      <input id="n-depth" type="range" min="0" max="0.6" step="0.01" value="0.25">
+      <label for="n-noise">Noise on each measurement <output id="o-nnoise"></output></label>
+      <input id="n-noise" type="range" min="0.1" max="0.5" step="0.01" value="0.2">
+      <label class="check"><input id="n-restless" type="checkbox"> Restless star (short glitches, up and down)</label>
+      <fieldset>
+        <legend>Show the record</legend>
+        <label class="check"><input type="radio" name="n-view" value="up" checked> Right way up</label>
+        <label class="check"><input type="radio" name="n-view" value="down"> Upside down</label>
+      </fieldset>
+      <div class="labbtns"><button type="button" class="btn" id="n-reseed">New noise</button></div>
+    </form>
+  </div>
+  <p>Set the real dip to "none" and press "New noise" a few times: the two scores stay about level. Now raise the depth slowly and watch the blue peak climb past the dashed line. In the real searches the null run is done across the whole sample of stars, and the cutoff is set from it before any candidate is looked at. The details are on the <a href="{{ root }}falsification/#null">falsification page</a>.</p>
+</section>
+
 <section class="wrap section" id="blend">
-  <h2>3. The most common false positive: a blended eclipsing binary</h2>
+  <h2>4. The most common false positive: a blended eclipsing binary</h2>
   <p>TESS has a wide view and coarse pixels: each one covers 21 arcseconds of sky, often holding several stars. Suppose a faint pair of stars in the background eclipse each other deeply. Mixed with the steady light of a bright star in the same pixel, their deep eclipse is watered down to a shallow dip that looks just like a planet around the bright star.</p>
   <div class="lab" id="blendlab">
     <div class="labview">
@@ -97,6 +137,108 @@
     <div><h3>How to detect it: the pixels</h3><p>Subtract images taken during the dip from images taken outside it. The light that goes missing marks the real source. If that spot is on a neighbour, the planet explanation is ruled out. See <a href="{{ root }}cases/tic-278139343/">TIC 278139343</a>.</p></div>
     <div><h3>How to detect it: the shape</h3><p>The pair's eclipse has its own length and V shape, set by <em>their</em> sizes. Watered down, it still does not fit the density of the bright star it appears to belong to.</p></div>
     <div><h3>What does not detect it</h3><p>Checks for noise, such as the upside-down null run, pass straight through: the dip is real. That is why no single test is trusted alone.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="pixels">
+  <h2>5. Find the real source in the pixels</h2>
+  <p>The blend above is caught by asking a simple question: <em>where</em> on the sky does the light go missing? Take the average image during the dips and subtract it from the average image between dips. Everything steady cancels out, and what is left is a small patch of light at the position of whichever star actually dims.</p>
+  <div class="lab" id="pixlab">
+    <div class="labview">
+      <canvas id="pixscene" width="640" height="250" role="img" aria-labelledby="pixreadout"></canvas>
+      <ul class="legend"><li><span class="mark ring" aria-hidden="true"></span>Target star</li><li><span class="mark diamond" aria-hidden="true"></span>Faint neighbour (30× fainter)</li><li><span class="mark plus" aria-hidden="true">+</span>Centre of the missing light</li></ul>
+      <p class="readout" id="pixreadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <fieldset>
+        <legend>Which star really dims?</legend>
+        <label class="check"><input type="radio" name="p-src" value="target"> The bright target</label>
+        <label class="check"><input type="radio" name="p-src" value="neighbour" checked> The faint neighbour</label>
+      </fieldset>
+      <label for="p-sep">Distance between the two stars <output id="o-psep"></output></label>
+      <input id="p-sep" type="range" min="0" max="60" step="1" value="30">
+      <label for="p-snr">How clearly the dip is detected <output id="o-psnr"></output></label>
+      <input id="p-snr" type="range" min="2" max="30" step="1" value="12">
+      <div class="labbtns"><button type="button" class="btn" id="p-reseed">New noise</button></div>
+    </form>
+  </div>
+  <p>The first two images look identical, and switching which star dims does not change them: the dip is far too small to see by eye, and the neighbour is lost in the target's glare. Only the difference image tells the two stories apart. Slide the stars together and the test stops working below about a third of a pixel, which is why a pass here is never the last word. A real example is <a href="{{ root }}cases/tic-278139343/">TIC 278139343</a>, where the missing light sat on a neighbour.</p>
+</section>
+
+<section class="wrap section" id="oddeven">
+  <h2>6. Odd against even, and the second eclipse</h2>
+  <p>Two stars orbiting each other make <em>two</em> eclipses per orbit: one when the smaller star crosses the bigger one, and one when it passes behind. If both look like shallow dips, a search can take them for a single planet with half the true period. Two quick checks catch this. Compare every other dip, and look halfway between dips for one that should not be there.</p>
+  <div class="lab" id="oelab">
+    <div class="labview">
+      <canvas id="oecurve" width="640" height="300" role="img" aria-labelledby="oereadout"></canvas>
+      <ul class="legend"><li><span class="swatch s1" aria-hidden="true"></span>Odd-numbered dips, or all data</li><li><span class="swatch s2 sq" aria-hidden="true"></span>Even-numbered dips</li><li><span class="swatch dashline" aria-hidden="true"></span>What is really there</li></ul>
+      <p class="readout" id="oereadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <fieldset>
+        <legend>What is really there</legend>
+        <label class="check"><input type="radio" name="e-what" value="planet"> One planet-sized object</label>
+        <label class="check"><input type="radio" name="e-what" value="pair" checked> Two stars eclipsing each other</label>
+      </fieldset>
+      <label for="e-ratio">Second eclipse, compared with the first <output id="o-eratio"></output></label>
+      <input id="e-ratio" type="range" min="0" max="100" step="1" value="60">
+      <label for="e-noise">Noise on each measurement <output id="o-enoise"></output></label>
+      <input id="e-noise" type="range" min="0.1" max="1.5" step="0.05" value="0.5">
+      <fieldset>
+        <legend>Which check</legend>
+        <label class="check"><input type="radio" name="e-view" value="oe" checked> Compare odd and even dips</label>
+        <label class="check"><input type="radio" name="e-view" value="half"> Look halfway between dips</label>
+      </fieldset>
+      <div class="labbtns"><button type="button" class="btn" id="e-reseed">New noise</button></div>
+    </form>
+  </div>
+  <p>Push the second eclipse to 100% and the odd and even dips match: twin stars pass the first check. Drop it toward zero and the second check goes quiet too. Each test has a blind spot, and the list of tests is built so the blind spots do not line up.</p>
+</section>
+
+<section class="wrap section" id="single">
+  <h2>7. One dip, many possible periods</h2>
+  <p>Planets on long orbits may cross their star only once while TESS is looking. One dip gives a size but no period: the next crossing could come in 50 days or 500. The record still narrows it down, because TESS returned to the same star in later years and every month it watched without seeing a second dip rules out a set of periods.</p>
+  <div class="lab" id="monolab">
+    <div class="labview">
+      <canvas id="monotime" width="640" height="150" role="img" aria-label="Timeline showing when TESS watched the star, the one dip, and when a trial period predicts more dips"></canvas>
+      <canvas id="monostrip" width="640" height="190" role="img" aria-labelledby="monoreadout"></canvas>
+      <ul class="legend"><li><span class="swatch col okc" aria-hidden="true"></span>Still possible</li><li><span class="swatch col noc short" aria-hidden="true"></span>Ruled out</li><li><span class="mark x" aria-hidden="true">×</span>A predicted dip that TESS would have seen</li></ul>
+      <p class="readout" id="monoreadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <label for="m-p">Trial period <output id="o-mp"></output></label>
+      <input id="m-p" type="range" min="20" max="400" step="0.5" value="100">
+      <label for="m-n">Months TESS watched this star <output id="o-mn"></output></label>
+      <input id="m-n" type="range" min="1" max="8" step="1" value="4">
+    </form>
+  </div>
+  <p>More months of watching cut away more periods, but gaps always remain. A second, independent estimate comes from the dip itself: a planet on a wider orbit moves more slowly, so the crossing lasts longer. Putting the two together gives a range, not an answer, and only catching a second dip settles it. That is the position of <a href="{{ root }}cases/tic-193980106/">TIC 193980106</a>, the one single-dip candidate here so far. (The watching pattern in this demo is made up for illustration.)</p>
+</section>
+
+<section class="wrap section" id="timing">
+  <h2>8. A third star, found with a stopwatch</h2>
+  <p>The same data also finds stars, not just planets. A pair of stars that eclipse each other is a very steady clock. If a third star orbits the pair, it swings them toward us and away from us, and light from the far side of that swing takes minutes longer to arrive. The eclipses then run late, then early, then late again. Nobody sees the third star; its presence is read off the timetable.</p>
+  <div class="lab" id="etvlab">
+    <div class="labview">
+      <canvas id="etvscene" width="640" height="250" role="img" aria-label="An eclipsing pair of stars and a third star circling their common centre, seen from above"></canvas>
+      <canvas id="etvcurve" width="640" height="260" role="img" aria-labelledby="etvreadout"></canvas>
+      <ul class="legend"><li><span class="swatch s1" aria-hidden="true"></span>Measured eclipse times</li><li><span class="swatch dashline" aria-hidden="true"></span>The true pattern</li></ul>
+      <p class="readout" id="etvreadout" aria-live="polite"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <label for="t-m3">Mass of the third star <output id="o-tm3"></output></label>
+      <input id="t-m3" type="range" min="0.1" max="2" step="0.05" value="0.5">
+      <label for="t-p">Time for the third star to go round <output id="o-tp"></output></label>
+      <input id="t-p" type="range" min="0.5" max="10" step="0.1" value="2.5">
+      <label for="t-err">Timing error on each eclipse <output id="o-terr"></output></label>
+      <input id="t-err" type="range" min="0.1" max="5" step="0.1" value="1">
+      <div class="labbtns"><button type="button" class="btn" id="t-play" aria-pressed="true">Pause</button></div>
+    </form>
+  </div>
+  <div class="cols3 explain">
+    <div><h3>Bigger and wider is easier</h3><p>A heavier third star on a longer orbit swings the pair further, so the delay grows. But a long orbit also needs years of data to see even one full cycle.</p></div>
+    <div><h3>What can fake it</h3><p>Dark spots drifting across a star, or a stretched orbit that slowly turns, also shift eclipse times. Both push the two kinds of eclipse in opposite directions, while a third star moves them together. The tests check for that.</p></div>
+    <div><h3>What it assumes</h3><p>This demo uses a pair weighing twice the Sun, a circular outer orbit seen edge-on, and only the light-travel delay. Real systems are messier. The triple-star candidates are on the <a href="{{ root }}cases/">cases page</a>.</p></div>
   </div>
 </section>
 
