@@ -86,6 +86,7 @@ Every run writes one row per star and test to the shared verdicts table: the val
 - Slide boxes of 2, 3, 4, 6, 8, 11 and 15 hours; at least 70% of each box must have data.
 - Score each event as its depth divided by the measured scatter of all boxes of that length in that sector (SES). That scatter includes red noise automatically.
 - Downloads ran fastest as 4 processes × 12 threads: one 32-thread process was held up by FITS parsing.
+- Continuous-viewing-zone stars (30-60 sectors) take ~2.5 min each to download cold. In an hourly run, search them in slices (~130 stars with 4 search processes plus a 12-thread prefetch, nearest the pole first) and queue the rest; vet peaks above the SDE floor of 12 only (vetting from 8 costs ~30 s per peak). (Hourly run 26 Nov, `searches/gdwarf-south-cvz-2026-11-26/`.)
 
 **Gaia search:** a dip-star finder that outputs a short list of allowed periods. A window must contain at least `MIN_EVENTS` separate transits, so one outlier can't make a detection. The period must then be confirmed from TESS (gate GA8).
 
@@ -242,6 +243,7 @@ A search that finds nothing only means something together with how much it could
 
 ## Known issues to fix in the shared toolkit
 
+- **A shared ~99-100 day signal on unrelated stars** (G-dwarf continuous-viewing-zone slice, 26 Nov: five stars, some also SPOC TCEs). Probably an instrument effect; all failed the gates, but a cheap "same period on many stars in this sample" check would drop them earlier.
 - **Circumbinary transit-time search (to do).** Add a search that predicts where a circumbinary planet's dips must fall from the binary's orbit (as in QATS or CB-BLS), instead of looking for free single dips. This is what would recover TOI-1338 b.
 - **White dwarfs: one-sector stars.** 16% of white dwarfs have a single sector and can't pass the two-sector rule. Fix: split a sector into its two spacecraft orbits instead of requiring two sectors.
 

@@ -171,3 +171,16 @@
     - {label: Found by the toolkit, n: 16}
   completeness: "Known TOIs 16 of 24 (was 12). Planted single dips: 44% of 4,000-10,000 ppm and 31% of 2,000-4,000 ppm pass (were 40% and 7%). Numbers: searches/toolkit-validation-2026-11-26/numbers.json"
   source: searches/toolkit-validation-2026-11-26/REPORT.md
+- id: gdwarf-south-cvz-1
+  name: Sun-like stars, southern continuous-viewing zone (slice 1)
+  date: 2026-11-26
+  kind: planets
+  sample: 129 Sun-like (G) dwarfs nearest the south ecliptic pole, T mag < 11
+  result: Clean negative. No new signal passed the gates
+  funnel:
+    - {label: Stars searched, n: 129}
+    - {label: Signals that stood out, n: 105}
+    - {label: Not already known, n: 59}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 39, secondary eclipse 8, odd/even 8, one event 4"}
+  completeness: Weak. The two known candidates inside the 100-day range (TOI-707.01 and .02) were not found above the cutoff; the next slices should add fake-transit injections.
+  source: searches/gdwarf-south-cvz-2026-11-26/data/numbers.json
