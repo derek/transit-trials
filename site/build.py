@@ -19,6 +19,7 @@ A case.yaml that breaks the schema stops the build with a message saying why.
 import csv
 import datetime
 import glob
+import hashlib
 import json
 import math
 import os
@@ -42,6 +43,7 @@ VERDICTS = ('survives', 'lead', 'convicted')
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
 ORIGINS = ('own', 'toi', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'submitted', 'published')
+FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
 
 
 class SchemaError(Exception):
@@ -81,6 +83,14 @@ def validate_case(c, path, tests):
     for f in c['facts']:
         need(f.get('label') and f.get('value'), 'every fact needs label and value')
         need(f.get('source'), f'fact "{f.get("label")}" needs a source (the file the number comes from)')
+    star = c.get('star')
+    if star is not None:
+        need(isinstance(star, dict) and isinstance(star.get('rows'), list) and star['rows'], 'star needs a non-empty list of rows')
+        for r in star['rows']:
+            need(isinstance(r, dict) and r.get('label') and r.get('value'), 'every star row needs label and value')
+            need(r.get('source'), f'star row "{r.get("label")}" needs a source (a file, catalogue or paper)')
+            need(r.get('kind', 'measured') in ('measured', 'estimate', 'not_found'),
+                 f'star row "{r.get("label")}": kind must be measured, estimate or not_found')
     for t in c['tests']:
         need(t.get('test') in tests, f'unknown test "{t.get("test")}" (add it to site/content/tests.yaml)')
         need(t.get('outcome') in OUTCOMES, f'test "{t.get("test")}": outcome must be one of {OUTCOMES}')
@@ -104,6 +114,16 @@ def validate_case(c, path, tests):
         need(pub.get('go_ahead'), 'a submitted or published case needs go_ahead: the date Derek approved sending it out')
     if pub['state'] == 'published':
         need(re.match(r'https://\S+$', str(pub.get('url', ''))), 'a published case needs an https url')
+    # Highlight: puts the case on the Highlights page. Only for finds that survive, and only with a concrete next step.
+    hl = c.get('highlight')
+    if hl is not None:
+        need(isinstance(hl, dict) and hl.get('why'), 'highlight needs why: one plain sentence on why it matters')
+        need(c['verdict'] == 'survives', 'only a case whose verdict is "survives" can be a highlight')
+        steps = hl.get('follow_up')
+        need(isinstance(steps, list) and steps, 'highlight needs follow_up: at least one concrete next step')
+        for st in steps or []:
+            need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
+            need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
     if c['verdict'] == 'convicted':
         need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
     # AGENTS.md: a candidate is never called a planet, and gets no "b" name.
@@ -155,7 +175,7 @@ def load_cases(site, tests):
         c['counts'] = {o: sum(1 for t in c['tests'] if t['outcome'] == o) for o in OUTCOMES}
         for l in c.get('links', []):
             l['url'] = repo_href(site, folder, l['href'])
-        for f in c.get('facts', []):
+        for f in c.get('facts', []) + (c.get('star') or {}).get('rows', []):
             s = f['source']
             f['source_url'] = repo_href(site, folder, s) if re.search(r'\.(md|json|jsonl|csv|txt|yaml)$|/$', s) and ' ' not in s else None
         c['repo_url'] = f'{site["repo"]}/tree/main/cases/{folder}'
@@ -165,6 +185,11 @@ def load_cases(site, tests):
             data = json.load(open(cj, encoding='utf-8'))
             c['chart_source'] = data.get('data_source')
             c['charts'] = [chartlib.render(ch, f'{c["slug"]}-{ch["id"]}') for ch in data['charts']]
+        oj = os.path.join(d, 'orbit-sim.json')
+        c['orbit_sim'] = None
+        if os.path.exists(oj):
+            c['orbit_sim'] = check_orbit_sim(json.load(open(oj, encoding='utf-8')), folder)
+            c['orbit_sim']['url'] = repo_href(site, folder, 'orbit-sim.json')
         vj = os.path.join(d, 'verdicts.json')
         c['verdict_rows'], c['verdicts_exported'] = [], None
         if os.path.exists(vj):
@@ -385,6 +410,37 @@ def check_tri_consistency(c):
                               '(FPP under 1.5% and NFPP under 0.1%). Use caveat or fail.')
 
 
+ORBIT_COLUMNS = ['t', 'a1', 'e1', 'i1', 'O1', 'w1', 'M1', 'P1', 'a2', 'e2', 'i2', 'O2', 'w2', 'M2', 'P2']
+
+
+def check_orbit_sim(data, folder):
+    """The orbit player draws whatever this file says, so refuse one it would draw wrongly."""
+    def bad(why):
+        raise SchemaError(f'cases/{folder}/orbit-sim.json: {why}')
+    for key in ('masses', 'radii', 'light', 'limb', 'names', 'measured_years', 'start_year', 'years', 'rows', 'source', 'made_by'):
+        if key not in data:
+            bad(f'missing "{key}"')
+    if data.get('columns') != ORBIT_COLUMNS:
+        bad(f'columns must be {ORBIT_COLUMNS}')
+    years, rows = data['years'], data['rows']
+    if len(years) < 2 or len(years) != len(rows) or any(len(r) != len(ORBIT_COLUMNS) for r in rows):
+        bad('needs one full row per year listed')
+    gaps = {round(b - a, 6) for a, b in zip(years, years[1:])}
+    if len(gaps) != 1 or min(gaps) <= 0:
+        bad('years must be evenly spaced and increasing')
+    if any(not isinstance(v, (int, float)) or v != v for r in rows for v in r):
+        bad('every value must be a number')
+    if any(not (0 <= r[2] < 1 and 0 <= r[9] < 1 and r[1] > 0 and r[8] > 0 and r[7] > 0 and r[14] > 0) for r in rows):
+        bad('an orbit has an impossible size, period or shape')
+    if len(data['masses']) != 3 or len(data['names']) != 3 or len(data['light']) != 3 or abs(sum(data['light']) - 1) > 0.01:
+        bad('needs three masses, three names and three light shares that add up to 1')
+    for f in ('source', 'made_by'):
+        if not os.path.exists(os.path.join(ROOT, data[f])):
+            bad(f'"{f}" points at {data[f]}, which is not in the repository')
+    data['pair_period'] = rows[len(rows) // 2][7]
+    return data
+
+
 def copy_case_assets(cases):
     for c in cases:
         dst = os.path.join(OUT, 'cases', c['slug'])
@@ -397,6 +453,9 @@ def copy_case_assets(cases):
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
+        oj = os.path.join(ROOT, 'cases', c['folder'], 'orbit-sim.json')
+        if os.path.exists(oj):
+            shutil.copy(oj, os.path.join(dst, 'orbit-sim.json'))
 
 
 def load_gates():
@@ -700,6 +759,11 @@ def build():
     env.filters['md'] = mdinline
     env.filters['thousands'] = lambda n: f'{n:,}'
     icons = load_yaml(os.path.join(HERE, 'content', 'icons.yaml'))
+    def asset(name):
+        # The address changes whenever the file does, so a phone never shows a new page with an old stylesheet.
+        with open(os.path.join(HERE, 'static', name), 'rb') as fh:
+            return f'static/{name}?v={hashlib.sha256(fh.read()).hexdigest()[:10]}'
+    env.globals['asset'] = asset
     env.globals.update(site=site, cases=cases, tests=tests, runs=runs, stats=stats, glossary=glossary,
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
@@ -713,6 +777,7 @@ def build():
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
+        ('highlights/index.html', 'highlights.html', {'highlights': sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),

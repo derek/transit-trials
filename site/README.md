@@ -40,6 +40,11 @@ publication: {state: none}  # optional: none (default) | drafted | submitted | p
                             # drafted: add href (path to the draft) and a note
                             # submitted: needs where, date and go_ahead (the date Derek approved sending it)
                             # published: also needs url
+highlight:                  # optional: lists the case on the Highlights page. Only allowed when verdict is survives
+  why: "One plain sentence on why this find matters."
+  rank: 10                  # optional: lower comes first
+  follow_up:                # at least one concrete next step; who = amateur | professional | data | project
+    - {who: amateur, when: "25 Dec 2026", what: "What to observe and what it would show."}
 kind: planet-candidate      # planet-candidate | single-transit | impostor | eclipsing-binary | triple-star
 verdict: survives           # survives | lead | convicted
 order: 10                   # optional sort position
@@ -53,6 +58,11 @@ facts:                      # every fact names the file its number comes from
 tests:                      # test = a key in site/content/tests.yaml
   - {test: pixels, outcome: pass, result: "One sentence saying what was measured."}
   # outcome: pass | fail | caveat | unmeasured | info
+star:                       # optional: a profile of the host star, shown as "The star"
+  intro: "One plain sentence."   # optional
+  rows:                     # every row names its source, like facts
+    - {label: Spin, value: "None found from 0.5 to 13 days", note: "optional", kind: not_found, source: star/data/rot.json}
+    # kind: measured (default) | estimate (an inference, labelled on the page) | not_found (looked, nothing there)
 caveats: ["..."]            # optional
 next_steps: ["..."]         # optional
 lesson: "..."               # optional: what this case taught the process
@@ -67,6 +77,15 @@ links:                      # optional: paths relative to the case folder, or UR
 The build stops with a clear message if a required field is missing, a test or run id is unknown,
 a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a
 candidate is given a "b" name. `tests/test_site.py` makes each of those checks fail once on purpose.
+
+### orbit-sim.json (optional, three-star cases)
+If a case folder holds `orbit-sim.json`, its page gets an orbit player ("Watch the orbits", drawn by
+`site/static/orbit.js`). The file lists the fitted orbits every half year: `masses`, `radii`, `light`
+(three shares adding up to 1), `limb`, `names`, `measured_years`, `start_year`, `years`, `columns` and
+`rows`, plus `source` (the fit it came from) and `made_by` (the script that wrote it). The build
+refuses a file with missing keys, uneven years or impossible orbits. For TIC 300560295 it is written
+by `cases/TIC300560295/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
+`measured_years` are labelled as the model's forecast.
 
 ### charts.json
 
