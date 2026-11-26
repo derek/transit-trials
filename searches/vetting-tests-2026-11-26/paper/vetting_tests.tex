@@ -1,0 +1,161 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath}
+\shorttitle{Gaia vetting tests scored on settled TOIs}
+\shortauthors{Gathright}
+
+\begin{document}
+
+\title{Two Gaia Tests That Catch TESS False Positives Standard Vetting Misses: A Pre-registered Evaluation on 2,416 Settled TOIs}
+
+\author{Derek Gathright}
+\affiliation{Independent Researcher}
+
+\begin{abstract}
+I score 29 vetting tests against an answer key of TESS Objects of Interest (TOIs) whose follow-up has settled: 1,347 confirmed or known planets and 990 false positives with TESS-SPOC full-frame-image light curves. Eighteen of the tests are established checks from the Kepler Robovetter, LEO-Vetter and the SPOC Data Validation reports. Eleven are candidate new tests. The answer key was split in half by star, and every rule and pass/fail criterion was written down and hashed before scoring. Thresholds were set on one half only, as the loosest cut that fails at most 2\% of its planets, then scored once on the other half. Three candidates meet every pre-registered criterion. (1) A \emph{Gaia eclipsing-binary neighbour} test checks whether a star 2--120$''$ away is in the Gaia DR3 eclipsing-binary catalogue at the TOI's period (ratio 1, 2 or $\frac12$, within 0.5\%), and is bright enough to cause the dip. On the held-out half it fails 0 of 623 planets and 62 of 502 false positives, 13 of which pass every established test. Shuffling periods among TOIs gives a mean of 2.4 chance matches across both halves, against 112 real ones. I found no prior use of this cross-match as a vetting test. (2) Two forms of a \emph{Gaia radial-velocity variability} test, the literature cut of \citet{katz23} and an epoch-scatter cut of 8.4\,km\,s$^{-1}$, fail 1.7--2.7\% of planets and 25--27\% of false positives. Of the false positives that pass every reliable established test, they catch 25--30\%, more than any established test except the SPOC difference-image centroid. Eight candidates fail, including a new fit of per-sector depth against the pipeline's crowding estimate. It looked promising on the first half but lost 5.4\% of held-out planets: \texttt{CROWDSAP} itself varies enough between sectors to make real transits appear to track it. I also find that the full established gate set, as used in our own searches, rejects 55--57\% of real planets. One gate fails every signal with exactly three transits by construction. All tests, data and code are public.
+\end{abstract}
+
+\section{Introduction}
+Most TESS \citep{ricker15} planet candidates that turn out to be false are eclipsing binaries: either the target is itself a pair of stars, or a neighbour's eclipse is diluted into the target's aperture \citep{guerrero21}. Automated vetting catches many of these from the light curve and pixels alone \citep{thompson18,kostov19,kunimoto25}, and machine-learning classifiers learn the same cues \citep{shallue18,yu19,valizadegan22,valizadegan25}. The rest are found by ground-based photometry and spectroscopy, which is slow and scarce. A test that catches some of those remaining false positives from archival data alone would save follow-up time.
+
+TESS's $21''$ pixels blend neighbours that Gaia separates, and Gaia DR3 adds a catalogue of 2.2 million eclipsing-binary candidates \citep{mowlavi23} and, for stars with $G_{\rm RVS} \lesssim 12$, a measure of radial-velocity scatter \citep{katz23}. This paper asks a narrow question. Which of several candidate tests, mostly built on Gaia, catch false positives that the established tests miss, at a cost of at most a few per cent of real planets, when scored honestly on held-out data?
+
+\section{Answer key and measurements}
+\textit{Labels.} I took the ExoFOP TOI table (fetched 2026 November 26, 02:34 UTC) and kept TOIs with a TFOP Working Group disposition of confirmed (CP) or known planet (KP) as planets, and false positive (FP) as false positives. False alarms (FA) are reported separately. From the ExoFOP comments I parsed a false-positive subtype: \emph{off-target} (NEB, BEB, NPC, ``signal on'', centroid offset), \emph{on-target or EB} (SEB, SB1/2, EB), or unspecified.
+
+\textit{Biases.} The labels are not a random sample. Confirmed planets are brighter and deeper than candidates on average. Many FP dispositions were made \emph{using} TESS tests (centroids, odd/even depths, secondaries), which flatters those tests. Planets whose hosts are spectroscopic binaries or astrometrically disturbed are hard to confirm and may be missing from the planet class, which flatters tests that flag binaries (Section~\ref{sec:disc}).
+
+\textit{Split.} Stars were assigned to a development (dev) or held-out half by the parity of SHA-256(TIC), so all TOIs of one star fall in the same half.
+
+\textit{Data.} I used TESS-SPOC full-frame-image PDCSAP light curves \citep{caldwell20}, with good-quality cadences only, from a shared download-once cache. 2,295 of 2,697 labelled stars have them, and the missing ones are mostly fainter stars found only by QLP \citep{kunimoto22}. Each sector was normalised and detrended with a running median (window $\max(0.5\,{\rm d}, 3D)$ with the transit masked). Catalogue ephemerides drift over a 7-year baseline, so each was refined on a small grid ($\pm5\sigma_P$, $\pm D/2$ in epoch) before measuring. Errors include a red-noise factor $\beta$ from residuals binned at the transit duration $D$. 2,416 TOIs were measured (3 had no in-transit data). The dev half holds 724 planets and 487 false positives, the held-out half 623 and 503.
+
+\textit{Gaia.} Each target's Gaia DR3 row came from the TIC's DR2 identifier through \texttt{dr2\_neighbourhood}, and the Gaia DR3 eclipsing-binary sources within 120$''$ from the ARI Heidelberg TAP mirror. For 727 stars the DR2$\to$DR3 match was done in a batch query. On 150 stars matched both ways, 145 got the same DR3 source and all 150 the same neighbour list.
+
+\section{Established tests}
+Table~\ref{tab:est} lists the 18 established tests with the thresholds pre-registered for them, taken from our frozen calibration \citep{tt26}, LEO-Vetter, the Robovetter or SPOC DV \citep{twicken18}; none were tuned here. SPOC DV metrics came from the matching TCE (same star; period ratio 1, 2 or $\frac12$ within 1\%); 1,342 of 1,431 planets have one. The ephemeris-match test \citep{coughlin14} looks for another TOI within 10$'$ with the same period and epoch.
+
+Two findings stand out. First, the pre-registered combined set (a TOI passes only if no test fails it) rejects 413 of 724 dev planets and 345 of 623 held-out planets. Four tests cause most of it. Single-event domination (any one transit carrying $\ge$30\% of the signal) fails every signal with exactly three equal transits, since each then carries 33\%. The out-of-transit $\chi^2$ test uses white-noise errors. Our flux-weighted centroid shift moves whenever neighbours share the aperture, even for on-target transits. The V-shape ratio is the fourth. I therefore added, after seeing dev results and before setting any new threshold, a \emph{baseline B} without these four. It still fails 28\% of planets and is logged as a deviation from the plan. Second, the tests overlap heavily: on the held-out half, the SPOC difference-image centroid alone catches 202 of 376 false positives with a TCE, 91 of them uniquely; no other baseline-B test catches more than 13 uniquely.
+
+After baseline B, 139 held-out false positives pass every test (the ``gap''): 58 off-target, 25 on-target or EB and 56 unspecified. Their comments typically read ``TFOP FP/NEB'' or ``retired as SB1'', i.e.\ they were settled by ground photometry or spectra. These are what a new test must find.
+
+\section{Candidate tests and pre-registration}
+I defined 11 candidate tests (Table~\ref{tab:new}) before looking at any of their values. Where a cut was needed, it was set on dev planets only, as the loosest value failing $\le$2\% of them, frozen with a SHA-256 hash at 07:03 UTC, and scored once on the held-out half. A test is adopted only if, on the held-out half, (a) it fails $\le$3\% of planets with a 95\% upper bound $\le$5\%; (b) among false positives the established tests already catch, it fails more of them than of planets (one-sided Fisher $p<0.01$); (c) it fails $\ge5$ gap false positives, at a higher rate than planets ($p<0.01$); and (d) (c) survives matching planets and false positives in $T$ magnitude and \texttt{CROWDSAP} ($p<0.05$).
+
+\textit{N1, crowding slope (new).} The pipeline subtracts the expected neighbour light, the fraction $1-c$ with $c=$\,\texttt{CROWDSAP}, before reporting the PDCSAP flux. A dip on a neighbour then appears with depth $\propto (1-c)/c$ in each sector, while a dip on the target has the same depth every sector. I fit per-sector depths $d_s = a + b\,(1-c_s)/c_s$ (2\% systematic floor) and fail if $b/\sigma_b$ exceeds the dev cut. Kepler's Robovetter recorded seasonal depth differences as information only \citep{thompson18}; the TOI team inspects depth against aperture size by eye \citep{guerrero21}. I found no model fit of this kind. \textit{N1b} is the plain $\chi^2_\nu$ of the per-sector depths.
+
+\textit{N2a, Gaia EB neighbour (new).} Fail if a Gaia DR3 eclipsing-binary source 2--120$''$ away has period $1/f$ matching the TOI period at ratio 1, 2 or $\frac12$ within 0.5\%, and is bright enough: $\delta \le 10^{-0.4(G_{\rm nb}-G_{\rm t})}$. \textit{N2b} asks whether the target itself is in that catalogue. As a null, each TOI received the period of a random other TOI in the same half (100 shuffles).
+
+\textit{N3, Gaia RV variability.} (a) \citet{katz23}: \texttt{rv\_chisq\_pvalue}\,$<0.01$, \texttt{rv\_renormalised\_gof}\,$>4$, \texttt{rv\_nb\_transits}\,$\ge10$. (b) Epoch scatter $\sigma = \epsilon_{\rm RV}\sqrt{2N/\pi}$ for \texttt{rv\_method\_used}\,=\,1 \citep{katz23}, with a dev cut of 8.42\,km\,s$^{-1}$. A planet below 13\,$M_{\rm J}$ cannot make velocity swings that large around a Sun-like star; a stellar companion easily does. TFOP members quote Gaia RV errors informally; as a scored gate this is, as far as I found, new.
+
+\textit{N4, Gaia duplicity}: RUWE $>1.4$ \citep{belokurov20} and dev cuts on RUWE, \texttt{ipd\_frac\_multi\_peak} and \texttt{ipd\_gof\_harmonic\_amplitude}.
+
+\textit{N5, ellipsoidal mass}: amplitude $A$ of $\cos 4\pi\phi$ in un-detrended flux \citep{faigler11}, converted to $M_2 = A/[1.3\,(R_\star/a)^3]\,M_\star$; fail if $A/\sigma_A$ exceeds the dev cut and $M_2>0.08\,M_\odot$ ($P<10$\,d only).
+
+\textit{N6, Gaia DR4 in-transit epochs (registered, not scored).} Gaia resolves stars $0.4''$ apart. When Gaia DR4 publishes epoch photometry for all sources, the epochs that fall inside a predicted TESS transit test directly whether the target dims. The rule is registered now: fail if the target shows less than a third of the TESS depth at $>3\sigma$, pass if it shows at least two thirds at $>3\sigma$, otherwise unmeasured.
+
+\section{Results}
+Table~\ref{tab:new} and Figure~\ref{fig:trade} give the held-out results.
+
+\textit{Adopted: N2a.} Zero planets failed in either half (0/724, 0/623; 95\% upper bound 0.6\%). It fails 50 dev and 62 held-out false positives, mostly off-target (35 of 62 held-out). Six held-out false positives pass all 18 established tests and 13 pass baseline B, both with $p<10^{-5}$; matching in $T$ and crowding predicts 0.0 of these. Shuffled periods produce a mean of 1.1 (dev) and 1.3 (held-out) matches, at most 5 per half, against 50 and 62 real ones (Fig.~\ref{fig:eb}a), so about 2\% of the failures may be chance. The test works only at short periods. It fails 25\% of false positives with $P<1$\,d, 24\% at 1--2\,d, 9\% at 2--4\,d and none beyond 10\,d (Fig.~\ref{fig:eb}b), reflecting the Gaia EB catalogue's sampling. In ten cases the ExoFOP comment names the star TFOP found to be the true source; in four, that star is exactly the matched Gaia EB.
+
+\textit{Adopted: N3a and N3b.} The scatter cut (N3b) fails 8 of 484 held-out planets (1.7\%) and 96 of 380 false positives (25\%). Of the 106 measured gap false positives (baseline B), it catches 26; matching predicts 1.6. The Katz cut (N3a) fails 13 of 477 planets (2.7\%) and catches 31 of 105 gap false positives. On the dev half, however, N3a lost 4.0\%, so over both halves it sits at 3.4\%, just above the 3\% bar. I adopt N3b for the toolkit and report N3a as passing but borderline. Only six false-positive comments mention Gaia RV, and removing them changes no count by more than one, so the labels did not come from this test. The planets N3b fails are mainly cool M dwarfs near the RVS faint limit and hot, rapidly rotating hosts. Two are known binaries (TOI-1338, circumbinary; TOI-1452, a planet orbiting one star of a binary).
+
+\textit{Together}, N2a and N3b fail 8 of 623 held-out planets (1.3\%) and 36 of the 139 baseline-B gap false positives (26\%).
+
+\textit{Rejected.} N1 (crowding slope) failed 2.4\% of dev planets but 5.4\% (9/168) of held-out planets, and caught no more gap false positives than matching predicts. Figure~\ref{fig:crowd} shows why. Bright confirmed planets such as TOI-1161.01 (Kepler-13\,A\,b, whose host has a companion star about 1$''$ away) show depths that track \texttt{CROWDSAP} at $z=6.9$, because the crowding estimate itself shifts between sectors (as in Kepler; \citealt{dalba17}). The idea needs per-sector crowding errors before it can work. N1b, N4a--d and N5 each failed (a) or (c); RUWE in particular costs 4--6\% of planets. N2b failed 0 of 2,412 TOIs: no TOI host is in the Gaia DR3 EB catalogue at all.
+
+\section{Discussion}\label{sec:disc}
+\textit{Label bias.} Spectroscopically confirmed planets are biased toward RV-quiet hosts, and statistically validated planets usually require a well-behaved Gaia solution, so the true planet loss of N3 (and N4) is probably higher than measured. N2a should be less affected: Gaia's EB classification of a neighbour is independent of how the target was confirmed. The 2\% planet-loss rule was applied to the planets that exist in the answer key, not to all planets.
+
+\textit{Scope.} N2a needs a Gaia EB neighbour, so it can only help at short periods. N3 needs $G_{\rm RVS}\lesssim12$ (measured for 76\% of the stars here). Neither replaces pixel-level vetting; both are free, take seconds, and run before any follow-up is requested.
+
+\textit{Next.} A prospective test is the cleanest: score these rules on TOIs whose dispositions change after 2026 November 26. Restricting N3 to $T_{\rm eff}>4000$\,K looks better in hindsight but would need that fresh test. N6 can run once Gaia DR4 appears.
+
+\section*{Data, code, and AI disclosure}
+The answer key, measurements, pre-registration files with hashes, deviations, and all code are in the transit-trial repository \citep{tt26} and project archive. This work was carried out with substantial assistance from Claude (Anthropic), an AI model. It wrote the code, ran the analyses, searched the literature and drafted this text, under the direction of the author, who is not a professional astronomer. Every number was regenerated from the analysis output files. Errors are possible, and independent checks are welcome.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/fig1_tradeoff.pdf}
+\caption{Held-out half: share of planets each test wrongly fails against share of false positives it catches. Circles are established tests, diamonds candidate new tests; large diamonds were adopted. The grey band is the 3\% planet-loss limit.\label{fig:trade}}
+\end{figure}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig2_gaia_eb.pdf}
+\caption{Gaia EB neighbour test. (a) Number of TOIs with a matching Gaia EB neighbour when each TOI is given a random other TOI's period (100 shuffles, dev+held-out summed) and with real periods. (b) Fraction of false positives (orange) failed by the test, by period; no planet fails in any bin.\label{fig:eb}}
+\end{figure*}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig3_crowding.pdf}
+\caption{Per-sector depth against the pipeline's crowding term. Left: a false positive retired as a neighbour's eclipse. Right: a confirmed planet (Kepler-13\,A\,b, host with a 1$''$ companion) whose depth tracks \texttt{CROWDSAP} even more strongly, which is why the crowding-slope test failed.\label{fig:crowd}}
+\end{figure*}
+
+\begin{deluxetable}{lrr}
+\tablecaption{Established tests on the held-out half\label{tab:est}}
+\tablehead{\colhead{Test (fail if)} & \colhead{Planets failed} & \colhead{FPs caught}}
+\startdata
+SNR $<7$ & 23/623 & 29/503 \\
+odd/even $\ge3\sigma$ (scatter errors) & 6/570 & 34/454 \\
+secondary at 0.5 $\ge3\sigma$ & 17/616 & 91/493 \\
+secondary any phase $\ge5\sigma$ & 25/619 & 88/498 \\
+out-of-transit $\chi^2_\nu\ge3$$^*$ & 99/623 & 136/503 \\
+single event $\ge30\%$$^*$ & 137/621 & 93/494 \\
+depth median/mean $\le0.5$ & 1/621 & 6/494 \\
+any season S/N $\le2$ & 35/539 & 17/315 \\
+transits $<3$ & 22/623 & 34/503 \\
+$R_p\ge22.4\,R_\oplus$ & 1/621 & 8/470 \\
+duration ratio outside 0.25--2 & 3/621 & 38/471 \\
+V-shape edge/centre $<0.5$$^*$ & 58/622 & 106/498 \\
+FFI centroid shift $\ge3\sigma$$^*$ & 74/623 & 88/502 \\
+SPOC DV centroid $\ge3\sigma$ & 46/595 & 202/376 \\
+SPOC ghost ratio $>4$ & 3/583 & 16/359 \\
+SPOC odd/even stat $>5$ & 26/597 & 43/378 \\
+SPOC weak secondary MES $>7.1$ & 17/597 & 39/378 \\
+ephemeris match & 3/623 & 20/503 \\
+\hline
+all 18 (pre-registered) & 345/623 & 433/503 \\
+baseline B (without $^*$) & 174/623 & 364/503 \\
+\enddata
+\tablecomments{Unmeasured cases are excluded from each denominator. $^*$ Removed in baseline B (post hoc).}
+\end{deluxetable}
+
+\begin{deluxetable*}{llrrrl}
+\tablecaption{Candidate new tests on the held-out half\label{tab:new}}
+\tablehead{\colhead{Test} & \colhead{Cut (dev)} & \colhead{Planets failed} & \colhead{FPs caught} & \colhead{Gap FPs (B)} & \colhead{Verdict}}
+\startdata
+N2a Gaia EB neighbour & match & 0/623 & 62/502 & 13/139 & adopted \\
+N3b Gaia RV epoch scatter & $>8.42$\,km\,s$^{-1}$ & 8/484 & 96/380 & 26/106 & adopted \\
+N3a Gaia RV variability (Katz) & literature & 13/477 & 102/378 & 31/105 & passes; 3.4\% over both halves \\
+N1 crowding slope & $z>3.48$ & 9/168 & 24/146 & 4/42 & rejected (a), (c) \\
+N1b sector depth scatter & $\chi^2_\nu>19.3$ & 13/420 & 18/260 & 4/77 & rejected (a), (c) \\
+N2b target in Gaia EB catalogue & match & 0/623 & 0/502 & 0/139 & rejected (c) \\
+N4a RUWE $>1.4$ & literature & 36/620 & 127/495 & 24/137 & rejected (a) \\
+N4b RUWE & $>1.575$ & 27/620 & 104/495 & 18/137 & rejected (a) \\
+N4c \texttt{ipd\_frac\_multi\_peak} & $>16$ & 19/623 & 41/502 & 11/139 & rejected (a) \\
+N4d \texttt{ipd\_gof\_harmonic\_amplitude} & $>0.094$ & 11/623 & 22/502 & 8/139 & rejected (b) \\
+N5 ellipsoidal mass & $z>1.57$, $M_2>0.08$ & 12/481 & 17/429 & 5/118 & rejected (b), (c) \\
+\enddata
+\tablecomments{Gap FPs: false positives that pass every baseline-B established test. Letters refer to the adoption criteria in Section 4.}
+\end{deluxetable*}
+
+\begin{thebibliography}{}
+\bibitem[Belokurov et al.(2020)]{belokurov20} Belokurov, V., Penoyre, Z., Oh, S., et al. 2020, MNRAS, 496, 1922
+\bibitem[Caldwell et al.(2020)]{caldwell20} Caldwell, D. A., Tenenbaum, P., Twicken, J. D., et al. 2020, RNAAS, 4, 201
+\bibitem[Coughlin et al.(2014)]{coughlin14} Coughlin, J. L., Thompson, S. E., Bryson, S. T., et al. 2014, AJ, 147, 119
+\bibitem[Dalba et al.(2017)]{dalba17} Dalba, P. A., Muirhead, P. S., Croll, B., \& Kempton, E. M.-R. 2017, AJ, 153, 59
+\bibitem[Faigler \& Mazeh(2011)]{faigler11} Faigler, S., \& Mazeh, T. 2011, MNRAS, 415, 3921
+\bibitem[Gathright(2026)]{tt26} Gathright, D. 2026, transit-trial, https://github.com/derek/transit-trial
+\bibitem[Guerrero et al.(2021)]{guerrero21} Guerrero, N. M., Seager, S., Huang, C. X., et al. 2021, ApJS, 254, 39
+\bibitem[Katz et al.(2023)]{katz23} Katz, D., Sartoretti, P., Guerrier, A., et al. 2023, A\&A, 674, A5
+\bibitem[Kostov et al.(2019)]{kostov19} Kostov, V. B., Mullally, S. E., Quintana, E. V., et al. 2019, AJ, 157, 124
+\bibitem[Kunimoto et al.(2022)]{kunimoto22} Kunimoto, M., Winn, J., Ricker, G. R., \& Vanderspek, R. K. 2022, ApJS, 259, 33
+\bibitem[Kunimoto et al.(2025)]{kunimoto25} Kunimoto, M., et al. 2025, AJ, 170, 280
+\bibitem[Mowlavi et al.(2023)]{mowlavi23} Mowlavi, N., Holl, B., Lecoeur-Ta\"ibi, I., et al. 2023, A\&A, 674, A16
+\bibitem[Ricker et al.(2015)]{ricker15} Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
+\bibitem[Shallue \& Vanderburg(2018)]{shallue18} Shallue, C. J., \& Vanderburg, A. 2018, AJ, 155, 94
+\bibitem[Thompson et al.(2018)]{thompson18} Thompson, S. E., Coughlin, J. L., Hoffman, K., et al. 2018, ApJS, 235, 38
+\bibitem[Twicken et al.(2018)]{twicken18} Twicken, J. D., Catanzarite, J. H., Clarke, B. D., et al. 2018, PASP, 130, 064502
+\bibitem[Valizadegan et al.(2022)]{valizadegan22} Valizadegan, H., Martinho, M. J. S., Wilkens, L. S., et al. 2022, ApJ, 926, 120
+\bibitem[Valizadegan et al.(2025)]{valizadegan25} Valizadegan, H., et al. 2025, AJ, 170, 287
+\bibitem[Yu et al.(2019)]{yu19} Yu, L., Vanderburg, A., Huang, C., et al. 2019, AJ, 158, 25
+\end{thebibliography}
+
+\end{document}

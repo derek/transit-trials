@@ -15,6 +15,7 @@ How this project searches public data for new planets and stars, and how it trie
 | TOI re-vet | TOI-7871.01, an undecided TESS candidate | [`cases/TIC279475441/PROCESS_NOTES.md`](../cases/TIC279475441/PROCESS_NOTES.md) |
 | External claims check | 2 Zenodo planet claims by other researchers (TIC 402710280, TIC 4206066) | [`searches/external-zenodo-2026-11-26/PROCESS_NOTES.md`](../searches/external-zenodo-2026-11-26/PROCESS_NOTES.md) |
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
+| Vetting-test study | 2,416 settled TOIs (1,347 planets, 990 false positives) | [`searches/vetting-tests-2026-11-26/PROCESS_NOTES.md`](../searches/vetting-tests-2026-11-26/PROCESS_NOTES.md) |
 
 The detailed notes stay where they are. This page is the version to follow.
 
@@ -40,6 +41,8 @@ The detailed notes stay where they are. This page is the version to follow.
 16. **Watch the crowding number.** When the target supplies only a small share of the light in its pixels (the `CROWDSAP` header value; 3-15% in all four blended white-dwarf cases), the pipeline divides by it, so a 1% dip on a neighbour looks like a 10-40% dip on the target.
 17. **Circumbinary planets need predicted transit times.** Around an eclipsing pair, the planet's transits shift in time and depth from orbit to orbit, so a search for free single dips is weak. Our hunt found the known planet TOI-1338 b but scored it 23.7 against a cutoff of 24.1, and recovered only 21% of injected 3,500-5,000 ppm dips. A search that predicts the dip times from the binary's orbit is needed.
 18. **Match positions at the right epoch.** TESS target lists give positions mostly at the Gaia epoch (2015.5/2016), not J2000. Matching only J2000 lost fast-moving white dwarfs, including the known planet host WD 1856+534 (4.2" off). Match both epochs.
+19. **Score every test on settled candidates before trusting it.** NASA's settled TOIs (confirmed/known planets vs false positives) are a free answer key. Split by star, set cutoffs on one half, score the other half once, and write the rules down first. Our full established gate set fails 55-57% of real TOI planets there; the single-event gate fails every 3-transit signal by arithmetic (each transit carries 33% > 30%).
+20. **Ask Gaia about the neighbours and the velocity.** Two cheap Gaia gates catch false positives that every light-curve and SPOC test missed: a Gaia DR3 eclipsing binary within 2' at the same period (0 of 1,347 planets failed), and Gaia RV epoch scatter above 8.4 km/s (1.7% of planets failed). See step 5.
 
 ---
 
@@ -112,6 +115,16 @@ The cutoffs live in frozen calibration files ([calibration/](../calibration/)), 
 Only signals that pass G0-G7 get the expensive tests in step 7.
 
 **Single events** (`single_transit_gates_v1.yaml`): K0-K1 known objects, C0-C10 data quality (camera-wide common mode, coverage, gaps, flags, background, centroid, symmetry, nearby bumps, quiet star, re-measured depth), P1-P2 physical size and duration, A1 no known asteroid within 3 arcminutes (SkyBoT, TESS observer code C57), then SES above the null.
+
+**Gaia vetting gates for any periodic candidate** (`vetting_gates_v1.yaml`, code [`tools/vetting_gates.py`](../tools/vetting_gates.py)); seconds per star, run with G0b:
+
+| Gate | What | Cutoff | Held-out score (settled TOIs) |
+| --- | --- | --- | --- |
+| VG1 Gaia EB neighbour | a Gaia DR3 `vari_eclipsing_binary` source 2-120" away at the same period (ratio 1, 2, 1/2) and bright enough to make the dip | 0.5% period match | 0/623 planets failed; 62/502 false positives caught; works mainly for P < 4 d |
+| VG2 Gaia RV scatter | epoch scatter `radial_velocity_error x sqrt(2N/pi)` (rv_method_used = 1 only) | > 8.42 km/s fails | 8/484 planets failed; 96/380 false positives caught |
+| (info) Gaia RV, Katz cut | rv_chisq_pvalue < 0.01, rv_renormalised_gof > 4, >= 10 transits | | 13/477 planets failed (borderline), 102/378 caught |
+
+Rejected in the same study (don't use as gates): RUWE > 1.4 (5.8% of planets lost), ipd flags, the egg-shape mass test, and per-sector depth vs `CROWDSAP` (5.4% of planets lost: `CROWDSAP` is itself uncertain).
 
 **Gaia light curves** (`discovery-gaia-dr4/scripts/gaia_gates.py`, GA0-GA8): includes the Gaia scanning-law periods (6-hour spin and 63-day precession harmonics), the DR4 per-CCD consistency (a real dip shows in at least 7 of 9 CCDs), a colour check, Gaia blend indicators, an asteroid gate using observer code 258 (Gaia), and a TESS period check.
 
@@ -221,7 +234,7 @@ A search that finds nothing only means something together with how much it could
 
 - **Run 2's search is blind above about 28 days on short-baseline stars.** It recovered 12 of 24 known TOIs. Causes: `srch3.sde()` blanks the last 300 grid points (fix: blank a fixed fraction of the period range); per-season scoring gives too few transits per season for stars with 1-2-sector seasons (fix: add a fully coherent search); only 5 peaks per star (fix: 10, then mask and search again).
 - **Single-dip search completeness is about 1/3 for Saturn-sized dips** (34% of injected 4,000-10,000 ppm dips pass the gates and the SES 31 cutoff), and close to 0 below 2,000 ppm.
-- **The gates lose about a third of real planets** (run 3: 43 of 69 known pass). Loosen G1's out-of-transit test by using red-noise errors there too.
+- **The gates lose about a third of real planets** (run 3: 43 of 69 known pass). Loosen G1's out-of-transit test by using red-noise errors there too. On 1,347 settled TOI planets the full established set failed 55-57%; the single-event gate alone failed 22-24% (it fails every signal with exactly 3 transits: make its cutoff depend on the number of transits, e.g. > max(0.3, 1.5/N)), out-of-transit chi2 16%, a flux-weighted centroid shift 12%, the V-shape ratio 9% ([vetting-test study](../searches/vetting-tests-2026-11-26/numbers.md)). Any change needs a new calibration version and Derek's go-ahead.
 - **Run 1's pixel script (`pix.py`) has a variable bug** (the PSF width overwrote the sector number) and unstable error bars. Don't reuse it; use run 2's `diffcen.py` / `hostfit.py`.
 - **Odd/even has little power at 30-minute cadence** (a 30% difference: 4.9σ with all data, 2.5σ with 30-minute data alone).
 - **Most run scripts are one-offs.** Only the periodic gates are in a shared library so far ([`tools/gates.py`](../tools/gates.py)); the search, pixel and fit code should follow, one module each, using the same calibration files.

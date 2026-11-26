@@ -1,0 +1,47 @@
+# Written 2026-11-26 06:46 UTC, before any new-test statistic was looked at on the answer key
+# (only 10 TOIs were printed while debugging the measuring code; no thresholds were looked at).
+# Thresholds marked "dev" are set on the DEV half as the loosest cut with dev planet loss <= 2%,
+# frozen in 03_thresholds.yaml, then scored once on HOLDOUT.
+N1_crowding_slope:
+  plain: "Does the dip get deeper in sectors where more neighbour light is in the aperture?"
+  data: per-sector depth d_s +- e_s (PDCSAP, red-noise errors) and the sector's CROWDSAP c_s from the light-curve header
+  model: weighted straight line d_s = a + b * x_s with x_s = (1 - c_s) / c_s;  on target b = 0; light from a neighbour gives d_s ~ x_s
+  errors: e_s inflated by a 2% systematic floor (in quadrature, of the mean depth)
+  needs: >= 3 sectors with in-transit points, and max(x) - min(x) >= 0.02; otherwise unmeasured
+  statistic: z_b = b / sigma_b (one-sided, positive)
+  fail_if: "z_b > dev threshold"
+N1b_sector_depth_scatter:
+  plain: "Is the dip the same depth in every sector?" (TESS version of Kepler's informational seasonal-depth test)
+  statistic: chi2 per degree of freedom of d_s about their weighted mean (same errors as N1)
+  needs: >= 3 sectors
+  fail_if: "chi2_nu > dev threshold"
+N2a_gaia_eb_neighbour:
+  plain: "Is there a known Gaia eclipsing binary next door with the same period?"
+  data: Gaia DR3 vari_eclipsing_binary (Mowlavi et al. 2023) joined to gaia_source, within 120 arcsec of the target's Gaia DR3 position
+  rule: any EB at separation 2-120 arcsec whose period 1/frequency matches the TOI period at ratio 1, 2 or 1/2 within 0.5%,
+        and is bright enough: observed depth <= 10**(-0.4 * (G_neighbour - G_target))
+  fail_if: match (no tuned threshold)
+  null: same rule with every TOI's period swapped for a period from a random other TOI (100 shuffles) -> chance-match rate
+N2b_gaia_eb_target:
+  plain: "Did Gaia itself classify the target as an eclipsing binary with the same period?"
+  rule: target (separation < 2 arcsec) is in vari_eclipsing_binary with matching period (ratio 1, 2, 1/2 within 0.5%)
+  fail_if: match
+  expected weakness: Gaia's EB classifier also picks up deep planetary transits
+N3_gaia_rv_variability:
+  plain: "Does Gaia see the star's velocity swing by more than its errors allow?"
+  rule_a (literature cut, Katz et al. 2023): rv_chisq_pvalue < 0.01 and rv_renormalised_gof > 4 and rv_nb_transits >= 10 -> fail
+  rule_b (continuous): epoch scatter s = radial_velocity_error * sqrt(2 N / pi) for rv_method_used = 1; fail if s > dev threshold (km/s)
+  unmeasured: no Gaia RVS data (G_RVS > 12 or missing)
+N4_gaia_duplicity:
+  plain: "Does Gaia see signs of a second star blended with the target?"
+  stats: ruwe, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude (each its own dev threshold), plus the literature cut RUWE > 1.4
+N5_ellipsoidal_mass:
+  plain: "Is the star stretched into an egg shape by something as heavy as a star?"
+  data: un-detrended PDCSAP, transits and phase-0.5 window masked, per-segment quadratic baselines + cos(4 pi phi), sin(2 pi phi), cos(2 pi phi); P < 10 d only
+  implied companion mass: M2 = A_ell / (1.3 * (R*/a)^3) * M*  (q << 1 approximation, sin i ~ 1)
+  fail_if: "A_ell / sigma > dev threshold AND M2 > 0.08 Msun"
+N6_gaia_dr4_in_transit (pre-registration only, not scored now):
+  plain: "When Gaia happened to look during a predicted transit, did the target itself dim?"
+  rule: Gaia DR4 G epochs within the TESS transit window (ephemeris propagated with its error); in-transit mean vs out-of-transit
+        mean; fail if the target shows < 1/3 of the TESS depth at > 3 sigma; pass if >= 2/3 at > 3 sigma; else unmeasured.
+  run after Gaia DR4 (expected December 2026); thresholds frozen here.
