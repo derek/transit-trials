@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros.html" import verdict_badge %}
+{% block title %}{{ run.name }} · Transit Trial{% endblock %}
+{% block desc %}{{ run.result }}.{% endblock %}
+{% block main %}
+{% set r = run %}
+<section class="wrap pagehead">
+  <p class="crumbs"><a href="{{ root }}searches/">Searches</a> / {{ r.name }}</p>
+  <p class="small">Finished <time datetime="{{ r.when_iso }}">{{ r.when }}{% if r.when_time %}, {{ r.when_time }}{% endif %}</time></p>
+  <h1>{{ r.name }}</h1>
+  <p class="lede">{{ r.result }}.</p>
+</section>
+
+<section class="wrap two">
+  <div class="prose">
+    <h2>What was searched</h2>
+    <p>{{ r.sample }}.</p>
+    <h2>What it could have missed</h2>
+    <p>{{ r.completeness }}</p>
+  </div>
+  <div class="card run">
+    <h2 class="h3">How the numbers narrowed</h2>
+    {{ r.funnel_svg }}
+    {% for s in r.funnel %}{% if s.note is defined %}<p class="small">"{{ s.label }}": {{ s.note }}.</p>{% endif %}{% endfor %}
+    <p class="small">Each bar shows how many stars or signals were left at each stage. The scale is logarithmic, so that a step from thousands to a handful stays visible.</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Cases from this search</h2>
+  {% if r.cases %}
+  <ul class="plain caselist">
+    {% for c in r.cases %}<li>{{ verdict_badge(c) }} <a href="{{ root }}cases/{{ c.slug }}/"><strong>{{ c.name }}</strong></a> {{ c.headline }}</li>{% endfor %}
+  </ul>
+  {% else %}
+  <p>None. Nothing from this search needed a case page of its own.</p>
+  {% endif %}
+</section>
+
+<section class="wrap section">
+  <h2>Full report and files</h2>
+  <ul class="plain">{% for f in r.all_folders %}<li><a href="{{ site.repo }}/{{ f.kind }}/main/{{ f.path }}">{{ f.path }}</a></li>{% endfor %}</ul>
+</section>
+
+<nav class="wrap pager" aria-label="Other searches">
+  {% if newer %}<a class="prev" href="{{ root }}searches/{{ newer.id }}/"><span>Newer search</span>{{ newer.name }}</a>{% else %}<span></span>{% endif %}
+  {% if older %}<a class="next" href="{{ root }}searches/{{ older.id }}/"><span>Older search</span>{{ older.name }}</a>{% endif %}
+</nav>
+{% endblock %}

@@ -34,7 +34,7 @@
   <p>A "nothing found" only means something if the search could have found it. Each search is checked against things already known to be there.</p>
   <div class="tablewrap"><table class="data">
     <thead><tr><th>Search</th><th>Stars</th><th>Result</th><th>How complete</th></tr></thead>
-    <tbody>{% for r in runs %}<tr><th scope="row"><a href="{{ root }}searches/#run-{{ r.id }}">{{ r.name }}</a></th><td>{{ r.funnel[0].n|thousands }}</td><td>{{ r.result }}</td><td>{{ r.completeness }}</td></tr>{% endfor %}</tbody>
+    <tbody>{% for r in runs %}<tr><th scope="row"><a href="{{ root }}searches/{{ r.id }}/">{{ r.name }}</a></th><td>{{ r.funnel[0].n|thousands }}</td><td>{{ r.result }}</td><td>{{ r.completeness }}</td></tr>{% endfor %}</tbody>
   </table></div>
 </section>
 <section class="wrap section">

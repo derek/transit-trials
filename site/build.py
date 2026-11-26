@@ -482,11 +482,15 @@ def build():
     env.globals.update(site=site, cases=cases, tests=tests, runs=runs, stats=stats, glossary=glossary,
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
+    runs_new = newest_first(runs)
+    for r in runs:
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
+            raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens: it is the address of its page')
     pages = [
         ('index.html', 'index.html', {}),
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
-        ('searches/index.html', 'searches.html', {'runs_new': newest_first(runs)}),
+        ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
@@ -499,6 +503,10 @@ def build():
         pages.append((f'cases/{c["slug"]}/index.html', 'case.html',
                       {'case': c, 'prev': cases[i - 1] if i else None,
                        'next': cases[i + 1] if i + 1 < len(cases) else None}))
+    for i, r in enumerate(runs_new):
+        pages.append((f'searches/{r["id"]}/index.html', 'search.html',
+                      {'run': r, 'newer': runs_new[i - 1] if i else None,
+                       'older': runs_new[i + 1] if i + 1 < len(runs_new) else None}))
     for out, tpl, ctx in pages:
         depth = out.count('/')
         root = '../' * depth if out != '404.html' else site['base_path']

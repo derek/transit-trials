@@ -328,3 +328,7 @@ a.path { overflow-wrap: anywhere; }
   /* The menu scrolls sideways on a phone; fade its right edge so it is clear there is more. */
   .top nav ul { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 24px; }
 }
+.caselist li { padding: 10px 0; border-bottom: 1px solid var(--line); } .caselist li:last-child { border-bottom: 0; }
+.caselist .badge { margin-right: 6px; }
+h2.h3 { font-size: 1.1rem; margin-top: 0; }
+.caselist { list-style: none; padding-left: 0; }
