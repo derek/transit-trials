@@ -1,4 +1,6 @@
 # One entry per search. funnel: counts at each stage, in order. cases: TIC folders it produced.
+# Every folder in searches/ must be claimed here, by a run's source or its optional folders list,
+# or the build fails.
 - id: eb-search
   name: Eclipsing-binary search
   date: 2026-11-24
@@ -21,6 +23,7 @@
     - {label: Candidates after the re-test, n: 3}
   completeness: Each star's own noise ceiling was measured in the 26 Nov re-test; the search as a whole has no completeness number yet.
   source: searches/third-body-search-2026-11-24/
+  folders: [searches/stellar-retest-2026-11-26/]
 - id: planet-run-1
   name: Planet run 1
   date: 2026-11-25

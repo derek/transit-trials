@@ -78,7 +78,7 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
 | File | What it feeds |
 | --- | --- |
 | `site/content/tests.yaml` | the catalogue of falsification tests (name, question, what it guards against) |
-| `site/content/runs.yaml` | one entry per search: sample, funnel counts, result, completeness |
+| `site/content/runs.yaml` | one entry per search: sample, funnel counts, result, completeness. Every folder in `searches/` must be claimed by a run (`source`, or the optional `folders` list) or the build fails |
 | `site/content/site.yaml` | labels, safeguards, limits |
 | `site/content/glossary.yaml` | the glossary |
 | `docs/PROCESS_GUIDE.md` | rendered as the full process guide page |

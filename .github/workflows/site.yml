@@ -5,9 +5,9 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'cases/**', 'docs/PROCESS_GUIDE.md', 'calibration/**', '.github/workflows/site.yml']
+    paths: ['site/**', 'cases/**', 'searches/**', 'docs/PROCESS_GUIDE.md', 'calibration/**', '.github/workflows/site.yml']
   pull_request:
-    paths: ['site/**', 'cases/**', 'docs/PROCESS_GUIDE.md', 'calibration/**', '.github/workflows/site.yml']
+    paths: ['site/**', 'cases/**', 'searches/**', 'docs/PROCESS_GUIDE.md', 'calibration/**', '.github/workflows/site.yml']
   workflow_dispatch:
 
 permissions:

@@ -195,12 +195,31 @@ def guide_html(site):
     return Markup(h.replace('<table>', '<div class="tablewrap"><table>').replace('</table>', '</table></div>'))
 
 
+def check_search_folders(runs, searches_dir=None):
+    """Every folder in searches/ must be claimed by a run in runs.yaml (its source, or its folders list)."""
+    searches_dir = searches_dir or os.path.join(ROOT, 'searches')
+    claimed = set()
+    for r in runs:
+        for ref in [r.get('source', '')] + list(r.get('folders', [])):
+            parts = ref.strip('/').split('/')
+            if len(parts) >= 2 and parts[0] == 'searches':
+                claimed.add(parts[1])
+    if not os.path.isdir(searches_dir):
+        return
+    missing = sorted(d for d in os.listdir(searches_dir)
+                     if os.path.isdir(os.path.join(searches_dir, d)) and not d.startswith('.') and d not in claimed)
+    if missing:
+        raise SchemaError('searches/' + ', searches/'.join(missing) + ' not listed in site/content/runs.yaml: '
+                          'add a run whose source points into the folder, or add the folder to an existing run\'s "folders" list')
+
+
 def build():
     site = load_yaml(os.path.join(HERE, 'content', 'site.yaml'))
     tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
     for k, t in tests.items():
         t['key'] = k
     runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
+    check_search_folders(runs)
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     cases = load_cases(site, tests)
 

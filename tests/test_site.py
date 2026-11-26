@@ -45,6 +45,24 @@ def test_every_case_folder_has_a_case_file():
         assert os.path.exists(os.path.join(d, 'case.yaml')), f'{d} has no case.yaml, so it has no page'
 
 
+def test_every_search_folder_is_listed_in_runs():
+    runs = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'runs.yaml'), encoding='utf-8'))
+    site_build.check_search_folders(runs)
+
+
+def test_unlisted_search_folder_is_rejected(tmp_path):
+    # go-red: a search folder that no run claims must stop the build
+    (tmp_path / 'listed-2026-01-01').mkdir()
+    (tmp_path / 'README.md').write_text('not a folder')
+    runs = [{'id': 'a', 'source': 'searches/listed-2026-01-01/numbers.md'}]
+    site_build.check_search_folders(runs, str(tmp_path))
+    (tmp_path / 'forgotten-2026-01-02').mkdir()
+    with pytest.raises(site_build.SchemaError, match='forgotten-2026-01-02'):
+        site_build.check_search_folders(runs, str(tmp_path))
+    runs[0]['folders'] = ['searches/forgotten-2026-01-02/']
+    site_build.check_search_folders(runs, str(tmp_path))
+
+
 def test_internal_links_resolve(built):
     for path in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True):
         if path.endswith('404.html'):
