@@ -28,16 +28,19 @@ tests:
   - {test: pri_sec, outcome: pass, result: "Primary and secondary eclipses move together (within 1.2 minutes): a third star, not a turning orbit."}
   - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.2 arcseconds) in 4 sectors. The growing depth also shows in our own pixel images."}
   - {test: independent, outcome: pass, result: "Gaia DR3 reports RUWE 8.4 and an acceleration solution: the star's path curves."}
-  - {test: known, outcome: pass, result: "No third-star claim anywhere. It is on a 2024 planet-candidate list and ExoFOP's community list, as a false alarm for a planet."}
+  - {test: known, outcome: pass, result: "No third-star claim anywhere (SIMBAD's 7 papers and an ADS full-text search, 26 Nov 2026). The eclipsing pair itself is already in the 2022 TESS eclipsing-binary catalogue; only the third star is new. It is also on a 2024 planet-candidate list and ExoFOP's community list. (source: searches/adversarial-pass-2026-11-26/data/catalogue_check.log)"}
+  - {test: independent, outcome: info, result: "ExoFOP records a sharp (speckle) image from the SOAR telescope on 17 March 2019 with no companion listed, down to 6.8 magnitudes fainter at 1 arcsecond. A third star on a 6-year orbit would sit about 0.02 arcseconds away, too close for that image, so this does not test it. It does make a wide companion an unlikely cause of Gaia's curved path. (source: searches/adversarial-pass-2026-11-26/data/exofop_300560295.json)"}
   - {test: physics, outcome: caveat, result: "If the swing were only light-travel time, the third star would weigh at least 1.6 Suns and outshine the pair, which Gaia's brightness rules out. So its gravity must also shift the eclipses directly."}
 caveats:
   - "The third star's mass cannot be read off simply; it needs a full gravity (photodynamical) model."
 next_steps:
   - "Gaia DR4 (2 December 2026) should show the curved path more fully."
   - "A full gravity model of the triple."
+  - "Archived spectra (GALAH, APOGEE, TESS-HERMES) could be checked for a third set of spectral lines."
 figures:
   - {src: figures/TIC300560295_etv_retest.png, caption: "Original timing figure with the noise band.", alt: "Eclipse timing variations with the noise ceiling shaded."}
 links:
+  - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/adversarial-pass-2026-11-26/REPORT.md}
   - {label: Case report, href: REPORT.md}
   - {label: Re-test report, href: ../../searches/stellar-retest-2026-11-26/REPORT.md}
   - {label: Search code, href: ../../searches/third-body-search-2026-11-24/}

@@ -18,7 +18,7 @@ Same TESS search as TIC 53820968 ([`searches/eb-search-2026-11-24/`](../../searc
 | Eclipse shape vs Gaia/2MASS stars (26 Nov) | Consistent: predicted 3.2 solar luminosities vs 3.3 measured |
 
 ## Caveats
-- The free-position centroid sits about 4" south of the target, pulled towards a very bright hot star 35" away. That star takes only a small share in the joint fit, so we read this as a modelling imperfection, but it is noted.
+- The free-position centroid sits about 4" south of the target, pulled towards a very bright hot star 35" away. That star takes only a small share in the joint fit, so we read this as a modelling imperfection. **Settled 26 Nov 2026:** ZTF, which separates the three stars, shows 0.44 mag primary eclipses on this star itself ([adversarial pass](../../searches/adversarial-pass-2026-11-26/REPORT.md)).
 - Gaia saw a double image of this star in 34% of its scans (RUWE 1.46). There may be a companion closer than ~1". If so, either star of that close pair could be the eclipsing one.
 
 ## Files
