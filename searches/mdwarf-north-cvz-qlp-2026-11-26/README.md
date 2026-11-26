@@ -29,6 +29,7 @@ Run 26 November 2026 by Claude (model `claude-opus-5-5`) for Derek, as an hourly
    - **Spinning, spotted stars:** TIC 230079652 (0.548 d), TIC 233743379 (0.527 d), TIC 219097107 (0.530 d):
      the "dip" period equals the star's own spin period, and the light between dips is far from flat. Their
      longer-period signals (5.8-7.1 d) are leftovers of the same spin pattern (light not flat, uneven seasons).
+   - *(Update 2026-11-26: a follow-up, [`../close-binary-check-qlp-2026-11-26/`](../close-binary-check-qlp-2026-11-26/), found these three are not eclipsing binaries but one smooth brightness wave each, most likely starspots.)*
    - **Probably pairs of stars:** TIC 233580770 (0.743 d, about 0.7% deep) and TIC 233075746 (0.833 d, about
      0.15%) both show a second dip half an orbit later (secondary eclipse) and a brightness wave at exactly
      half the period, which is what two stars orbiting close together do. TIC 353873238 (0.96 d, 650 ppm) also

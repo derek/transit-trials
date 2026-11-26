@@ -249,3 +249,15 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 16, secondary eclipse 12, odd/even 5"}
   completeness: "40 fake planets planted: 12 found, 11 passed the gates. 2-4 Earth radii under 5 days: 9 of 11 found; 1-2 Earth radii: 1 of 18. No known candidate in the sample."
   source: searches/mdwarf-north-cvz-qlp-2026-11-26/data/injections.json
+- id: close-binary-check-qlp
+  name: Check of three possible close binaries (from the faint red-dwarf run)
+  date: 2026-11-26
+  kind: stars
+  sample: the 3 faint red dwarfs the previous run flagged as probable close pairs of stars (TIC 233580770, 233075746, 353873238)
+  result: None is an eclipsing binary. All three show a smooth brightness wave, most likely starspots on a fast-spinning star; one was already catalogued
+  funnel:
+    - {label: Stars checked, n: 3}
+    - {label: Not already catalogued, n: 2, note: "TIC 233075746 is already in VSX as a spotted star; SIMBAD/VizieR could not be reached"}
+    - {label: Eclipsing binaries, n: 0, note: "no eclipse: the two equal low points per cycle are one wave at half the period"}
+  completeness: Follow-up of three stars, not a search; no completeness number applies.
+  source: searches/close-binary-check-qlp-2026-11-26/README.md
