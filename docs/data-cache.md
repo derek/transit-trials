@@ -24,6 +24,7 @@ for tic, d, err in lc.lightcurves(tics, 'tess-spoc', workers=6):
 
 Rules:
 - Bulk data (light curves, cutouts, Gaia epoch photometry) stays on each machine's local disk (`~/.cache/lccache`, cap 30 GB). Only small shared look-ups go in the project folder (cap 0.5 GB). The whole project is limited to 10 GB.
+- Star look-ups (TIC, Gaia, sector lists, cones, ...) are kept in a few packed SQLite files per kind in `shared-data/packs/<kind>/`, not one file per star: the project folder allows only 50,000 files. Each pack file is written whole and never edited, so several threads can write at once without locking (the network mount has none); `lc.compact_packs()` merges them, and writers do it automatically. `tools/pack_lookups.py` copied the old one-file-per-star look-ups in and checks they read back byte-identical; until those old files are deleted they are still read as a fallback.
 - Outages raise `lc.FetchError` and are never cached. Record the star as unmeasured.
 - Never hand-edit or delete cache files. Writes over a cap stop with `CacheFullError`; report it, don't raise the cap.
 - Novelty claims quote the `fetched_utc` of the list used.
