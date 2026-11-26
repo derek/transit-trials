@@ -164,3 +164,19 @@ def test_masked_detrend_keeps_depth():
     t, f, sd, _ = periodic.prep(L, star=STAR, mask=(2.0, 1500.3, 1.5 / 24))
     ph = ((t - 1500.3) / 2.0 + 0.5) % 1 - 0.5
     assert abs((1 - np.mean(f[np.abs(ph * 2.0) < 0.02])) / 0.003 - 1) < 0.1
+
+
+def test_flat_lined_stretch_is_dropped_not_allowed_to_zero_the_noise():
+    """TIC 176873028: a stretch of identical values gave scatter 0, and the clipping then threw the real data away."""
+    L = inject.periodic(fake_lc(13), 4.13, 1500.7, 1.4, 0.004)
+    m = L['t'] < 1527                                  # first sector flat-lined
+    L['f'] = L['f'].copy(); L['f'][m] = 1.0
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    assert info['dead_points'] > 0 and t.min() > 1527 and 5e-4 < sd < 2e-3
+    assert found(periodic.search(L, STAR), 4.13, ratios=(1, 2, 0.5))
+
+
+def test_all_flat_light_curve_is_unmeasured():
+    L = fake_lc(14); L['f'] = np.ones_like(L['f'])
+    with pytest.raises(data.Unavailable):
+        periodic.prep(L, star=STAR)
