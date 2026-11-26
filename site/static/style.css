@@ -66,7 +66,7 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .top nav a[aria-current] { color: var(--text); background: var(--card2); }
 .themebtn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 1.1rem; flex: none; }
 .themebtn:hover { color: var(--text); }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .bar { flex-wrap: wrap; padding-top: 6px; }
   .top nav { order: 3; width: 100%; margin: 0 -16px; padding: 0 12px 6px; width: calc(100% + 32px); }
   .top { position: static; }
@@ -303,5 +303,28 @@ table.log { min-width: 820px; font-size: .84rem; }
 
 a.path { overflow-wrap: anywhere; }
 .nowrap { white-space: nowrap; }
-.glance table { min-width: 680px; }
 .glance .note { display: block; font-size: .85rem; color: var(--muted); }
+.glance .g-when, .glance .g-n { white-space: nowrap; }
+.glance .g-n .note { white-space: normal; }
+.glance .g-word { display: none; }
+@media (max-width: 720px) {
+  /* On a phone the summary table becomes a list: one search per block, nothing to scroll sideways. */
+  .tablewrap.glance { border: 0; border-radius: 0; overflow: visible; }
+  .glance table, .glance tbody { display: block; background: none; }
+  .glance thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .glance tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 14px 16px; margin-bottom: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .glance table.data th, .glance table.data td { display: block; padding: 0; border: 0; }
+  .glance .g-when { order: 1; width: 100%; font-size: .82rem; color: var(--muted); }
+  .glance .g-when .note { display: inline; font-size: inherit; } .glance .g-when .note::before { content: ", "; }
+  .glance th[scope=row] { order: 2; width: 100%; font-size: 1.02rem; }
+  .glance .g-result { order: 3; width: 100%; margin-top: 4px; }
+  .glance .g-n { order: 4; margin-top: 6px; font-size: .85rem; color: var(--muted); white-space: normal; flex: 1 1 0; }
+  .glance .g-n .note { display: inline; font-size: inherit; } .glance .g-n .note::before { content: " \00b7  "; }
+  .glance .g-cases { order: 5; margin-top: 6px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  .glance .g-word { display: inline; } .glance .g-none { display: none; }
+}
+@media (max-width: 860px) {
+  /* The menu scrolls sideways on a phone; fade its right edge so it is clear there is more. */
+  .top nav ul { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 24px; }
+}

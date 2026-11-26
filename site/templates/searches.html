@@ -10,9 +10,16 @@
 <section class="wrap section">
   <h2>At a glance</h2>
   <div class="tablewrap glance"><table class="data">
-    <thead><tr><th>Search</th><th>Date</th><th>Looked at</th><th>What came out</th><th>Cases</th></tr></thead>
-    <tbody>{% for r in runs_new %}<tr><th scope="row"><a href="#run-{{ r.id }}">{{ r.name }}</a></th><td class="nowrap">{{ r.date }}</td><td>{{ r.funnel[0].n|thousands }}<span class="note">{{ r.funnel[0].label }}</span></td><td>{{ r.result }}</td><td>{{ r.cases|length or 'None' }}</td></tr>{% endfor %}</tbody>
+    <thead><tr><th>Search</th><th>Finished</th><th>Looked at</th><th>What came out</th><th>Cases</th></tr></thead>
+    <tbody>{% for r in runs_new %}<tr>
+      <th scope="row"><a href="#run-{{ r.id }}">{{ r.name }}</a></th>
+      <td class="g-when"><time datetime="{{ r.when_iso }}">{{ r.when }}{% if r.when_time %}<span class="note">{{ r.when_time }}</span>{% endif %}</time></td>
+      <td class="g-n">{{ r.funnel[0].n|thousands }}<span class="note">{{ r.funnel[0].label }}</span></td>
+      <td class="g-result">{{ r.result }}</td>
+      <td class="g-cases">{% if r.cases %}<a href="#run-{{ r.id }}">{{ r.cases|length }}<span class="g-word"> {{ 'case' if r.cases|length == 1 else 'cases' }}</span></a>{% else %}<span class="g-none">None</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
   </table></div>
+  <p class="small">Times are when each search finished, in UTC. Searches from before times were recorded show the date only.</p>
 </section>
 
 <section class="wrap section">
@@ -21,7 +28,7 @@
   <div class="runs">
     {% for r in runs_new %}
     <article class="card run" id="run-{{ r.id }}">
-      <p class="small">{{ r.date }}</p>
+      <p class="small"><time datetime="{{ r.when_iso }}">{{ r.when }}{% if r.when_time %}, {{ r.when_time }}{% endif %}</time></p>
       <h3>{{ r.name }}</h3>
       <p>{{ r.sample }}</p>
       {{ r.funnel_svg }}
