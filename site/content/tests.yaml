@@ -182,3 +182,17 @@ ellipsoidal:
   how: A heavy companion this close tidally stretches the star, which then brightens and dims twice per orbit. Measure that wiggle in the undetrended light curve, and recover a fake one injected on purpose. Gaia's velocity scatter gives a second, weaker limit.
   fail_looks_like: A wiggle at half the period big enough to mean more than 13 Jupiter masses.
   group: star
+gaia_eb_neighbour:
+  name: Gaia eclipsing binary next door?
+  question: Does Gaia already list an eclipsing pair nearby with the same period?
+  impostor: A neighbouring eclipsing binary leaking into the TESS pixel
+  how: Look within 2 arcminutes in Gaia's catalogue of eclipsing binaries for one whose period matches the dip's (or is double or half of it) and that is bright enough to cause it. Checked on settled NASA candidates the cutoff was never tuned on, it flagged 0 of 623 real planets and 62 of 502 false positives (searches/vetting-tests-2026-11-26/results/test_table_holdout.csv).
+  fail_looks_like: A catalogued eclipsing binary next door, at the same period, bright enough to make the dip.
+  group: pixels
+gaia_rv_scatter:
+  name: Gaia velocity scatter
+  question: Does the star's speed toward and away from us jump around more than a planet could cause?
+  impostor: A star orbiting the target, not a planet
+  how: Gaia measured the star's line-of-sight speed many times. A planet tugs its star by metres per second, a stellar companion by kilometres per second. Fail if the scatter is above 8.4 km/s (calibration/vetting_gates_v1.yaml). Only bright stars have this measurement; the rest are unmeasured. On held-out settled candidates it flagged 8 of 484 real planets and 96 of 380 false positives (same results file).
+  fail_looks_like: Velocity scatter of many kilometres per second.
+  group: star

@@ -44,8 +44,8 @@
   <table class="data tests">
     <thead><tr><th>Test</th><th>Question</th><th>Guards against</th><th>How</th><th>Failure looks like</th></tr></thead>
     <tbody>
-    {% for row in matrix %}{% set t = row.test %}
-    <tr id="{{ t.key }}"><th scope="row">{{ t.name }}</th><td>{{ t.question }}</td><td>{{ t.impostor }}</td><td>{{ t.how }}</td><td>{{ t.fail_looks_like }}</td></tr>
+    {% for t in tests.values() %}
+    <tr id="{{ t.key }}"><th scope="row">{{ t.name }}{% if t.key not in used_tests %}<span class="note">New: not yet applied to a case here</span>{% endif %}</th><td>{{ t.question }}</td><td>{{ t.impostor }}</td><td>{{ t.how }}</td><td>{{ t.fail_looks_like }}</td></tr>
     {% endfor %}
     </tbody>
   </table>

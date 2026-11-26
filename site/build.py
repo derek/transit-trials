@@ -275,6 +275,7 @@ def build():
         c['run'] = next(r for r in runs if r['id'] == c['found']['run'])
 
     used = [k for k in tests if any(t['test'] == k for c in cases for t in c['tests'])]
+    env_used = set(used)
     matrix = []
     for k in used:
         row = {'test': tests[k], 'cells': []}
@@ -307,7 +308,7 @@ def build():
         ('index.html', 'index.html', {}),
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates()}),
-        ('falsification/index.html', 'falsification.html', {'matrix': matrix}),
+        ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
