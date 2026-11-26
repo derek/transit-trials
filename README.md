@@ -8,6 +8,8 @@ The first case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Nept
 
 No new telescopes were used. Everything here comes from public archives (mainly MAST, Gaia, ExoFOP and NASA ADS), and the analysis was done with an AI assistant (Claude, by Anthropic).
 
+**Start here:** the [process guide](docs/PROCESS_GUIDE.md) is the step-by-step method, merged from every run's notes. AI helpers follow [AGENTS.md](AGENTS.md). Which model suits which task: [docs/MODELS.md](docs/MODELS.md) (provisional).
+
 ---
 
 ## How a transiting planet is found, in five steps
@@ -109,6 +111,12 @@ None of the six has been submitted anywhere. Next steps: a check against Gaia DR
 
 ```
 README.md                  this file
+AGENTS.md                  rules for AI helpers (CLAUDE.md points to it)
+docs/                      PROCESS_GUIDE.md, MODELS.md, data-cache.md, verdicts.md
+calibration/               frozen cutoff files (*_vN.yaml) and REGISTRY.csv (append-only)
+tools/                     shared code: gates.py, frozen.py, provenance.py, lccache.py, verdicts.py
+tests/                     known-answer stars, go-red, canaries, stability, frozen-cutoff checks (pytest)
+requirements.lock          hash-pinned packages: pip install --require-hashes -r requirements.lock
 searches/                  code and data for searches that produced several cases (see searches/README.md)
   eb-search-2026-11-24/          eclipsing-binary search + VSX drafts
   third-body-search-2026-11-24/  eclipse-timing search for third stars
@@ -155,6 +163,33 @@ Two numbers appear in this case, and they answer different questions, so they do
 - **About 7%:** what the standard false-positive calculator, TRICERATOPS, leaves after removing the nearby-star scenarios our pixel tests rule out. Nearly all of that 7% is *"a planet orbiting an unseen companion star"*. That would still be a planet, just around a different star in the pair, and somewhat bigger (up to about 5 Earth radii). TRICERATOPS's raw output, before that removal, is 17 to 19%.
 
 So the honest summary is: very unlikely to be a non-planet, with a few-percent chance that it orbits a hidden companion rather than the red dwarf itself. Only sharp imaging from a big telescope can settle that.
+
+## Safeguards against fooling ourselves
+
+Ideas borrowed from another public project (github.com/thekni8/exoplanet-hunter), kept small:
+
+- **Frozen cutoffs.** Every pass/fail cutoff is in a numbered file in `calibration/` with its fingerprint in `REGISTRY.csv`. A test fails if a used file is ever edited; changes become a new version.
+- **Known-answer stars.** The gate code must reproduce what really happened on 15 real run-2 stars, pass TIC 38699429.01, and catch two known false positives that the old period check let through ([tests/expected_values.json](tests/expected_values.json)).
+- **Every rule must matter.** Each gate is made to fail once, and each is switched off in turn to check that some test notices (mutation canaries).
+- **Stability.** Tiny nudges to the inputs don't change a verdict, and the same input always gives the same result.
+- **"Unmeasured" is not a pass.** Timeouts, outages and missing values block a candidate instead of waving it through.
+- **Provenance.** Each run saves which code, data, cutoffs, packages and AI model produced it.
+- **Pinned packages.** `requirements.lock` fixes every package version and its fingerprint; it was checked by a clean install that then passed all tests.
+
+Run `pytest tests` (51 checks) before trusting any change.
+
+## Optimizations
+
+- **Shared download cache** (`lccache`, [docs/data-cache.md](docs/data-cache.md)). Each star's data is downloaded once. Star look-ups and the TOI/CTOI/TCE lists are shared between threads (for example, the TOI list takes 0.2 s from the cache instead of 37 s).
+- **Shared verdicts table** ([docs/verdicts.md](docs/verdicts.md)). Every test on every star is written down once, so no search repeats work and old conclusions can be checked against new cutoffs.
+- **Storage cap.** The project has 10 GB of shared storage. Bulk data (light curves, image cutouts) stays on each machine's own disk; only small look-ups are shared (cap 0.5 GB), and nothing over 5 MB goes in this repo.
+- **Proposed shared toolkit.** Each run so far wrote its own search, pixel and fit scripts. The plan is one module per job in `tools/` (search, pixels, transit fit, null run, injections), all reading the same calibration files and tested the same way. The periodic gates are the first module moved (`tools/gates.py`).
+
+## Known issues
+
+- Run 2's search was blind above about 28 days on stars with short observing seasons (it found 12 of 24 known TOIs). Fixes are listed in the [process guide](docs/PROCESS_GUIDE.md#known-issues-to-fix-in-the-shared-toolkit).
+- The single-dip search finds only about 1 in 3 Saturn-sized single transits, and almost none below 0.2% depth.
+- The gates reject about a third of real known planets (run 3: 45 of 69 pass).
 
 ## Notes
 

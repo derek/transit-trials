@@ -1,0 +1,33 @@
+# The shared data cache (`lccache`)
+
+In plain words: every search used to download its own copy of the same TESS light curves and star catalogues. `lccache` gives every run one way to get them. It looks in the cache first and downloads only what's missing.
+
+The working copy lives in the project folder (`/mnt/project-files/shared-data/lccache.py`, full guide in its README there). [`tools/lccache.py`](../tools/lccache.py) is a snapshot kept here so runs can be reproduced outside the project. Set `LCCACHE_ROOT` and `LCCACHE_BULK` to point it at your own folders.
+
+```python
+import sys; sys.path.insert(0, 'tools')      # or the project's shared-data folder
+import lccache as lc
+
+d = lc.lightcurve(38699429, 'tess-spoc')    # every FFI sector of this star, stacked
+g = d.good()                                # only QUALITY == 0 cadences
+for tic, d, err in lc.lightcurves(tics, 'tess-spoc', workers=6):
+    if err: ...                             # archive outage: record as UNMEASURED
+```
+
+| Call | Gives |
+| --- | --- |
+| `lightcurve(tic, source)` | all cadences and columns, all sectors (`tess-spoc`, `spoc2min`, `qlp`) |
+| `tesscut(tic, sectors, size=15)` | raw TESScut cutouts on local disk |
+| `tic_info`, `twomass`, `gaia_for_tic`, `gaia_cone`, `vsx_cone` | star look-ups (use `gaia_for_tic`: TIC Gaia ids are DR2) |
+| `toi_table()`, `ctoi_table()`, `tce_tables()` | ExoFOP lists (daily), all 342k SPOC TCEs (monthly); `df.attrs['fetched_utc']` says how fresh |
+| `cached_url`, `cached_file` | any other small file |
+
+Rules:
+- Bulk data (light curves, cutouts, Gaia epoch photometry) stays on each machine's local disk (`~/.cache/lccache`, cap 30 GB). Only small shared look-ups go in the project folder (cap 0.5 GB). The whole project is limited to 10 GB.
+- Outages raise `lc.FetchError` and are never cached. Record the star as unmeasured.
+- Never hand-edit or delete cache files. Writes over a cap stop with `CacheFullError`; report it, don't raise the cap.
+- Novelty claims quote the `fetched_utc` of the list used.
+- SkyBoT (asteroids): use VOTable output; the text output is empty both for "none" and for errors.
+- Needs `pyarrow` for the TCE table.
+
+Measured 26 Nov 2026: about 0.5 s per star from MAST versus 0.02 s from the cache; the ExoFOP TOI list takes 37 s to download versus 0.2 s cached.

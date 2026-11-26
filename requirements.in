@@ -1,0 +1,18 @@
+# Direct dependencies. Edit this file, then regenerate the hash-pinned lock:
+#   pip-compile --generate-hashes --allow-unsafe -o requirements.lock requirements.in
+# Install exactly what was tested with:
+#   pip install --require-hashes -r requirements.lock
+numpy
+scipy
+pandas
+pyarrow
+astropy
+astroquery
+numba
+wotan
+batman-package
+emcee
+matplotlib
+requests
+pyyaml
+pytest
