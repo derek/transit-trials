@@ -479,3 +479,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: one dip only 7, wavy light between dips 7, second eclipse 2, odd/even 1, depth 1"}
   completeness: "8 fake planets planted: 7 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4f-2026-11-27/data/injections.json
+- id: gaia-lowmass-companions
+  name: Do Gaia's brown-dwarf and giant-planet companions pass in front of their stars?
+  date: 2026-11-27
+  kind: planets
+  sample: "783 stars whose Gaia DR3 wobble shows an unseen companion under 80 Jupiter masses (mostly brown dwarfs, orbits 25-1,344 days); 512 have TESS-SPOC light curves"
+  result: "Clean negative, as expected: no single dip and no pair of dips at the Gaia period passed the checks. TESS watched a median 15% of each orbit, so across the sample it could have caught only about half a transit even with perfect checks"
+  funnel:
+    - {label: Stars with a TESS light curve, n: 512, note: "271 more not measured (no TESS-SPOC light curve)"}
+    - {label: Single dips that stood out, n: 410, note: "strength above 7"}
+    - {label: Passed every single-dip check, n: 0, note: "first failures: next to a data gap 234, NASA pipeline signal 45, bump nearby 33, known planet host 26"}
+    - {label: Two-dip signals at the Gaia period vetted, n: 26, note: "none passed; 23 pair two unrelated dips (odd/even)"}
+  completeness: "40 fake companion dips (Jupiter and Saturn size) planted: all 40 found, 20 passed every check (Jupiter-size 4 of 13). Expected transits TESS could have caught in this sample: 0.54"
+  source: searches/gaia-lowmass-companions-2026-11-27/data/numbers.json
