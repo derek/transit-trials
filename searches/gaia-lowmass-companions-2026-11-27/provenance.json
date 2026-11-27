@@ -1,0 +1,43 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6",
+  "calibration/single_transit_gates_v2.yaml": "99e152674b6ec395284ba888b51ac51c56eaa03e63f0d714179f4520600941c4"
+ },
+ "command": [
+  "-"
+ ],
+ "ctoi_list_fetched_utc": "2026-11-27T03:27:41Z",
+ "git_dirty": true,
+ "git_sha": "26f2576139077209a280417cceb5f905c48eb2e6",
+ "how": "s01_sample.py -> s02_search.py K 4 [rev] -> s03_single_gates.py -> s04_window_gates.py -> s05_coverage.py -> s07_inject.py 40 7 -> s06_record.py --record (run from data/; run/*.jsonl are gzipped afterwards)",
+ "inputs": {
+  "/mnt/project-files/discovery-gaia-dr4/data/dr3_wobble_masses.csv": "658704820b1ae82cd6c651c345dc631c00357d4d91be0c430235b9bfd8a38262",
+  "searches/gaia-lowmass-companions-2026-11-27/data/sample_all.csv": "314af0b4347cb301cf470ab0d0e130858b42ae4719ec1ca56847c646d7665422"
+ },
+ "light_curves": "TESS-SPOC FFI light curves via lccache",
+ "model": "claude-opus-5-5",
+ "nasa_ps_fetched_utc": "2026-11-26T21:00:20Z",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr3-lowmass-companions",
+ "source_of_masses": "discovery-gaia-dr4/scripts/wobble.py on Gaia DR3 nss_two_body_orbit (project folder)",
+ "t16_fetched_utc": "2026-11-26T20:49:44Z",
+ "tce_table": "shared cache, file date 2026-11-26T02:54:23Z",
+ "toi_list_fetched_utc": "2026-11-27T03:08:43Z",
+ "utc": "2026-11-27T10:47:22Z",
+ "verdict_runs": [
+  "2026-11-27_gaia-dr3-lowmass-companions_f80d2e (real)",
+  "2026-11-27_gaia-dr3-lowmass-companions_3ca411 (inverted)"
+ ]
+}
