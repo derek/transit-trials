@@ -15,7 +15,7 @@ Where the numbers come from, first match wins:
   3. The case's own facts ("0.70 solar radii", "K dwarf", "1.64 Earth radii", "13.17 days").
   4. A neutral default, and the caption then says that part is a guess.
 
-The verdict changes the picture: a lead's candidate is drawn as a dashed ghost, and a ruled-out
+The verdict changes the picture: a lead's candidate is labelled "if it is there", and a ruled-out
 case shows what the signal turned out to be, not the planet it is not.
 """
 import json
@@ -78,9 +78,10 @@ def star_from_case(c, case_dir):
             if re.search(r'star|type', str(f.get('label', '')), re.I) and not re.search(r'density|source|culprit', str(f.get('label', '')), re.I)]
     text = ' ; '.join(str(f.get('value', '')) for f in rows)
     if 'teff' not in s:
-        m = re.search(r'([\d,]{4,6}) K\b', text)
-        if m:
-            s['teff'], how['teff'] = _num(m.group(1)), 'measured'
+        m = re.search(r'(?:([\d,]{4,6})\s*(?:-|–|to)\s*)?([\d,]{4,6}) K\b', text)
+        if m:       # a range ("6,100-6,500 K") is drawn at its middle
+            s['teff'] = (_num(m.group(1)) + _num(m.group(2))) / 2 if m.group(1) else _num(m.group(2))
+            how['teff'] = 'measured'
         else:
             for pat, t in TYPE_TEFF:
                 if re.search(pat, text, re.I):
@@ -135,11 +136,12 @@ def planet_from_case(c, star):
     m = fact(c, r'sunlight|temperature', r'([\d,]+) K\b')
     if m:
         p['teq'], p['teq_how'] = _num(m.group(1)), 'measured'
-    elif 'period' in p:
-        a_au = (star['mass'] * (p['period'] / 365.25) ** 2) ** (1 / 3.0)
-        p['a_over_r'] = a_au / (star['radius'] * RSUN_AU)
-        p['teq'] = star['teff'] * math.sqrt(1 / (2 * p['a_over_r']))
-        p['teq_how'] = 'estimate'
+    if 'period' in p:       # Kepler's third law: how far out an orbit of this length is
+        p['a_au'] = (star['mass'] * (p['period'] / 365.25) ** 2) ** (1 / 3.0)
+        p['a_over_r'] = p['a_au'] / (star['radius'] * RSUN_AU)
+        if 'teq' not in p:
+            p['teq'] = star['teff'] * math.sqrt(1 / (2 * p['a_over_r']))
+            p['teq_how'] = 'estimate'
     return p
 
 
@@ -211,7 +213,8 @@ PLANET_PALETTES = {     # band colours, lightest first; picked by size class and
 
 # ---------- drawing ----------
 class Canvas:
-    def __init__(self, seed):
+    def __init__(self, seed, h=H):
+        self.h = h
         self.rng = random.Random(seed)
         self.defs, self.body, self.n = [], [], 0
 
@@ -226,17 +229,17 @@ class Canvas:
         self.defs.append(
             '<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1022"/>'
             '<stop offset=".6" stop-color="#060914"/><stop offset="1" stop-color="#03050b"/></linearGradient>')
-        self.add(f'<rect width="{W}" height="{H}" fill="url(#sky)"/>')
+        self.add(f'<rect width="{W}" height="{self.h}" fill="url(#sky)"/>')
         for _ in range(3):      # faint coloured haze, so the sky is not flat
             g = self.uid('n')
-            x, y, r = self.rng.uniform(0, W), self.rng.uniform(0, H), self.rng.uniform(260, 520)
+            x, y, r = self.rng.uniform(0, W), self.rng.uniform(0, self.h), self.rng.uniform(260, 520)
             col = hexc(mix(hue, (90, 110, 200), self.rng.uniform(.3, .9)))
             self.defs.append(f'<radialGradient id="{g}"><stop offset="0" stop-color="{col}" stop-opacity=".13"/>'
                              f'<stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient>')
             self.add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="url(#{g})"/>')
         dots = []
         for _ in range(260):
-            x, y = self.rng.uniform(0, W), self.rng.uniform(0, H)
+            x, y = self.rng.uniform(0, W), self.rng.uniform(0, self.h)
             r = self.rng.choice((.6, .7, .8, .9, 1.0, 1.2, 1.6))
             o = self.rng.uniform(.25, .95)
             col = self.rng.choice(('#ffffff', '#ffffff', '#cfe0ff', '#ffe9cf'))
@@ -313,12 +316,9 @@ class Canvas:
         rim = hexc(glow) if glow else '#bcd8ff'
         self.defs.append(f'<radialGradient id="{at}"><stop offset=".86" stop-color="{rim}" stop-opacity="0"/>'
                          f'<stop offset=".97" stop-color="{rim}" stop-opacity=".5"/><stop offset="1" stop-color="{rim}" stop-opacity="0"/></radialGradient>')
-        op = ' opacity=".72"' if ghost else ''
+        op = ''
         self.add(f'<g{op}><g clip-path="url(#{clip})">' + ''.join(parts) + '</g>'
                  f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 1.06:.1f}" fill="url(#{at})"/></g>')
-        if ghost:
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 7:.1f}" fill="none" stroke="#e6ecfa" stroke-opacity=".85" '
-                     f'stroke-width="2.5" stroke-dasharray="9 9"/>')
 
     def lens(self, cx, cy, r, from_xy):
         """A round close-up window, joined by a thin line to the small thing it enlarges. Returns its clip id."""
@@ -342,9 +342,9 @@ class Canvas:
                  f'paint-order="stroke" stroke="#05070f" stroke-width="5" stroke-opacity=".7">{escape(text)}</text>')
 
     def svg(self, title, desc):
-        badge = ('<g><rect x="24" y="504" width="252" height="34" rx="17" fill="#05070f" fill-opacity=".72" stroke="#e6ecfa" stroke-opacity=".35"/>'
-                 '<text x="150" y="527" text-anchor="middle" font-size="17" letter-spacing="2.5" fill="#e6ecfa">ARTIST’S IMPRESSION</text></g>')
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+        badge = (f'<g><rect x="24" y="{self.h - 56}" width="252" height="34" rx="17" fill="#05070f" fill-opacity=".72" stroke="#e6ecfa" stroke-opacity=".35"/>'
+                 f'<text x="150" y="{self.h - 33}" text-anchor="middle" font-size="17" letter-spacing="2.5" fill="#e6ecfa">ARTIST’S IMPRESSION</text></g>')
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {self.h}" width="{W}" height="{self.h}" role="img" '
                 f'font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">'
                 f'<title>{escape(title)}</title><desc>{escape(desc)}</desc><defs>{"".join(self.defs)}</defs>'
                 f'{"".join(self.body)}{badge}</svg>\n')
@@ -394,6 +394,21 @@ def scene_planet(cv, c, star, p):
     if ratio:
         cv.label(dx, sy + rs + 52 if sy + rs + 52 < 490 else 486, 'Dark dot: its size against the star, to scale', 'middle', 21)
     name = c['name']
+    strip = None
+    if p.get('a_over_r'):       # a strip along the bottom: star and candidate at their true separation
+        x0, x1, y = 330.0, 1150.0, cv.h - 40.0
+        r_s = min(22.0, (x1 - x0) / (p['a_over_r'] + 2))
+        sep = p['a_over_r'] * r_s
+        widths = p['a_over_r'] / 2
+        cv.add(f'<line x1="{x0 + r_s:.1f}" y1="{y}" x2="{x0 + r_s + sep:.1f}" y2="{y}" stroke="#e6ecfa" stroke-opacity=".45" stroke-width="1.3"/>')
+        cv.star(x0 + r_s, y, r_s, star['teff'], dim=.6)
+        cv.add(f'<circle cx="{x0 + r_s + sep:.1f}" cy="{y}" r="{max(2.2, r_s * (ratio or .05)):.1f}" fill="#c9d4ea"/>')
+        strip = f'{round_sig(widths) if widths >= 10 else round(widths, 1):g} star-widths'
+        txt = f'Distance from its star, to scale: {strip}'
+        if x0 + r_s + sep + 30 + 12.5 * len(txt) < W - 20:
+            cv.label(x0 + r_s + sep + 30, y + 8, txt, 'start', 21)
+        else:
+            cv.label((x0 + x0 + r_s + sep) / 2 + 20, y - 24, txt, 'middle', 21)
     real = []
     note = colour_note([star])
     if note:
@@ -407,11 +422,17 @@ def scene_planet(cv, c, star, p):
     if p.get('teq'):
         cap.append(f'Its {WARM_WORDS[warm]} look comes from the temperature its orbit implies, roughly {round_sig(p["teq"] - 273.15):,} °C'
                    + (' (a rough estimate)' if p['teq_how'] == 'estimate' else '') + '.')
+    if strip:
+        au = p['a_au']
+        cap.append(f'The strip along the bottom shows how far it would orbit from its star, to scale: about {strip}, '
+                   f'or {round_sig(au * 149.6) if au * 149.6 >= 10 else round(au * 149.6, 1):g} million km '
+                   f'({au:.2g} of the Earth-Sun distance; Mercury sits at 0.39)'
+                   + (', a rough estimate from a single dip.' if c['kind'] == 'single-transit' else ', worked out from the orbit\'s length and the star\'s mass.'))
     cap.append('The close-up, its clouds and colours are imagined: nobody has seen it as more than a dip in the star\'s light.')
     if c['kind'] == 'single-transit':
         cap.append('Only one dip has been seen, so its orbit is a rough estimate.')
     if c['verdict'] == 'lead':
-        cap.append('It is drawn dashed because this is still a lead: the dimming may come from another star, and then there is nothing like this here.')
+        cap.append('This is still a lead: the dimming may come from another star, and then there is nothing like this here.')
     alt = f'Artist\'s impression: a {describe_star(star)[0]} star with a small dark dot crossing it, and an imagined close-up of {SIZE_WORDS[cls]}.'
     return ' '.join(cap), alt
 
@@ -575,7 +596,7 @@ def render(c, case_dir=None):
     host = star_from_case(c, case_dir)
     given = [fill_star({k: float(v) if k != 'unseen' else v for k, v in s.items()},
                        {k: 'measured' for k in s if k in ('teff', 'radius', 'mass')}) for s in art.get('stars', [])]
-    cv = Canvas(tic)
+    cv = Canvas(tic, 620 if scene == 'planet' else H)
     stars = given or [host]
     cv.sky(star_rgb(stars[0]['teff']))
     m = fact(c, r'period|eclips|inner pair', r'([\d.]+)(?: ± [\d.]+)? days')
@@ -600,7 +621,7 @@ def render(c, case_dir=None):
     if re.search(r'\b(is|are) (a |an )?(new |confirmed )?planets?\b', re.sub(r'if it is a planet', '', caption)):
         raise ArtError(f'{c["id"]}: the picture\'s caption must not call the candidate a planet')
     title = f'Artist\'s impression of {c["name"]}'
-    return {'svg': cv.svg(title, alt), 'caption': caption, 'alt': alt, 'scene': scene}
+    return {'svg': cv.svg(title, alt), 'caption': caption, 'alt': alt, 'scene': scene, 'height': cv.h}
 
 
 if __name__ == '__main__':      # python3 site/art.py <TIC number> > out.svg
