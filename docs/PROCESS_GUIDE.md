@@ -239,6 +239,8 @@ Several threads commit here. Right before committing, run `git pull --rebase ori
 
 ## Known issues and limits
 
+A review of the method's statistical weak spots (one-sided scorecard, unstable false-positive probabilities, how null cutoffs are set), with proposed fixes, is in [METHOD_AUDIT.md](METHOD_AUDIT.md) (27 Nov 2026).
+
 A search that finds nothing only means something together with how much it could have found. These are the completeness numbers measured so far (source files are in each search's `numbers.md`).
 
 | Search | What was checked | Completeness |
