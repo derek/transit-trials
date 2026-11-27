@@ -466,3 +466,15 @@
     - {label: Passed the gates, n: 0, note: "first failures: too weak 1, one dip only 1, second eclipse 1"}
   completeness: "8 fake planets planted: 5 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4e-2026-11-27/data/injections.json
+- id: hot-subdwarfs
+  name: Eclipses and transits around hot subdwarf stars
+  date: 2026-11-27
+  kind: planets
+  sample: The 1,140 brightest known hot subdwarfs (bare cores of stars, a fifth the Sun's size; Gaia G < 14.5) with TESS 2-minute data (2,306 fainter ones queued)
+  result: "Nothing new. The 6 stars above the noise level, and 4 more strong ones just below it or seen in one sector only, are all published eclipsing pairs (a hot subdwarf and a red dwarf, including HW Vir and AA Dor)"
+  funnel:
+    - {label: Stars searched, n: 1140}
+    - {label: Signals above the upside-down noise after the cheap gates, n: 6}
+    - {label: Not already known, n: 0}
+  completeness: "Of 300 fake planets hidden in real light curves, 80% were found but only 14% passed every check (15-30% of 3-11 Earth radii, none smaller): one large-amplitude variable star set a very high noise level. No new one-off dips."
+  source: searches/hot-subdwarfs-2026-11-27/numbers.md
