@@ -19,10 +19,10 @@ summary: |
 
   Two earlier statements on this page were wrong and are corrected: the pair's period is 10.29 days, not
   20.59, and the bright star is the third body, not one of the eclipsing pair.
-status_line: Triple-star candidate, strong, with a full orbit model. Not reported anywhere.
+status_line: Triple-star candidate, strong, with a full orbit model. The third star is not reported anywhere.
 facts:
   - {label: Eclipsing pair, value: "10.294 days, oval orbit (eccentricity 0.53)", note: "the 2022 catalogue lists twice this period", source: orbit-model/data/headline.json}
-  - {label: Pair's masses, value: "0.76 ± 0.03 and 0.55 ± 0.02 Suns", note: "assumes ordinary dwarf stars; no spectra of the pair yet", source: orbit-model/data/headline.json}
+  - {label: Pair's masses, value: "0.75 ± 0.03 and 0.55 ± 0.03 Suns", note: "assumes ordinary dwarf stars; no spectra of the pair yet", source: orbit-model/data/headline.json}
   - {label: Third star, value: "1.11 ± 0.03 Suns, 82% of the light", note: "a measured mass, not a minimum: the orbit's tilt is known", source: orbit-model/data/headline.json}
   - {label: Outer orbit, value: "5.82 ± 0.02 years (2,127 days), 4.35 AU, nearly round", source: orbit-model/data/headline.json}
   - {label: Tilt between the two orbits, value: "50.6 ± 0.5 degrees", source: orbit-model/data/headline.json}
@@ -40,18 +40,17 @@ tests:
   - {test: independent, outcome: pass, result: "Run backwards to 2014-2017, the model predicts what Gaia measured and the fit never saw: path curvature 7.2 against 7.4 milli-arcseconds per year squared, change in sky motion 3.7 against 3.5 per year, and a 16 km/s velocity swing against 15. Gaia also reports RUWE 8.4."}
   - {test: independent, outcome: caveat, result: "Two smaller Gaia and GALAH numbers agree less well: how fast the curvature changes (5.3 predicted, 6.0 ± 0.3 measured) and one GALAH velocity (1.5 km/s above Gaia's average predicted, 3.8 ± 1.2 measured). Worth re-checking with Gaia DR4."}
   - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.2 arcseconds) in 4 sectors. The growing depth also shows in our own pixel images."}
-  - {test: known, outcome: pass, result: "No third-star claim anywhere (SIMBAD's 7 papers and an ADS full-text search, 26 Nov 2026). The eclipses are in the 2022 TESS eclipsing-binary catalogue at 20.59 days and on ExoFOP's community list as a planet candidate at 10.29 days; neither mentions the second eclipse or a third star. (source: searches/adversarial-pass-2026-11-26/data/catalogue_check.log)"}
+  - {test: known, outcome: pass, result: "No third-star claim anywhere (SIMBAD's 7 papers and an ADS full-text search, 26 Nov 2026). The eclipses are in the 2022 TESS eclipsing-binary catalogue at 20.59 days and on ExoFOP's community list as a planet candidate at 10.29 days. Two papers also list the 10.29-day dips: Chakraborty et al. 2020 as an eclipsing binary, and Melton et al. 2024 (DTARPS-S candidate 334) as a planet candidate of about 24 Earth radii. None mentions the second eclipse, the deepening or a third star; the model shows the dips are eclipses by a small star. (source: searches/adversarial-pass-2026-11-26/data/catalogue_check.log)"}
   - {test: independent, outcome: info, result: "ExoFOP records a sharp (speckle) image from the SOAR telescope on 17 March 2019 with no companion listed, down to 6.8 magnitudes fainter at 1 arcsecond. The pair sits about 0.02 arcseconds from the bright star, too close for that image, so this does not test it. (source: searches/adversarial-pass-2026-11-26/data/exofop_300560295.json)"}
   - {test: independent, outcome: unmeasured, result: "Older photometry could show whether the eclipses were absent before about 2005, as the model says. SuperWASP has 6 points, the ASAS-SN server returned an empty file, and ZTF does not cover this sky."}
 caveats:
-  - "The masses assume the two cool stars are ordinary dwarfs. The data fix their sizes to 2%, so the assumption matters little, but spectra would remove it."
-  - "Uncertainties come from a short sampling run; a longer one may shift them slightly."
+  - "The masses assume the two cool stars are ordinary dwarfs. The data fix their sizes to about 3%, so the assumption matters little, but spectra would remove it."
   - "One other orientation of the outer orbit fits, clearly worse (fit score 16,183 against 13,036)."
 next_steps:
   - "Gaia DR4 (2 December 2026) should show the 5.8-year orbit directly: about 4.3 AU across, tilted 108 degrees to the sky."
   - "A few spectra over a year would weigh the bright star's swing (±11.5 km/s predicted)."
   - "TESS should see the deep eclipse reach about 5.7% by 2030."
-  - "A short paper looks justified; draft after the longer sampling run."
+  - "A short paper looks justified."
 lesson: "Check odd against even eclipses on every eclipsing binary before timing it. A doubled catalogue period made one of our tests compare an eclipse with itself."
 figures:
   - {src: orbit-model/figures/TIC300560295_timing_model.png, caption: "How late each eclipse arrived, with the three-star model. The two kinds of eclipse drift differently.", alt: "Two panels of eclipse timing against year, 2018 to 2026, with a model curve passing through the points in each."}
@@ -67,7 +66,7 @@ links:
 
 highlight:
   rank: 60
-  why: "An eclipsing pair whose clock runs 18 minutes fast, then 18 minutes slow, over six years: the pull of an unseen third star. Not reported anywhere."
+  why: "An eclipsing pair whose clock runs 18 minutes fast, then 18 minutes slow, over six years: the pull of a third star. The third star is not reported anywhere."
   follow_up:
     - {who: data, when: "2 Dec 2026", what: "Gaia DR4 should show the star's curved path more fully."}
     - {who: data, what: "Check archived spectra (GALAH, APOGEE, TESS-HERMES) for a third set of spectral lines."}
