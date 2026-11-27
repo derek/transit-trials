@@ -479,6 +479,20 @@
     - {label: Passed the gates, n: 0, note: "first failures: one dip only 7, wavy light between dips 7, second eclipse 2, odd/even 1, depth 1"}
   completeness: "8 fake planets planted: 7 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4f-2026-11-27/data/injections.json
+- id: gaia-transit-candidates
+  name: Gaia's own transit candidates, checked with TESS
+  date: 2026-11-27
+  kind: planets
+  sample: All 214 stars that Gaia DR3 lists as possible transiting-planet hosts (vari_planetary_transit)
+  result: "No new candidate. 185 of the 214 already host a known planet or candidate. Of the other 29, TESS shows no dip at Gaia's period on 14, sees two stars eclipsing each other or a variable star on 10, and never observed 2. Two giant-sized dips failed only our size limit, which is set for small planets; they are kept as leads"
+  funnel:
+    - {label: Gaia candidates, n: 214}
+    - {label: Not already known, n: 29, note: "185 are NASA TOIs, confirmed planets or other listed candidates"}
+    - {label: Searched in TESS, n: 27, note: "8 TESS-SPOC, 16 QLP, 3 from TESS image cutouts; 2 never observed"}
+    - {label: Signals that stood out, n: 13, note: "new, after removing copies of stronger signals and 4 already on NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: second eclipse 5, unequal odd/even dips 3, wavy light between dips 2, one dip dominates 1, uneven depths 1, too big for a small planet 1"}
+  completeness: "No fake planets planted (a check of named stars, not a survey). Upside-down light curves: nothing beat the frozen cutoffs. Gaia's period matched the known one for only 48 of 185 known hosts"
+  source: searches/gaia-transit-candidates-2026-11-27/numbers.json
 - id: gaia-lowmass-companions
   name: Do Gaia's brown-dwarf and giant-planet companions pass in front of their stars?
   date: 2026-11-27
