@@ -201,6 +201,238 @@ def _http(url, *, method="GET", params=None, data=None, timeout=300, tries=4, al
 
 
 # ----------------------------------------------------------------------------
+# packed look-up store. Star look-ups (TIC rows, Gaia rows, sector lists, cones ...) used
+# to be one tiny file per star; the project folder allows only 50,000 files, so they are
+# now kept in a few SQLite files per kind under ROOT/packs/<kind>/:
+#   part-*.sqlite  new rows, one file per batch, written whole by one process
+#   base-*.sqlite  merged parts (compact_packs)
+# Every pack file is IMMUTABLE once in place: built on local disk, copied in with
+# _atomic_write, never edited. So no SQLite locking ever happens on the network mount
+# (rclone FUSE has none). Readers copy each pack to local disk once (by its unique name)
+# and query it there. Compaction is lock-free: it writes a NEW base holding every row it
+# read and only then deletes the files it read, so at every moment the union of files in
+# the folder holds every row; two compactions at once just leave two bases. Each row
+# carries its fetch time; when a key appears in several files the newest row wins.
+# Old loose per-star files are still read as a fallback until they are deleted.
+# ----------------------------------------------------------------------------
+import sqlite3
+import zlib
+
+PACK_FLUSH_ROWS = 200        # buffered single-star rows are written as one part at this size ...
+PACK_FLUSH_SECONDS = 60      # ... or when the oldest buffered row is this old (and at exit)
+PACK_COMPACT_PARTS = 24      # a writer that sees more parts than this merges them
+PACK_RELIST_SECONDS = 15     # how often a reader looks for pack files written by others
+
+
+def _pack_dir(kind):
+    return _p("packs", kind)
+
+
+def _pack_local(name):
+    return _b("packcache", name)
+
+
+class _PackStore:
+    def __init__(self, kind):
+        self.kind = kind
+        self.lock = threading.RLock()
+        self.files = {}          # pack file name -> local sqlite connection
+        self.listed = 0.0
+        self.pending = {}        # key -> (ts, blob)
+        self.pending_since = None
+
+    # -- reading --------------------------------------------------------------
+    def _list(self, force=False):
+        if not force and time.time() - self.listed < PACK_RELIST_SECONDS:
+            return
+        d = _pack_dir(self.kind)
+        names = sorted(n for n in os.listdir(d) if n.endswith(".sqlite")) if os.path.isdir(d) else []
+        for n in [n for n in self.files if n not in names]:
+            self.files.pop(n).close()          # merged away by a compaction
+        for n in names:
+            if n not in self.files:
+                c = self._open(n)
+                if c is not None:
+                    self.files[n] = c
+        self.listed = time.time()
+
+    def _open(self, name):
+        loc = _pack_local(os.path.join(self.kind, name))
+        if not os.path.exists(loc):
+            src = os.path.join(_pack_dir(self.kind), name)
+            try:
+                with open(src, "rb") as f:
+                    b = f.read()
+            except FileNotFoundError:
+                return None                     # compacted away just now; next listing finds the base
+            os.makedirs(os.path.dirname(loc), exist_ok=True)
+            tmp = loc + ".tmp-%d-%06x" % (os.getpid(), random.getrandbits(24))
+            with open(tmp, "wb") as f:
+                f.write(b)
+            os.replace(tmp, loc)
+        try:
+            c = sqlite3.connect("file:%s?mode=ro&immutable=1" % loc, uri=True, check_same_thread=False)
+            c.execute("SELECT count(*) FROM kv").fetchone()
+            return c
+        except sqlite3.Error:
+            try:                                # damaged local copy: drop it, fetch again next time
+                os.remove(loc)
+            except OSError:
+                pass
+            return None
+
+    def _lookup(self, keys):
+        out = {}
+        for c in self.files.values():
+            for k in range(0, len(keys), 500):
+                part = keys[k:k + 500]
+                q = "SELECT k, ts, v FROM kv WHERE k IN (%s)" % ",".join("?" * len(part))
+                for key, ts, v in c.execute(q, part):
+                    if key not in out or ts > out[key][0]:
+                        out[key] = (ts, v)
+        return out
+
+    def get_many(self, keys):
+        """{key: (fetch time [unix s], bytes)} for the keys that are stored."""
+        keys = [str(k) for k in keys]
+        with self.lock:
+            self._list()
+            out = self._lookup(keys)
+            if len(out) < len(keys) and time.time() - self.listed > 1:
+                self._list(force=True)          # maybe another process wrote them meanwhile
+                out = self._lookup(keys)
+            for k in keys:
+                p = self.pending.get(k)
+                if p is not None and (k not in out or p[0] >= out[k][0]):
+                    out[k] = p
+        return {k: (ts, zlib.decompress(v)) for k, (ts, v) in out.items()}
+
+    def get(self, key):
+        return self.get_many([key]).get(str(key))
+
+    # -- writing --------------------------------------------------------------
+    def put_many(self, rows, flush=True):
+        """rows: {key: bytes} or {key: (ts, bytes)}. flush=False buffers them (see PACK_FLUSH_*)."""
+        with self.lock:
+            for k, v in rows.items():
+                ts, b = v if isinstance(v, tuple) else (time.time(), v)
+                self.pending[str(k)] = (float(ts), zlib.compress(b, 6))
+            if self.pending_since is None:
+                self.pending_since = time.time()
+            if flush or len(self.pending) >= PACK_FLUSH_ROWS or \
+                    time.time() - self.pending_since > PACK_FLUSH_SECONDS:
+                self.flush()
+
+    def flush(self):
+        with self.lock:
+            if not self.pending:
+                return
+            rows = self.pending
+            name = "part-%s-%s-%d-%06x.sqlite" % (time.strftime("%Y%m%dT%H%M%S"), socket.gethostname()[:20],
+                                                   os.getpid(), random.getrandbits(24))
+            self._write(name, ((k, ts, v) for k, (ts, v) in rows.items()))
+            self.pending, self.pending_since = {}, None
+            self.listed = 0.0
+        self._maybe_compact()
+
+    def _write(self, name, rows):
+        """Build a pack on local disk, then copy it in whole (atomic rename)."""
+        loc = _pack_local(os.path.join(self.kind, name))
+        os.makedirs(os.path.dirname(loc), exist_ok=True)
+        tmp = loc + ".build-%06x" % random.getrandbits(24)
+        c = sqlite3.connect(tmp)
+        try:
+            c.execute("PRAGMA journal_mode=OFF")
+            c.execute("CREATE TABLE kv (k TEXT PRIMARY KEY, ts REAL NOT NULL, v BLOB NOT NULL)")
+            c.executemany("INSERT OR REPLACE INTO kv VALUES (?,?,?)", rows)
+            c.commit()
+            n = c.execute("SELECT count(*) FROM kv").fetchone()[0]
+        finally:
+            c.close()
+        with open(tmp, "rb") as f:
+            b = f.read()
+        _atomic_write(os.path.join(_pack_dir(self.kind), name), b)
+        os.replace(tmp, loc)                    # our own local copy, so we don't download it again
+        return n
+
+    def _maybe_compact(self):
+        d = _pack_dir(self.kind)
+        try:
+            n = sum(1 for x in os.listdir(d) if x.startswith("part-") and x.endswith(".sqlite"))
+        except OSError:
+            return
+        if n > PACK_COMPACT_PARTS:
+            try:
+                self.compact()
+            except Exception as e:              # compaction is housekeeping: never fail a look-up
+                print("lccache: packing %s look-ups skipped (%r)" % (self.kind, e))
+
+    def compact(self):
+        """Merge every pack file into one new base. Returns (rows, files merged)."""
+        with self.lock:
+            self._list(force=True)
+            names = sorted(self.files)
+            if len(names) < 2:
+                return (None, 0)
+            best = {}
+            for n in names:
+                for key, ts, v in self.files[n].execute("SELECT k, ts, v FROM kv"):
+                    if key not in best or ts > best[key][0]:
+                        best[key] = (ts, v)
+            name = "base-%s-%s-%d-%06x.sqlite" % (time.strftime("%Y%m%dT%H%M%S"), socket.gethostname()[:20],
+                                                   os.getpid(), random.getrandbits(24))
+            n = self._write(name, ((k, ts, v) for k, (ts, v) in best.items()))
+            if n != len(best):
+                raise RuntimeError("lccache: new %s base holds %d rows, expected %d; inputs kept"
+                                   % (self.kind, n, len(best)))
+            for old in names:                   # only files whose every row is now in the new base
+                try:
+                    os.remove(os.path.join(_pack_dir(self.kind), old))
+                except FileNotFoundError:
+                    pass
+            self.listed = 0.0
+            return (n, len(names))
+
+
+_stores: dict = {}
+_stores_lock = threading.Lock()
+
+
+def _store(kind) -> _PackStore:
+    with _stores_lock:
+        s = _stores.get(kind)
+        if s is None:
+            s = _stores[kind] = _PackStore(kind)
+        return s
+
+
+def flush_packs():
+    """Write buffered look-ups still held in memory (also runs automatically at exit)."""
+    for s in list(_stores.values()):
+        s.flush()
+
+
+def compact_packs(kinds=None):
+    """Merge each kind's pack files into one base file. Safe to run from any thread at any time."""
+    d = _p("packs")
+    kinds = kinds or (sorted(os.listdir(d)) if os.path.isdir(d) else [])
+    return {k: _store(k).compact() for k in kinds}
+
+
+atexit.register(flush_packs)
+
+
+def _legacy_read(path):
+    """(mtime, bytes) of an old one-file-per-star look-up, or None."""
+    try:
+        with open(path, "rb") as f:
+            b = f.read()
+        return os.path.getmtime(path), b
+    except OSError:
+        return None
+
+
+# ----------------------------------------------------------------------------
 # index: one row per (tic, source, sector). Writers never append to a shared file:
 # each process writes its own small part file, readers combine them.
 # ----------------------------------------------------------------------------
@@ -211,14 +443,15 @@ _lock = threading.Lock()
 def _record(rows, flush_at=200):
     with _lock:
         _pending.extend(rows)
-        if len(_pending) >= flush_at:
-            _flush_locked()
+        wrote = len(_pending) >= flush_at and _flush_locked()
+    if wrote:
+        _maybe_compact_index()
 
 
 def _flush_locked():
     global _pending
     if not _pending:
-        return
+        return False
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=_INDEX_COLS, extrasaction="ignore")
     w.writeheader()
@@ -228,12 +461,15 @@ def _flush_locked():
                                   os.getpid(), random.getrandbits(24))
     _atomic_write(_p("index", "parts", name), buf.getvalue().encode())
     _pending = []
+    return True
 
 
 def flush_index():
     """Write any index rows still held in memory (also runs automatically at exit)."""
     with _lock:
-        _flush_locked()
+        wrote = _flush_locked()
+    if wrote:
+        _maybe_compact_index()
 
 
 atexit.register(flush_index)
@@ -243,21 +479,25 @@ def index():
     """The whole shared index as a pandas DataFrame (latest row wins per key)."""
     import pandas as pd
     flush_index()
-    frames = []
-    main = _p("index", "index.csv")
-    if os.path.exists(main):
-        frames.append(pd.read_csv(main, dtype=str))
     pdir = _p("index", "parts")
-    if os.path.isdir(pdir):
-        names = sorted(n for n in os.listdir(pdir) if n.endswith(".csv"))
 
-        def rd(n):
-            try:
-                return pd.read_csv(os.path.join(pdir, n), dtype=str)
-            except Exception:
-                return None
+    def rd(f):
+        try:
+            return pd.read_csv(f, dtype=str)
+        except FileNotFoundError:
+            return "gone"
+        except Exception:
+            return None
+    for attempt in range(4):        # a part merged away mid-read: list again (its rows moved)
+        files = [_p("index", "index.csv")] if os.path.exists(_p("index", "index.csv")) else []
+        if os.path.isdir(pdir):
+            files += [os.path.join(pdir, n) for n in sorted(os.listdir(pdir)) if n.endswith(".csv")]
         with ThreadPoolExecutor(16) as ex:
-            frames += [f for f in ex.map(rd, names) if f is not None]
+            got = list(ex.map(rd, files))
+        if not any(isinstance(g, str) for g in got):
+            break
+        time.sleep(0.5 * (attempt + 1))
+    frames = [g for g in got if g is not None and not isinstance(g, str)]
     if not frames:
         return pd.DataFrame(columns=_INDEX_COLS)
     df = pd.concat(frames, ignore_index=True).sort_values("fetched_utc", kind="stable")
@@ -265,50 +505,103 @@ def index():
     return df.reset_index(drop=True)
 
 
-def compact_index(min_part_age_hours=1.0):
-    """Merge part files into index/index.csv; delete only parts that were merged and are
-    older than min_part_age_hours. Safe to run from any thread; rows are never lost because
-    index.csv can always be rebuilt from the bundles with rebuild_index()."""
-    df = index()
+INDEX_COMPACT_PARTS = 100   # a writer that sees more index part files than this merges them
+
+
+def compact_index(min_part_age_hours=0.0):
+    """Merge index part files (and an old index/index.csv) into ONE new part file, then delete
+    exactly the files that were merged. Lock-free and safe from any thread at any time: the
+    merged file is in place before any input is removed, so two merges at once lose nothing
+    (they just leave two merged files). Parts younger than min_part_age_hours are left alone.
+    Returns (rows, files merged)."""
+    import pandas as pd
+    flush_index()
+    pdir = _p("index", "parts")
+    main = _p("index", "index.csv")
+    names = sorted(n for n in os.listdir(pdir) if n.endswith(".csv")) if os.path.isdir(pdir) else []
+    inputs = [os.path.join(pdir, n) for n in names
+              if min_part_age_hours <= 0 or _age_days(os.path.join(pdir, n)) * 24 >= min_part_age_hours]
+    if os.path.exists(main):
+        inputs.append(main)
+    if len(inputs) < 2:
+        return (None, 0)
+
+    def rd(f):
+        try:
+            return pd.read_csv(f, dtype=str)
+        except FileNotFoundError:
+            return None                   # merged away by another thread just now: its rows are safe
+    with ThreadPoolExecutor(16) as ex:
+        got = list(ex.map(rd, inputs))
+    used = [f for f, g in zip(inputs, got) if g is not None]
+    df = pd.concat([g for g in got if g is not None], ignore_index=True)
+    df = df.sort_values("fetched_utc", kind="stable").drop_duplicates(keep="last")
     buf = io.StringIO()
     df.to_csv(buf, index=False)
-    _atomic_write(_p("index", "index.csv"), buf.getvalue().encode())
-    pdir = _p("index", "parts")
-    n = 0
-    for name in os.listdir(pdir) if os.path.isdir(pdir) else []:
-        f = os.path.join(pdir, name)
-        if name.endswith(".csv") and _age_days(f) * 24 > min_part_age_hours:
+    name = "%s-merged-%s-%d-%06x.csv" % (time.strftime("%Y%m%dT%H%M%S"), socket.gethostname()[:20],
+                                         os.getpid(), random.getrandbits(24))
+    _atomic_write(os.path.join(pdir, name), buf.getvalue().encode())
+    for f in used:
+        try:
             os.remove(f)
-            n += 1
-    return len(df), n
+        except FileNotFoundError:
+            pass
+    return len(df), len(used)
+
+
+def _maybe_compact_index():
+    pdir = _p("index", "parts")
+    try:
+        n = sum(1 for x in os.listdir(pdir) if x.endswith(".csv"))
+    except OSError:
+        return
+    if n > INDEX_COMPACT_PARTS:
+        try:
+            compact_index()
+        except Exception as e:              # housekeeping: never fail a download over it
+            print("lccache: index merge skipped (%r)" % (e,))
 
 
 # ----------------------------------------------------------------------------
 # star look-ups (TIC, Gaia DR3) - cached one small JSON per star, kept forever
 # ----------------------------------------------------------------------------
-def _json_cached_many(ids, folder, fetch_chunk, chunk=500, workers=16, bucket=None, valid=None):
-    ids = [str(int(i)) for i in ids]
-    bucket = bucket or _bucket
-    paths = {i: _p("lookups", folder, bucket(i), i + ".json") for i in ids}
+def _legacy_json_path(folder, i, bucket=None):
+    return _p("lookups", folder, (bucket or _bucket)(i), i + ".json")
 
-    def rd(i):
+
+def _json_cached_many(ids, folder, fetch_chunk, chunk=500, workers=16, bucket=None, valid=None):
+    """One JSON row per id, kept forever in the packed store (kind = folder)."""
+    ids = [str(int(i)) for i in ids]
+    st = _store(folder)
+    got = {i: None for i in ids}
+    for i, (ts, b) in st.get_many(ids).items():
         try:
-            with open(paths[i]) as f:
-                return i, json.load(f)
-        except (FileNotFoundError, ValueError):
-            return i, None
-    with ThreadPoolExecutor(workers) as ex:
-        got = dict(ex.map(rd, ids))
+            got[i] = json.loads(b)
+        except ValueError:
+            pass
+    rest = [i for i in ids if got[i] is None]
+    if rest and os.path.isdir(_p("lookups", folder)):      # old one-file-per-star copies
+        def rd(i):
+            return i, _legacy_read(_legacy_json_path(folder, i, bucket))
+        with ThreadPoolExecutor(workers) as ex:
+            for i, r in ex.map(rd, rest):
+                if r is not None:
+                    try:
+                        got[i] = json.loads(r[1])
+                    except ValueError:
+                        pass
     if valid is not None:            # cached rows written by an older version: redo them
         got = {i: (v if v is not None and valid(v) else None) for i, v in got.items()}
     miss = [i for i in ids if got[i] is None]
     for k in range(0, len(miss), chunk):
         rows = fetch_chunk(miss[k:k + chunk])        # dict id -> row (missing ids absent)
+        new = {}
         for i in miss[k:k + chunk]:
             row = rows.get(i, {"_missing": True})
             row["_fetched_utc"] = _now()
-            _atomic_write(paths[i], json.dumps(row).encode())
+            new[i] = json.dumps(row).encode()
             got[i] = row
+        st.put_many(new, flush=len(new) > 1)        # a whole batch -> one part file at once
     return got
 
 
@@ -483,13 +776,15 @@ def _cone_cached(kind, tic, ra, dec, radius_arcsec, fetch):
     if ra is None:
         ra, dec = _coords(tic)
     key = ("tic%d" % int(tic)) if tic is not None else ("%.5f_%+.5f" % (ra, dec))
-    path = _p("lookups", kind, "%s_r%g.csv" % (key, radius_arcsec))
-    if os.path.exists(path):
-        return pd.read_csv(path)
+    key = "%s_r%g" % (key, radius_arcsec)
+    st = _store(kind)
+    hit = st.get(key) or _legacy_read(_p("lookups", kind, key + ".csv"))
+    if hit is not None:
+        return pd.read_csv(io.BytesIO(hit[1]))
     df = fetch(ra, dec, radius_arcsec / 3600.0)
     buf = io.StringIO()
     df.to_csv(buf, index=False)
-    _atomic_write(path, buf.getvalue().encode())
+    st.put_many({key: buf.getvalue().encode()}, flush=False)
     return df
 
 
@@ -521,6 +816,10 @@ GAIA_TABLES = {   # per-source Gaia DR3 tables gaia_table() may read; key = tabl
     "nss_acceleration_astro": "source_id, nss_solution_type, significance, goodness_of_fit",
     "vari_classifier_result": "source_id, classifier_name, best_class_name, best_class_score",
     "vari_eclipsing_binary": "source_id, frequency, frequency_error, global_ranking",
+    "astrophysical_parameters": "source_id, radius_flame, radius_flame_lower, radius_flame_upper, mass_flame, "
+                                "mass_flame_lower, mass_flame_upper, teff_gspphot, teff_gspphot_lower, "
+                                "teff_gspphot_upper, teff_gspspec, teff_gspspec_lower, teff_gspspec_upper, "
+                                "logg_gspspec, flags_gspspec, evolstage_flame",
 }
 
 
@@ -666,19 +965,22 @@ def tce_tables(full=False, refresh_listing_days=30):
 # ----------------------------------------------------------------------------
 def sectors_observed(tic, max_age_days=SECTOR_LIST_MAX_AGE_DAYS):
     """Sorted list of TESS sectors whose full-frame images cover this star."""
-    path = _p("lookups", "sectors", _bucket(tic), "%d.json" % int(tic))
-    if os.path.exists(path) and _age_days(path) <= max_age_days:
-        v = _read_json(path)
-        if v is not None:
-            return v["sectors"]
+    key = str(int(tic))
+    st = _store("sectors")
+    hit = st.get(key) or _legacy_read(_p("lookups", "sectors", _bucket(tic), key + ".json"))
+    if hit is not None and (time.time() - hit[0]) / 86400.0 <= max_age_days:
+        try:
+            return json.loads(hit[1])["sectors"]
+        except (ValueError, KeyError):
+            pass
     ra, dec = _coords(tic)
     b = _http("https://mast.stsci.edu/tesscut/api/v0.1/sector",
               params={"ra": ra, "dec": dec, "radius": "0m"}, allow_404=False)
     res = json.loads(b)["results"]
     secs = sorted({int(x["sector"]) for x in res})
     cams = {int(x["sector"]): (int(x["camera"]), int(x["ccd"])) for x in res}
-    _atomic_write(path, json.dumps({"sectors": secs, "camera_ccd": cams, "ra": ra, "dec": dec,
-                                    "fetched_utc": _now()}).encode())
+    st.put_many({key: json.dumps({"sectors": secs, "camera_ccd": cams, "ra": ra, "dec": dec,
+                                  "fetched_utc": _now()}).encode()}, flush=False)
     return secs
 
 
@@ -694,8 +996,15 @@ def _spoc2min_prefix(sector):
     sector = int(sector)
     if sector in _spoc_prefix_cache:
         return _spoc_prefix_cache[sector]
-    path = _p("lookups", "spoc2min_prefix", "s%04d.json" % sector)
-    v = _read_json(path)
+    key = "s%04d" % sector
+    st = _store("spoc2min_prefix")
+    hit = st.get(key) or _legacy_read(_p("lookups", "spoc2min_prefix", key + ".json"))
+    v = None
+    if hit is not None:
+        try:
+            v = json.loads(hit[1])
+        except ValueError:
+            v = None
     if v is None:
         url = ("https://archive.stsci.edu/missions/tess/download_scripts/sector/"
                "tesscurl_sector_%d_lc.sh" % sector)
@@ -711,7 +1020,7 @@ def _spoc2min_prefix(sector):
             m = re.search(r"(tess\d{13})-s(\d{4})-\d{16}-(\d{4})-s_lc\.fits", head.text)
             v = {"prefix": [m.group(1), m.group(3)] if m else None}
         if v["prefix"] is not None:          # don't remember "not released yet" forever
-            _atomic_write(path, json.dumps(v).encode())
+            st.put_many({key: json.dumps(v).encode()})
     _spoc_prefix_cache[sector] = v["prefix"]
     return v["prefix"]
 
@@ -949,6 +1258,7 @@ def prefetch_lookups(tics, workers=16):
     tic_info(list(tics))
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(lambda t: _safe(sectors_observed, t), tics))
+    flush_packs()
 
 
 def _safe(f, *a):

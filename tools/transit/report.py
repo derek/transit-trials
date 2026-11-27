@@ -44,6 +44,8 @@ PLAIN = {
     'gaia.eb_target': ('Gaia: star is an eclipsing pair', 'The target itself is in Gaia\'s eclipsing-binary list (info only)', 'n/a'),
     'gaia.eb_neighbour': ('Gaia: eclipsing neighbour', 'A Gaia eclipsing binary within 2\' at the same period, bright enough (info only)', 'n/a'),
     'gaia.rv_epoch_scatter': ('Gaia speed scatter', 'Spread of Gaia\'s speed measurements: a star companion swings it far more than a planet (info only)', 'n/a'),
+    'stellar.gaia_radius': ('Star size, second opinion', 'Our star radius vs Gaia DR3\'s own (FLAME) radius (info only)', 'n/a'),
+    'stellar.gaia_teff': ('Star temperature, second opinion', 'TIC temperature vs Gaia DR3\'s own (from its spectrometer when clean, else its prisms) (info only)', 'n/a'),
     'gaia.variability': ('Gaia variability class', 'Gaia saw the star vary on its own, and what kind of variable it looks like (info only)', 'n/a'),
 }
 MARK = {PASS: 'pass', FAIL: '**FAIL**', UNMEASURED: 'not measured', INFO: 'info'}
