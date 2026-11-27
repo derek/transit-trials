@@ -30,6 +30,8 @@ PLAIN = {
     'vet.duration': ('Duration fits the star', 'Dip length vs what this star and period predict', 'often'),
     'pixel.host': ('Dip is on this star', 'Difference images: which Gaia star dims', 'no: this is the test that catches it'),
     'pixel.centroid': ('Image offset', 'Shift of the dimming spot from the target (arcsec)', 'n/a'),
+    'pixel.aperture_growth': ('Missing light sits on this star', 'Our own photometry: share of the missing light inside one pixel, against a fake dip planted on the target and one pixel away', 'no: off-target sources fail it'),
+    'pixel.neighbour_aperture': ('Neighbour circles', 'Bright-enough neighbours whose own circle does not exclude them', 'n/a'),
     'pixel.faint_neighbour': ('Faint neighbours', 'Stars bright enough to cause the dip that the pixels do not exclude', 'n/a'),
     'stellar.density_match': ('Shape fits the star', 'Star density from the transit shape vs the measured star', 'often not'),
     'shape.radius_ratio': ('Not a big diluted object', 'Larger objects at any dilution and grazing angle fit worse', 'often not'),
@@ -123,7 +125,7 @@ def write_case(folder, tic, summary, checks, fetched, lc_fold=None, model='', ex
 # ---- website files (site/README.md): case.yaml for a case folder, an entry for site/content/runs.yaml ----
 SITE_TEST = {   # toolkit / verdicts test name -> key in site/content/tests.yaml
     'novelty.known_object': 'known', 'novelty.spoc_tce': 'known', 'G0b_known': 'known', 'G0b_tce': 'known', 'K0': 'known',
-    'pixel.host': 'pixels', 'pixel.faint_neighbour': 'faint_neighbour', 'stellar.density_match': 'density',
+    'pixel.host': 'pixels', 'pixel.aperture_growth': 'aperture', 'pixel.faint_neighbour': 'faint_neighbour', 'stellar.density_match': 'density',
     'vet.odd_even': 'odd_even', 'G1_oe': 'odd_even', 'vet.secondary': 'secondary', 'G1_sec': 'secondary',
     'shape.radius_ratio': 'shape', 'vet.season_snr': 'seasons', 'G1_seasons': 'seasons',
     'vet.rotation_alias': 'rotation', 'G1_rot': 'rotation', 'fpp.triceratops': 'fpp', 'vet.leo': 'second_vetter',

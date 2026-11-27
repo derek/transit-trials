@@ -228,7 +228,7 @@ aperture:
   name: Aperture-size test
   question: Does the missing light sit where the star is?
   impostor: Background eclipsing binary a pixel or more away
-  how: In our own photometry of the raw TESS images, measure the missing light inside small and large circles centred on the star. On the target, about half is already inside one pixel. A fake dip planted one, two and three pixels away shows what an off-target source would look like, and a circle centred on a suspect neighbour shows whether the light is missing there. Added 26 Nov 2026; no frozen cutoff yet.
+  how: In our own photometry of the raw TESS images, measure the missing light inside small and large circles centred on the star. On the target, about half is already inside one pixel. A fake dip planted on the target and one pixel away shows what each case looks like, and a circle centred on a suspect neighbour shows whether the light is missing there. Recorded for every candidate but it cannot change a verdict yet. On 70 TOIs with settled answers it failed none of 40 confirmed planets and 4 of 30 known off-target false positives, could not decide for 45, and passed 4 blends that sit closer than it can see.
   fail_looks_like: The missing light keeps growing as the circle widens, or is largest in a circle centred on a neighbour.
   group: pixels
   applies_to: [planet-candidate, single-transit, impostor]

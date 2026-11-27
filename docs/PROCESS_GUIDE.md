@@ -31,7 +31,7 @@ The detailed notes stay where they are. This page is the version to follow.
 4. **Set thresholds from a null run, not from habit.** Run the identical search on light curves turned upside down, so dips become bumps and anything "found" is noise. The detection cutoff must sit above the null's maximum. The old cutoff (SDE 9) was far too low: about 850 noise-only stars would clear it in a 4,028-star survey, and the 0.1% false-alarm level is about SDE 26. The search score alone is never enough: on active stars the upside-down flares reached a score of 984.
 5. **Make the null fair.** The real search clips upward spikes (flares). Flip the light curve first and then clip both directions the same way, or the flipped flares inflate the null. For single dips, remove asteroid crossings from the null too (see step 5).
 6. **Measure the star yourself.** Derive the star's radius from 2MASS Ks and the Gaia parallax (Mann et al. 2015, mass from Mann 2019) instead of trusting the catalogue. Then fit the transit with the stellar density free and compare it with the measured star. Report the impact parameter: a grazing transit (b > 0.9), or a density far from the measured one, is a red flag for a diluted eclipsing binary.
-7. **Find the dip's real source in the pixels.** Use a difference image and fit every Gaia star nearby as the possible source. Then state the faint-neighbour limit: the faintest star that could still cause the dip and is not ruled out.
+7. **Find the dip's real source in the pixels.** Use a difference image and fit every Gaia star nearby as the possible source. Then state the faint-neighbour limit: the faintest star that could still cause the dip and is not ruled out. Then run the aperture-size test (`tools/transit/aperture.py`): in our own photometry, compare the missing light inside a 1-pixel and a 2.5-pixel circle with a fake dip planted on the target and one pixel away. Quote error bars from transit-free times, never white noise, for any pixel-level number, and skip blank cut-outs as unmeasured.
 8. **Cross-match NASA's detections (SPOC TCEs) early, at every period ratio.** Do it before vetting, not at the end. The search often locks on to 4× or 5× the true period, so match every ratio n/m with n, m ≤ 10. Run 3 found that the old list of ratios (½, 2, ⅓, 3) let two known false positives through as "new".
 9. **Check asteroids for single dips.** An asteroid crossing the background pixels makes a fake dip. Look it up with SkyBoT and use its VOTable output: the text output returns an empty answer both for "no asteroids" and for errors.
 10. **Use more than one vetter.** LEO-Vetter caught empty data, unequal odd/even eclipses and secondary eclipses. It missed an injected V-shaped eclipse and a large diluted eclipse; only our own shape test caught those. Keep both.
@@ -238,6 +238,8 @@ Several threads commit here. Right before committing, run `git pull --rebase ori
 ---
 
 ## Known issues and limits
+
+A review of the method's statistical weak spots (one-sided scorecard, unstable false-positive probabilities, how null cutoffs are set), with proposed fixes, is in [METHOD_AUDIT.md](METHOD_AUDIT.md) (27 Nov 2026).
 
 A search that finds nothing only means something together with how much it could have found. These are the completeness numbers measured so far (source files are in each search's `numbers.md`).
 
