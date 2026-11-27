@@ -892,6 +892,35 @@ def lamost_cone(tic=None, ra=None, dec=None, radius_arcsec=3):
     return _cone_cached("lamost_dr5_cone", tic, ra, dec, radius_arcsec, f)
 
 
+PS1_URL = "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
+PS1_COLS = ("objID,raMean,decMean,nDetections,qualityFlag,gMeanPSFMag,rMeanPSFMag,iMeanPSFMag,zMeanPSFMag,"
+            "yMeanPSFMag")
+
+
+def ps1_cone(tic=None, ra=None, dec=None, radius_arcsec=42):
+    """Pan-STARRS1 DR2 mean-object catalogue (MAST catalogs API) within radius, sources seen at least twice,
+    nearest first; sep = separation (arcsec); -999 magnitudes become NaN. Covers dec > -30. Positions are at
+    the mean PS1 epoch (about 2012). Cached; an outage raises FetchError."""
+    import pandas as pd
+
+    def f(ra, dec, r):
+        b = _http(PS1_URL, params={"ra": "%.7f" % ra, "dec": "%.7f" % dec, "radius": "%.6f" % r,
+                                   "nDetections.gte": "2", "pagesize": "50000",
+                                   "columns": "[" + PS1_COLS + "]"}, allow_404=False)
+        if b.lstrip()[:1] in (b"<", b"{"):
+            raise FetchError("MAST Pan-STARRS returned no CSV")
+        df = pd.read_csv(io.BytesIO(b)) if b.strip() else pd.DataFrame(columns=PS1_COLS.split(","))
+        for c in PS1_COLS.split(","):
+            if c.endswith("PSFMag"):
+                df[c] = df[c].where(df[c] > -990)
+        d = np.radians(df["decMean"].astype(float)); d0 = np.radians(dec)
+        dra = np.radians(df["raMean"].astype(float) - ra)
+        df["sep"] = np.degrees(np.arccos(np.clip(np.sin(d) * np.sin(d0) + np.cos(d) * np.cos(d0) * np.cos(dra),
+                                                 -1, 1))) * 3600
+        return df.sort_values("sep").reset_index(drop=True)
+    return _cone_cached("ps1_dr2_cone", tic, ra, dec, radius_arcsec, f)
+
+
 KERVELLA_COLS = "GaiaEDR3,snrPMaH2EG3b,BinH2EG3b,dVt,e_dVt,M23au,M25au,RUWE"
 
 

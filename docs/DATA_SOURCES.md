@@ -41,7 +41,7 @@ Each step is one small PR. Steps that change how a signal is judged are testing-
 | 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | Gaia part done (PR #64, `star_params_v1`); LAMOST part done (PR #71, `lamost_v1`), info only |
 | 4 | **Promote the validated Gaia tests** (eclipsing neighbour, RV scatter, orbit at the transit period) from info to kill tests | as step 1, but they can now rule a candidate out | none | done in this PR (`deep_tests_v4`, rule-out only: a warning rules out, missing data never holds back) |
 | 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one batched, cached look-up per survivor | Hipparcos part in this PR (`calibration/pma_v1.yaml`, info only); Gaia DR2-vs-DR3 part dropped (see below) |
-| 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | queued; small gain, Gaia already covers most of this |
+| 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | checked and not added: no difference between planets and false positives (`searches/ps1-neighbours-2026-11-27`) |
 | 7 | **Kepler and K2 light curves** | an independent look at the same star, years earlier: a second set of dips, or a secondary eclipse | biggest: new light-curve reader, only a few % of TESS stars overlap | last |
 
 Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel test already uses Gaia's positions, which are sharper than either survey's images. The old-photo check (DSS) already exists in a search folder and moves into the toolkit only if a case needs it.
@@ -92,6 +92,14 @@ of stars.
   held-out half 0 of 670 planets lost, 28 of 719 false positives caught.
 
 Everything else from step 1 stays information only.
+
+## Step 6: checked, not added
+
+On 300 settled TOIs (150 planets, 150 false positives), Pan-STARRS sources with no Gaia match that are bright enough
+to make the dip turn up about as often around real planets (29) as around false positives (25). Within 6 arcsec the
+split is 15 vs 19, which is chance. Most of these sources are pieces of the bright target's own saturated image.
+A test built on them would flag about 1 in 10 real planets for nothing, so it is not added. The cached look-up
+`lccache.ps1_cone` stays for looking at a case by hand. Details: `searches/ps1-neighbours-2026-11-27/REPORT.md`.
 
 ## Step 5 in detail
 
