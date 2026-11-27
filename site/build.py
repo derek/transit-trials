@@ -42,7 +42,7 @@ OUT = os.path.join(HERE, '_site')
 KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
 VERDICTS = ('survives', 'lead', 'convicted')
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
-ORIGINS = ('own', 'toi', 'external')            # who first reported the signal
+ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'submitted', 'published')
 FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
 

@@ -226,6 +226,8 @@ def test_origin_and_publication_are_shown(built):
     own = read('cases', 'tic-278139343', 'index.html')
     assert 'Origin: Found here' in own and 'Publication: Not submitted' in own
     assert 'Publication: Paper drafted' in read('cases', 'tic-38699429', 'index.html')
+    gaia = read('cases', 'tic-93622019', 'index.html')
+    assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
     cards = read('cases', 'index.html')
     assert 'data-origin="toi"' in cards and 'data-publication="drafted"' in cards
 
