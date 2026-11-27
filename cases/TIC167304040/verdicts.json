@@ -1,6 +1,6 @@
 {
  "tic": 167304040,
- "exported_utc": "2026-11-27T11:29Z",
+ "exported_utc": "2026-11-27T15:36Z",
  "source": "shared verdicts table (docs/verdicts.md), exported by site/tools/export_verdicts.py",
  "rows": [
   {
@@ -7401,6 +7401,66 @@
   {
    "signal_id": "P=5.81913d",
    "data_kind": "real",
+   "test": "spectrum.double_lined",
+   "value": 43.641,
+   "threshold": "",
+   "outcome": "info",
+   "reason": "GALAH DR3 170115004701185 (2017-01-15, phase -0.059): two line systems 43.6+-0.9 km/s apart in all 4 bands; K1+K2 148 km/s (Gaia SB2 amplitudes sum to 146); pair mass 1.94 Msun (1.56-2.36 for +-3 km/s)",
+   "sample": "settle-leads-spectrum",
+   "threshold_version": "case rules (no cutoff; cases/TIC167304040/spectrum)",
+   "run_id": "2026-11-27_settle-leads-spectrum_9e74c3",
+   "date": "2026-11-27",
+   "superseded": "",
+   "meaning": "EB: an archival high-resolution spectrum shows two line systems. Value = velocity separation (km/s); with the eclipse fit's phase and orbit shape it gives K1+K2 and the pair's mass. Info only."
+  },
+  {
+   "signal_id": "P=5.81913d",
+   "data_kind": "real",
+   "test": "spectrum.third_lines",
+   "value": "",
+   "threshold": "",
+   "outcome": "unmeasured",
+   "reason": "no consistent third line system; planted sharp-lined star midway at >=15% line strength found in 4/4 bands, planted fast rotator (sigma 30 km/s) found in at most 2/4: only a slow rotator is excluded",
+   "sample": "settle-leads-spectrum",
+   "threshold_version": "case rules (no cutoff; cases/TIC167304040/spectrum)",
+   "run_id": "2026-11-27_settle-leads-spectrum_9e74c3",
+   "date": "2026-11-27",
+   "superseded": "",
+   "meaning": "Triple-star check: a third line system in an archival spectrum, searched with fake third stars planted in the line profile. Pass = found; fail = a planted star of the expected strength is always found and the real one is not; unmeasured = the planted star is not reliably found (e.g. fast rotator)."
+  },
+  {
+   "signal_id": "P=5.81913d",
+   "data_kind": "real",
+   "test": "stellar.luminosity_match",
+   "value": 0.29791,
+   "threshold": "",
+   "outcome": "info",
+   "reason": "both need extra light but differ: eclipse fit third light 0.30 of the pair (zero worse by dchi2 216); Gaia brightness needs 0.68 (0.47-0.94) for the spectroscopic pair mass 1.94 (2.36-1.56) Msun",
+   "sample": "settle-leads-spectrum",
+   "threshold_version": "case rules (no cutoff; cases/TIC167304040/spectrum)",
+   "run_id": "2026-11-27_settle-leads-spectrum_9e74c3",
+   "date": "2026-11-27",
+   "superseded": "",
+   "meaning": "EB: luminosity predicted from the eclipse fit matches Gaia."
+  },
+  {
+   "signal_id": "P=5.81913d",
+   "data_kind": "real",
+   "test": "verdict",
+   "value": "",
+   "threshold": "",
+   "outcome": "pass",
+   "reason": "Third star, orbit measured: 15.9 yr, e 0.37, swing +-26.5 min. Minimum mass corrected to about 1.0 Msun (0.9-1.2): the pair weighs 1.9 Msun from its spectrum, not the 2.4-2.8 assumed earlier. Third star's lines not found (test blind to fast rotators).",
+   "sample": "settle-leads-spectrum",
+   "threshold_version": "case rules (no cutoff; cases/TIC167304040/spectrum)",
+   "run_id": "2026-11-27_settle-leads-spectrum_9e74c3",
+   "date": "2026-11-27",
+   "superseded": "",
+   "meaning": "Overall conclusion for this star or signal after all tests (pass = still a candidate / survives; fail = ruled out). Reason says why."
+  },
+  {
+   "signal_id": "P=5.81913d",
+   "data_kind": "real",
    "test": "archival.ground_survey",
    "value": 2062.0,
    "threshold": "eclipses detected in the archive",
@@ -7455,7 +7515,7 @@
    "threshold_version": "case rules (toi-revet PROCESS_NOTES host fit v3) + calibrated two-host pixel comparison (this folder PROCESS_NOTES.md)",
    "run_id": "2026-11-27_settle-leads_ea08d3",
    "date": "2026-11-27",
-   "superseded": "",
+   "superseded": "pair mass 2.4-3.0 Msun was assumed; the GALAH spectrum gives 1.9 (1.6-2.4), so the Gaia extra-light range changes; see run settle-leads-spectrum",
    "meaning": "EB: luminosity predicted from the eclipse fit matches Gaia."
   },
   {
