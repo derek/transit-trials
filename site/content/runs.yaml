@@ -376,3 +376,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: one event 1, too weak 1, wavy light between dips 1, secondary eclipse 1"}
   completeness: "8 fake planets planted: 7 found, 6 passed the gates. The one known TESS candidate on these stars (TOI-2327.01, 82.8 days) was not found"
   source: searches/gdwarf-south-cvz-s3c-2026-11-27/data/injections.json
+- id: gdwarf-south-cvz-4a
+  name: Sun-like stars, southern continuous-viewing zone (slice 4, first full batch)
+  date: 2026-11-27
+  kind: planets
+  sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (198 of this slice still queued)
+  result: "Clean negative. All 9 new signals failed the cheap checks, most because the star itself varies. A community candidate on one of these stars (CTOI 349304574.01) is not seen at its listed depth"
+  funnel:
+    - {label: Stars searched, n: 40}
+    - {label: Signals that stood out, n: 23, note: "on 6 stars; 4 were copies of a stronger signal"}
+    - {label: Not already known, n: 9, note: "10 match NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 7, one season only 1, odd/even 1"}
+  completeness: "8 fake planets planted: 4 found, 3 passed the gates. No NASA TOI on these stars"
+  source: searches/gdwarf-south-cvz-s4a-2026-11-27/data/injections.json
