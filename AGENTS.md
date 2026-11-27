@@ -6,7 +6,8 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never loosen a threshold to make a candidate pass.** Cutoffs live in frozen files in `calibration/`. To change one, add a new version file (`*_vN.yaml`), register it with `python3 tools/frozen.py --add <file> "<why>"`, and say why in the commit. Never edit a registered file or a registry row.
 - **Never count an outage, timeout, empty input or missing value as a pass.** It is `unmeasured`, and an unmeasured gate can't let a candidate through.
 - **Never call a candidate a planet**, and never call anything "validated" (that needs peer review or a professional team). It is a candidate until confirmed in a refereed paper. No "b" names. Use the tier ladder in [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out.
-- **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead.
+- **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead. The way to share a Strong candidate is [docs/SHARING.md](docs/SHARING.md).
+- **Never write a paper on your own initiative** (Derek, 27 Nov 2026). Draft one only when Derek asks for that paper. Leave the existing drafts (`cases/*/paper/`, including Trinity's) as they are.
 - **Never put private material on the website.** The site at https://derek.io/transit-trial/ is public even though the repo is private; anything in `case.yaml` or `site/content/` gets published.
 - **Never commit secrets** (for example `ADS_API_TOKEN`; read it from the environment) or files over 5 MB. Bulk data stays on local disk; write down how to regenerate it.
 - **Never force-push main**, and never rewrite someone else's history.
@@ -31,6 +32,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Quote a 95% range next to every fraction from fewer than about 200 trials (Wilson interval; for a zero count, "under 3/N"). Don't call a change an improvement on a difference smaller than that range.
 - Quote a false-positive probability as the mean and range of repeated runs, with the line "assumes the dip is real and a typical target".
 - When a gate is replaced because it was too strict, mark the rows that failed only that gate with `vd.supersede()` and queue those signals for vetting again.
+- Open every report and reply with the result, in the first sentence: it may be read aloud.
 - Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
 
 ## Before you open a PR: classify it (the "never get worse" rule)
@@ -62,7 +64,8 @@ git pull --rebase origin main   # several threads commit here
 
 ## Where things go
 - One find = `cases/<TIC id>/` (REPORT.md in plain language, plus scripts, data, figures or a link to the search folder).
-- A find worth following gets a **code name** (`code_name:` in `case.yaml`): one short, descriptive word that hints at what it is (Ember: a sub-Neptune round a red dwarf; Trinity: a triple star). It is shown next to the catalogue id, never instead of it, and the URL stays the catalogue id. Names must be unique (the build checks) and must not sound like a confirmed planet name.
+- Every case gets a **case number** (`number: TT-0001`, four digits, in the order cases were added, never reused) and a **code name** (`code_name:`): one short, descriptive word that hints at what it is (Ember: a sub-Neptune round a red dwarf; Trinity: a triple star). Both are shown next to the catalogue id, never instead of it, and the URL stays the catalogue id. Names must be unique (the build checks) and must not sound like a confirmed planet name. For a new case run `python3 site/tools/new_case_ids.py`: it adds the next number, a suggested code name (replace it with a better one if you can) and the first `history:` entry. The build fails on a case without them.
+- Each case also keeps a **verdict history** (`history:`, oldest first, each `{date, verdict, why}`; add an entry whenever the verdict changes), a **worth-following-up** step (`follow_up:` or `highlight.follow_up`, required unless ruled out) and, if it has TRICERATOPS scores, `scores_updated:` (the date of the newest run shown).
 - The project's display name is **Transit Trials**; the repository, folder names and web address stay `transit-trial`.
 - Every case folder also gets a `case.yaml`: it is what puts the case on the website ([site/README.md](site/README.md)). The site build rejects a case with no failed test shown for a ruled-out verdict, a fact without a source, or a "b" name. A case found by someone else (a NASA TOI, a published claim) sets `origin` and lists its `sources`; a case sent outside the project sets `publication`, which needs Derek's go-ahead date.
 - One search that produced several cases = `searches/<name>-<date>/`. Every search folder also gets an entry in `site/content/runs.yaml` (or is added to an existing run's `folders` list): the site build fails without it. Start its funnel with "Stars searched" so it counts in the homepage's stars-per-day figure.

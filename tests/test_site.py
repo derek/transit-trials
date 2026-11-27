@@ -779,6 +779,8 @@ def _load_with(monkeypatch, folder, **change):
         c = real(path)
         if path.endswith(os.path.join(folder, 'case.yaml')):
             c.update(change)
+            if 'verdict' in change:
+                c['history'].append({'date': '2099-01-01', 'verdict': change['verdict'], 'why': 'test'})
         return c
     monkeypatch.setattr(site_build, 'load_yaml', patched)
     return site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
@@ -809,7 +811,9 @@ def test_no_case_is_strong_before_the_corrected_triceratops_runs():
 def test_tier_needs_matching_test_results(folder, verdict, match):
     c, d = load_case(folder)
     c['verdict'] = verdict
+    c['history'].append({'date': '2099-01-01', 'verdict': verdict, 'why': 'test'})
     c.pop('highlight', None)
+    c.setdefault('follow_up', [{'who': 'data', 'what': 'x'}])
     if verdict == 'weak':
         for t in c['tests']:
             if t['outcome'] in ('fail', 'caveat'):
@@ -828,3 +832,128 @@ def test_tiers_page_lists_the_ladder_in_order(built):
         assert old not in read('cases', 'index.html')
     assert 'Weak candidate' in read('cases', 'tic-4206066', 'index.html')
     assert 'Weak candidate' in read('cases', 'tic-25154148', 'index.html')
+
+
+# ---- case numbers, code names, verdict history, follow-up, score dates, AI note (27 Nov 2026) ----
+@pytest.mark.parametrize('breaker', [
+    lambda c: c.pop('number'),
+    lambda c: c.update(number='TT-12'),
+    lambda c: c.update(number='TT-2026-0001'),          # no dates in case numbers
+    lambda c: c.pop('code_name'),
+    lambda c: c.pop('history'),
+    lambda c: c.update(history=[{'date': '2026-11-26', 'verdict': 'lead', 'why': 'x'}]),   # must end on the verdict
+    lambda c: c.update(history=[{'date': '2026-11-27', 'verdict': 'lead', 'why': 'x'},
+                                {'date': '2026-11-26', 'verdict': 'convicted', 'why': 'y'}]),   # oldest first
+    lambda c: c.update(history=[{'date': '2026-11-26', 'verdict': 'convicted'}]),         # needs why
+    lambda c: c.update(verdict='lead', history=[{'date': '2026-11-26', 'verdict': 'lead', 'why': 'x'}]),  # no follow-up step
+    lambda c: c.update(follow_up=[{'who': 'someone', 'what': 'x'}]),
+])
+def test_case_ids_history_and_follow_up_are_checked(breaker):
+    c, path = good_case()
+    c = copy.deepcopy(c)
+    breaker(c)
+    with pytest.raises(site_build.SchemaError):
+        site_build.validate_case(c, path, TESTS)
+
+
+def test_duplicate_case_number_is_rejected(monkeypatch):
+    with pytest.raises(site_build.SchemaError, match='number "TT-0007" is already used'):
+        _load_with(monkeypatch, 'TIC93622019', number='TT-0007')
+
+
+def test_scores_without_a_date_are_rejected(monkeypatch):
+    real = site_build.load_yaml
+
+    def undated(path):
+        c = real(path)
+        if path.endswith(os.path.join('TIC93622019', 'case.yaml')):
+            c.pop('scores_updated')
+        return c
+    monkeypatch.setattr(site_build, 'load_yaml', undated)
+    with pytest.raises(site_build.SchemaError, match='scores_updated'):
+        site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
+
+
+def test_every_case_has_an_id_and_the_helper_agrees():
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'site', 'tools', 'new_case_ids.py'), '--check'],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    nums = sorted(yaml.safe_load(open(f, encoding='utf-8'))['number'] for f in CASE_FILES)
+    assert nums == [f'TT-{i:04d}' for i in range(1, len(nums) + 1)]      # no gaps, no repeats
+
+
+def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('nci', os.path.join(ROOT, 'site', 'tools', 'new_case_ids.py'))
+    nci = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(nci)
+    for f in CASE_FILES[:2]:
+        d = tmp_path / 'cases' / os.path.basename(os.path.dirname(f))
+        d.mkdir(parents=True)
+        (d / 'case.yaml').write_text(open(f, encoding='utf-8').read())
+    new = tmp_path / 'cases' / 'TIC1'
+    new.mkdir()
+    (new / 'case.yaml').write_text('kind: impostor\nverdict: convicted\nfound: {date: 2026-12-01, run: x}\n')
+    monkeypatch.setattr(nci, 'ROOT', str(tmp_path))
+    assert nci.main(check=True) == 1
+    nci.main()
+    c = yaml.safe_load((new / 'case.yaml').read_text())
+    top = max(yaml.safe_load(open(f, encoding='utf-8'))['number'] for f in CASE_FILES[:2])
+    assert c['number'] == f'TT-{int(top[3:]) + 1:04d}'
+    assert re.fullmatch(r'[A-Z][a-z]{2,15}', c['code_name'])
+    assert c['history'][-1]['verdict'] == 'convicted'
+    assert nci.main(check=True) == 0
+
+
+def test_case_page_shows_number_follow_up_history_and_score_date(built):
+    page = read('cases', 'tic-38699429', 'index.html')
+    assert 'TT-0007' in page and 'Worth following up' in page and 'Verdict history' in page
+    assert 'last updated 2026-11-27' in page
+    assert 'updated 2026-11-27' in read('cases', 'index.html')
+    assert 'AI agents run this work' in read('index.html')
+    for f in CASE_FILES:                                     # every page, not only the flagship
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        p = read('cases', c['id'].lower().replace(' ', '-'), 'index.html')
+        assert c['number'] in p and 'Verdict history' in p and 'AI agents run this work' in p, c['id']
+        assert ('Worth following up' in p) == (c['verdict'] != 'convicted' or bool(c.get('follow_up'))), c['id']
+
+
+# ---- starter packages (27 Nov 2026) ----
+def test_every_case_has_a_starter_package(built):
+    import zipfile
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        slug = c['id'].lower().replace(' ', '-')
+        name = f'{c["number"]}-{c["code_name"]}-{c["id"].replace(" ", "")}.zip'
+        assert f'href="{name}"' in read('cases', slug, 'index.html'), c['id']
+        z = zipfile.ZipFile(os.path.join(site_build.OUT, 'cases', slug, name))
+        names = z.namelist()
+        top = name[:-4] + '/'
+        readme = z.read(top + 'README.md').decode()
+        assert readme.splitlines()[2].startswith('**Status: '), c['id']          # the result comes first
+        assert 'not a confirmed planet' in readme and 'AI agents' in readme
+        assert top + 'history.json' in names and top + 'case/case.yaml' in names
+        assert not [n for n in names if '/paper/' in n or 'draft' in n.lower()], c['id']   # drafts never go out
+        if c.get('scores_updated'):
+            assert any(n.startswith(top + 'scores/') for n in names), c['id']
+
+
+def test_starter_package_is_the_same_on_every_build():
+    site = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))
+    cases = site_build.load_cases(site, TESTS)
+    c = next(x for x in cases if x['id'] == 'TIC 38699429')
+    assert site_build.starter_package(c, site)[1] == site_build.starter_package(c, site)[1]
+
+
+def test_starter_package_refuses_an_email_address(tmp_path, monkeypatch):
+    # go-red: a data file with an email address in it must stop the build instead of being published
+    site = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))
+    c = next(x for x in site_build.load_cases(site, TESTS) if x['id'] == 'TIC 93622019')
+    d = tmp_path / 'cases' / c['folder']
+    d.mkdir(parents=True)
+    (d / 'notes.md').write_text('contact someone@example.org')
+    monkeypatch.setattr(site_build, 'ROOT', str(tmp_path))
+    c = dict(c, tri=None)
+    with pytest.raises(site_build.SchemaError, match='email address'):
+        site_build.starter_package(c, site)

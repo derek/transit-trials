@@ -41,7 +41,13 @@ schema: 1
 id: TIC 12345678            # must match the folder name
 name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
 aka: HD 12345               # optional
-code_name: Ember            # optional: one capitalised word, unique across cases; shown next to the catalogue id
+number: TT-0007             # case number, 4 digits, never reused (site/tools/new_case_ids.py adds the next one)
+code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
+history:                    # verdict history, oldest first; the last entry must be the current verdict
+  - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
+follow_up:                  # required unless ruled out (or give highlight.follow_up): the specific next step
+  - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
+scores_updated: 2026-11-27  # required when the case has TRICERATOPS scores: date of the newest run shown
 origin: own                 # optional: own (default) | toi (a NASA candidate) | catalogue (flagged in a survey catalogue such as Gaia DR3) | external (someone else's claim)
 sources:                    # required unless origin is own: where the claim comes from
   - {label: "Author 2026, preprint", url: "https://...", fetched: 2026-12-01, claim: "What the source itself says, in one sentence."}
