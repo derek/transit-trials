@@ -42,7 +42,7 @@ Each step is one small PR. Steps that change how a signal is judged are testing-
 | 4 | **Promote the validated Gaia tests** (eclipsing neighbour, RV scatter, orbit at the transit period) from info to kill tests | as step 1, but they can now rule a candidate out | none | done in this PR (`deep_tests_v4`, rule-out only: a warning rules out, missing data never holds back) |
 | 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one batched, cached look-up per survivor | Hipparcos part in this PR (`calibration/pma_v1.yaml`, info only); Gaia DR2-vs-DR3 part dropped (see below) |
 | 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | checked and not added: no difference between planets and false positives (`searches/ps1-neighbours-2026-11-27`) |
-| 7 | **Kepler and K2 light curves** | an independent look at the same star, years earlier: a second set of dips, or a secondary eclipse | biggest: new light-curve reader, only a few % of TESS stars overlap | last |
+| 7 | **Kepler and K2 light curves** | an independent look at the same star, years earlier: a second set of dips, or a secondary eclipse | biggest: new light-curve reader, only a few % of TESS stars overlap | done in this PR (`kepler_v2`), info only |
 
 Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel test already uses Gaia's positions, which are sharper than either survey's images. The old-photo check (DSS) already exists in a search folder and moves into the toolkit only if a case needs it.
 
@@ -92,6 +92,21 @@ of stars.
   held-out half 0 of 670 planets lost, 28 of 719 false positives caught.
 
 Everything else from step 1 stays information only.
+
+## Step 7 in detail
+
+`tools/transit/kepler.py`, called from the deep stage for survivors. `lccache.kepler_products(tic)` makes one cached
+MAST query to see whether Kepler or K2 watched the star (official long-cadence light curves within one Kepler pixel).
+`lccache.kepler_lc(tic)` downloads them only when they exist. Three information-only checks:
+
+- `kepler.transit`: the dip at the TESS period (allowed to drift 0.2%) in the old data. Flagged when it should be easy
+  to see but is missing, or is less than half TESS's depth by more than 3 sigma: a sign of a neighbour.
+- `kepler.secondary`: a dip half an orbit later, S/N above 5 and at least 5% of the main dip.
+- `kepler.odd_even`: odd and even dips more than 3 sigma and more than 10% apart.
+
+On the 144 settled TOIs in the Kepler field (`searches/kepler-check-2026-11-27`), at least one check flags 9 of 100
+real planets (most with known timing wobbles or a doubled TESS period) and 8 of 10 false positives. Version 1 of the
+rules flagged 74 of the 100 planets and was replaced. Both versions are reported.
 
 ## Step 6: checked, not added
 

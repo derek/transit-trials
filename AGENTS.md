@@ -51,7 +51,7 @@ git pull --rebase origin main   # several threads commit here
 - The PR body of a testing-flow PR carries the before/after scorecard table (see above).
 - To keep a PR from merging (it needs Derek's eyes, e.g. anything with a `publication` date or a first public claim), open it as a **draft** (`-F draft=true`) or add the label **`hold`**. Mark it ready / remove the label to let it merge.
 - If CI fails, fix the branch and push again; CI re-runs and merges once green. Never skip or weaken a test to get green.
-- **Known CI quirk (27 Nov):** a website-only PR can still run the full suite (~20 min). `ci.yml` decides the scope from `git diff <event base sha>...HEAD`; the likely cause is that the event's base sha can be older than the main the PR is merged into, so the diff picks up other PRs' files. It costs time, not correctness (the full suite is a superset). A fix belongs in `ci.yml` (compare against the merge commit's first parent) in its own PR.
+- **Fixed CI quirk (27 Nov, PR #104):** a website-only PR used to run the full suite (~20 min) when main had moved, because the scope step diffed against the base sha recorded when the PR opened. It now diffs the pull request's own changes (`git diff HEAD^1 HEAD`). A long `tests` check on a site-only PR opened before that fix is the full suite, not a hang.
 - **GitHub Actions minutes are a budget.** On 27 Nov the Actions budget ran out, so CI could not run until Derek raised it (the account is on GitHub Pro). If jobs fail to start or are refused with a billing or spending-limit message, that is not a test failure: don't push again to retry, tell Derek once.
 
 ## Where things go

@@ -921,6 +921,102 @@ def ps1_cone(tic=None, ra=None, dec=None, radius_arcsec=42):
     return _cone_cached("ps1_dr2_cone", tic, ra, dec, radius_arcsec, f)
 
 
+KEPLER_MATCH_ARCSEC = 4.0      # one Kepler pixel; Kepler and K2 targets this close to the TIC position
+KEPLER_DIR = "https://archive.stsci.edu/missions/kepler/lightcurves/%s/%s/"
+K2_DIR = "https://archive.stsci.edu/missions/k2/lightcurves/c%d/%s00000/%s000/"
+BKJD_TO_BTJD = 2454833.0 - 2457000.0   # Kepler time (BJD - 2454833) to TESS time (BJD - 2457000)
+
+
+def kepler_products(tic):
+    """Kepler and K2 long-cadence light-curve files for a TIC star (official pipeline, PDCSAP), found by a MAST
+    cone of one Kepler pixel around the TIC position. Cached forever (both missions are over); an outage raises
+    FetchError. Returns a list of dicts: mission ('Kepler' or 'K2'), target (KIC or EPIC id), segment (quarter
+    file stamp or campaign), url."""
+    st = _store("kepler_products")
+    key = "tic%d" % int(tic)
+    hit = st.get(key)
+    if hit is not None:
+        return json.loads(hit[1])["products"]
+    ra, dec = _coords(tic)
+    req = {"service": "Mast.Caom.Cone", "format": "json", "pagesize": 2000,
+           "params": {"ra": ra, "dec": dec, "radius": KEPLER_MATCH_ARCSEC / 3600.0}}
+    b = _http("https://mast.stsci.edu/api/v0/invoke", method="POST", data={"request": json.dumps(req)},
+              allow_404=False)
+    out = json.loads(b)
+    if out.get("status") != "COMPLETE":
+        raise FetchError("MAST Caom cone: " + str(out.get("msg"))[:200])
+    prods = []
+    for r in out.get("data", []):
+        oid = str(r.get("obs_id") or "")
+        m = re.fullmatch(r"kplr(\d{9})_lc_Q\d+", oid)
+        if r.get("obs_collection") == "Kepler" and m:
+            kic = m.group(1)
+            page = _http(KEPLER_DIR % (kic[:4], kic), allow_404=True) or b""
+            for name in sorted(set(re.findall(rb"kplr%s-\d{13}_llc\.fits" % kic.encode(), page))):
+                prods.append(dict(mission="Kepler", target=int(kic), segment=name.decode()[14:27],
+                                  url=KEPLER_DIR % (kic[:4], kic) + name.decode()))
+        m = re.fullmatch(r"ktwo(\d{9})-c(\d+)_lc", oid)
+        if r.get("obs_collection") == "K2" and m:
+            epic, c = m.group(1), int(m.group(2))
+            prods.append(dict(mission="K2", target=int(epic), segment="c%d" % c,
+                              url=K2_DIR % (c, epic[:4], epic[4:6]) + "ktwo%s-c%02d_llc.fits" % (epic, c)))
+    seen, uniq = set(), []
+    for p in prods:
+        if p["url"] not in seen:
+            seen.add(p["url"]); uniq.append(p)
+    st.put_many({key: json.dumps({"products": uniq, "fetched_utc": _now()}).encode()}, flush=False)
+    return uniq
+
+
+def kepler_lc(tic):
+    """Kepler and K2 long-cadence PDCSAP light curves for a TIC star, stacked: dict of arrays time (BTJD, the
+    TESS time scale), flux and flux_err (each file divided by its median), quality, segment (index into
+    meta['products']), plus .meta. None if Kepler and K2 never observed the star. Bulk data on local disk
+    (BULK/lc/kepler/...); files that are missing in the archive are skipped and listed in meta['missing']."""
+    from astropy.io import fits
+    prods = kepler_products(tic)
+    if not prods:
+        return None
+    path = _b("lc", "kepler", _bucket(tic), "tic%d.npz" % int(tic))
+    if os.path.exists(path):
+        try:
+            with np.load(path) as z:
+                meta = json.loads(str(z["_meta"]))
+                if [p["url"] for p in meta["products"]] == [p["url"] for p in prods]:
+                    out = LightCurve({k: z[k] for k in z.files if k != "_meta"})
+                    out.meta = meta
+                    return out
+        except Exception:
+            pass
+
+    def one(i_p):
+        i, p = i_p
+        b = _http(p["url"])
+        if b is None:
+            return i, None
+        with fits.open(io.BytesIO(b)) as h:
+            d = h[1].data
+            t = np.asarray(d["TIME"], float) + BKJD_TO_BTJD
+            f = np.asarray(d["PDCSAP_FLUX"], float); e = np.asarray(d["PDCSAP_FLUX_ERR"], float)
+            q = np.asarray(d["SAP_QUALITY"], np.int64)
+        med = np.nanmedian(f[(q == 0) & np.isfinite(f)]) if np.isfinite(f).any() else np.nan
+        return i, dict(time=t, flux=f / med, flux_err=e / med, quality=q, segment=np.full(len(t), i, np.int16))
+    with ThreadPoolExecutor(min(8, len(prods))) as ex:
+        got = list(ex.map(one, enumerate(prods)))
+    parts = [c for _, c in got if c is not None]
+    meta = dict(tic=int(tic), products=prods, missing=[prods[i]["url"] for i, c in got if c is None],
+                fetched_utc=_now(), lccache_version=VERSION)
+    if not parts:
+        return None
+    data = {k: np.concatenate([c[k] for c in parts]) for k in parts[0]}
+    o = np.argsort(data["time"], kind="stable")
+    data = {k: v[o] for k, v in data.items()}
+    _save_npz(path, _meta=np.array(json.dumps(meta)), **data)
+    out = LightCurve(data)
+    out.meta = meta
+    return out
+
+
 KERVELLA_COLS = "GaiaEDR3,snrPMaH2EG3b,BinH2EG3b,dVt,e_dVt,M23au,M25au,RUWE"
 
 

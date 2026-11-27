@@ -238,6 +238,17 @@ def _star_params(st, sm):
     return out
 
 
+def _kepler(tic, P, t0, dur, depth):
+    """Kepler/K2 light curves as a second look (transit.kepler, kepler_v1). Outcome always 'info'."""
+    from . import kepler
+    from .outcome import Check, INFO
+    try:
+        return kepler.run(tic, P=P, t0=t0, dur=dur, depth=depth)
+    except Exception as e:                       # never let an information-only step break the deep stage
+        return [Check('kepler.transit', INFO, None, '', f'not measured: Kepler/K2 step failed ({type(e).__name__}: {e})'[:300],
+                      extra=dict(flag=None))]
+
+
 def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None):
     """All expensive tests for a periodic signal (V = vet record). Returns (checks, details).
 
@@ -286,6 +297,8 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
     checks += [rule_out(c, cal_deep, _mass(sm, st)) for c in _gaia_flags(st, P, depth)]   # deep_tests_v4: rule-out only
     checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
     lap('gaia_flags')
+    checks += _kepler(tic, P, t0, dur, depth)          # information only (kepler_v1): no verdict change
+    lap('kepler')
     if run_triceratops == 'survivors':
         verdict, why = overall(checks, cal_deep)
         run_triceratops = verdict != 'fail'
@@ -324,6 +337,7 @@ def deep_single(tic, m, ev, cal_deep, L=None, st=None):
         checks += [record_only(ap, cal_deep), nbr]
     checks += [rule_out(c, cal_deep, _mass(sm, st)) for c in _gaia_flags(st, None, depth)]   # deep_tests_v4: rule-out only
     checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
+    checks += _kepler(tic, None, m['tc'], ev[1] / 24, depth)   # information only (kepler_v1): single dips not yet checked
     return checks, det
 
 

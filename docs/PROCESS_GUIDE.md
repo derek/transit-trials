@@ -293,7 +293,7 @@ From the stellar re-test:
 
 ## Step 10. Committing to this repo
 
-Several threads commit here. Right before committing, run `git pull --rebase origin main`. Commit only your own case folder or files, then push. If the push is rejected, pull with rebase again and retry. Never force-push main. Never commit files over 5 MB (note how to regenerate them instead), and never commit tokens. Run `pytest tests` first. CI quirks (a website-only PR that runs the full suite, GitHub Actions minutes running out) are in [AGENTS.md](../AGENTS.md#how-changes-reach-main-auto-merge).
+Several threads commit here. Right before committing, run `git pull --rebase origin main`. Commit only your own case folder or files, then push. If the push is rejected, pull with rebase again and retry. Never force-push main. Never commit files over 5 MB (note how to regenerate them instead), and never commit tokens. Run `pytest tests` first. CI notes (the website-only scope fix of PR #104, GitHub Actions minutes running out) are in [AGENTS.md](../AGENTS.md#how-changes-reach-main-auto-merge).
 
 ---
 

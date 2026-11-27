@@ -22,6 +22,7 @@ for tic, d, err in lc.lightcurves(tics, 'tess-spoc', workers=6):
 | `gaia_table(ids, table)`, `gaia_eb_cone(ra=, dec=)` | other Gaia DR3 per-star tables (orbits `nss_two_body_orbit`, `nss_acceleration_astro`, `vari_classifier_result`, `vari_eclipsing_binary`, `astrophysical_parameters`), batched 500 ids per query; Gaia eclipsing binaries near a position ([DATA_SOURCES.md](DATA_SOURCES.md)) |
 | `lamost_cone(ra=, dec=)` | LAMOST DR5 spectra (Teff, logg, [Fe/H], radial velocity) near a position, northern sky only |
 | `kervella_pma(ids)` | Hipparcos-Gaia proper-motion anomaly (Kervella et al. 2022) for Gaia DR3 ids, Hipparcos stars only |
+| `kepler_products(tic)`, `kepler_lc(tic)` | Kepler and K2 long-cadence light-curve files for a star (one cached MAST query; none for most stars) and the stacked light curve (TESS time scale, local disk) |
 | `ps1_cone(ra=, dec=)` | Pan-STARRS1 DR2 sources (seen twice or more) near a position, dec > -30; for looking at a case by hand (not used by the toolkit) |
 | `toi_table()`, `ctoi_table()`, `tce_tables()` | ExoFOP lists (daily), all 342k SPOC TCEs (monthly); `df.attrs['fetched_utc']` says how fresh |
 | `cached_url`, `cached_file` | any other small file |
