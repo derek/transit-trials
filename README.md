@@ -1,8 +1,8 @@
-# Transit Trial
+# Transit Trials
 
 **Live site: https://derek.io/transit-trial/**
 
-Transit Trial is a plain-language record of searching public astronomy data for new things, and then testing each find as hard as we can before believing it. So far that has produced one strong planet candidate, one single-transit candidate, two new eclipsing binary stars and four stars with hidden companions, along with several searches that found nothing new and are reported as such.
+Transit Trials is a plain-language record of searching public astronomy data for new things, and then testing each find as hard as we can before believing it. So far that has produced one strong planet candidate, one single-transit candidate, two new eclipsing binary stars and four stars with hidden companions, along with several searches that found nothing new and are reported as such.
 
 Every signal starts as a suspect. Most turn out to be something other than a planet: two stars eclipsing each other, a dimming neighbour, an instrument glitch. A signal that passes every test we can run is called a **candidate**, which is still not a confirmed planet.
 

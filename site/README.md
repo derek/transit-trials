@@ -1,4 +1,4 @@
-# The Transit Trial website
+# The Transit Trials website
 
 A static site, generated from the files already in this repo. No database, no server.
 
