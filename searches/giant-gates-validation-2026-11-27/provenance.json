@@ -1,0 +1,35 @@
+{
+ "answer_key": "settled TOIs (CP/KP vs FP), 8-22.4 Re, 0.5-20 d, 60+60, seed 2026; TOI list via lccache.toi_table",
+ "calibration": {
+  "calibration/giant_gates_v1.yaml": "ba818241313d464f0514c6229ca7f74ce3659ec779be4de7f337843f5692a645",
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "8439fde2209961e3f804c2ae80051fd60b1600a4",
+ "how": "answer_key.py -> regate_gaia.py -> summarise.py --record",
+ "inputs": {},
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "giant-gates-validation",
+ "utc": "2026-11-27T15:52:05Z",
+ "verdict_runs": [
+  "2026-11-27_gaia-dr3-transit-candidates-giant-regate_a9b6e4"
+ ]
+}

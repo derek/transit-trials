@@ -1,0 +1,14 @@
+{
+ "what": "TESS-SPOC full-frame products (light curves and DV detection reports) at MAST for the two Gaia leads",
+ "how": "astroquery Observations.query_criteria(target_name=<TIC>, provenance_name='TESS-SPOC'); same query as reviews/data/ffi_tce_all_cases_2026-11-27.json, checked on TIC 38699429 (32 rows incl. its _dvt report)",
+ "fetched_utc": "2026-11-27T18:25Z",
+ "stars": {
+  "93622019": {
+   "tess_spoc_rows": 0
+  },
+  "445886244": {
+   "tess_spoc_rows": 0
+  }
+ },
+ "meaning": "No TESS-SPOC full-frame light curve and no detection report: NASA's full-frame search never processed these stars, so it neither detected nor missed the dip."
+}
