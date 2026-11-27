@@ -609,3 +609,27 @@ def test_star_numbers_in_art_yaml_reach_the_picture(built):
     assert '6,170 K and 5,850 K' in read('cases', 'tic-64143368', 'index.html')
     for k, v in extra.items():      # every entry names a real file in its case folder
         assert os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), v['source'])), k
+def test_home_shows_stars_per_day_from_the_search_log(built):
+    runs = yaml.safe_load(open(os.path.join(site_build.HERE, 'content', 'runs.yaml')))
+    pace = site_build.search_pace(runs)
+    home = read('index.html')
+    assert f'~{pace["per_day"]:,}' in home and f'{pace["stars"]:,} in {pace["searches"]}' in home
+    assert 'false positives</span>' not in home
+
+
+def test_stars_per_day_counts_only_light_curve_searches():
+    runs = [{'date': '2026-11-24', 'funnel': [{'label': 'Stars searched', 'n': 300}]},
+            {'date': '2026-11-26', 'funnel': [{'label': 'Eclipsing binaries timed', 'n': 600}]},
+            {'date': '2026-11-27', 'funnel': [{'label': 'Claims checked', 'n': 5000}]},
+            {'date': '2026-11-27', 'funnel': [{'label': 'Stars searched upside down', 'n': 5000}]}]
+    pace = site_build.search_pace(runs)
+    assert (pace['stars'], pace['days'], pace['searches'], pace['per_day']) == (900, 3, 2, 300)
+
+
+def test_home_lists_only_the_highlights(built):
+    home = read('index.html')
+    cases = [yaml.safe_load(open(f)) for f in glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml'))]
+    hl = [c for c in cases if c.get('highlight')]
+    assert hl and '<h2>Highlights</h2>' in home and '<h2>Cases</h2>' not in home
+    assert home.count('class="card casecard"') == len(hl)
+    assert 'href="cases/"' in home                      # full list still one click away

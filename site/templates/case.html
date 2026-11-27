@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure %}
-{% block title %}{% set c = case %}{{ c.name }}: {{ c.kind_label|lower }} · Transit Trial{% endblock %}
+{% block title %}{% set c = case %}{{ c.name }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
 {% set c = case %}

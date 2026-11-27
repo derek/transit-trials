@@ -706,6 +706,26 @@ def check_search_folders(runs, searches_dir=None):
                           'add a run whose source points into the folder, or add the folder to an existing run\'s "folders" list')
 
 
+# Runs whose first step is a light-curve search of a fresh set of stars. Re-checks of known
+# objects (TOI re-vets, claims, catalogue cross-checks) and upside-down calibration runs are left out.
+PACE_LABEL = re.compile(r'(Stars|Eclipsing binaries) (searched|timed)')
+
+
+def search_pace(runs):
+    """Stars searched per day, from site/content/runs.yaml: stars in light-curve searches,
+    divided by the calendar days from the first search to the latest one (both counted)."""
+    rows = [r for r in runs if PACE_LABEL.fullmatch(r['funnel'][0]['label'])]
+    if not rows:
+        return None
+    dates = [datetime.date.fromisoformat(str(r['date'])) for r in rows]
+    days = (max(dates) - min(dates)).days + 1
+    stars = sum(r['funnel'][0]['n'] for r in rows)
+    per_day = stars / days
+    rounded = int(round(per_day, -2)) if per_day >= 1000 else int(round(per_day))
+    return {'per_day': rounded, 'stars': stars, 'days': days, 'searches': len(rows),
+            'first': min(dates), 'last': max(dates)}
+
+
 def build():
     site = load_yaml(os.path.join(HERE, 'content', 'site.yaml'))
     tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
@@ -761,6 +781,7 @@ def build():
 
     stats = {
         'stars': sum(r['funnel'][0]['n'] for r in runs),
+        'pace': search_pace(runs),
         'runs': len(runs),
         'cases': len(cases),
         'survive': sum(1 for c in cases if c['verdict'] == 'survives'),
@@ -787,13 +808,14 @@ def build():
     for r in runs:
         if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
             raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens: it is the address of its page')
+    highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))
     pages = [
-        ('index.html', 'index.html', {}),
+        ('index.html', 'index.html', {'highlights': highlights}),
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
-        ('highlights/index.html', 'highlights.html', {'highlights': sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))}),
+        ('highlights/index.html', 'highlights.html', {'highlights': highlights}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
