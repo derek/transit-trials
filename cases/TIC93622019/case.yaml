@@ -3,7 +3,7 @@ id: TIC 93622019
 name: TIC 93622019.01
 aka: Gaia DR3 5345417757181174144
 kind: planet-candidate
-verdict: lead
+verdict: survives
 order: 30
 found: {date: 2026-11-27, run: gaia-transit-candidates}
 origin: catalogue
@@ -13,7 +13,7 @@ sources:
     fetched: 2026-11-27
     claim: "Gaia DR3 lists this star as a possible transiting-planet host: 24 points in transit, period 2.8317 days, depth 11.9 mmag."
 publication: {state: none}
-headline: A giant-sized dip every 2.12 days on an F-type star that Gaia flagged. It passes every test we ran on it except our size limit, which is built for small planets.
+headline: A giant-sized dip every 2.12 days on an F-type star that Gaia flagged. It passes every test we can run, including the giant-planet checks; only radial velocities can say whether it is a planet or a small star.
 summary: |
   **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
   of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
@@ -24,12 +24,14 @@ summary: |
   list, and we found no paper that names it.
 
   If the dip is on this star, the body crossing it is about 13-16 Earth radii (1.2-1.4 times Jupiter). That is too
-  big for our cheap gates, which reject anything over 8 Earth radii because they are built for small planets. So it is a
-  **lead**, not a candidate. Everything else came back clean: no second eclipse, equal odd and even dips, a dip shape
+  big for our small-planet gates, which reject anything over 8 Earth radii. Judged with the giant-planet gate set
+  (`giant_gates_v1`, 8-22.4 Earth radii, 27 Nov; searches/giant-gates-validation-2026-11-27/data/gaia_regate.json) it
+  passes every cheap check, so it now **survives** as a candidate.
+  Everything else came back clean too: no second eclipse, equal odd and even dips, a dip shape
   that matches the star's density and rules out a large eclipsing body, the dip on the right star in the pixels, no
   Gaia sign of a companion, and LEO-Vetter raises no flag. Something this big could be a hot Jupiter, a brown dwarf or
   a small star; only radial-velocity measurements can tell them apart.
-status_line: Lead from Gaia's own candidate list. Not a TESS candidate, not confirmed, not submitted anywhere.
+status_line: Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed, not submitted anywhere.
 facts:
   - {label: Period, value: "2.12390 days (Gaia listed 2.8317, an alias)", source: searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019.json}
   - {label: Dip depth, value: "10,760 ± 190 ppm (1.08%) in QLP light curves over 760 days, 18 dips", source: searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019.json}
@@ -58,6 +60,8 @@ tests:
   - {test: gaia_eb_neighbour, outcome: pass, result: "One Gaia eclipsing binary within 2 arcminutes, not at this period."}
 triceratops: {runs: ["searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_s*.json"]}
 caveats:
+  - "The TRICERATOPS scores (FPP 0.022-0.062) are above the 0.015 line for statistical validation, and were computed before the 27 Nov fix to its background-star scenarios; they are due a re-run."
+  - "Surviving our tests does not make it a planet. A giant planet, a brown dwarf and a small star are the same size; only radial-velocity measurements can tell them apart."
   - "Too big for our small-planet gates (8 Earth radii limit). A giant planet, a brown dwarf and a small star all look like this in a light curve."
   - "Our star size (1.22 solar radii, 6,500 K) and Gaia's (1.41, 6,075 K) disagree by 14%, so the companion's size is uncertain by about as much."
   - "QLP light curves only (no SPOC light curve). The TIC lists 19% extra light from neighbours; if QLP does not remove it, the dip and the size are somewhat larger."
