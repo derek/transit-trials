@@ -194,6 +194,7 @@ def hexc(c):
 
 
 WHITE, BLACK = (255, 255, 255), (0, 0, 0)
+SOLAR_PLANETS = (('Mercury', 0.387, '#b9b2a8'), ('Venus', 0.723, '#e8cf9a'), ('Earth', 1.0, '#6fa8ff'), ('Mars', 1.524, '#d9764a'))
 
 PLANET_PALETTES = {     # band colours, lightest first; picked by size class and warmth
     ('giant', 'cool'): ['#e9dcc3', '#c9a57a', '#f1e8d6', '#a9825c', '#dcc7a2'],
@@ -207,6 +208,7 @@ PLANET_PALETTES = {     # band colours, lightest first; picked by size class and
     ('subneptune', 'hot'): ['#96586a', '#55325a', '#c07a52', '#3c2444', '#a2604a'],
     ('rocky', 'cool'): ['#8fa3ad', '#5e7480', '#a9b9bf', '#4a606c', '#7b909a'],
     ('rocky', 'warm'): ['#b08a68', '#7a5a44', '#c4a482', '#5e4434', '#9a765a'],
+    ('earth', 'cool'): ['#2f6fc4', '#4a9a64', '#e8eef5', '#2a62b0', '#3f8f5a', '#dfe8f2'],
     ('rocky', 'hot'): ['#6a3c32', '#34201e', '#a8502a', '#221416', '#7c4030'],
 }
 
@@ -293,7 +295,7 @@ class Canvas:
             f'baseFrequency="{.9 / r:.4f} {3.2 / r:.4f}" numOctaves="3" seed="{self.rng.randint(1, 999)}"/>'
             f'<feDisplacementMap in="SourceGraphic" scale="{r * .22:.1f}" xChannelSelector="R" yChannelSelector="G"/></filter>')
         parts = [f'<rect x="{cx - r:.1f}" y="{cy - r:.1f}" width="{2 * r:.1f}" height="{2 * r:.1f}" fill="{pal[0]}"/>']
-        n = {'giant': 11, 'neptune': 7, 'subneptune': 5, 'rocky': 0}.get(cls, 5)
+        n = {'giant': 11, 'neptune': 7, 'subneptune': 5, 'rocky': 0, 'earth': 0}.get(cls, 5)
         if n:
             bands, y = [], cy - r * 1.2
             while y < cy + r * 1.2:
@@ -320,6 +322,10 @@ class Canvas:
         self.add(f'<g{op}><g clip-path="url(#{clip})">' + ''.join(parts) + '</g>'
                  f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 1.06:.1f}" fill="url(#{at})"/></g>')
 
+    def panel(self, x, y, w, h, title):
+        self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#05070f" fill-opacity=".45" stroke="#e6ecfa" stroke-opacity=".3"/>')
+        self.add(f'<text x="{x + 24}" y="{y + 36}" font-size="17" letter-spacing="2.5" fill="#e6ecfa" fill-opacity=".8">{title}</text>')
+
     def lens(self, cx, cy, r, from_xy):
         """A round close-up window, joined by a thin line to the small thing it enlarges. Returns its clip id."""
         clip = self.uid('l')
@@ -342,12 +348,10 @@ class Canvas:
                  f'paint-order="stroke" stroke="#05070f" stroke-width="5" stroke-opacity=".7">{escape(text)}</text>')
 
     def svg(self, title, desc):
-        badge = (f'<g><rect x="24" y="{self.h - 56}" width="252" height="34" rx="17" fill="#05070f" fill-opacity=".72" stroke="#e6ecfa" stroke-opacity=".35"/>'
-                 f'<text x="150" y="{self.h - 33}" text-anchor="middle" font-size="17" letter-spacing="2.5" fill="#e6ecfa">ARTIST’S IMPRESSION</text></g>')
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {self.h}" width="{W}" height="{self.h}" role="img" '
                 f'font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">'
                 f'<title>{escape(title)}</title><desc>{escape(desc)}</desc><defs>{"".join(self.defs)}</defs>'
-                f'{"".join(self.body)}{badge}</svg>\n')
+                f'{"".join(self.body)}</svg>\n')
 
 
 def star_px(radius, lo=95.0, hi=205.0, base=150.0):
@@ -373,42 +377,56 @@ def colour_note(stars):
 # ---------- scenes ----------
 def scene_planet(cv, c, star, p):
     lead = c['verdict'] != 'survives'
-    rs = star_px(star['radius'])
-    sx, sy = 250.0, 268.0
-    cv.star(sx, sy, rs, star['teff'])
     cls, warm = size_class(p.get('radius')), warmth(p.get('teq'))
     ratio = p['radius'] * REARTH_RSUN / star['radius'] if 'radius' in p else None
+    imagined = 'imagined' + (', if it is there' if lead else '')
+
+    # two framed panels, one comparison each; a third panel below holds the orbits
+    for x, title in ((40, 'AGAINST ITS STAR'), (610, 'AGAINST EARTH')):
+        cv.panel(x, 28, 550, 470, title)
+    rs = min(150.0, star_px(star['radius']))
+    sx, sy = 315.0, 250.0
+    cv.star(sx, sy, rs, star['teff'])
     dot = max(1.6, rs * ratio) if ratio else 4.0
     dx, dy = sx + rs * .42, sy + rs * .18
     cv.add(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{dot:.1f}" fill="#06070c"/>')
     if dot < 12:
         cv.marker(dx, dy, dot + 9)
-    lx, ly, lr = 880, 262, 190
-    clip = cv.lens(lx, ly, lr, (dx + (dot + 9 if dot < 12 else dot), dy))
-    cv.add(f'<g clip-path="url(#{clip})">')
-    cv.star(lx - lr * 2.05, ly + 30, lr * 1.5, star['teff'])       # the star's edge, off to the left of the close-up
-    cv.planet(lx + 22, ly + 6, 112, (cls, warm), light=(-1, .1), ghost=lead, glow=star_rgb(star['teff']))
-    cv.add('</g>')
-    cv.lens_rim(lx, ly, lr)
-    cv.label(lx, ly + lr + 38, 'Close-up: imagined' + (', if it is there' if lead else ''), 'middle')
     if ratio:
-        cv.label(dx, sy + rs + 52 if sy + rs + 52 < 490 else 486, 'Dark dot: its size against the star, to scale', 'middle', 21)
+        cv.label(sx, 468, 'Dark dot: its size against the star, to scale', 'middle', 21)
+    r_p = min(125.0, 80.0 * p['radius']) if p.get('radius') else 120.0
+    re_ = r_p / p['radius'] if p.get('radius') else 0.0
+    earth = re_ >= 3
+    gap = 50.0
+    left = 885.0 - (2 * r_p + (gap + 2 * re_ if earth else 0)) / 2
+    cv.planet(left + r_p, 240.0, r_p, (cls, warm), light=(-1, -.3), glow=star_rgb(star['teff']))
+    if earth:       # Earth beside it, same scale and same style, standing on the same line
+        cv.planet(left + 2 * r_p + gap + re_, 240.0 + r_p - re_, re_, ('earth', 'temperate'), light=(-1, -.3))
+    cv.label(885, 440, c['name'] + (' beside Earth, to scale' if earth else ''), 'middle', 21)
+    cv.label(885, 468, 'Its look is ' + imagined, 'middle', 19)
     name = c['name']
     strip = None
-    if p.get('a_over_r'):       # a strip along the bottom: star and candidate at their true separation
-        x0, x1, y = 330.0, 1150.0, cv.h - 40.0
-        r_s = min(22.0, (x1 - x0) / (p['a_over_r'] + 2))
-        sep = p['a_over_r'] * r_s
+    if p.get('a_over_r'):       # two rows to one scale, full width: this system above, the inner Solar System below
+        cv.panel(40, 514, 1120, 178, 'ORBITS, TO THE SAME SCALE')
+        x0, x1 = 230.0, 1120.0
+        ya, yb = 606.0, 652.0
+        extent = max(p['a_au'] * 1.12, 0.45)                 # always wide enough to show Mercury
+        scale = (x1 - x0 - 16) / extent                       # pixels per Earth-Sun distance
         widths = p['a_over_r'] / 2
-        cv.add(f'<line x1="{x0 + r_s:.1f}" y1="{y}" x2="{x0 + r_s + sep:.1f}" y2="{y}" stroke="#e6ecfa" stroke-opacity=".45" stroke-width="1.3"/>')
-        cv.star(x0 + r_s, y, r_s, star['teff'], dim=.6)
-        cv.add(f'<circle cx="{x0 + r_s + sep:.1f}" cy="{y}" r="{max(2.2, r_s * (ratio or .05)):.1f}" fill="#c9d4ea"/>')
         strip = f'{round_sig(widths) if widths >= 10 else round(widths, 1):g} star-widths'
-        txt = f'Distance from its star, to scale: {strip}'
-        if x0 + r_s + sep + 30 + 12.5 * len(txt) < W - 20:
-            cv.label(x0 + r_s + sep + 30, y + 8, txt, 'start', 21)
-        else:
-            cv.label((x0 + x0 + r_s + sep) / 2 + 20, y - 24, txt, 'middle', 21)
+        px = x0 + p['a_au'] * scale
+        cv.add(f'<line x1="{px:.1f}" y1="{ya}" x2="{px:.1f}" y2="{yb}" stroke="#e6ecfa" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 5"/>')
+        for y, lab in ((ya, 'This system'), (yb, 'Solar System')):
+            cv.add(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="#e6ecfa" stroke-opacity=".3" stroke-width="1.2"/>')
+            cv.label(x0 - 28, y + 7, lab, 'end', 20)
+        cv.star(x0, ya, max(3.0, star['radius'] * RSUN_AU * scale), star['teff'], dim=.6)
+        cv.add(f'<circle cx="{px:.1f}" cy="{ya}" r="5" fill="#e6ecfa"/>')
+        cv.label(px, ya - 14, name, 'middle' if px < x1 - 90 else 'end', 17)
+        cv.star(x0, yb, max(3.0, RSUN_AU * scale), 5772.0, dim=.6)
+        for pname, a_p, col in SOLAR_PLANETS:
+            if a_p <= extent:
+                cv.add(f'<circle cx="{x0 + a_p * scale:.1f}" cy="{yb}" r="4.5" fill="{col}"/>')
+                cv.label(x0 + a_p * scale, yb + 27, pname, 'middle', 17)
     real = []
     note = colour_note([star])
     if note:
@@ -424,16 +442,16 @@ def scene_planet(cv, c, star, p):
                    + (' (a rough estimate)' if p['teq_how'] == 'estimate' else '') + '.')
     if strip:
         au = p['a_au']
-        cap.append(f'The strip along the bottom shows how far it would orbit from its star, to scale: about {strip}, '
+        cap.append(f'The bottom panel puts its orbit and the inner Solar System on one scale: it would sit about {strip} from its star, '
                    f'or {round_sig(au * 149.6) if au * 149.6 >= 10 else round(au * 149.6, 1):g} million km '
                    f'({au:.2g} of the Earth-Sun distance; Mercury sits at 0.39)'
                    + (', a rough estimate from a single dip.' if c['kind'] == 'single-transit' else ', worked out from the orbit\'s length and the star\'s mass.'))
-    cap.append('The close-up, its clouds and colours are imagined: nobody has seen it as more than a dip in the star\'s light.')
+    cap.append('Its clouds and colours are imagined: nobody has seen it as more than a dip in the star\'s light.')
     if c['kind'] == 'single-transit':
         cap.append('Only one dip has been seen, so its orbit is a rough estimate.')
     if c['verdict'] == 'lead':
         cap.append('This is still a lead: the dimming may come from another star, and then there is nothing like this here.')
-    alt = f'Artist\'s impression: a {describe_star(star)[0]} star with a small dark dot crossing it, and an imagined close-up of {SIZE_WORDS[cls]}.'
+    alt = f'Artist\'s impression: a {describe_star(star)[0]} star with a small dark dot crossing it, an imagined view of {SIZE_WORDS[cls]} beside Earth, and its orbit beside the inner Solar System.'
     return ' '.join(cap), alt
 
 
@@ -596,7 +614,7 @@ def render(c, case_dir=None):
     host = star_from_case(c, case_dir)
     given = [fill_star({k: float(v) if k != 'unseen' else v for k, v in s.items()},
                        {k: 'measured' for k in s if k in ('teff', 'radius', 'mass')}) for s in art.get('stars', [])]
-    cv = Canvas(tic, 620 if scene == 'planet' else H)
+    cv = Canvas(tic, 706 if scene == 'planet' else H)
     stars = given or [host]
     cv.sky(star_rgb(stars[0]['teff']))
     m = fact(c, r'period|eclips|inner pair', r'([\d.]+)(?: ± [\d.]+)? days')
