@@ -555,3 +555,15 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between flashes 143, second-eclipse check 71, other 4"}
   completeness: "24 fake heartbeats planted: 13 found, 0 passed the standard checks; with a heartbeat-specific check set 8 passed but all scored below that set's own noise cutoff. Every real signal above the cutoff is recorded as not measured"
   source: searches/heartbeat-stars-2026-11-27/data/injections.jsonl
+- id: hot-subdwarfs-s2b
+  name: Eclipses and transits around hot subdwarf stars (faintest slice, G 15.5 and fainter)
+  date: 2026-11-27
+  kind: planets
+  sample: 1,315 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 15.5-20 and TESS 2-minute data; finishes the 2-minute part of the known list
+  result: "Nothing new. The 5 stars above this slice's own noise level (2 above the strict level) are all catalogued eclipsing binaries or variables (for example the planetary-nebula nucleus Abell 63 = UU Sge)"
+  funnel:
+    - {label: Stars searched, n: 1315}
+    - {label: Signals above the strict noise level after the cheap gates, n: 2, note: "5 stars above this slice's own upside-down noise level"}
+    - {label: Not already known, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 110 were found and 6 passed every check at the strict level (27 at this slice's own level); none of 3 Earth radii or smaller passed. No new one-off dips."
+  source: searches/hot-subdwarfs-s2b-2026-11-27/numbers.md
