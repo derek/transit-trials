@@ -1,6 +1,6 @@
 {
  "tic": 38699429,
- "exported_utc": "2026-11-26T18:59Z",
+ "exported_utc": "2026-11-27T17:19Z",
  "source": "shared verdicts table (docs/verdicts.md), exported by site/tools/export_verdicts.py",
  "rows": [
   {
@@ -885,7 +885,7 @@
    "threshold_version": "periodic_gates_v4;deep_tests_v2",
    "run_id": "2026-11-26_toolkit-validation-2026-11-26_840453",
    "date": "2026-11-26",
-   "superseded": "",
+   "superseded": "Toolkit TRICERATOPS runs before 2026-11-27 silently skipped the six background-star scenarios (Gaia shim bug in tools/transit/vetters.py); re-run needed",
    "meaning": "TRICERATOPS false-positive probability."
   },
   {
@@ -930,6 +930,21 @@
    "threshold_version": "run1-sde9",
    "run_id": "backfill_planets-run1",
    "date": "2026-11-26",
+   "superseded": "Replaced 2026-11-27 by a 20-run score on the latest fit (FPP 0.0144, NFPP 0.0053): this value used an older ephemeris, a 2.36% depth, the 2-minute exposure default, two runs and hand-removed scenarios",
+   "meaning": "TRICERATOPS false-positive probability."
+  },
+  {
+   "signal_id": "P=11.71816d",
+   "data_kind": "real",
+   "test": "fpp.triceratops",
+   "value": 0.01436,
+   "threshold": "FPP < 0.015 and NFPP < 0.001 validate (failing does not rule out)",
+   "outcome": "info",
+   "reason": "mean of 20 runs: FPP 0.0144 (range 0.0105 to 0.0173), NFPP 0.0053 (range 0.0041 to 0.0071); not validated (NFPP above 0.001); not a rejection. Raw: cases/TIC38699429/paper/data/triceratops_20runs_2026-11-27.json",
+   "sample": "review-fixes-triceratops-20runs",
+   "threshold_version": "periodic_gates_v6;deep_tests_v5",
+   "run_id": "2026-11-27_review-fixes-triceratops-20runs_1d9bb8",
+   "date": "2026-11-27",
    "superseded": "",
    "meaning": "TRICERATOPS false-positive probability."
   }

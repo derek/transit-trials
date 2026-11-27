@@ -439,14 +439,40 @@ def test_adjusted_scores_need_nearby_scenarios_removed_to_zero_nfpp(tmp_path):
     assert c['tri']['head']['nfpp_text'] == '0.05%'     # NFPP not recomputed: the raw value is kept
 
 
+def test_many_runs_headline_is_the_mean_and_replaced_runs_stay_out(tmp_path):
+    d = tmp_path / 'TIC1'
+    (d / 'data').mkdir(parents=True)
+    (d / 'data' / 'many.json').write_text(json.dumps({'runs': [[0.010, 0.004], [0.012, 0.005], [0.014, 0.006], [0.016, 0.005], [0.018, 0.005]]}))
+    (d / 'data' / 'triceratops_run1.txt').write_text('FPP 0.17 NFPP 0.10\n')
+    (d / 'data' / 'fpp_adjusted.json').write_text(json.dumps({'fpp_adjusted': [0.075], 'removed_scenarios': ['NTP', 'NEB', 'NEBx2P']}))
+    spec = {'runs': ['data/many.json'], 'adjusted': False, 'superseded': ['data/triceratops_run*.txt'], 'superseded_note': 'old inputs'}
+    c = {'id': 'TIC 1', 'tests': [], 'triceratops': spec}
+    tri = site_build.load_triceratops(c, str(d), TRI)
+    assert tri['n_runs'] == 5 and len(tri['sets']) == 1          # the hand-adjusted file is not layered on top
+    assert tri['head']['fpp_text'] == '1.4%' and tri['head']['fpp_range'] == '1.0% to 1.8%'
+    assert tri['head']['zone'] == 'undecided'                    # mean FPP under 1.5% but NFPP 0.5%: not validated
+    assert [h['fpp'] for h in tri['history']] == [0.17] and '17%' not in str(tri['strip'])
+    with pytest.raises(site_build.SchemaError):                  # go-red: replaced runs need a stated reason
+        site_build.load_triceratops({'id': 'TIC 1', 'tests': [], 'triceratops': dict(spec, superseded_note='')}, str(d), TRI)
+    with pytest.raises(site_build.SchemaError):                  # go-red: a pattern that matches nothing
+        site_build.load_triceratops({'id': 'TIC 1', 'tests': [], 'triceratops': dict(spec, superseded=['data/nope*.txt'])}, str(d), TRI)
+
+
 def test_case_pages_show_triceratops_scores(built):
     html = read('cases', 'tic-38699429', 'index.html')
     panel = html[html.index('id="fpp"'):html.index('</section>', html.index('id="fpp"'))]
-    assert 'FPP' in panel and 'NFPP' in panel and '7.5%' in panel and '17% to 19%' in panel
-    assert '“Likely planet” zone' in panel and 'Giacalone' in panel
-    assert 'records this test as “fail”' in panel      # the log's "fail" is explained next to the scores
+    assert 'FPP' in panel and 'NFPP' in panel and 'Giacalone' in panel
+    # the headline is the 20-run mean with its range; the runs it replaced are listed as history, not plotted
+    stats = panel[panel.index('class="tristats"'):panel.index('The usual lines')]
+    assert '1.4%' in stats and 'Mean of 20 runs' in stats and '0.53%' in stats
+    assert '17%' not in stats and '7.5%' not in stats
+    assert 'Earlier runs, now replaced' in panel and '17% to 19%' in panel and 'Earlier run, replaced' in panel
+    assert panel.count('class="dot raw" cx') == 40      # 20 runs x (FPP, NFPP); no dot for a replaced run
+    assert 'Not in either planet zone' in panel         # NFPP above 0.1%: not validated, not "likely planet"
+    other = read('cases', 'tic-384482338', 'index.html')
+    assert 'records this test as “fail”' in other      # the log's "fail" is explained next to the scores
     cards = read('cases', 'index.html')
-    assert re.search(r'FPP</abbr> 7.5%', cards)
+    assert re.search(r'FPP</abbr> 1.4%', cards)
     for f in CASE_FILES:                                 # every fpp result shows its numbers
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
