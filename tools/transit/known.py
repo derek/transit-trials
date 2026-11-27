@@ -184,6 +184,7 @@ def for_star(tic):
 MAST_INVOKE = 'https://mast.stsci.edu/api/v0/invoke'
 MAST_FILE = 'https://mast.stsci.edu/api/v0.1/Download/file'
 FFI_TCE_MAX_AGE_DAYS = 30          # new multi-sector searches appear a few times a year
+FFI_TCE_CHUNK = 5                  # stars per MAST query: 3 took 4-30 s, 22 at once came back 'Request failed'
 
 
 def _mast_invoke(service, params):
@@ -251,7 +252,7 @@ def ffi_tces(tics):
         except Exception:
             return False
         return 'products' in row and time.time() - ts < FFI_TCE_MAX_AGE_DAYS * 86400
-    got = _data.lc._json_cached_many([int(t) for t in tics], 'tess_spoc_ffi_dv', _ffi_chunk, chunk=200, valid=fresh)
+    got = _data.lc._json_cached_many([int(t) for t in tics], 'tess_spoc_ffi_dv', _ffi_chunk, chunk=FFI_TCE_CHUNK, valid=fresh)
     return {int(k): v for k, v in got.items()}
 
 
