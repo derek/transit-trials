@@ -16,7 +16,7 @@ Set `T3_WORK` to a scratch folder. Bulk inputs are re-made, not stored.
 | 4 | `search.py` | coarse search for the outer orbit from times and depths, 160 random starts |
 | 5 | `fit3.py` | least-squares fit of the full model (`data/best_fit.json`); `fit3.py ... l3=0.10!` gives the fixed-third-light fits |
 | 6 | `multistart.py` | 11 restarts of the full fit from random outer orbits (`data/multistart.json`) |
-| 7 | `mcmc.py a 520`, `summary.py a` | sampling (`data/posterior_samples_thinned.csv`, `data/posterior_summary.json`) |
+| 7 | `mcmc.py a 520`, then `mcmc.py b <seconds> resume` on a copy of chain a; `summary.py b` | sampling (`data/posterior_samples_thinned.csv`, `data/posterior_summary.json`) |
 | 8 | `holdout.py` | predict-the-future test and no-third-star fits (`data/holdout.json`) |
 | 9 | `gaia_check.py` | Gaia and GALAH back-cast (in `posterior_summary.json`) |
 | 10 | `sens.py` | limb darkening and prior sensitivity (`data/sens_*.json`) |
@@ -28,7 +28,7 @@ Set `T3_WORK` to a scratch folder. Bulk inputs are re-made, not stored.
 - Errors per window from the scatter outside eclipse, then scaled by 1.04 so the best fit has reduced chi-square 1.
 - Point masses and Newtonian gravity only. Relativity and tides are far too slow to matter over 8 years.
 - The Gaia comparison assumes the cool pair is 0.4 mag fainter in Gaia's band than in TESS's, relative to the bright star, and uses plain polynomial fits over Gaia's date range, not Gaia's real scan pattern.
-- The sampling run is short (about 15 autocorrelation times after burn-in). A longer run is scheduled for the evening of 26 Nov 2026.
+- Sampling: 14,680 steps, 40 walkers, first half discarded (about 39 autocorrelation times left; split R-hat 1.01). `mcmc.py` now empties the sampler every 10 steps; before that fix a long run ran out of memory after about 6,800 steps (the saved chain was intact and the run was resumed).
 
 ## Not measured
 SuperWASP (6 points), ASAS-SN (empty file from the server), ZTF (no coverage), Gaia epoch photometry (none in DR3). See `external_inputs` in `data/headline.json`.

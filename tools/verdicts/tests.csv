@@ -97,3 +97,4 @@ pixel.aperture_growth,pixel,"Aperture-size test (own photometry on TESScut image
 pixel.neighbour_aperture,pixel,"Missing light (e-/s) in a 1.5 px circle centred on a named neighbour, compared with what that circle would hold if the neighbour were the source (about 3/4 of the whole dip). Value = measured e-/s.",
 archival.ground_survey,archival,"Other telescopes' archived photometry (ZTF, DECam/NSC, ASAS-SN) folded on the schedule: is the dip or eclipse on this star? Unmeasured if no exposure falls inside a dip or the archive is unreachable.",
 imaging.high_res,imaging,"A high-resolution (speckle or adaptive-optics) image on record at ExoFOP: companion seen or not, and the contrast reached. Info only.",
+gaia.variability,gaia,"Gaia DR3 says the star varies on its own (phot_variable_flag = VARIABLE); value = score of the best class in vari_classifier_result (e.g. ECL, RS, SOLAR_LIKE, DSCT). Info only (calibration/gaia_flags_v1.yaml).",
