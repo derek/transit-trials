@@ -56,6 +56,7 @@ git pull --rebase origin main   # several threads commit here
 
 ## Where things go
 - One find = `cases/<TIC id>/` (REPORT.md in plain language, plus scripts, data, figures or a link to the search folder).
+- A find worth following gets a **code name** (`code_name:` in `case.yaml`): one short, descriptive word that hints at what it is (Ember: a sub-Neptune round a red dwarf; Trinity: a triple star). It is shown next to the catalogue id, never instead of it, and the URL stays the catalogue id. Names must be unique (the build checks) and must not sound like a confirmed planet name.
 - The project's display name is **Transit Trials**; the repository, folder names and web address stay `transit-trial`.
 - Every case folder also gets a `case.yaml`: it is what puts the case on the website ([site/README.md](site/README.md)). The site build rejects a case with no failed test shown for a ruled-out verdict, a fact without a source, or a "b" name. A case found by someone else (a NASA TOI, a published claim) sets `origin` and lists its `sources`; a case sent outside the project sets `publication`, which needs Derek's go-ahead date.
 - One search that produced several cases = `searches/<name>-<date>/`. Every search folder also gets an entry in `site/content/runs.yaml` (or is added to an existing run's `folders` list): the site build fails without it. Start its funnel with "Stars searched" so it counts in the homepage's stars-per-day figure.

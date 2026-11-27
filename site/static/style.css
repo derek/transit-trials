@@ -168,6 +168,8 @@ ul.plain li { margin-bottom: .5em; }
 /* case page */
 .crumbs { font-size: .9rem; color: var(--muted); }
 .aka { color: var(--muted); margin-top: -.4em; }
+.catid { font-family: var(--sans); font-size: .55em; font-weight: 500; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
+h3 .catid, h2 .catid { font-size: .72em; }
 .statusline { display: inline-block; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); border-left: 4px solid var(--good); }
 .statusline.v-lead { border-left-color: var(--warn); } .statusline.v-convicted { border-left-color: var(--bad); }
 .caseintro { margin-top: 28px; }

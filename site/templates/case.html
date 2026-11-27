@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure %}
-{% block title %}{% set c = case %}{{ c.name }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
+{% block title %}{% set c = case %}{% if c.code_name is defined %}{{ c.code_name }} ({{ c.name }}){% else %}{{ c.name }}{% endif %}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
 {% set c = case %}
 <section class="wrap pagehead casehead">
   <p class="crumbs"><a href="{{ root }}cases/">Cases</a> / {{ c.id }}</p>
   <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
-  <h1>{{ c.name }}</h1>
+  <h1>{% if c.code_name is defined %}<span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span>{% else %}{{ c.name }}{% endif %}</h1>
   {% if c.aka is defined %}<p class="aka">Also known as {{ c.aka }}</p>{% endif %}
   <p class="lede">{{ c.headline }}</p>
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>

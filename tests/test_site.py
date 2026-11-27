@@ -311,10 +311,13 @@ def breakers():
     def star_without_rows(c):
         c['star'] = {'intro': 'x', 'rows': []}
 
+    def bad_code_name(c):
+        c['code_name'] = 'ember 2'
+
     def star_row_bad_kind(c):
         c['star'] = {'rows': [{'label': 'Age', 'value': 'old', 'source': 'x.json', 'kind': 'vibes'}]}
 
-    return [star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+    return [bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             bad_publication, submitted_without_go_ahead, published_without_link,
@@ -735,3 +738,25 @@ def test_orbit_distance_strip_matches_keplers_law():
     assert site_art.fill_star({})['how']['teff'] == 'guess'
     two = {'facts': [{'label': 'Star', 'value': 'F-type, 6,100-6,500 K', 'source': 'x'}]}
     assert site_art.star_from_case(two, None)['teff'] == 6300      # a range is drawn at its middle
+
+
+def test_code_names_show_next_to_the_catalogue_id(built):
+    page = read('cases', 'tic-38699429', 'index.html')
+    assert '<span class="codename">Ember</span> <span class="catid">TIC 38699429.01</span>' in page
+    assert '<title>Ember (TIC 38699429.01)' in page
+    for listing in (('cases', 'index.html'), ('highlights', 'index.html')):
+        assert '<span class="codename">Goliath</span>' in read(*listing)
+    assert '<span class="codename">Scorch</span> <span class="catid">TOI-7900.01</span>' in read('cases', 'index.html')
+
+
+def test_duplicate_code_name_is_rejected(monkeypatch):
+    real = site_build.load_yaml
+
+    def twin(path):
+        c = real(path)
+        if path.endswith(os.path.join('TIC93622019', 'case.yaml')):
+            c['code_name'] = 'Ember'
+        return c
+    monkeypatch.setattr(site_build, 'load_yaml', twin)
+    with pytest.raises(site_build.SchemaError, match='already used'):
+        site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
