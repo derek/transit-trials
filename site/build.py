@@ -35,13 +35,14 @@ from markupsafe import Markup
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import art as artlib  # noqa: E402
 import charts as chartlib  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
 KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
 VERDICTS = ('survives', 'lead', 'convicted')
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
-ORIGINS = ('own', 'toi', 'external')            # who first reported the signal
+ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'submitted', 'published')
 FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
 
@@ -151,6 +152,13 @@ def repo_href(site, case_dir, href):
 
 def load_cases(site, tests):
     cases = []
+    art_extra = load_yaml(os.path.join(HERE, 'content', 'art.yaml')) or {}
+    ids = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))}
+    for k, v in art_extra.items():
+        if k.replace(' ', '') not in ids:
+            raise SchemaError(f'site/content/art.yaml: "{k}" is not a case')
+        if not os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), str((v or {}).get('source', '')))):
+            raise SchemaError(f'site/content/art.yaml: "{k}" needs a source that is a file in its case folder')
     for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
         c = load_yaml(path)
         validate_case(c, path, tests)
@@ -196,6 +204,12 @@ def load_cases(site, tests):
             data = json.load(open(vj, encoding='utf-8'))
             c['verdict_rows'] = data['rows']
             c['verdicts_exported'] = data.get('exported_utc')
+        try:    # the artist's impression is drawn from the case's own numbers (site/art.py)
+            if 'art' not in c and c['id'] in art_extra:
+                c['art'] = art_extra[c['id']]
+            c['art_img'] = artlib.render(c, d)
+        except artlib.ArtError as e:
+            raise SchemaError(str(e))
         c['tri'] = load_triceratops(c, d, site['triceratops'])
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
                                 and not r.get('superseded') for r in c['verdict_rows'])
@@ -241,6 +255,8 @@ def _tri_read_run(path):
             else:
                 out.append({'fpp': ch['value'], 'nfpp': (ch.get('extra') or {}).get('NFPP')})
         return out
+    if isinstance(data, dict) and isinstance(data.get('runs'), list) and data['runs']:   # one file, many runs: [[FPP, NFPP], ...]
+        return [{'fpp': r[0], 'nfpp': r[1]} for r in data['runs']]
     if isinstance(data, dict) and 'FPP' in data:
         return [{'fpp': data['FPP'], 'nfpp': data.get('NFPP')}]
     return []
@@ -345,8 +361,8 @@ def load_triceratops(c, case_dir, cfg):
         sets.append({'label': 'As computed', 'adjusted': False, 'vals': raw,
                      'zone': tri_zone(max(raw['fpp']), max(raw['nfpp']), cfg), 'nfpp_note': None})
     adj_path = spec.get('adjusted', TRI_DEFAULT_ADJUSTED)
-    adj_files = _tri_glob(case_dir, adj_path)
-    if explicit and 'adjusted' in spec and not adj_files:
+    adj_files = _tri_glob(case_dir, adj_path) if adj_path else []      # adjusted: false = no hand-adjusted set
+    if explicit and spec.get('adjusted') and not adj_files:
         raise SchemaError(f'{c["id"]}: triceratops.adjusted "{adj_path}" not found')
     if adj_files and runs:
         a = json.load(open(adj_files[0], encoding='utf-8'))
@@ -368,12 +384,33 @@ def load_triceratops(c, case_dir, cfg):
     for s in sets:
         s['fpp_text'] = pct_range(s['vals']['fpp'])
         s['nfpp_text'] = pct_range(s['vals']['nfpp'])
+        if len(s['vals']['fpp']) >= 5:          # many runs: the mean is the headline, the range sits under it
+            s['fpp_range'], s['nfpp_range'] = s['fpp_text'], s['nfpp_text']
+            s['fpp_text'] = pct(sum(s['vals']['fpp']) / len(s['vals']['fpp']))
+            s['nfpp_text'] = pct(sum(s['vals']['nfpp']) / len(s['vals']['nfpp']))
+            s['zone'] = tri_zone(sum(s['vals']['fpp']) / len(s['vals']['fpp']),      # the mean is what is judged
+                                 sum(s['vals']['nfpp']) / len(s['vals']['nfpp']), cfg)
     if len(sets) == 2 and (sets[1]['fpp_text'], sets[1]['nfpp_text']) == (sets[0]['fpp_text'], sets[0]['nfpp_text']):
         sets.pop()      # removing those scenarios changed nothing visible; show the computed numbers once
     for s in sets:
         s['zone_info'] = cfg['zones'][s['zone']]
     head = sets[-1] if sets else {'zone': 'unmeasured', 'zone_info': cfg['zones']['unmeasured']}
-    return {'sets': sets, 'head': head, 'n_runs': len(runs), 'unmeasured': unmeasured,
+    history = []                                # earlier runs that a later run replaced: listed, never the headline
+    for pat in spec.get('superseded', []):
+        hits = _tri_glob(case_dir, pat)
+        if not hits:
+            raise SchemaError(f'{c["id"]}: triceratops.superseded "{pat}" matches no file')
+        for f in hits:
+            rel = os.path.relpath(f, ROOT).replace(os.sep, '/')
+            for r in _tri_read_run(f):
+                if r and _finite(r['fpp']) and _finite(r['nfpp']):
+                    history.append({'fpp': r['fpp'], 'nfpp': r['nfpp'], 'source': rel})
+    if history and not spec.get('superseded_note'):
+        raise SchemaError(f'{c["id"]}: triceratops.superseded needs superseded_note (why the earlier runs were replaced)')
+    return {'history': history, 'history_note': spec.get('superseded_note'),
+            'history_fpp': pct_range([h['fpp'] for h in history]) if history else None,
+            'history_nfpp': pct_range([h['nfpp'] for h in history]) if history else None,
+            'sets': sets, 'head': head, 'n_runs': len(runs), 'unmeasured': unmeasured,
             'sources': srcs, 'note': spec.get('note'),
             'strip': tri_strip(sets, cfg, 'tri-' + c['id'].replace(' ', '').lower()) if sets else None}
 
@@ -450,6 +487,8 @@ def copy_case_assets(cases):
             name = f'figure-{i + 1}{ext}'
             shutil.copy(os.path.join(ROOT, 'cases', c['folder'], f['src']), os.path.join(dst, name))
             f['file'] = name
+        with open(os.path.join(dst, 'art.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(c['art_img']['svg'])
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
@@ -690,6 +729,82 @@ def check_search_folders(runs, searches_dir=None):
                           'add a run whose source points into the folder, or add the folder to an existing run\'s "folders" list')
 
 
+# Runs whose first step is a light-curve search of a fresh set of stars. Re-checks of known
+# objects (TOI re-vets, claims, catalogue cross-checks) and upside-down calibration runs are left out.
+PACE_LABEL = re.compile(r'(Stars|Eclipsing binaries) (searched|timed)')
+
+
+def search_pace(runs):
+    """Stars searched per day, from site/content/runs.yaml: stars in light-curve searches,
+    divided by the calendar days from the first search to the latest one (both counted)."""
+    rows = [r for r in runs if PACE_LABEL.fullmatch(r['funnel'][0]['label'])]
+    if not rows:
+        return None
+    dates = [datetime.date.fromisoformat(str(r['date'])) for r in rows]
+    days = (max(dates) - min(dates)).days + 1
+    stars = sum(r['funnel'][0]['n'] for r in rows)
+    per_day = stars / days
+    rounded = int(round(per_day, -2)) if per_day >= 1000 else int(round(per_day))
+    return {'per_day': rounded, 'stars': stars, 'days': days, 'searches': len(rows),
+            'first': min(dates), 'last': max(dates)}
+
+
+SOURCE_FIELDS = ('id', 'group', 'name', 'who', 'what', 'used_for', 'role', 'tests', 'limits', 'access', 'code', 'hosts', 'link')
+NOT_A_SOURCE = {'www.ivoa.net'}   # XML namespace addresses, never fetched
+
+
+def toolkit_hosts(root=None):
+    """Every web host named in the shared toolkit's code (tools/**/*.py): what the pipeline can download from."""
+    root = root or ROOT
+    hosts = {}
+    for path in sorted(glob.glob(os.path.join(root, 'tools', '**', '*.py'), recursive=True)):
+        with open(path, encoding='utf-8') as fh:
+            for h in re.findall(r'https?://([A-Za-z0-9.-]+)', fh.read()):
+                if h not in NOT_A_SOURCE:
+                    hosts.setdefault(h, os.path.relpath(path, root))
+    return hosts
+
+
+def load_sources(tests, root=None):
+    """site/content/sources.yaml, checked against the tests and the code. Fail closed on anything missing."""
+    root = root or ROOT
+    data = load_yaml(os.path.join(HERE, 'content', 'sources.yaml'))
+    roles, groups = data['roles'], data['groups']
+    group_ids = [g['id'] for g in groups]
+    seen = set()
+    for s in data['sources']:
+        sid = s.get('id', '?')
+        for f in SOURCE_FIELDS:
+            if f not in s:
+                raise SchemaError(f'site/content/sources.yaml: source "{sid}" is missing "{f}"')
+        if sid in seen:
+            raise SchemaError(f'site/content/sources.yaml: source id "{sid}" is used twice')
+        seen.add(sid)
+        if s['role'] not in roles:
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" has unknown role "{s["role"]}" (one of {sorted(roles)})')
+        if s['group'] not in group_ids:
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" has unknown group "{s["group"]}"')
+        for k in s['tests']:
+            if k not in tests:
+                raise SchemaError(f'site/content/sources.yaml: source "{sid}" names unknown test "{k}" (see site/content/tests.yaml)')
+        if s['code'] and not os.path.exists(os.path.join(root, s['code'])):
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" points at "{s["code"]}", which is not in the repository')
+        if not (s['link'] or {}).get('url', '').startswith('https://'):
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" needs a link with an https url')
+    claimed = {h for s in data['sources'] for h in s['hosts']}
+    missing = {h: f for h, f in toolkit_hosts(root).items() if h not in claimed}
+    if missing:
+        raise SchemaError('the toolkit downloads from ' + ', '.join(f'{h} ({f})' for h, f in sorted(missing.items()))
+                          + ', which no entry in site/content/sources.yaml claims: add the source (or its host) to the page')
+    for k, t in tests.items():
+        t['sources'] = [s for s in data['sources'] if k in s['tests']]
+        if not t['sources']:
+            raise SchemaError(f'site/content/tests.yaml: test "{k}" uses no data source in site/content/sources.yaml: say where its data comes from')
+    for g in groups:
+        g['sources'] = [s for s in data['sources'] if s['group'] == g['id']]
+    return data
+
+
 def build():
     site = load_yaml(os.path.join(HERE, 'content', 'site.yaml'))
     tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
@@ -704,6 +819,7 @@ def build():
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     check_tri_thresholds(site['triceratops'])
     cases = load_cases(site, tests)
+    sources = load_sources(tests)
 
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -745,6 +861,7 @@ def build():
 
     stats = {
         'stars': sum(r['funnel'][0]['n'] for r in runs),
+        'pace': search_pace(runs),
         'runs': len(runs),
         'cases': len(cases),
         'survive': sum(1 for c in cases if c['verdict'] == 'survives'),
@@ -771,15 +888,17 @@ def build():
     for r in runs:
         if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
             raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens: it is the address of its page')
+    highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))
     pages = [
-        ('index.html', 'index.html', {}),
+        ('index.html', 'index.html', {'highlights': highlights}),
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
-        ('highlights/index.html', 'highlights.html', {'highlights': sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))}),
+        ('highlights/index.html', 'highlights.html', {'highlights': highlights}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
+        ('sources/index.html', 'sources.html', {'src': sources}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
         ('glossary/index.html', 'glossary.html', {}),
         ('404.html', '404.html', {}),

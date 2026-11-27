@@ -1,4 +1,4 @@
-title: Transit Trial
+title: Transit Trials
 tagline: Hidden planets and unseen stars, found in public data, then tested hard to see if they hold up.
 repo: https://github.com/derek/transit-trial
 base_path: /transit-trial/   # where GitHub Pages serves the site (used only by the 404 page)
@@ -16,6 +16,7 @@ verdicts:
 origins:
   own: {label: Found here, icon: dot, text: "First noticed by one of this project's own searches."}
   toi: {label: NASA candidate, icon: ext, text: "Already on NASA's list of TESS candidates (a TOI). We did not find it; we tested it."}
+  catalogue: {label: From a candidate list, icon: ext, text: "Flagged as a possible candidate in another survey's catalogue (for example Gaia's list of possible transits), not published as a planet candidate. We test it with other data and link to the catalogue."}
   external: {label: Reported by others, icon: ext, text: "Claimed in someone else's paper, preprint or catalogue. We test the claim and link to the source."}
 follow_up:
   amateur: {label: Amateur telescope, text: "Within reach of a well-equipped amateur observer."}

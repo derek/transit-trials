@@ -1,0 +1,20 @@
+# Star numbers for the artist's impressions (site/art.py), for cases whose own files give them only in prose.
+# Keyed by case id. Same shape as the optional `art:` block in case.yaml, which wins if a case has both.
+# Each entry names the file its numbers come from (relative to the case folder).
+TIC 64143368:
+  scene: pair
+  stars: [{teff: 6170}, {teff: 5850}]
+  source: REPORT.md
+TIC 55369219:
+  scene: triple
+  stars: [{teff: 6700}, {teff: 6700}]
+  source: REPORT.md
+TIC 167208380:
+  scene: triple
+  stars: [{teff: 6800}, {teff: 3300}]
+  source: REPORT.md
+  note: "The report gives about 6,800 K for the bright star and calls the companion a small red dwarf; 3,300 K is a typical red-dwarf temperature, not a measurement."
+TIC 300560295:
+  scene: triple
+  stars: [{mass: 0.75}, {mass: 0.55}, {mass: 1.11, teff: 5924}]
+  source: REPORT.md

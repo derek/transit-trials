@@ -73,3 +73,6 @@ A dip's length can rule out a neighbour the pixels can't: a 14-hour dip at a 27-
 
 - `numbers.md`: every number above, recomputed from the raw output named next to it.
 - `data/`: the raw outputs (JSON/CSV) of each test. Scripts: `searches/toi-revet-batch-2026-11-26/scripts/`.
+
+## Update, 27 Nov 2026
+Unchanged. With 23 usable sectors and fake dips on both the target and the 14" star, the two sets of fakes look the same, so these pixels can't tell the two apart at all. The dip's 14-hour length remains the main argument for the giant target. Details: [27 Nov report](../../searches/settle-leads-2026-11-27/REPORT.md).

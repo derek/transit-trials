@@ -148,6 +148,20 @@
   completeness: Targeted checks of specific claims; not a search.
   source: searches/external-zenodo-2026-11-26/REPORT.md
 
+- id: settle-leads
+  name: Settling undecided candidates and two leads
+  date: 2026-11-27
+  kind: planets
+  sample: "Four NASA candidates left undecided by the re-vet (TOI-7900, 7879, 7737, 7673) and our two leads (TOI-7930 on TIC 4206066; the triple-star lead TIC 167304040)"
+  result: "One lead became a measured 16-year third-star orbit (TIC 167304040, using 2000-2009 ASAS data); TOI-7900.01 now survives every desk test; four stay unsettled"
+  funnel:
+    - {label: Objects re-examined, n: 6}
+    - {label: Upgraded to survives, n: 2}
+    - {label: Ruled out, n: 0}
+    - {label: Still not settled, n: 4}
+  completeness: "Not a search: six hand-picked open cases. New evidence came from an older ground-based survey (ASAS), every TESS sector instead of a sample, and a calibrated pixel test. No reachable archive had data during a dip for the faint neighbours."
+  source: searches/settle-leads-2026-11-27/REPORT.md
+
 - id: vetting-tests
   name: Inventing and testing new vetting tests
   date: 2026-11-26
@@ -629,3 +643,27 @@
     - {label: Flagged by at least one check, n: 17, note: "9 planets (most with known timing wobbles or a doubled period), 8 false positives"}
   completeness: "Not a search, so no completeness number. The rules were chosen on this same sample, so the numbers are optimistic."
   source: searches/kepler-check-2026-11-27/REPORT.md
+- id: hot-subdwarfs-tesscut-s3a
+  name: Eclipses and transits around hot-subdwarf candidates with no ready-made light curve (TESScut photometry, slice 3a)
+  date: 2026-11-27
+  kind: planets
+  sample: The next 200 (Gaia G 13.85-14.23) of 637 Gaia hot-subdwarf candidates that have no 2-minute TESS data and no ready-made full-frame light curve; light curves made here from TESS full-frame image cutouts
+  result: "Nothing that could be a planet. The one star above the noise level, TIC 33743252, is an already published eclipsing binary of the HW Vir kind (a hot subdwarf with a small cool companion, orbit 11.7 hours); TESS confirms the published period"
+  funnel:
+    - {label: Stars searched, n: 196}
+    - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
+    - {label: Not ruled out by hand, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 154 were found and 82 passed every check at this slice's own noise level (20 at the strict 2-minute level); 3 Earth radii and larger passed 73 of 108. No one-off dips."
+  source: searches/hot-subdwarfs-tesscut-s3a-2026-11-27/numbers.md
+- id: hot-subdwarfs-tesscut-s3b
+  name: Eclipses and transits around hot-subdwarf candidates with no ready-made light curve (TESScut photometry, slice 3b)
+  date: 2026-11-27
+  kind: planets
+  sample: The last 237 (Gaia G 14.23-14.50) of 637 Gaia hot-subdwarf candidates that have no 2-minute TESS data and no ready-made full-frame light curve; light curves made here from TESS full-frame image cutouts
+  result: "Nothing that could be a planet. The one star above the noise level, TIC 389742049, picks up light from a fainter neighbour 36 arcsec away that is a catalogued Gaia eclipsing binary with the same 0.3289-day period"
+  funnel:
+    - {label: Stars searched, n: 235}
+    - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
+    - {label: Not ruled out by hand, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 165 were found and 104 passed every check at this slice's own noise level (25 at the strict 2-minute level); 3 Earth radii and larger passed 87 of 130. No one-off dips."
+  source: searches/hot-subdwarfs-tesscut-s3b-2026-11-27/numbers.md

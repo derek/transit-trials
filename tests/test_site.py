@@ -226,6 +226,8 @@ def test_origin_and_publication_are_shown(built):
     own = read('cases', 'tic-278139343', 'index.html')
     assert 'Origin: Found here' in own and 'Publication: Not submitted' in own
     assert 'Publication: Paper drafted' in read('cases', 'tic-38699429', 'index.html')
+    gaia = read('cases', 'tic-93622019', 'index.html')
+    assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
     cards = read('cases', 'index.html')
     assert 'data-origin="toi"' in cards and 'data-publication="drafted"' in cards
 
@@ -437,14 +439,40 @@ def test_adjusted_scores_need_nearby_scenarios_removed_to_zero_nfpp(tmp_path):
     assert c['tri']['head']['nfpp_text'] == '0.05%'     # NFPP not recomputed: the raw value is kept
 
 
+def test_many_runs_headline_is_the_mean_and_replaced_runs_stay_out(tmp_path):
+    d = tmp_path / 'TIC1'
+    (d / 'data').mkdir(parents=True)
+    (d / 'data' / 'many.json').write_text(json.dumps({'runs': [[0.010, 0.004], [0.012, 0.005], [0.014, 0.006], [0.016, 0.005], [0.018, 0.005]]}))
+    (d / 'data' / 'triceratops_run1.txt').write_text('FPP 0.17 NFPP 0.10\n')
+    (d / 'data' / 'fpp_adjusted.json').write_text(json.dumps({'fpp_adjusted': [0.075], 'removed_scenarios': ['NTP', 'NEB', 'NEBx2P']}))
+    spec = {'runs': ['data/many.json'], 'adjusted': False, 'superseded': ['data/triceratops_run*.txt'], 'superseded_note': 'old inputs'}
+    c = {'id': 'TIC 1', 'tests': [], 'triceratops': spec}
+    tri = site_build.load_triceratops(c, str(d), TRI)
+    assert tri['n_runs'] == 5 and len(tri['sets']) == 1          # the hand-adjusted file is not layered on top
+    assert tri['head']['fpp_text'] == '1.4%' and tri['head']['fpp_range'] == '1.0% to 1.8%'
+    assert tri['head']['zone'] == 'undecided'                    # mean FPP under 1.5% but NFPP 0.5%: not validated
+    assert [h['fpp'] for h in tri['history']] == [0.17] and '17%' not in str(tri['strip'])
+    with pytest.raises(site_build.SchemaError):                  # go-red: replaced runs need a stated reason
+        site_build.load_triceratops({'id': 'TIC 1', 'tests': [], 'triceratops': dict(spec, superseded_note='')}, str(d), TRI)
+    with pytest.raises(site_build.SchemaError):                  # go-red: a pattern that matches nothing
+        site_build.load_triceratops({'id': 'TIC 1', 'tests': [], 'triceratops': dict(spec, superseded=['data/nope*.txt'])}, str(d), TRI)
+
+
 def test_case_pages_show_triceratops_scores(built):
     html = read('cases', 'tic-38699429', 'index.html')
     panel = html[html.index('id="fpp"'):html.index('</section>', html.index('id="fpp"'))]
-    assert 'FPP' in panel and 'NFPP' in panel and '7.5%' in panel and '17% to 19%' in panel
-    assert '“Likely planet” zone' in panel and 'Giacalone' in panel
-    assert 'records this test as “fail”' in panel      # the log's "fail" is explained next to the scores
+    assert 'FPP' in panel and 'NFPP' in panel and 'Giacalone' in panel
+    # the headline is the 20-run mean with its range; the runs it replaced are listed as history, not plotted
+    stats = panel[panel.index('class="tristats"'):panel.index('The usual lines')]
+    assert '1.4%' in stats and 'Mean of 20 runs' in stats and '0.53%' in stats
+    assert '17%' not in stats and '7.5%' not in stats
+    assert 'Earlier runs, now replaced' in panel and '17% to 19%' in panel and 'Earlier run, replaced' in panel
+    assert panel.count('class="dot raw" cx') == 40      # 20 runs x (FPP, NFPP); no dot for a replaced run
+    assert 'Not in either planet zone' in panel         # NFPP above 0.1%: not validated, not "likely planet"
+    other = read('cases', 'tic-384482338', 'index.html')
+    assert 'records this test as “fail”' in other      # the log's "fail" is explained next to the scores
     cards = read('cases', 'index.html')
-    assert re.search(r'FPP</abbr> 7.5%', cards)
+    assert re.search(r'FPP</abbr> 1.4%', cards)
     for f in CASE_FILES:                                 # every fpp result shows its numbers
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
@@ -509,3 +537,201 @@ def test_cases_page_starts_on_our_own_surviving_finds(built):
     assert 'data-filter="origin" data-default="own"' in page
     for value in ('survives', 'own'):           # the default must be a chip that exists, or the script ignores it
         assert f'data-value="{value}"' in page
+
+
+# ---- artist's impressions (site/art.py) ----
+import art as site_art  # noqa: E402
+import xml.dom.minidom  # noqa: E402
+
+
+def load_case(folder):
+    d = os.path.join(ROOT, 'cases', folder)
+    return yaml.safe_load(open(os.path.join(d, 'case.yaml'), encoding='utf-8')), d
+
+
+def test_every_case_page_has_a_labelled_artists_impression(built):
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        slug = c['id'].lower().replace(' ', '-')
+        html = read('cases', slug, 'index.html')
+        assert '<img src="art.svg"' in html and "Artist's impression, not a photo." in html, slug
+        svg = read('cases', slug, 'art.svg')
+        xml.dom.minidom.parseString(svg)                      # well-formed
+        assert '<title>Artist&#x27;s impression of' in svg, slug    # the label travels with the image file
+        assert '<script' not in svg and 'href=' not in svg    # self-contained: nothing fetched, nothing run
+
+
+def test_picture_is_the_same_on_every_build():
+    c, d = load_case('TIC38699429')
+    assert site_art.render(copy.deepcopy(c), d)['svg'] == site_art.render(copy.deepcopy(c), d)['svg']
+
+
+def test_picture_follows_the_verdict(built):
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        r = site_art.render(c, os.path.dirname(f))
+        if c['verdict'] == 'convicted':       # show what it turned out to be, never the planet it is not
+            assert r['scene'] != 'planet' and 'turned out to be' in r['caption'], c['id']
+        if r['scene'] == 'planet':
+            assert 'if it is a planet' in r['caption'] and 'imagined' in r['caption'], c['id']
+            assert ('if it is there' in r['svg']) == (c['verdict'] != 'survives'), c['id']    # a lead says so in the picture
+            assert 'Solar System' in r['svg'] and 'AGAINST EARTH' in r['svg'], c['id']
+            assert 'ORBITS, TO THE SAME SCALE' in r['svg'] and 'Mercury' in r['svg'] and 'star-widths' in r['caption'], c['id']
+            assert ('still a lead' in r['caption']) == (c['verdict'] == 'lead'), c['id']
+
+
+def test_ruled_out_case_cannot_be_drawn_as_a_planet():
+    # go-red: forcing the planet scene on a ruled-out case must stop the build
+    c, d = load_case('TIC278139343')
+    site_art.render(copy.deepcopy(c), d)
+    c['art'] = {'scene': 'planet'}
+    with pytest.raises(site_art.ArtError, match='ruled-out'):
+        site_art.render(c, d)
+
+
+@pytest.mark.parametrize('block', [
+    {'scene': 'comet'},
+    {'stars': [{'teff': 6000}]},                                   # numbers with no source
+    {'stars': [{'teff': 60}], 'source': 'REPORT.md'},              # not a temperature
+    {'stars': [{'teff': 6000, 'colour': 'blue'}], 'source': 'REPORT.md'},
+    {'stars': [], 'source': 'REPORT.md'},
+], ids=['unknown scene', 'no source', 'bad teff', 'unknown key', 'no stars'])
+def test_broken_art_block_is_rejected(block):
+    c, d = load_case('TIC64143368')
+    c['art'] = block
+    with pytest.raises(site_art.ArtError):
+        site_art.render(c, d)
+
+
+def test_star_colour_and_dot_come_from_the_numbers(tmp_path):
+    # cooler stars are redder
+    cool, sun, hot = (site_art.star_rgb(t) for t in (3000, 5772, 7500))
+    assert cool[2] < sun[2] < hot[2] and cool[0] >= hot[0]
+    # the picture must move when the star's numbers do: same case, a different star.json
+    c, d = load_case('TIC235057120')
+    base = site_art.render(copy.deepcopy(c), d)
+    star = json.load(open(os.path.join(d, 'data', 'star.json'), encoding='utf-8'))
+    star['inputs']['Teff'] = '3200+-100'
+    star['R_sun'] = [x * 2 for x in star['R_sun']]
+    (tmp_path / 'data').mkdir()
+    (tmp_path / 'data' / 'star.json').write_text(json.dumps(star))
+    moved = site_art.render(copy.deepcopy(c), str(tmp_path))
+    assert moved['svg'] != base['svg'] and '4,860 K' in base['caption'] and '3,200 K' in moved['caption']
+    dot = lambda r: float(re.search(r'<circle cx="[\d.]+" cy="[\d.]+" r="([\d.]+)" fill="#06070c"/>', r['svg']).group(1))
+    assert dot(moved) < dot(base)          # the same candidate against a star twice the size is a smaller dot
+    # and the dot is to scale: 1.64 Earth radii against 0.695 Sun radii
+    rs = site_art.star_px(0.6954411885316705)
+    assert dot(base) == pytest.approx(rs * 1.64 * site_art.REARTH_RSUN / 0.6954411885316705, abs=0.06)
+
+
+def test_case_with_no_star_numbers_still_gets_an_honest_picture():
+    c, d = load_case('TIC350132371')      # a triple-star lead with no temperatures in its facts
+    assert 'art' not in c
+    r = site_art.render(c, None)
+    assert 'have not been measured' in r['caption'] and 'guess' in r['caption']
+    xml.dom.minidom.parseString(r['svg'])
+
+
+def test_star_numbers_in_art_yaml_reach_the_picture(built):
+    extra = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'art.yaml'), encoding='utf-8'))
+    assert 'TIC 64143368' in extra
+    assert '6,170 K and 5,850 K' in read('cases', 'tic-64143368', 'index.html')
+    for k, v in extra.items():      # every entry names a real file in its case folder
+        assert os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), v['source'])), k
+def test_home_shows_stars_per_day_from_the_search_log(built):
+    runs = yaml.safe_load(open(os.path.join(site_build.HERE, 'content', 'runs.yaml')))
+    pace = site_build.search_pace(runs)
+    home = read('index.html')
+    assert f'~{pace["per_day"]:,}' in home and f'{pace["stars"]:,} in {pace["searches"]}' in home
+    assert 'false positives</span>' not in home
+
+
+def test_stars_per_day_counts_only_light_curve_searches():
+    runs = [{'date': '2026-11-24', 'funnel': [{'label': 'Stars searched', 'n': 300}]},
+            {'date': '2026-11-26', 'funnel': [{'label': 'Eclipsing binaries timed', 'n': 600}]},
+            {'date': '2026-11-27', 'funnel': [{'label': 'Claims checked', 'n': 5000}]},
+            {'date': '2026-11-27', 'funnel': [{'label': 'Stars searched upside down', 'n': 5000}]}]
+    pace = site_build.search_pace(runs)
+    assert (pace['stars'], pace['days'], pace['searches'], pace['per_day']) == (900, 3, 2, 300)
+
+
+def test_home_lists_only_the_highlights(built):
+    home = read('index.html')
+    cases = [yaml.safe_load(open(f)) for f in glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml'))]
+    hl = [c for c in cases if c.get('highlight')]
+    assert hl and '<h2>Highlights</h2>' in home and '<h2>Cases</h2>' not in home
+    assert home.count('class="card casecard"') == len(hl)
+    assert 'href="cases/"' in home                      # full list still one click away
+
+
+# ---- Data sources page (site/content/sources.yaml) ----
+
+SOURCES = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'sources.yaml'), encoding='utf-8'))
+
+
+def test_sources_page_is_built_and_linked(built):
+    html = read('sources', 'index.html')
+    for s in SOURCES['sources']:
+        assert f'id="{s["id"]}"' in html, s['id']
+    assert 'href="../sources/"' in read('falsification', 'index.html')      # nav and the tests table
+    assert 'sources/#tess-pixels' in read('falsification', 'index.html')     # each test names its data
+
+
+def test_every_toolkit_host_is_on_the_sources_page():
+    claimed = {h for s in SOURCES['sources'] for h in s['hosts']}
+    hosts = site_build.toolkit_hosts()
+    assert hosts, 'found no web addresses in tools/: the scan is broken'
+    assert set(hosts) <= claimed, set(hosts) - claimed
+
+
+def _with_sources(monkeypatch, change):
+    bad = copy.deepcopy(SOURCES)
+    change(bad)
+    real = site_build.load_yaml
+    monkeypatch.setattr(site_build, 'load_yaml', lambda p: bad if p.endswith('sources.yaml') else real(p))
+
+
+def _drop_host(d):
+    for s in d['sources']:
+        s['hosts'] = [h for h in s['hosts'] if h != 'ssp.imcce.fr']
+
+
+def _unknown_test(d):
+    d['sources'][0]['tests'].append('no_such_test')
+
+
+def _unknown_role(d):
+    d['sources'][0]['role'] = 'maybe'
+
+
+def _orphan_test(d):
+    for s in d['sources']:
+        s['tests'] = [k for k in s['tests'] if k != 'asteroid']
+
+
+def _missing_code(d):
+    d['sources'][0]['code'] = 'tools/no_such_file.py'
+
+
+@pytest.mark.parametrize('change,match', [
+    (_drop_host, 'ssp.imcce.fr'),             # the toolkit downloads from an archive the page doesn't list
+    (_unknown_test, 'no_such_test'),
+    (_unknown_role, 'unknown role'),
+    (_orphan_test, '"asteroid" uses no data source'),
+    (_missing_code, 'not in the repository'),
+])
+def test_bad_sources_file_is_rejected(monkeypatch, change, match):
+    _with_sources(monkeypatch, change)
+    with pytest.raises(site_build.SchemaError, match=match):
+        site_build.build()
+
+
+def test_orbit_distance_strip_matches_keplers_law():
+    c, d = load_case('TIC38699429')       # 11.718 days around a 0.137 Sun-mass, 0.166 Sun-radius star
+    star = site_art.star_from_case(c, d)
+    p = site_art.planet_from_case(c, star)
+    assert p['a_au'] == pytest.approx(0.052, abs=0.002) and p['a_over_r'] == pytest.approx(67.4, rel=0.05)
+    assert '34 star-widths' in site_art.render(c, d)['caption']
+    assert site_art.fill_star({})['how']['teff'] == 'guess'
+    two = {'facts': [{'label': 'Star', 'value': 'F-type, 6,100-6,500 K', 'source': 'x'}]}
+    assert site_art.star_from_case(two, None)['teff'] == 6300      # a range is drawn at its middle

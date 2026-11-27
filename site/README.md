@@ -1,4 +1,4 @@
-# The Transit Trial website
+# The Transit Trials website
 
 A static site, generated from the files already in this repo. No database, no server.
 
@@ -13,6 +13,14 @@ Publishing: `.github/workflows/site.yml` builds on every push to `main` and depl
 One-time setup: repository **Settings > Pages > Source: GitHub Actions**. (On a private repository,
 Pages needs a paid GitHub plan; on a public one it is free.) If the site is served from somewhere
 other than `/transit-trial/`, change `base_path` in `site/content/site.yaml` (only the 404 page uses it).
+
+## Data sources page
+
+`site/content/sources.yaml` lists every outside archive, catalogue and tool the project takes data from, and builds
+the Data page (`/sources/`). Each entry says who runs it, what we use it for, which tests use it (`tests`, keys from
+`tests.yaml`), what it can do to a candidate (`role`), its limits, and where it is used in the code. The build stops if
+the toolkit (`tools/`) downloads from a web host no entry claims (`hosts`), if a test names no source, or if a `code`
+path does not exist. So when you add a new archive to the pipeline, add it here in the same PR.
 
 ## Adding a case
 
@@ -33,7 +41,7 @@ schema: 1
 id: TIC 12345678            # must match the folder name
 name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
 aka: HD 12345               # optional
-origin: own                 # optional: own (default) | toi (a NASA candidate) | external (someone else's claim)
+origin: own                 # optional: own (default) | toi (a NASA candidate) | catalogue (flagged in a survey catalogue such as Gaia DR3) | external (someone else's claim)
 sources:                    # required unless origin is own: where the claim comes from
   - {label: "Author 2026, preprint", url: "https://...", fetched: 2026-12-01, claim: "What the source itself says, in one sentence."}
 publication: {state: none}  # optional: none (default) | drafted | submitted | published
@@ -78,6 +86,40 @@ The build stops with a clear message if a required field is missing, a test or r
 a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a
 candidate is given a "b" name. `tests/test_site.py` makes each of those checks fail once on purpose.
 
+### The artist's impression (automatic)
+
+Every case page gets a picture, drawn by `site/art.py` at build time and saved as `art.svg` beside the
+page. There is nothing to add: a new `case.yaml` gets one automatically. It is drawn from the case's
+numbers, and its caption says which parts are measured and which are imagined:
+
+- the star's colour comes from its temperature, read from `data/star.json` in the case folder if it is
+  there, otherwise from the facts ("5,950 K", "K dwarf");
+- a candidate's dark dot is its size against its star, to scale, and its warm or temperate look comes
+  from the temperature its orbit implies;
+- a candidate's picture has three panels: against its star (the dark dot is to scale), against Earth
+  (same scale, same drawing style), and its orbit beside the inner Solar System on one scale (from the
+  orbit's length and the star's mass);
+- a **lead** is labelled "if it is there"; a **ruled-out** case shows what the signal turned out to be
+  (a faint star nearby on the sky, or a pair of stars), never the planet it is not. The build refuses
+  to draw a ruled-out case as a planet.
+
+To give it better numbers, add an optional `art:` block to `case.yaml`:
+
+```yaml
+art:
+  scene: triple             # planet | pair | triple | background (default: from kind)
+  stars: [{teff: 6700}, {mass: 0.55}, {teff: 5924, radius: 1.1, unseen: true}]
+                            # pair and triple: the two eclipsing stars first, then the third.
+                            # teff in kelvin, radius and mass in Suns; what is missing is estimated
+                            # and the caption says so. unseen: true draws a dashed outline.
+  source: REPORT.md         # required with stars: the file the numbers come from
+```
+
+The same block can live in `site/content/art.yaml`, keyed by case id, which keeps a picture-only change a
+website-only PR (fast checks). A block in `case.yaml` wins if both exist.
+
+Preview one picture with `python3 site/art.py <TIC number> > /tmp/art.svg`.
+
 ### orbit-sim.json (optional, three-star cases)
 If a case folder holds `orbit-sim.json`, its page gets an orbit player ("Watch the orbits", drawn by
 `site/static/orbit.js`). The file lists the fitted orbits every half year: `masses`, `radii`, `light`
@@ -112,3 +154,12 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
 
 Templates are in `site/templates/` (Jinja2), styles and scripts in `site/static/` (no external
 libraries or fonts, so the site works offline and sends nothing to third parties).
+
+## TRICERATOPS panel: many runs and replaced runs
+
+A case's `triceratops:` block in `case.yaml` can point the panel at one file holding many runs
+(`runs: ["paper/data/x.json"]`, a JSON with `runs: [[FPP, NFPP], ...]`). With five or more runs the
+headline is the mean and the range is printed under it. `adjusted: false` stops the build from layering a
+hand-adjusted file (`data/fpp_adjusted.json`) on top. `superseded: [globs]` lists earlier run files that a
+later run replaced: they appear in the "Show every run" table and in one sentence, labelled as replaced,
+and are never the headline or a dot on the chart. `superseded_note` (required) says why they were replaced.

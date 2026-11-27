@@ -12,3 +12,6 @@ The 3.18-day signal (about 1.4 Earth radii if on the target) fails three of our 
 The 11.13-day signal (about 2.1 Earth radii) is much stronger than the author's "tentative" label. It is on the target, but it has a 9% false-positive chance and also narrowly misses the noise test.
 
 The full comparison and every test are in [`searches/external-zenodo-2026-11-26/REPORT.md`](../../searches/external-zenodo-2026-11-26/REPORT.md). Sources: [`numbers.md`](../../searches/external-zenodo-2026-11-26/numbers.md).
+
+## Update, 27 Nov 2026
+Still a lead. Sector 110's second half is not released. With the newer pixel fit the 3.18-day dip's pull to the 11" star shrinks from Δχ² 77 to 8.5, but against fake dips the real one still resembles the neighbour set more than the target set, though that star is too faint to cause it. The 11.13-day dip matches the target fakes. Details: [27 Nov report](../../searches/settle-leads-2026-11-27/REPORT.md).

@@ -9,11 +9,16 @@
   var EARTH = 0.009168;           // Earth radius in solar radii
   var C = {};
 
+  // Colours come from the stylesheet's custom properties. If the script runs before the
+  // stylesheet has applied (slow network, a page restored from the back/forward cache), they
+  // read as empty strings and the canvas silently falls back to black lines on black.
+  // So: report whether they were found, and read them again until they are.
   function readColors() {
     var cs = getComputedStyle(document.documentElement);
     ['bg', 'bg2', 'card', 'line', 'text', 'muted', 'faint', 'accent', 'star', 's1', 's2', 'grid', 'bad', 'good', 'warn'].forEach(function (k) {
       C[k] = cs.getPropertyValue('--' + k).trim();
     });
+    return !!(C.text && C.bg);
   }
 
   var redraws = [];
@@ -749,9 +754,18 @@
     redraws.push(lab.draw);
   }
 
-  document.addEventListener('themechange', function () { readColors(); redraws.forEach(function (f) { f(); }); });
+  function recolor() { readColors(); redraws.forEach(function (f) { f(); }); }
+  document.addEventListener('themechange', recolor);
+  window.addEventListener('load', recolor);        // stylesheet certainly applied by now
+  window.addEventListener('pageshow', recolor);    // back/forward cache restore
+  var scheme = window.matchMedia('(prefers-color-scheme: dark)');   // the OS switching light/dark
+  if (scheme.addEventListener) scheme.addEventListener('change', recolor); else if (scheme.addListener) scheme.addListener(recolor);
+  var tries = 0;
+  (function waitForColors() {                       // until the stylesheet's colours can be read
+    if (readColors()) { if (tries) recolor(); return; }
+    if (++tries < 120) requestAnimationFrame(waitForColors);
+  })();
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { redraws.forEach(function (f) { f(); }); }, 120); });
-  readColors();
   initHero(); initLab(); initFold(); initNull(); initBlend(); initPix(); initOddEven(); initMono(); initEtv();
 })();

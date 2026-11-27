@@ -245,6 +245,11 @@ table.log { min-width: 820px; font-size: .84rem; }
 .trial li > p:last-child { margin: 0; }
 .related { list-style: none; padding: 0; display: grid; gap: 10px; }
 .related li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.caseart { margin-top: 28px; }
+.art { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.art img { display: block; width: 100%; height: auto; background: #060914; }
+.art figcaption { font-size: .9rem; color: var(--muted); padding: 12px 16px 14px; }
+.art figcaption strong { color: var(--text); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
 .gallery figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
 .gallery img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
@@ -407,3 +412,18 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .who-data { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
 .when { font-size: .82rem; color: var(--muted); margin-left: 8px; }
 @media (max-width: 760px) { .hl-body { grid-template-columns: 1fr; } .hl h2 { font-size: 1.3rem; } }
+.cards + .small { margin-top: 16px; }
+
+/* data sources page */
+.ds-list { display: grid; gap: 16px; }
+.ds .cardtop { justify-content: space-between; margin-bottom: 12px; }
+.ds .cardtop h3 { margin: 0; font-size: 1.2rem; }
+.ds .deflist > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.ds .deflist ul.plain { margin: 0; }
+.ds-roles { margin: 0; display: grid; gap: 10px; }
+.ds-roles > div { display: grid; grid-template-columns: 175px 1fr; gap: 12px; align-items: start; }
+.ds-roles dd { margin: 0; color: var(--muted); font-size: .92rem; }
+@media (max-width: 600px) { .ds-roles > div { grid-template-columns: 1fr; gap: 4px; } }
+.ds-used { display: block; margin-top: 6px; font-size: .85rem; color: var(--muted); }
+.ds :target, .ds:target { scroll-margin-top: 80px; }
+.ds:target { border-color: var(--accent); }
