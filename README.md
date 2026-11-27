@@ -107,7 +107,7 @@ The same testing approach works for stars. Six star cases were found in November
 | [TIC 300560295](cases/TIC300560295/) | Third star, ~6-year orbit | Survives, strong. Gaia also sees it |
 | [TIC 167208380](cases/TIC167208380/) (EBLM J0629-67) | Third star tugging a pair by up to 2 hours; orbit tilting | Survives. The most unusual; likely a tight triple |
 | [TIC 55369219](cases/TIC55369219/) (HD 34001) | Third star, 623-day orbit | Survives, strong. Gaia also sees it |
-| [TIC 167304040](cases/TIC167304040/) | Slow common timing drift | Survives only as a lead: drift is real, orbit unknown, no independent support |
+| [TIC 167304040](cases/TIC167304040/) | Third star, ~16-year orbit (was: slow common timing drift) | Survives. Updated 27 Nov: ASAS eclipse times from 2000-2009 turned the drift into a measured 15.9-year orbit, and a GALAH spectrum weighed the inner pair (third star at least about 1 solar mass). Paper draft in the case folder, not submitted |
 
 None of the six has been submitted anywhere. Next steps: a check against Gaia DR4 on 2 Dec 2026 (most useful for HD 34001), and full gravity models of the triples.
 
@@ -118,7 +118,8 @@ None of the six has been submitted anywhere. Next steps: a check against Gaia DR
 ```
 README.md                  this file
 AGENTS.md                  rules for AI helpers (CLAUDE.md points to it)
-docs/                      PROCESS_GUIDE.md, MODELS.md, STORAGE.md, data-cache.md, verdicts.md
+docs/                      PROCESS_GUIDE.md, TOOLKIT.md, DATA_SOURCES.md, METHOD_AUDIT.md, MODELS.md, STORAGE.md, data-cache.md, verdicts.md
+reviews/                   referee-style reviews and re-checks of our own work (plain language, with their data)
 calibration/               frozen cutoff files (*_vN.yaml) and REGISTRY.csv (append-only)
 tools/                     shared code: gates.py, frozen.py, provenance.py, lccache.py, verdicts.py
 tests/                     known-answer stars, go-red, canaries, stability, frozen-cutoff checks (pytest)

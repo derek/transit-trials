@@ -23,7 +23,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Start a hold-out fit from scratch, never from a fit that saw the held-out data.
 - Report every comparison you computed, misses included, and quote the spread between methods next to the statistical error.
 - Write `provenance.json` next to each run's output (`tools/provenance.py`).
-- Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`.
+- Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`. NASA also keeps a separate full-frame (TESS-SPOC FFI) detection report per star, which the toolkit does not read yet: check it at MAST before writing that NASA never detected a signal (TIC 38699429.01 was detected there in 2024; [reviews/2026-11-27-ffi-detection-recheck.md](reviews/2026-11-27-ffi-detection-recheck.md)).
 - Look up a TIC star's Gaia data with `lc.gaia_for_tic(tic)`. The TIC's GAIA column holds **DR2** ids, which are not always the same number in DR3 (TIC 193980106); using it as a DR3 id fails silently.
 - Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
 
@@ -51,10 +51,14 @@ git pull --rebase origin main   # several threads commit here
 - The PR body of a testing-flow PR carries the before/after scorecard table (see above).
 - To keep a PR from merging (it needs Derek's eyes, e.g. anything with a `publication` date or a first public claim), open it as a **draft** (`-F draft=true`) or add the label **`hold`**. Mark it ready / remove the label to let it merge.
 - If CI fails, fix the branch and push again; CI re-runs and merges once green. Never skip or weaken a test to get green.
+- **Known CI quirk (27 Nov):** a website-only PR can still run the full suite (~20 min). `ci.yml` decides the scope from `git diff <event base sha>...HEAD`; the likely cause is that the event's base sha can be older than the main the PR is merged into, so the diff picks up other PRs' files. It costs time, not correctness (the full suite is a superset). A fix belongs in `ci.yml` (compare against the merge commit's first parent) in its own PR.
+- **GitHub Actions minutes are a budget.** On 27 Nov the Actions budget ran out, so CI could not run until Derek raised it (the account is on GitHub Pro). If jobs fail to start or are refused with a billing or spending-limit message, that is not a test failure: don't push again to retry, tell Derek once.
 
 ## Where things go
 - One find = `cases/<TIC id>/` (REPORT.md in plain language, plus scripts, data, figures or a link to the search folder).
+- The project's display name is **Transit Trials**; the repository, folder names and web address stay `transit-trial`.
 - Every case folder also gets a `case.yaml`: it is what puts the case on the website ([site/README.md](site/README.md)). The site build rejects a case with no failed test shown for a ruled-out verdict, a fact without a source, or a "b" name. A case found by someone else (a NASA TOI, a published claim) sets `origin` and lists its `sources`; a case sent outside the project sets `publication`, which needs Derek's go-ahead date.
-- One search that produced several cases = `searches/<name>-<date>/`. Every search folder also gets an entry in `site/content/runs.yaml` (or is added to an existing run's `folders` list): the site build fails without it.
+- One search that produced several cases = `searches/<name>-<date>/`. Every search folder also gets an entry in `site/content/runs.yaml` (or is added to an existing run's `folders` list): the site build fails without it. Start its funnel with "Stars searched" so it counts in the homepage's stars-per-day figure.
+- A new outside archive used by `tools/` gets an entry in `site/content/sources.yaml` (the Data page) in the same PR; the build fails on a web host no entry claims.
 - Shared code = `tools/` (one module per job, not one-off scripts). Cutoffs = `calibration/`. Tests = `tests/`.
 - Transit searches use the shared toolkit `tools/transit` ([docs/TOOLKIT.md](docs/TOOLKIT.md)); fix or extend it there, with a test, instead of copying code into a search folder. Its report step writes `case.yaml` for the website too.
