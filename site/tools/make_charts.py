@@ -326,13 +326,46 @@ def triple(tic, dur_h, note, radius=62):
     return ch, f'TESS-SPOC full-frame light curves, {len(secs)} sectors; eclipse times from the 26 Nov 2026 re-test'
 
 
+def case_300560295():
+    """Timing and depth of both eclipses from the three-star orbit model (cases/TIC300560295/orbit-model)."""
+    D = os.path.join(ROOT, 'cases', 'TIC300560295', 'orbit-model', 'data')
+    P0, T0, SEC = 10.294157548508283, 1603.5695134619502, 0.8105   # mean period, epoch, phase of the shallow eclipse
+    yr = lambda t: 2014.9966 + np.asarray(t, float) / 365.25
+    pri = pd.read_csv(os.path.join(D, 'primary_eclipse_times.csv'))
+    sec = pd.read_csv(os.path.join(D, 'secondary_eclipse_times.csv'))
+    ocp = (pri.t_btjd - (T0 + pri.k * P0)) * 1440
+    ocs = (sec.t_btjd - (T0 + (sec.k + SEC) * P0)) * 1440
+    ocs = ocs - np.median(ocs)
+    timing = {'id': 'timing', 'type': 'xy', 'title': 'Eclipses arriving early and late',
+              'caption': 'Each point is one eclipse: how many minutes early (below zero) or late (above) it arrived, '
+                         'compared with a perfectly regular 10.294-day clock. The two kinds of eclipse drift '
+                         'differently, which is the mark of a third star\'s gravity.',
+              'xlabel': 'Year', 'ylabel': 'Minutes late', 'zero': True, 'xfmt': 'year', 'facets': True,
+              'series': [series('Deep eclipse', yr(pri.t_btjd), ocp.values, pri.err_d.values * 1440, nx=4, ny=2),
+                         series('Shallow eclipse', yr(sec.t_btjd), ocs.values, sec.err_d.values * 1440, nx=4, ny=2)]}
+    depth = {'id': 'depth', 'type': 'xy', 'title': 'Both eclipses are getting deeper',
+             'caption': 'Depth of each eclipse as a share of the total light. The pair\'s orbit is slowly turning '
+                        'towards us under the bright star\'s pull.',
+             'xlabel': 'Year', 'ylabel': 'Depth (% of total light)', 'xfmt': 'year', 'facets': True,
+             'series': [series('Deep eclipse', yr(pri.t_btjd), pri.depth.values * 100, np.zeros(len(pri)), nx=4, ny=3),
+                        series('Shallow eclipse', yr(sec.t_btjd), sec.depth.values * 100, np.zeros(len(sec)), nx=4, ny=3)]}
+    ch = [timing, depth]
+    try:
+        ch.append(sky_chart(gaia_neighbours(300560295), 'The neighbourhood, to scale',
+                            'Gaia stars within 60 arcseconds on the grid of TESS pixels. The pixel test places the '
+                            'eclipses on the target.', source={'dx': 0, 'dy': 0, 'label': 'eclipses measured here'}))
+    except Exception as ex:
+        print('  no sky map', ex)
+    return ch, 'TESS SPOC 2-minute light curves, 42 sectors; eclipse fits from cases/TIC300560295/orbit-model'
+
+
 RECIPES = {
     38699429: case_38699429,
     278139343: case_278139343,
     193980106: case_193980106,
     53820968: case_53820968,
     64143368: case_64143368,
-    300560295: lambda: triple(300560295, 8, 'Primary and secondary eclipses move together, which is what a third star does.'),
+    300560295: case_300560295,
     167208380: lambda: triple(167208380, 8, 'The swing here is about two hours, far too big for light-travel time alone.'),
     55369219: lambda: triple(55369219, 5, 'A clean 623-day cycle, with both kinds of eclipse moving together.'),
     167304040: lambda: triple(167304040, 6, 'The two kinds of eclipse also drift apart (a slowly turning oval orbit); '

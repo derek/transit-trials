@@ -19,7 +19,9 @@ A case.yaml that breaks the schema stops the build with a message saying why.
 import csv
 import datetime
 import glob
+import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -41,6 +43,7 @@ VERDICTS = ('survives', 'lead', 'convicted')
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
 ORIGINS = ('own', 'toi', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'submitted', 'published')
+FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
 
 
 class SchemaError(Exception):
@@ -80,6 +83,14 @@ def validate_case(c, path, tests):
     for f in c['facts']:
         need(f.get('label') and f.get('value'), 'every fact needs label and value')
         need(f.get('source'), f'fact "{f.get("label")}" needs a source (the file the number comes from)')
+    star = c.get('star')
+    if star is not None:
+        need(isinstance(star, dict) and isinstance(star.get('rows'), list) and star['rows'], 'star needs a non-empty list of rows')
+        for r in star['rows']:
+            need(isinstance(r, dict) and r.get('label') and r.get('value'), 'every star row needs label and value')
+            need(r.get('source'), f'star row "{r.get("label")}" needs a source (a file, catalogue or paper)')
+            need(r.get('kind', 'measured') in ('measured', 'estimate', 'not_found'),
+                 f'star row "{r.get("label")}": kind must be measured, estimate or not_found')
     for t in c['tests']:
         need(t.get('test') in tests, f'unknown test "{t.get("test")}" (add it to site/content/tests.yaml)')
         need(t.get('outcome') in OUTCOMES, f'test "{t.get("test")}": outcome must be one of {OUTCOMES}')
@@ -103,6 +114,16 @@ def validate_case(c, path, tests):
         need(pub.get('go_ahead'), 'a submitted or published case needs go_ahead: the date Derek approved sending it out')
     if pub['state'] == 'published':
         need(re.match(r'https://\S+$', str(pub.get('url', ''))), 'a published case needs an https url')
+    # Highlight: puts the case on the Highlights page. Only for finds that survive, and only with a concrete next step.
+    hl = c.get('highlight')
+    if hl is not None:
+        need(isinstance(hl, dict) and hl.get('why'), 'highlight needs why: one plain sentence on why it matters')
+        need(c['verdict'] == 'survives', 'only a case whose verdict is "survives" can be a highlight')
+        steps = hl.get('follow_up')
+        need(isinstance(steps, list) and steps, 'highlight needs follow_up: at least one concrete next step')
+        for st in steps or []:
+            need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
+            need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
     if c['verdict'] == 'convicted':
         need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
     # AGENTS.md: a candidate is never called a planet, and gets no "b" name.
@@ -154,7 +175,7 @@ def load_cases(site, tests):
         c['counts'] = {o: sum(1 for t in c['tests'] if t['outcome'] == o) for o in OUTCOMES}
         for l in c.get('links', []):
             l['url'] = repo_href(site, folder, l['href'])
-        for f in c.get('facts', []):
+        for f in c.get('facts', []) + (c.get('star') or {}).get('rows', []):
             s = f['source']
             f['source_url'] = repo_href(site, folder, s) if re.search(r'\.(md|json|jsonl|csv|txt|yaml)$|/$', s) and ' ' not in s else None
         c['repo_url'] = f'{site["repo"]}/tree/main/cases/{folder}'
@@ -164,15 +185,260 @@ def load_cases(site, tests):
             data = json.load(open(cj, encoding='utf-8'))
             c['chart_source'] = data.get('data_source')
             c['charts'] = [chartlib.render(ch, f'{c["slug"]}-{ch["id"]}') for ch in data['charts']]
+        oj = os.path.join(d, 'orbit-sim.json')
+        c['orbit_sim'] = None
+        if os.path.exists(oj):
+            c['orbit_sim'] = check_orbit_sim(json.load(open(oj, encoding='utf-8')), folder)
+            c['orbit_sim']['url'] = repo_href(site, folder, 'orbit-sim.json')
         vj = os.path.join(d, 'verdicts.json')
         c['verdict_rows'], c['verdicts_exported'] = [], None
         if os.path.exists(vj):
             data = json.load(open(vj, encoding='utf-8'))
             c['verdict_rows'] = data['rows']
             c['verdicts_exported'] = data.get('exported_utc')
+        c['tri'] = load_triceratops(c, d, site['triceratops'])
+        c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
+                                and not r.get('superseded') for r in c['verdict_rows'])
+        check_tri_consistency(c)
         cases.append(c)
     cases.sort(key=lambda c: (c.get('order', 999), c['tic']))
     return cases
+
+
+# ---- TRICERATOPS false-positive scores (Giacalone et al. 2021) ----
+# Read from the raw run outputs in the case folder, never from a summary. Defaults find the usual files;
+# case.yaml `triceratops: {runs: [glob, ...], adjusted: file, removed: [scenario, ...], note: text}`
+# points elsewhere (paths relative to the case folder, or to the top of the repository).
+TRI_DEFAULT_RUNS = ('data/tri_s*.json', 'data/triceratops_run*.txt', 'results.json')
+TRI_DEFAULT_ADJUSTED = 'data/fpp_adjusted.json'
+TRI_NEARBY = {'NTP', 'NEB', 'NEBx2P'}       # the scenarios that make up NFPP
+
+
+def _finite(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and abs(x) != float('inf')
+
+
+def _tri_glob(case_dir, pattern):
+    hits = sorted(glob.glob(os.path.join(case_dir, pattern)))
+    if not hits and not os.path.isabs(pattern) and not pattern.startswith('..'):
+        hits = sorted(glob.glob(os.path.join(ROOT, pattern)))
+    return hits
+
+
+def _tri_read_run(path):
+    """One file -> list of {'fpp', 'nfpp'} (a log may hold several runs). Missing or non-finite -> None."""
+    if path.endswith('.txt'):
+        text = open(path, encoding='utf-8').read()
+        return [{'fpp': float(a), 'nfpp': float(b)} for a, b in re.findall(r'^FPP (\S+) NFPP (\S+)', text, re.M)]
+    data = json.load(open(path, encoding='utf-8'))
+    if isinstance(data, dict) and 'checks' in data:           # toolkit results.json
+        out = []
+        for ch in data['checks']:
+            if ch.get('test') != 'fpp.triceratops':
+                continue
+            if ch.get('outcome') == 'unmeasured' or not _finite(ch.get('value')):
+                out.append(None)
+            else:
+                out.append({'fpp': ch['value'], 'nfpp': (ch.get('extra') or {}).get('NFPP')})
+        return out
+    if isinstance(data, dict) and 'FPP' in data:
+        return [{'fpp': data['FPP'], 'nfpp': data.get('NFPP')}]
+    return []
+
+
+def tri_zone(fpp, nfpp, cfg):
+    """Giacalone et al. 2021 zones, from the worst (highest) FPP and NFPP. None -> unmeasured."""
+    if not _finite(fpp) or not _finite(nfpp):
+        return 'unmeasured'
+    if nfpp > cfg['likely_nearby']['nfpp_above']:
+        return 'nearby'
+    if fpp < cfg['validated']['fpp_below'] and nfpp < cfg['validated']['nfpp_below']:
+        return 'validated'
+    if fpp < cfg['likely_planet']['fpp_below'] and nfpp < cfg['likely_planet']['nfpp_below']:
+        return 'likely'
+    if fpp >= cfg['likely_planet']['fpp_below']:
+        return 'fp_favoured'
+    return 'undecided'
+
+
+def pct(x):
+    if x == 0:
+        return '0%'
+    if x < 1e-4:
+        return '< 0.01%'
+    v = 100 * x
+    if v < 1:
+        return f'{float(f"{v:.2g}"):g}%'
+    return f'{v:.1f}%' if v < 10 else f'{v:.0f}%'
+
+
+def pct_range(xs):
+    lo, hi = pct(min(xs)), pct(max(xs))
+    return lo if lo == hi else f'{lo} to {hi}'
+
+
+def tri_strip(sets, cfg, uid):
+    """Inline SVG: FPP and NFPP on a log scale with the paper's zones shaded, one dot per run."""
+    W, H, L, R = 520, 132, 56, 22
+    lo, hi = -4.0, 0.0
+
+    def X(v):
+        v = min(max(v, 10 ** lo), 1.0)
+        return L + (math.log10(v) - lo) / (hi - lo) * (W - L - R)
+
+    rows = [('FPP', 30, [(0, cfg['validated']['fpp_below'], 'z-good'),
+                         (cfg['validated']['fpp_below'], cfg['likely_planet']['fpp_below'], 'z-warn'),
+                         (cfg['likely_planet']['fpp_below'], 1, 'z-bad')]),
+            ('NFPP', 76, [(0, cfg['validated']['nfpp_below'], 'z-good'),
+                          (cfg['validated']['nfpp_below'], cfg['likely_nearby']['nfpp_above'], 'z-warn'),
+                          (cfg['likely_nearby']['nfpp_above'], 1, 'z-bad')])]
+    p = [f'<svg viewBox="0 0 {W} {H}" class="tristrip" role="img" aria-labelledby="{uid}-t">',
+         f'<title id="{uid}-t">FPP and NFPP of each run on a log scale from 0.01% to 100%, with the '
+         f'validation and likely-planet zones shaded. Values are listed in the table below.</title>']
+    for name, y, bands in rows:
+        for a, b, cls in bands:
+            p.append(f'<rect class="{cls}" x="{X(a) if a else L:.1f}" y="{y - 12}" width="{X(b) - (X(a) if a else L):.1f}" height="24" rx="3"/>')
+        p.append(f'<text class="lab" x="{L - 8}" y="{y + 4}" text-anchor="end">{name}</text>')
+        for s in sets:
+            key = 'fpp' if name == 'FPP' else 'nfpp'
+            for v in s['vals'][key]:
+                if not _finite(v):
+                    continue
+                cls = 'dot adj' if s['adjusted'] else 'dot raw'
+                p.append(f'<circle class="{cls}" cx="{X(v):.1f}" cy="{y + (5 if s["adjusted"] else -5)}" r="5"><title>{s["label"]}: {name} {pct(v)}</title></circle>')
+    for e, t in ((-4, '≤0.01%'), (-3, '0.1%'), (-2, '1%'), (-1, '10%'), (0, '100%')):
+        p.append(f'<line class="tick" x1="{X(10 ** e):.1f}" x2="{X(10 ** e):.1f}" y1="100" y2="106"/>'
+                 f'<text class="ax" x="{X(10 ** e):.1f}" y="120" text-anchor="middle">{t}</text>')
+    for v, t in ((cfg['validated']['fpp_below'], '1.5%'), (cfg['likely_planet']['fpp_below'], '50%')):
+        p.append(f'<text class="cut" x="{X(v):.1f}" y="12" text-anchor="middle">{t}</text>')
+    p.append('</svg>')
+    return Markup(''.join(p))
+
+
+def load_triceratops(c, case_dir, cfg):
+    """Collect a case's TRICERATOPS runs. Returns None when the case has none on file."""
+    spec = c.get('triceratops') or {}
+    explicit = bool(spec)
+    files = []
+    for pat in spec.get('runs', TRI_DEFAULT_RUNS):
+        hits = _tri_glob(case_dir, pat)
+        if explicit and 'runs' in spec and not hits:
+            raise SchemaError(f'{c["id"]}: triceratops.runs "{pat}" matches no file')
+        files += hits
+    runs, unmeasured, srcs = [], 0, []
+    for f in dict.fromkeys(files):
+        got = _tri_read_run(f)
+        if got:
+            srcs.append(os.path.relpath(f, ROOT).replace(os.sep, '/'))
+        for r in got:
+            if r is None or not _finite(r['fpp']) or not _finite(r['nfpp']):
+                unmeasured += 1
+            else:
+                runs.append(r)
+    if not runs and not unmeasured:
+        if explicit:
+            raise SchemaError(f'{c["id"]}: triceratops block given but no FPP/NFPP found in its runs')
+        return None
+    sets = []
+    if runs:
+        raw = {'fpp': [r['fpp'] for r in runs], 'nfpp': [r['nfpp'] for r in runs]}
+        sets.append({'label': 'As computed', 'adjusted': False, 'vals': raw,
+                     'zone': tri_zone(max(raw['fpp']), max(raw['nfpp']), cfg), 'nfpp_note': None})
+    adj_path = spec.get('adjusted', TRI_DEFAULT_ADJUSTED)
+    adj_files = _tri_glob(case_dir, adj_path)
+    if explicit and 'adjusted' in spec and not adj_files:
+        raise SchemaError(f'{c["id"]}: triceratops.adjusted "{adj_path}" not found')
+    if adj_files and runs:
+        a = json.load(open(adj_files[0], encoding='utf-8'))
+        fpp = [x for x in a.get('fpp_adjusted', []) if _finite(x)]
+        removed = list(spec.get('removed', a.get('removed_scenarios', [])))
+        if not fpp:
+            raise SchemaError(f'{c["id"]}: {adj_path} has no finite fpp_adjusted values')
+        if removed:   # an "adjusted" file that removed nothing is the raw number again; don't show it twice
+            if a.get('nfpp_adjusted'):
+                nfpp, note = a['nfpp_adjusted'], ('zero: every nearby-star scenario was removed' if TRI_NEARBY <= set(removed) else None)
+            elif TRI_NEARBY <= set(removed):
+                nfpp, note = [0.0] * len(fpp), 'zero: every nearby-star scenario was removed'
+            else:
+                nfpp, note = raw['nfpp'], 'not recomputed; the raw value is shown'
+            sets.append({'label': 'After removing what our tests exclude', 'adjusted': True,
+                         'vals': {'fpp': fpp, 'nfpp': nfpp}, 'removed': removed, 'nfpp_note': note,
+                         'zone': tri_zone(max(fpp), max(nfpp), cfg)})
+            srcs.append(os.path.relpath(adj_files[0], ROOT).replace(os.sep, '/'))
+    for s in sets:
+        s['fpp_text'] = pct_range(s['vals']['fpp'])
+        s['nfpp_text'] = pct_range(s['vals']['nfpp'])
+    if len(sets) == 2 and (sets[1]['fpp_text'], sets[1]['nfpp_text']) == (sets[0]['fpp_text'], sets[0]['nfpp_text']):
+        sets.pop()      # removing those scenarios changed nothing visible; show the computed numbers once
+    for s in sets:
+        s['zone_info'] = cfg['zones'][s['zone']]
+    head = sets[-1] if sets else {'zone': 'unmeasured', 'zone_info': cfg['zones']['unmeasured']}
+    return {'sets': sets, 'head': head, 'n_runs': len(runs), 'unmeasured': unmeasured,
+            'sources': srcs, 'note': spec.get('note'),
+            'strip': tri_strip(sets, cfg, 'tri-' + c['id'].replace(' ', '').lower()) if sets else None}
+
+
+def check_tri_thresholds(cfg, cal_dir=None):
+    """The site's validation line must equal the frozen one the pipeline uses (calibration/deep_tests_vN)."""
+    cal_dir = cal_dir or os.path.join(ROOT, 'calibration')
+    files = glob.glob(os.path.join(cal_dir, 'deep_tests_v*.yaml'))
+    if not files:
+        return
+    newest = max(files, key=lambda f: int(re.search(r'_v(\d+)\.yaml$', f).group(1)))
+    cal = load_yaml(newest)
+    want = None
+    for v in cal.values():
+        if isinstance(v, dict) and 'validate_below' in v:
+            want = v['validate_below']
+    if want is not None and want != cfg['validated']['fpp_below']:
+        raise SchemaError(f'site.yaml triceratops.validated.fpp_below {cfg["validated"]["fpp_below"]} differs from '
+                          f'validate_below {want} in {os.path.basename(newest)}')
+
+
+def check_tri_consistency(c):
+    """The written fpp test must agree with the numbers on file (fail closed)."""
+    fpp_tests = [t for t in c['tests'] if t['test'] == 'fpp']
+    tri = c.get('tri')
+    for t in fpp_tests:
+        if t['outcome'] in ('pass', 'fail', 'caveat') and not tri:
+            raise SchemaError(f'{c["id"]}: test "fpp" says {t["outcome"]} but no TRICERATOPS run output was found '
+                              f'(looked for {", ".join(TRI_DEFAULT_RUNS)}; set triceratops.runs in case.yaml)')
+        if t['outcome'] == 'pass' and tri['head']['zone'] != 'validated':
+            h = tri['head']
+            raise SchemaError(f'{c["id"]}: test "fpp" says pass, but FPP {h.get("fpp_text", "unmeasured")} / '
+                              f'NFPP {h.get("nfpp_text", "unmeasured")} is not in the validation zone '
+                              '(FPP under 1.5% and NFPP under 0.1%). Use caveat or fail.')
+
+
+ORBIT_COLUMNS = ['t', 'a1', 'e1', 'i1', 'O1', 'w1', 'M1', 'P1', 'a2', 'e2', 'i2', 'O2', 'w2', 'M2', 'P2']
+
+
+def check_orbit_sim(data, folder):
+    """The orbit player draws whatever this file says, so refuse one it would draw wrongly."""
+    def bad(why):
+        raise SchemaError(f'cases/{folder}/orbit-sim.json: {why}')
+    for key in ('masses', 'radii', 'light', 'limb', 'names', 'measured_years', 'start_year', 'years', 'rows', 'source', 'made_by'):
+        if key not in data:
+            bad(f'missing "{key}"')
+    if data.get('columns') != ORBIT_COLUMNS:
+        bad(f'columns must be {ORBIT_COLUMNS}')
+    years, rows = data['years'], data['rows']
+    if len(years) < 2 or len(years) != len(rows) or any(len(r) != len(ORBIT_COLUMNS) for r in rows):
+        bad('needs one full row per year listed')
+    gaps = {round(b - a, 6) for a, b in zip(years, years[1:])}
+    if len(gaps) != 1 or min(gaps) <= 0:
+        bad('years must be evenly spaced and increasing')
+    if any(not isinstance(v, (int, float)) or v != v for r in rows for v in r):
+        bad('every value must be a number')
+    if any(not (0 <= r[2] < 1 and 0 <= r[9] < 1 and r[1] > 0 and r[8] > 0 and r[7] > 0 and r[14] > 0) for r in rows):
+        bad('an orbit has an impossible size, period or shape')
+    if len(data['masses']) != 3 or len(data['names']) != 3 or len(data['light']) != 3 or abs(sum(data['light']) - 1) > 0.01:
+        bad('needs three masses, three names and three light shares that add up to 1')
+    for f in ('source', 'made_by'):
+        if not os.path.exists(os.path.join(ROOT, data[f])):
+            bad(f'"{f}" points at {data[f]}, which is not in the repository')
+    data['pair_period'] = rows[len(rows) // 2][7]
+    return data
 
 
 def copy_case_assets(cases):
@@ -187,6 +453,9 @@ def copy_case_assets(cases):
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
+        oj = os.path.join(ROOT, 'cases', c['folder'], 'orbit-sim.json')
+        if os.path.exists(oj):
+            shutil.copy(oj, os.path.join(dst, 'orbit-sim.json'))
 
 
 def load_gates():
@@ -433,6 +702,7 @@ def build():
     check_search_folders(runs)
     toolkit = load_toolkit(site)
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
+    check_tri_thresholds(site['triceratops'])
     cases = load_cases(site, tests)
 
     if os.path.exists(OUT):
@@ -489,6 +759,11 @@ def build():
     env.filters['md'] = mdinline
     env.filters['thousands'] = lambda n: f'{n:,}'
     icons = load_yaml(os.path.join(HERE, 'content', 'icons.yaml'))
+    def asset(name):
+        # The address changes whenever the file does, so a phone never shows a new page with an old stylesheet.
+        with open(os.path.join(HERE, 'static', name), 'rb') as fh:
+            return f'static/{name}?v={hashlib.sha256(fh.read()).hexdigest()[:10]}'
+    env.globals['asset'] = asset
     env.globals.update(site=site, cases=cases, tests=tests, runs=runs, stats=stats, glossary=glossary,
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
@@ -502,6 +777,7 @@ def build():
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
+        ('highlights/index.html', 'highlights.html', {'highlights': sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),

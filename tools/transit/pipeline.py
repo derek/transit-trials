@@ -156,8 +156,23 @@ def _sectors_for(L, tb):
     return L['s'][i]
 
 
-def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
-    """All expensive tests for a periodic signal (V = vet record). Returns (checks, details)."""
+def _gaia_flags(st, P, depth):
+    """Gaia DR3 companion / variability flags for a survivor (transit.gaia_checks). Outcome always 'info'."""
+    from . import gaia_checks
+    from .outcome import Check, INFO
+    try:
+        return gaia_checks.run(st, P=P, depth=depth)
+    except Exception as e:                       # never let an information-only step break the deep stage
+        return [Check('gaia.companion', INFO, None, '', f'not measured: Gaia flags step failed ({type(e).__name__}: {e})'[:300],
+                      extra=dict(flag=None))]
+
+
+def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None):
+    """All expensive tests for a periodic signal (V = vet record). Returns (checks, details).
+
+    run_triceratops: 'survivors' (default) runs TRICERATOPS whenever no kill test (star density, fit shape,
+    pixels, LEO-Vetter) has failed, i.e. every candidate not already ruled out (PROCESS_GUIDE step 7);
+    True always runs it; False never does. A skip is noted in details['triceratops_skipped']."""
     from . import star as _star, fit as _fit, pixels as _pix, vetters as _vt, aperture as _ap
     from .outcome import Check, UNMEASURED, INFO
     L = L if L is not None else data.load(tic)
@@ -197,6 +212,15 @@ def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
                             f"{len(notex)} not excluded by the pixels", extra=dict(not_excluded=notex[:10])))
     checks.append(_vt.leo(tic, t, f, np.full(len(t), sd), P, t0, dur, sm, st))
     lap('leo')
+    checks += _gaia_flags(st, P, depth)                # information only (gaia_flags_v1): no verdict change
+    lap('gaia_flags')
+    if run_triceratops == 'survivors':
+        verdict, why = overall(checks, cal_deep)
+        run_triceratops = verdict != 'fail'
+        if not run_triceratops:
+            det['triceratops_skipped'] = f'already ruled out: {why}'
+    elif run_triceratops not in (True, False):
+        raise ValueError(f"run_triceratops must be 'survivors', True or False, not {run_triceratops!r}")
     if run_triceratops:
         ph = (((t - t0) / P + 0.5) % 1 - 0.5) * P
         m = np.abs(ph) < 3 * dur
@@ -226,6 +250,7 @@ def deep_single(tic, m, ev, cal_deep, L=None, st=None):
     if 'aperture' in cal_deep:
         ap, nbr, det['aperture'] = _ap.run(tic, dict(kind='single', tc=m['tc'], dur=ev[1] / 24), depth, st, cal_deep)
         checks += [ap, nbr]
+    checks += _gaia_flags(st, None, depth)             # information only (gaia_flags_v1): no verdict change
     return checks, det
 
 

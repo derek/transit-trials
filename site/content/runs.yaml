@@ -300,3 +300,40 @@
     - {label: New caveats, n: 1, note: "TOI-7552.01: a little of the missing light appears east of the star, unexplained"}
   completeness: Not a search, so no completeness number. A test idea that failed its own check (Gaia brightness scatter as an eclipse detector) was dropped and is written up in the process notes.
   source: searches/adversarial-pass-2026-11-26/REPORT.md
+- id: mdwarf-south-cvz-spoc
+  name: Never-searched red dwarfs with NASA light curves, southern continuous-viewing zone
+  date: 2026-11-26
+  kind: planets
+  sample: the 82 red (M) dwarfs within 10° of the south ecliptic pole that have NASA (TESS-SPOC) light curves but had never been searched by this project
+  result: Clean negative. The new signals came from spotted spinning stars, day-length and ~100-day patterns, and signals seen in only one season. The known candidate TOI-7615.01 was found
+  funnel:
+    - {label: Stars searched, n: 82}
+    - {label: Signals that stood out, n: 81, note: "on 23 stars; 18 were copies of a stronger signal"}
+    - {label: Not already known, n: 16, note: "47 match NASA's own lists"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 10, secondary eclipse 2, other 4"}
+  completeness: "40 fake planets planted: 20 found, 16 passed the gates (8 before today's flatness-check fix). 2-4 Earth radii under 5 days: 11 of 11 found, 8 passed; 1-2 Earth radii: 4 of 21 found."
+  source: searches/mdwarf-south-cvz-spoc-2026-11-26/data/injections.json
+- id: coherent-range-null
+  name: Why a known candidate was missed (TOI-7709.01), and the check on the fix
+  date: 2026-11-26
+  kind: planets
+  sample: "The NASA candidate TOI-7709.01, and the 500 red dwarfs of the toolkit's upside-down calibration run"
+  result: "Cause found and fixed: the more sensitive all-data score was only run for long orbits. It now covers every period; TOI-7709.01 is found and passes every gate, and no upside-down signal passes"
+  funnel:
+    - {label: Stars searched upside down, n: 500}
+    - {label: Upside-down signals that stood out, n: 559}
+    - {label: Passed the gates (false alarms), n: 0, note: "first failures above the cutoff: wavy light between dips 47, odd/even 46, second eclipse 40, one event dominating 12"}
+  completeness: "Known TOIs in the 20 test stars: 22 of 24 among the search's top signals (was 16), 14 pass every gate (was 12). Planted fake planets: 59 of 60 found, 42 pass every gate (was 41). Source: tests/scorecard_baseline_run.json"
+  source: searches/coherent-range-null-2026-11-26/README.md
+- id: toi2267-starspots
+  name: Why TOI-2267's signals stayed hidden behind starspots, and the check on the fix
+  date: 2026-11-26
+  kind: planets
+  sample: "The known system TOI-2267 (three NASA signals around a pair of spotted red dwarfs), the 39 fastest-spinning stars of the calibration set, and the 69 calibration stars the fix alters"
+  result: "Cause found and fixed: the light curve holds two stars' spot wobbles and only one was removed. All three known signals are now found and pass every gate (one did before), and no upside-down signal passes"
+  funnel:
+    - {label: Stars searched upside down again, n: 69, note: "the other 431 calibration stars are unchanged by the fix"}
+    - {label: Upside-down signals that stood out, n: 145}
+    - {label: Passed the gates (false alarms), n: 0}
+  completeness: "Fake planets planted on 39 real fast-spinning stars: 21 recovered above the cutoff (19 before). Known TOIs passing every gate: 16 of 24 (was 14). Source: tests/scorecard_baseline_run.json"
+  source: searches/toi2267-starspots-2026-11-26/README.md

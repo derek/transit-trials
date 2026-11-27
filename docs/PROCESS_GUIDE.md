@@ -52,6 +52,9 @@ The detailed notes stay where they are. This page is the version to follow.
 25. **Keep "no single event dominates" in every repeating-dip search**, even one built to allow changing depths: all 13 stars that passed the other crumbling-planet gates were one deep event folded at many periods.
 26. **Pulsating A/F stars need their pulsations fitted together with the dip.** Removing pulsations first left enough noise that 0 of 400 fake comet dips cleared the bar, and Beta Pic's real comet scores 11 in our detector.
 27. **Validation may only get better.** Every pull request is scored on a fixed scorecard (`tools/scorecard.py`): known TOIs kept, planted fake planets found, false alarms on upside-down light curves, and the settled-TOI answer key. Any number worse than the frozen baseline (`tests/scorecard_baseline.json`) blocks the merge; the baseline only moves up. Changes to search, measurement or gate code (a "testing-flow" PR) also run the slow real-star tier before the PR is opened and paste a before/after table in it (AGENTS.md). A trade-off (one number better, another worse) needs Derek's go-ahead.
+28. **Detrend around a signal before measuring it.** A running-median baseline sags under a deep transit, so the dip looked shallower and the flatness test saw bumps around every transit: on stars with many sectors it rejected 43 of 49 strong short-period fake planets. Vetting now re-detrends with the signal's transits bridged over (planted fakes passing every gate: 36 to 41 of 60).
+29. **A score that adds seasons up separately is not a substitute for folding all the data together.** Each season contributes its own best noise bump, while a real dip gets no credit for lining up across seasons. TOI-7709.01 (signal-to-noise 12 in our own data) scored 4 that way and 16.5 with all data folded together. Run the all-data score over the whole period range, and when only part of the stored null is affected by a change, re-search just the stars whose prepared light curve changed (`run_null.py --reuse`) and re-vet all of them.
+30. **One light curve can hold more than one spinning star, and a cleaner signal-to-noise is not the same as a cleaner search.** TOI-2267 is two red dwarfs in one pixel with spot wobbles of 0.70 and 0.49 days; removing only the stronger one left the planets at 9-13 times the noise but still hidden, because the leftover wobble filled the period spectrum with bumps. Remove each dominant spot pattern in turn, and on stars spotted most of the time smooth with a shorter window, but only where that window is at most half a spin (on faster spinners it cost planted planets and gained nothing). Check any such change with fake planets planted on real spotted stars, not only on the star that prompted it: here the gain was 2 planets in 39 ([report](../searches/toi2267-starspots-2026-11-26/README.md)).
 
 ---
 
@@ -77,9 +80,11 @@ Every run writes one row per star and test to the shared verdicts table: the val
 
 ## Step 3. Choose a sample and search
 
+**Prefer candidates an amateur could follow up.** A batch can be limited to stars at TESS mag 12.5 or brighter (`transit.followup.stars`), and every survivor gets an expected ground S/N from ExoClock's small-telescope model (`transit.followup.signal`: 3,000 ppm or deeper, 6 h or shorter, S/N 6 with a 12-inch telescope). A ground telescope's 2-3" view shows whether the dip is on the target, which TESS's 21" pixels can't. It still can't weigh the object. (T16 study, 26 Nov.)
+
 **Keep samples disjoint** so results add up: run 1 (M dwarfs, 20+ sectors), run 2 (M dwarfs, 10-19 sectors), run 3 (K dwarfs, Teff 3900-5200 K), single transits (Sun-like, Teff 5200-6500 K).
 
-**Use the shared toolkit.** From run 4 on, every search calls [`tools/transit`](../tools/transit) ([docs/TOOLKIT.md](TOOLKIT.md)) instead of writing its own scripts. It does everything below, plus a second, all-data-at-once (coherent) score that finds long periods on stars with few sectors.
+**Use the shared toolkit.** From run 4 on, every search calls [`tools/transit`](../tools/transit) ([docs/TOOLKIT.md](TOOLKIT.md)) instead of writing its own scripts. It does everything below, plus a second, all-data-at-once (coherent) score that finds long periods on stars with few sectors. Since 26 Nov that all-data score covers every trial period, not only long ones: the per-season score cannot add up weak dips across seasons, and on a star with unequal seasons that hid a known 20.9-day candidate (TOI-7709.01). When a change widens what the search looks at, repeat the upside-down run: with this one, none of 559 upside-down signals on the 500 calibration stars passes the other gates ([run folder](../searches/coherent-range-null-2026-11-26/README.md)).
 
 **Periodic search** (runs 1-3):
 - TESS-SPOC full-frame light curves, good-quality points only, 15-minute bins.
@@ -116,7 +121,7 @@ The cutoffs live in frozen calibration files ([calibration/](../calibration/)), 
 | Gate | What | Cutoff |
 | --- | --- | --- |
 | G0 | search statistic above the null | SDE > 26 (re-derive per sample) |
-| G0b | not a TOI, CTOI, known planet or SPOC TCE at any period ratio n/m ≤ 10 | 0.3% match |
+| G0b | not a TOI, CTOI, known planet, SPOC TCE or published catalogue candidate (T16 Planet Hunt) at any period ratio n/m ≤ 10 | 0.3% match |
 | G1 | light-curve vetting: SNR, odd/even (errors from the scatter of single transits), secondary eclipse, out-of-transit structure, rotation alias, no single event > 30% of the signal | SNR > 7; odd/even and secondary < 3σ; out-of-transit χ²/dof < 3 |
 | G1b | consistency: median / mean single-transit depth | > 0.5 |
 | G1 seasons | at least 2 seasons, each SNR > 2 (one season leaves nothing to check against) | |
@@ -245,6 +250,7 @@ A search that finds nothing only means something together with how much it could
 | Single transits (Sun-like stars) | injected dips passing gates and the SES 31 cutoff | 34% at 4,000-10,000 ppm (Saturn-sized), 8% at 2,000-4,000, 0% below 2,000 |
 | White dwarfs | injected transits passing all gates | 9% (0.5 Earth radii), 17% (0.8), 53% (1.2), 59% (2), 68% (4), 64% (11). The two-sector rule is the biggest loss: 132 of 600 |
 | Shared toolkit (26 Nov), run-2 stars | known TOIs recovered | 16 of 24 (67%); misses explained in the [validation report](../searches/toolkit-validation-2026-11-26/REPORT.md) |
+| Shared toolkit after the 26 Nov fixes, same stars | known TOIs among the search's top peaks / passing every gate | 22 of 24 / 14 of 24 (deep scorecard, `tests/scorecard_baseline_run.json`); still missed: the weaker second planets TOI-2441.02 and TOI-4572.02 |
 | Shared toolkit, single dips | injected dips passing gates and cutoffs | 44% at 4,000-10,000 ppm, 31% at 2,000-4,000 ppm, 8% at 1,000-2,000 ppm |
 | Circumbinary (282 binaries) | injected dips detected | 0% below 1,000 ppm, 1.5% at 1,000-2,000, 9% at 2,000-3,500, 21% at 3,500-5,000; TOI-1338 b found but not detected (23.7 vs 24.1) |
 | Gaia (DR3 sampling, preparation) | injected 1-3% transits, Sun-like stars | 23-33% reach SNR 7 (DR4-like sampling); right period in the top 10 for 30-37% |

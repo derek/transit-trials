@@ -3,6 +3,7 @@
 Needs only site/requirements.txt (Jinja2, Markdown, PyYAML); skipped if those are missing.
 """
 import copy
+import json
 import glob
 import os
 import re
@@ -142,6 +143,44 @@ def test_searches_are_listed_newest_first(tmp_path):
         site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
 
 
+def test_highlights_page_lists_only_surviving_cases(built):
+    page = read('highlights', 'index.html')
+    import yaml
+    n = 0
+    for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')):
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        slug = str(c['id']).lower().replace(' ', '-')
+        if c.get('highlight'):
+            n += 1
+            assert c['verdict'] == 'survives' and f'id="{slug}"' in page
+        else:
+            assert f'id="{slug}"' not in page
+    assert n >= 1 and 'href="../highlights/"' in read('cases', 'index.html')
+    assert 'badge v-survives' not in page                  # implied by being on this page
+
+
+@pytest.mark.parametrize('highlight', [
+    {'why': 'x', 'follow_up': []},                                       # no concrete next step
+    {'why': 'x', 'follow_up': [{'who': 'someone', 'what': 'y'}]},        # unknown kind of follow-up
+    {'follow_up': [{'who': 'data', 'what': 'y'}]},                       # no reason given
+])
+def test_incomplete_highlight_is_rejected(highlight):
+    import yaml
+    path = os.path.join(ROOT, 'cases', 'TIC38699429', 'case.yaml')
+    c = yaml.safe_load(open(path, encoding='utf-8'))
+    site_build.validate_case(c, path, TESTS)             # fine as it stands
+    c['highlight'] = highlight
+    with pytest.raises(site_build.SchemaError):
+        site_build.validate_case(c, path, TESTS)
+
+
+def test_stylesheet_and_scripts_have_a_version_in_their_address(built):
+    # Without this a returning visitor's browser pairs a new page with its saved copy of the old stylesheet.
+    for page, name in [(read('index.html'), 'style.css'), (read('index.html'), 'app.js'), (read('index.html'), 'demo.js'),
+                       (read('highlights', 'index.html'), 'style.css')]:
+        assert re.search(r'static/' + re.escape(name) + r'\?v=[0-9a-f]{10}"', page), name
+
+
 def test_repository_links_point_at_real_files(built):
     repo = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))['repo']
     n = 0
@@ -165,7 +204,7 @@ def test_missing_source_file_is_rejected():
         for href in re.findall(r'(?:href|src)="([^"#]+)(?:#[^"]*)?"', html):
             if re.match(r'https?:|mailto:|data:', href):
                 continue
-            target = os.path.normpath(os.path.join(os.path.dirname(path), href))
+            target = os.path.normpath(os.path.join(os.path.dirname(path), href.split("?")[0]))   # ?v= is the cache version
             if os.path.isdir(target):
                 target = os.path.join(target, 'index.html')
             assert os.path.exists(target), f'{os.path.relpath(path, site_build.OUT)} links to missing {href}'
@@ -225,6 +264,10 @@ def breakers():
         for t in c['tests']:
             t['outcome'] = 'pass'
 
+    def highlight_on_a_lead(c):
+        c['verdict'] = 'lead'
+        c['highlight'] = {'why': 'x', 'follow_up': [{'who': 'data', 'what': 'y'}]}
+
     def bad_origin(c):
         c['origin'] = 'rumour'
 
@@ -260,9 +303,18 @@ def breakers():
     def no_alt(c):
         c['figures'][0].pop('alt')
 
-    return [drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+    def star_row_without_source(c):
+        c['star'] = {'rows': [{'label': 'Spin', 'value': 'none found'}]}
+
+    def star_without_rows(c):
+        c['star'] = {'intro': 'x', 'rows': []}
+
+    def star_row_bad_kind(c):
+        c['star'] = {'rows': [{'label': 'Age', 'value': 'old', 'source': 'x.json', 'kind': 'vibes'}]}
+
+    return [star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
-            bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
+            highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             bad_publication, submitted_without_go_ahead, published_without_link,
             lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
 
@@ -300,3 +352,160 @@ def test_test_without_applies_to_is_rejected(monkeypatch):
     monkeypatch.setattr(site_build, 'load_yaml', lambda p: bad if p.endswith('tests.yaml') else real(p))
     with pytest.raises(site_build.SchemaError, match='applies_to'):
         site_build.build()
+
+
+# ---- TRICERATOPS scores on case pages (Giacalone et al. 2021 zones) ----
+
+TRI = _site_cfg()['triceratops']
+
+
+def _tri_case(tmp_path, outcome, runs, adjusted=None):
+    """A minimal case folder with TRICERATOPS run files, for go-red checks."""
+    d = tmp_path / 'TIC1'
+    (d / 'data').mkdir(parents=True)
+    for i, (fpp, nfpp) in enumerate(runs, 1):
+        (d / 'data' / f'tri_s{i}.json').write_text(json.dumps({'FPP': fpp, 'NFPP': nfpp}))
+    if adjusted:
+        (d / 'data' / 'fpp_adjusted.json').write_text(json.dumps(adjusted))
+    c = {'id': 'TIC 1', 'tests': [{'test': 'fpp', 'outcome': outcome, 'result': 'x'}]}
+    c['tri'] = site_build.load_triceratops(c, str(d), TRI)
+    return c
+
+
+def test_tri_zones_follow_the_paper():
+    z = lambda f, n: site_build.tri_zone(f, n, TRI)
+    assert z(0.0149, 0.0009) == 'validated'
+    assert z(0.015, 0.0009) == 'likely'          # on the line is not below it
+    assert z(0.0149, 0.001) == 'undecided'       # NFPP too high for either planet zone
+    assert z(0.49, 0.0) == 'likely'
+    assert z(0.5, 0.0) == 'fp_favoured'
+    assert z(0.6, 0.11) == 'nearby'
+    assert z(None, 0.0) == 'unmeasured' and z(0.01, float('nan')) == 'unmeasured'
+
+
+def test_tri_validation_line_matches_frozen_calibration(tmp_path):
+    site_build.check_tri_thresholds(TRI)                      # the real files agree
+    (tmp_path / 'deep_tests_v1.yaml').write_text('triceratops: {validate_below: 0.015}\n')
+    (tmp_path / 'deep_tests_v2.yaml').write_text('triceratops: {validate_below: 0.01}\n')
+    with pytest.raises(site_build.SchemaError, match='differs'):   # go-red: the newest version wins
+        site_build.check_tri_thresholds(TRI, str(tmp_path))
+
+
+def test_fpp_pass_outside_validation_zone_is_rejected(tmp_path):
+    ok = _tri_case(tmp_path / 'a', 'pass', [(0.004, 0.0), (0.009, 0.0)])
+    site_build.check_tri_consistency(ok)
+    for runs in ([(0.004, 0.0), (0.02, 0.0)],      # one run above 1.5%: the worst run counts
+                 [(0.004, 0.002)]):                 # FPP fine, NFPP above 0.1%
+        bad = _tri_case(tmp_path / str(len(runs)) / str(runs[-1][1]), 'pass', runs)
+        with pytest.raises(site_build.SchemaError, match='not in the validation zone'):
+            site_build.check_tri_consistency(bad)
+    site_build.check_tri_consistency(_tri_case(tmp_path / 'b', 'caveat', [(0.075, 0.0)]))
+
+
+def test_fpp_result_without_raw_output_is_rejected(tmp_path):
+    (tmp_path / 'TIC1').mkdir()
+    c = {'id': 'TIC 1', 'tests': [{'test': 'fpp', 'outcome': 'caveat', 'result': 'x'}]}
+    c['tri'] = site_build.load_triceratops(c, str(tmp_path / 'TIC1'), TRI)
+    assert c['tri'] is None
+    with pytest.raises(site_build.SchemaError, match='no TRICERATOPS run output'):
+        site_build.check_tri_consistency(c)
+
+
+def test_unmeasured_triceratops_is_never_a_pass(tmp_path):
+    d = tmp_path / 'TIC1'
+    d.mkdir()
+    (d / 'results.json').write_text(json.dumps({'checks': [
+        {'test': 'fpp.triceratops', 'outcome': 'unmeasured', 'value': None, 'extra': {}}]}))
+    c = {'id': 'TIC 1', 'tests': [{'test': 'fpp', 'outcome': 'pass', 'result': 'x'}]}
+    c['tri'] = site_build.load_triceratops(c, str(d), TRI)
+    assert c['tri']['head']['zone'] == 'unmeasured' and c['tri']['unmeasured'] == 1
+    with pytest.raises(site_build.SchemaError):
+        site_build.check_tri_consistency(c)
+    # a missing NFPP is unmeasured too, not zero
+    (d / 'results.json').write_text(json.dumps({'checks': [
+        {'test': 'fpp.triceratops', 'outcome': 'info', 'value': 0.001, 'extra': {}}]}))
+    assert site_build.load_triceratops(c, str(d), TRI)['head']['zone'] == 'unmeasured'
+
+
+def test_adjusted_scores_need_nearby_scenarios_removed_to_zero_nfpp(tmp_path):
+    c = _tri_case(tmp_path / 'a', 'caveat', [(0.17, 0.10), (0.19, 0.13)],
+                  {'fpp_adjusted': [0.075, 0.075], 'removed_scenarios': ['NTP', 'NEB', 'NEBx2P']})
+    assert [s['zone'] for s in c['tri']['sets']] == ['nearby', 'likely']
+    assert c['tri']['head']['nfpp_text'] == '0%'
+    c = _tri_case(tmp_path / 'b', 'caveat', [(0.20, 0.0005)],
+                  {'fpp_adjusted': [0.06], 'removed_scenarios': ['EB']})
+    assert c['tri']['head']['nfpp_text'] == '0.05%'     # NFPP not recomputed: the raw value is kept
+
+
+def test_case_pages_show_triceratops_scores(built):
+    html = read('cases', 'tic-38699429', 'index.html')
+    panel = html[html.index('id="fpp"'):html.index('</section>', html.index('id="fpp"'))]
+    assert 'FPP' in panel and 'NFPP' in panel and '7.5%' in panel and '17% to 19%' in panel
+    assert '“Likely planet” zone' in panel and 'Giacalone' in panel
+    assert 'records this test as “fail”' in panel      # the log's "fail" is explained next to the scores
+    cards = read('cases', 'index.html')
+    assert re.search(r'FPP</abbr> 7.5%', cards)
+    for f in CASE_FILES:                                 # every fpp result shows its numbers
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
+            assert 'id="fpp"' in read('cases', c['id'].lower().replace(' ', '-'), 'index.html'), c['id']
+
+
+def test_star_section_is_shown_with_sources_and_labels(built):
+    html = read('cases', 'tic-38699429', 'index.html')
+    assert 'id="star"' in html and 'The star' in html
+    assert '>estimate<' in html and '>not found<' in html
+    assert 'star/data/flare_summary.json' in html
+
+
+def test_orbit_player_is_only_on_cases_with_orbit_data(built):
+    with_sim = [f for f in CASE_FILES if os.path.exists(os.path.join(os.path.dirname(f), 'orbit-sim.json'))]
+    assert with_sim, 'no case has an orbit-sim.json'
+    for f in CASE_FILES:
+        slug = yaml.safe_load(open(f, encoding='utf-8'))['id'].lower().replace(' ', '-')
+        html = read('cases', slug, 'index.html')
+        if f in with_sim:
+            assert 'id="orbit-sim"' in html and re.search(r'static/orbit\.js\?v=\w+', html)
+            assert os.path.exists(os.path.join(site_build.OUT, 'cases', slug, 'orbit-sim.json'))
+            assert "forecast or back-cast, not measurements" in html
+        else:
+            assert 'id="orbit-sim"' not in html and 'orbit.js' not in html
+
+
+def test_orbit_data_matches_the_fit_it_names():
+    for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')):
+        d = json.load(open(f, encoding='utf-8'))
+        fit = json.load(open(os.path.join(ROOT, d['source']), encoding='utf-8'))
+        assert d['masses'] == pytest.approx([fit['m1'], fit['m2'], fit['m3']], abs=1e-3)
+        assert d['radii'] == pytest.approx([fit['R1'], fit['R2']], abs=1e-3)
+        assert d['light'][2] == pytest.approx(fit['l3'], abs=1e-3)
+        row = min(d['rows'], key=lambda r: abs(r[0] - fit['Tp2']))
+        assert row[7] == pytest.approx(fit['P1'], rel=2e-3) and row[14] == pytest.approx(fit['P2'], rel=2e-2)
+
+
+@pytest.mark.parametrize('breaker, why', [
+    (lambda d: d.pop('measured_years'), 'missing'),
+    (lambda d: d['rows'].pop(), 'one full row'),
+    (lambda d: d['rows'][3].__setitem__(2, 1.2), 'impossible'),
+    (lambda d: d['rows'][3].__setitem__(5, float('nan')), 'must be a number'),
+    (lambda d: d['years'].__setitem__(4, d['years'][4] + 0.1), 'evenly spaced'),
+    (lambda d: d.__setitem__('light', [0.5, 0.5, 0.5]), 'add up to 1'),
+    (lambda d: d.__setitem__('source', 'cases/nowhere/best_fit.json'), 'not in the repository'),
+])
+def test_broken_orbit_data_is_rejected(breaker, why):
+    f = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')))[0]
+    good = json.load(open(f, encoding='utf-8'))
+    site_build.check_orbit_sim(copy.deepcopy(good), 'TICx')
+    bad = copy.deepcopy(good)
+    breaker(bad)
+    with pytest.raises(site_build.SchemaError, match=why):
+        site_build.check_orbit_sim(bad, 'TICx')
+
+
+def test_cases_page_starts_on_our_own_surviving_finds(built):
+    # Derek, 2026-11-27: the Cases page opens on Origin "Found here" and Status "Survives"; visitors can change both.
+    page = read('cases', 'index.html')
+    assert 'data-filter="verdict" data-default="survives"' in page
+    assert 'data-filter="origin" data-default="own"' in page
+    for value in ('survives', 'own'):           # the default must be a chip that exists, or the script ignores it
+        assert f'data-value="{value}"' in page
