@@ -1,10 +1,10 @@
 # TOI-7552.01 (TIC 235057120): re-vetting an undecided NASA candidate
 
-*Desk analysis of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright, as part of a batch of 8 (see [the batch report](../../searches/toi-revet-batch-2026-11-26/REPORT.md)). Nothing has been submitted anywhere.*
+*Vetting of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright, as part of a batch of 8 (see [the batch report](../../searches/toi-revet-batch-2026-11-26/REPORT.md)). Nothing has been submitted anywhere.*
 
-**Candidate. Survives every desk test. Not confirmed, not submitted anywhere.**
+**Candidate. Survives every vetting test. Not confirmed, not submitted anywhere.**
 
-A NASA candidate about 1.6 times Earth's size around a nearby orange dwarf star. It survives every desk test we have.
+A NASA candidate about 1.6 times Earth's size around a nearby orange dwarf star. It survives every vetting test we have.
 
 NASA flagged a 0.06% dip every 13.17 days on an orange (K-type) dwarf star only 116 parsecs away. Nobody had followed it up.
 

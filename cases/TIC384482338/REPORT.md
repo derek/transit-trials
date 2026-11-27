@@ -1,10 +1,10 @@
 # TOI-7766.01 (TIC 384482338): re-vetting an undecided NASA candidate
 
-*Desk analysis of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright, as part of a batch of 8 (see [the batch report](../../searches/toi-revet-batch-2026-11-26/REPORT.md)). Nothing has been submitted anywhere.*
+*Vetting of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright, as part of a batch of 8 (see [the batch report](../../searches/toi-revet-batch-2026-11-26/REPORT.md)). Nothing has been submitted anywhere.*
 
-**Candidate. Survives every desk test. Not confirmed, not submitted anywhere.**
+**Candidate. Survives every vetting test. Not confirmed, not submitted anywhere.**
 
-A NASA candidate that looks like a giant planet on a 3.7-day orbit around an ageing Sun-like star. It survives every desk test we have.
+A NASA candidate that looks like a giant planet on a 3.7-day orbit around an ageing Sun-like star. It survives every vetting test we have.
 
 NASA flagged a 0.3% dip every 3.67 days on a Sun-like star that has started to swell (2.3 times the Sun's size), 870 parsecs away.
 Nobody had followed it up.

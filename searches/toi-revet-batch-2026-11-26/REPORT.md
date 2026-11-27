@@ -1,6 +1,6 @@
 # Re-vetting 8 undecided NASA candidates (26 November 2026)
 
-*Desk analysis of public data. Done by Claude (model `claude-opus-5-5`) for Derek Gathright. Nothing has been submitted anywhere.*
+*Vetting of public data. Done by Claude (model `claude-opus-5-5`) for Derek Gathright. Nothing has been submitted anywhere.*
 
 This follows the [TOI-7871.01 re-vet](../../cases/TIC279475441/REPORT.md) with the same tests on the rest of its shortlist.
 
@@ -10,14 +10,14 @@ This follows the [TOI-7871.01 re-vet](../../cases/TIC279475441/REPORT.md) with t
 |---|---|---|---|---|---|
 | [TOI-7761.01](../../cases/TIC45636452/REPORT.md) | Sun-like, 336 pc | | **Ruled out: a pair of stars** | Gaia measured the star orbiting a companion of 0.6+ solar masses, on the dip's 26.7-day period | Settled |
 | [TOI-7555.01](../../cases/TIC307036187/REPORT.md) | G subgiant, 642 pc | | **Ruled out: wrong star** | The dip is on a faint star 12" away, which would need a 10% eclipse | Settled |
-| [TOI-7552.01](../../cases/TIC235057120/REPORT.md) | K dwarf, 116 pc | 1.6-1.8 Earth radii, 13.2 days | **Survives every desk test** | On target, right shape, Gaia rules out a star orbiting it; FPP 0.07-0.09 | One ground-based transit light curve plus a high-resolution image |
-| [TOI-7766.01](../../cases/TIC384482338/REPORT.md) | Swelling Sun-like star, 874 pc | 13.9 Earth radii, 3.7 days | **Survives every desk test** | On target, right shape, no tidal stretching (under ~30 Jupiter masses); FPP 0.06-0.09 after our tests | Two or three spectra (planet or brown dwarf), and imaging |
+| [TOI-7552.01](../../cases/TIC235057120/REPORT.md) | K dwarf, 116 pc | 1.6-1.8 Earth radii, 13.2 days | **Survives every vetting test** | On target, right shape, Gaia rules out a star orbiting it; FPP 0.07-0.09 | One ground-based transit light curve plus a high-resolution image |
+| [TOI-7766.01](../../cases/TIC384482338/REPORT.md) | Swelling Sun-like star, 874 pc | 13.9 Earth radii, 3.7 days | **Survives every vetting test** | On target, right shape, no tidal stretching (under ~30 Jupiter masses); FPP 0.06-0.09 after our tests | Two or three spectra (planet or brown dwarf), and imaging |
 | [TOI-7900.01](../../cases/TIC177037840/REPORT.md) | Sun-like, 387 pc | 2.9 Earth radii, 11.2 days | Not settled | Light curve fine, but too shallow for the pixel test to place it | A ground-based transit light curve |
 | [TOI-7879.01](../../cases/TIC237926599/REPORT.md) | F/G dwarf, 515 pc | 4.6 Earth radii, 11.2 days | Not settled | A faint star 8" away could be the source (10% eclipse); FPP 0.54-0.60 | A ground-based transit light curve (8" is easy from the ground) |
 | [TOI-7737.01](../../cases/TIC238334463/REPORT.md) | F subgiant, 1,555 pc | 17-18 Earth radii, 6.2 days | Not settled | On target, but a near-grazing body that big could be a small star; FPP 0.24-0.67 | Spectra |
 | [TOI-7673.01](../../cases/TIC25154148/REPORT.md) | K giant, 622 pc | 13 Earth radii, 27.5 days | Not settled | The 14-hour dip needs a giant host, which points to the target, but the pixel test fails its own check here and there is a weak second-dip hint | A ground-based light curve or imaging; spectra |
 
-**Two of eight are false positives, two survive every desk test, four stay open.** None is validated: validation needs a
+**Two of eight are false positives, two survive every vetting test, four stay open.** None is validated: validation needs a
 false-positive probability under 1.5% and, in practice, a sharp image. Every remaining question needs a telescope.
 
 ## How the 8 were chosen

@@ -1,15 +1,15 @@
 # TOI-7871.01 (TIC 279475441): re-vetting an undecided NASA candidate
 
-*Desk analysis of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright. Nothing has been submitted anywhere.*
+*Vetting of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright. Nothing has been submitted anywhere.*
 
 ## The short version
 
-NASA lists TOI-7871.01 as a "planet candidate" that nobody has decided on yet. It is a 0.06% dip every 2.68 days on a bright, slightly evolved F-type star 790 parsecs away. We ran every desk test in the transit-trial process on it, and added two new ones.
+NASA lists TOI-7871.01 as a "planet candidate" that nobody has decided on yet. It is a 0.06% dip every 2.68 days on a bright, slightly evolved F-type star 790 parsecs away. We ran every vetting test in the transit-trial process on it, and added two new ones.
 
 **We could not settle it.** We narrowed it down to two explanations:
 
 1. **A planet grazing the edge of the target star.** If the dip comes from something orbiting the target itself, that something is planet-mass: under about 3 Jupiter masses. The star shows no tidal "egg-shape" stretching. Its size would be about 7 to 8 Earth radii, but because it only grazes the star, the size is uncertain.
-2. **Two small stars eclipsing each other, hidden in the target's glare.** They would have to be a faint, unseen companion of the target (or a background pair) within a few arcseconds of it. Their light would be diluted about 20 to 100 times. No desk test can rule this out.
+2. **Two small stars eclipsing each other, hidden in the target's glare.** They would have to be a faint, unseen companion of the target (or a background pair) within a few arcseconds of it. Their light would be diluted about 20 to 100 times. No vetting test can rule this out.
 
 TRICERATOPS rates the second explanation more likely: a false-positive probability of 0.87 as is, or 0.84 after removing the scenarios our tests exclude. Validation needs under 0.015. That number mostly reflects how little is known about close companions of this star, not a test the dip failed.
 
@@ -27,7 +27,7 @@ We filtered NASA's list of 5,322 undecided candidates (TFOPWG PC or APC, list fe
 - period under 30 days
 - **zero** follow-up observations on ExoFOP
 
-13 candidates passed. TOI-7871.01 had the most data: 41 sectors, because it sits near the south pole of TESS's view. It also had two red flags a desk test can check:
+13 candidates passed. TOI-7871.01 had the most data: 41 sectors, because it sits near the south pole of TESS's view. It also had two red flags a vetting test can check:
 
 - **The dip is too short.** A body crossing the middle of this 2.2-solar-radius star would take about 5.2 hours. The dip lasts about 1.8 hours.
 - **Gaia saw the star wobble.** Its RUWE of 1.75 can mean a hidden companion star.

@@ -1,14 +1,14 @@
 # Settling four undecided NASA candidates and our two leads (27 Nov 2026)
 
 **In one line:** one lead became a measured result (TIC 167304040 has a third star on a 16-year orbit), one NASA candidate
-moved up to "survives every desk test" (TOI-7900.01), and four stay unsettled, each with the one observation that would finish it.
+moved up to "survives every vetting test" (TOI-7900.01), and four stay unsettled, each with the one observation that would finish it.
 
 Nothing here was sent outside the project.
 
 | Object | Before | Now | What changed | What would settle it |
 |---|---|---|---|---|
 | **TIC 167304040** (our triple-star lead) | Lead: a drift, orbit unknown (9 to 27 years) | **Survives: third star, 15.9-year orbit** | Eclipse times from the ASAS survey (2000-2009) added to TESS; the drift repeats | Gaia DR4 (2 Dec 2026); a third set of lines in existing spectra |
-| **TOI-7900.01** | Lead: pixels couldn't place the dip | **Survives every desk test** (not validated) | Calibrated pixel test excludes the last possible neighbour | Sharp imaging (companion under 2") |
+| **TOI-7900.01** | Lead: pixels couldn't place the dip | **Survives every vetting test** (not validated) | Calibrated pixel test excludes the last possible neighbour | Sharp imaging (companion under 2") |
 | **TOI-7879.01** | Lead: target or a star 8" away | Lead, leaning to the target | The 8" star is disfavoured at 2.8 scatters; 3 needed | One ground-based transit light curve; then spectra |
 | **TOI-7737.01** | Lead: planet or small star | Lead, unchanged | No new data exist | Two or three radial velocities |
 | **TOI-7673.01** | Lead: pixels can't confirm the target | Lead, unchanged | Shown that the pixels have no power here at all | Ground-based light curve or sharp imaging |
