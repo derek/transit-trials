@@ -435,6 +435,8 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .followup { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent, var(--good)); border-radius: 8px; }
 .followup h2 { font-size: 1rem; margin: 0 0 .3rem; }
 .followup p, .followup ul { margin: .2rem 0; }
+.download { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 1.2rem 0 0; }
+.download .small { flex: 1 1 260px; min-width: 0; color: var(--muted); }
 .history { list-style: none; padding: 0; margin: 0; }
 .history li { padding: .35rem 0; border-bottom: 1px solid var(--line); }
 .history .when, .trichip .when { color: var(--muted); font-variant-numeric: tabular-nums; }

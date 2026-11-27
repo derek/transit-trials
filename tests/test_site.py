@@ -225,11 +225,12 @@ def test_origin_and_publication_are_shown(built):
     assert 'Origin: NASA candidate' in toi and 'exofop.ipac.caltech.edu' in toi and 'What the source says' in toi
     own = read('cases', 'tic-278139343', 'index.html')
     assert 'Origin: Found here' in own and 'Publication: Not submitted' in own
-    assert 'Publication: Paper drafted' in read('cases', 'tic-38699429', 'index.html')
+    ember = read('cases', 'tic-38699429', 'index.html')
+    assert 'Paper drafted' not in ember and 'Publication: Not submitted' in ember  # drafts are not shown (Derek, 27 Nov)
     gaia = read('cases', 'tic-93622019', 'index.html')
     assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
     cards = read('cases', 'index.html')
-    assert 'data-origin="toi"' in cards and 'data-publication="drafted"' in cards
+    assert 'data-origin="toi"' in cards and 'data-publication="drafted"' not in cards
 
 
 def test_images_have_alt_text(built):
@@ -560,7 +561,7 @@ def test_every_case_page_has_a_labelled_artists_impression(built):
         c = yaml.safe_load(open(f, encoding='utf-8'))
         slug = c['id'].lower().replace(' ', '-')
         html = read('cases', slug, 'index.html')
-        assert '<img src="art.svg"' in html and "Artist's impression, not a photo." in html, slug
+        assert '<img src="art.svg"' in html and "Artist's impression, not a photo." not in html, slug
         svg = read('cases', slug, 'art.svg')
         xml.dom.minidom.parseString(svg)                      # well-formed
         assert '<title>Artist&#x27;s impression of' in svg, slug    # the label travels with the image file

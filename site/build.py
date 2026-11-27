@@ -214,6 +214,10 @@ def load_cases(site, tests):
         c['origin_info'] = site['origins'][c['origin']]
         c['sources'] = c.get('sources', [])
         c['publication'] = c.get('publication', {'state': 'none'})
+        if c['publication']['state'] == 'drafted':
+            # Paper drafts left the public repo (PR #118) and Derek's rule is no papers
+            # unless he asks, so a draft is not shown on the site (Derek, 27 Nov 2026).
+            c['publication'] = {'state': 'none'}
         c['publication_info'] = site['publication'][c['publication']['state']]
         if c['publication'].get('href'):
             c['publication']['href_url'] = repo_href(site, os.path.basename(os.path.dirname(path)), c['publication']['href'])
