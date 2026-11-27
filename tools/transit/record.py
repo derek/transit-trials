@@ -84,5 +84,14 @@ class Recorder:
     def verdict(self, tic, signal_id, outcome, reason):
         self.run.add(tic, 'verdict', outcome, reason=reason, signal_id=signal_id)
 
+    def null_survivor(self, tic, signal_id, sde=None, mode=''):
+        """An upside-down signal that passed every gate other than the search score (pipeline.null_cutoffs returns
+        them). Written as a 'verdict' row of the inverted run so the project's false-alarm count is one query
+        (tools/tries.py; docs/METHOD_AUDIT.md finding 13). Only for recorders opened with data_kind='inverted'."""
+        if self.run.data_kind != 'inverted':
+            raise ValueError('null_survivor is for upside-down (inverted) runs only')
+        self.run.add(tic, 'verdict', 'pass', value=sde, signal_id=signal_id,
+                     reason=f'upside-down signal passes every gate but the search score ({mode} score {sde}): a false alarm of this search')
+
     def flush(self):
         return self.run.flush()

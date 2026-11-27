@@ -1,0 +1,169 @@
+{
+ "gate_file": "periodic_gates_v6",
+ "answer_key_rows": {
+  "planet": 150,
+  "fp": 150
+ },
+ "development_half": {
+  "kept": 52,
+  "n_planets": 87,
+  "caught": 38,
+  "n_fps": 69
+ },
+ "planets_kept_range": [
+  0.4926454875362509,
+  0.6944934444068238
+ ],
+ "fps_caught_range": [
+  0.43378559191253313,
+  0.6623133405656112
+ ],
+ "measurement_left_toi_period": {
+  "planet": 12,
+  "fp": 9
+ },
+ "first_failure_of_lost_planets": {
+  "G1_oot (fail)": 9,
+  "G1_oe (fail)": 3,
+  "G1_single (fail)": 3,
+  "G1_seasons (fail)": 3,
+  "G1_sec (fail)": 2,
+  "G1_oe (unmeasured)": 1,
+  "G1_snr (fail)": 1,
+  "G1b_consistency (unmeasured)": 1
+ },
+ "false_positives_not_caught": [
+  {
+   "toi": "1426.01",
+   "tic": 128501004,
+   "comment": "v-shaped"
+  },
+  {
+   "toi": "854.01",
+   "tic": 160222069,
+   "comment": "offset on TIC 160221748 (Tmag~14.4) in SPOC-s1-s69; retired as TFOP FP/NEB"
+  },
+  {
+   "toi": "3890.01",
+   "tic": 18017227,
+   "comment": "found in faint-star QLP search"
+  },
+  {
+   "toi": "4257.01",
+   "tic": 75208638,
+   "comment": "found in faint-star QLP search; offset on TIC 75208617 in SPOC s62; retired as TFOP FP/NEB"
+  },
+  {
+   "toi": "2250.01",
+   "tic": 264303333,
+   "comment": "retired as TFOP FP/NEB; Centroid shifts likely due to low-SNR in sectors with scattered light."
+  },
+  {
+   "toi": "7905.01",
+   "tic": 13574905,
+   "comment": "evolved host; low SNR; CTOI from Marco Montalto"
+  },
+  {
+   "toi": "2483.01",
+   "tic": 219151731,
+   "comment": "very minor depth-aperture correlation; retired by TFOP as NEB"
+  },
+  {
+   "toi": "2118.01",
+   "tic": 17416749,
+   "comment": "Active star but clear and phased signal; some depth-aperture correlation; 2 stars in pixel; artifact TIC 17416751 close by"
+  },
+  {
+   "toi": "979.01",
+   "tic": 5772442,
+   "comment": "Saturn-sized; Slight centroid shift; potentially blended (BEB or diluted planet); need SG1 to check"
+  },
+  {
+   "toi": "5440.01",
+   "tic": 29374525,
+   "comment": "found in faint-star QLP search"
+  },
+  {
+   "toi": "4337.01",
+   "tic": 399642071,
+   "comment": "low SNR; possible instrument systematics; v-shaped; retired as TFOP FP/NEB"
+  },
+  {
+   "toi": "1617.01",
+   "tic": 322202434,
+   "comment": "retired as TFOP FP/NEB; potential synchronization in s18; some depth-aperture correlation"
+  },
+  {
+   "toi": "1623.01",
+   "tic": 407394748,
+   "comment": "consistent centroid offset towards TIC 407394747; retired as TFOP FP/NEB"
+  },
+  {
+   "toi": "1034.01",
+   "tic": 400595342,
+   "comment": "TFOP FP; retired as NEB"
+  },
+  {
+   "toi": "2042.01",
+   "tic": 269424395,
+   "comment": "potential centroid offset"
+  },
+  {
+   "toi": "4135.01",
+   "tic": 288471040,
+   "comment": "found in faint-star QLP search; significant centroid offset and depth aperture correlation; likely NEB"
+  },
+  {
+   "toi": "4110.01",
+   "tic": 230075120,
+   "comment": "found in faint-star QLP search; retired as NEB on TIC 230075121"
+  },
+  {
+   "toi": "1329.01",
+   "tic": 345996087,
+   "comment": "retired as TFOP FP/NEB; clear offset in recent TESS data"
+  },
+  {
+   "toi": "611.01",
+   "tic": 154459165,
+   "comment": "possible offset towards 154459164; retired as TFOP FP/NEB"
+  },
+  {
+   "toi": "957.01",
+   "tic": 249067445,
+   "comment": "Rstar = 1.96 Rsun in TIC. Rp = 4 Re."
+  },
+  {
+   "toi": "1343.01",
+   "tic": 358631536,
+   "comment": "Some depth-aperture correlation; crowded field; retired as TFOP FP/NEB"
+  },
+  {
+   "toi": "7245.01",
+   "tic": 305026599,
+   "comment": "found in faint-star QLP search"
+  }
+ ],
+ "pooled_null": {
+  "false_alarms": 0,
+  "vetted_upside_down_signals": 575,
+  "searches": [
+   "gdwarf-south-cvz-2026-11-26",
+   "gdwarf-south-cvz-s2-2026-11-26",
+   "mdwarf-north-cvz-2026-11-26",
+   "mdwarf-north-cvz-qlp-2026-11-26",
+   "mdwarf-south-cvz-qlp-2026-11-26",
+   "usp-kmdwarfs-2026-11-26"
+  ]
+ },
+ "summary": {
+  "counts": {
+   "planet": 150,
+   "fp": 150
+  },
+  "skipped_no_data": 9,
+  "toi_list_fetched_utc": "2026-11-27T03:08:43.272164+00:00",
+  "seed": 2027,
+  "seconds": 835
+ }
+}

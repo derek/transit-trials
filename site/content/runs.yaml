@@ -692,3 +692,15 @@
     - {label: Gaia-check signals passing, n: 2, note: "of 58; 0 of 39 upside-down signals"}
   completeness: "Not a search. A small answer key (60 + 60). The small-planet set keeps 2 of the same 60 giants. Losing hot Jupiters to phase-curve and secondary-eclipse checks is the next thing to fix, in a version 2 developed on half of the answer key"
   source: searches/giant-gates-validation-2026-11-27/numbers.json
+- id: scorecard-purity
+  name: Giving the scorecard a false-positive side
+  date: 2026-11-27
+  kind: planets
+  sample: "300 NASA candidates under 8 Earth radii whose fate is settled (150 confirmed or known planets, 150 false positives, fixed random seed), and the stored upside-down signals of six earlier searches (906 stars)"
+  result: "Not a search: new lines for the scorecard that every change is scored against, after an audit found it only measured planets kept. On the development half of the answer key the cheap checks keep 52 of 87 real small planets and catch 38 of 69 false positives; most of the false positives that slip through sit on a neighbouring star, which the pixel test is there for. No upside-down signal passes"
+  funnel:
+    - {label: Stars searched upside down (replayed), n: 906}
+    - {label: Upside-down signals judged, n: 575}
+    - {label: Passed the gates (false alarms), n: 0, note: "none passes even with the search-score gate switched off"}
+  completeness: "Not a search. Answer key, development half: 52 of 87 planets kept (95% range 49-69%), 38 of 69 false positives caught (43-66%). Source: searches/scorecard-purity-2026-11-27/numbers.json"
+  source: searches/scorecard-purity-2026-11-27/numbers.json
