@@ -1,8 +1,37 @@
 {
  "test": "fpp.triceratops",
- "outcome": "unmeasured",
- "value": null,
+ "outcome": "info",
+ "value": 0.02186250332030082,
  "cut": "FPP < 0.015 validates (failing does not rule out)",
- "reason": "ImportError: cannot import name 'trapz' from 'numpy' (/usr/local/lib/python3.13/site-packages/numpy/__init__.py)",
- "extra": {}
+ "reason": "NFPP 2.2e-76; not validated (needs < 0.015); not a rejection",
+ "extra": {
+  "NFPP": 2.2071967944891e-76,
+  "top": [
+   [
+    93622019,
+    "TP",
+    0.8101845132188102
+   ],
+   [
+    93622019,
+    "PTP",
+    0.16795298346088888
+   ],
+   [
+    93622019,
+    "PEB",
+    0.011296108167901888
+   ],
+   [
+    93622019,
+    "SEB",
+    0.010566395152408677
+   ],
+   [
+    93622019,
+    "STP",
+    1.759572799483354e-16
+   ]
+  ]
+ }
 }

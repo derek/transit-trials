@@ -58,9 +58,12 @@ search cannot pass one. Two signals failed nothing else:
   could not rule out a large body (cutout light curve too noisy).
 
 Neither is a TOI or CTOI, and an ADS search (27 Nov) found no paper naming either star or Gaia id.
-Both are giant-sized, so a low-mass star (an eclipsing pair of very unequal stars) is as likely as
-a planet; only radial velocities can tell. TRICERATOPS and LEO-Vetter results: see
-`data/deep_info/<tic>.json` (information only; they cannot change a verdict here).
+TRICERATOPS (one run each, `scripts/s08_triceratops.py`): TIC 93622019 FPP 0.022, NFPP ~0 (81% planet on
+the target; just above the 0.015 validation bar); TIC 445886244 FPP 0.44, NFPP 0.37 (30% from a neighbour,
+TIC 445886248, that our own pixel test excludes). LEO-Vetter flags neither. A single TRICERATOPS run varies
+(docs/METHOD_AUDIT.md), so these numbers are indicative. All of it is information only: the verdict stays
+'fail' on G3. Both are giant-sized, so a low-mass star is as likely as a planet; only radial velocities can
+tell. Details: `data/deep_info/` (verdict run `2026-11-27_gaia-dr3-transit-candidates-deep-info_fb7b2c`).
 
 ## Side finding about Gaia's periods
 
@@ -87,6 +90,8 @@ QLP_FLUX=det_flux python3 ../scripts/triage.py run_qlp_det_flux --qlp; cd ..
 python3 scripts/s04_gaia_period.py; python3 scripts/s05_tesscut.py 252932222 2001475735 445886244
 python3 scripts/triage_tesscut.py; python3 scripts/s06_catalogues.py
 python3 scripts/s07_deep_info.py 93622019 data/run_qlp; python3 scripts/s07_deep_info.py 445886244 data/run_tesscut
+python3 scripts/s08_triceratops.py 93622019 data/run_qlp; python3 scripts/s08_triceratops.py 445886244 data/run_tesscut
+TT_MODEL=<model id> python3 scripts/record_deep.py
 TT_MODEL=<model id> python3 scripts/analyse.py --record
 ```
 Light curves come from the shared cache (`lccache`); nothing bulky is stored here.
