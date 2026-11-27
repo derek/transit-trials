@@ -2,7 +2,7 @@
 
 Reviewed as a tough journal referee would, by Claude at Derek's request. Nothing was submitted or sent anywhere. Nothing in the papers, cases or website was changed; this file only lists problems and fixes.
 
-- **Paper A:** "TIC 300560295: a tilted triple star whose eclipses are switching on" (the draft document; the repo copy from PR #67 was not on `main` yet when this was written). Checked against `cases/TIC300560295/orbit-model/`.
+- **Paper A:** "TIC 300560295: a tilted triple star whose eclipses are switching on" (`cases/TIC300560295/paper/TIC300560295_paper_draft.md`; same text and section numbers as the draft document). Checked against `cases/TIC300560295/orbit-model/`.
 - **Paper B:** "A Habitable-Zone Sub-Neptune Candidate Transiting the Nearby M5 Dwarf TIC 38699429" (`discovery-tess-planets/paper/TIC38699429_paper.tex` in the project files). Checked against that folder's `data/` and `scripts/`, the earlier `falsify/` and `data/` folders, and MAST.
 
 ## Plain-language summary
@@ -152,7 +152,6 @@ The introduction says none of the earlier listings mentions a third star. But th
 ## What I did not do
 - I did not re-run any fit, sampler or TRICERATOPS; findings come from reading the scripts and raw outputs, hand arithmetic, and the MAST query above.
 - The literature check was a handful of searches, not a systematic one.
-- I reviewed the triple-star text in the draft document; if the repo copy from PR #67 differs, the section numbers here may not line up.
 
 ## Sources consulted outside the project
 - TESS-SPOC HLSP description, https://archive.stsci.edu/hlsp/tess-spoc (full-frame transit search from May 2021; DV products from Sector 36; multi-sector search of Sectors 56-69; targets include stars within 100 pc).
