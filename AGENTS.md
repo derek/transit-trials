@@ -19,6 +19,9 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Run TRICERATOPS on every survivor: any candidate that the star, fit, pixel and LEO-Vetter tests did not rule out (step 7 of [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md)). `tools/transit` `deep_periodic` does this by default; it skips only candidates already ruled out. Report FPP and NFPP together.
 - Set detection cutoffs from an upside-down (null) run of the same search on the same sample.
 - Make every new gate fail once on purpose, and add it to `tests/`.
+- Make every sensitivity test show what moved: start it away from the best fit, and call a result identical to the start *unmeasured*.
+- Start a hold-out fit from scratch, never from a fit that saw the held-out data.
+- Report every comparison you computed, misses included, and quote the spread between methods next to the statistical error.
 - Write `provenance.json` next to each run's output (`tools/provenance.py`).
 - Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`.
 - Look up a TIC star's Gaia data with `lc.gaia_for_tic(tic)`. The TIC's GAIA column holds **DR2** ids, which are not always the same number in DR3 (TIC 193980106); using it as a DR3 id fails silently.
