@@ -1,0 +1,39 @@
+{
+ "calibration": {
+  "calibration/sdb_gates_v1.yaml": "b5d9339909c5c7c1b7c688f046310185e20ec83e5877ddaa83e014b9de74f2d0"
+ },
+ "command": [
+  "-"
+ ],
+ "ctoi_fetched_utc": "2026-11-27T03:27:41Z",
+ "git_dirty": true,
+ "git_sha": "570a05e448c963155f885330c365cee1a0b67175",
+ "inputs": {
+  "searches/hot-subdwarfs-tesscut-s2-2026-11-27/data/remaining_637.csv.gz": "33f8fff4bf1c29ab1f126cf3270dbf344beaf6594463706c0ac97a799d955f43",
+  "searches/hot-subdwarfs-tesscut-s3a-2026-11-27/data/sample.csv.gz": "52ab99fe89b8c0e14a45eb82932f5763c01c815e020fda38f8246ab4ea6f98e0"
+ },
+ "light_curves": "TESScut 15x15 cutouts via lccache (local bulk), 3x3-px photometry; regenerate with scripts/s02_tesscut.py",
+ "model": "claude-opus-5-5",
+ "own_null_sde": 82.82820394792611,
+ "own_null_ses": 1096.8566930277716,
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "riptide-ffa": "0.2.7",
+ "toi_fetched_utc": "2026-11-27T03:08:43Z",
+ "utc": "2026-11-27T15:17:29Z",
+ "verdict_runs": [
+  "2026-11-27_hot-subdwarfs-culpan22-candidates-g145-no2min-tesscut-s3a_ea5729",
+  "2026-11-27_hot-subdwarfs-culpan22-candidates-g145-no2min-tesscut-s3a_7adc84"
+ ]
+}
