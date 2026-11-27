@@ -1,0 +1,3775 @@
+{
+ "gate_set": "planet",
+ "not_applied": [
+  "G3_size",
+  "G4_dur",
+  "G0b_known",
+  "G0b_tce"
+ ],
+ "stars_in_sample": 210,
+ "stars_searched": 210,
+ "stars_null": 210,
+ "search_errors": [],
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 15.759451398837776
+ },
+ "frozen_v6": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_max_passing": {
+  "semi": null,
+  "coherent": {
+   "sde": 15.76,
+   "tic": 150272918,
+   "P": 1.1318,
+   "n_passing": 1
+  }
+ },
+ "null_peaks_vetted": 528,
+ "null_vet_errors": 0,
+ "real_peaks_vetted": 513,
+ "real_vet_errors": 0,
+ "real_peaks_above_cut": 513,
+ "stars_above_cut": 138,
+ "above_cut_known": 99,
+ "above_cut_new": 218,
+ "above_cut_copies": 196,
+ "new_first_fail": {
+  "G1_sec": 71,
+  "G1_oot": 143,
+  "G1_oe": 2,
+  "G1_depth": 2
+ },
+ "passed_all_cheap": [],
+ "new_detail": [
+  {
+   "tic": 41032824,
+   "P": 0.59675,
+   "sde": 156.5,
+   "mode": "semi",
+   "amp_ppm": 527,
+   "dur_h": 0.87,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41032824,
+   "P": 0.69621,
+   "sde": 211.0,
+   "mode": "coherent",
+   "amp_ppm": 654,
+   "dur_h": 0.91,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41232189,
+   "P": 0.74669,
+   "sde": 48.0,
+   "mode": "semi",
+   "amp_ppm": 52,
+   "dur_h": 1.85,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41232189,
+   "P": 0.52835,
+   "sde": 185.8,
+   "mode": "coherent",
+   "amp_ppm": 84,
+   "dur_h": 1.67,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41258428,
+   "P": 5.15886,
+   "sde": 48.6,
+   "mode": "coherent",
+   "amp_ppm": 5857,
+   "dur_h": 23.11,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41331819,
+   "P": 1.40002,
+   "sde": 39.9,
+   "mode": "semi",
+   "amp_ppm": 35,
+   "dur_h": 7.62,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41364284,
+   "P": 0.505,
+   "sde": 123.8,
+   "mode": "coherent",
+   "amp_ppm": 101,
+   "dur_h": 2.46,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149161075,
+   "P": 0.53604,
+   "sde": 57.0,
+   "mode": "semi",
+   "amp_ppm": 55,
+   "dur_h": 2.92,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149250753,
+   "P": 0.53121,
+   "sde": 216.0,
+   "mode": "semi",
+   "amp_ppm": 2466,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149250753,
+   "P": 1.44185,
+   "sde": 561.5,
+   "mode": "coherent",
+   "amp_ppm": 3450,
+   "dur_h": 0.65,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149250753,
+   "P": 0.53121,
+   "sde": 528.4,
+   "mode": "coherent",
+   "amp_ppm": 2455,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149303648,
+   "P": 0.75824,
+   "sde": 61.8,
+   "mode": "semi",
+   "amp_ppm": 151,
+   "dur_h": 2.68,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149420896,
+   "P": 1.21398,
+   "sde": 47.0,
+   "mode": "semi",
+   "amp_ppm": 2198,
+   "dur_h": 0.61,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149420896,
+   "P": 0.57128,
+   "sde": 117.8,
+   "mode": "coherent",
+   "amp_ppm": 2184,
+   "dur_h": 0.6,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149444545,
+   "P": 0.74445,
+   "sde": 63.1,
+   "mode": "semi",
+   "amp_ppm": 646,
+   "dur_h": 1.87,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149573437,
+   "P": 0.69233,
+   "sde": 51.4,
+   "mode": "semi",
+   "amp_ppm": 316,
+   "dur_h": 3.48,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149573437,
+   "P": 0.51655,
+   "sde": 38.6,
+   "mode": "semi",
+   "amp_ppm": 553,
+   "dur_h": 0.58,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149573437,
+   "P": 0.58262,
+   "sde": 64.9,
+   "mode": "coherent",
+   "amp_ppm": 308,
+   "dur_h": 3.16,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149935510,
+   "P": 16.75808,
+   "sde": 25.1,
+   "mode": "semi",
+   "amp_ppm": 126,
+   "dur_h": 18.83,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149935510,
+   "P": 1.78986,
+   "sde": 39.4,
+   "mode": "coherent",
+   "amp_ppm": 44,
+   "dur_h": 9.72,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149935510,
+   "P": 3.35066,
+   "sde": 29.9,
+   "mode": "coherent",
+   "amp_ppm": 69,
+   "dur_h": 11.02,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149989242,
+   "P": 0.61632,
+   "sde": 44.5,
+   "mode": "semi",
+   "amp_ppm": 302,
+   "dur_h": 3.28,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150066811,
+   "P": 0.68314,
+   "sde": 39.9,
+   "mode": "semi",
+   "amp_ppm": 448,
+   "dur_h": 2.39,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150066811,
+   "P": 0.70484,
+   "sde": 25.6,
+   "mode": "semi",
+   "amp_ppm": 330,
+   "dur_h": 2.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150066811,
+   "P": 0.68314,
+   "sde": 64.6,
+   "mode": "coherent",
+   "amp_ppm": 506,
+   "dur_h": 1.82,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150275595,
+   "P": 0.52268,
+   "sde": 50.3,
+   "mode": "semi",
+   "amp_ppm": 309,
+   "dur_h": 1.66,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150275595,
+   "P": 0.65336,
+   "sde": 117.7,
+   "mode": "coherent",
+   "amp_ppm": 292,
+   "dur_h": 1.68,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150275595,
+   "P": 1.00181,
+   "sde": 96.1,
+   "mode": "coherent",
+   "amp_ppm": 421,
+   "dur_h": 0.82,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150299167,
+   "P": 0.59127,
+   "sde": 34.5,
+   "mode": "coherent",
+   "amp_ppm": 37,
+   "dur_h": 3.21,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150319463,
+   "P": 0.65688,
+   "sde": 21.0,
+   "mode": "semi",
+   "amp_ppm": 341,
+   "dur_h": 0.63,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150319463,
+   "P": 1.06744,
+   "sde": 20.3,
+   "mode": "semi",
+   "amp_ppm": 303,
+   "dur_h": 0.84,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150319463,
+   "P": 0.57477,
+   "sde": 43.3,
+   "mode": "coherent",
+   "amp_ppm": 354,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150319463,
+   "P": 0.60228,
+   "sde": 39.8,
+   "mode": "coherent",
+   "amp_ppm": 452,
+   "dur_h": 0.41,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150357935,
+   "P": 0.54719,
+   "sde": 35.9,
+   "mode": "semi",
+   "amp_ppm": 436,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150357935,
+   "P": 0.59693,
+   "sde": 82.9,
+   "mode": "coherent",
+   "amp_ppm": 443,
+   "dur_h": 0.41,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150357935,
+   "P": 1.14412,
+   "sde": 74.0,
+   "mode": "coherent",
+   "amp_ppm": 471,
+   "dur_h": 0.43,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150439289,
+   "P": 0.61586,
+   "sde": 178.2,
+   "mode": "semi",
+   "amp_ppm": 38,
+   "dur_h": 3.35,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167039658,
+   "P": 2.6209,
+   "sde": 94.2,
+   "mode": "coherent",
+   "amp_ppm": 115,
+   "dur_h": 14.06,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167089430,
+   "P": 2.23567,
+   "sde": 16.1,
+   "mode": "semi",
+   "amp_ppm": 29,
+   "dur_h": 12.03,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167162824,
+   "P": 1.16464,
+   "sde": 28.2,
+   "mode": "coherent",
+   "amp_ppm": 101,
+   "dur_h": 6.34,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167167795,
+   "P": 1.44493,
+   "sde": 18.7,
+   "mode": "coherent",
+   "amp_ppm": 59,
+   "dur_h": 7.8,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167249549,
+   "P": 0.57027,
+   "sde": 1296.5,
+   "mode": "semi",
+   "amp_ppm": 793,
+   "dur_h": 2.61,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167249549,
+   "P": 1.42602,
+   "sde": 4255.5,
+   "mode": "coherent",
+   "amp_ppm": 800,
+   "dur_h": 7.66,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167304218,
+   "P": 1.13818,
+   "sde": 77.6,
+   "mode": "semi",
+   "amp_ppm": 141,
+   "dur_h": 0.85,
+   "first_fail": "G1_oe",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167304218,
+   "P": 0.54435,
+   "sde": 59.0,
+   "mode": "semi",
+   "amp_ppm": 269,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167304218,
+   "P": 0.59383,
+   "sde": 134.8,
+   "mode": "coherent",
+   "amp_ppm": 270,
+   "dur_h": 0.41,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167304218,
+   "P": 1.13818,
+   "sde": 117.7,
+   "mode": "coherent",
+   "amp_ppm": 285,
+   "dur_h": 0.43,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167342583,
+   "P": 1.8993,
+   "sde": 55.3,
+   "mode": "semi",
+   "amp_ppm": 735,
+   "dur_h": 0.71,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167342583,
+   "P": 0.55862,
+   "sde": 201.6,
+   "mode": "coherent",
+   "amp_ppm": 545,
+   "dur_h": 0.85,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167342583,
+   "P": 1.22897,
+   "sde": 175.9,
+   "mode": "coherent",
+   "amp_ppm": 572,
+   "dur_h": 0.88,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167344196,
+   "P": 0.67288,
+   "sde": 250.1,
+   "mode": "coherent",
+   "amp_ppm": 127,
+   "dur_h": 3.63,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167416766,
+   "P": 0.55372,
+   "sde": 1124.5,
+   "mode": "semi",
+   "amp_ppm": 67,
+   "dur_h": 2.54,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167416766,
+   "P": 3.10027,
+   "sde": 659.8,
+   "mode": "semi",
+   "amp_ppm": 345,
+   "dur_h": 1.02,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167523976,
+   "P": 0.77601,
+   "sde": 37.3,
+   "mode": "semi",
+   "amp_ppm": 142,
+   "dur_h": 4.16,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167571515,
+   "P": 0.81412,
+   "sde": 28.7,
+   "mode": "semi",
+   "amp_ppm": 212,
+   "dur_h": 1.22,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167571515,
+   "P": 0.90806,
+   "sde": 53.8,
+   "mode": "coherent",
+   "amp_ppm": 452,
+   "dur_h": 0.5,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167571515,
+   "P": 0.62625,
+   "sde": 53.6,
+   "mode": "coherent",
+   "amp_ppm": 389,
+   "dur_h": 0.53,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167694397,
+   "P": 6.05786,
+   "sde": 42.9,
+   "mode": "coherent",
+   "amp_ppm": 1278,
+   "dur_h": 24.38,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176931266,
+   "P": 0.55235,
+   "sde": 175.6,
+   "mode": "semi",
+   "amp_ppm": 831,
+   "dur_h": 0.59,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176931266,
+   "P": 1.1434,
+   "sde": 328.4,
+   "mode": "coherent",
+   "amp_ppm": 831,
+   "dur_h": 0.6,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176931266,
+   "P": 1.04332,
+   "sde": 326.4,
+   "mode": "coherent",
+   "amp_ppm": 850,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176935619,
+   "P": 0.72701,
+   "sde": 31.2,
+   "mode": "semi",
+   "amp_ppm": 20,
+   "dur_h": 3.79,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176935619,
+   "P": 0.72699,
+   "sde": 22.6,
+   "mode": "coherent",
+   "amp_ppm": 20,
+   "dur_h": 3.52,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176954768,
+   "P": 0.68274,
+   "sde": 130.6,
+   "mode": "semi",
+   "amp_ppm": 75,
+   "dur_h": 3.12,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176957378,
+   "P": 0.54845,
+   "sde": 21.3,
+   "mode": "semi",
+   "amp_ppm": 130,
+   "dur_h": 0.59,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176957378,
+   "P": 0.50649,
+   "sde": 18.2,
+   "mode": "semi",
+   "amp_ppm": 171,
+   "dur_h": 0.99,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176957378,
+   "P": 0.50649,
+   "sde": 30.9,
+   "mode": "coherent",
+   "amp_ppm": 380,
+   "dur_h": 0.49,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177018777,
+   "P": 3.82904,
+   "sde": 58.1,
+   "mode": "coherent",
+   "amp_ppm": 1082,
+   "dur_h": 20.67,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177080157,
+   "P": 1.08542,
+   "sde": 84.7,
+   "mode": "semi",
+   "amp_ppm": 1485,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177080157,
+   "P": 1.08542,
+   "sde": 139.7,
+   "mode": "coherent",
+   "amp_ppm": 1466,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177080157,
+   "P": 0.51911,
+   "sde": 115.7,
+   "mode": "coherent",
+   "amp_ppm": 1497,
+   "dur_h": 0.41,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177118089,
+   "P": 0.70252,
+   "sde": 84.1,
+   "mode": "semi",
+   "amp_ppm": 2475,
+   "dur_h": 0.46,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177118089,
+   "P": 0.60654,
+   "sde": 83.6,
+   "mode": "semi",
+   "amp_ppm": 1960,
+   "dur_h": 0.44,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177118089,
+   "P": 0.5514,
+   "sde": 137.4,
+   "mode": "coherent",
+   "amp_ppm": 1701,
+   "dur_h": 0.59,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177118089,
+   "P": 0.64316,
+   "sde": 131.9,
+   "mode": "coherent",
+   "amp_ppm": 1773,
+   "dur_h": 0.44,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179214048,
+   "P": 0.53466,
+   "sde": 36.2,
+   "mode": "semi",
+   "amp_ppm": 705,
+   "dur_h": 0.42,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179214048,
+   "P": 1.22972,
+   "sde": 61.8,
+   "mode": "coherent",
+   "amp_ppm": 702,
+   "dur_h": 0.44,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179246511,
+   "P": 2.29061,
+   "sde": 41.9,
+   "mode": "semi",
+   "amp_ppm": 99,
+   "dur_h": 12.23,
+   "first_fail": "G1_oe",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179371967,
+   "P": 2.59765,
+   "sde": 30.2,
+   "mode": "coherent",
+   "amp_ppm": 70,
+   "dur_h": 10.12,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179637067,
+   "P": 0.55581,
+   "sde": 20.8,
+   "mode": "semi",
+   "amp_ppm": 142,
+   "dur_h": 1.69,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179637067,
+   "P": 0.57493,
+   "sde": 57.2,
+   "mode": "coherent",
+   "amp_ppm": 223,
+   "dur_h": 3.08,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 277180669,
+   "P": 0.57329,
+   "sde": 171.8,
+   "mode": "coherent",
+   "amp_ppm": 3154,
+   "dur_h": 0.43,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 287298969,
+   "P": 1.28517,
+   "sde": 26.8,
+   "mode": "semi",
+   "amp_ppm": 145,
+   "dur_h": 6.9,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 287298969,
+   "P": 0.70589,
+   "sde": 20.2,
+   "mode": "semi",
+   "amp_ppm": 152,
+   "dur_h": 1.84,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 293268667,
+   "P": 0.58996,
+   "sde": 1039.2,
+   "mode": "semi",
+   "amp_ppm": 86,
+   "dur_h": 1.73,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 293271232,
+   "P": 0.67281,
+   "sde": 32.9,
+   "mode": "semi",
+   "amp_ppm": 851,
+   "dur_h": 3.66,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 293271232,
+   "P": 1.13732,
+   "sde": 94.1,
+   "mode": "coherent",
+   "amp_ppm": 899,
+   "dur_h": 3.84,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 372852125,
+   "P": 0.59689,
+   "sde": 67.6,
+   "mode": "semi",
+   "amp_ppm": 761,
+   "dur_h": 0.41,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 373606887,
+   "P": 3.44637,
+   "sde": 116.4,
+   "mode": "coherent",
+   "amp_ppm": 292,
+   "dur_h": 11.12,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 374858533,
+   "P": 1.04798,
+   "sde": 41.4,
+   "mode": "semi",
+   "amp_ppm": 147,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 374858533,
+   "P": 0.56233,
+   "sde": 40.0,
+   "mode": "semi",
+   "amp_ppm": 135,
+   "dur_h": 0.43,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 374858533,
+   "P": 0.53677,
+   "sde": 61.5,
+   "mode": "coherent",
+   "amp_ppm": 139,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 374944608,
+   "P": 0.85102,
+   "sde": 37.9,
+   "mode": "semi",
+   "amp_ppm": 235,
+   "dur_h": 4.59,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 374944608,
+   "P": 1.41701,
+   "sde": 123.8,
+   "mode": "coherent",
+   "amp_ppm": 406,
+   "dur_h": 4.13,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 375035877,
+   "P": 0.50592,
+   "sde": 54.0,
+   "mode": "semi",
+   "amp_ppm": 138,
+   "dur_h": 1.64,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 375035877,
+   "P": 0.55191,
+   "sde": 47.2,
+   "mode": "semi",
+   "amp_ppm": 137,
+   "dur_h": 1.69,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 375035877,
+   "P": 0.50592,
+   "sde": 110.1,
+   "mode": "coherent",
+   "amp_ppm": 457,
+   "dur_h": 0.41,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 375035877,
+   "P": 1.05783,
+   "sde": 96.7,
+   "mode": "coherent",
+   "amp_ppm": 134,
+   "dur_h": 1.67,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 375089061,
+   "P": 1.0766,
+   "sde": 56.0,
+   "mode": "coherent",
+   "amp_ppm": 203,
+   "dur_h": 5.85,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 389674804,
+   "P": 2.60114,
+   "sde": 38.5,
+   "mode": "semi",
+   "amp_ppm": 672,
+   "dur_h": 1.57,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 389674804,
+   "P": 0.60026,
+   "sde": 83.7,
+   "mode": "coherent",
+   "amp_ppm": 555,
+   "dur_h": 1.83,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 404765784,
+   "P": 0.5526,
+   "sde": 34.5,
+   "mode": "semi",
+   "amp_ppm": 1060,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 404765784,
+   "P": 1.15543,
+   "sde": 32.0,
+   "mode": "semi",
+   "amp_ppm": 1133,
+   "dur_h": 0.43,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 404765784,
+   "P": 0.5526,
+   "sde": 52.9,
+   "mode": "coherent",
+   "amp_ppm": 1057,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 404765784,
+   "P": 0.60283,
+   "sde": 39.5,
+   "mode": "coherent",
+   "amp_ppm": 1018,
+   "dur_h": 0.42,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 404929908,
+   "P": 0.54814,
+   "sde": 18.8,
+   "mode": "semi",
+   "amp_ppm": 472,
+   "dur_h": 0.59,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 31273219,
+   "P": 2.41534,
+   "sde": 42.5,
+   "mode": "coherent",
+   "amp_ppm": 321,
+   "dur_h": 13.01,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 40335866,
+   "P": 0.51199,
+   "sde": 46.2,
+   "mode": "semi",
+   "amp_ppm": 1623,
+   "dur_h": 0.44,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 40335866,
+   "P": 1.17757,
+   "sde": 41.3,
+   "mode": "semi",
+   "amp_ppm": 1675,
+   "dur_h": 0.43,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 40335866,
+   "P": 0.51199,
+   "sde": 61.5,
+   "mode": "coherent",
+   "amp_ppm": 1666,
+   "dur_h": 0.41,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 40719527,
+   "P": 1.20441,
+   "sde": 196.5,
+   "mode": "coherent",
+   "amp_ppm": 92,
+   "dur_h": 6.54,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41085863,
+   "P": 0.684,
+   "sde": 32.1,
+   "mode": "semi",
+   "amp_ppm": 225,
+   "dur_h": 3.65,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41232448,
+   "P": 0.68161,
+   "sde": 73.4,
+   "mode": "semi",
+   "amp_ppm": 382,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41232448,
+   "P": 0.53014,
+   "sde": 66.5,
+   "mode": "semi",
+   "amp_ppm": 340,
+   "dur_h": 0.83,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41232448,
+   "P": 0.68161,
+   "sde": 224.7,
+   "mode": "coherent",
+   "amp_ppm": 384,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41259805,
+   "P": 82.23025,
+   "sde": 77.1,
+   "mode": "semi",
+   "amp_ppm": 2098,
+   "dur_h": 5.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41362881,
+   "P": 1.32318,
+   "sde": 133.2,
+   "mode": "semi",
+   "amp_ppm": 6670,
+   "dur_h": 0.63,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 41362881,
+   "P": 0.54484,
+   "sde": 215.8,
+   "mode": "coherent",
+   "amp_ppm": 6793,
+   "dur_h": 0.59,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 141531810,
+   "P": 0.55028,
+   "sde": 36.8,
+   "mode": "semi",
+   "amp_ppm": 576,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 141531810,
+   "P": 0.60031,
+   "sde": 31.6,
+   "mode": "semi",
+   "amp_ppm": 589,
+   "dur_h": 0.42,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 141531810,
+   "P": 1.03457,
+   "sde": 55.0,
+   "mode": "coherent",
+   "amp_ppm": 419,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149247707,
+   "P": 1.14458,
+   "sde": 84.7,
+   "mode": "semi",
+   "amp_ppm": 1555,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149247707,
+   "P": 0.60595,
+   "sde": 274.9,
+   "mode": "coherent",
+   "amp_ppm": 1606,
+   "dur_h": 0.57,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149253645,
+   "P": 4.6929,
+   "sde": 126.9,
+   "mode": "semi",
+   "amp_ppm": 358,
+   "dur_h": 12.33,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149253645,
+   "P": 12.53838,
+   "sde": 68.2,
+   "mode": "semi",
+   "amp_ppm": 441,
+   "dur_h": 12.33,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149253645,
+   "P": 75.08844,
+   "sde": 100.4,
+   "mode": "coherent",
+   "amp_ppm": 1657,
+   "dur_h": 17.09,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149393230,
+   "P": 0.52499,
+   "sde": 29.5,
+   "mode": "coherent",
+   "amp_ppm": 170,
+   "dur_h": 2.83,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149498198,
+   "P": 1.24642,
+   "sde": 16.7,
+   "mode": "coherent",
+   "amp_ppm": 31,
+   "dur_h": 6.73,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149540525,
+   "P": 0.53121,
+   "sde": 66.6,
+   "mode": "coherent",
+   "amp_ppm": 2353,
+   "dur_h": 2.91,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149542947,
+   "P": 0.64138,
+   "sde": 30.2,
+   "mode": "semi",
+   "amp_ppm": 86,
+   "dur_h": 0.89,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149542947,
+   "P": 1.17585,
+   "sde": 26.4,
+   "mode": "semi",
+   "amp_ppm": 82,
+   "dur_h": 1.21,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149542947,
+   "P": 0.96195,
+   "sde": 52.2,
+   "mode": "coherent",
+   "amp_ppm": 112,
+   "dur_h": 0.96,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149574542,
+   "P": 12.03161,
+   "sde": 34.5,
+   "mode": "semi",
+   "amp_ppm": 138,
+   "dur_h": 16.87,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149630117,
+   "P": 0.87085,
+   "sde": 46.8,
+   "mode": "semi",
+   "amp_ppm": 825,
+   "dur_h": 4.43,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149630117,
+   "P": 0.73575,
+   "sde": 116.8,
+   "mode": "coherent",
+   "amp_ppm": 606,
+   "dur_h": 3.8,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149971754,
+   "P": 1.02026,
+   "sde": 186.8,
+   "mode": "coherent",
+   "amp_ppm": 425,
+   "dur_h": 5.47,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149993918,
+   "P": 0.61974,
+   "sde": 167.1,
+   "mode": "semi",
+   "amp_ppm": 719,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149993918,
+   "P": 0.55088,
+   "sde": 403.4,
+   "mode": "coherent",
+   "amp_ppm": 710,
+   "dur_h": 0.62,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 149993918,
+   "P": 1.17062,
+   "sde": 397.8,
+   "mode": "coherent",
+   "amp_ppm": 753,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150066631,
+   "P": 0.50428,
+   "sde": 44.2,
+   "mode": "semi",
+   "amp_ppm": 216,
+   "dur_h": 2.75,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150066631,
+   "P": 1.14018,
+   "sde": 81.7,
+   "mode": "coherent",
+   "amp_ppm": 357,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150250617,
+   "P": 1.38612,
+   "sde": 12.2,
+   "mode": "semi",
+   "amp_ppm": 19,
+   "dur_h": 5.75,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150250959,
+   "P": 0.52673,
+   "sde": 61.6,
+   "mode": "coherent",
+   "amp_ppm": 77,
+   "dur_h": 2.81,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150274649,
+   "P": 0.52005,
+   "sde": 87.4,
+   "mode": "semi",
+   "amp_ppm": 1055,
+   "dur_h": 0.41,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150274649,
+   "P": 0.62406,
+   "sde": 39.1,
+   "mode": "semi",
+   "amp_ppm": 857,
+   "dur_h": 0.42,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150274649,
+   "P": 0.62406,
+   "sde": 73.5,
+   "mode": "coherent",
+   "amp_ppm": 844,
+   "dur_h": 0.42,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150298326,
+   "P": 0.73181,
+   "sde": 13.4,
+   "mode": "semi",
+   "amp_ppm": 54,
+   "dur_h": 3.97,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150299501,
+   "P": 5.38226,
+   "sde": 43.4,
+   "mode": "coherent",
+   "amp_ppm": 955,
+   "dur_h": 24.68,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150324086,
+   "P": 2.31177,
+   "sde": 44.0,
+   "mode": "semi",
+   "amp_ppm": 470,
+   "dur_h": 11.39,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150324086,
+   "P": 0.52866,
+   "sde": 86.8,
+   "mode": "coherent",
+   "amp_ppm": 388,
+   "dur_h": 2.9,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150356406,
+   "P": 0.63018,
+   "sde": 37.6,
+   "mode": "coherent",
+   "amp_ppm": 78,
+   "dur_h": 3.47,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150357404,
+   "P": 5.20752,
+   "sde": 55.4,
+   "mode": "semi",
+   "amp_ppm": 509,
+   "dur_h": 4.27,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150357404,
+   "P": 1.20622,
+   "sde": 51.0,
+   "mode": "semi",
+   "amp_ppm": 356,
+   "dur_h": 6.56,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150394126,
+   "P": 0.91668,
+   "sde": 21.7,
+   "mode": "semi",
+   "amp_ppm": 453,
+   "dur_h": 0.41,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150394126,
+   "P": 1.03892,
+   "sde": 31.3,
+   "mode": "coherent",
+   "amp_ppm": 174,
+   "dur_h": 0.83,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150394126,
+   "P": 1.08717,
+   "sde": 19.1,
+   "mode": "coherent",
+   "amp_ppm": 154,
+   "dur_h": 0.84,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 150428039,
+   "P": 1.30668,
+   "sde": 23.4,
+   "mode": "semi",
+   "amp_ppm": 271,
+   "dur_h": 7.03,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167039570,
+   "P": 0.68752,
+   "sde": 16.7,
+   "mode": "semi",
+   "amp_ppm": 581,
+   "dur_h": 0.41,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167045028,
+   "P": 3.03206,
+   "sde": 96.6,
+   "mode": "coherent",
+   "amp_ppm": 3480,
+   "dur_h": 16.31,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167164058,
+   "P": 1.9303,
+   "sde": 31.5,
+   "mode": "semi",
+   "amp_ppm": 57,
+   "dur_h": 10.39,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167164058,
+   "P": 53.92049,
+   "sde": 23.0,
+   "mode": "semi",
+   "amp_ppm": 224,
+   "dur_h": 17.52,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167164058,
+   "P": 13.51134,
+   "sde": 41.0,
+   "mode": "coherent",
+   "amp_ppm": 127,
+   "dur_h": 12.27,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167250311,
+   "P": 0.50182,
+   "sde": 125.6,
+   "mode": "semi",
+   "amp_ppm": 510,
+   "dur_h": 1.19,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167250311,
+   "P": 0.50181,
+   "sde": 182.4,
+   "mode": "coherent",
+   "amp_ppm": 511,
+   "dur_h": 1.19,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167250311,
+   "P": 0.59144,
+   "sde": 148.3,
+   "mode": "coherent",
+   "amp_ppm": 393,
+   "dur_h": 1.82,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167343133,
+   "P": 0.99382,
+   "sde": 654.3,
+   "mode": "semi",
+   "amp_ppm": 116,
+   "dur_h": 5.36,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167343133,
+   "P": 25.00641,
+   "sde": 690.3,
+   "mode": "coherent",
+   "amp_ppm": 303,
+   "dur_h": 19.25,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167367237,
+   "P": 0.52974,
+   "sde": 52.1,
+   "mode": "semi",
+   "amp_ppm": 492,
+   "dur_h": 2.83,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167367237,
+   "P": 0.50047,
+   "sde": 99.2,
+   "mode": "coherent",
+   "amp_ppm": 276,
+   "dur_h": 2.74,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167419950,
+   "P": 0.62665,
+   "sde": 129.0,
+   "mode": "semi",
+   "amp_ppm": 584,
+   "dur_h": 1.99,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167419950,
+   "P": 0.92475,
+   "sde": 171.2,
+   "mode": "coherent",
+   "amp_ppm": 602,
+   "dur_h": 3.77,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167549317,
+   "P": 1.69879,
+   "sde": 74.9,
+   "mode": "semi",
+   "amp_ppm": 87,
+   "dur_h": 9.18,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167601581,
+   "P": 0.54284,
+   "sde": 52.5,
+   "mode": "semi",
+   "amp_ppm": 1173,
+   "dur_h": 0.59,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167601581,
+   "P": 0.62038,
+   "sde": 41.2,
+   "mode": "semi",
+   "amp_ppm": 1285,
+   "dur_h": 0.46,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167601581,
+   "P": 1.00812,
+   "sde": 122.8,
+   "mode": "coherent",
+   "amp_ppm": 1180,
+   "dur_h": 0.57,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167601581,
+   "P": 0.69793,
+   "sde": 86.5,
+   "mode": "coherent",
+   "amp_ppm": 1141,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 167751145,
+   "P": 1.49244,
+   "sde": 16.9,
+   "mode": "coherent",
+   "amp_ppm": 41,
+   "dur_h": 8.1,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176936735,
+   "P": 0.61162,
+   "sde": 50.0,
+   "mode": "semi",
+   "amp_ppm": 27,
+   "dur_h": 3.35,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176955379,
+   "P": 0.66795,
+   "sde": 907.0,
+   "mode": "semi",
+   "amp_ppm": 206,
+   "dur_h": 1.8,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176985365,
+   "P": 1.0545,
+   "sde": 50.0,
+   "mode": "semi",
+   "amp_ppm": 519,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176985365,
+   "P": 0.62029,
+   "sde": 42.5,
+   "mode": "semi",
+   "amp_ppm": 466,
+   "dur_h": 0.62,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 176985365,
+   "P": 0.55826,
+   "sde": 60.1,
+   "mode": "coherent",
+   "amp_ppm": 536,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177019757,
+   "P": 0.58238,
+   "sde": 62.4,
+   "mode": "semi",
+   "amp_ppm": 956,
+   "dur_h": 0.6,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177019757,
+   "P": 0.65518,
+   "sde": 59.5,
+   "mode": "semi",
+   "amp_ppm": 955,
+   "dur_h": 0.59,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177019757,
+   "P": 0.50959,
+   "sde": 117.3,
+   "mode": "coherent",
+   "amp_ppm": 1001,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177039558,
+   "P": 1.68845,
+   "sde": 17.0,
+   "mode": "coherent",
+   "amp_ppm": 188,
+   "dur_h": 0.68,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177118177,
+   "P": 2.5043,
+   "sde": 545.7,
+   "mode": "coherent",
+   "amp_ppm": 893,
+   "dur_h": 3.97,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177165092,
+   "P": 0.55646,
+   "sde": 14.1,
+   "mode": "semi",
+   "amp_ppm": 103,
+   "dur_h": 1.51,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177165092,
+   "P": 0.59357,
+   "sde": 13.6,
+   "mode": "semi",
+   "amp_ppm": 337,
+   "dur_h": 0.55,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177165092,
+   "P": 0.51937,
+   "sde": 23.6,
+   "mode": "coherent",
+   "amp_ppm": 94,
+   "dur_h": 2.01,
+   "first_fail": "G1_depth",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 177165092,
+   "P": 0.96454,
+   "sde": 20.8,
+   "mode": "coherent",
+   "amp_ppm": 290,
+   "dur_h": 0.58,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179120455,
+   "P": 1.08127,
+   "sde": 54.5,
+   "mode": "coherent",
+   "amp_ppm": 108,
+   "dur_h": 1.68,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179213889,
+   "P": 1.17682,
+   "sde": 16.4,
+   "mode": "semi",
+   "amp_ppm": 39,
+   "dur_h": 6.31,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179233210,
+   "P": 6.91831,
+   "sde": 37.4,
+   "mode": "semi",
+   "amp_ppm": 2724,
+   "dur_h": 14.03,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179243106,
+   "P": 0.51821,
+   "sde": 23.5,
+   "mode": "semi",
+   "amp_ppm": 139,
+   "dur_h": 2.32,
+   "first_fail": "G1_depth",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179243106,
+   "P": 0.55807,
+   "sde": 19.1,
+   "mode": "semi",
+   "amp_ppm": 195,
+   "dur_h": 1.27,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179243106,
+   "P": 0.59793,
+   "sde": 27.3,
+   "mode": "coherent",
+   "amp_ppm": 180,
+   "dur_h": 1.26,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179246484,
+   "P": 0.65324,
+   "sde": 88.8,
+   "mode": "coherent",
+   "amp_ppm": 268,
+   "dur_h": 3.52,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179438643,
+   "P": 1.13952,
+   "sde": 136.5,
+   "mode": "coherent",
+   "amp_ppm": 613,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179575669,
+   "P": 0.56469,
+   "sde": 676.2,
+   "mode": "semi",
+   "amp_ppm": 1987,
+   "dur_h": 0.62,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 179575669,
+   "P": 1.19996,
+   "sde": 1650.1,
+   "mode": "coherent",
+   "amp_ppm": 1960,
+   "dur_h": 0.61,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 231744384,
+   "P": 1.07059,
+   "sde": 20.6,
+   "mode": "coherent",
+   "amp_ppm": 53,
+   "dur_h": 1.67,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 231744384,
+   "P": 0.71371,
+   "sde": 20.5,
+   "mode": "coherent",
+   "amp_ppm": 50,
+   "dur_h": 1.76,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 276863693,
+   "P": 0.51304,
+   "sde": 133.6,
+   "mode": "semi",
+   "amp_ppm": 1798,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 309699112,
+   "P": 0.53874,
+   "sde": 22.0,
+   "mode": "semi",
+   "amp_ppm": 74,
+   "dur_h": 2.92,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 364323133,
+   "P": 0.54373,
+   "sde": 18.2,
+   "mode": "semi",
+   "amp_ppm": 349,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 364323133,
+   "P": 1.02704,
+   "sde": 16.1,
+   "mode": "semi",
+   "amp_ppm": 291,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 364323133,
+   "P": 1.14786,
+   "sde": 34.1,
+   "mode": "coherent",
+   "amp_ppm": 376,
+   "dur_h": 0.43,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 364323133,
+   "P": 1.02703,
+   "sde": 31.5,
+   "mode": "coherent",
+   "amp_ppm": 293,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 372908110,
+   "P": 0.61514,
+   "sde": 43.6,
+   "mode": "coherent",
+   "amp_ppm": 67,
+   "dur_h": 3.29,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 373846934,
+   "P": 0.52807,
+   "sde": 21.1,
+   "mode": "semi",
+   "amp_ppm": 96,
+   "dur_h": 1.67,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 373846934,
+   "P": 0.62221,
+   "sde": 39.5,
+   "mode": "coherent",
+   "amp_ppm": 125,
+   "dur_h": 1.18,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 375061989,
+   "P": 0.50431,
+   "sde": 43.7,
+   "mode": "semi",
+   "amp_ppm": 135,
+   "dur_h": 2.77,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 375061989,
+   "P": 0.52981,
+   "sde": 25.4,
+   "mode": "semi",
+   "amp_ppm": 101,
+   "dur_h": 2.81,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 389746092,
+   "P": 0.58711,
+   "sde": 299.8,
+   "mode": "coherent",
+   "amp_ppm": 1675,
+   "dur_h": 0.41,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 389746092,
+   "P": 0.53818,
+   "sde": 293.3,
+   "mode": "coherent",
+   "amp_ppm": 1630,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 389865251,
+   "P": 5.73108,
+   "sde": 13.2,
+   "mode": "semi",
+   "amp_ppm": 145,
+   "dur_h": 5.23,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  },
+  {
+   "tic": 389865251,
+   "P": 13.33382,
+   "sde": 26.1,
+   "mode": "coherent",
+   "amp_ppm": 149,
+   "dur_h": 8.73,
+   "first_fail": "G1_sec",
+   "known": [],
+   "dup_of": null
+  }
+ ],
+ "known_detail": [
+  {
+   "tic": 41360638,
+   "P": 0.94241,
+   "sde": 45.3,
+   "mode": "semi",
+   "amp_ppm": 148,
+   "dur_h": 2.83,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5278614896718338560 RRAB P=0.471183",
+    "VSX Gaia DR3 5278610086343652992 RRAB P=0.53733"
+   ],
+   "dup_of": 0.942426492756818
+  },
+  {
+   "tic": 41360638,
+   "P": 0.94243,
+   "sde": 21.2,
+   "mode": "semi",
+   "amp_ppm": 137,
+   "dur_h": 3.41,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5278614896718338560 RRAB P=0.471183",
+    "VSX Gaia DR3 5278610086343652992 RRAB P=0.53733"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 41360638,
+   "P": 0.9424,
+   "sde": 76.5,
+   "mode": "coherent",
+   "amp_ppm": 149,
+   "dur_h": 2.75,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5278614896718338560 RRAB P=0.471183",
+    "VSX Gaia DR3 5278610086343652992 RRAB P=0.53733"
+   ],
+   "dup_of": 0.942426492756818
+  },
+  {
+   "tic": 41360638,
+   "P": 0.94242,
+   "sde": 45.3,
+   "mode": "coherent",
+   "amp_ppm": 137,
+   "dur_h": 3.41,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5278614896718338560 RRAB P=0.471183",
+    "VSX Gaia DR3 5278610086343652992 RRAB P=0.53733"
+   ],
+   "dup_of": 0.942426492756818
+  },
+  {
+   "tic": 41591536,
+   "P": 0.54714,
+   "sde": 17.2,
+   "mode": "semi",
+   "amp_ppm": 118,
+   "dur_h": 2.92,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5284310298215762048 RRAB P=0.54715"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 41591536,
+   "P": 0.54714,
+   "sde": 31.5,
+   "mode": "coherent",
+   "amp_ppm": 117,
+   "dur_h": 2.94,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5284310298215762048 RRAB P=0.54715"
+   ],
+   "dup_of": 0.5471364480423809
+  },
+  {
+   "tic": 149161075,
+   "P": 0.53637,
+   "sde": 26.6,
+   "mode": "semi",
+   "amp_ppm": 50,
+   "dur_h": 2.86,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4661127762095177472 RRAB P=0.53797"
+   ],
+   "dup_of": 0.5360424306134959
+  },
+  {
+   "tic": 150033237,
+   "P": 1.44851,
+   "sde": 15.1,
+   "mode": "semi",
+   "amp_ppm": 95,
+   "dur_h": 2.78,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5476406700553192576 RRAB P=0.5807"
+   ],
+   "dup_of": 1.4485105217389016
+  },
+  {
+   "tic": 150033237,
+   "P": 1.44851,
+   "sde": 25.8,
+   "mode": "coherent",
+   "amp_ppm": 95,
+   "dur_h": 2.78,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5476406700553192576 RRAB P=0.5807"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 150443185,
+   "P": 2.59365,
+   "sde": 40.3,
+   "mode": "semi",
+   "amp_ppm": 40035,
+   "dur_h": 4.01,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX RX Pic EA P=2.593666"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 150443185,
+   "P": 1.29468,
+   "sde": 16.9,
+   "mode": "semi",
+   "amp_ppm": 8208,
+   "dur_h": 7.02,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX RX Pic EA P=2.593666"
+   ],
+   "dup_of": 2.5936506904221863
+  },
+  {
+   "tic": 150443185,
+   "P": 2.59367,
+   "sde": 98.7,
+   "mode": "coherent",
+   "amp_ppm": 39909,
+   "dur_h": 4.01,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX RX Pic EA P=2.593666"
+   ],
+   "dup_of": 2.5936506904221863
+  },
+  {
+   "tic": 179213686,
+   "P": 0.51341,
+   "sde": 32.2,
+   "mode": "semi",
+   "amp_ppm": 129,
+   "dur_h": 2.79,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658336342593989504 RRAB P=0.46333",
+    "VSX Gaia DR3 4658336338397169920 RRAB P=0.5134"
+   ],
+   "dup_of": 0.5134067736353273
+  },
+  {
+   "tic": 179213686,
+   "P": 1.145,
+   "sde": 26.8,
+   "mode": "semi",
+   "amp_ppm": 207,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658336273875028992 RRAB P=0.50767"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179213686,
+   "P": 0.51341,
+   "sde": 67.0,
+   "mode": "coherent",
+   "amp_ppm": 131,
+   "dur_h": 2.79,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658336342593989504 RRAB P=0.46333",
+    "VSX Gaia DR3 4658336338397169920 RRAB P=0.5134"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179213686,
+   "P": 1.145,
+   "sde": 47.1,
+   "mode": "coherent",
+   "amp_ppm": 208,
+   "dur_h": 0.6,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658336273875028992 RRAB P=0.50767"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179214048,
+   "P": 0.6416,
+   "sde": 42.1,
+   "mode": "semi",
+   "amp_ppm": 695,
+   "dur_h": 0.43,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658339125732134656 RRAB P=0.55102"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179214048,
+   "P": 1.01586,
+   "sde": 88.4,
+   "mode": "coherent",
+   "amp_ppm": 605,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658338472951514368 E P=1.62651",
+    "VSX Gaia DR3 4658339224609269376 RRAB P=0.56604"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179246025,
+   "P": 0.88863,
+   "sde": 20.0,
+   "mode": "semi",
+   "amp_ppm": 102,
+   "dur_h": 4.79,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658333868770977280 RRAB P=0.66661"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179246025,
+   "P": 0.88863,
+   "sde": 30.9,
+   "mode": "coherent",
+   "amp_ppm": 102,
+   "dur_h": 4.79,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658333868770977280 RRAB P=0.66661"
+   ],
+   "dup_of": 0.8886276904141668
+  },
+  {
+   "tic": 179508816,
+   "P": 1.05544,
+   "sde": 73.6,
+   "mode": "semi",
+   "amp_ppm": 1566,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658175607802449280 E P=1.31932",
+    "VSX Gaia DR3 4658175981430839296 E P=1.41061",
+    "VSX Gaia DR3 4658175985703662080 RRAB P=0.75283"
+   ],
+   "dup_of": 1.0554383815863153
+  },
+  {
+   "tic": 179508816,
+   "P": 0.5555,
+   "sde": 59.0,
+   "mode": "semi",
+   "amp_ppm": 1809,
+   "dur_h": 0.42,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658175710881672064 RRAB P=0.462317"
+   ],
+   "dup_of": 0.5554946692892911
+  },
+  {
+   "tic": 179508816,
+   "P": 1.05544,
+   "sde": 149.7,
+   "mode": "coherent",
+   "amp_ppm": 1584,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658175607802449280 E P=1.31932",
+    "VSX Gaia DR3 4658175981430839296 E P=1.41061",
+    "VSX Gaia DR3 4658175985703662080 RRAB P=0.75283"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179508816,
+   "P": 0.55549,
+   "sde": 122.6,
+   "mode": "coherent",
+   "amp_ppm": 1817,
+   "dur_h": 0.42,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658175710881672064 RRAB P=0.462317"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 231744905,
+   "P": 0.7361,
+   "sde": 36.0,
+   "mode": "semi",
+   "amp_ppm": 84,
+   "dur_h": 3.98,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658785454441734272 E P=0.73609",
+    "VSX Gaia DR3 4658787172442419456 RRC P=0.326395",
+    "Gaia DR3 EB 4658785454441734272 P=0.73609 sep=26\""
+   ],
+   "dup_of": 0.7360902222270531
+  },
+  {
+   "tic": 231744905,
+   "P": 0.73608,
+   "sde": 19.4,
+   "mode": "semi",
+   "amp_ppm": 84,
+   "dur_h": 3.95,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658785454441734272 E P=0.73609",
+    "VSX Gaia DR3 4658787172442419456 RRC P=0.326395",
+    "Gaia DR3 EB 4658785454441734272 P=0.73609 sep=26\""
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 231744905,
+   "P": 1.10413,
+   "sde": 51.2,
+   "mode": "coherent",
+   "amp_ppm": 77,
+   "dur_h": 5.33,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658785454441734272 E P=0.73609",
+    "Gaia DR3 EB 4658785454441734272 P=0.73609 sep=26\""
+   ],
+   "dup_of": 0.7360902222270531
+  },
+  {
+   "tic": 231744905,
+   "P": 0.73609,
+   "sde": 33.7,
+   "mode": "coherent",
+   "amp_ppm": 85,
+   "dur_h": 4.04,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658785454441734272 E P=0.73609",
+    "VSX Gaia DR3 4658787172442419456 RRC P=0.326395",
+    "Gaia DR3 EB 4658785454441734272 P=0.73609 sep=26\""
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 277022967,
+   "P": 3.92432,
+   "sde": 24.1,
+   "mode": "semi",
+   "amp_ppm": 614,
+   "dur_h": 14.63,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4657280845863943296 DCEP P=4.92009"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 277022967,
+   "P": 3.92439,
+   "sde": 19.5,
+   "mode": "semi",
+   "amp_ppm": 612,
+   "dur_h": 14.62,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4657280845863943296 DCEP P=4.92009"
+   ],
+   "dup_of": 3.924316030646191
+  },
+  {
+   "tic": 277022967,
+   "P": 3.92435,
+   "sde": 20.8,
+   "mode": "coherent",
+   "amp_ppm": 613,
+   "dur_h": 14.63,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4657280845863943296 DCEP P=4.92009"
+   ],
+   "dup_of": 3.924316030646191
+  },
+  {
+   "tic": 277180669,
+   "P": 0.52552,
+   "sde": 176.2,
+   "mode": "semi",
+   "amp_ppm": 3232,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4657091386206828416 RRAB P=0.60107",
+    "VSX Gaia DR3 4657114613430863360 RRAB P=0.450687"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 277180669,
+   "P": 1.38545,
+   "sde": 145.8,
+   "mode": "semi",
+   "amp_ppm": 3118,
+   "dur_h": 0.46,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4657114991387922176 E P=1.1906"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 277180669,
+   "P": 0.52552,
+   "sde": 201.7,
+   "mode": "coherent",
+   "amp_ppm": 3213,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4657091386206828416 RRAB P=0.60107",
+    "VSX Gaia DR3 4657114613430863360 RRAB P=0.450687"
+   ],
+   "dup_of": 0.5255150329613294
+  },
+  {
+   "tic": 364322160,
+   "P": 0.53397,
+   "sde": 16.5,
+   "mode": "semi",
+   "amp_ppm": 153,
+   "dur_h": 2.63,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4756065574627910912 RRAB P=0.53396"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 364322160,
+   "P": 0.53398,
+   "sde": 48.2,
+   "mode": "coherent",
+   "amp_ppm": 155,
+   "dur_h": 2.51,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4756065574627910912 RRAB P=0.53396"
+   ],
+   "dup_of": 0.5339734206116967
+  },
+  {
+   "tic": 372852125,
+   "P": 0.54715,
+   "sde": 75.5,
+   "mode": "semi",
+   "amp_ppm": 714,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX LMC V4792 RRAB P=0.72845"
+   ],
+   "dup_of": 0.5471510142349224
+  },
+  {
+   "tic": 372852125,
+   "P": 0.54715,
+   "sde": 132.2,
+   "mode": "coherent",
+   "amp_ppm": 715,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX LMC V4792 RRAB P=0.72845"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 389570172,
+   "P": 0.82373,
+   "sde": 43.2,
+   "mode": "semi",
+   "amp_ppm": 132,
+   "dur_h": 4.44,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4659399840914179328 RRAB P=0.57527"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 389570172,
+   "P": 0.82373,
+   "sde": 29.1,
+   "mode": "semi",
+   "amp_ppm": 131,
+   "dur_h": 4.47,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4659399840914179328 RRAB P=0.57527"
+   ],
+   "dup_of": 0.8237293058132564
+  },
+  {
+   "tic": 389570172,
+   "P": 0.82372,
+   "sde": 98.4,
+   "mode": "coherent",
+   "amp_ppm": 131,
+   "dur_h": 4.44,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4659399840914179328 RRAB P=0.57527"
+   ],
+   "dup_of": 0.8237293058132564
+  },
+  {
+   "tic": 389570172,
+   "P": 0.82373,
+   "sde": 44.6,
+   "mode": "coherent",
+   "amp_ppm": 131,
+   "dur_h": 4.47,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4659399840914179328 RRAB P=0.57527"
+   ],
+   "dup_of": 0.8237293058132564
+  },
+  {
+   "tic": 404929908,
+   "P": 4.47125,
+   "sde": 17.9,
+   "mode": "semi",
+   "amp_ppm": 508,
+   "dur_h": 15.28,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX LMC V4098 DCEP P=4.47336"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 404929908,
+   "P": 1.43887,
+   "sde": 34.4,
+   "mode": "coherent",
+   "amp_ppm": 579,
+   "dur_h": 0.65,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4659467014229155328 E P=5.0468"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 41227922,
+   "P": 0.55356,
+   "sde": 25.5,
+   "mode": "semi",
+   "amp_ppm": 53,
+   "dur_h": 2.95,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5279713789867916288 RRAB P=0.474597"
+   ],
+   "dup_of": 0.553560128116698
+  },
+  {
+   "tic": 41227922,
+   "P": 0.55356,
+   "sde": 13.9,
+   "mode": "semi",
+   "amp_ppm": 53,
+   "dur_h": 3.04,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5279713789867916288 RRAB P=0.474597"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 41227922,
+   "P": 0.55357,
+   "sde": 40.5,
+   "mode": "coherent",
+   "amp_ppm": 53,
+   "dur_h": 2.95,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5279713789867916288 RRAB P=0.474597"
+   ],
+   "dup_of": 0.553560128116698
+  },
+  {
+   "tic": 41227922,
+   "P": 0.55357,
+   "sde": 17.6,
+   "mode": "coherent",
+   "amp_ppm": 53,
+   "dur_h": 3.04,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5279713789867916288 RRAB P=0.474597"
+   ],
+   "dup_of": 0.553560128116698
+  },
+  {
+   "tic": 41259805,
+   "P": 1.71448,
+   "sde": 129.7,
+   "mode": "semi",
+   "amp_ppm": 304,
+   "dur_h": 4.41,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX ASAS J060829-7107.2 ACV P=1.71443"
+   ],
+   "dup_of": 1.7144816507437188
+  },
+  {
+   "tic": 41259805,
+   "P": 1.71448,
+   "sde": 162.4,
+   "mode": "coherent",
+   "amp_ppm": 275,
+   "dur_h": 5.55,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX ASAS J060829-7107.2 ACV P=1.71443"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 41259805,
+   "P": 1.71446,
+   "sde": 102.6,
+   "mode": "coherent",
+   "amp_ppm": 294,
+   "dur_h": 4.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX ASAS J060829-7107.2 ACV P=1.71443"
+   ],
+   "dup_of": 1.7144816507437188
+  },
+  {
+   "tic": 41362881,
+   "P": 1.01184,
+   "sde": 198.5,
+   "mode": "semi",
+   "amp_ppm": 6921,
+   "dur_h": 0.57,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5278356717633938560 RRAB P=0.56306"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 41362881,
+   "P": 1.01184,
+   "sde": 290.1,
+   "mode": "coherent",
+   "amp_ppm": 6934,
+   "dur_h": 0.57,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5278356717633938560 RRAB P=0.56306"
+   ],
+   "dup_of": 1.0118449925836837
+  },
+  {
+   "tic": 141531810,
+   "P": 1.03027,
+   "sde": 54.0,
+   "mode": "coherent",
+   "amp_ppm": 331,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4650776096338557568 RRAB P=0.57101"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 149160359,
+   "P": 1.12075,
+   "sde": 81.0,
+   "mode": "semi",
+   "amp_ppm": 1781,
+   "dur_h": 5.35,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4660987540003327744 RRC P=0.374259",
+    "VSX WISE J052549.2-645921 EA P=1.1207645",
+    "Gaia DR3 EB 4660987986700490368 P=1.12069 sep=0\""
+   ],
+   "dup_of": 1.1207470086113884
+  },
+  {
+   "tic": 149160359,
+   "P": 1.12044,
+   "sde": 31.1,
+   "mode": "semi",
+   "amp_ppm": 974,
+   "dur_h": 6.07,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4660987540003327744 RRC P=0.374259",
+    "VSX WISE J052549.2-645921 EA P=1.1207645",
+    "Gaia DR3 EB 4660987986700490368 P=1.12069 sep=0\""
+   ],
+   "dup_of": 1.1207470086113884
+  },
+  {
+   "tic": 149160359,
+   "P": 1.12075,
+   "sde": 103.2,
+   "mode": "coherent",
+   "amp_ppm": 1781,
+   "dur_h": 5.35,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4660987540003327744 RRC P=0.374259",
+    "VSX WISE J052549.2-645921 EA P=1.1207645",
+    "Gaia DR3 EB 4660987986700490368 P=1.12069 sep=0\""
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 149160359,
+   "P": 1.12076,
+   "sde": 40.9,
+   "mode": "coherent",
+   "amp_ppm": 1626,
+   "dur_h": 5.8,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4660987540003327744 RRC P=0.374259",
+    "VSX WISE J052549.2-645921 EA P=1.1207645",
+    "Gaia DR3 EB 4660987986700490368 P=1.12069 sep=0\""
+   ],
+   "dup_of": 1.1207470086113884
+  },
+  {
+   "tic": 150272918,
+   "P": 0.55513,
+   "sde": 16.6,
+   "mode": "coherent",
+   "amp_ppm": 40,
+   "dur_h": 2.99,
+   "first_fail": null,
+   "known": [
+    "VSX Gaia DR3 5481519631485122176 RRAB P=0.55512"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 150394126,
+   "P": 0.59688,
+   "sde": 15.5,
+   "mode": "semi",
+   "amp_ppm": 141,
+   "dur_h": 0.83,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5478200553775303936 E P=0.298138",
+    "Gaia DR3 EB 5478200553775303936 P=0.29814 sep=48\""
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 150442264,
+   "P": 2.98169,
+   "sde": 63.4,
+   "mode": "semi",
+   "amp_ppm": 1574,
+   "dur_h": 3.34,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX AE Pic EB: P=2.98179"
+   ],
+   "dup_of": 2.9817477562860613
+  },
+  {
+   "tic": 150442264,
+   "P": 0.85192,
+   "sde": 47.5,
+   "mode": "semi",
+   "amp_ppm": 364,
+   "dur_h": 2.6,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX AE Pic EB: P=2.98179"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 150442264,
+   "P": 2.98175,
+   "sde": 268.7,
+   "mode": "coherent",
+   "amp_ppm": 1785,
+   "dur_h": 2.65,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX AE Pic EB: P=2.98179"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 150442264,
+   "P": 2.97541,
+   "sde": 98.2,
+   "mode": "coherent",
+   "amp_ppm": 549,
+   "dur_h": 4.2,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX AE Pic EB: P=2.98179"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 167205241,
+   "P": 0.55288,
+   "sde": 77.8,
+   "mode": "semi",
+   "amp_ppm": 70,
+   "dur_h": 1.18,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5266682897737332992 RRAB P=0.498909"
+   ],
+   "dup_of": 0.5528825568965252
+  },
+  {
+   "tic": 167205241,
+   "P": 0.55288,
+   "sde": 66.7,
+   "mode": "semi",
+   "amp_ppm": 69,
+   "dur_h": 1.23,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5266682897737332992 RRAB P=0.498909"
+   ],
+   "dup_of": 0.5528825568965252
+  },
+  {
+   "tic": 167205241,
+   "P": 0.55288,
+   "sde": 166.2,
+   "mode": "coherent",
+   "amp_ppm": 71,
+   "dur_h": 1.18,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5266682897737332992 RRAB P=0.498909"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 167205241,
+   "P": 0.55289,
+   "sde": 146.8,
+   "mode": "coherent",
+   "amp_ppm": 69,
+   "dur_h": 1.23,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 5266682897737332992 RRAB P=0.498909"
+   ],
+   "dup_of": 0.5528825568965252
+  },
+  {
+   "tic": 177039558,
+   "P": 0.51277,
+   "sde": 17.7,
+   "mode": "semi",
+   "amp_ppm": 78,
+   "dur_h": 2.78,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 5280495095945787648 RRAB P=0.5128"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 177039558,
+   "P": 0.51278,
+   "sde": 29.2,
+   "mode": "coherent",
+   "amp_ppm": 78,
+   "dur_h": 2.78,
+   "first_fail": null,
+   "known": [
+    "VSX Gaia DR3 5280495095945787648 RRAB P=0.5128"
+   ],
+   "dup_of": 0.512774065023482
+  },
+  {
+   "tic": 177116981,
+   "P": 0.69457,
+   "sde": 158.3,
+   "mode": "semi",
+   "amp_ppm": 53,
+   "dur_h": 3.76,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX ASASSN-V J065535.39-672452.9 RRC P=0.347275"
+   ],
+   "dup_of": 0.6945712735756131
+  },
+  {
+   "tic": 177116981,
+   "P": 0.69458,
+   "sde": 148.7,
+   "mode": "semi",
+   "amp_ppm": 53,
+   "dur_h": 3.71,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX ASASSN-V J065535.39-672452.9 RRC P=0.347275"
+   ],
+   "dup_of": 0.6945712735756131
+  },
+  {
+   "tic": 177116981,
+   "P": 0.69457,
+   "sde": 429.5,
+   "mode": "coherent",
+   "amp_ppm": 53,
+   "dur_h": 3.73,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX ASASSN-V J065535.39-672452.9 RRC P=0.347275"
+   ],
+   "dup_of": 0.6945712735756131
+  },
+  {
+   "tic": 177116981,
+   "P": 0.69457,
+   "sde": 338.9,
+   "mode": "coherent",
+   "amp_ppm": 56,
+   "dur_h": 3.3,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX ASASSN-V J065535.39-672452.9 RRC P=0.347275"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179120455,
+   "P": 1.19816,
+   "sde": 29.3,
+   "mode": "semi",
+   "amp_ppm": 150,
+   "dur_h": 0.87,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4652104787443833344 RRAB P=0.478107"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179120455,
+   "P": 0.75981,
+   "sde": 41.9,
+   "mode": "coherent",
+   "amp_ppm": 147,
+   "dur_h": 0.85,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4652092937652240896 RRAB P=0.56869",
+    "VSX Gaia DR3 4652093002059464064 RRAB P=0.456514",
+    "VSX Gaia DR3 4652104654356757376 RRAB P=0.57006"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179246484,
+   "P": 0.60364,
+   "sde": 25.4,
+   "mode": "semi",
+   "amp_ppm": 146,
+   "dur_h": 3.23,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658333417820122752 RRAB P=0.52741"
+   ],
+   "dup_of": 0.6036552723810715
+  },
+  {
+   "tic": 179246484,
+   "P": 0.60366,
+   "sde": 52.2,
+   "mode": "coherent",
+   "amp_ppm": 148,
+   "dur_h": 3.23,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658333417820122752 RRAB P=0.52741"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179438643,
+   "P": 1.01957,
+   "sde": 68.7,
+   "mode": "semi",
+   "amp_ppm": 675,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658854998561804928 E P=1.52578"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179438643,
+   "P": 0.59975,
+   "sde": 59.9,
+   "mode": "semi",
+   "amp_ppm": 737,
+   "dur_h": 0.43,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4658855002869228544 RRC P=0.299142"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179438643,
+   "P": 0.53977,
+   "sde": 132.3,
+   "mode": "coherent",
+   "amp_ppm": 718,
+   "dur_h": 0.42,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4658855002869228544 RRC P=0.299142"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 179575669,
+   "P": 0.63528,
+   "sde": 688.9,
+   "mode": "semi",
+   "amp_ppm": 2044,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4651763011156796416 RRAB P=0.57162"
+   ],
+   "dup_of": 0.6352768774768925
+  },
+  {
+   "tic": 179575669,
+   "P": 0.63528,
+   "sde": 1981.2,
+   "mode": "coherent",
+   "amp_ppm": 2043,
+   "dur_h": 0.58,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4651763011156796416 RRAB P=0.57162"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 276863693,
+   "P": 0.65963,
+   "sde": 123.6,
+   "mode": "semi",
+   "amp_ppm": 1749,
+   "dur_h": 0.59,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4660248290270736256 DSCT!GDOR!SXPHE P=0.1322486",
+    "VSX Gaia DR3 4660247946673375872 DSCT!GDOR!SXPHE P=0.1322521"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 276863693,
+   "P": 0.65963,
+   "sde": 215.5,
+   "mode": "coherent",
+   "amp_ppm": 1728,
+   "dur_h": 0.59,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4660248290270736256 DSCT!GDOR!SXPHE P=0.1322486",
+    "VSX Gaia DR3 4660247946673375872 DSCT!GDOR!SXPHE P=0.1322521"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 276941183,
+   "P": 3.62815,
+   "sde": 19.4,
+   "mode": "semi",
+   "amp_ppm": 137,
+   "dur_h": 5.66,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4657133713129660672 E P=3.02391"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 276941183,
+   "P": 1.09476,
+   "sde": 16.0,
+   "mode": "semi",
+   "amp_ppm": 68,
+   "dur_h": 5.31,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4657134507693537920 RRAB P=0.54739",
+    "VSX Gaia DR3 4657134984439842432 RRAB P=0.60895"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 276941183,
+   "P": 3.62786,
+   "sde": 27.5,
+   "mode": "coherent",
+   "amp_ppm": 135,
+   "dur_h": 5.66,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4657133713129660672 E P=3.02391"
+   ],
+   "dup_of": 3.628148062808832
+  },
+  {
+   "tic": 276941183,
+   "P": 1.09469,
+   "sde": 23.9,
+   "mode": "coherent",
+   "amp_ppm": 77,
+   "dur_h": 3.79,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4657134507693537920 RRAB P=0.54739",
+    "VSX Gaia DR3 4657134984439842432 RRAB P=0.60895"
+   ],
+   "dup_of": 1.094758574165375
+  },
+  {
+   "tic": 287435694,
+   "P": 0.53092,
+   "sde": 13.2,
+   "mode": "semi",
+   "amp_ppm": 37,
+   "dur_h": 2.01,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4651846612681827584 RRAB P=0.60579",
+    "VSX Gaia DR3 4651858359478946304 RRAB P=0.59652"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 287435694,
+   "P": 0.53093,
+   "sde": 17.8,
+   "mode": "coherent",
+   "amp_ppm": 33,
+   "dur_h": 2.7,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX Gaia DR3 4651846612681827584 RRAB P=0.60579",
+    "VSX Gaia DR3 4651858359478946304 RRAB P=0.59652"
+   ],
+   "dup_of": 0.5309204557068864
+  },
+  {
+   "tic": 287435694,
+   "P": 0.52814,
+   "sde": 16.4,
+   "mode": "coherent",
+   "amp_ppm": 29,
+   "dur_h": 2.9,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4651859978623566720 RRAB P=0.58657",
+    "VSX Gaia DR3 4651848261917117952 RRAB P=0.61741"
+   ],
+   "dup_of": 0.5309204557068864
+  },
+  {
+   "tic": 309699112,
+   "P": 1.59776,
+   "sde": 19.0,
+   "mode": "semi",
+   "amp_ppm": 88,
+   "dur_h": 8.61,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4664233568906334848 CWB P=1.59776"
+   ],
+   "dup_of": 1.5977651795132142
+  },
+  {
+   "tic": 309699112,
+   "P": 1.59777,
+   "sde": 31.2,
+   "mode": "coherent",
+   "amp_ppm": 88,
+   "dur_h": 8.61,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4664233568906334848 CWB P=1.59776"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 389570196,
+   "P": 1.32503,
+   "sde": 17.2,
+   "mode": "coherent",
+   "amp_ppm": 29,
+   "dur_h": 7.18,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX Gaia DR3 4659402937620820224 E P=2.65031",
+    "Gaia DR3 EB 4659402937620820224 P=2.65031 sep=54\""
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 404807716,
+   "P": 2.16625,
+   "sde": 317.5,
+   "mode": "semi",
+   "amp_ppm": 708,
+   "dur_h": 9.53,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX HD 38417 ACV P=2.16619"
+   ],
+   "dup_of": null
+  },
+  {
+   "tic": 404807716,
+   "P": 2.16623,
+   "sde": 71.4,
+   "mode": "semi",
+   "amp_ppm": 754,
+   "dur_h": 7.86,
+   "first_fail": "G1_oot",
+   "known": [
+    "VSX HD 38417 ACV P=2.16619"
+   ],
+   "dup_of": 2.1662469324661426
+  },
+  {
+   "tic": 404807716,
+   "P": 2.16626,
+   "sde": 335.3,
+   "mode": "coherent",
+   "amp_ppm": 706,
+   "dur_h": 9.53,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX HD 38417 ACV P=2.16619"
+   ],
+   "dup_of": 2.1662469324661426
+  },
+  {
+   "tic": 404807716,
+   "P": 2.16626,
+   "sde": 181.1,
+   "mode": "coherent",
+   "amp_ppm": 684,
+   "dur_h": 10.12,
+   "first_fail": "G1_sec",
+   "known": [
+    "VSX HD 38417 ACV P=2.16619"
+   ],
+   "dup_of": 2.1662469324661426
+  }
+ ],
+ "top_real_below_cut": []
+}

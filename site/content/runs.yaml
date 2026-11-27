@@ -530,6 +530,19 @@
     - {label: Not already known, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 128 were found and 10 passed every check at the strict level (45 at this slice's own level); none smaller than 6 Earth radii passed. No new one-off dips."
   source: searches/hot-subdwarfs-s2a-2026-11-27/numbers.md
+- id: heartbeat-af-south-cvz
+  name: Heartbeat stars among hot stars near the south ecliptic pole
+  date: 2026-11-27
+  kind: stars
+  sample: 210 hot (A and F type) stars brighter than Gaia G 11 within 6° of the south ecliptic pole, with TESS-SPOC light curves
+  result: "No heartbeat candidate, and this first version could not have found one. Planted fake heartbeats all fail the planet-style checks (the dip beside the flash looks like a second eclipse); without those checks, ordinary pulsating stars set the noise cutoff higher than any fake. The 4 signals that got through anyway are plainly pulsating stars"
+  funnel:
+    - {label: Stars searched, n: 210, note: "real (brightenings) and upside-down (dips) runs; no archive errors"}
+    - {label: Signals that stood out, n: 513, note: "on 138 stars, with the standard planet checks; 196 were copies of a stronger signal"}
+    - {label: Not already known, n: 218, note: "99 share a period with a catalogued variable within 2 arcminutes"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between flashes 143, second-eclipse check 71, other 4"}
+  completeness: "24 fake heartbeats planted: 13 found, 0 passed the standard checks; with a heartbeat-specific check set 8 passed but all scored below that set's own noise cutoff. Every real signal above the cutoff is recorded as not measured"
+  source: searches/heartbeat-stars-2026-11-27/data/injections.jsonl
 - id: settle-leads
   name: Settling undecided candidates and two leads
   date: 2026-11-27
