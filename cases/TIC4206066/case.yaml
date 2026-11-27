@@ -71,3 +71,12 @@ links:
   - {label: The author's record, href: "https://zenodo.org/records/22967456"}
   - {label: Numbers and sources, href: searches/external-zenodo-2026-11-26/numbers.md}
   - {label: Short summary, href: REPORT.md}
+number: TT-0008
+code_name: Duet
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
+  - {date: 2026-11-27, verdict: weak, why: "Moved to the new Weak candidate step: a planet is still favoured, but the pixel and noise tests fail."}
+follow_up:   # worth following up: the specific next step
+  - {who: data, what: "Re-check the pixels when the second half of Sector 110 and the pipeline light curves are released."}
+  - {who: professional, what: "Sharp imaging and radial velocities, as the author also suggests."}
+scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)

@@ -65,3 +65,12 @@ figures:
 links:
   - {label: Full report, href: REPORT.md}
   - {label: Numbers and sources, href: numbers.md}
+number: TT-0009
+code_name: Marathon
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
+  - {date: 2026-11-27, verdict: weak, why: "Moved to the new Weak candidate step: a planet is still favoured, but two tests raise doubts."}
+follow_up:   # worth following up: the specific next step
+  - {who: professional, what: "A ground-based light curve during a 14-hour transit (it needs a long night or two sites), or sharp imaging, to confirm that the target is the star that dims."}
+  - {who: professional, what: "Spectra to measure the companion's mass."}
+scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)

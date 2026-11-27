@@ -429,3 +429,13 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .ds-used { display: block; margin-top: 6px; font-size: .85rem; color: var(--muted); }
 .ds :target, .ds:target { scroll-margin-top: 80px; }
 .ds:target { border-color: var(--accent); }
+
+/* case numbers, follow-up note, verdict history (27 Nov 2026) */
+.casenum { font: 600 .8rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-right: .5rem; }
+.followup { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent, var(--good)); border-radius: 8px; }
+.followup h2 { font-size: 1rem; margin: 0 0 .3rem; }
+.followup p, .followup ul { margin: .2rem 0; }
+.history { list-style: none; padding: 0; margin: 0; }
+.history li { padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.history .when, .trichip .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ainote { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; }

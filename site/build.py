@@ -119,11 +119,28 @@ def validate_case(c, path, tests):
         need(pub.get('go_ahead'), 'a submitted or published case needs go_ahead: the date Derek approved sending it out')
     if pub['state'] == 'published':
         need(re.match(r'https://\S+$', str(pub.get('url', ''))), 'a published case needs an https url')
-    # Code name: a short, memorable word shown next to the catalogue id (AGENTS.md, "Where things go").
+    # Case number and code name: every case has both (AGENTS.md, "Where things go").
+    # A new case gets them from `python3 site/tools/new_case_ids.py`.
+    fix = ' (run: python3 site/tools/new_case_ids.py)'
+    need(re.fullmatch(r'TT-\d{4}', str(c.get('number', ''))), 'number must look like "TT-0001"' + fix)
     cn = c.get('code_name')
-    if cn is not None:
-        need(isinstance(cn, str) and re.fullmatch(r'[A-Z][a-z]{2,15}', cn),
-             'code_name must be one capitalised word of 3-16 letters, such as "Ember"')
+    need(isinstance(cn, str) and re.fullmatch(r'[A-Z][a-z]{2,15}', cn),
+         'code_name must be one capitalised word of 3-16 letters, such as "Ember"' + fix)
+    # Verdict history: oldest first, each step dated and explained, ending on the current verdict.
+    hist = c.get('history')
+    need(isinstance(hist, list) and hist, 'history needs at least one entry: {date, verdict, why}' + fix)
+    for h in hist or []:
+        need(isinstance(h, dict) and h.get('date') and h.get('verdict') in VERDICTS and h.get('why'),
+             'every history entry needs date, verdict (a tier key) and why')
+    need([str(h['date']) for h in hist] == sorted(str(h['date']) for h in hist), 'history must be oldest first')
+    need(hist[-1]['verdict'] == c['verdict'], f'the last history entry must be the current verdict ({c["verdict"]})')
+    # Worth following up: every case not ruled out names its specific next step.
+    steps = (c.get('highlight') or {}).get('follow_up') or c.get('follow_up')
+    if c['verdict'] != 'convicted':
+        need(isinstance(steps, list) and steps, 'a case that is not ruled out needs follow_up: at least one {who, what} step')
+    for st in c.get('follow_up') or []:
+        need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
+        need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
     # Highlight: puts the case on the Highlights page. Only for finds that survive, and only with a concrete next step.
     hl = c.get('highlight')
     if hl is not None:
@@ -181,10 +198,10 @@ def load_cases(site, tests):
     for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
         c = load_yaml(path)
         validate_case(c, path, tests)
-        if c.get('code_name'):
-            clash = [o['id'] for o in cases if o.get('code_name', '').lower() == c['code_name'].lower()]
+        for key in ('code_name', 'number'):
+            clash = [o['id'] for o in cases if str(o.get(key, '')).lower() == str(c[key]).lower()]
             if clash:
-                raise SchemaError(f'{path}: code_name "{c["code_name"]}" is already used by {clash[0]}')
+                raise SchemaError(f'{path}: {key} "{c[key]}" is already used by {clash[0]}')
         d = os.path.dirname(path)
         folder = os.path.basename(d)
         c['folder'] = folder
@@ -236,6 +253,11 @@ def load_cases(site, tests):
         except artlib.ArtError as e:
             raise SchemaError(str(e))
         c['tri'] = load_triceratops(c, d, site['triceratops'])
+        if c['tri'] and not c.get('scores_updated'):
+            raise SchemaError(f'{path}: a case with TRICERATOPS scores needs scores_updated: the date of the newest run shown')
+        c['follow_steps'] = (c.get('highlight') or {}).get('follow_up') or c.get('follow_up') or []
+        for h in c['history']:
+            h['info'] = site['verdicts'][h['verdict']]
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
                                 and not r.get('superseded') for r in c['verdict_rows'])
         check_tri_consistency(c)
@@ -966,7 +988,7 @@ def build():
         html = linkpaths(html, site['repo'])
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(html)
-    index = [{'id': c['id'], 'name': c['name'], 'kind': c['kind'], 'verdict': c['verdict'],
+    index = [{'number': c['number'], 'code_name': c['code_name'], 'id': c['id'], 'name': c['name'], 'kind': c['kind'], 'verdict': c['verdict'],
               'headline': c['headline'], 'url': f'cases/{c["slug"]}/'} for c in cases]
     with open(os.path.join(OUT, 'cases.json'), 'w', encoding='utf-8') as fh:
         json.dump(index, fh, indent=1)

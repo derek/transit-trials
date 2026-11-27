@@ -1,16 +1,25 @@
 {% extends "base.html" %}
 {% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure %}
-{% block title %}{% set c = case %}{% if c.code_name is defined %}{{ c.code_name }} ({{ c.name }}){% else %}{{ c.name }}{% endif %}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
+{% block title %}{% set c = case %}{{ c.code_name }} ({{ c.name }}), {{ c.number }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
 {% set c = case %}
 <section class="wrap pagehead casehead">
-  <p class="crumbs"><a href="{{ root }}cases/">Cases</a> / {{ c.id }}</p>
-  <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
-  <h1>{% if c.code_name is defined %}<span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span>{% else %}{{ c.name }}{% endif %}</h1>
+  <p class="crumbs"><a href="{{ root }}cases/">Cases</a> / {{ c.number }} / {{ c.id }}</p>
+  <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
+  <h1><span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span></h1>
   {% if c.aka is defined %}<p class="aka">Also known as {{ c.aka }}</p>{% endif %}
   <p class="lede">{{ c.headline }}</p>
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
+  {% if c.follow_steps %}{% set s = c.follow_steps[0] %}
+  <div class="followup" id="follow-up">
+    <h2>Worth following up</h2>
+    <p><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</p>
+    {% if c.follow_steps|length > 1 %}<details><summary>{{ c.follow_steps|length - 1 }} more step{{ 's' if c.follow_steps|length > 2 }}</summary><ul class="plain">
+      {% for s in c.follow_steps[1:] %}<li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</li>{% endfor %}
+    </ul></details>{% endif %}
+  </div>
+  {% endif %}
 </section>
 
 <section class="wrap caseart">
@@ -25,7 +34,7 @@
 <section class="wrap section" id="fpp">
   <div class="tripanel tone-{{ h.zone_info.tone }}">
     <div class="trihead">
-      <h2>False-positive odds <span class="small">(TRICERATOPS)</span></h2>
+      <h2>False-positive odds <span class="small">(TRICERATOPS, last updated {{ c.scores_updated }})</span></h2>
       <span class="badge zone tone-{{ h.zone_info.tone }}">{{ h.zone_info.label }}</span>
     </div>
     {% if tri.sets %}
@@ -184,6 +193,14 @@
     <ul class="plain">{% for x in c.next_steps %}<li>{{ x }}</li>{% endfor %}</ul>
   </div>
   {% endif %}
+</section>
+
+<section class="wrap section" id="history">
+  <h2>Verdict history</h2>
+  <ol class="history">
+    {% for h in c.history %}<li><span class="when">{{ h.date }}</span> <span class="badge v-{{ h.verdict }}">{{ icon(h.info.icon) }}{{ h.info.label }}</span> {{ h.why }}</li>{% endfor %}
+  </ol>
+  <p class="small">Oldest first. Names are today's: "Vetted" was called "Survives" and "Unconfirmed signal" was called "Lead only" before 27 November 2026. See <a href="{{ root }}tiers/">Tiers</a>.</p>
 </section>
 
 {% if c.lesson is defined %}
