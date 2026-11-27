@@ -215,7 +215,7 @@
 {% if c.verdict_rows %}
 <section class="wrap section">
   <h2>Machine test log</h2>
-  <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited.</p>
+  <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited.{% if c.old_test_name %} Older rows say "desk test": that is the old name for a vetting test.{% endif %}</p>
   <details class="datatable"><summary>Show {{ c.verdict_rows|length }} recorded rows</summary>
   <div class="tablewrap"><table class="data log">
     <thead><tr><th>Test</th><th>Outcome</th><th>Value</th><th>Cutoff</th><th>Signal</th><th>Note</th><th>Date</th></tr></thead>

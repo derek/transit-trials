@@ -213,6 +213,8 @@ def load_cases(site, tests):
             data = json.load(open(vj, encoding='utf-8'))
             c['verdict_rows'] = data['rows']
             c['verdicts_exported'] = data.get('exported_utc')
+        # "desk test" was renamed "vetting test" on 27 Nov 2026; the log keeps its old wording, so say so.
+        c['old_test_name'] = any('desk test' in str(r.get('reason', '')).lower() for r in c['verdict_rows'])
         try:    # the artist's impression is drawn from the case's own numbers (site/art.py)
             if 'art' not in c and c['id'] in art_extra:
                 c['art'] = art_extra[c['id']]

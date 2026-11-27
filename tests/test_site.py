@@ -760,3 +760,8 @@ def test_duplicate_code_name_is_rejected(monkeypatch):
     monkeypatch.setattr(site_build, 'load_yaml', twin)
     with pytest.raises(site_build.SchemaError, match='already used'):
         site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
+def test_old_desk_test_wording_in_the_verdict_log_is_explained(built):
+    page = read('cases', 'tic-235057120', 'index.html')
+    assert 'Survives every desk test' in page  # the record is left as written
+    assert 'old name for a vetting test' in page
+    assert 'old name for a vetting test' not in read('cases', 'tic-38699429', 'index.html')
