@@ -5,7 +5,7 @@ In plain words: big raw data stays on each computer that downloads it, small sha
 | What | Where | Limit |
 | --- | --- | --- |
 | Light curves, TESScut image cutouts, Gaia epoch photometry | each machine's local disk (`~/.cache/lccache`) | 30 GB per machine |
-| Star look-ups, TOI/CTOI/TCE lists, cache index | project folder `shared-data/` ([data-cache.md](data-cache.md)) | 0.5 GB |
+| Star look-ups (packed, a few SQLite files per kind), TOI/CTOI/TCE lists, cache index | project folder `shared-data/` ([data-cache.md](data-cache.md)) | 0.5 GB, and few files: the whole project folder allows 50,000 |
 | Verdicts table (every test on every star) | project folder `shared-data/verdicts/`, one small CSV file per run ([verdicts.md](verdicts.md)) | 100 MB (about 2 MB now) |
 | Whole project folder | | 10 GB |
 | This repo | code, cutoffs, tests, small results, figures, reports | no file over 5 MB; note how to regenerate anything bigger |
