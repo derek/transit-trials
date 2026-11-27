@@ -216,7 +216,8 @@ sources:
     tests: [known]
     limits:
       - "Only for stars SPOC made light curves of. A detection here is not a vetted candidate."
-    access: "lccache.tce_tables (refreshed monthly)"
+      - "NASA keeps a second, separate record: a full-frame detection report per star. The pipeline reads only the main lists so far, so the second one is checked by hand. Our pages said NASA had never flagged TIC 38699429.01; its full-frame report from 2024 had (corrected 27 Nov)."
+    access: "lccache.tce_tables (refreshed monthly); full-frame reports by hand at MAST"
     code: tools/transit/known.py
     hosts: [archive.stsci.edu]
     link: {label: TCE bulk downloads, url: "https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html"}
