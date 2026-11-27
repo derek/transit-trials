@@ -274,3 +274,68 @@ def test_spin_is_measured_without_the_candidates_own_dips():
     L2 = dict(L, f=L['f'] * (1 + 0.005 * np.sin(2 * np.pi * L['t'] / Ps)))
     rp2, pw2 = vet.rotation(L2, mask=(P, t0, D))
     assert pw2 > 0.2 and abs(rp2 / Ps - 1) < 1e-4    # fine-grid peak: good to 0.01%
+
+
+
+
+def _cvz_lc(seed):
+    """A star watched most of two years (continuous-viewing zone), 30-minute cadence."""
+    return fake_lc(seed, seasons=((0, 350), (730, 1080)), cad=30 / 1440., sd=1e-3)
+
+
+def test_planet_above_100_days_is_found():
+    """Until 27 Nov the search stopped at 100 days, so a 150-day planet with 4 clear dips was invisible."""
+    L = inject.periodic(_cvz_lc(21), 150.3, 1540.2, 5.0, 0.003)
+    r = periodic.search(L, STAR)
+    assert r['pmax'] > 150
+    hits = [p for p in found(r, 150.3, ratios=(1, 2, 0.5)) if p['mode'] == 'coherent']
+    assert hits and hits[0]['sde'] > 15, [(p['mode'], round(p['P'], 2), round(p['sde'], 1)) for p in r['peaks']]
+    V = vet.measure(L, STAR, hits[0])
+    assert abs(V['P'] / 150.3 - 1) < 0.002 and V['ntr'] >= 3, (V['P'], V['ntr'])
+
+
+def test_go_red_old_100_day_cap_misses_the_150_day_planet():
+    L = inject.periodic(_cvz_lc(21), 150.3, 1540.2, 5.0, 0.003)
+    r = periodic.search(L, STAR, pmax=100.0)
+    assert not found(r, 150.3)
+
+
+def test_longest_period_needs_room_for_three_dips():
+    t = _cvz_lc(22)['t']
+    span = t[-1] - t[0]
+    assert periodic.max_period(t) == min(periodic.PMAX, span / 2)
+    t_short = fake_lc(1, seasons=((0, 54),))['t']                 # one 54-day stretch: at most 3 dips at 27 d
+    assert periodic.max_period(t_short) <= (t_short[-1] - t_short[0]) / 2
+
+
+def test_per_season_score_keeps_its_100_day_limit():
+    """Above ~100 days a season holds one or two dips: the per-season score would only add up single bumps."""
+    L = _cvz_lc(23)
+    t, f, sd, _ = periodic.prep(L, star=STAR)
+    specs = periodic._spectra(t, f, sd, periodic.ref_duration(STAR), 0.5, periodic.max_period(t))
+    P = {m: p for m, p, *_ in specs}
+    assert P['semi'].max() <= periodic.SEMI_PMAX * 1.01 and P['coherent'].max() > 300
+
+
+def test_long_period_noise_hump_does_not_take_short_period_slots():
+    """A broad noise hump at ~150 d (many neighbouring trial periods all scoring high) used to fill every
+    peak slot of a score and push out a planted 14-day planet. Periods past LONG_FROM get their own slots."""
+    rng = np.random.default_rng(3)
+    P = np.exp(np.linspace(np.log(0.5), np.log(400), 30000))
+    pw = rng.normal(100, 3, len(P))
+    pw[np.abs(P / 150 - 1) < 0.03] += 80                       # the hump: hundreds of high trial periods
+    j14 = np.argmin(np.abs(P - 14.0)); pw[j14] += 15           # the planet: one narrow peak, weaker than the hump
+    z = np.zeros(len(P))
+    spec = [('coherent', P, pw, z, np.full(len(P), 4), z)]
+    got = periodic._peaks(spec, 0.13, 6)
+    assert any(abs(c['P'] / 14.0 - 1) < 0.002 for c in got)
+    assert sum(c['P'] > periodic.LONG_FROM for c in got) <= periodic.LONG_PEAKS
+    # go-red: one shared pool of 6 slots, as before, loses the planet to the hump
+    order = np.argsort(-periodic.sde(pw))
+    taken = []
+    for j in order:
+        if len(taken) == 6:
+            break
+        if not any(periodic._is_harmonic(P[j], P[i]) for i in taken):
+            taken.append(j)
+    assert j14 not in taken

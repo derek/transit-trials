@@ -667,6 +667,18 @@
     - {label: Not ruled out by hand, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 165 were found and 104 passed every check at this slice's own noise level (25 at the strict 2-minute level); 3 Earth radii and larger passed 87 of 130. No one-off dips."
   source: searches/hot-subdwarfs-tesscut-s3b-2026-11-27/numbers.md
+- id: long-periods
+  name: Why the search missed long orbits, and the check on the fix
+  date: 2026-11-27
+  kind: planets
+  sample: "49 known NASA candidates at 20-200 days, 40 fake planets planted at 20-200 days, and the 500 red dwarfs of the toolkit's upside-down calibration run"
+  result: "Cause found and fixed: the search never tried periods longer than 100 days. It now goes to 400 days; more long-period planets are found and no upside-down signal passes, but most new finds still score just under the cutoff"
+  funnel:
+    - {label: Stars searched upside down, n: 500}
+    - {label: Upside-down signals that stood out, n: 850}
+    - {label: Passed the gates (false alarms), n: 0, note: "two new long-period noise signals (140 and 185 days) pass every other gate but score below the cutoff"}
+  completeness: "Fake planets at 20-200 days: 29 of 40 found (was 21), 14 pass every gate (unchanged). Known 20-200 day TOIs: 41 of 49 found (was 38), 21 pass (unchanged). Source: searches/long-periods-2026-11-27/README.md"
+  source: searches/long-periods-2026-11-27/README.md
 - id: giant-gates-validation
   name: A separate set of cheap checks for giant planets
   date: 2026-11-27

@@ -1,0 +1,35 @@
+{
+ "floor": 12.0,
+ "n_null_stars_searched": 500,
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.47
+ },
+ "null_passing": {
+  "semi": {
+   "n_vetted": 123,
+   "n_passing": 0,
+   "passing": [],
+   "highest_sde_any": 228.37
+  },
+  "coherent": {
+   "n_vetted": 727,
+   "n_passing": 2,
+   "passing": [
+    {
+     "sde": 14.47,
+     "tic": 199609241,
+     "P": 140.2644,
+     "dup_of": null
+    },
+    {
+     "sde": 12.75,
+     "tic": 278199738,
+     "P": 185.3739,
+     "dup_of": null
+    }
+   ],
+   "highest_sde_any": 189.96
+  }
+ }
+}

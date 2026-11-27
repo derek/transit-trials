@@ -18,7 +18,7 @@ from astropy.timeseries import BoxLeastSquares, LombScargle
 from . import periodic, data as _data
 
 
-def refine(t, f, sd, P0, dur0, dP=None, pmax=100.0):
+def refine(t, f, sd, P0, dur0, dP=None, pmax=None):
     """Best period, epoch, duration near P0 (search over +-max(6 phase-drift steps, 3 search-grid steps)),
     then every alias P0 x n/m (n, m <= 10): an alias with a clearly higher SNR (> 1.15x) wins. Searches
     often lock on to 2-5x the true period (TOI 6245.01 at 3x), and with few transits to n/m aliases."""
@@ -34,9 +34,10 @@ def refine(t, f, sd, P0, dur0, dP=None, pmax=100.0):
     span = max(dur0 * P0 / B * 6, 3 * (dP or 0), P0 * 2e-5)
     best = one(P0, span)
     base = best[0]
+    pmax = periodic.max_period(np.sort(t), periodic.PMAX if pmax is None else pmax)
     for r in sorted({a / b for a in range(1, 11) for b in range(1, 11)} - {1.0}):
         Pr = base * r
-        if Pr < 0.5 or Pr > min(pmax, (t.max() - t.min()) / 1.5):     # same range as the search
+        if Pr < 0.5 or Pr > pmax:     # same range as the search
             continue
         alt = one(Pr, max(dur0 * Pr / B * 6, Pr * 2e-5))
         if alt[4] > 1.15 * best[4] and alt[3] > 0:
