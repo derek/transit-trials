@@ -98,6 +98,19 @@ def test_it_is_recorded_but_cannot_change_a_verdict():
     assert pipeline.overall([Check(t, FAIL) for t in CAL['kill_tests']] + [Check(aperture.TEST, PASS)], CAL)[0] == 'fail'
 
 
+def test_recorded_result_is_shown_as_info_so_reports_do_not_call_it_ruled_out(tmp_path):
+    from transit import report
+    for outcome in (PASS, UNMEASURED, FAIL):
+        c = pipeline.record_only(Check(aperture.TEST, outcome, 0.1, 'cut', 'why'), CAL)
+        assert c.outcome == 'info' and c.extra['recorded_outcome'] == outcome and 'Recorded only' in c.reason
+    kill = Check('pixel.host', FAIL, 1.0, '', 'on a neighbour')
+    assert pipeline.record_only(kill, CAL) is kill                     # a real kill test is untouched
+    would_fail = pipeline.record_only(Check(aperture.TEST, FAIL, -1.0, 'cut', 'off target'), CAL)
+    report.write_case(str(tmp_path), 1, dict(title='t', plain='p', numbers=[]), [Check('pixel.host', PASS, 20.0), would_fail], {'TOI list': 'now'})
+    text = open(tmp_path / 'REPORT.md').read()
+    assert 'Ruled out' not in text and 'Result: fail' in text
+
+
 def test_combine_drops_one_wild_sector():
     v = [(1.0, 0.1)] * 6 + [(250.0, 0.1)]
     assert abs(aperture.combine(v, 6)[0] - 1.0) < 1e-9 and aperture.combine(v, 6)[1] == 6

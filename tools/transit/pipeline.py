@@ -156,6 +156,19 @@ def _sectors_for(L, tb):
     return L['s'][i]
 
 
+def record_only(check, cal_deep):
+    """A test listed in the cutoff file's record_only_tests is shown but never judged: its outcome becomes 'info'
+    (reports and the website treat any 'fail' as ruled out and any 'unmeasured' as a lead), and what it would
+    have said is kept in the reason and in extra['recorded_outcome']."""
+    from .outcome import Check, INFO, UNMEASURED
+    if check.test not in (cal_deep.get('record_only_tests') or []) or check.outcome == INFO:
+        return check
+    word = 'not measured' if check.outcome == UNMEASURED else check.outcome
+    return Check(check.test, INFO, check.value, check.cut,
+                 f'Recorded only, not part of the verdict. Result: {word}. {check.reason}'.strip(),
+                 extra=dict(check.extra or {}, recorded_outcome=check.outcome))
+
+
 def _gaia_flags(st, P, depth):
     """Gaia DR3 companion / variability flags for a survivor (transit.gaia_checks). Outcome always 'info'."""
     from . import gaia_checks
@@ -214,7 +227,7 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
     checks += [host, cen]
     if 'aperture' in cal_deep:                  # deep_tests_v3 on: our own photometry in a small and a large circle
         ap, nbr, det['aperture'] = _ap.run(tic, dict(kind='periodic', P=P, t0=t0, dur=dur), depth, st, cal_deep)
-        checks += [ap, nbr]
+        checks += [record_only(ap, cal_deep), nbr]
         lap('aperture')
     if pd_:
         notex = [x for x in pd_.get('inside_limit', []) if not x['excluded']]
@@ -261,7 +274,7 @@ def deep_single(tic, m, ev, cal_deep, L=None, st=None):
     det = dict(star=sm, pixels=pd_, seconds=dict(pixels=round(time.time() - t0_, 1)))
     if 'aperture' in cal_deep:
         ap, nbr, det['aperture'] = _ap.run(tic, dict(kind='single', tc=m['tc'], dur=ev[1] / 24), depth, st, cal_deep)
-        checks += [ap, nbr]
+        checks += [record_only(ap, cal_deep), nbr]
     checks += _gaia_flags(st, None, depth)             # information only (gaia_flags_v1): no verdict change
     checks += _star_params(st, sm)                     # information only (star_params_v1): no verdict change
     return checks, det
