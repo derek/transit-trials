@@ -90,6 +90,9 @@
         if (b) choose(b.dataset.value);
       });
       if (select) select.addEventListener('change', function () { choose(select.value); });
+      // Start on the group's default (e.g. our own finds that survive); "All" is one click away.
+      var d = group.dataset.default;
+      if (d && group.querySelector('.chip[data-value="' + d + '"]')) choose(d);
     });
   }
 })();
