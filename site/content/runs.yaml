@@ -466,3 +466,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: too weak 1, one dip only 1, second eclipse 1"}
   completeness: "8 fake planets planted: 5 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4e-2026-11-27/data/injections.json
+- id: gdwarf-south-cvz-4f
+  name: Sun-like stars, southern continuous-viewing zone (slice 4, last batch)
+  date: 2026-11-27
+  kind: planets
+  sample: The last 38 Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (this finishes the 637-star sample)
+  result: "Clean negative. 18 new signals stood out and each failed a cheap check: most sit on stars whose light wobbles between the dips, near the ~100-day instrument pattern, or rest on a single dip"
+  funnel:
+    - {label: Stars searched, n: 38}
+    - {label: Signals that stood out, n: 48, note: "on 11 stars; 21 were copies of a stronger signal"}
+    - {label: Not already known, n: 18, note: "9 match NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: one dip only 7, wavy light between dips 7, second eclipse 2, odd/even 1, depth 1"}
+  completeness: "8 fake planets planted: 7 found, 5 passed the gates. No NASA TOI on these stars"
+  source: searches/gdwarf-south-cvz-s4f-2026-11-27/data/injections.json
