@@ -30,9 +30,11 @@
     </div>
     {% if tri.sets %}
     <div class="tristats">
-      <div class="stat"><span class="k">FPP</span><span class="v">{{ h.fpp_text }}</span>
+      <div class="stat"><span class="k">FPP</span><span class="v">{{ h.fpp_text }}</span>{% if h.get('fpp_range') %}
+        <span class="d">Mean of {{ h.vals.fpp|length }} runs; they ranged from {{ h.fpp_range }}.</span>{% endif %}
         <span class="d">Chance the dip is not a planet on this star.</span></div>
-      <div class="stat"><span class="k">NFPP</span><span class="v">{{ h.nfpp_text }}</span>
+      <div class="stat"><span class="k">NFPP</span><span class="v">{{ h.nfpp_text }}</span>{% if h.get('nfpp_range') %}
+        <span class="d">Mean of {{ h.vals.nfpp|length }} runs; they ranged from {{ h.nfpp_range }}.</span>{% endif %}
         <span class="d">The part of that chance from a different, nearby star.{% if h.nfpp_note %} Here {{ h.nfpp_note }}.{% endif %}</span></div>
       <div class="stat bars"><span class="k">The usual lines</span>
         <span class="d"><strong>Validated:</strong> FPP under {{ (cfg.validated.fpp_below * 100)|round(1) }}% and NFPP under {{ (cfg.validated.nfpp_below * 100)|round(1) }}%.<br>
@@ -42,12 +44,14 @@
     <p>{{ h.zone_info.text }}</p>
     {% if tri.sets|length > 1 %}<p class="small">Headline numbers are after removing scenarios our own tests exclude ({{ tri.sets[-1].removed|join(', ') }}). As computed, TRICERATOPS gave FPP {{ tri.sets[0].fpp_text }} and NFPP {{ tri.sets[0].nfpp_text }} ({{ tri.sets[0].zone_info.label|lower }}).</p>{% endif %}
     {% if tri.note %}<p class="small">{{ tri.note }}</p>{% endif %}
+    {% if tri.history %}<p class="small"><strong>Earlier runs, now replaced:</strong> FPP {{ tri.history_fpp }}, NFPP {{ tri.history_nfpp }} ({{ tri.history|length }} run{{ 's' if tri.history|length != 1 }}). {{ tri.history_note }} They are listed in the table below for the record and are not plotted.</p>{% endif %}
     {% if c.tri_log_fail and c.verdict != 'convicted' %}<p class="small">{{ cfg.log_note }}</p>{% endif %}
     {{ tri.strip }}
     <p class="small legend"><span><span class="dot raw"></span>as computed</span>{% if tri.sets|length > 1 %} <span><span class="dot adj"></span>after our tests</span>{% endif %} <span>Shading: green = validation zone, amber = in between, red = not a planet zone.</span> <span>{{ tri.n_runs }} run{{ 's' if tri.n_runs != 1 }}{% if tri.unmeasured %}, plus {{ tri.unmeasured }} that gave no usable score{% endif %}.</span></p>
     <details class="datatable"><summary>Show every run</summary><div class="tablewrap"><table class="data">
       <thead><tr><th>Set</th><th>Run</th><th>FPP</th><th>NFPP</th></tr></thead><tbody>
       {% for s in tri.sets %}{% for v in s.vals.fpp %}<tr><td>{{ s.label }}</td><td>{{ loop.index }}</td><td>{{ '%.3g'|format(v) }}</td><td>{{ '%.3g'|format(s.vals.nfpp[loop.index0]) }}</td></tr>{% endfor %}{% endfor %}
+      {% for r in tri.history %}<tr><td>Earlier run, replaced</td><td>{{ loop.index }}</td><td>{{ '%.3g'|format(r.fpp) }}</td><td>{{ '%.3g'|format(r.nfpp) }}</td></tr>{% endfor %}
       </tbody></table></div></details>
     {% else %}
     <p>{{ h.zone_info.text }}</p>

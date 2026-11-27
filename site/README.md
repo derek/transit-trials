@@ -153,3 +153,12 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
 
 Templates are in `site/templates/` (Jinja2), styles and scripts in `site/static/` (no external
 libraries or fonts, so the site works offline and sends nothing to third parties).
+
+## TRICERATOPS panel: many runs and replaced runs
+
+A case's `triceratops:` block in `case.yaml` can point the panel at one file holding many runs
+(`runs: ["paper/data/x.json"]`, a JSON with `runs: [[FPP, NFPP], ...]`). With five or more runs the
+headline is the mean and the range is printed under it. `adjusted: false` stops the build from layering a
+hand-adjusted file (`data/fpp_adjusted.json`) on top. `superseded: [globs]` lists earlier run files that a
+later run replaced: they appear in the "Show every run" table and in one sentence, labelled as replaced,
+and are never the headline or a dot on the chart. `superseded_note` (required) says why they were replaced.

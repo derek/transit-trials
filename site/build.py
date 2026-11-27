@@ -255,6 +255,8 @@ def _tri_read_run(path):
             else:
                 out.append({'fpp': ch['value'], 'nfpp': (ch.get('extra') or {}).get('NFPP')})
         return out
+    if isinstance(data, dict) and isinstance(data.get('runs'), list) and data['runs']:   # one file, many runs: [[FPP, NFPP], ...]
+        return [{'fpp': r[0], 'nfpp': r[1]} for r in data['runs']]
     if isinstance(data, dict) and 'FPP' in data:
         return [{'fpp': data['FPP'], 'nfpp': data.get('NFPP')}]
     return []
@@ -359,8 +361,8 @@ def load_triceratops(c, case_dir, cfg):
         sets.append({'label': 'As computed', 'adjusted': False, 'vals': raw,
                      'zone': tri_zone(max(raw['fpp']), max(raw['nfpp']), cfg), 'nfpp_note': None})
     adj_path = spec.get('adjusted', TRI_DEFAULT_ADJUSTED)
-    adj_files = _tri_glob(case_dir, adj_path)
-    if explicit and 'adjusted' in spec and not adj_files:
+    adj_files = _tri_glob(case_dir, adj_path) if adj_path else []      # adjusted: false = no hand-adjusted set
+    if explicit and spec.get('adjusted') and not adj_files:
         raise SchemaError(f'{c["id"]}: triceratops.adjusted "{adj_path}" not found')
     if adj_files and runs:
         a = json.load(open(adj_files[0], encoding='utf-8'))
@@ -382,12 +384,33 @@ def load_triceratops(c, case_dir, cfg):
     for s in sets:
         s['fpp_text'] = pct_range(s['vals']['fpp'])
         s['nfpp_text'] = pct_range(s['vals']['nfpp'])
+        if len(s['vals']['fpp']) >= 5:          # many runs: the mean is the headline, the range sits under it
+            s['fpp_range'], s['nfpp_range'] = s['fpp_text'], s['nfpp_text']
+            s['fpp_text'] = pct(sum(s['vals']['fpp']) / len(s['vals']['fpp']))
+            s['nfpp_text'] = pct(sum(s['vals']['nfpp']) / len(s['vals']['nfpp']))
+            s['zone'] = tri_zone(sum(s['vals']['fpp']) / len(s['vals']['fpp']),      # the mean is what is judged
+                                 sum(s['vals']['nfpp']) / len(s['vals']['nfpp']), cfg)
     if len(sets) == 2 and (sets[1]['fpp_text'], sets[1]['nfpp_text']) == (sets[0]['fpp_text'], sets[0]['nfpp_text']):
         sets.pop()      # removing those scenarios changed nothing visible; show the computed numbers once
     for s in sets:
         s['zone_info'] = cfg['zones'][s['zone']]
     head = sets[-1] if sets else {'zone': 'unmeasured', 'zone_info': cfg['zones']['unmeasured']}
-    return {'sets': sets, 'head': head, 'n_runs': len(runs), 'unmeasured': unmeasured,
+    history = []                                # earlier runs that a later run replaced: listed, never the headline
+    for pat in spec.get('superseded', []):
+        hits = _tri_glob(case_dir, pat)
+        if not hits:
+            raise SchemaError(f'{c["id"]}: triceratops.superseded "{pat}" matches no file')
+        for f in hits:
+            rel = os.path.relpath(f, ROOT).replace(os.sep, '/')
+            for r in _tri_read_run(f):
+                if r and _finite(r['fpp']) and _finite(r['nfpp']):
+                    history.append({'fpp': r['fpp'], 'nfpp': r['nfpp'], 'source': rel})
+    if history and not spec.get('superseded_note'):
+        raise SchemaError(f'{c["id"]}: triceratops.superseded needs superseded_note (why the earlier runs were replaced)')
+    return {'history': history, 'history_note': spec.get('superseded_note'),
+            'history_fpp': pct_range([h['fpp'] for h in history]) if history else None,
+            'history_nfpp': pct_range([h['nfpp'] for h in history]) if history else None,
+            'sets': sets, 'head': head, 'n_runs': len(runs), 'unmeasured': unmeasured,
             'sources': srcs, 'note': spec.get('note'),
             'strip': tri_strip(sets, cfg, 'tri-' + c['id'].replace(' ', '').lower()) if sets else None}
 
