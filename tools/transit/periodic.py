@@ -4,9 +4,10 @@ In plain words: fold the light curve at many trial periods and look for a dip th
 Two scores are computed and the stronger one is kept:
 - semi-coherent: each observing season is folded on its own and the seasons' scores are added.
   Tolerant of small period errors, good for stars watched for long continuous stretches;
-- coherent (new): all data folded together on a fine period grid. Needed for stars seen only one or
-  two sectors per season, where a 15-40 day planet gives <= 2 transits per season and the
-  semi-coherent score loses it (the main cause of run 2's 12-of-24 recovery).
+- coherent: all data folded together on a fine period grid, over the whole period range. Needed for
+  stars seen only one or two sectors per season, where a 15-40 day planet gives <= 2 transits per season
+  and the semi-coherent score loses it (the main cause of run 2's 12-of-24 recovery), and for stars
+  with unequal seasons, where the short seasons add noise but little signal (TOI-7709.01).
 Each score spectrum is turned into an SDE (how far a peak stands above the spectrum's own running
 median, in robust standard deviations). Unlike run 2 (srch3.sde), no fixed number of grid points is
 blanked at the long-period end, which had made periods above ~28 d invisible on short-baseline stars.
@@ -83,6 +84,10 @@ def detrend(t, f, win, cad, mask=None):
 ROT_MAX_P = 3.0          # days: slower spot signals are already removed by the running median
 ROT_MIN_POWER = 0.2      # Lomb-Scargle power: only a dominant, clean rotation signal is removed
 ROT_BINS = 40
+ROT_PASSES = 3           # spot patterns removed per stretch at most (a binary has two spot clocks, plus one spare)
+ROT_WIN_SCALE = 0.5      # on a star whose spot pattern was removed, the running-median window is this much shorter...
+ROT_WIN_FRAC = 0.5       # ...only when a pattern was removed in at least this share of the stretches
+ROT_WIN_MIN = 0.25       # ...but never below this (days), so it follows the faster leftover wobble
 
 
 def _profile(t, f, Pr, t_ref):
@@ -92,42 +97,56 @@ def _profile(t, f, Pr, t_ref):
     return ph, prof
 
 
-def remove_rotation(t, f, chunk=7.0):
+def remove_rotation(t, f, chunk=7.0, passes=None):
     """Divide out a fast rotator's spot pattern (rotation period < ROT_MAX_P days).
 
     Done separately in every ~7-day stretch (about 10 turns of a 0.7-day star), because spots evolve and the wobble drifts out of step over
     years (TOI-2267's 0.70-day spots: power 0.16 over all sectors, 0.21-0.76 in each). In each stretch the
     pattern is the median flux at each rotation phase. A transit falls at a different rotation phase each
     time, so the median ignores it; a stretch whose folded pattern is a narrow dip (a short-period transit
-    or eclipse, not spots) is left alone. Returns (flux, info), info None when nothing was removed.
+    or eclipse, not spots) is left alone.
+
+    Up to ROT_PASSES patterns are removed from each stretch, one after the other, each only if it is still a
+    dominant signal (same power cut) in what is left. One light curve can hold more than one spot clock:
+    TOI-2267 is two red dwarfs, spinning in 0.70 and 0.49 days, and with only the stronger wobble removed
+    the other one (power up to 0.35 per sector) stayed in and kept hiding the planets.
+
+    Returns (flux, info), info None when nothing was removed.
     Applied the same way to the upside-down null (prep flips the flux first)."""
     from astropy.timeseries import LombScargle
+    passes = ROT_PASSES if passes is None else passes
     out = f.copy()
-    done, skipped = [], 0
+    done, skipped, nsig, tried = [], 0, 0, 0
+    c = (np.arange(ROT_BINS) + 0.5) / ROT_BINS
     for a in np.arange(t[0], t[-1], chunk):
         m = (t >= a) & (t < a + chunk)
         if m.sum() < 3 * ROT_BINS or np.ptp(t[m]) < 0.6 * chunk:
             continue
         tm, fm = t[m], f[m]
-        fr, pw = LombScargle(tm, fm).autopower(minimum_frequency=1 / ROT_MAX_P, maximum_frequency=12, samples_per_peak=5)
-        i = int(np.argmax(pw))
-        if pw[i] < ROT_MIN_POWER:
-            continue
-        Pr = 1 / fr[i]
-        ph, prof = _profile(tm, fm, Pr, tm[0])
-        if np.isnan(prof).any():
-            continue
-        amp = prof.max() - prof.min()
-        if np.mean(prof < prof.max() - 0.5 * amp) < 0.3:       # narrow dip: a transit or eclipse, never removed
-            skipped += 1
-            continue
-        c = (np.arange(ROT_BINS) + 0.5) / ROT_BINS
-        model = np.interp(ph, np.r_[c - 1, c, c + 1], np.r_[prof, prof, prof])
-        out[m] = fm / model * np.median(fm)
-        done.append(Pr)
+        tried += 1
+        for k in range(passes):
+            fr, pw = LombScargle(tm, fm).autopower(minimum_frequency=1 / ROT_MAX_P, maximum_frequency=12, samples_per_peak=5)
+            i = int(np.argmax(pw))
+            if pw[i] < ROT_MIN_POWER:
+                break
+            Pr = 1 / fr[i]
+            ph, prof = _profile(tm, fm, Pr, tm[0])
+            if np.isnan(prof).any():
+                break
+            amp = prof.max() - prof.min()
+            if np.mean(prof < prof.max() - 0.5 * amp) < 0.3:       # narrow dip: a transit or eclipse, never removed
+                skipped += 1
+                break
+            model = np.interp(ph, np.r_[c - 1, c, c + 1], np.r_[prof, prof, prof])
+            fm = fm / model * np.median(fm)
+            nsig += 1
+            if k == 0:
+                done.append(Pr)
+        out[m] = fm
     if not done:
         return f, (dict(skipped_narrow_dips=skipped) if skipped else None)
-    return out, dict(P=float(np.median(done)), chunks=len(done), skipped_narrow_dips=skipped)
+    return out, dict(P=float(np.median(done)), chunks=len(done), stretches=tried, patterns=nsig,
+                     skipped_narrow_dips=skipped)
 
 
 def prep(L, invert=False, bin_min=15.0, win=None, star=None, derotate=True, mask=None):
@@ -139,25 +158,47 @@ def prep(L, invert=False, bin_min=15.0, win=None, star=None, derotate=True, mask
     t, f = L['t'][g], L['f'][g].astype(float)
     if invert:
         f = 2.0 - f
-    if win is None:
+    auto_win = win is None
+    if auto_win:
         win = max(0.5, 5 * ref_duration(star or {}) * 1.6)   # >= ~5x the longest trial duration at 10 d
     b = bin_min / 1440.
     tb, fb, _ = binlc(t, f, b)
     rot = None
     if derotate:
         fb, rot = remove_rotation(tb, fb)
+        if auto_win and rot and rot.get('chunks', 0) >= ROT_WIN_FRAC * rot.get('stretches', np.inf):
+            # A star that is spotted most of the time. The phase pattern can't follow spots that change within
+            # a stretch, or a wobble too weak in some sector to be removed there. A shorter running median mops
+            # that up (TOI-2267: leftovers that a 0.5-day window cannot follow kept two of three planets hidden).
+            # Only when the shorter window is still at most half a spin: a running median can only follow
+            # changes slower than itself, and on faster spinners (0.2-0.3 d) it gained nothing and cost planted
+            # planets. Cost where it applies: a 1.5-hour transit loses about a tenth of its depth.
+            short = max(ROT_WIN_MIN, ROT_WIN_SCALE * win)
+            if short <= 0.5 * rot['P']:
+                win = short
     mk = None
     if mask is not None:                                  # (P, t0, dur): keep this transit out of the baseline
         mP, mt0, md = mask
         mk = np.abs((((tb - mt0) / mP + 0.5) % 1 - 0.5) * mP) < 0.75 * md
     fl = detrend(tb, fb, win, b, mask=mk)
     ok = np.isfinite(fl)
+    # a stretch whose detrended scatter is 0 (flat-lined or repeated values: the running median then returns
+    # the point itself) is broken data; left in, it pulls the noise estimate to 0 and the clipping below then
+    # throws away the real data (TIC 176873028). Drop such stretches, in the null run the same way.
+    dead = np.zeros(len(tb), bool)
+    for seg in np.split(np.arange(len(tb)), np.where(np.diff(tb) > 0.3)[0] + 1):
+        x = fl[seg][ok[seg]]
+        if len(x) and np.median(np.abs(x - np.median(x))) == 0:
+            dead[seg] = True
+    ok &= ~dead
     tb, fl = tb[ok], fl[ok]
     if len(tb) < 100:
         raise _data.Unavailable('too little data after detrending')
     sd = 1.4826 * np.median(np.abs(fl - np.median(fl)))
+    if not sd > 0:
+        raise _data.Unavailable('zero scatter after detrending')
     keep = (fl < 1 + 4 * sd) & (fl > 1 - 20 * sd)
-    return tb[keep], fl[keep], float(sd), dict(win=win, bin_min=bin_min, invert=invert, rotation=rot)
+    return tb[keep], fl[keep], float(sd), dict(win=win, bin_min=bin_min, invert=invert, rotation=rot, dead_points=int(dead.sum()))
 
 
 @njit(cache=True, fastmath=True, parallel=True)
@@ -238,6 +279,15 @@ def sde(power, frac=0.02, wmax=2001):
     return np.nan_to_num(r / np.maximum(s, floor))
 
 
+def coherent_pmin(t, pmin):
+    """Shortest period the coherent (all data folded together) score is computed for: the whole range.
+    Until 26 Nov it started at a third of the MEDIAN season length, on the idea that the per-season score
+    covers shorter periods. It does not when the seasons are unequal: TOI-7709.01 (20.92 d; seasons of 352,
+    26 and 78 days, so coherent started at 26 d) scored 4 per season but 16 with all data together, because
+    each season adds its own best noise bump to the per-season score while the dip only adds up coherently."""
+    return pmin
+
+
 def _spectra(t, f, sd, D0, pmin, pmax):
     y = 1.0 - f
     DB0 = D0 / 6.0
@@ -257,9 +307,8 @@ def _spectra(t, f, sd, D0, pmin, pmax):
                 t0[better], k[better], dep[better] = bt[better], bk[better], bd[better]
             bestseason = np.maximum(bestseason, b)
         out.append(('semi', P, tot, t0, k, dep))
-    # coherent: periods long enough that a typical season holds < ~3 transits
-    lens = [t[i[-1]] - t[i[0]] for i in seasons(t) if len(i) > 50]
-    Pc = max(pmin, (np.median(lens) if lens else 27.0) / 3.0)
+    # coherent: all data folded together, over the whole period range (see coherent_pmin)
+    Pc = coherent_pmin(t, pmin)
     B = t[-1] - t[0]
     if Pc < pmax and len(seasons(t)) > 1:
         P = grid(B, D0, Pc, pmax)

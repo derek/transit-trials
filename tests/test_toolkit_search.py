@@ -104,6 +104,22 @@ def test_copy_of_a_stronger_planet_is_a_duplicate():
     assert frac == frac                                                     # measured (not NaN)
 
 
+def test_unequal_seasons_planet_is_found_by_the_all_data_score():
+    """TOI-7709.01: a 20.92-day planet on a star with one long season and two short ones. The per-season
+    score is weak (each season adds its own noise bump), so the all-data (coherent) score must cover this
+    period too. Before the fix it started at a third of the median season length (27 d here): a miss."""
+    L = inject.periodic(fake_lc(11, seasons=((0, 351), (1080, 1107), (1890, 1971)), cad=30 / 1440., sd=1.5e-3),
+                        20.92, 1503.3, 2.6, 0.0014)
+    r = periodic.search(L, STAR)
+    hits = [p for p in found(r, 20.92) if p['mode'] == 'coherent']
+    assert hits and hits[0]['sde'] > 15, [(p['mode'], round(p['P'], 2), round(p['sde'], 1)) for p in r['peaks']]
+    assert max(p['sde'] for p in found(r, 20.92) if p['mode'] == 'semi') < 12   # the per-season score alone misses it
+
+
+def test_coherent_score_covers_the_whole_period_range():
+    t = fake_lc(1)['t']
+    assert periodic.coherent_pmin(t, 0.5) == 0.5
+
 def _spotted(seed, Prot=0.7, amp=0.01):
     L = fake_lc(seed)
     t = L['t']
@@ -164,3 +180,80 @@ def test_masked_detrend_keeps_depth():
     t, f, sd, _ = periodic.prep(L, star=STAR, mask=(2.0, 1500.3, 1.5 / 24))
     ph = ((t - 1500.3) / 2.0 + 0.5) % 1 - 0.5
     assert abs((1 - np.mean(f[np.abs(ph * 2.0) < 0.02])) / 0.003 - 1) < 0.1
+
+
+def test_flat_lined_stretch_is_dropped_not_allowed_to_zero_the_noise():
+    """TIC 176873028: a stretch of identical values gave scatter 0, and the clipping then threw the real data away."""
+    L = inject.periodic(fake_lc(13), 4.13, 1500.7, 1.4, 0.004)
+    m = L['t'] < 1527                                  # first sector flat-lined
+    L['f'] = L['f'].copy(); L['f'][m] = 1.0
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    assert info['dead_points'] > 0 and t.min() > 1527 and 5e-4 < sd < 2e-3
+    assert found(periodic.search(L, STAR), 4.13, ratios=(1, 2, 0.5))
+
+
+def test_all_flat_light_curve_is_unmeasured():
+    L = fake_lc(14); L['f'] = np.ones_like(L['f'])
+    with pytest.raises(data.Unavailable):
+        periodic.prep(L, star=STAR)
+
+
+def test_coherent_score_covers_the_whole_period_range():
+    t = fake_lc(1)['t']
+    assert periodic.coherent_pmin(t, 0.5) == 0.5
+
+
+def _two_spot_clocks(seed, a1=0.01, a2=0.006):
+    """Modelled on TOI-2267 (two red dwarfs in one pixel): spot wobbles of 0.70 and 0.49 days whose strength
+    and phase change from sector to sector, 8 seasons of one sector each."""
+    L = fake_lc(seed, seasons=tuple((k * 200, k * 200 + 27) for k in range(8)), sd=1.5e-3)
+    t, s = L['t'], L['s']
+    rng = np.random.default_rng(seed + 5)
+    w = np.zeros(len(t))
+    for sec in np.unique(s):
+        m = s == sec
+        p1, p2 = rng.uniform(0, 6.28, 2); k = rng.uniform(0.5, 1.5, 2)
+        tt = t[m] - t[m][0]
+        ev = 1 + 0.5 * np.sin(2 * np.pi * tt / 27 + p1)            # the spots change within a sector
+        w[m] = (a1 * k[0] * ev * (np.sin(2 * np.pi * tt / 0.70 + p1) + 0.4 * np.sin(4 * np.pi * tt / 0.70 + 1))
+                + a2 * k[1] * (np.sin(2 * np.pi * tt / 0.49 + p2) + 0.3 * np.sin(4 * np.pi * tt / 0.49)))
+    L['f'] = L['f'] * (1 + w)
+    return L
+
+
+def test_two_spot_clocks_are_both_removed_and_the_planet_is_found():
+    """TOI-2267: with only the stronger wobble removed and the normal 0.6-day running median, the second
+    star's wobble and the changing spots stayed in and hid the planets."""
+    L = inject.periodic(_two_spot_clocks(21), 3.1, 1501.2, 1.0, 0.003)
+    t, f, sd, info = periodic.prep(L, star=STAR)
+    rot = info['rotation']
+    assert rot['patterns'] > 1.5 * rot['chunks']                  # a second pattern in most stretches
+    assert info['win'] <= 0.5 * rot['P'] and info['win'] < 0.5    # the shorter window, at most half a spin
+    assert sd < 2e-3
+    r = periodic.search(L, STAR, prepped=(t, f, sd, info))
+    hits = found(r, 3.1)
+    assert hits and max(p['sde'] for p in hits) > 15, [(round(p['P'], 3), round(p['sde'], 1)) for p in r['peaks'][:4]]
+
+
+def test_go_red_one_pattern_and_normal_window_miss_the_planet(monkeypatch):
+    L = inject.periodic(_two_spot_clocks(21), 3.1, 1501.2, 1.0, 0.003)
+    monkeypatch.setattr(periodic, 'ROT_PASSES', 1)
+    monkeypatch.setattr(periodic, 'ROT_WIN_SCALE', 1.0)
+    pp = periodic.prep(L, star=STAR)
+    assert pp[3]['rotation']['patterns'] == pp[3]['rotation']['chunks'] and pp[3]['win'] >= 0.5
+    assert not [p for p in found(periodic.search(L, STAR, prepped=pp), 3.1) if p['sde'] > 15]
+
+
+def test_shorter_window_only_where_it_can_follow_the_spin():
+    """Not on a star spotted in a few stretches only, and not on one spinning faster than twice the window
+    (planted planets were lost there: the running median cannot follow a 0.2-day wobble, it only eats transits)."""
+    quiet = fake_lc(31)
+    m = quiet['s'] == quiet['s'][0]
+    quiet['f'][m] *= 1 + 0.01 * np.sin(2 * np.pi * quiet['t'][m] / 0.7)          # spots in one sector of six
+    info = periodic.prep(quiet, star=STAR)[3]
+    assert info['rotation']['chunks'] < 0.5 * info['rotation']['stretches'] and info['win'] >= 0.5
+    info = periodic.prep(_spotted(32, Prot=0.2), star=STAR)[3]
+    assert info['rotation']['chunks'] >= 0.5 * info['rotation']['stretches'] and info['win'] >= 0.5
+    info = periodic.prep(_spotted(32, Prot=0.7), star=STAR)[3]
+    assert info['win'] < 0.5
+    assert periodic.prep(_spotted(32, Prot=0.7), star=STAR, win=0.8)[3]['win'] == 0.8   # an explicit window is kept
