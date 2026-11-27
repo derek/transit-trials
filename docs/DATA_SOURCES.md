@@ -36,9 +36,9 @@ Each step is one small PR. Steps that change how a signal is judged are testing-
 
 | # | Source | What it catches | Cost | Status |
 | --- | --- | --- | --- | --- |
-| 1 | **Gaia DR3 flags for survivors**: RUWE, double-image signs, Gaia orbits (NSS) and accelerations, the target or a neighbour in Gaia's eclipsing-binary list, RV scatter, variability class | a hidden second star; a neighbour that eclipses | no new query for most stars (the row is cached); one small cached query each for orbits, classes and the eclipsing-binary cone | this PR; info only (`calibration/gaia_flags_v1.yaml`) |
-| 2 | **Confirmed planets** (NASA Exoplanet Archive `pscomppars`, daily) in the known-object check | planets from Kepler, K2 or radial-velocity surveys that never became TOIs | one list a day | built with the T16 Planet Hunt list in the same PR (branch `claude/project-thread-ar4ijf`, `known.EXTRA_LISTS`): 6,162 planets, 3,144 of their stars are not TOI hosts |
-| 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | queued |
+| 1 | **Gaia DR3 flags for survivors**: RUWE, double-image signs, Gaia orbits (NSS) and accelerations, the target or a neighbour in Gaia's eclipsing-binary list, RV scatter, variability class | a hidden second star; a neighbour that eclipses | no new query for most stars (the row is cached); one small cached query each for orbits, classes and the eclipsing-binary cone | done (PR #57); info only (`calibration/gaia_flags_v1.yaml`) |
+| 2 | **Confirmed planets** (NASA Exoplanet Archive `pscomppars`, daily) in the known-object check | planets from Kepler, K2 or radial-velocity surveys that never became TOIs | one list a day | done: on main with the T16 Planet Hunt list (PR #59, `known.EXTRA_LISTS`): 6,162 planets, 3,144 of their stars are not TOI hosts |
+| 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | Gaia part in this PR (`calibration/star_params_v1.yaml`, info only); LAMOST next |
 | 4 | **Promote the validated Gaia tests** (eclipsing neighbour, RV scatter, orbit at the transit period) from info to kill tests | as step 1, but they can now rule a candidate out | none | queued; needs `deep_tests_v3` and the answer key |
 | 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one table download; one batched DR2 query | queued |
 | 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | queued; small gain, Gaia already covers most of this |
@@ -46,7 +46,7 @@ Each step is one small PR. Steps that change how a signal is judged are testing-
 
 Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel test already uses Gaia's positions, which are sharper than either survey's images. The old-photo check (DSS) already exists in a search folder and moves into the toolkit only if a case needs it.
 
-## Step 1 in detail (this PR)
+## Step 1 in detail (PR #57)
 
 `tools/transit/gaia_checks.py`, called from the deep stage (`pipeline.deep_periodic`, `deep_single`) for survivors only. It records these tests (names from `verdicts/tests.csv`), each with outcome `info` and a flag of *flagged*, *not flagged* or *not measured*:
 
@@ -57,3 +57,12 @@ Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel
 - `gaia.variability`: Gaia's variability class, when Gaia says the star varies.
 
 New cache calls: `lccache.gaia_table(ids, table)` (batched, cached per star) and `lccache.gaia_eb_cone(ra, dec)`. Measured cost: a few seconds per survivor on a cold cache, nothing when cached.
+
+## Step 3 (Gaia part) in detail
+
+`tools/transit/star_params.py`, called from the deep stage right after the star is measured. One batched, cached look-up of Gaia DR3 `astrophysical_parameters` per survivor. Two information-only checks:
+
+- `stellar.gaia_radius`: our radius (`transit/star.py`) vs Gaia's FLAME radius. Flagged when they are more than 3 sigma **and** more than 10% apart. FLAME uses the same Gaia brightness and distance as our method for hotter stars, so agreement is only a partial check; a disagreement is still worth a look. Gaia gives no FLAME radius for most red dwarfs, where our 2MASS-based radius is the better one anyway.
+- `stellar.gaia_teff`: TIC temperature vs Gaia's (from its spectrometer when that measurement's quality flags are clean, else from its prisms). Flagged when they are more than 400 K apart.
+
+Example: TOI-7555.01 (TIC 307036187, already ruled out as off-target) is flagged. Gaia's radius is 18% larger than ours, which fits its high RUWE: two stars blended together look like one bigger star.

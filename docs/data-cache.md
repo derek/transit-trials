@@ -19,7 +19,7 @@ for tic, d, err in lc.lightcurves(tics, 'tess-spoc', workers=6):
 | `lightcurve(tic, source)` | all cadences and columns, all sectors (`tess-spoc`, `spoc2min`, `qlp`) |
 | `tesscut(tic, sectors, size=15)` | raw TESScut cutouts on local disk |
 | `tic_info`, `twomass`, `gaia_for_tic`, `gaia_cone`, `vsx_cone` | star look-ups (use `gaia_for_tic`: TIC Gaia ids are DR2) |
-| `gaia_table(ids, table)`, `gaia_eb_cone(ra=, dec=)` | other Gaia DR3 per-star tables (orbits `nss_two_body_orbit`, `nss_acceleration_astro`, `vari_classifier_result`, `vari_eclipsing_binary`), batched 500 ids per query; Gaia eclipsing binaries near a position ([DATA_SOURCES.md](DATA_SOURCES.md)) |
+| `gaia_table(ids, table)`, `gaia_eb_cone(ra=, dec=)` | other Gaia DR3 per-star tables (orbits `nss_two_body_orbit`, `nss_acceleration_astro`, `vari_classifier_result`, `vari_eclipsing_binary`, `astrophysical_parameters`), batched 500 ids per query; Gaia eclipsing binaries near a position ([DATA_SOURCES.md](DATA_SOURCES.md)) |
 | `toi_table()`, `ctoi_table()`, `tce_tables()` | ExoFOP lists (daily), all 342k SPOC TCEs (monthly); `df.attrs['fetched_utc']` says how fresh |
 | `cached_url`, `cached_file` | any other small file |
 
