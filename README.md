@@ -74,7 +74,7 @@ This turned out to be the least obvious part.
 - **TFOP (the TESS Follow-up Observing Program)** coordinates the professional follow-up. Its working groups pick up TOIs and CTOIs; they don't take candidates by email from the public as a matter of routine, and their data have their own sharing rules.
 - **Naming.** A candidate is called `.01` (TIC 38699429.01). The letter "b" is only used once a planet is confirmed in a refereed paper.
 
-So the realistic routes for an amateur-found candidate are: (1) contact the ExoFOP/TESS team and ask, (2) bring in a professional collaborator, or (3) write a refereed paper, disclosing the AI use.
+So the realistic routes for an amateur-found candidate are: (1) contact the ExoFOP/TESS team and ask, (2) bring in a professional collaborator, or (3) a refereed paper, disclosing the AI use, but only if Derek asks for one: since 27 Nov 2026 the project does not write papers on its own. The step-by-step is in [docs/SHARING.md](docs/SHARING.md).
 
 ---
 

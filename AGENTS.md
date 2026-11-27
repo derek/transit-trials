@@ -6,8 +6,9 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never loosen a threshold to make a candidate pass.** Cutoffs live in frozen files in `calibration/`. To change one, add a new version file (`*_vN.yaml`), register it with `python3 tools/frozen.py --add <file> "<why>"`, and say why in the commit. Never edit a registered file or a registry row.
 - **Never count an outage, timeout, empty input or missing value as a pass.** It is `unmeasured`, and an unmeasured gate can't let a candidate through.
 - **Never call a candidate a planet**, and never call anything "validated" (that needs peer review or a professional team). It is a candidate until confirmed in a refereed paper. No "b" names. Use the tier ladder in [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out.
-- **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead.
-- **Never put private material on the website.** The repo and the site at https://derek.io/transit-trial/ are both public: anything committed is published. Paper drafts and other unpublished material stay out of the repo (Derek's private copies are in the project files).
+- **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead. The way to share a Strong candidate is [docs/SHARING.md](docs/SHARING.md).
+- **Never write a paper on your own initiative** (Derek, 27 Nov 2026). Draft one only when Derek asks for that paper. The existing drafts were moved out of the public repo on 27 Nov 2026 (Derek's copies are in the project files, `papers-private/`); leave them as they are.
+- **Never put private material on the website or in the repo.** The repo and the site at https://derek.io/transit-trial/ are both public: anything committed is published. Paper drafts and other unpublished material stay out of the repo.
 - **Never commit secrets** (for example `ADS_API_TOKEN`; read it from the environment) or files over 5 MB. Bulk data stays on local disk; write down how to regenerate it.
 - **Never force-push main**, and never rewrite someone else's history.
 - **Never copy a headline number from a summary.** Recompute it from raw output and name the source file.
@@ -26,6 +27,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`.
 - Before writing that NASA did not detect a signal, check NASA's second list too: the TESS-SPOC full-frame detection reports at MAST (`known.ffi_check`, test `known.ffi_tce`). The bulk TCE lists cover 2-minute targets only.
 - Look up a TIC star's Gaia data with `lc.gaia_for_tic(tic)`. The TIC's GAIA column holds **DR2** ids, which are not always the same number in DR3 (TIC 193980106); using it as a DR3 id fails silently.
+- Open every report and reply with the result, in the first sentence: it may be read aloud.
 - Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
 
 ## Before you open a PR: classify it (the "never get worse" rule)
