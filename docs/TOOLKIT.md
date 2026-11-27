@@ -83,7 +83,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | `circumbinary_gates_v1.yaml` | circumbinary gates; combined-signal cutoff from the upside-down null of the 282 binaries |
 | `star_params_v1.yaml` | when our star size or temperature disagrees with Gaia DR3's own; information only |
 | `gaia_flags_v1.yaml` | Gaia DR3 flags shown for survivors (RUWE, double image, orbits, eclipsing binaries, RV scatter, variability); information only |
-| `deep_tests_v4.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict); the Gaia tests that rule a signal out on a clear warning but never hold one back (`rule_out_tests`) |
+| `deep_tests_v5.yaml` | pixel, density, shape and TRICERATOPS cutoffs (mean of 20 runs on the final fit; FPP and NFPP both needed to validate); which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict); the Gaia tests that rule a signal out on a clear warning but never hold one back (`rule_out_tests`) |
 | `kepler_v2.yaml` | Kepler/K2 second look at survivors (information only; v1 kept for the record) |
 
 To change one, add a new version and register it (`python3 tools/frozen.py --add ...`).
@@ -152,6 +152,10 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
 ## How long a candidate takes (measured 26 Nov)
 
 About 8 minutes per repeating-dip candidate without TRICERATOPS (almost all of it the pixel test), and
+<<<<<<< HEAD
 13-47 minutes with it. TRICERATOPS now runs by default on every candidate the other deep tests did not rule out (`deep_periodic(run_triceratops='survivors')`), so budget the longer figure for survivors; pass `run_triceratops=False` only for a quick look, and `True` to run it even on a ruled-out signal. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period); on long-baseline stars the 27 Nov extension to 400 days adds more, plus up to 3 more peaks per score to vet (500-star upside-down run: about 3.5 hours on 4 cores).
+=======
+13-47 minutes with it. TRICERATOPS now runs by default on every candidate the other deep tests did not rule out (`deep_periodic(run_triceratops='survivors')`), so budget the longer figure for survivors (with `deep_tests_v5` the score is the mean of 20 runs: about 40 minutes for TIC 38699429.01 on 27 Nov, 100 s per run); pass `run_triceratops=False` only for a quick look, and `True` to run it even on a ruled-out signal. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period).
+>>>>>>> 3500bc9 (deep_tests_v5; fix the Gaia shim that made TRICERATOPS drop its background-star scenarios)
 Details per stage: [validation report](../searches/toolkit-validation-2026-11-26/REPORT.md#how-long-does-each-candidate-take),
 numbers in `searches/toolkit-validation-2026-11-26/numbers.json`.

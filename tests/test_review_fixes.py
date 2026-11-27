@@ -199,3 +199,29 @@ def test_new_calibration_adds_the_checks_and_ties_the_score_to_the_fit(monkeypat
     # information-only checks cannot change the verdict
     assert pipeline.overall(checks, NEW)[0] == pipeline.overall([c for c in checks if c.test not in
                                                                  ('known.ffi_tce', 'stellar.density_eccentric')], NEW)[0]
+
+
+def test_v5_changes_no_verdict_rule():
+    cal = os.path.join(os.path.dirname(__file__), '..', 'calibration')
+    v4 = yaml.safe_load(open(os.path.join(cal, 'deep_tests_v4.yaml')))
+    v5 = yaml.safe_load(open(os.path.join(cal, 'deep_tests_v5.yaml')))
+    changed = {k for k in set(v4) | set(v5) if v4.get(k) != v5.get(k)}
+    assert changed == {'version', 'changes_from_v3', 'changes_from_v4', 'triceratops', 'eccentricity', 'ffi_tce'}
+    assert v5['triceratops']['validate_below'] == v4['triceratops']['validate_below']      # not loosened
+    assert v5['triceratops']['nfpp_below'] == 0.001 and v5['triceratops']['n_runs'] >= 20
+    for new in ('known.ffi_tce', 'stellar.density_eccentric'):                                # information only
+        assert new not in v5['kill_tests'] and new not in v5['rule_out_tests']
+
+
+def test_gaia_shim_hands_the_tool_a_table(monkeypatch):
+    """The Heidelberg shim must return a table for the field-star query. It used to raise on lccache's DataFrame,
+    the tool swallowed the error, and every score was computed without the six background-star scenarios."""
+    pytest.importorskip('pytransit'); aqg = pytest.importorskip('astroquery.gaia')
+    import pandas as pd
+    monkeypatch.setattr(aqg, 'Gaia', aqg.Gaia)                     # restore whatever was there afterwards
+    if getattr(aqg.Gaia, '_heidelberg_shim', False):
+        monkeypatch.setattr(aqg, 'Gaia', object())
+    monkeypatch.setattr(vetters._data.lc, '_tap_csv', lambda url, adql: pd.DataFrame(dict(phot_g_mean_mag=[12.0, 15.5])))
+    vetters._patch_triceratops()
+    tbl = aqg.Gaia.launch_job('SELECT 1').get_results()
+    assert len(tbl) == 2 and float(tbl['phot_g_mean_mag'][1]) == 15.5
