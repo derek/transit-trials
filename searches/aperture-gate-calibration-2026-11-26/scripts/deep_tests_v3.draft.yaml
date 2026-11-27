@@ -36,8 +36,8 @@ aperture:
   null_days_single: [-8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8]          # shifts for a single dip
   min_null_points: 8           # fewer measurable transit-free times: unmeasured
   min_snr: 5                 # dip in the large circle, in units of the transit-free scatter
-  max_score_sigma: 0.2        # score error above this: unmeasured (cannot tell on-target from 1 px away)
-  fail_score_below: 0.5       # FAIL below this. provisional
+  score_cut: 0.5               # half-way between on target (1) and one pixel away (0): by design, not tuned
+  decide_sigma: 3              # PASS needs the score this many error bars above the cut, FAIL this many below; else unmeasured
   neighbour_r_pix: 1.5         # circle centred on each suspect neighbour (information only)
   neighbour_min_sep_pix: 1.5
   neighbour_radius_arcsec: 80

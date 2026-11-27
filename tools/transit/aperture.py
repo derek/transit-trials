@@ -14,9 +14,9 @@ the same way. The score puts the real dip on that scale:
     score = (real - one_pixel_away) / (on_target - one_pixel_away)      1 = on target, 0 = one pixel away
 
 Error bars are the scatter of the same measurement at transit-free times (white-noise errors are too small
-for pixel-level numbers). The test is UNMEASURED, never a pass, when the dip is too weak in our own
-photometry, when too few transit-free times could be measured, or when the scatter is too large to tell
-"on target" from "one pixel away". It is blind to sources closer than about two-thirds of a pixel (14");
+for pixel-level numbers). The test passes only when the score is clearly above the half-way point (by
+`decide_sigma` error bars) and fails only when it is clearly below. In between it is UNMEASURED, never a
+pass; so is a dip too weak in our own photometry, or too few measurable transit-free times. It is blind to sources closer than about two-thirds of a pixel (14");
 the difference-image host fit (pixels.py) covers those.
 
 Started as searches/adversarial-pass-2026-11-26/scripts/apdepth.py + apcal.py. Cutoffs: the `aperture`
@@ -186,7 +186,8 @@ def run(tic, eph, depth, st, cal, cutouts=None):
     """Returns (Check pixel.aperture_growth, Check pixel.neighbour_aperture, details).
     eph: dict(kind='periodic', P, t0, dur) or dict(kind='single', tc, dur), days. depth: fractional dip."""
     c = cal['aperture']
-    lab = f"score > {c['fail_score_below']} (1 = on target, 0 = {c['plant_offset_pix']} px away)"
+    lab = (f"score at least {c['decide_sigma']} sigma above {c['score_cut']} "
+           f"(1 = on target, 0 = {c['plant_offset_pix']} px away)")
     g = st.get('gaia')
     if not g:
         return _unmeasured('no Gaia match for the target')
@@ -249,7 +250,7 @@ def run(tic, eph, depth, st, cal, cutouts=None):
     cands = [d / sd for d, sd in ((d_out, sd_out), (d_in, sd_in)) if sd > 0 and np.isfinite(d / sd)]
     snr = max(cands) if cands else np.nan
     on = float(np.median([n['on'] for n in good])); away = float(np.median([n['away'] for n in good]))
-    sd_on = robust_sd([n['on'] for n in good])
+    sd_on = max(robust_sd([n['on'] for n in good]), robust_sd([n['away'] for n in good]))
     det.update(snr=snr, null_scatter_outer=sd_out, concentration_on_target=on, concentration_away=away,
                concentration_scatter=sd_on)
     if not np.isfinite(snr) or snr < c['min_snr']:
@@ -262,13 +263,14 @@ def run(tic, eph, depth, st, cal, cutouts=None):
     det.update(concentration=conc, score=score, score_sigma=sig)
     nbr = _neighbours(secs, eph, depth, g, sc, tid, c, total, ks)
     det['neighbours'] = nbr.extra.get('stars', []) if isinstance(nbr.extra, dict) else []
-    if not np.isfinite(sig) or sig > c['max_score_sigma']:
-        return (Check(TEST, UNMEASURED, score, lab,
-                      f"scatter too large to tell on-target from {c['plant_offset_pix']} px away "
-                      f"(score error {sig:.2f}; need {c['max_score_sigma']} or less)", extra=det), nbr, det)
     why = (f"{conc:.2f} of the missing light is inside {c['r_in_pix']} px; a planted dip gives {on:.2f} on the target "
            f"and {away:.2f} one pixel away (score {score:.2f} +- {sig:.2f}, {len(secs)} sectors)")
-    return Check(TEST, FAIL if score < c['fail_score_below'] else PASS, score, lab, why, extra=det), nbr, det
+    z = (score - c['score_cut']) / sig if np.isfinite(sig) and sig > 0 else np.nan
+    det['score_z'] = z
+    if not np.isfinite(z) or abs(z) < c['decide_sigma']:
+        return (Check(TEST, UNMEASURED, score, lab, f"cannot tell on-target from {c['plant_offset_pix']} px away: the score is "
+                      f"within {c['decide_sigma']} sigma of the cut. " + why, extra=det), nbr, det)
+    return Check(TEST, PASS if z > 0 else FAIL, score, lab, why, extra=det), nbr, det
 
 
 def _neighbours(secs, eph, depth, g, sc, tid, c, total, ks):

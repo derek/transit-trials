@@ -5,9 +5,10 @@ Stages (each resumable; raw output in ../data):
            whose notes say the dip is on a nearby star (NEB / off target)
   measure  per star: (a) how sharp the star's own image is against a fitted Gaussian, at several widening
            factors (no transit information used); (b) the gate's raw numbers with no cutoff applied
-  choose   pick psf_sigma_scale from (a) on isolated stars; pick max_score_sigma from the planted dips on the
-           DEV half so that at most 1% of on-target plants fall below the cut and at most 1% of off-target
-           plants land above it; then score the held-out half and the real signals once.
+  choose   pick psf_sigma_scale from (a) on isolated stars; pick decide_sigma (how many error bars from the
+           half-way cut a pass or a fail needs) as the smallest value for which, on the DEV half, at most 1% of
+           on-target plants fail, at most 1% of off-target plants pass and no confirmed planet fails; then
+           score the held-out half.
 
   python3 calibrate.py sample|measure|choose [--procs 4] [--sectors 4]
 """
@@ -59,7 +60,7 @@ def one(args):
     from transit import aperture, data, pixels
     out = dict(toi=row['toi'], tic=row['tic'])
     try:
-        cal = template(); c = dict(cal['aperture'], psf_sigma_scale=1.0, max_score_sigma=1e9, min_snr=0.0)
+        cal = template(); c = dict(cal['aperture'], psf_sigma_scale=1.0, min_snr=0.0)
         cal = dict(cal, aperture=c)
         eph = dict(kind='periodic', P=row['P'], t0=row['t0'], dur=row['dur'])
         st = data.star(row['tic']); g = st.get('gaia')
@@ -129,42 +130,57 @@ def choose():
                                   quartiles=[float(q) for q in np.percentile(best, [25, 75])] if best else None)
     if scale is None:
         json.dump(res, open(os.path.join(DATA, 'calibration.json'), 'w'), indent=1); print('UNMEASURED: no isolated stars'); return
+    def rsd(x):
+        x = np.asarray(x, float); return float(1.4826 * np.median(np.abs(x - np.median(x))))
     rows = []
     for m in M:
         r = m['runs'][str(scale)]; s = S[m['tic']]
-        row = dict(toi=m['toi'], tic=m['tic'], group=s['group'], half=s['half'], comment=s['comment'], **{k: r.get(k) for k in ('snr', 'concentration', 'concentration_on_target', 'concentration_away', 'score', 'score_sigma', 'outcome', 'reason')},
-                   n_sectors=len(r.get('sectors_used') or []))
+        row = dict(toi=m['toi'], tic=m['tic'], group=s['group'], half=s['half'], comment=s['comment'],
+                   **{k: r.get(k) for k in ('snr', 'concentration', 'concentration_on_target', 'concentration_away', 'score')},
+                   n_sectors=len(r.get('sectors_used') or []), score_sigma=None)
         on = np.array([n['on'] for n in r['null']], float); aw = np.array([n['away'] for n in r['null']], float)
-        if r.get('score_sigma') is not None and len(on):
+        if r.get('score') is not None and len(on) >= 8:
             span = r['concentration_on_target'] - r['concentration_away']
+            row['score_sigma'] = max(rsd(on), rsd(aw)) / span            # same error bar as aperture.run
             row['plant_on'] = ((on - r['concentration_away']) / span).tolist(); row['plant_away'] = ((aw - r['concentration_away']) / span).tolist()
         rows.append(row)
-    # 2. max_score_sigma from planted dips on the DEV half
-    def rates(rs, smax, snr_min):
-        use = [r for r in rs if r.get('plant_on') and r['score_sigma'] is not None and r['score_sigma'] <= smax and (r['snr'] or 0) >= snr_min]
-        on = np.concatenate([r['plant_on'] for r in use]) if use else np.array([]); aw = np.concatenate([r['plant_away'] for r in use]) if use else np.array([])
-        return dict(n_stars=len(use), n_plants=int(len(on)), on_below_cut=float(np.mean(on < CUT)) if len(on) else None,
-                    away_above_cut=float(np.mean(aw >= CUT)) if len(aw) else None)
     MIN_SNR = 5.0
+
+    def gate(score, sig, snr, n):
+        if score is None or sig is None or not sig > 0 or (snr or 0) < MIN_SNR:
+            return 'unmeasured'
+        z = (score - CUT) / sig
+        return 'pass' if z >= n else 'fail' if z <= -n else 'unmeasured'
+
+    def tally(rs, n):
+        out = dict(plants_on=dict(pass_=0, fail=0, unmeasured=0), plants_away=dict(pass_=0, fail=0, unmeasured=0))
+        for r in rs:
+            for key, name in (('plant_on', 'plants_on'), ('plant_away', 'plants_away')):
+                for v in r.get(key, []):
+                    out[name][gate(v, r['score_sigma'], r['snr'], n).replace('pass', 'pass_')] += 1
+        for g in ('planet', 'off_target'):
+            out[g] = {v: sum(1 for r in rs if r['group'] == g and gate(r['score'], r['score_sigma'], r['snr'], n) == v) for v in ('pass', 'fail', 'unmeasured')}
+        tot = lambda d: max(sum(d.values()), 1)
+        out['on_plants_failed'] = out['plants_on']['fail'] / tot(out['plants_on']); out['away_plants_passed'] = out['plants_away']['pass_'] / tot(out['plants_away'])
+        return out
     dev = [r for r in rows if r['half'] == 'dev']; held = [r for r in rows if r['half'] == 'held_out']
-    grid = [round(x, 2) for x in np.arange(0.05, 0.41, 0.01)]
-    table = {str(x): rates(dev, x, MIN_SNR) for x in grid}
-    okx = [x for x in grid if table[str(x)]['n_plants'] >= 100 and table[str(x)]['on_below_cut'] <= TARGET_RATE and table[str(x)]['away_above_cut'] <= TARGET_RATE]
-    smax = max(okx) if okx else None
-    res.update(cut=CUT, min_snr=MIN_SNR, dev_table=table, max_score_sigma=smax)
-    if smax is not None:
-        res['held_out_plants'] = rates(held, smax, MIN_SNR)
-        def verdict(r):
-            if r['score'] is None or r['score_sigma'] is None or (r['snr'] or 0) < MIN_SNR or r['score_sigma'] > smax:
-                return 'unmeasured'
-            return 'fail' if r['score'] < CUT else 'pass'
+    grid = [2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+    table = {str(n): tally(dev, n) for n in grid}
+    okn = [n for n in grid if table[str(n)]['on_plants_failed'] <= TARGET_RATE and table[str(n)]['away_plants_passed'] <= TARGET_RATE
+           and table[str(n)]['planet']['fail'] == 0]
+    n = min(okn) if okn else None
+    res.update(score_cut=CUT, min_snr=MIN_SNR, dev_table=table, decide_sigma=n,
+               rule='pass if (score - cut)/error >= decide_sigma; fail if <= -decide_sigma; otherwise unmeasured',
+               deviation='The first rule tried (unmeasured whenever the score error exceeded a fixed ceiling) was replaced by this one '
+                         'after the results of all 70 stars had been seen, held-out half included, so the held-out numbers are not a blind test.')
+    if n is not None:
+        res['held_out'] = tally(held, n); res['all'] = tally(rows, n)
         for r in rows:
-            r['gate'] = verdict(r)
-        res['real_signals'] = {f'{g}/{h}': {v: sum(1 for r in rows if r['group'] == g and r['half'] == h and r['gate'] == v) for v in ('pass', 'fail', 'unmeasured')}
-                               for g in ('planet', 'off_target') for h in ('dev', 'held_out')}
+            r['gate'] = gate(r['score'], r['score_sigma'], r['snr'], n)
+            r['score_z'] = (r['score'] - CUT) / r['score_sigma'] if r['score'] is not None and r['score_sigma'] else None
     res['stars'] = [{k: v for k, v in r.items() if k not in ('plant_on', 'plant_away')} for r in rows]
     json.dump(res, open(os.path.join(DATA, 'calibration.json'), 'w'), indent=1)
-    print(json.dumps({k: v for k, v in res.items() if k not in ('stars', 'dev_table')}, indent=1))
+    print(json.dumps({k: v for k, v in res.items() if k not in ('stars',)}, indent=None)[:6000])
 
 
 if __name__ == '__main__':

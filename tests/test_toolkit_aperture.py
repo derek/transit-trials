@@ -32,7 +32,7 @@ def test_dip_on_target_passes(tmp_path, monkeypatch):
 def test_dip_one_pixel_away_fails(tmp_path, monkeypatch):
     # go-red: the dimming star is 1.2 px from the target and as bright as it
     a, n, d = _run(tmp_path, monkeypatch, (1.2, 0.0), 0.004, amps=(3000, 3000))
-    assert a.outcome == FAIL and a.value < CAL['aperture']['fail_score_below'], (a, d)
+    assert a.outcome == FAIL and a.value < CAL['aperture']['score_cut'], (a, d)
 
 
 def test_dip_two_pixels_away_is_never_a_pass(tmp_path, monkeypatch):
@@ -100,3 +100,12 @@ def test_combine_drops_one_wild_sector():
     v = [(1.0, 0.1)] * 6 + [(250.0, 0.1)]
     assert abs(aperture.combine(v, 6)[0] - 1.0) < 1e-9 and aperture.combine(v, 6)[1] == 6
     assert aperture.combine([None, (np.nan, 1.0)], 6) is None
+
+
+def test_score_near_the_cut_is_unmeasured_not_a_pass(tmp_path, monkeypatch):
+    # demanding an impossible margin leaves a clean on-target dip undecided: undecided is unmeasured
+    cut, _ = make_cutout(tmp_path / 'u.fits', (0, 0), 0.004)
+    monkeypatch.setattr(pixels._data.lc, 'gaia_cone', lambda *a, **k: pd.DataFrame(gaia_rows(None)))
+    strict = dict(CAL, aperture=dict(CAL['aperture'], decide_sigma=1e6))
+    a, n, d = aperture.run(1, EPH, 0.004, ST, strict, cutouts=cut)
+    assert a.outcome == UNMEASURED and a.value > 0.7
