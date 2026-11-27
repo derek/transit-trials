@@ -1,0 +1,14 @@
+# The circumbinary gates WITHOUT the null cutoff C_stat: used while the null itself is being run.
+# The frozen list with the cutoff is calibration/circumbinary_gates_v1.yaml.
+name: circumbinary_gates
+version: 1
+gates:
+  - {id: K0, kind: not_known, field: host, label: star not already a TOI/CTOI host}
+  - {id: K1, kind: not_tce_multiple, field: tce_periods, max_multiple: 10, step: 0.5, tolerance: 0.003, label: 'not a strictly periodic signal at a whole or half multiple (0.5-10 x) of the period of a SPOC TCE on this star'}
+  - {id: C_ntr, field: ntr, op: '>=', cut: 3, label: at least 3 crossings in the data}
+  - {id: C_seen, field: n_seen, op: '>=', cut: 3, label: "at least 3 passages each show their own dip of 3 sigma or more"}
+  - {id: C_depth, field: depth, op: between, cut: [0, 0.05], label: dip between 0 and 5% deep}
+  - {id: C_single, field: max_ev_excess, op: <, cut: 0.2, label: no single crossing carries 20 points more of the signal than its length and noise entitle it to}
+  - {id: C_consistency, field: depth_med_over_mean, op: '>', cut: 0.5, label: median / mean crossing depth above 0.5}
+  - {id: C_missing, field: frac_missing, op: <=, cut: 0.34, label: at most a third of predicted crossings show no dip}
+  - {id: C_phase, field: phase_spread, op: '>', cut: 0.2, label: crossings spread over the binary's cycle (not the binary's own eclipse leftovers)}

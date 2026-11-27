@@ -76,8 +76,22 @@
     - {label: Passed the per-dip checks, n: 188}
     - {label: Stars above the noise-only cutoff, n: 4, note: "two were the binary's own eclipses, one a background eclipsing binary already flagged by NASA's pipeline, one a camera glitch"}
     - {label: Candidates, n: 0}
-  completeness: Low. The one known circumbinary planet in the sample, TOI-1338 b, scored 23.7 against a cutoff of 24.1 and was missed. Of 846 fake dips, 21% of the deepest (Jupiter-sized) were recovered, 9% of the next size down, and almost none shallower than 0.2%.
+  completeness: Low. The one known circumbinary planet in the sample, TOI-1338 b, scored 23.7 against a cutoff of 24.1 and was missed. Of 846 fake dips, 21% of the deepest (Jupiter-sized) were recovered, 9% of the next size down, and almost none shallower than 0.2%. A later search on a corrected clock recovers TOI-1338 b (see the circumbinary search on a corrected clock).
   source: searches/circumbinary-hunt-2026-11-26/numbers.md
+- id: circumbinary-corrected-clock
+  name: Circumbinary search on a corrected clock
+  date: 2026-11-27
+  kind: planets
+  sample: The same 282 eclipsing binaries as the circumbinary planet hunt, searched again with a method that allows for the star's swing around its partner
+  result: The known planet TOI-1338 b, missed by the first hunt, is recovered. No new candidate; one weak lead written down
+  funnel:
+    - {label: Eclipsing binaries searched, n: 282, note: "12 of the 282 could not be measured"}
+    - {label: Signals examined, n: 2160}
+    - {label: Passed the per-signal checks, n: 148}
+    - {label: Stars above the noise-only cutoff, n: 5, note: "the known planet TOI-1338 b, two stars already on NASA's or the community's lists, and two more: one no stronger than its own star's upside-down data, one a weak lead that looks like eclipse leftovers"}
+    - {label: Candidates, n: 0}
+  completeness: Modest. TOI-1338 b scores 30.3 against a cutoff of 19.38, and 3 of 9 Kepler circumbinary planets are found in Kepler data. Of 265 fake planets planted in the real light curves, 23 were recovered (9%); for dips of 0.2% or deeper with five or more crossings, 18 of 62 (29%). The main loss is a single strong event on a star hiding everything else there.
+  source: searches/circumbinary-method-2026-11-26/numbers.md
 - id: single-transit
   name: Single-transit run
   date: 2026-11-26

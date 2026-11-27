@@ -1,0 +1,38 @@
+{
+ "calibration": {
+  "calibration/circumbinary_gates_v1.yaml": "c710ac2f2dca077a10c4345fe4eba8e9d4760a535e9d773d024f37b3fc6f6c61"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "c80bec52e99dda8d8c46b8ed5903e51478101e20",
+ "inputs": {
+  "searches/circumbinary-method-2026-11-26/data/injected_vetted.jsonl.gz": "6bbb9e0bd4ee430f6412f1a2f80ce9a728d260aac020c05fc679a5a27ed94a91",
+  "searches/circumbinary-method-2026-11-26/data/inverted_vetted.jsonl.gz": "7ba99fb306f8af0eb87ab51fcc8ded07f6bdbb01f0c026f3d711ea93fe8c687e",
+  "searches/circumbinary-method-2026-11-26/data/known_answers.json": "532d3be0fa194ce4d4c20a9af8f486f5130b910f527cd39fcedc7f76c8af8fb8",
+  "searches/circumbinary-method-2026-11-26/data/numbers.json": "0948c17673b930d2a23765e506c836d901b9d278763125ffede24dde176253cf",
+  "searches/circumbinary-method-2026-11-26/data/real_vetted.jsonl.gz": "298ce80dadbcf0a6aaa65eca5859ac760d893b505172f1148793a90c7b63f544"
+ },
+ "model": "claude-fable-5-2",
+ "note": "the three passes ran on the search code before gates C_seen/K1 were final; the stored signals were re-gated with the final code (run_sample.py revet)",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "result": "TOI-1338 b recovered; no new candidate; one weak lead (TIC 350141132)",
+ "sample": "circumbinary-cvz-ebs-corrected-clock",
+ "star_list": "/mnt/project-files/discovery-third-bodies/cvz_targets.csv plus TIC 53820968, TIC 64143368",
+ "stars": 282,
+ "unmeasured": 12,
+ "utc": "2026-11-27T10:41:38Z"
+}
