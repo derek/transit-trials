@@ -240,6 +240,12 @@ From the stellar re-test:
 - Cutoffs (`ttv_gates_v1.yaml`): calibrated Δχ² above the maximum of all fakes, wobble > 5× the star's own-fake maximum, timing not tracking depth, survives dropping a sector.
 - Cross-match the TESS timing catalogues (Ivshina & Winn 2022, Wang et al. 2024, Naponiello 2025, Nabbie et al. 2026) and check Gaia two-body orbits: an orbit at the transit period means a star.
 
+**Heartbeat stars** (flashes at closest approach in eccentric binaries; [searches/heartbeat-stars-2026-11-27](../searches/heartbeat-stars-2026-11-27/README.md)):
+- The toolkit's box search can look for brightenings by searching the flipped light curve; the null is then the same search the right way up (dips).
+- Plant fake heartbeats with the Kumar et al. (1995) tidal shape before trusting any gate. The planet gates fail every one: the dip beside the flash trips G1_sec and the wave around it trips G1_oot. Leaving those two out lets pulsating A/F stars into the null and the cutoff rises above every fake (SDE 470 / 1280). A flash-versus-dip "lopsidedness" ratio does not separate them either (6 of 13 fakes below 1).
+- Until a heartbeat-shape matched filter and pulsation pre-whitening exist, record such signals as *not measured*, never pass or fail.
+- When MAST's TIC cone search is down, get TIC ids by matching a Gaia selection (Heidelberg TAP, 1-degree Dec strips) to the TESS-SPOC per-sector target lists (`hlsps/tess-spoc/target_lists/sNNNN.csv`, 3").
+
 ## Step 9. Reporting
 
 - Recompute every number from raw output and list its source (`numbers.md`).
