@@ -44,7 +44,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 
 | File | Used for |
 | --- | --- |
-| `periodic_gates_v5.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single); search cutoff per score type from the upside-down null |
+| `periodic_gates_v6.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single; v6: starspot-echo gate G1_echo); search cutoff per score type from the upside-down null |
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
 | `lamost_v1.yaml` | when a LAMOST spectrum disagrees on temperature or surface gravity, or shows the star's speed changing; information only |
 | `star_params_v1.yaml` | when our star size or temperature disagrees with Gaia DR3's own; information only |
@@ -67,7 +67,7 @@ To change one, add a new version and register it (`python3 tools/frozen.py --add
 
 ```bash
 cd tools
-python3 -m transit.pipeline search --tics my_sample.csv --out run/ --mask-above semi=S,coherent=C   # S, C from periodic_gates_v5
+python3 -m transit.pipeline search --tics my_sample.csv --out run/ --mask-above semi=S,coherent=C   # S, C from periodic_gates_v6
 python3 -m transit.pipeline search --tics my_sample.csv --out run/ --invert                        # the null, same code
 ```
 then vet and gate the peaks (`pipeline.triage_star`), run the deep tests on survivors

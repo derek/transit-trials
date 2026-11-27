@@ -22,6 +22,7 @@ PLAIN = {
     'vet.secondary': ('No secondary eclipse', 'Nothing dims at half-phase', 'often'),
     'vet.oot_chi2': ('Flat outside the dips', 'No other structure in the folded light curve', 'yes'),
     'vet.rotation_alias': ('Not the star spinning', 'Period is not the star\'s rotation, 2x or 1/2x', 'yes'),
+    'vet.spot_echo': ('Not a starspot echo', 'Period is not 3-25x or 1/3-1/4x the star\'s spin', 'yes'),
     'vet.single_event': ('Not one glitch', 'No single dip gives > 30% of the signal', 'yes'),
     'vet.consistency': ('Dips look alike', 'Median / mean single-dip depth', 'yes'),
     'vet.season_snr': ('Seen every season', 'Each observing season detects it on its own', 'yes'),
@@ -128,7 +129,7 @@ SITE_TEST = {   # toolkit / verdicts test name -> key in site/content/tests.yaml
     'pixel.host': 'pixels', 'pixel.aperture_growth': 'aperture', 'pixel.faint_neighbour': 'faint_neighbour', 'stellar.density_match': 'density',
     'vet.odd_even': 'odd_even', 'G1_oe': 'odd_even', 'vet.secondary': 'secondary', 'G1_sec': 'secondary',
     'shape.radius_ratio': 'shape', 'vet.season_snr': 'seasons', 'G1_seasons': 'seasons',
-    'vet.rotation_alias': 'rotation', 'G1_rot': 'rotation', 'fpp.triceratops': 'fpp', 'vet.leo': 'second_vetter',
+    'vet.rotation_alias': 'rotation', 'G1_rot': 'rotation', 'vet.spot_echo': 'rotation', 'G1_echo': 'rotation', 'fpp.triceratops': 'fpp', 'vet.leo': 'second_vetter',
     'A1': 'asteroid', 'single.asteroid': 'asteroid'}
 SITE_KIND = {'periodic': 'planet-candidate', 'single': 'single-transit'}
 

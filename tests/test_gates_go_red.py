@@ -24,6 +24,7 @@ BREAK = {   # gate id -> (vet changes, tce periods, known periods)
     'G1_sec': (dict(sec05=5e-4), [], []),
     'G1_oot': (dict(oot_chi2=5.), [], []),
     'G1_rot': (dict(rotP=12.4, rotPow=0.2), [], []),
+    'G1_echo': (dict(rotP=1.24, rotPow=0.2), [], []),        # P = 6.2 = 5 x spin: a starspot echo
     'G1_single': (dict(max_ev_frac=0.5), [], []),
     'G1b_consistency': (dict(depth_med_over_mean=0.3), [], []),
     'G1_seasons': (dict(season_snr=[8., 1.]), [], []),
@@ -31,7 +32,7 @@ BREAK = {   # gate id -> (vet changes, tce periods, known periods)
     'G3_size': (dict(depth=0.05, odd=0.05, even=0.05), [], []),
     'G4_dur': (dict(dur_h=6.), [], []),
 }
-CALS = [gates.load('periodic_gates', v) for v in (1, 2, 3, 4, 5)]
+CALS = [gates.load('periodic_gates', v) for v in (1, 2, 3, 4, 5, 6)]
 
 
 def run(cal, gid, disabled=()):
@@ -40,12 +41,12 @@ def run(cal, gid, disabled=()):
     return gates.evaluate(V, STAR, tce, known, cal, disabled)
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5', 'v6'])
 def test_clean_signal_passes(cal):
     assert gates.evaluate(GOOD, STAR, [], [], cal).passed
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5', 'v6'])
 def test_every_gate_goes_red(cal):
     for g in cal['gates']:
         r = run(cal, g['id'])
@@ -56,7 +57,7 @@ EMPTY = [('season_snr', []), ('season_snr', [9.]), ('oot_chi2', math.nan), ('snr
          ('rotP', None), ('P', None), ('depth', 'n/a'), ('sde', None), ('depth_med_over_mean', None), ('dip_bump_ratio', None)]
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5', 'v6'])
 @pytest.mark.parametrize('key,val', EMPTY)
 def test_missing_input_never_passes(cal, key, val):
     if not any(g.get('field') == key for g in cal['gates']) and key not in ('season_snr', 'rotP', 'P', 'dur_h', 'depth', 'snr', 'oot_chi2'):
@@ -65,7 +66,7 @@ def test_missing_input_never_passes(cal, key, val):
     assert not gates.evaluate(V, STAR, [], [], cal).passed
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5', 'v6'])
 def test_missing_star_or_catalogue_never_passes(cal):
     assert not gates.evaluate(GOOD, dict(rad=math.nan, mass=math.nan), [], [], cal).passed
     assert not gates.evaluate(GOOD, STAR, None, [], cal).passed      # TCE list unavailable = unmeasured
@@ -76,7 +77,7 @@ def test_missing_star_or_catalogue_never_passes(cal):
 REDUNDANT = {'G1_depth': 'a negative depth also leaves the planet size unmeasurable, so G3 stops it'}
 
 
-@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5'])
+@pytest.mark.parametrize('cal', CALS, ids=['v1', 'v2', 'v3', 'v4', 'v5', 'v6'])
 def test_mutation_canaries(cal):
     for g in cal['gates']:
         if g['id'] in REDUNDANT:
@@ -119,3 +120,39 @@ def test_v5_g1_single_still_goes_red():
 @pytest.mark.parametrize('ntr', [None, float('nan'), 0])
 def test_v5_g1_single_without_transit_count_is_unmeasured(ntr):
     assert _single(gates.load('periodic_gates', 5), 0.1, ntr) == 'unmeasured'
+
+
+# ---- v6: starspot echoes (G1_echo). Real cases from the hourly runs (hourly-searches/LEDGER.md).
+ECHOES = [   # (star, signal period, measured spin) -> n x spin
+    ('TIC 219773961', 1.750, 0.15909), ('TIC 219773961', 2.068, 0.15909),       # 11x, 13x: failed only G1_oot
+    ('TIC 349575180', 0.6726, 0.13452), ('TIC 349575180', 1.7487, 0.13452),     # 5x, 13x
+    ('TIC 141411009', 3.7122, 0.5303),                                          # 7x, passed every v5 gate
+    ('TIC 47819463', 2.2084, 0.1299),                                           # 17x (500-star null)
+]
+
+
+def _echo(P, rotP, pw=0.3, cal=None):
+    cal = cal or gates.load('periodic_gates', 6)
+    V = dict(GOOD, P=P, rotP=rotP, rotPow=pw)
+    return dict((g, o) for g, o, _, _ in gates.evaluate(V, STAR, [], [], cal).outcomes)['G1_echo']
+
+
+@pytest.mark.parametrize('star,P,rotP', ECHOES)
+def test_v6_real_echoes_fail(star, P, rotP):
+    """The ledger's numbers are rounded to 4-5 digits, so give them the spin that the rounding allows."""
+    n = round(P / rotP)
+    assert _echo(n * rotP * (1 + 1e-5), rotP) == 'fail', star
+
+
+def test_v6_echo_needs_a_real_spin_and_an_exact_ratio():
+    assert _echo(5 * 1.24, 1.24, pw=0.2) == 'fail'
+    assert _echo(5 * 1.24, 1.24, pw=0.01) == 'pass'            # no clear spin: nothing to echo
+    assert _echo(5 * 1.24 * 1.004, 1.24) == 'pass'             # 0.4% off: TOI-2267 c sits ~5.02 x its star's spin
+    assert _echo(26 * 0.2, 0.2) == 'pass'                      # beyond 25 x: left to the other gates
+    assert _echo(0.2 / 3, 0.2) == 'fail'                       # a third of the spin
+    assert _echo(6.2, 3.3) == 'pass'                           # 1.88 x: no whole-number ratio
+
+
+@pytest.mark.parametrize('rotP,pw', [(None, 0.3), (math.nan, 0.3), (1.24, None), (0.0, 0.3), (-1.0, 0.3)])
+def test_v6_echo_without_a_spin_is_unmeasured(rotP, pw):
+    assert _echo(6.2, rotP, pw=pw) == 'unmeasured'

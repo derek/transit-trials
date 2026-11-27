@@ -84,8 +84,8 @@ rotation:
   name: Not starspots
   question: Is it the star's own rotation?
   impostor: Starspots
-  how: Measure the star's rotation period and compare with the signal's period, its double and its half.
-  fail_looks_like: Same period as the rotation.
+  how: Measure the star's rotation period (with the signal's own dips cut out) and compare with the signal's period. A spotted star repeats its pattern every turn, so a period that is a whole number of turns (1 to 25), or a half, third or quarter of one, can stack the spot dimming into a fake transit.
+  fail_looks_like: Same period as the rotation, or an exact whole multiple of it.
   group: light-curve
   applies_to: [planet-candidate, impostor]
 old_photos:
