@@ -546,8 +546,8 @@ def test_picture_follows_the_verdict(built):
             assert r['scene'] != 'planet' and 'turned out to be' in r['caption'], c['id']
         if r['scene'] == 'planet':
             assert 'if it is a planet' in r['caption'] and 'imagined' in r['caption'], c['id']
-            dashed = 'stroke-dasharray="9 9"' in r['svg']
-            assert dashed == (c['verdict'] == 'lead'), c['id']      # a lead is a dashed ghost; a survivor is solid
+            assert ('if it is there' in r['svg']) == (c['verdict'] != 'survives'), c['id']    # a lead says so in the picture
+            assert 'Distance from its star, to scale' in r['svg'] and 'star-widths' in r['caption'], c['id']
             assert ('still a lead' in r['caption']) == (c['verdict'] == 'lead'), c['id']
 
 
@@ -669,3 +669,14 @@ def test_bad_sources_file_is_rejected(monkeypatch, change, match):
     _with_sources(monkeypatch, change)
     with pytest.raises(site_build.SchemaError, match=match):
         site_build.build()
+
+
+def test_orbit_distance_strip_matches_keplers_law():
+    c, d = load_case('TIC38699429')       # 11.718 days around a 0.137 Sun-mass, 0.166 Sun-radius star
+    star = site_art.star_from_case(c, d)
+    p = site_art.planet_from_case(c, star)
+    assert p['a_au'] == pytest.approx(0.052, abs=0.002) and p['a_over_r'] == pytest.approx(67.4, rel=0.05)
+    assert '34 star-widths' in site_art.render(c, d)['caption']
+    assert site_art.fill_star({})['how']['teff'] == 'guess'
+    two = {'facts': [{'label': 'Star', 'value': 'F-type, 6,100-6,500 K', 'source': 'x'}]}
+    assert site_art.star_from_case(two, None)['teff'] == 6300      # a range is drawn at its middle
