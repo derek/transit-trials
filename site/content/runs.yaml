@@ -617,3 +617,15 @@
     - {label: Not ruled out by hand, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 156 were found and 102 passed every check at this slice's own noise level (28 at the strict 2-minute level); 3 Earth radii and larger passed 70 of 111. No one-off dips."
   source: searches/hot-subdwarfs-tesscut-s2-2026-11-27/numbers.md
+- id: kepler-check
+  name: Kepler and K2 as a second look at candidates
+  date: 2026-11-27
+  kind: planets
+  sample: 144 NASA candidates in the Kepler field whose fate is settled (112 planets, 32 false positives), from the vetting-tests answer key
+  result: "Added as information only. With the second version of the rules, at least one of the three Kepler checks flags 9 of 100 real planets and 8 of 10 false positives that Kepler watched; the first version flagged 74 real planets and was replaced"
+  funnel:
+    - {label: Settled candidates in the Kepler field, n: 144}
+    - {label: With usable Kepler or K2 data, n: 110, note: "100 planets, 10 false positives"}
+    - {label: Flagged by at least one check, n: 17, note: "9 planets (most with known timing wobbles or a doubled period), 8 false positives"}
+  completeness: "Not a search, so no completeness number. The rules were chosen on this same sample, so the numbers are optimistic."
+  source: searches/kepler-check-2026-11-27/REPORT.md

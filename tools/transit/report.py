@@ -51,6 +51,9 @@ PLAIN = {
     'stellar.lamost_logg': ('Star size, LAMOST', 'Surface gravity from our star size vs a LAMOST spectrum: low gravity means a bigger star (info only)', 'n/a'),
     'stellar.lamost_rv': ('Star speed, LAMOST', 'Speed change between LAMOST spectra on different nights: a sign of a companion star (info only)', 'n/a'),
     'gaia.pm_anomaly': ('Hipparcos-Gaia wobble', 'Change in the star\'s motion between Hipparcos (1991) and Gaia (2016): an unseen companion on a years-long orbit (info only)', 'n/a'),
+    'kepler.transit': ('Kepler/K2: same dips years earlier', 'The dips looked for in Kepler or K2 data (2009-2018, sharper pixels): missing or much shallower points to a neighbour (info only)', 'n/a'),
+    'kepler.secondary': ('Kepler/K2: second eclipse', 'A second dip half an orbit later in Kepler or K2 data: a sign of an eclipsing pair (info only)', 'n/a'),
+    'kepler.odd_even': ('Kepler/K2: alternating depths', 'Odd and even dips of different depth in Kepler or K2 data: a sign of an eclipsing pair (info only)', 'n/a'),
     'gaia.variability': ('Gaia variability class', 'Gaia saw the star vary on its own, and what kind of variable it looks like (info only)', 'n/a'),
 }
 MARK = {PASS: 'pass', FAIL: '**FAIL**', UNMEASURED: 'not measured', INFO: 'info'}
