@@ -346,6 +346,22 @@ sources:
     hosts: []
     link: {label: ZTF, url: "https://www.ztf.caltech.edu/"}
 
+  - id: dss-pictures
+    group: by_hand
+    name: "Digitized Sky Survey photos (via CDS hips2fits)"
+    who: "Photographic sky plates from the 1980s and 1990s, scanned by the Space Telescope Science Institute; cut out on request by the CDS hips2fits service (Strasbourg)."
+    what: "A real colour photo of the patch of sky around a star, much sharper than TESS's 21-arcsecond pixels."
+    used_for: "The photo at the top of each case page, next to TESS's own pixels for the same patch, so readers can see which neighbours share TESS's pixels. Pictures only: no test uses them."
+    role: info
+    tests: []
+    limits:
+      - "Decades old: a fast-moving star can sit a few arcseconds from today's position."
+      - "Too coarse to separate stars closer than a few arcseconds."
+    access: "site/tools/fetch_case_images.py, run by hand; pictures cached in site/content/case-images/"
+    code: site/tools/fetch_case_images.py
+    hosts: [alasky.cds.unistra.fr]
+    link: {label: hips2fits, url: "https://alasky.cds.unistra.fr/hips-image-services/hips2fits"}
+
   - id: sharp-images
     group: by_hand
     name: "Sharper and older images: DECam and the Digitized Sky Survey"

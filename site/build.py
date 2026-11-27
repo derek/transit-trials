@@ -256,6 +256,8 @@ def load_cases(site, tests):
             c['art_img'] = artlib.render(c, d)
         except artlib.ArtError as e:
             raise SchemaError(str(e))
+        c['images'] = load_case_images(folder)
+        c['anim'] = transit_anim(c, d)
         c['tri'] = load_triceratops(c, d, site['triceratops'])
         if c['tri'] and not c.get('scores_updated'):
             raise SchemaError(f'{path}: a case with TRICERATOPS scores needs scores_updated: the date of the newest run shown')
@@ -563,10 +565,77 @@ def copy_case_assets(cases, site):
         oj = os.path.join(ROOT, 'cases', c['folder'], 'orbit-sim.json')
         if os.path.exists(oj):
             shutil.copy(oj, os.path.join(dst, 'orbit-sim.json'))
+        if c.get('images'):
+            for k in ('sky', 'tess'):
+                shutil.copy(os.path.join(HERE, 'content', 'case-images', c['folder'], c['images'][k]['file']),
+                            os.path.join(dst, c['images'][k]['file']))
         name, data, listing = starter_package(c, site)
         with open(os.path.join(dst, name), 'wb') as fh:
             fh.write(data)
         c['package'] = {'file': name, 'kb': max(1, round(len(data) / 1024)), 'n': len(listing)}
+
+
+# ---- real pictures and a data-driven animation at the top of a case page (Derek, 27 Nov 2026) ----
+def load_case_images(folder):
+    """The cached sky photo and TESS pixel picture (site/tools/fetch_case_images.py), or None."""
+    pj = os.path.join(HERE, 'content', 'case-images', folder, 'images.json')
+    if not os.path.exists(pj):
+        return None
+    m = json.load(open(pj, encoding='utf-8'))
+    for k in ('sky', 'tess'):
+        if not os.path.exists(os.path.join(os.path.dirname(pj), m[k]['file'])):
+            raise SchemaError(f'site/content/case-images/{folder}: {m[k]["file"]} listed but missing')
+    m['url'] = f'site/content/case-images/{folder}/images.json'
+    # ring the target and culprit, plus at most the 25 brightest neighbours, so a crowded field stays readable
+    nb = sorted((s for s in m['stars'] if s['role'] == 'neighbour'), key=lambda s: s['mag'])[:25]
+    stars = [s for s in m['stars'] if s['role'] != 'neighbour'] + nb
+    m['marks'] = stars
+    m['target'] = next((s for s in stars if s['role'] == 'target'), None)
+    m['culprit'] = next((s for s in stars if s['role'] == 'culprit'), None)
+    return m
+
+
+def transit_anim(c, d):
+    """Numbers for the transit animation (static/transit.js), taken from the case's own facts and charts."""
+    if c['kind'] not in ('planet-candidate', 'single-transit', 'impostor'):
+        return None
+    cj = os.path.join(d, 'charts.json')
+    fold = None
+    if os.path.exists(cj):
+        for ch in json.load(open(cj, encoding='utf-8'))['charts']:
+            if ch['id'] == 'fold':
+                s = ch['series'][0]
+                f = 1e-4 if 'ppm' in ch.get('ylabel', '') else 1.0      # the player works in percent
+                fold = {'x': s['x'], 'y': [round(v * f, 6) for v in s['y']]}
+    m = artlib.fact(c, r'dip depth', r'([\d.,]+) ?(%|ppm)')
+    depth = (artlib._num(m.group(1)) / (100 if m.group(2) == '%' else 1e6)) if m else None
+    m = artlib.fact(c, r'dip length|duration', r'([\d.]+) hours')
+    dur = float(m.group(1)) if m else None
+    m = artlib.fact(c, r'^period', r'([\d.]+)(?: ± [\d.]+)? days')
+    period = float(m.group(1)) if m else None
+    if not (fold and depth and dur):
+        return None
+    host = artlib.star_from_case(c, d)
+    a = {'mode': 'planet', 'depth': depth, 'dur': dur, 'period': period, 'fold': fold,
+         'teff': round(host['teff']), 'star_r': host['radius'], 'colour': artlib.hexc(artlib.star_rgb(host['teff']))}
+    if c['verdict'] == 'convicted' and c['kind'] == 'impostor':
+        img = load_case_images(c['folder'])
+        cul = img and img['culprit']
+        tgt = img and img['target']
+        if not (cul and tgt):
+            return None
+        # the case's own "N times fainter" wins, so the page quotes one number; else Gaia magnitudes
+        m = re.search(r'([\d,]+) times fainter', c.get('summary', '') + ' '.join(str(f.get('value', '')) for f in c['facts']))
+        ratio, band = (artlib._num(m.group(1)), 'the case notes') if m else (10 ** (0.4 * (cul['mag'] - tgt['mag'])), cul['band'] + ' magnitudes')
+        a.update(mode='blend', ratio=round(ratio), sep=(float(ms.group(1)) if (ms := artlib.fact(c, r'real source|culprit', r'([\d.]+) arcseconds')) else round(math.hypot(cul['dx'], cul['dy']), 1)),
+                 pair_depth=min(0.9, depth * (1 + ratio)), band=band)
+    else:
+        p = artlib.planet_from_case(c, host)
+        if 'radius' in p:
+            a['k'] = p['radius'] / (host['radius'] * 109.1)
+        else:
+            a['k'] = math.sqrt(depth)
+    return a
 
 
 # ---- starter package: one zip per case for anyone who wants to follow it up (Derek, 27 Nov 2026) ----
@@ -1037,6 +1106,8 @@ def build():
         with open(os.path.join(HERE, 'static', name), 'rb') as fh:
             return f'static/{name}?v={hashlib.sha256(fh.read()).hexdigest()[:10]}'
     env.globals['asset'] = asset
+    env.globals['cos'] = lambda d: round(math.cos(math.radians(d)), 3)
+    env.globals['sin'] = lambda d: round(math.sin(math.radians(d)), 3)
     env.globals.update(site=site, cases=cases, tests=tests, runs=runs, stats=stats, glossary=glossary,
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
