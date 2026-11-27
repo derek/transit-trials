@@ -511,6 +511,104 @@ def test_cases_page_starts_on_our_own_surviving_finds(built):
         assert f'data-value="{value}"' in page
 
 
+# ---- artist's impressions (site/art.py) ----
+import art as site_art  # noqa: E402
+import xml.dom.minidom  # noqa: E402
+
+
+def load_case(folder):
+    d = os.path.join(ROOT, 'cases', folder)
+    return yaml.safe_load(open(os.path.join(d, 'case.yaml'), encoding='utf-8')), d
+
+
+def test_every_case_page_has_a_labelled_artists_impression(built):
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        slug = c['id'].lower().replace(' ', '-')
+        html = read('cases', slug, 'index.html')
+        assert '<img src="art.svg"' in html and "Artist's impression, not a photo." in html, slug
+        svg = read('cases', slug, 'art.svg')
+        xml.dom.minidom.parseString(svg)                      # well-formed
+        assert 'ARTIST’S IMPRESSION' in svg, slug             # the label travels with the image file
+        assert '<script' not in svg and 'href=' not in svg    # self-contained: nothing fetched, nothing run
+
+
+def test_picture_is_the_same_on_every_build():
+    c, d = load_case('TIC38699429')
+    assert site_art.render(copy.deepcopy(c), d)['svg'] == site_art.render(copy.deepcopy(c), d)['svg']
+
+
+def test_picture_follows_the_verdict(built):
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        r = site_art.render(c, os.path.dirname(f))
+        if c['verdict'] == 'convicted':       # show what it turned out to be, never the planet it is not
+            assert r['scene'] != 'planet' and 'turned out to be' in r['caption'], c['id']
+        if r['scene'] == 'planet':
+            assert 'if it is a planet' in r['caption'] and 'imagined' in r['caption'], c['id']
+            dashed = 'stroke-dasharray="9 9"' in r['svg']
+            assert dashed == (c['verdict'] == 'lead'), c['id']      # a lead is a dashed ghost; a survivor is solid
+            assert ('still a lead' in r['caption']) == (c['verdict'] == 'lead'), c['id']
+
+
+def test_ruled_out_case_cannot_be_drawn_as_a_planet():
+    # go-red: forcing the planet scene on a ruled-out case must stop the build
+    c, d = load_case('TIC278139343')
+    site_art.render(copy.deepcopy(c), d)
+    c['art'] = {'scene': 'planet'}
+    with pytest.raises(site_art.ArtError, match='ruled-out'):
+        site_art.render(c, d)
+
+
+@pytest.mark.parametrize('block', [
+    {'scene': 'comet'},
+    {'stars': [{'teff': 6000}]},                                   # numbers with no source
+    {'stars': [{'teff': 60}], 'source': 'REPORT.md'},              # not a temperature
+    {'stars': [{'teff': 6000, 'colour': 'blue'}], 'source': 'REPORT.md'},
+    {'stars': [], 'source': 'REPORT.md'},
+], ids=['unknown scene', 'no source', 'bad teff', 'unknown key', 'no stars'])
+def test_broken_art_block_is_rejected(block):
+    c, d = load_case('TIC64143368')
+    c['art'] = block
+    with pytest.raises(site_art.ArtError):
+        site_art.render(c, d)
+
+
+def test_star_colour_and_dot_come_from_the_numbers(tmp_path):
+    # cooler stars are redder
+    cool, sun, hot = (site_art.star_rgb(t) for t in (3000, 5772, 7500))
+    assert cool[2] < sun[2] < hot[2] and cool[0] >= hot[0]
+    # the picture must move when the star's numbers do: same case, a different star.json
+    c, d = load_case('TIC235057120')
+    base = site_art.render(copy.deepcopy(c), d)
+    star = json.load(open(os.path.join(d, 'data', 'star.json'), encoding='utf-8'))
+    star['inputs']['Teff'] = '3200+-100'
+    star['R_sun'] = [x * 2 for x in star['R_sun']]
+    (tmp_path / 'data').mkdir()
+    (tmp_path / 'data' / 'star.json').write_text(json.dumps(star))
+    moved = site_art.render(copy.deepcopy(c), str(tmp_path))
+    assert moved['svg'] != base['svg'] and '4,860 K' in base['caption'] and '3,200 K' in moved['caption']
+    dot = lambda r: float(re.search(r'<circle cx="[\d.]+" cy="[\d.]+" r="([\d.]+)" fill="#06070c"/>', r['svg']).group(1))
+    assert dot(moved) < dot(base)          # the same candidate against a star twice the size is a smaller dot
+    # and the dot is to scale: 1.64 Earth radii against 0.695 Sun radii
+    rs = site_art.star_px(0.6954411885316705)
+    assert dot(base) == pytest.approx(rs * 1.64 * site_art.REARTH_RSUN / 0.6954411885316705, abs=0.06)
+
+
+def test_case_with_no_star_numbers_still_gets_an_honest_picture():
+    c, d = load_case('TIC350132371')      # a triple-star lead with no temperatures in its facts
+    assert 'art' not in c
+    r = site_art.render(c, None)
+    assert 'have not been measured' in r['caption'] and 'guess' in r['caption']
+    xml.dom.minidom.parseString(r['svg'])
+
+
+def test_star_numbers_in_art_yaml_reach_the_picture(built):
+    extra = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'art.yaml'), encoding='utf-8'))
+    assert 'TIC 64143368' in extra
+    assert '6,170 K and 5,850 K' in read('cases', 'tic-64143368', 'index.html')
+    for k, v in extra.items():      # every entry names a real file in its case folder
+        assert os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), v['source'])), k
 # ---- Data sources page (site/content/sources.yaml) ----
 
 SOURCES = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'sources.yaml'), encoding='utf-8'))

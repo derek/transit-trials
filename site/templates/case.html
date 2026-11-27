@@ -13,6 +13,13 @@
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
 </section>
 
+<section class="wrap caseart">
+  <figure class="art">
+    <img src="art.svg" width="1200" height="560" alt="{{ c.art_img.alt }}">
+    <figcaption><strong>Artist's impression, not a photo.</strong> {{ c.art_img.caption }}</figcaption>
+  </figure>
+</section>
+
 {% if c.tri %}
 {% set tri = c.tri %}{% set cfg = site.triceratops %}{% set h = tri.head %}
 <section class="wrap section" id="fpp">

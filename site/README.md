@@ -86,6 +86,37 @@ The build stops with a clear message if a required field is missing, a test or r
 a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a
 candidate is given a "b" name. `tests/test_site.py` makes each of those checks fail once on purpose.
 
+### The artist's impression (automatic)
+
+Every case page gets a picture, drawn by `site/art.py` at build time and saved as `art.svg` beside the
+page. There is nothing to add: a new `case.yaml` gets one automatically. It is drawn from the case's
+numbers, and its caption says which parts are measured and which are imagined:
+
+- the star's colour comes from its temperature, read from `data/star.json` in the case folder if it is
+  there, otherwise from the facts ("5,950 K", "K dwarf");
+- a candidate's dark dot is its size against its star, to scale, and its warm or temperate look comes
+  from the temperature its orbit implies;
+- a **lead** is drawn as a dashed ghost; a **ruled-out** case shows what the signal turned out to be
+  (a faint star nearby on the sky, or a pair of stars), never the planet it is not. The build refuses
+  to draw a ruled-out case as a planet.
+
+To give it better numbers, add an optional `art:` block to `case.yaml`:
+
+```yaml
+art:
+  scene: triple             # planet | pair | triple | background (default: from kind)
+  stars: [{teff: 6700}, {mass: 0.55}, {teff: 5924, radius: 1.1, unseen: true}]
+                            # pair and triple: the two eclipsing stars first, then the third.
+                            # teff in kelvin, radius and mass in Suns; what is missing is estimated
+                            # and the caption says so. unseen: true draws a dashed outline.
+  source: REPORT.md         # required with stars: the file the numbers come from
+```
+
+The same block can live in `site/content/art.yaml`, keyed by case id, which keeps a picture-only change a
+website-only PR (fast checks). A block in `case.yaml` wins if both exist.
+
+Preview one picture with `python3 site/art.py <TIC number> > /tmp/art.svg`.
+
 ### orbit-sim.json (optional, three-star cases)
 If a case folder holds `orbit-sim.json`, its page gets an orbit player ("Watch the orbits", drawn by
 `site/static/orbit.js`). The file lists the fitted orbits every half year: `masses`, `radii`, `light`

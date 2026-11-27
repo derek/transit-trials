@@ -35,7 +35,7 @@ The drift is real (not noise, not the turning orbit), and a long-period third st
 
 Forecast: eclipses 16 minutes ahead of the average schedule by mid-2027, 26 by 2030. Full account: [27 Nov report](../../searches/settle-leads-2026-11-27/REPORT.md). Figure: `figures/TIC167304040_oc_26yr.png`.
 
-## Update, 27 Nov 2026 (later): a spectrum weighs the pair
+## Update, 27 Nov 2026 (later): a spectrum weighs the pair, and a paper draft
 A public GALAH spectrum from 15 Jan 2017 shows **two sets of lines 43.6 ± 0.9 km/s apart** in all four colour bands. They are the two eclipsing stars. With the eclipse geometry this gives a combined velocity swing of 148 km/s (Gaia's own figure: 146) and a pair mass of **about 1.9 Suns** (1.6 to 2.4).
 
 **Correction.** The earlier update assumed the pair weighed 2.4 to 2.8 Suns and so quoted a third star of at least 1.2 Suns. With the measured pair mass the minimum is **about 1.0 Suns** (0.9 to 1.2). The orbit (15.9 years) does not change.
@@ -46,4 +46,4 @@ A public GALAH spectrum from 15 Jan 2017 shows **two sets of lines 43.6 ± 0.9 k
 | Third set of lines | Not found. Planted fake stars are found if they spin slowly (15% line strength, 4 of 4 bands), never if they spin fast. **Not measured** for a fast spinner |
 | Extra light, redone with the measured mass | Eclipse fit 30% of the pair's light; Gaia brightness about 70% (47 to 94%). Both need extra light; they disagree on how much |
 
-Spectrum analysis: [`spectrum/`](spectrum/README.md). Figure: `figures/TIC167304040_line_profile.png`.
+Paper draft: [`paper/TIC167304040_paper_draft.md`](paper/TIC167304040_paper_draft.md). Not submitted anywhere. Spectrum analysis: [`spectrum/`](spectrum/README.md). Figure: `figures/TIC167304040_line_profile.png`.
