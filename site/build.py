@@ -115,6 +115,11 @@ def validate_case(c, path, tests):
         need(pub.get('go_ahead'), 'a submitted or published case needs go_ahead: the date Derek approved sending it out')
     if pub['state'] == 'published':
         need(re.match(r'https://\S+$', str(pub.get('url', ''))), 'a published case needs an https url')
+    # Code name: a short, memorable word shown next to the catalogue id (AGENTS.md, "Where things go").
+    cn = c.get('code_name')
+    if cn is not None:
+        need(isinstance(cn, str) and re.fullmatch(r'[A-Z][a-z]{2,15}', cn),
+             'code_name must be one capitalised word of 3-16 letters, such as "Ember"')
     # Highlight: puts the case on the Highlights page. Only for finds that survive, and only with a concrete next step.
     hl = c.get('highlight')
     if hl is not None:
@@ -162,6 +167,10 @@ def load_cases(site, tests):
     for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
         c = load_yaml(path)
         validate_case(c, path, tests)
+        if c.get('code_name'):
+            clash = [o['id'] for o in cases if o.get('code_name', '').lower() == c['code_name'].lower()]
+            if clash:
+                raise SchemaError(f'{path}: code_name "{c["code_name"]}" is already used by {clash[0]}')
         d = os.path.dirname(path)
         folder = os.path.basename(d)
         c['folder'] = folder
