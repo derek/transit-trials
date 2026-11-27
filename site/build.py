@@ -542,7 +542,7 @@ def check_orbit_sim(data, folder):
     return data
 
 
-def copy_case_assets(cases):
+def copy_case_assets(cases, site):
     for c in cases:
         dst = os.path.join(OUT, 'cases', c['slug'])
         os.makedirs(dst, exist_ok=True)
@@ -559,6 +559,92 @@ def copy_case_assets(cases):
         oj = os.path.join(ROOT, 'cases', c['folder'], 'orbit-sim.json')
         if os.path.exists(oj):
             shutil.copy(oj, os.path.join(dst, 'orbit-sim.json'))
+        name, data, listing = starter_package(c, site)
+        with open(os.path.join(dst, name), 'wb') as fh:
+            fh.write(data)
+        c['package'] = {'file': name, 'kb': max(1, round(len(data) / 1024)), 'n': len(listing)}
+
+
+# ---- starter package: one zip per case for anyone who wants to follow it up (Derek, 27 Nov 2026) ----
+PKG_EXT = ('.json', '.csv', '.md', '.yaml', '.txt', '.tsv')
+PKG_MAX_FILE = 1_000_000            # bigger files stay in the repository; the package's README says how to get them
+PKG_SKIP_DIRS = ('paper', 'scripts', 'figures')     # paper drafts are never published this way; code is linked
+EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
+
+
+def starter_package(c, site):
+    """Build the case's starter package in memory and return (filename, bytes, list of files)."""
+    import io
+    import zipfile
+    folder = os.path.join(ROOT, 'cases', c['folder'])
+    files, skipped = {}, []
+    for dirpath, dirs, names in os.walk(folder):
+        dirs[:] = sorted(d for d in dirs if d not in PKG_SKIP_DIRS)
+        for n in sorted(names):
+            full = os.path.join(dirpath, n)
+            rel = os.path.relpath(full, folder).replace(os.sep, '/')
+            if 'draft' in n.lower():          # drafts of submissions or papers are never published this way
+                continue
+            if n.endswith(PKG_EXT):
+                (files.__setitem__(f'case/{rel}', full) if os.path.getsize(full) <= PKG_MAX_FILE else skipped.append(rel))
+    for src in (c['tri'] or {}).get('sources', []):          # the score files, wherever they live
+        files[f'scores/{os.path.basename(src)}'] = os.path.join(ROOT, src)
+    base = f'{c["number"]}-{c["code_name"]}-{c["folder"]}'
+    gh = site['repo']
+    tri = c['tri']
+    score_lines = []
+    if tri and tri['sets']:
+        for st in tri['sets']:
+            score_lines.append(f'- {st["label"]}: FPP {st["fpp_text"]}, NFPP {st["nfpp_text"]} ({st["zone_info"]["label"]})')
+        score_lines.append(f'- Last updated: {c["scores_updated"]}. Raw runs are in `scores/`.')
+    steps = [f'- ({site["follow_up"][s["who"]]["label"]}) {s["what"]}' for s in c['follow_steps']] or ['- None: this case is ruled out.']
+    readme = '\n'.join([
+        f'# {c["number"]} {c["code_name"]}: {c["name"]}',
+        '',
+        f'**Status: {c["verdict_info"]["label"]}.** {c["status_line"]}',
+        '',
+        c['headline'],
+        '',
+        'This is a candidate, not a confirmed planet or discovery. The work was done by AI agents (Claude, made by '
+        'Anthropic) for the Transit Trials project, from public data only. Nothing in this package has been '
+        'submitted anywhere.',
+        '',
+        '## Worth following up', *steps, '',
+        '## False-alarm scores (TRICERATOPS)', *(score_lines or ['- None on file.']), '',
+        '## Verdict history', *[f'- {h["date"]}: {h["info"]["label"]}. {h["why"]}' for h in c['history']], '',
+        '## What is in this package',
+        '- `case/case.yaml`: every fact and test result shown on the case page, each with the file it comes from.',
+        '- `case/`: the case notes (REPORT.md where there is one) and the small data files from the case folder.',
+        '- `case/charts.json` (when present): the light-curve points plotted on the case page.',
+        '- `scores/`: the raw TRICERATOPS runs.  `history.json`: the verdict history.',
+        *(['- Left out because they are over 1 MB (in the repository): ' + ', '.join(skipped)] if skipped else []),
+        '',
+        '## Light curves and code',
+        f'- Full TESS light curves: MAST, https://mast.stsci.edu (search "TIC {c["tic"]}"); in the project, '
+        f'`lccache` (docs/data-cache.md) fetches and caches them.',
+        f'- ExoFOP target page: https://exofop.ipac.caltech.edu/tess/target.php?id={c["tic"]}',
+        f'- Case folder: {gh}/tree/main/cases/{c["folder"]}',
+        f'- Search and vetting code: {gh}/tree/main/tools/transit (toolkit), {gh}/blob/main/docs/PROCESS_GUIDE.md (process)',
+        f'- Case page: https://derek.io/transit-trial/cases/{c["slug"]}/',
+        '',
+    ])
+    buf = io.BytesIO()
+    listing = []
+    with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+        def add(name, data):
+            info = zipfile.ZipInfo(f'{base}/{name}', date_time=(2026, 1, 1, 0, 0, 0))   # same bytes on every build
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, data)
+            listing.append(name)
+        add('README.md', readme.encode('utf-8'))
+        add('history.json', json.dumps([{k: str(v) for k, v in h.items() if k != 'info'} for h in c['history']], indent=1).encode())
+        for name, full in sorted(files.items()):
+            data = open(full, 'rb').read()
+            if EMAIL.search(data.decode('utf-8', 'replace')):
+                raise SchemaError(f'{c["id"]}: {os.path.relpath(full, ROOT)} contains an email address; it would be '
+                                  'published in the starter package. Remove it or keep the file out of the case folder.')
+            add(name, data)
+    return f'{base}.zip', buf.getvalue(), listing
 
 
 def load_gates():
@@ -888,7 +974,7 @@ def build():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(HERE, 'static'), os.path.join(OUT, 'static'))
-    copy_case_assets(cases)
+    copy_case_assets(cases, site)
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
 
     by_run = {}

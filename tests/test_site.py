@@ -917,3 +917,43 @@ def test_case_page_shows_number_follow_up_history_and_score_date(built):
         p = read('cases', c['id'].lower().replace(' ', '-'), 'index.html')
         assert c['number'] in p and 'Verdict history' in p and 'AI agents run this work' in p, c['id']
         assert ('Worth following up' in p) == (c['verdict'] != 'convicted' or bool(c.get('follow_up'))), c['id']
+
+
+# ---- starter packages (27 Nov 2026) ----
+def test_every_case_has_a_starter_package(built):
+    import zipfile
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        slug = c['id'].lower().replace(' ', '-')
+        name = f'{c["number"]}-{c["code_name"]}-{c["id"].replace(" ", "")}.zip'
+        assert f'href="{name}"' in read('cases', slug, 'index.html'), c['id']
+        z = zipfile.ZipFile(os.path.join(site_build.OUT, 'cases', slug, name))
+        names = z.namelist()
+        top = name[:-4] + '/'
+        readme = z.read(top + 'README.md').decode()
+        assert readme.splitlines()[2].startswith('**Status: '), c['id']          # the result comes first
+        assert 'not a confirmed planet' in readme and 'AI agents' in readme
+        assert top + 'history.json' in names and top + 'case/case.yaml' in names
+        assert not [n for n in names if '/paper/' in n or 'draft' in n.lower()], c['id']   # drafts never go out
+        if c.get('scores_updated'):
+            assert any(n.startswith(top + 'scores/') for n in names), c['id']
+
+
+def test_starter_package_is_the_same_on_every_build():
+    site = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))
+    cases = site_build.load_cases(site, TESTS)
+    c = next(x for x in cases if x['id'] == 'TIC 38699429')
+    assert site_build.starter_package(c, site)[1] == site_build.starter_package(c, site)[1]
+
+
+def test_starter_package_refuses_an_email_address(tmp_path, monkeypatch):
+    # go-red: a data file with an email address in it must stop the build instead of being published
+    site = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml'))
+    c = next(x for x in site_build.load_cases(site, TESTS) if x['id'] == 'TIC 93622019')
+    d = tmp_path / 'cases' / c['folder']
+    d.mkdir(parents=True)
+    (d / 'notes.md').write_text('contact someone@example.org')
+    monkeypatch.setattr(site_build, 'ROOT', str(tmp_path))
+    c = dict(c, tri=None)
+    with pytest.raises(site_build.SchemaError, match='email address'):
+        site_build.starter_package(c, site)
