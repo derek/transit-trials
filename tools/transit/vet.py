@@ -119,14 +119,35 @@ def stats(t, f, sd, P, t0, D):
     return out
 
 
-def rotation(L):
+def rotation(L, mask=None):
+    """Strongest spin-like period (Lomb-Scargle, 1/15 to 12 cycles per day) and its power.
+
+    `mask` = (P, t0, D): drop the candidate's own transit windows first. Without that, the planted or real
+    dips themselves put power at P, P/2, P/3, ... (strongest for sub-day orbits, where the dips repeat fast),
+    so the spin gates G1_rot / G1_echo could reject a planet as "its own spin" (USP slice 1: 15 of 60 fakes)."""
     g = _data.good(L)
     t, f = L['t'][g], L['f'][g]
+    if mask is not None:
+        P, t0, D = mask
+        if P == P and t0 == t0 and D == D and P > 0 and D > 0:
+            keep = periodic.mask_transits(t, P, t0, D)
+            t, f = t[keep], f[keep]
     tb, fb, _ = periodic.binlc(t, f, 1 / 24.)
     if len(tb) < 50:
         return np.nan, np.nan
-    fr, pw = LombScargle(tb, fb).autopower(minimum_frequency=1 / 15, maximum_frequency=12, samples_per_peak=3)
-    return float(1 / fr[np.argmax(pw)]), float(pw.max())
+    ls = LombScargle(tb, fb)
+    fr, pw = ls.autopower(minimum_frequency=1 / 15, maximum_frequency=12, samples_per_peak=3)
+    k = int(np.argmax(pw))
+    # polish the peak on a fine grid: the coarse grid alone is only good to ~1/(6 x data span) in frequency,
+    # too coarse for the echo gate, which compares P with n x spin to 0.05%
+    step = fr[1] - fr[0] if len(fr) > 1 else 0.0
+    if step > 0:
+        ff = np.linspace(fr[k] - step, fr[k] + step, 41)
+        ff = ff[ff > 0]
+        pf = ls.power(ff)
+        if pf.max() >= pw[k]:
+            return float(1 / ff[np.argmax(pf)]), float(pf.max())
+    return float(1 / fr[k]), float(pw[k])
 
 
 def measure(L, star, peak, prepped=None, invert=False):
@@ -149,5 +170,5 @@ def measure(L, star, peak, prepped=None, invert=False):
     except _data.Unavailable:
         t2, f2 = t, f
     o.update(stats(t2, f2, sd, P, t0, D))
-    o['rotP'], o['rotPow'] = rotation(L)
+    o['rotP'], o['rotPow'] = rotation(L, mask=(P, t0, D))
     return o

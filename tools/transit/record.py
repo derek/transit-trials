@@ -17,7 +17,7 @@ from . import data as _data  # noqa: F401  (puts the shared folder on sys.path)
 PERIODIC_TEST = {
     'G0_stat': 'search.sde', 'G0b_known': 'novelty.known_object', 'G0b_tce': 'novelty.spoc_tce',
     'G1_depth': 'vet.depth_positive', 'G1_snr': 'vet.snr', 'G1_oe': 'vet.odd_even', 'G1_sec': 'vet.secondary',
-    'G1_oot': 'vet.oot_chi2', 'G1_rot': 'vet.rotation_alias', 'G1_single': 'vet.single_event',
+    'G1_oot': 'vet.oot_chi2', 'G1_rot': 'vet.rotation_alias', 'G1_echo': 'vet.spot_echo', 'G1_single': 'vet.single_event',
     'G1b_consistency': 'vet.consistency', 'G1_seasons': 'vet.season_snr', 'G2_ntr': 'vet.transit_count',
     'G3_size': 'vet.size', 'G4_dur': 'vet.duration'}
 

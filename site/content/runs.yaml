@@ -427,3 +427,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: second eclipse 5, wavy light between dips 3, one dip only 2, too weak 2, one season only 1, odd/even 1"}
   completeness: "8 fake planets planted: 6 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4c-2026-11-27/data/injections.json
+- id: spot-echo-gate
+  name: A test for starspot echoes, and the spin measured without the planet's own dips
+  date: 2026-11-27
+  kind: planets
+  sample: "Development data from the 500-star upside-down calibration run and the 24 known TOIs, 415 upside-down signals and 13 planted planets from the under-1-day search, and the 60 planted planets of the validation scorecard"
+  result: "New check rejects signals at 3-25 turns of a spotted star (it catches all 17 upside-down echoes that only the flatness test stopped before) at a chance cost to real planets of about 0.2-0.5%. Measuring the spin with the dips cut out stops real short orbits being taken for the spin"
+  funnel:
+    - {label: Upside-down echoes that only the flatness test caught, n: 17}
+    - {label: Caught by the new check, n: 17}
+    - {label: Planted sub-day planets wrongly rejected as spin, n: 13, note: "0 after the fix"}
+    - {label: Upside-down sub-day signals passing every gate, n: 0, note: "before and after"}
+  completeness: "Validation scorecard: planted fakes passing every gate 51 of 60 (was 42); known TOIs passing 16 of 24 (unchanged); no new false alarm. Source: searches/spot-echo-gate-2026-11-27/README.md"
+  source: searches/spot-echo-gate-2026-11-27/README.md

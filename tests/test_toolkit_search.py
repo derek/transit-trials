@@ -257,3 +257,20 @@ def test_shorter_window_only_where_it_can_follow_the_spin():
     info = periodic.prep(_spotted(32, Prot=0.7), star=STAR)[3]
     assert info['win'] < 0.5
     assert periodic.prep(_spotted(32, Prot=0.7), star=STAR, win=0.8)[3]['win'] == 0.8   # an explicit window is kept
+
+
+def test_spin_is_measured_without_the_candidates_own_dips():
+    """periodic_gates_v6: a deep sub-day planet on a quiet star puts Lomb-Scargle power at its own period
+    and harmonics. Cutting the transit windows out must leave no strong 'spin' at P or a fraction of it,
+    while a real starspot wave on the same star is still measured, to the precision the echo gate needs."""
+    import gates
+    P, t0, D = 0.41, 1500.13, 0.9 / 24
+    L = inject.periodic(fake_lc(5), P, t0, D * 24, 0.01)
+    rp_raw, pw_raw = vet.rotation(L)
+    rp, pw = vet.rotation(L, mask=(P, t0, D))
+    assert pw_raw > 0.05 and gates.echo_match(P, rp_raw, dict(multiples=[1, 25], fractions=[2, 4]))[1] < 0.003
+    assert pw < 0.05                                 # without its dips the star is quiet
+    Ps = 0.537
+    L2 = dict(L, f=L['f'] * (1 + 0.005 * np.sin(2 * np.pi * L['t'] / Ps)))
+    rp2, pw2 = vet.rotation(L2, mask=(P, t0, D))
+    assert pw2 > 0.2 and abs(rp2 / Ps - 1) < 1e-4    # fine-grid peak: good to 0.01%
