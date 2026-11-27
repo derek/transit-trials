@@ -96,8 +96,9 @@ numbers, and its caption says which parts are measured and which are imagined:
   there, otherwise from the facts ("5,950 K", "K dwarf");
 - a candidate's dark dot is its size against its star, to scale, and its warm or temperate look comes
   from the temperature its orbit implies;
-- a strip along the bottom shows a candidate's distance from its star, to scale (from the orbit's length
-  and the star's mass);
+- a candidate's picture has three panels: against its star (the dark dot is to scale), against Earth
+  (same scale, same drawing style), and its orbit beside the inner Solar System on one scale (from the
+  orbit's length and the star's mass);
 - a **lead** is labelled "if it is there"; a **ruled-out** case shows what the signal turned out to be
   (a faint star nearby on the sky, or a pair of stars), never the planet it is not. The build refuses
   to draw a ruled-out case as a planet.

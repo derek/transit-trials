@@ -529,7 +529,7 @@ def test_every_case_page_has_a_labelled_artists_impression(built):
         assert '<img src="art.svg"' in html and "Artist's impression, not a photo." in html, slug
         svg = read('cases', slug, 'art.svg')
         xml.dom.minidom.parseString(svg)                      # well-formed
-        assert 'ARTIST’S IMPRESSION' in svg, slug             # the label travels with the image file
+        assert '<title>Artist&#x27;s impression of' in svg, slug    # the label travels with the image file
         assert '<script' not in svg and 'href=' not in svg    # self-contained: nothing fetched, nothing run
 
 
@@ -547,7 +547,8 @@ def test_picture_follows_the_verdict(built):
         if r['scene'] == 'planet':
             assert 'if it is a planet' in r['caption'] and 'imagined' in r['caption'], c['id']
             assert ('if it is there' in r['svg']) == (c['verdict'] != 'survives'), c['id']    # a lead says so in the picture
-            assert 'Orbits, to the same scale' in r['svg'] and 'Mercury' in r['svg'] and 'star-widths' in r['caption'], c['id']
+            assert 'Solar System' in r['svg'] and 'AGAINST EARTH' in r['svg'], c['id']
+            assert 'ORBITS, TO THE SAME SCALE' in r['svg'] and 'Mercury' in r['svg'] and 'star-widths' in r['caption'], c['id']
             assert ('still a lead' in r['caption']) == (c['verdict'] == 'lead'), c['id']
 
 
