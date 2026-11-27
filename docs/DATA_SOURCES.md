@@ -1,0 +1,59 @@
+# Data sources: what the pipeline uses, and the plan for adding more
+
+In plain words: the search looks for small regular dips in TESS light curves. Most dips that look like a planet are something else: two stars eclipsing each other, often a faint neighbour blended into the same TESS pixels, or a planet someone already found. Other surveys can catch those impostors, or confirm the star's size. This page lists what we already pull in, and the order in which we add the rest.
+
+## The rule: a funnel, so new sources cost the search nothing
+
+1. **Stage 1, every star:** the cheap TESS search only (light curve and the TIC row). No other archive is called.
+2. **Stage 2, signals above the cutoff:** the cheap gates, including the known-planet lists (TOI, CTOI, SPOC TCE, at period ratios n/m up to 10).
+3. **Stage 3, survivors only (a handful per run):** everything expensive, including every source on this page.
+
+Each star is looked up once and cached in the shared data cache (`lccache`, [data-cache.md](data-cache.md)). Lists come down once a day or once a month, never once per star. Queries for many stars are batched, 500 ids per query. An archive error is recorded as *unmeasured*, never as a pass.
+
+A new source goes in as **information only** first. It shows on the report and goes into the verdicts table, but it can't rule anything out. It becomes a real test only in a later PR with a new frozen calibration file, after it is scored on the settled-TOI answer key (planet loss of 2% or less on held-out stars) and on the never-get-worse scorecard.
+
+## Audit (26 Nov 2026): what is already pulled in
+
+| Source | What for | Where | Stage |
+| --- | --- | --- | --- |
+| TESS light curves: SPOC FFI, SPOC 2-min, QLP | the search itself | `lccache.lightcurve` | 1 |
+| TESS pixel cutouts (TESScut) | which star actually dims (difference images) | `lccache.tesscut`, `transit/pixels.py` | 3 |
+| TIC v8.2 (includes 2MASS J/H/K, Teff, radius, mass) | star size and density | `lccache.tic_info`, `transit/star.py` | 1-3 |
+| Gaia DR3 `gaia_source`, full row (RUWE, image shape, RV, flags) | star distance and radius; the row is cached whole | `lccache.gaia_for_tic` | 3 |
+| Gaia DR3 cone (all neighbours to G ~ 21) | which nearby stars could fake the dip | `lccache.gaia_cone`, `transit/pixels.py` | 3 |
+| ExoFOP TOI and CTOI lists, all SPOC TCEs | don't re-find known signals | `lccache.toi_table`, `ctoi_table`, `tce_tables`, `transit/known.py` | 2 |
+| AAVSO VSX variable stars | known variables nearby | `lccache.vsx_cone` (used by searches, not the toolkit) | by hand |
+| Gaia DR3 eclipsing-binary neighbour, Gaia RV scatter | validated impostor tests (`vetting_gates_v1`) | `tools/vetting_gates.py` | scorecard and case scripts only, **not wired into the toolkit** |
+| Gaia DR3 orbits (NSS), RUWE cuts, DSS/ZTF/DECam archives, SIMBAD | companion checks, old photos | one-off scripts in `cases/` and `searches/` | by hand |
+| NASA Exoplanet Archive confirmed planets | | a copy in the Gaia DR4 thread's folder only | not used |
+| Kepler / K2 light curves, Hipparcos, Pan-STARRS, LAMOST spectra | | | not used |
+
+What this shows: the known-planet lists are already in (nothing to add there except planets that never became TOIs). Most Gaia information is already *downloaded* for every survivor but was only ever *read* by hand, one case at a time.
+
+## The plan, cheapest and most useful first
+
+Each step is one small PR. Steps that change how a signal is judged are testing-flow PRs and run the deep scorecard first (AGENTS.md).
+
+| # | Source | What it catches | Cost | Status |
+| --- | --- | --- | --- | --- |
+| 1 | **Gaia DR3 flags for survivors**: RUWE, double-image signs, Gaia orbits (NSS) and accelerations, the target or a neighbour in Gaia's eclipsing-binary list, RV scatter, variability class | a hidden second star; a neighbour that eclipses | no new query for most stars (the row is cached); one small cached query each for orbits, classes and the eclipsing-binary cone | this PR; info only (`calibration/gaia_flags_v1.yaml`) |
+| 2 | **Confirmed planets** (NASA Exoplanet Archive `pscomppars`, daily) in the known-object check | planets from Kepler, K2 or radial-velocity surveys that never became TOIs | one list a day | built with the T16 Planet Hunt list in the same PR (branch `claude/project-thread-ar4ijf`, `known.EXTRA_LISTS`): 6,162 planets, 3,144 of their stars are not TOI hosts |
+| 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | queued |
+| 4 | **Promote the validated Gaia tests** (eclipsing neighbour, RV scatter, orbit at the transit period) from info to kill tests | as step 1, but they can now rule a candidate out | none | queued; needs `deep_tests_v3` and the answer key |
+| 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one table download; one batched DR2 query | queued |
+| 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | queued; small gain, Gaia already covers most of this |
+| 7 | **Kepler and K2 light curves** | an independent look at the same star, years earlier: a second set of dips, or a secondary eclipse | biggest: new light-curve reader, only a few % of TESS stars overlap | last |
+
+Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel test already uses Gaia's positions, which are sharper than either survey's images. The old-photo check (DSS) already exists in a search folder and moves into the toolkit only if a case needs it.
+
+## Step 1 in detail (this PR)
+
+`tools/transit/gaia_checks.py`, called from the deep stage (`pipeline.deep_periodic`, `deep_single`) for survivors only. It records these tests (names from `verdicts/tests.csv`), each with outcome `info` and a flag of *flagged*, *not flagged* or *not measured*:
+
+- `gaia.ruwe`, `gaia.ipd_multi_peak`, `gaia.ipd_harmonic`: signs of a close double star. Cutoffs from the vetting study (`searches/vetting-tests-2026-11-26`). They lose 2-4% of real planets, which is too many to rule anything out.
+- `gaia.companion`: Gaia found an orbit, an acceleration or an eclipse. The report says loudly when the orbit's period matches the transit period. This is how TOI-7761.01 was ruled out by hand (PR #22), and the new step finds it automatically.
+- `gaia.eb_target`, `gaia.eb_neighbour`: the star itself, or a neighbour within 2 arcmin bright enough to make the dip, is in Gaia's eclipsing-binary list at the same period.
+- `gaia.rv_epoch_scatter`: Gaia's speed measurements spread more than a planet can cause.
+- `gaia.variability`: Gaia's variability class, when Gaia says the star varies.
+
+New cache calls: `lccache.gaia_table(ids, table)` (batched, cached per star) and `lccache.gaia_eb_cone(ra, dec)`. Measured cost: a few seconds per survivor on a cold cache, nothing when cached.

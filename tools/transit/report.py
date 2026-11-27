@@ -35,6 +35,14 @@ PLAIN = {
     'shape.radius_ratio': ('Not a big diluted object', 'Larger objects at any dilution and grazing angle fit worse', 'often not'),
     'vet.leo': ('LEO-Vetter', 'Independent automatic vetter, second opinion', 'often'),
     'fpp.triceratops': ('False-alarm odds (TRICERATOPS)', 'Probability it is not a planet on the target; < 1.5% validates', 'partly'),
+    'gaia.ruwe': ('Gaia wobble (RUWE)', 'Gaia position fit worse than for a single star: hint of an unseen companion (info only)', 'n/a'),
+    'gaia.ipd_multi_peak': ('Gaia double image', 'Share of Gaia scans that saw two peaks: a close pair (info only)', 'n/a'),
+    'gaia.ipd_harmonic': ('Gaia image shape', 'Image shape changes with scan angle: an unresolved pair (info only)', 'n/a'),
+    'gaia.companion': ('Gaia orbit', 'Gaia measured an orbit or acceleration; flagged loudest if at the transit period (info only)', 'n/a'),
+    'gaia.eb_target': ('Gaia: star is an eclipsing pair', 'The target itself is in Gaia\'s eclipsing-binary list (info only)', 'n/a'),
+    'gaia.eb_neighbour': ('Gaia: eclipsing neighbour', 'A Gaia eclipsing binary within 2\' at the same period, bright enough (info only)', 'n/a'),
+    'gaia.rv_epoch_scatter': ('Gaia speed scatter', 'Spread of Gaia\'s speed measurements: a star companion swings it far more than a planet (info only)', 'n/a'),
+    'gaia.variability': ('Gaia variability class', 'Gaia saw the star vary on its own, and what kind of variable it looks like (info only)', 'n/a'),
 }
 MARK = {PASS: 'pass', FAIL: '**FAIL**', UNMEASURED: 'not measured', INFO: 'info'}
 
