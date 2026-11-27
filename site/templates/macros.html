@@ -12,15 +12,15 @@
 {%- endmacro %}
 
 {% macro case_title(c) -%}
-{% if c.code_name is defined %}<span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span>{% else %}{{ c.name }}{% endif %}
+<span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span>
 {%- endmacro %}
 
 {% macro case_card(c, root) %}
 <li class="card casecard" data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}">
-  <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
+  <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
   <h3><a href="{{ root }}cases/{{ c.slug }}/">{{ case_title(c) }}</a></h3>
   <p>{{ c.headline }}</p>
-  {% if c.tri and c.tri.sets %}<p class="trichip tone-{{ c.tri.head.zone_info.tone }}"><abbr title="False-positive probability (TRICERATOPS)">FPP</abbr> {{ c.tri.head.fpp_text }} · <abbr title="Nearby-star false-positive probability">NFPP</abbr> {{ c.tri.head.nfpp_text }} · {{ c.tri.head.zone_info.label }}</p>{% endif %}
+  {% if c.tri and c.tri.sets %}<p class="trichip tone-{{ c.tri.head.zone_info.tone }}"><abbr title="False-positive probability (TRICERATOPS)">FPP</abbr> {{ c.tri.head.fpp_text }} · <abbr title="Nearby-star false-positive probability">NFPP</abbr> {{ c.tri.head.nfpp_text }} · {{ c.tri.head.zone_info.label }} · <span class="when">updated {{ c.scores_updated }}</span></p>{% endif %}
   <p class="tally" aria-label="Test results">
     {% for o in ['pass', 'caveat', 'fail', 'unmeasured'] %}{% if c.counts[o] %}<span class="t-{{ o }}">{{ icon(outcomes[o].icon) }}{{ c.counts[o] }} {{ outcomes[o].label|lower }}</span>{% endif %}{% endfor %}
   </p>
