@@ -220,6 +220,12 @@ From the stellar re-test:
 - Any "is it strictly periodic?" gate needs a chance-coincidence calculation; the first version removed every dip of TOI-1338 b.
 - The catalogue of binaries includes some hot-Jupiter hosts listed as eclipsing binaries.
 
+**Checking someone else's candidate list against TESS** (Gaia DR3 transit candidates, 27 Nov):
+- Cross-match the whole list first: 185 of Gaia's 214 `vari_planetary_transit` stars already host a known planet or candidate.
+- Check the listed period directly (box fit within 0.5% of it, also on the upside-down light curve) **and** run the full search: Gaia's period matched the known one for only 48 of those 185 hosts, and TESS found the unlisted signals at 3x, 1/3 or 3/4 of Gaia's period.
+- Stars with neither a TESS-SPOC nor a QLP light curve can still be checked with simple photometry from TESScut image cutouts (`searches/gaia-transit-candidates-2026-11-27/scripts/s05_tesscut.py`); QLP files from sector 91 on carry `DET_FLUX` instead of `KSPSAP_FLUX`.
+- The size gate (G3, under 8 Earth radii) means our periodic gates can never pass a giant planet. Report a giant-sized dip that fails only G3 as a lead, with information-only deep tests, never as a pass.
+
 **Transit-timing variations** (TTV search):
 - Time each transit in two stages: a wide box scan first (large swings, ±9.6 h for TOI-216 c, escape a fixed window), then a fixed-shape fit around it.
 - Noise baseline: the planet's own transit injected at other orbital phases of its own light curve and timed with identical code; separate sets for calibration, held-out noise and injected wobbles. Scale each star's errors by its fakes (never down).
@@ -270,6 +276,8 @@ A search that finds nothing only means something together with how much it could
 
 ## Known issues to fix in the shared toolkit
 
+- **The periodic gates are blind to giant planets.** Gate G3 rejects anything over 8 Earth radii, so a hot Jupiter, a brown dwarf and an eclipsing small star all fail it the same way (Gaia candidate check, 27 Nov: TIC 93622019 and TIC 445886244 failed nothing else). A giant-planet search needs its own gate set (new calibration version, testing-flow PR).
+- **QLP light curves from sector 91 on use `DET_FLUX`**, not `KSPSAP_FLUX`; the QLP adapter in the search folders fails on them with a KeyError.
 - **The flatness check (G1_oot) rejects strong short-period planets in long light curves** (G-dwarf slice 2, 26 Nov). With 30-60 sectors the folded error bars are tiny, so small leftovers count as "not flat": 37 of 88 found fake planets failed only this check. The red-noise version (`oot_chi2_red`) helps only partly. Fix before the remaining ~380 stars of that sample: a v5 gates file with a flatness test that scales with the number of transits or the dip's own SNR, calibrated on its own null and injections (needs Derek's go-ahead, as above).
 - **`periodic.prep` can clip every point** when more than half the detrended bins are exactly 1.0 (TIC 176873028: scatter 0). It should report the star as not measured with a clear reason and the detrending should be checked.
 - **The rotation gate (`G1_rot`) only checks the spin period itself.** A fast-spinning star also makes peaks at whole multiples of its spin period (TIC 219773961, spin 0.159 d: signals at exactly 4, 7, 11 and 13 times it; north-pole red dwarfs, 26 Nov). The flatness check caught them this time; before that check is relaxed (v5), add an "n × spin period" test with its own go-red test.
