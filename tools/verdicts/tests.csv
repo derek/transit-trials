@@ -98,3 +98,5 @@ pixel.neighbour_aperture,pixel,"Missing light (e-/s) in a 1.5 px circle centred 
 archival.ground_survey,archival,"Other telescopes' archived photometry (ZTF, DECam/NSC, ASAS-SN) folded on the schedule: is the dip or eclipse on this star? Unmeasured if no exposure falls inside a dip or the archive is unreachable.",
 imaging.high_res,imaging,"A high-resolution (speckle or adaptive-optics) image on record at ExoFOP: companion seen or not, and the contrast reached. Info only.",
 gaia.variability,gaia,"Gaia DR3 says the star varies on its own (phot_variable_flag = VARIABLE); value = score of the best class in vari_classifier_result (e.g. ECL, RS, SOLAR_LIKE, DSCT). Info only (calibration/gaia_flags_v1.yaml).",
+stellar.gaia_radius,stellar,"Our star radius (transit/star.py) vs Gaia DR3 FLAME radius_flame; value = Gaia radius (solar radii); flagged if more than 3 sigma and 10% apart. Info only (calibration/star_params_v1.yaml).",
+stellar.gaia_teff,stellar,"TIC temperature vs Gaia DR3 temperature (GSP-Spec when its first 13 quality flags are 0, else GSP-Phot); value = Gaia Teff (K); flagged if more than 400 K apart. Info only (calibration/star_params_v1.yaml).",

@@ -816,6 +816,10 @@ GAIA_TABLES = {   # per-source Gaia DR3 tables gaia_table() may read; key = tabl
     "nss_acceleration_astro": "source_id, nss_solution_type, significance, goodness_of_fit",
     "vari_classifier_result": "source_id, classifier_name, best_class_name, best_class_score",
     "vari_eclipsing_binary": "source_id, frequency, frequency_error, global_ranking",
+    "astrophysical_parameters": "source_id, radius_flame, radius_flame_lower, radius_flame_upper, mass_flame, "
+                                "mass_flame_lower, mass_flame_upper, teff_gspphot, teff_gspphot_lower, "
+                                "teff_gspphot_upper, teff_gspspec, teff_gspspec_lower, teff_gspspec_upper, "
+                                "logg_gspspec, flags_gspspec, evolstage_flame",
 }
 
 

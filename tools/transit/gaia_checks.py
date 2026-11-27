@@ -51,6 +51,13 @@ def _lc_fn(name):
     return fn if fn is not None else getattr(_snapshot_lc(), name)
 
 
+def _table_lookup(table):
+    """gaia_table from whichever copy of lccache knows `table` (the shared working copy can lag the repo)."""
+    if table in getattr(_data.lc, 'GAIA_TABLES', {}):
+        return _data.lc.gaia_table
+    return _snapshot_lc().gaia_table
+
+
 def _vg():
     import sys
     sys.path.insert(0, os.path.dirname(HERE))
