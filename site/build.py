@@ -257,6 +257,7 @@ def load_cases(site, tests):
         except artlib.ArtError as e:
             raise SchemaError(str(e))
         c['images'] = load_case_images(folder)
+        c['card_facts'] = card_facts(c)
         c['anim'] = transit_anim(c, d)
         c['tri'] = load_triceratops(c, d, site['triceratops'])
         if c['tri'] and not c.get('scores_updated'):
@@ -573,6 +574,19 @@ def copy_case_assets(cases, site):
         with open(os.path.join(dst, name), 'wb') as fh:
             fh.write(data)
         c['package'] = {'file': name, 'kb': max(1, round(len(data) / 1024)), 'n': len(listing)}
+
+
+def card_facts(c, n=3):
+    """Up to n of the case's own facts for its Highlights card: size first, then the clock, then the dip."""
+    order = [r'^size', r'^period|^outer orbit|^inner pair|^eclipsing pair', r'dip depth|eclipse depth', r'dip length|timing swing|third star']
+    skip = r'^(star|distance|brightness|triceratops|search score)'
+    out = []
+    for pat in order:
+        for f in c.get('facts', []):
+            if re.search(pat, f['label'], re.I) and not re.search(skip, f['label'], re.I) and f not in out:
+                out.append(f)
+                break
+    return out[:n]
 
 
 # ---- real pictures and a data-driven animation at the top of a case page (Derek, 27 Nov 2026) ----

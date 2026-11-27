@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import meta_badges, case_title %}
+{% from "macros.html" import meta_badges, case_title, verdict_badge %}
 {% block title %}Highlights · Transit Trials{% endblock %}
 {% block desc %}The finds that have survived every test so far, and the observation that would settle each one.{% endblock %}
 {% block main %}
@@ -11,25 +11,29 @@
 <section class="wrap">
   <ul class="hl-list">
     {% for c in highlights %}
-    <li class="card hl" id="{{ c.slug }}">
-      <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ meta_badges(c) }}</div>
-      <h2><a href="{{ root }}cases/{{ c.slug }}/">{{ case_title(c) }}</a></h2>
-      <div class="hl-body">
-        <div>
-          <h3>Why it matters</h3>
-          <p>{{ c.highlight.why }}</p>
-          {% if c.tri and c.tri.sets %}<p class="trichip tone-{{ c.tri.head.zone_info.tone }}"><abbr title="False-positive probability (TRICERATOPS)">FPP</abbr> {{ c.tri.head.fpp_text }} · <abbr title="Nearby-star false-positive probability">NFPP</abbr> {{ c.tri.head.nfpp_text }} · {{ c.tri.head.zone_info.label }}</p>{% endif %}
-        </div>
-        <div>
-          <h3>What would settle it</h3>
-          <ul class="hl-steps">
-            {% for s in c.highlight.follow_up %}
-            <li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %}<span class="when">{{ s.when }}</span>{% endif %}<p>{{ s.what }}</p></li>
-            {% endfor %}
-          </ul>
-        </div>
+    <li class="card hl hl2" id="{{ c.slug }}">
+      {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
+      {% if im %}<a class="hl-pics" href="{{ cu }}#see" aria-label="Real pictures of {{ c.code_name }}'s patch of sky">
+        <span class="picbox"><img src="{{ cu }}{{ im.sky.file }}" alt="" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
+        <span class="picbox pix"><img src="{{ cu }}{{ im.tess.file }}" alt="" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
+        <span class="hl-piccap">Above: a sky photo. Left: the same patch through TESS’s camera; each square is one pixel.</span>
+      </a>{% endif %}
+      <div class="hl-main">
+        <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}</div>
+        <h2><a href="{{ cu }}">{{ case_title(c) }}</a></h2>
+        <p class="hl-why">{{ c.highlight.why or c.headline }}</p>
+        {% if c.card_facts %}<dl class="hl-facts">{% for f in c.card_facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+        {% if c.tri and c.tri.sets %}{% set h = c.tri.head %}<p class="hl-fpp"><span class="k">Chance it is not a planet</span> <strong>{{ h.fpp_text }}</strong>{% if h.get('fpp_range') %} <span class="small">(mean of {{ h.vals.fpp|length }} runs, range {{ h.fpp_range }})</span>{% endif %}<span class="small"> · TRICERATOPS, {{ c.scores_updated }}, assumes the dip is real and a typical target · <a href="{{ cu }}#fpp">what this means</a></span></p>{% endif %}
       </div>
-      <p class="small"><a href="{{ root }}cases/{{ c.slug }}/">Full case file and tests {{ icon('arrow') }}</a></p>
+      <div class="hl-next">
+        <h3>What would settle it</h3>
+        <ul class="hl-steps">
+          {% for s in c.follow_steps %}
+          <li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %}<span class="when">{{ s.when }}</span>{% endif %}<p>{{ s.what }}</p></li>
+          {% endfor %}
+        </ul>
+        <p class="small"><a href="{{ cu }}">Full case file and tests {{ icon('arrow') }}</a></p>
+      </div>
     </li>
     {% endfor %}
   </ul>
