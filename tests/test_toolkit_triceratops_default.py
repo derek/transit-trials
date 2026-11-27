@@ -30,6 +30,7 @@ def _stub(monkeypatch, leo_outcome=PASS, host_outcome=PASS):
     monkeypatch.setattr(pixels, 'run', lambda *a, **k: (Check('pixel.host', host_outcome, 0),
                                                          Check('pixel.centroid', INFO, 0), None))
     monkeypatch.setattr(vetters, 'leo', lambda *a, **k: Check('vet.leo', leo_outcome, None))
+    monkeypatch.setattr(pipeline, '_kepler', lambda *a, **k: [])      # no archive call (Kepler/K2 look-up)
 
     def tri(*a, **k):
         calls.append(k)
