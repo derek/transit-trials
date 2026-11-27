@@ -375,39 +375,77 @@ def colour_note(stars):
 # ---------- scenes ----------
 def scene_planet(cv, c, star, p):
     lead = c['verdict'] != 'survives'
-    rs = star_px(star['radius'])
-    sx, sy = 250.0, 268.0
-    cv.star(sx, sy, rs, star['teff'])
     cls, warm = size_class(p.get('radius')), warmth(p.get('teq'))
     ratio = p['radius'] * REARTH_RSUN / star['radius'] if 'radius' in p else None
-    dot = max(1.6, rs * ratio) if ratio else 4.0
-    dx, dy = sx + rs * .42, sy + rs * .18
-    cv.add(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{dot:.1f}" fill="#06070c"/>')
-    if dot < 12:
-        cv.marker(dx, dy, dot + 9)
-    lx, ly, lr = 880, 262, 190
-    clip = cv.lens(lx, ly, lr, (dx + (dot + 9 if dot < 12 else dot), dy))
-    cv.add(f'<g clip-path="url(#{clip})">')
-    cv.star(lx - lr * 2.05, ly + 30, lr * 1.5, star['teff'])       # the star's edge, off to the left of the close-up
-    # the candidate, and Earth beside it to the same scale and in the same style, both inside the close-up
-    r_p, pxy, exy = 112.0, (lx + 22, ly + 6), None
-    if p.get('radius'):
-        if 100.0 / p['radius'] <= 38:           # Earth is small next to it: tuck it in the lower right
-            r_p, pxy, exy = 100.0, (lx + 2, ly - 22), (lx + 104, ly + 106)
-        elif p['radius'] >= 1.15:               # nearly Earth-sized: shrink the candidate so both fit side by side
-            r_p = max(70.0, 38.0 * p['radius'])
-            pxy, exy = (lx - 42, ly - 28), (lx + 92, ly + 78)
-    cv.planet(pxy[0], pxy[1], r_p, (cls, warm), light=(-1, .1), ghost=lead, glow=star_rgb(star['teff']))
-    earth = bool(exy) and 3 <= r_p / p['radius'] <= 62
-    if earth:
-        cv.planet(exy[0], exy[1], r_p / p['radius'], ('earth', 'temperate'), light=(-1, .1))
-    cv.add('</g>')
-    cv.lens_rim(lx, ly, lr)
-    cv.label(lx, ly + lr + 38, 'Close-up: imagined' + (', if it is there' if lead else ''), 'middle')
-    if earth:
-        cv.label(lx, ly + lr + 66, 'Small globe: Earth, to the same scale', 'middle', 19)
-    if ratio:
-        cv.label(dx, sy + rs + 52 if sy + rs + 52 < 490 else 486, 'Dark dot: its size against the star, to scale', 'middle', 21)
+    style = os.environ.get('ART_STYLE', 'A')
+    imagined = 'imagined' + (', if it is there' if lead else '')
+    glow = star_rgb(star['teff'])
+
+    def star_and_dot(sx, sy, rs, label_y=None):
+        cv.star(sx, sy, rs, star['teff'])
+        dot = max(1.6, rs * ratio) if ratio else 4.0
+        dx, dy = sx + rs * .42, sy + rs * .18
+        cv.add(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{dot:.1f}" fill="#06070c"/>')
+        if dot < 12:
+            cv.marker(dx, dy, dot + 9)
+        if ratio and label_y:
+            cv.label(sx, label_y, 'Dark dot: its size against the star, to scale', 'middle', 21)
+        return dx + (dot + 9 if dot < 12 else dot), dy
+
+    def earth_r(r_p):
+        return r_p / p['radius'] if p.get('radius') else None
+
+    if style == 'A':        # same layout, but the close-up shows only the candidate and Earth, on plain sky
+        rs = star_px(star['radius'])
+        edge = star_and_dot(250.0, 268.0, rs, min(268 + rs + 52, 486))
+        lx, ly, lr = 880, 262, 190
+        clip = cv.lens(lx, ly, lr, edge)
+        cv.add(f'<g clip-path="url(#{clip})">')
+        r_p, pxy, exy = 112.0, (lx, ly), None
+        if p.get('radius'):
+            if 105.0 / p['radius'] <= 38:
+                r_p, pxy, exy = 105.0, (lx - 22, ly - 20), (lx + 110, ly + 102)
+            elif p['radius'] >= 1.15:
+                r_p = max(70.0, 38.0 * p['radius'])
+                pxy, exy = (lx - 62, ly - 20), (lx + 92, ly + 62)
+        cv.planet(pxy[0], pxy[1], r_p, (cls, warm), light=(-1, -.25), ghost=lead, glow=glow)
+        earth = bool(exy) and 3 <= earth_r(r_p) <= 62
+        if earth:
+            cv.planet(exy[0], exy[1], earth_r(r_p), ('earth', 'temperate'), light=(-1, -.25))
+        cv.add('</g>')
+        cv.lens_rim(lx, ly, lr)
+        cv.label(lx, ly + lr + 38, 'Close-up: ' + imagined, 'middle')
+        if earth:
+            cv.label(lx, ly + lr + 66, 'Small globe: Earth, to the same scale', 'middle', 19)
+    elif style == 'B':      # portrait: the candidate large in front, its star small and far behind
+        rs = star_px(star['radius']) * .5
+        star_and_dot(215.0, 175.0, rs, 175 + rs + 58)
+        r_p = min(205.0, 95.0 * p['radius']) if p.get('radius') else 190.0
+        px_, py_ = 880.0, 285.0
+        cv.planet(px_, py_, r_p, (cls, warm), light=(-1, -.3), ghost=lead, glow=glow)
+        cv.label(px_, py_ + r_p + 40, c['name'] + ': ' + imagined, 'middle')
+        earth = bool(earth_r(r_p)) and earth_r(r_p) >= 3
+        if earth:
+            re_ = earth_r(r_p)
+            ex, ey = px_ - r_p - 60 - re_, py_ + r_p - re_
+            cv.planet(ex, ey, re_, ('earth', 'temperate'), light=(-1, -.3))
+            cv.label(ex, ey + re_ + 30, 'Earth, same scale', 'middle', 19)
+    else:                   # C: two framed panels, one comparison each
+        for x, title in ((40, 'AGAINST ITS STAR'), (610, 'AGAINST EARTH')):
+            cv.add(f'<rect x="{x}" y="28" width="550" height="470" rx="18" fill="#05070f" fill-opacity=".45" stroke="#e6ecfa" stroke-opacity=".3"/>')
+            cv.add(f'<text x="{x + 24}" y="64" font-size="17" letter-spacing="2.5" fill="#e6ecfa" fill-opacity=".8">{title}</text>')
+        rs = min(150.0, star_px(star['radius']))
+        star_and_dot(315.0, 255.0, rs, 468)
+        r_p = min(125.0, 80.0 * p['radius']) if p.get('radius') else 120.0
+        re_ = earth_r(r_p) or 0
+        gap = 50.0
+        left = 885.0 - (2 * r_p + gap + 2 * re_) / 2
+        base = 255.0 + r_p
+        cv.planet(left + r_p, 255.0, r_p, (cls, warm), light=(-1, -.3), ghost=lead, glow=glow)
+        earth = re_ >= 3
+        if earth:
+            cv.planet(left + 2 * r_p + gap + re_, base - re_, re_, ('earth', 'temperate'), light=(-1, -.3))
+        cv.label(885, 468, c['name'] + ' (' + imagined + ')' + (' beside Earth, to scale' if earth else ''), 'middle', 21)
     name = c['name']
     strip = None
     if p.get('a_over_r'):       # two rows to one scale: this system above, the inner Solar System below
