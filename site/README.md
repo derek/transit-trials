@@ -14,6 +14,14 @@ One-time setup: repository **Settings > Pages > Source: GitHub Actions**. (On a 
 Pages needs a paid GitHub plan; on a public one it is free.) If the site is served from somewhere
 other than `/transit-trial/`, change `base_path` in `site/content/site.yaml` (only the 404 page uses it).
 
+## Data sources page
+
+`site/content/sources.yaml` lists every outside archive, catalogue and tool the project takes data from, and builds
+the Data page (`/sources/`). Each entry says who runs it, what we use it for, which tests use it (`tests`, keys from
+`tests.yaml`), what it can do to a candidate (`role`), its limits, and where it is used in the code. The build stops if
+the toolkit (`tools/`) downloads from a web host no entry claims (`hosts`), if a test names no source, or if a `code`
+path does not exist. So when you add a new archive to the pipeline, add it here in the same PR.
+
 ## Adding a case
 
 1. Put the case in `cases/TIC<number>/` as usual (AGENTS.md).

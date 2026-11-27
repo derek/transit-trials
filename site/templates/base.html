@@ -17,7 +17,7 @@
     <a class="brand" href="{{ root }}"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="var(--star)"/><circle cx="18.500" cy="16" r="3.600" fill="var(--bg)"/></svg><span>Transit Trials</span></a>
     <nav aria-label="Main">
       {% set groups = [('Results', [('highlights/', 'Highlights'), ('searches/', 'Searches'), ('cases/', 'Cases')]),
-                       ('How it works', [('transits/', 'Transits'), ('process/', 'Process'), ('falsification/', 'Tests'), ('limits/', 'Limits')])] %}
+                       ('How it works', [('transits/', 'Transits'), ('process/', 'Process'), ('falsification/', 'Tests'), ('sources/', 'Data'), ('limits/', 'Limits')])] %}
       {% for title, items in groups %}
       <div class="navgroup">
         <span class="navlabel" id="nav-{{ loop.index }}">{{ title }}</span>

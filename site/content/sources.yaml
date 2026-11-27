@@ -1,0 +1,438 @@
+# Every outside data source the project uses, for the "Data sources" page (site/templates/sources.html).
+# Inventoried from the code on 27 Nov 2026: tools/lccache.py, tools/transit/*.py, calibration/*.yaml and the scripts
+# in cases/ and searches/. The build checks this file against the code:
+#   - every web address in tools/ (the shared toolkit) must belong to a source here (`hosts`), so a new archive
+#     can't slip into the pipeline without a line on the page;
+#   - every test in tests.yaml must name at least one source, and every `tests` key here must be a real test;
+#   - every `code` path must exist in the repository.
+# `role` is what the source can do to a candidate. Keep the wording plain: Derek is not an astronomer.
+
+roles:
+  rule_out: {label: Can rule out, badge: o-fail, icon: cross, text: "A test built on this source can end a candidacy on its own."}
+  input: {label: Feeds the tests, badge: o-pass, icon: arrow, text: "Not a test by itself. Its numbers (a star's size, a neighbour's position) go into tests that can rule a candidate out."}
+  not_new: {label: 'Decides "is it new?"', badge: o-caveat, icon: tilde, text: "Can show that someone found it first. That makes a find not new; it does not make it not a planet."}
+  info: {label: Information only, badge: o-info, icon: dot, text: "Shown on the report and stored in the results table, but it cannot change a verdict."}
+  by_hand: {label: Used by hand, badge: meta, icon: dot, text: "Looked up for particular cases, when a question needs it. Not part of the automatic pipeline."}
+  not_used: {label: 'Checked, not used', badge: meta, icon: dash, text: "Tried, and found not to help. Kept for looking at single cases."}
+  coming: {label: Coming, badge: meta, icon: question, text: "Not used yet. Planned, or waiting for a public release."}
+
+groups:
+  - {id: tess, title: "Where the dips come from", intro: "Every search starts with one telescope. Everything else on this page is used to check what TESS saw."}
+  - {id: star, title: "Who the star is", intro: "A dip only says how much light went missing. Turning that into a size needs the star's own size, and that comes from other catalogues."}
+  - {id: companions, title: "Hidden companions and neighbours", intro: "Most fake planets are pairs of stars: either the target has a hidden partner, or a faint eclipsing pair sits next to it in the same TESS pixels. These sources look for both."}
+  - {id: known, title: "Is it already known?", intro: "Before anything is called new, it is matched against every list of known planets, candidates and variable stars we can reach, at the found period and at simple multiples and fractions of it (up to 10)."}
+  - {id: tools, title: "Outside tools", intro: "Programs written and published by other researchers. We run them ourselves on our data; they look up some catalogues of their own."}
+  - {id: by_hand, title: "Used by hand on single cases", intro: "When a case needs a specific answer (did the neighbour dim? what do older records show?), we go and look in these. None is part of the automatic pipeline."}
+  - {id: coming, title: "Coming next", intro: "Data we plan to use but do not use yet."}
+
+sources:
+  # ---------------------------------------------------------------- TESS
+  - id: tess-lightcurves
+    group: tess
+    name: TESS light curves
+    who: "NASA's TESS satellite. Light curves are made by two teams: SPOC at NASA Ames and the Quick-Look Pipeline (QLP) at MIT. Served by MAST, NASA's archive at the Space Telescope Science Institute."
+    what: "A star's brightness every 2 minutes, 10 minutes or 30 minutes (200 seconds since 2022), for about 27 days per 'sector'. TESS has now covered most of the sky, some of it many times."
+    used_for: "The search itself: every candidate is a repeating dip in these. Most of the cheap checks (odd against even dips, a second eclipse, every season, upside-down null runs, starspots) and the shape and timing tests are measured on them. Comparing SPOC's version with QLP's is a test of its own."
+    role: rule_out
+    tests: [null_run, odd_even, secondary, shape, density, holdout, seasons, rotation, second_pipeline, injection, retime, noise_ceiling, wobble_recovery, pri_sec, ellipsoidal, luminosity, physics, asteroid]
+    limits:
+      - "One pixel covers 21 arcseconds of sky, so the light of nearby stars is mixed in."
+      - "Most stars get only one or two 27-day sectors at a time, so orbits longer than a few weeks show few dips."
+      - "Some toolkit checks read SPOC light curves only, so stars with only QLP data get 'not measured' for them."
+    access: "lccache.lightcurve (SPOC full-frame, SPOC 2-minute, QLP)"
+    code: tools/lccache.py
+    hosts: [archive.stsci.edu, mast.stsci.edu]
+    link: {label: TESS at MAST, url: "https://archive.stsci.edu/missions-and-data/tess"}
+
+  - id: tess-pixels
+    group: tess
+    name: TESS full-frame image cutouts (TESScut)
+    who: "The same TESS camera images, cut out around one star by MAST's TESScut service."
+    what: "A 15 × 15 pixel movie of the sky around the star, frame by frame."
+    used_for: "Finding which star actually dims. We compare images taken during the dip with images taken outside it, and fit each nearby Gaia star in turn as the culprit. Also our own photometry for the aperture-size check."
+    role: rule_out
+    tests: [pixels, faint_neighbour, aperture]
+    limits:
+      - "It can tell apart stars about 7 arcseconds or more apart. Anything closer than about 1 to 5 arcseconds needs sharper imaging from a big telescope."
+      - "Big files: about 50 MB per sector for recent data, so they are kept on each machine, not in shared storage."
+    access: "lccache.tesscut"
+    code: tools/transit/pixels.py
+    hosts: [mast.stsci.edu]
+    link: {label: TESScut, url: "https://mast.stsci.edu/tesscut/"}
+
+  # ---------------------------------------------------------------- the star
+  - id: tic
+    group: star
+    name: TESS Input Catalog (TIC v8.2)
+    who: "The TESS Science Office (Stassun et al. 2019; Paegert et al. 2021). Served by MAST."
+    what: "Every star TESS might look at, about 1.7 billion, each with a TIC number, a position, brightness in many colours, and an estimated temperature, size and mass."
+    used_for: "Looking up the star: its coordinates, temperature and mass. For hotter stars we take the TIC mass (with a 10% error) when we compute the star's density. TRICERATOPS also reads it."
+    role: input
+    tests: [density, fpp]
+    limits:
+      - "Built in 2019 from Gaia's second release (DR2). Its Gaia column holds DR2 numbers, which are not always the same in Gaia DR3. Using one as the other fails silently, so we always go through a matching step (lccache.gaia_for_tic)."
+      - "We measure the star's radius ourselves from Gaia and 2MASS instead of using the TIC's."
+    access: "lccache.tic_info"
+    code: tools/transit/star.py
+    hosts: [mast.stsci.edu]
+    link: {label: TIC at MAST, url: "https://tess.mit.edu/science/tess-input-catalogue/"}
+
+  - id: twomass
+    group: star
+    name: 2MASS infrared sky survey
+    who: "The Two Micron All Sky Survey (University of Massachusetts and IPAC/Caltech), observed 1997 to 2001. We read its numbers through the TIC."
+    what: "The brightness of about 470 million stars in near-infrared light."
+    used_for: "Sizing red dwarfs. For cool stars, infrared brightness plus Gaia's distance gives a radius to about 3% and a mass to about 2% (Mann et al. 2015, 2019). That radius feeds the star-density test and the planet's size."
+    role: input
+    tests: [density]
+    limits:
+      - "Its images are about 2 arcseconds sharp, so close pairs count as one star and look brighter, which makes the star seem bigger."
+    access: "lccache.twomass (from the TIC row)"
+    code: tools/transit/star.py
+    hosts: [mast.stsci.edu]
+    link: {label: 2MASS, url: "https://irsa.ipac.caltech.edu/Missions/2mass.html"}
+
+  - id: gaia-main
+    group: star
+    name: "Gaia DR3: positions, distances and brightness"
+    who: "The European Space Agency's Gaia satellite, processed by a consortium of European institutes (DPAC). Third data release, June 2022, from 34 months of data (2014 to 2017). We read it through the copy at the University of Heidelberg, because ESA's own archive was returning errors in November 2026."
+    what: "Position, distance (parallax), motion and brightness for about 1.8 billion stars, down to about magnitude 21. Also quality numbers that hint at a hidden companion, and Gaia's own estimates of temperature and size."
+    used_for: "The star's distance and brightness give its size, which the density and shape tests compare with the dip. The list of every star within a minute of arc is what the pixel tests try as the culprit. Gaia's quality numbers (RUWE, double-image signs) and its own size and temperature are shown as second opinions."
+    role: input
+    tests: [density, pixels, faint_neighbour, aperture, companion, luminosity, physics, fpp]
+    checks: [gaia.ruwe, gaia.ipd_multi_peak, gaia.ipd_harmonic, stellar.gaia_radius, stellar.gaia_teff]
+    limits:
+      - "Two stars closer than about 1 arcsecond often appear as one."
+      - "Very faint stars (fainter than about magnitude 21) are missing, so the faintest possible culprits are not on the list."
+      - "Gaia has no size estimate for most red dwarfs; our 2MASS-based size is the better one there."
+    access: "lccache.gaia_for_tic, gaia_cone, gaia_table"
+    code: tools/transit/data.py
+    hosts: [gaia.ari.uni-heidelberg.de]
+    link: {label: Gaia DR3, url: "https://www.cosmos.esa.int/web/gaia/dr3"}
+
+  - id: lamost
+    group: star
+    name: LAMOST spectra
+    who: "The LAMOST telescope in China (National Astronomical Observatories, Chinese Academy of Sciences). Data release 5, read through the Harvard copy of the VizieR catalogue service."
+    what: "Millions of star spectra: temperature, surface gravity and speed towards or away from us."
+    used_for: "A second opinion on the star. A lower surface gravity than we expect means a bigger star, which would make the 'planet' bigger too. A speed that changes between nights hints at a companion star."
+    role: info
+    tests: []
+    checks: [stellar.lamost_teff, stellar.lamost_logg, stellar.lamost_rv]
+    limits:
+      - "Northern sky only (declination above about −10°), so stars in the southern regions where many of our searches ran are always 'not measured'."
+      - "This table leaves out red dwarfs."
+    access: "lccache.lamost_cone (catalogue V/164)"
+    code: tools/transit/lamost.py
+    hosts: [vizier.cfa.harvard.edu]
+    link: {label: LAMOST, url: "https://www.lamost.org/"}
+
+  # ---------------------------------------------------------------- companions
+  - id: gaia-binaries
+    group: companions
+    name: "Gaia DR3: binary-star clues"
+    who: "Gaia DR3 again (ESA), its specialised tables, through the Heidelberg copy."
+    what: "Gaia's list of about 2 million eclipsing binaries; orbits it measured for stars with a partner; how much a star's speed changed between Gaia's visits; and its variable-star classes."
+    used_for: "Three tests that can rule a candidate out: a Gaia eclipsing binary nearby with the same period; a star whose speed swings by more than 8.4 km/s (a planet moves its star by metres per second, a star by kilometres per second); and a Gaia orbit at the dip's period with a partner heavier than 13 Jupiters. The variability class and other orbits are information only."
+    role: rule_out
+    tests: [gaia_eb_neighbour, gaia_rv_scatter, companion, independent, ellipsoidal]
+    checks: [gaia.eb_neighbour, gaia.rv_epoch_scatter, gaia.companion, gaia.eb_target, gaia.variability]
+    limits:
+      - "Speeds exist only for bright stars (about 1 in 50 Gaia stars), and orbits for far fewer. When Gaia has nothing, the tests simply do not apply: missing Gaia data never holds a candidate back and never counts as a pass."
+      - "Tested on settled NASA candidates the cutoffs were not tuned on, the three rule-out tests lost 0 of 670 real planets (searches/gaia-ruleout-2026-11-27)."
+    access: "lccache.gaia_table, gaia_eb_cone"
+    code: tools/transit/gaia_checks.py
+    hosts: [gaia.ari.uni-heidelberg.de]
+    link: {label: Gaia DR3 non-single stars, url: "https://www.cosmos.esa.int/web/gaia/dr3-non-single-stars"}
+
+  - id: hipparcos-gaia
+    group: companions
+    name: "Hipparcos and Gaia, compared (Kervella et al. 2022)"
+    who: "A published table by Kervella, Arenou and Thévenin (2022) comparing ESA's Hipparcos satellite (1989 to 1993) with Gaia, for about 118,000 bright stars. Read through the Harvard VizieR copy."
+    what: "Whether a star's motion across the sky changed between the two missions, 25 years apart."
+    used_for: "A sign of a heavy companion on an orbit of years. It flags pi Mensae correctly, where a giant planet on a 2,100-day orbit is known."
+    role: info
+    tests: [companion]
+    checks: [gaia.pm_anomaly]
+    limits:
+      - "Only stars Hipparcos measured, roughly brighter than magnitude 11, so most TESS candidates are 'not measured'."
+    access: "lccache.kervella_pma (catalogue J/A+A/657/A7)"
+    code: tools/transit/pma.py
+    hosts: [vizier.cfa.harvard.edu]
+    link: {label: Kervella et al. 2022, url: "https://doi.org/10.1051/0004-6361/202142146"}
+
+  - id: panstarrs
+    group: companions
+    name: Pan-STARRS catalogue
+    who: "The Pan-STARRS telescopes on Haleakalā, Hawaii (University of Hawaii). Data release 2, served by MAST."
+    what: "A sky catalogue of the northern three quarters of the sky, deeper than Gaia for faint, red stars."
+    used_for: "We checked whether faint neighbours that Gaia misses turn up more often around false positives than around real planets. On 300 settled NASA candidates they did not (29 around planets, 25 around false positives), so it is not a test. The look-up stays for single cases (searches/ps1-neighbours-2026-11-27)."
+    role: not_used
+    tests: []
+    limits:
+      - "Most extra 'sources' next to bright stars are pieces of the bright star's own saturated image."
+    access: "lccache.ps1_cone"
+    code: tools/lccache.py
+    hosts: [catalogs.mast.stsci.edu]
+    link: {label: Pan-STARRS at MAST, url: "https://outerspace.stsci.edu/display/PANSTARRS/"}
+
+  # ---------------------------------------------------------------- already known?
+  - id: toi
+    group: known
+    name: TESS Objects of Interest (TOIs)
+    who: "The TESS Science Office at MIT decides what goes on the list; it is published by ExoFOP at Caltech's NASA Exoplanet Science Institute."
+    what: "NASA's own list of TESS planet candidates, more than 7,000 and growing, with what follow-up has found for each."
+    used_for: "The first check on every signal. A match means it is not new. Settled TOIs (confirmed planets and known false positives) are also our answer key: every change to the tests is scored on them."
+    role: not_new
+    tests: [known]
+    limits:
+      - "Downloaded at most once a day, and every novelty claim quotes the time it was fetched."
+    access: "lccache.toi_table"
+    code: tools/transit/known.py
+    hosts: [exofop.ipac.caltech.edu]
+    link: {label: ExoFOP TOI list, url: "https://exofop.ipac.caltech.edu/tess/view_toi.php"}
+
+  - id: ctoi
+    group: known
+    name: Community TOIs (CTOIs)
+    who: "ExoFOP, as above. Submitted by outside teams."
+    what: "Candidates found by people outside the TESS team."
+    used_for: "Same check as the TOIs. We read this list; we have never submitted to it (that needs Derek's go-ahead)."
+    role: not_new
+    tests: [known]
+    limits: []
+    access: "lccache.ctoi_table"
+    code: tools/transit/known.py
+    hosts: [exofop.ipac.caltech.edu]
+    link: {label: ExoFOP CTOI list, url: "https://exofop.ipac.caltech.edu/tess/view_ctoi.php"}
+
+  - id: tce
+    group: known
+    name: NASA's automatic detections (SPOC TCEs)
+    who: "The SPOC pipeline at NASA Ames, published at MAST."
+    what: "Every signal NASA's own search flagged in a sector or group of sectors ('threshold crossing events'), with its period and timing, including ones NASA later dismissed."
+    used_for: "If NASA's computer already saw the signal, it is not new, even if no one made it a TOI."
+    role: not_new
+    tests: [known]
+    limits:
+      - "Only for stars SPOC made light curves of. A detection here is not a vetted candidate."
+    access: "lccache.tce_tables (refreshed monthly)"
+    code: tools/transit/known.py
+    hosts: [archive.stsci.edu]
+    link: {label: TCE bulk downloads, url: "https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html"}
+
+  - id: nasa-archive
+    group: known
+    name: NASA Exoplanet Archive (confirmed planets)
+    who: "The NASA Exoplanet Science Institute at Caltech."
+    what: "Every confirmed planet, about 6,000, from every telescope and method."
+    used_for: "Catches planets found by Kepler, K2 or ground surveys on stars that never became TOIs (about 3,100 of their stars)."
+    role: not_new
+    tests: [known]
+    limits: []
+    access: "known.load_nasa_ps (refreshed daily)"
+    code: tools/transit/known.py
+    hosts: [exoplanetarchive.ipac.caltech.edu]
+    link: {label: NASA Exoplanet Archive, url: "https://exoplanetarchive.ipac.caltech.edu/"}
+
+  - id: t16
+    group: known
+    name: T16 Planet Hunt catalogue
+    who: "Roth et al. 2026 (ApJS 284, 19), published on Harvard Dataverse."
+    what: "11,143 repeating and 411 single-dip candidates from another team's TESS search, most never submitted to ExoFOP."
+    used_for: "Makes sure we do not claim one of their finds as ours."
+    role: not_new
+    tests: [known]
+    limits:
+      - "A fixed, published list; refreshed once a year in case of corrections."
+    access: "known.load_t16"
+    code: tools/transit/known.py
+    hosts: [dataverse.harvard.edu]
+    link: {label: T16 on Dataverse, url: "https://doi.org/10.7910/DVN/CWEUGW"}
+
+  - id: vsx
+    group: known
+    name: VSX, the international variable star index
+    who: "The American Association of Variable Star Observers (AAVSO). Read through NASA's HEASARC copy."
+    what: "Over 2 million known variable stars, including eclipsing binaries, with periods."
+    used_for: "Is the star, or a neighbour, already a known variable? Used by the searches; not yet inside the toolkit's automatic check."
+    role: not_new
+    tests: [known]
+    limits: []
+    access: "lccache.vsx_cone"
+    code: tools/lccache.py
+    hosts: [heasarc.gsfc.nasa.gov]
+    link: {label: AAVSO VSX, url: "https://www.aavso.org/vsx/"}
+
+  - id: literature
+    group: known
+    name: "The literature: ADS, SIMBAD and published catalogues"
+    who: "NASA's Astrophysics Data System (run by the Harvard-Smithsonian Center for Astrophysics); SIMBAD and VizieR from the Strasbourg astronomical data centre (CDS), read through Harvard's copies."
+    what: "Every astronomy paper (ADS), every named object (SIMBAD), and the tables attached to papers (VizieR), such as the TESS eclipsing-binary catalogue (Prša et al. 2022) or lists of variable hot subdwarfs."
+    used_for: "The last novelty check before a find is called new: has anyone written about this star? Searches query the catalogues that suit their target stars."
+    role: not_new
+    tests: [known]
+    limits:
+      - "Matching is by name and position. A claim in a paper with no machine-readable table can be missed, which is why a human-readable search of ADS is part of the check."
+      - "ADS needs a personal key, kept outside the repository."
+    access: "per-search scripts"
+    code: searches/eb-search-2026-11-24/scripts/vizcheck.py
+    hosts: []
+    link: {label: NASA ADS, url: "https://ui.adsabs.harvard.edu/"}
+
+  # ---------------------------------------------------------------- outside tools
+  - id: triceratops
+    group: tools
+    name: TRICERATOPS
+    who: "Giacalone et al. 2021 (AJ 161, 24), open-source software. It looks up the star and its neighbours in the TIC and Gaia itself."
+    what: "A calculator that simulates every way a blend of stars could fake the dip, and gives the probability that the signal is not a planet on the target (FPP), and the part of that from a nearby star (NFPP)."
+    used_for: "Run on every candidate that survives the other tests. Below 1.5% is the paper's bar for calling a planet statistically validated, which also needs sharp imaging we do not have."
+    role: info
+    tests: [fpp]
+    limits:
+      - "It is a random simulation, so its answer moves from run to run: 7.5% to 34% on TIC 38699429.01 (docs/METHOD_AUDIT.md)."
+      - "The paper set its lines with 2-minute data; with 30-minute data it found no safe validation zone."
+      - "A high value means 'needs more evidence', not 'ruled out'."
+    access: "vetters.triceratops"
+    code: tools/transit/vetters.py
+    hosts: []
+    link: {label: Giacalone et al. 2021, url: "https://arxiv.org/abs/2002.00691"}
+
+  - id: leo-vetter
+    group: tools
+    name: LEO-Vetter
+    who: "Kunimoto et al. 2025, open-source software."
+    what: "An automatic vetter that runs a long list of standard checks on a dip and flags it as a false alarm or a false positive."
+    used_for: "A second, independent opinion. If it flags the signal, the candidate is ruled out."
+    role: rule_out
+    tests: [second_vetter]
+    limits:
+      - "Never the only vetter: it missed a fake V-shaped eclipse and a large diluted eclipse that our own shape test caught."
+    access: "vetters.leo"
+    code: tools/transit/vetters.py
+    hosts: []
+    link: {label: LEO-Vetter, url: "https://github.com/mkunimoto/LEO-vetter"}
+
+  - id: skybot
+    group: tools
+    name: SkyBoT asteroid finder
+    who: "The Institute of Celestial Mechanics (IMCCE) at Paris Observatory."
+    what: "Which known asteroids were near a given spot of sky at a given moment, as seen from TESS."
+    used_for: "An asteroid drifting across the background pixels can fake a single dip. If a known one was there at that moment, the dip is ruled out."
+    role: rule_out
+    tests: [asteroid]
+    limits:
+      - "Only asteroids that are already catalogued. If the service is down, the check is 'not measured' and the dip cannot pass."
+    access: "asteroid.near"
+    code: tools/transit/asteroid.py
+    hosts: [ssp.imcce.fr]
+    link: {label: SkyBoT, url: "https://ssp.imcce.fr/webservices/skybot/"}
+
+  # ---------------------------------------------------------------- by hand
+  - id: ground-surveys
+    group: by_hand
+    name: "Ground-based sky surveys: ZTF, ASAS-SN, ASAS, SuperWASP"
+    who: "ZTF (Caltech, Palomar, since 2018, northern sky); ASAS-SN (Ohio State, small telescopes worldwide, since 2013); ASAS (University of Warsaw, 2000 to 2009); SuperWASP (a UK-led consortium, 2004 to about 2014)."
+    what: "Years of brightness measurements from the ground, with sharper images than TESS, though far less precise for tiny dips."
+    used_for: "Independent looks at the same star. ZTF separated three stars TESS blurs together and showed the eclipses were on TIC 64143368 itself. ASAS added eclipse times from 2000 to 2009 that pinned down the 16-year outer orbit of TIC 167304040."
+    role: by_hand
+    tests: [independent, pri_sec]
+    limits:
+      - "Each covers only part of the sky or of the years; servers are sometimes down (ASAS-SN returned empty files during several checks)."
+      - "Too coarse to see most planet-sized dips."
+    access: "case scripts"
+    code: searches/adversarial-pass-2026-11-26
+    hosts: []
+    link: {label: ZTF, url: "https://www.ztf.caltech.edu/"}
+
+  - id: sharp-images
+    group: by_hand
+    name: "Sharper and older images: DECam and the Digitized Sky Survey"
+    who: "DECam, the Dark Energy Camera on the 4-metre Blanco telescope in Chile, through the NOIRLab Source Catalog; the Digitized Sky Survey, scans of photographic plates from the Palomar and UK Schmidt telescopes (1950s to 1990s), served by the Space Telescope Science Institute."
+    what: "Images much sharper than TESS's 21-arcsecond pixels, some taken decades ago."
+    used_for: "Old photographs: stars drift across the sky, so a plate from decades ago shows whether anything sits where the star is today. DECam images can show whether a close neighbour dims, if one happens to be taken during a dip."
+    role: by_hand
+    tests: [old_photos, independent, faint_neighbour]
+    limits:
+      - "Old plates only help if the star has moved more than a few arcseconds since they were taken."
+      - "Archive images are rarely taken during a dip."
+    access: "case scripts"
+    code: searches/adversarial-pass-2026-11-26
+    hosts: []
+    link: {label: Digitized Sky Survey, url: "https://archive.stsci.edu/cgi-bin/dss_form"}
+
+  - id: spectra
+    group: by_hand
+    name: "Star spectra: GALAH, TESS-HERMES, RAVE, APOGEE"
+    who: "GALAH and TESS-HERMES (the HERMES spectrograph on the Anglo-Australian Telescope, served by Data Central in Australia); RAVE (the UK Schmidt telescope in Australia); APOGEE (the Sloan Digital Sky Survey)."
+    what: "Spectra: a star's light split into colours, which gives its temperature, gravity and speed, and can show two stars' lines side by side."
+    used_for: "One GALAH spectrum shows two sets of lines in TIC 300560295 (the two eclipsing stars) and weighed the pair; GALAH also weighed the inner pair of TIC 167304040."
+    role: by_hand
+    tests: [physics, independent]
+    limits:
+      - "Most stars have no spectrum in any of them, and usually only one or two visits."
+    access: "case scripts"
+    code: searches/settle-leads-2026-11-27
+    hosts: []
+    link: {label: GALAH, url: "https://www.galah-survey.org/"}
+
+  - id: xray-uv
+    group: by_hand
+    name: "X-ray and ultraviolet surveys: eROSITA, ROSAT, XMM-Newton, Chandra, GALEX"
+    who: "X-ray telescopes from Germany (eROSITA, ROSAT), ESA (XMM-Newton) and NASA (Chandra), and NASA's GALEX ultraviolet satellite."
+    what: "Whether a star gives off X-rays or ultraviolet light, which young, active stars do."
+    used_for: "Describing the host star of TIC 38699429.01. None of them detects it, which together with its slow spin suggests a quiet star, probably several billion years old (an estimate). None of this changes a verdict."
+    role: by_hand
+    tests: []
+    limits:
+      - "Faint stars are often below what these surveys can detect, so 'not detected' is a weak limit."
+    access: "case scripts"
+    code: cases/TIC38699429/star/scripts
+    hosts: []
+    link: {label: eROSITA, url: "https://erosita.mpe.mpg.de/"}
+
+  - id: kepler
+    group: by_hand
+    name: Kepler light curves
+    who: "NASA's Kepler satellite (2009 to 2013), served by MAST."
+    what: "Four years of very precise light curves for about 150,000 stars in one patch of sky."
+    used_for: "Testing the circumbinary search on planets Kepler already found around pairs of stars (Kepler-16, -38, -64 and others), to check it can find what is known."
+    role: by_hand
+    tests: [injection]
+    limits:
+      - "Only one small patch of sky, so few TESS candidates overlap. Not yet a check on our own candidates."
+    access: "one search script"
+    code: searches/circumbinary-method-2026-11-26/scripts/kepler_fetch.py
+    hosts: []
+    link: {label: Kepler at MAST, url: "https://archive.stsci.edu/missions-and-data/kepler"}
+
+  # ---------------------------------------------------------------- coming
+  - id: gaia-dr4
+    group: coming
+    name: Gaia DR4
+    who: "ESA's Gaia, fourth release, expected in December 2026, from 5.5 years of data."
+    what: "For the first time, every single measurement Gaia took of each star: positions, brightness and speeds, not just averages."
+    used_for: "Planned: search Gaia's own brightness measurements for dips, look for wobbles from unseen planets and companions, and re-check our candidates' hosts. The searches are written and wait for the release (discovery-gaia-dr4/ in the project files)."
+    role: coming
+    tests: []
+    limits:
+      - "Not out yet."
+    access: "not yet"
+    code: ""
+    hosts: []
+    link: {label: Gaia DR4, url: "https://www.cosmos.esa.int/web/gaia/dr4"}
+
+  - id: kepler-k2-checks
+    group: coming
+    name: Kepler and K2 as a check on our candidates
+    who: "NASA's Kepler (2009 to 2013) and K2 (2014 to 2018) missions, served by MAST."
+    what: "Earlier, more precise light curves for the small share of TESS stars they covered."
+    used_for: "Planned as the last step of the data-sources plan (docs/DATA_SOURCES.md): a second, older look at the same star for extra dips or a second eclipse."
+    role: coming
+    tests: []
+    limits:
+      - "Only a few percent of TESS stars were ever observed by Kepler or K2."
+    access: "not yet"
+    code: docs/DATA_SOURCES.md
+    hosts: []
+    link: {label: K2 at MAST, url: "https://archive.stsci.edu/missions-and-data/k2"}

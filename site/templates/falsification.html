@@ -39,13 +39,13 @@
 
 <section class="wrap section" id="tests">
   <h2>The tests</h2>
-  <p>Each test, the question it asks, and what a failure looks like.</p>
+  <p>Each test, the question it asks, and what a failure looks like. Under each method is the data it uses; the <a href="{{ root }}sources/">data sources page</a> says what each source is and what it can't tell us.</p>
   <div class="tablewrap">
   <table class="data tests">
     <thead><tr><th>Test</th><th>Question</th><th>Guards against</th><th>How</th><th>Failure looks like</th></tr></thead>
     <tbody>
     {% for t in tests.values() %}
-    <tr id="{{ t.key }}"><th scope="row">{{ t.name }}{% if t.key not in used_tests %}<span class="note">New: not yet applied to a case here</span>{% endif %}</th><td>{{ t.question }}</td><td>{{ t.impostor }}</td><td>{{ t.how }}</td><td>{{ t.fail_looks_like }}</td></tr>
+    <tr id="{{ t.key }}"><th scope="row">{{ t.name }}{% if t.key not in used_tests %}<span class="note">New: not yet applied to a case here</span>{% endif %}</th><td>{{ t.question }}</td><td>{{ t.impostor }}</td><td>{{ t.how }}<span class="ds-used">Data: {% for d in t.sources %}<a href="{{ root }}sources/#{{ d.id }}">{{ d.name }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</span></td><td>{{ t.fail_looks_like }}</td></tr>
     {% endfor %}
     </tbody>
   </table>
