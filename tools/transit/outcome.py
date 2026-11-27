@@ -74,6 +74,22 @@ def compare(test, x, op, cut, reason=''):
     return Check(test, PASS if r else FAIL, x, label, reason)
 
 
+# Lines a tool prints when a service it needs was down and it carried on without it. A captured log holding
+# one of these means the result was computed on less than it should have been: unmeasured, never a pass.
+OUTAGE_PHRASES = ('down for maintenance', 'service unavailable', 'temporarily unavailable', 'bad gateway',
+                  'gateway time-out', 'gateway timeout', 'connection refused', 'connection reset',
+                  'max retries exceeded', 'read timed out', 'too many requests')
+
+
+def outage_in(text, extra=()):
+    """The first outage phrase found in a captured log (lower-cased match), or None."""
+    low = (text or '').lower()
+    for p in tuple(OUTAGE_PHRASES) + tuple(extra):
+        if p.lower() in low:
+            return p
+    return None
+
+
 def all_pass(checks):
     return bool(checks) and all(c.outcome in (PASS, INFO) for c in checks) and any(c.outcome == PASS for c in checks)
 

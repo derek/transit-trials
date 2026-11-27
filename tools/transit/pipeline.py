@@ -249,6 +249,32 @@ def _kepler(tic, P, t0, dur, depth):
                       extra=dict(flag=None))]
 
 
+def _triceratops_inputs(t, f, s, sd, V, fr, depth):
+    """(phase, flux, flux_err, P, depth, kwargs) for vetters.triceratops, tied to the final transit fit.
+
+    Period, mid-time and depth come from the fit when there is one (depth = k^2), else from the vetting
+    record. TRICERATOPS takes one exposure time, so only the cadence with the most points near transit is
+    given to it, with that cadence's own scatter (measured outside the transit), not the all-data scatter.
+    Everything chosen is returned in kwargs['inputs'] and ends up next to the score."""
+    from . import fit as _fit
+    P, t0, dur = V['P'], V['t0'], V['dur_h'] / 24
+    src = 'vetting record'
+    if fr and all(np.isfinite(float(fr.get(k, np.nan))) for k in ('P', 't0', 'k')) and fr['k'] > 0:
+        P, t0, depth, src = float(fr['P']), float(fr['t0']), float(fr['k']) ** 2, 'final fit (depth = k^2)'
+    ph = (((t - t0) / P + 0.5) % 1 - 0.5) * P
+    m = np.abs(ph) < 3 * dur
+    texp = np.round(np.asarray(_fit.texp_of_sector(s), float) * 86400).astype(int)
+    vals, counts = np.unique(texp[m], return_counts=True)
+    use = int(vals[np.argmax(counts)])
+    g = m & (texp == use)
+    oot = g & (np.abs(ph) > dur)
+    err = float(1.4826 * np.median(np.abs(f[oot] - np.median(f[oot])))) if oot.sum() >= 20 else float(sd)
+    inputs = dict(source=src, t0=float(t0), exposure_seconds=use, points_by_exposure_seconds={int(v): int(c) for v, c in zip(vals, counts)},
+                  flux_err_source='scatter outside transit, this cadence' if oot.sum() >= 20 else 'all-data scatter',
+                  depth_vetting_record=float(V.get('depth') or float('nan')))
+    return ph[g], f[g], err, P, depth, dict(exptime=use / 86400.0, inputs=inputs)
+
+
 def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None):
     """All expensive tests for a periodic signal (V = vet record). Returns (checks, details).
 
@@ -274,6 +300,8 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
     fr = _fit.fit_periodic(t, f, s, sd, P, t0, dur)
     det['fit'] = {k: v for k, v in (fr or {}).items() if not k.startswith('_')}
     checks.append(_star.density_check(fr, sm, cal_deep))
+    if 'eccentricity' in cal_deep:              # deep_tests_v5 on: say how oval an orbit would explain the density
+        checks.append(_star.eccentricity_needed(fr, sm, cal_deep['eccentricity']['flag_e_min']))
     sh = _fit.shape_test(fr) if fr else None
     det['shape'] = sh
     checks.append(_fit.shape_check(sh, cal_deep))
@@ -299,6 +327,9 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
     lap('gaia_flags')
     checks += _kepler(tic, P, t0, dur, depth)          # information only (kepler_v1): no verdict change
     lap('kepler')
+    if 'ffi_tce' in cal_deep:                   # deep_tests_v5 on: NASA's full-frame detection reports (information only)
+        checks.append(_known.ffi_check(tic, P, match=cal_deep['ffi_tce']))
+        lap('ffi_tce')
     if run_triceratops == 'survivors':
         verdict, why = overall(checks, cal_deep)
         run_triceratops = verdict != 'fail'
@@ -310,8 +341,15 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
         ph = (((t - t0) / P + 0.5) % 1 - 0.5) * P
         m = np.abs(ph) < 3 * dur
         secs = sorted(set(int(x) for x in L['s']))[-3:]
-        checks.append(_vt.triceratops(tic, secs, ph[m], f[m], sd, P, depth,
-                                      validate_below=cal_deep['triceratops']['validate_below']))
+        ct = cal_deep['triceratops']
+        if ct.get('use_final_fit'):             # deep_tests_v5 on: score the final fit, one cadence, many runs
+            *args, kw = _triceratops_inputs(t, f, s, sd, V, fr, depth)
+            checks.append(_vt.triceratops(tic, secs, *args, validate_below=ct['validate_below'],
+                                          nfpp_below=ct.get('nfpp_below'), n_runs=ct.get('n_runs', 1),
+                                          parallel=bool(ct.get('parallel', False)), **kw))
+        else:
+            checks.append(_vt.triceratops(tic, secs, ph[m], f[m], sd, P, depth,
+                                          validate_below=ct['validate_below']))
         lap('triceratops')
     return checks, det
 
@@ -338,6 +376,8 @@ def deep_single(tic, m, ev, cal_deep, L=None, st=None):
     checks += [rule_out(c, cal_deep, _mass(sm, st)) for c in _gaia_flags(st, None, depth)]   # deep_tests_v4: rule-out only
     checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
     checks += _kepler(tic, None, m['tc'], ev[1] / 24, depth)   # information only (kepler_v1): single dips not yet checked
+    if 'ffi_tce' in cal_deep:                   # any NASA full-frame detection on the star (a single dip has no period)
+        checks.append(_known.ffi_check(tic, None, match=cal_deep['ffi_tce']))
     return checks, det
 
 

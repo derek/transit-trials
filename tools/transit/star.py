@@ -10,7 +10,7 @@ Extinction is ignored: fine within ~150 pc, flagged beyond.
 """
 import numpy as np
 
-from .outcome import Check, PASS, FAIL, UNMEASURED, num, ok
+from .outcome import Check, PASS, FAIL, UNMEASURED, INFO, num, ok
 
 RSUN_CM, MSUN_G = 6.957e10, 1.989e33
 RHO_SUN = MSUN_G / (4 / 3 * np.pi * RSUN_CM ** 3)        # 1.41 g/cm3
@@ -82,3 +82,40 @@ def density_check(fit, sm, cal):
     res = PASS if (z < c['max_sigma'] and b < c['max_b']) else FAIL
     return Check('stellar.density_match', res, float(z), f"< {c['max_sigma']} sigma; b < {c['max_b']}",
                  f"fit rho {fit['rho']:.2f}, star rho {sm['rho']:.2f} (solar), b {b:.2f}", extra=dict(b=b))
+
+
+def eccentricity_needed(fit, sm, flag_e_min=0.3):
+    """stellar.density_eccentric (information only): how oval the orbit would have to be for the transit to
+    fit this star.
+
+    The density test assumes a circular orbit. On an oval orbit the planet crosses faster or slower, and the
+    density read from the transit shape is the star's true density times (1 + e sin w)^3 / (1 - e^2)^1.5
+    (e.g. Kipping 2014; Dawson & Johnson 2012). So a mismatch may be an oval orbit, not a wrong host,
+    and a match is only as strong as the assumption. The value is the smallest eccentricity that brings the
+    two densities together (transit at closest or farthest approach); the 1-sigma range comes from both errors.
+    Never changes a verdict."""
+    name, cut = 'stellar.density_eccentric', 'information only'
+    if not fit or not sm or not ok(fit.get('rho')) or not ok(sm.get('rho')) or not (num(fit['rho']) > 0 and num(sm['rho']) > 0):
+        return Check(name, INFO, None, cut, 'not measured: transit fit or star parameters missing', extra=dict(flag=None))
+
+    def emin(ratio):
+        g2 = ratio ** (2.0 / 3.0)            # sqrt((1+e)/(1-e)) = ratio^(1/3) at the extreme
+        return abs(g2 - 1.0) / (g2 + 1.0)
+    r = fit['rho'] / sm['rho']
+    fe, se = num(fit.get('rho_e')), num(sm.get('rho_e'))
+    if ok(fe) and ok(se):
+        rel = float(np.hypot(fe / fit['rho'], se / sm['rho']))
+        lo, hi = r * max(1 - rel, 1e-3), r * (1 + rel)
+        near = 0.0 if lo <= 1.0 <= hi else min(emin(lo), emin(hi))
+        far = max(emin(lo), emin(hi))
+    else:
+        rel, near, far = float('nan'), float('nan'), float('nan')
+    e = float(emin(r))
+    side = 'denser' if r > 1 else 'less dense'
+    txt = (f'the transit reads the star as {r:.2f} times its measured density ({side}); an orbit with eccentricity '
+           f'of at least {e:.2f} would explain that')
+    if ok(near):
+        txt += f' (1-sigma range {near:.2f} to {far:.2f})'
+    txt += '. The density test assumes a circle.'
+    return Check(name, INFO, e, cut, txt, extra=dict(density_ratio=float(r), e_min=e, e_min_lo=near, e_min_hi=far,
+                                                       flag=bool(ok(near) and near > flag_e_min)))
