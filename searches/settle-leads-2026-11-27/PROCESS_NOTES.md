@@ -40,3 +40,10 @@ New or changed steps, for the guide (Derek's standing rule).
 - ADS full-text search returned 0 hits for every name of TIC 167304040 on 27 Nov although SIMBAD lists 19 papers; SIMBAD's
   reference table (`has_ref` joined to `ref` on `oidbib`) was used instead.
 - A two-star eclipse fit on 18,500 points takes about 20 minutes; give the time-shift parameter room (±0.06 d) or it sits on its bound.
+
+## Added later on 27 Nov: weigh an eclipsing pair from archive spectra before quoting a third star's mass
+- **Why:** the third star's minimum mass depends on the pair's mass. We had assumed 2.4 to 2.8 Suns from the temperature; one public spectrum gave 1.9, which moved the minimum from 1.2 to 1.0 Suns.
+- **Step:** look up GALAH, RAVE, TESS-HERMES and the Gaia DR3 two-body orbit tables (VizieR J/MNRAS/506/150, III/283, J/MNRAS/473/2004, I/357) for every eclipsing-binary case. If a high-resolution spectrum exists, download it (GALAH: Data Central) and cross-correlate it with a sharp-lined single star of similar temperature from the same survey. Two peaks give the velocity gap; the eclipse fit's phase and orbit shape turn it into the full swing and the pair's mass.
+- **Checks built in:** compare with Gaia's velocity swings and centre velocity when Gaia has a double-lined solution (its period can be wrong, as here: 0.756 d against 5.819 d). A survey's single-star velocity, temperature and metallicity for such a star are not to be trusted.
+- **Third lines:** plant fake third stars in the line profile at several strengths, positions and line widths before saying "no third star seen". Here only a slow rotator would have been found, so the result is *unmeasured* for a fast one.
+- Code: `cases/TIC167304040/spectrum/` (`line_profile.py`, `masses.py`). New test names in the shared table: `spectrum.double_lined`, `spectrum.third_lines`.

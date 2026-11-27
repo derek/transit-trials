@@ -28,6 +28,7 @@ pipelines, adding 2018 and 2020-21.
 
 - Outer orbit **15.9 years** (15.5-16.3 in fake-orbit trials), eccentricity 0.37, swing ±26.5 minutes.
 - Third star: **at least 1.2 solar masses** (a minimum, because the orbit's tilt is unknown).
+  **Corrected later on 27 Nov: at least about 1.0 solar masses (0.9 to 1.2).** A public GALAH spectrum shows the two eclipsing stars as two line sets, which weighs the pair at about 1.9 Suns, not the 2.4 to 2.8 assumed here. See [`cases/TIC167304040/spectrum/`](../../cases/TIC167304040/spectrum/README.md).
 
 ![Eclipse timing 2000-2026](figures/TIC167304040_oc_26yr.png)
 
@@ -47,7 +48,7 @@ pipelines, adding 2018 and 2020-21.
 the average schedule by mid-2027, 26 by 2030.
 
 **Caveats.** The orbit length rests on rough ASAS timings. The extra-light numbers come from a simple two-sphere model and a
-blended temperature; they show that extra light is needed, not how much the third star weighs. No spectrum has been checked.
+blended temperature; they show that extra light is needed, not how much the third star weighs. The spectrum check (later on 27 Nov) found no third set of lines, but could only have found a slow rotator; with the measured pair mass, Gaia's brightness asks for about 70% extra light against the eclipse fit's 30%.
 
 ## The calibrated pixel test (new check)
 
