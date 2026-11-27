@@ -134,6 +134,20 @@
   completeness: Targeted checks of specific claims; not a search.
   source: searches/external-zenodo-2026-11-26/REPORT.md
 
+- id: settle-leads
+  name: Settling undecided candidates and two leads
+  date: 2026-11-27
+  kind: planets
+  sample: "Four NASA candidates left undecided by the re-vet (TOI-7900, 7879, 7737, 7673) and our two leads (TOI-7930 on TIC 4206066; the triple-star lead TIC 167304040)"
+  result: "One lead became a measured 16-year third-star orbit (TIC 167304040, using 2000-2009 ASAS data); TOI-7900.01 now survives every desk test; four stay unsettled"
+  funnel:
+    - {label: Objects re-examined, n: 6}
+    - {label: Upgraded to survives, n: 2}
+    - {label: Ruled out, n: 0}
+    - {label: Still not settled, n: 4}
+  completeness: "Not a search: six hand-picked open cases. New evidence came from an older ground-based survey (ASAS), every TESS sector instead of a sample, and a calibrated pixel test. No reachable archive had data during a dip for the faint neighbours."
+  source: searches/settle-leads-2026-11-27/REPORT.md
+
 - id: vetting-tests
   name: Inventing and testing new vetting tests
   date: 2026-11-26
@@ -518,6 +532,18 @@
     - {label: Two-dip signals at the Gaia period vetted, n: 26, note: "none passed; 23 pair two unrelated dips (odd/even)"}
   completeness: "40 fake companion dips (Jupiter and Saturn size) planted: all 40 found, 20 passed every check (Jupiter-size 4 of 13). Expected transits TESS could have caught in this sample: 0.54"
   source: searches/gaia-lowmass-companions-2026-11-27/data/numbers.json
+- id: hot-subdwarfs
+  name: Eclipses and transits around hot subdwarf stars
+  date: 2026-11-27
+  kind: planets
+  sample: The 1,140 brightest known hot subdwarfs (bare cores of stars, a fifth the Sun's size; Gaia G < 14.5) with TESS 2-minute data (2,306 fainter ones queued)
+  result: "Nothing new. The 6 stars above the noise level, and 4 more strong ones just below it or seen in one sector only, are all published eclipsing pairs (a hot subdwarf and a red dwarf, including HW Vir and AA Dor)"
+  funnel:
+    - {label: Stars searched, n: 1140}
+    - {label: Signals above the upside-down noise after the cheap gates, n: 6}
+    - {label: Not already known, n: 0}
+  completeness: "Of 300 fake planets hidden in real light curves, 80% were found but only 14% passed every check (15-30% of 3-11 Earth radii, none smaller): one large-amplitude variable star set a very high noise level. No new one-off dips."
+  source: searches/hot-subdwarfs-2026-11-27/numbers.md
 - id: hot-subdwarfs-s2a
   name: Eclipses and transits around hot subdwarf stars (fainter slice, G 14.5-15.5)
   date: 2026-11-27
@@ -543,16 +569,15 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between flashes 143, second-eclipse check 71, other 4"}
   completeness: "24 fake heartbeats planted: 13 found, 0 passed the standard checks; with a heartbeat-specific check set 8 passed but all scored below that set's own noise cutoff. Every real signal above the cutoff is recorded as not measured"
   source: searches/heartbeat-stars-2026-11-27/data/injections.jsonl
-- id: settle-leads
-  name: Settling undecided candidates and two leads
+- id: hot-subdwarfs-s2b
+  name: Eclipses and transits around hot subdwarf stars (faintest slice, G 15.5 and fainter)
   date: 2026-11-27
   kind: planets
-  sample: "Four NASA candidates left undecided by the re-vet (TOI-7900, 7879, 7737, 7673) and our two leads (TOI-7930 on TIC 4206066; the triple-star lead TIC 167304040)"
-  result: "One lead became a measured 16-year third-star orbit (TIC 167304040, using 2000-2009 ASAS data); TOI-7900.01 now survives every desk test; four stay unsettled"
+  sample: 1,315 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 15.5-20 and TESS 2-minute data; finishes the 2-minute part of the known list
+  result: "Nothing new. The 5 stars above this slice's own noise level (2 above the strict level) are all catalogued eclipsing binaries or variables (for example the planetary-nebula nucleus Abell 63 = UU Sge)"
   funnel:
-    - {label: Objects re-examined, n: 6}
-    - {label: Upgraded to survives, n: 2}
-    - {label: Ruled out, n: 0}
-    - {label: Still not settled, n: 4}
-  completeness: "Not a search: six hand-picked open cases. New evidence came from an older ground-based survey (ASAS), every TESS sector instead of a sample, and a calibrated pixel test. No reachable archive had data during a dip for the faint neighbours."
-  source: searches/settle-leads-2026-11-27/REPORT.md
+    - {label: Stars searched, n: 1315}
+    - {label: Signals above the strict noise level after the cheap gates, n: 2, note: "5 stars above this slice's own upside-down noise level"}
+    - {label: Not already known, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 110 were found and 6 passed every check at the strict level (27 at this slice's own level); none of 3 Earth radii or smaller passed. No new one-off dips."
+  source: searches/hot-subdwarfs-s2b-2026-11-27/numbers.md
