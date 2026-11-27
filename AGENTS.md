@@ -7,8 +7,8 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never count an outage, timeout, empty input or missing value as a pass.** It is `unmeasured`, and an unmeasured gate can't let a candidate through.
 - **Never call a candidate a planet**, and never call anything "validated" (that needs peer review or a professional team). It is a candidate until confirmed in a refereed paper. No "b" names. Use the tier ladder in [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out.
 - **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead. The way to share a Strong candidate is [docs/SHARING.md](docs/SHARING.md).
-- **Never write a paper on your own initiative** (Derek, 27 Nov 2026). Draft one only when Derek asks for that paper. Leave the existing drafts (`cases/*/paper/`, including Trinity's) as they are.
-- **Never put private material on the website.** The site at https://derek.io/transit-trial/ is public even though the repo is private; anything in `case.yaml` or `site/content/` gets published.
+- **Never write a paper on your own initiative** (Derek, 27 Nov 2026). Draft one only when Derek asks for that paper. The existing drafts were moved out of the public repo on 27 Nov 2026 (Derek's copies are in the project files, `papers-private/`); leave them as they are.
+- **Never put private material on the website or in the repo.** The repo and the site at https://derek.io/transit-trial/ are both public: anything committed is published. Paper drafts and other unpublished material stay out of the repo.
 - **Never commit secrets** (for example `ADS_API_TOKEN`; read it from the environment) or files over 5 MB. Bulk data stays on local disk; write down how to regenerate it.
 - **Never force-push main**, and never rewrite someone else's history.
 - **Never copy a headline number from a summary.** Recompute it from raw output and name the source file.

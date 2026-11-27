@@ -1,4 +1,4 @@
-"""Fixes from the 2026-11-27 referee-style review (reviews/2026-11-27-referee-review-two-papers.md). Offline.
+"""Fixes from the 2026-11-27 referee-style review (kept outside the public repo). Offline.
 
 1. NASA's full-frame detection reports (TESS-SPOC DV products) are checked: known.ffi_tce.
 2. TRICERATOPS is tied to the final fit, repeated, and its inputs are written down.

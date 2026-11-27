@@ -39,7 +39,7 @@ outcomes:
   info: {label: Noted, icon: dot}
 safeguards:
   - {name: Frozen cutoffs, text: "Every pass/fail cutoff lives in a numbered file with its fingerprint in a registry. A test fails if a used file is ever edited; a change becomes a new version. Nobody can quietly loosen a threshold to rescue a favourite."}
-  - {name: Known-answer stars, text: "The gate code must reproduce what really happened on 15 real stars, pass the one strong candidate, and catch two known false positives that an older rule let through."}
+  - {name: Known-answer stars, text: "The gate code must reproduce what really happened on 15 real stars, pass the one vetted planet candidate, and catch two known false positives that an older rule let through."}
   - {name: Every rule must matter, text: "Each gate is fed a fake built to fail it, and each is switched off in turn to check that some test notices. A rule nothing depends on protects nothing."}
   - {name: Unmeasured is not a pass, text: "An archive outage, a timeout, an empty file or a missing value blocks a candidate instead of waving it through."}
   - {name: Thresholds from a null run, text: "Detection cutoffs come from running the same search on upside-down data, not from habit. The old habitual cutoff turned out to let about 850 noise-only stars through."}

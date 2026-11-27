@@ -1,6 +1,6 @@
 # TIC 300560295 (TYC 9179-1083-1): three stars, fully modelled
 
-**Status: survives, strong candidate triple. The third star is not reported anywhere. Updated 26 Nov 2026 with a full three-star gravity model and a long sampling run.**
+**Status: survives (vetted), a candidate triple. The third star is not reported anywhere. Updated 26 Nov 2026 with a full three-star gravity model and a long sampling run.**
 
 ## What it is, in plain words
 Three stars, about 800 light-years away.

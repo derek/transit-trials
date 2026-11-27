@@ -5,7 +5,7 @@
 NASA's TESS pipeline keeps two kinds of detection record. One is a set of lists that covers only the stars
 observed every 2 minutes. The other is a separate report for each star searched in the full-frame images.
 Until today we checked only the first kind. The referee-style review
-([2026-11-27-referee-review-two-papers.md](2026-11-27-referee-review-two-papers.md)) found that the second kind
+(kept outside the public repo with the paper drafts) found that the second kind
 holds a detection of our planet candidate TIC 38699429.01, so this note repeats the look-up for all 22 stars
 that have a case folder.
 

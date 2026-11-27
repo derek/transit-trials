@@ -15,7 +15,7 @@ summary: |
   It is a **planet candidate**, not a planet. Confirming it needs a measurement of its mass or sharp
   imaging from a large telescope, which this project cannot do.
 status_line: Vetted candidate. Not confirmed, not submitted anywhere.
-publication: {state: drafted, href: paper/TIC38699429_paper.pdf, note: "A paper draft is in the case folder. It has not been sent to a journal, preprint server or catalogue."}
+publication: {state: drafted, note: "A paper draft exists but is kept outside the public repository. It has not been sent to a journal, preprint server or catalogue."}
 facts:
   - {label: Star, value: "M5 red dwarf, 0.166 Sun radii, 0.137 Sun masses", source: paper/data/stellar.json}
   - {label: Distance, value: "57.4 parsecs (about 190 light-years)", source: Gaia DR3 parallax}
@@ -75,7 +75,7 @@ next_steps:
   - "Radial velocities in the near-infrared to measure a mass. Only that turns a candidate into a planet."
   - "Reporting is blocked for now: ExoFOP accepts community candidates only after a refereed paper."
 figures:
-  - {src: paper/figures/fig1.png, caption: "Figure 1 of the paper draft.", alt: "Multi-panel figure from the paper draft showing the folded transit and model."}
+  - {src: paper/figures/fig1.png, caption: "The folded transit and model fit.", alt: "Multi-panel figure showing the folded transit and model."}
   - {src: falsify/figures/falsify_summary.png, caption: "Summary of the independent falsification pass.", alt: "Summary panels of the falsification tests."}
   - {src: figures/38699429_archival.png, caption: "Archival sky photographs: the star's present position was empty in 1983.", alt: "Old survey plates with the star's past and present positions marked."}
 links:
@@ -83,8 +83,7 @@ links:
   - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/adversarial-pass-2026-11-26/REPORT.md}
   - {label: Full report, href: REPORT.md}
   - {label: Independent falsification pass, href: falsify/REPORT.md}
-  - {label: Paper draft (PDF), href: paper/TIC38699429_paper.pdf}
-  - {label: Where every number comes from, href: paper/numbers.md}
+  - {label: Where every fitted number comes from, href: paper/numbers.md}
   - {label: When to watch a transit from the ground, href: transit_windows.md}
 related:
   - {name: TIC 353875121, verdict: convicted, text: "32.3-day signal from the same search. The dip sits on a star 25.5 arcseconds away: a background eclipsing binary."}

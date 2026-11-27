@@ -53,4 +53,4 @@ Not done yet, and said so in the text: the density and companion-host tests with
 an injected dip of known depth in the PSF photometry; a TRICERATOPS run on the PSF light curve itself.
 The review's other points (describing the search, re-deriving the four items above from raw data,
 context from other M-dwarf planets, transit-timing) are also still open:
-`reviews/2026-11-27-referee-review-two-papers.md`.
+the referee review (kept outside the public repo).
