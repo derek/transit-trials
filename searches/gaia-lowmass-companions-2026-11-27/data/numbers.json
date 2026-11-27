@@ -1,0 +1,77 @@
+{
+ "stars": 783,
+ "with_tess_spoc": 512,
+ "unmeasured_no_lc": 271,
+ "window_searched": 360,
+ "single": {
+  "events_ses_gt7_real": 410,
+  "events_ses_gt7_null": 435,
+  "null_pass_all_but_ses": 14,
+  "null_max_ses": {
+   "short_2_to_4h": 11.858466190408372,
+   "long_6h_plus": 0.0
+  },
+  "frozen_cut": {
+   "short_2_to_4h": 30.93,
+   "long_6h_plus": 11.03
+  },
+  "cut_used": {
+   "short_2_to_4h": 30.93,
+   "long_6h_plus": 11.03
+  },
+  "real_first_fail": {
+   "K1": 45,
+   "C3": 15,
+   "C1": 11,
+   "C8": 33,
+   "C2": 234,
+   "P2": 1,
+   "C9": 7,
+   "C4": 10,
+   "C10": 5,
+   "K0": 26,
+   "C5": 18,
+   "C6": 4,
+   "SES": 1
+  },
+  "real_pass_all_but_ses": [
+   {
+    "tic": 350709476,
+    "t": 2348.8466550388184,
+    "dur_h": 11.0,
+    "ses": 7.655449214492473,
+    "depth_ppm": 2880.9349676463385
+   }
+  ],
+  "real_pass_all": []
+ },
+ "window_real": {
+  "peaks": 103,
+  "verdicts": {
+   "G0 search statistic above null": 103
+  },
+  "first_fail": {
+   "G0_stat": 103
+  },
+  "fail_only_bd_gates": []
+ },
+ "window_null": {
+  "peaks": 108,
+  "verdicts": {
+   "G0 search statistic above null": 108
+  },
+  "first_fail": {
+   "G0_stat": 108
+  },
+  "fail_only_bd_gates": []
+ },
+ "window_power_floor": 576.0429971661408,
+ "window_null_cut": 576.0429971661408,
+ "window_real_above_cut": [],
+ "coverage": {
+  "expected_transiting_isotropic": 2.608,
+  "expected_caught_by_tess": 0.536,
+  "prob_zero_caught": 0.585,
+  "median_coverage": 0.154
+ }
+}
