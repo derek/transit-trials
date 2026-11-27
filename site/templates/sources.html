@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Data sources · Transit Trials{% endblock %}
+{% block desc %}Every telescope, catalogue and tool this project takes data from: who runs it, what we use it for, whether it can rule a candidate out, and its limits.{% endblock %}
+{% macro role_badge(key) %}{% set r = src.roles[key] %}<span class="badge {{ r.badge }}" title="{{ r.text }}">{{ icon(r.icon) }}{{ r.label }}</span>{% endmacro %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Where the data comes from</h1>
+  <p class="lede">This project owns no telescope. Every number on this site comes from public archives run by space agencies, observatories and other research teams. This page lists all of them: what each one is, who runs it, what we use it for, and what it cannot tell us.</p>
+</section>
+
+<section class="wrap section two">
+  <div class="prose">
+    <h2>How the data reaches us</h2>
+    <p><strong>TESS first, everything else later.</strong> The search looks at every star using TESS data alone. Only the handful of signals that survive the cheap checks get looked up in the other archives, so adding a source costs the search nothing.</p>
+    <p><strong>One shared copy.</strong> Every download goes through one shared cache, so each star is fetched once and every search sees exactly the same files. Lists such as NASA's candidates are refreshed once a day, and every claim that something is new says when the list was fetched.</p>
+    <p><strong>No answer is not a pass.</strong> Archives go down. When one does, the test is recorded as <em>not measured</em>, which can never let a candidate through.</p>
+    <p><strong>Mirrors.</strong> Some archives' main servers were unreliable in November 2026, so we read Gaia from the University of Heidelberg's copy and the VizieR and SIMBAD catalogues from Harvard's. The data are the same.</p>
+  </div>
+  <div class="callout">
+    <h3>What a source can do to a candidate</h3>
+    <dl class="ds-roles">
+      {% for key, r in src.roles.items() %}<div><dt>{{ role_badge(key) }}</dt><dd>{{ r.text }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section" id="at-a-glance">
+  <h2>At a glance</h2>
+  <p>{{ src.sources|length }} sources. The tests column links to each test's description.</p>
+  <div class="tablewrap"><table class="data">
+    <thead><tr><th>Source</th><th>What it can do</th><th>Tests that use it</th></tr></thead>
+    <tbody>
+    {% for g in src.groups %}{% for s in g.sources %}
+      <tr><th scope="row"><a href="#{{ s.id }}">{{ s.name }}</a></th><td>{{ role_badge(s.role) }}</td><td>{% for k in s.tests %}<a href="{{ root }}falsification/#{{ k }}">{{ tests[k].name }}</a>{% if not loop.last %}, {% endif %}{% else %}<span class="small">none</span>{% endfor %}</td></tr>
+    {% endfor %}{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+{% for g in src.groups %}
+<section class="wrap section" id="group-{{ g.id }}">
+  <h2>{{ g.title }}</h2>
+  <p>{{ g.intro }}</p>
+  <div class="ds-list">
+  {% for s in g.sources %}
+    <article class="card ds" id="{{ s.id }}">
+      <div class="cardtop"><h3>{{ s.name }}</h3>{{ role_badge(s.role) }}</div>
+      <dl class="deflist">
+        <div><dt>Who runs it</dt><dd>{{ s.who|md }}</dd></div>
+        <div><dt>What it is</dt><dd>{{ s.what|md }}</dd></div>
+        <div><dt>What we use it for</dt><dd>{{ s.used_for|md }}</dd></div>
+        {% if s.tests %}<div><dt>Tests</dt><dd>{% for k in s.tests %}<a href="{{ root }}falsification/#{{ k }}">{{ tests[k].name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+        {% if s.checks is defined %}<div><dt>Recorded as</dt><dd>{% for c in s.checks %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+        {% if s.limits %}<div><dt>Limits</dt><dd><ul class="plain">{% for l in s.limits %}<li>{{ l|md }}</li>{% endfor %}</ul></dd></div>{% endif %}
+        <div><dt>In the code</dt><dd>{% if s.code %}{{ s.code }}{% if s.access != s.code %} · <code>{{ s.access }}</code>{% endif %}{% else %}{{ s.access }}{% endif %}</dd></div>
+        <div><dt>Find out more</dt><dd><a href="{{ s.link.url }}" rel="noopener">{{ s.link.label }}</a></dd></div>
+      </dl>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="wrap section">
+  <p class="small">This list is checked against the code each time the site is built: if the pipeline ever downloads from an archive that is not on this page, or a test does not say where its data comes from, the build stops. The longer technical plan for adding sources is in docs/DATA_SOURCES.md, and how downloads are cached is in docs/data-cache.md.</p>
+</section>
+{% endblock %}
