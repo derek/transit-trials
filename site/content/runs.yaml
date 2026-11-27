@@ -223,6 +223,19 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 33, secondary eclipse 4, odd/even 3, one event 2, uneven depths 1"}
   completeness: "120 fake planets planted: 74% found, 30% passed the gates. The flatness check rejects most strong short-period fakes (49 of 50 found, 6 passed); small planets beyond 10 days not found (0 of 19). TOI-214.01 found, TOI-214.02 missed."
   source: searches/gdwarf-south-cvz-s2-2026-11-26/data/injections.json
+- id: gdwarf-south-cvz-3
+  name: Sun-like stars, southern continuous-viewing zone (slice 3)
+  date: 2026-11-27
+  kind: planets
+  sample: 60 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (70 more planned for this slice were queued for a later run)
+  result: Clean negative. Both new signals failed the secondary-eclipse check; five known TESS candidates were found
+  funnel:
+    - {label: Stars searched, n: 60}
+    - {label: Signals that stood out, n: 12, note: "on 7 stars, at this sample's raised cutoff; 3 were copies of a stronger signal"}
+    - {label: Not already known, n: 2, note: "7 match NASA's own lists"}
+    - {label: Passed the gates, n: 0, note: "both failed the secondary-eclipse check"}
+  completeness: "24 fake planets planted: 19 found, 12 passed the gates. 2-4 Earth radii: 15 of 15 found, 8 passed; 1-2 Earth radii: 4 of 9 found. Known candidates TOI-695.01, 1218.01, 1221.01 found; TOI-4413.01 and 2327.01 missed"
+  source: searches/gdwarf-south-cvz-s3-2026-11-27/data/injections.json
 - id: mdwarf-north-cvz-faint
   name: Faint red dwarfs, northern continuous-viewing zone
   date: 2026-11-26
