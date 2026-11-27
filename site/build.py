@@ -140,6 +140,9 @@ def validate_case(c, path, tests):
         need(c['kind'] in ('planet-candidate', 'single-transit'), 'a weak candidate must be a planet candidate')
         need(any(t['outcome'] in ('fail', 'caveat') for t in c['tests']),
              'a weak candidate must show the test it fails or only just passes')
+    # The status line must not name a higher step than the verdict (Ember's said "Strong candidate" while Vetted).
+    need(c['verdict'] == 'strong' or 'strong candidate' not in c['status_line'].lower(),
+         'status_line says "strong candidate" but the verdict is not strong')
     if c['verdict'] in VETTED:
         need(not any(t['outcome'] == 'fail' and t['test'] != 'fpp' for t in c['tests']),
              'a vetted case cannot show a failed vetting test (use weak, lead or convicted)')

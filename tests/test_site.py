@@ -314,10 +314,13 @@ def breakers():
     def bad_code_name(c):
         c['code_name'] = 'ember 2'
 
+    def status_line_claims_a_higher_tier(c):
+        c['status_line'] = 'Strong candidate. Not confirmed.'
+
     def star_row_bad_kind(c):
         c['star'] = {'rows': [{'label': 'Age', 'value': 'old', 'source': 'x.json', 'kind': 'vibes'}]}
 
-    return [bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+    return [status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             bad_publication, submitted_without_go_ahead, published_without_link,
