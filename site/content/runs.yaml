@@ -643,3 +643,15 @@
     - {label: Not ruled out by hand, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 154 were found and 82 passed every check at this slice's own noise level (20 at the strict 2-minute level); 3 Earth radii and larger passed 73 of 108. No one-off dips."
   source: searches/hot-subdwarfs-tesscut-s3a-2026-11-27/numbers.md
+- id: hot-subdwarfs-tesscut-s3b
+  name: Eclipses and transits around hot-subdwarf candidates with no ready-made light curve (TESScut photometry, slice 3b)
+  date: 2026-11-27
+  kind: planets
+  sample: The last 237 (Gaia G 14.23-14.50) of 637 Gaia hot-subdwarf candidates that have no 2-minute TESS data and no ready-made full-frame light curve; light curves made here from TESS full-frame image cutouts
+  result: "Nothing that could be a planet. The one star above the noise level, TIC 389742049, picks up light from a fainter neighbour 36 arcsec away that is a catalogued Gaia eclipsing binary with the same 0.3289-day period"
+  funnel:
+    - {label: Stars searched, n: 235}
+    - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
+    - {label: Not ruled out by hand, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 165 were found and 104 passed every check at this slice's own noise level (25 at the strict 2-minute level); 3 Earth radii and larger passed 87 of 130. No one-off dips."
+  source: searches/hot-subdwarfs-tesscut-s3b-2026-11-27/numbers.md
