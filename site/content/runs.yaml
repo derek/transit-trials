@@ -440,6 +440,19 @@
     - {label: Upside-down sub-day signals passing every gate, n: 0, note: "before and after"}
   completeness: "Validation scorecard: planted fakes passing every gate 51 of 60 (was 42); known TOIs passing 16 of 24 (unchanged); no new false alarm. Source: searches/spot-echo-gate-2026-11-27/README.md"
   source: searches/spot-echo-gate-2026-11-27/README.md
+- id: gdwarf-south-cvz-4d
+  name: Sun-like stars, southern continuous-viewing zone (slice 4, fourth batch)
+  date: 2026-11-27
+  kind: planets
+  sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (78 of this slice still queued)
+  result: "Clean negative. Only 3 new signals stood out and each failed a cheap check: one on a star that varies, one near the ~100-day instrument pattern, and one very shallow dip not seen consistently from year to year"
+  funnel:
+    - {label: Stars searched, n: 40}
+    - {label: Signals that stood out, n: 4, note: "on 3 stars; 1 was a copy of a stronger signal"}
+    - {label: Not already known, n: 3, note: "none match NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 2, one season only 1"}
+  completeness: "8 fake planets planted: 7 found, 4 passed the gates. No NASA TOI on these stars"
+  source: searches/gdwarf-south-cvz-s4d-2026-11-27/data/injections.json
 - id: gdwarf-south-cvz-4e
   name: Sun-like stars, southern continuous-viewing zone (slice 4, fifth batch)
   date: 2026-11-27

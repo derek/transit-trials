@@ -1,0 +1,62 @@
+{
+ "stars_searched": 40,
+ "stars_null": 40,
+ "search_errors": 0,
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "frozen_v4": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_max_passing": {
+  "semi": null,
+  "coherent": {
+   "sde": 14.08,
+   "tic": 453081507,
+   "P": 4.5121,
+   "n_passing": 10
+  }
+ },
+ "null_peaks_vetted": 243,
+ "real_peaks_vetted": 253,
+ "real_peaks_above_cut": 4,
+ "stars_above_cut": 3,
+ "above_cut_known": 0,
+ "stars_known": [],
+ "above_cut_new": 3,
+ "above_cut_copies": 1,
+ "new_first_fail": {
+  "G1_seasons": 1,
+  "G1_oot": 2
+ },
+ "new_passed_all_cheap": [],
+ "new_detail": [
+  {
+   "tic": 140658484,
+   "P": 7.2416,
+   "sde": 15.0,
+   "mode": "coherent",
+   "depth_ppm": 51,
+   "first_fail": "G1_seasons"
+  },
+  {
+   "tic": 382160143,
+   "P": 0.5791,
+   "sde": 26.0,
+   "mode": "semi",
+   "depth_ppm": 188,
+   "first_fail": "G1_oot"
+  },
+  {
+   "tic": 349478085,
+   "P": 90.9958,
+   "sde": 15.6,
+   "mode": "coherent",
+   "depth_ppm": 1980,
+   "first_fail": "G1_oot"
+  }
+ ],
+ "known_detail": []
+}
