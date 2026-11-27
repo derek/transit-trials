@@ -25,7 +25,7 @@ concurrency:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 35   # full suite + site build reached 20 min on PR #56 (cancelled while cleaning up), 2026-11-27
+    timeout-minutes: 45                          # the full suite passed 20 minutes on 26 Nov 2026 and was cancelled mid-run
     env:
       LCCACHE_DIR: /nonexistent                  # use the lccache/verdicts snapshots in tools/
       MPLBACKEND: Agg
