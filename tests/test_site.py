@@ -500,3 +500,12 @@ def test_broken_orbit_data_is_rejected(breaker, why):
     breaker(bad)
     with pytest.raises(site_build.SchemaError, match=why):
         site_build.check_orbit_sim(bad, 'TICx')
+
+
+def test_cases_page_starts_on_our_own_surviving_finds(built):
+    # Derek, 2026-11-27: the Cases page opens on Origin "Found here" and Status "Survives"; visitors can change both.
+    page = read('cases', 'index.html')
+    assert 'data-filter="verdict" data-default="survives"' in page
+    assert 'data-filter="origin" data-default="own"' in page
+    for value in ('survives', 'own'):           # the default must be a chip that exists, or the script ignores it
+        assert f'data-value="{value}"' in page
