@@ -586,7 +586,9 @@ def load_case_images(folder):
         if not os.path.exists(os.path.join(os.path.dirname(pj), m[k]['file'])):
             raise SchemaError(f'site/content/case-images/{folder}: {m[k]["file"]} listed but missing')
     m['url'] = f'site/content/case-images/{folder}/images.json'
-    stars = [s for s in m['stars'] if s['role'] != 'neighbour'] + [s for s in m['stars'] if s['role'] == 'neighbour']
+    # ring the target and culprit, plus at most the 25 brightest neighbours, so a crowded field stays readable
+    nb = sorted((s for s in m['stars'] if s['role'] == 'neighbour'), key=lambda s: s['mag'])[:25]
+    stars = [s for s in m['stars'] if s['role'] != 'neighbour'] + nb
     m['marks'] = stars
     m['target'] = next((s for s in stars if s['role'] == 'target'), None)
     m['culprit'] = next((s for s in stars if s['role'] == 'culprit'), None)

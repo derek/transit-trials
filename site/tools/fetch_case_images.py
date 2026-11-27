@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the two real pictures shown at the top of a case page, and cache them in the repo.
 
-    python3 site/tools/fetch_case_images.py TIC38699429 [TIC... ]
+    python3 site/tools/fetch_case_images.py TIC38699429 [TIC...] [TIC123:45 to use sector 45]
 
 For each case it writes site/content/case-images/<folder>/:
   sky.jpg      a 4 x 4 arcminute colour photo of the star's patch of sky from the Digitized Sky Survey
@@ -92,7 +92,7 @@ def sky_image(star, folder):
             'fov_arcmin': FOV_ARCMIN, 'px': SKY_PX, 'north_up': True}
 
 
-def tess_image(star, folder, stars):
+def tess_image(star, folder, stars, sector=None):
     from astropy.io import fits
     from astropy.wcs import WCS
     import matplotlib
@@ -102,7 +102,7 @@ def tess_image(star, folder, stars):
     sectors = json.loads(get(f'{TESSCUT}/sector?ra={star["ra"]}&dec={star["dec"]}&radius=0'))['results']
     if not sectors:
         raise SystemExit('TESScut: no sector covers this star')
-    sector = max(int(s['sector']) for s in sectors)
+    sector = sector or max(int(s['sector']) for s in sectors)     # newest, unless a cleaner one is named
     url = f'{TESSCUT}/astrocut?ra={star["ra"]}&dec={star["dec"]}&y={TESS_N}&x={TESS_N}&sector={sector}'
     z = zipfile.ZipFile(io.BytesIO(get(url, timeout=600)))
     name = [n for n in z.namelist() if n.endswith('.fits')][0]
@@ -164,7 +164,8 @@ def tess_image(star, folder, stars):
 
 
 def main(folders):
-    for folder in folders:
+    for arg in folders:
+        folder, _, sec = arg.partition(':')        # TIC123:45 picks sector 45 (e.g. when the newest is at a chip edge)
         tic = int(folder.replace('TIC', ''))
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
         star = tic_row(tic)
@@ -173,7 +174,7 @@ def main(folders):
         half = FOV_ARCMIN * 30
         for s in stars:
             s['sky'] = [round(0.5 - s['dx'] / (2 * half), 4), round(0.5 - s['dy'] / (2 * half), 4)]
-        tess = tess_image(star, folder, stars)
+        tess = tess_image(star, folder, stars, int(sec) if sec else None)
         meta = {'tic': tic, 'ra': star['ra'], 'dec': star['dec'], 'epoch': 'J2000 (TIC v8.2)',
                 'pm_mas_yr': [star['pmRA'], star['pmDEC']], 'fetched_utc': datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec='seconds') + 'Z',
                 'made_by': 'site/tools/fetch_case_images.py', 'neighbours_from': nsrc,

@@ -1,0 +1,145 @@
+{
+ "tic": 55369219,
+ "ra": 77.5084853926217,
+ "dec": -61.5997162651889,
+ "epoch": "J2000 (TIC v8.2)",
+ "pm_mas_yr": [
+  5.27616,
+  7.12647
+ ],
+ "fetched_utc": "2026-11-27T23:25:52Z",
+ "made_by": "site/tools/fetch_case_images.py",
+ "neighbours_from": "cases/TIC55369219/charts.json (sky chart, Gaia DR3)",
+ "sky": {
+  "file": "sky.jpg",
+  "survey": "DSS2 colour (CDS/P/DSS2/color)",
+  "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=600&height=600&fov=0.06666666666666667&projection=TAN&coordsys=icrs&ra=77.5084853926217&dec=-61.5997162651889&format=jpg",
+  "fov_arcmin": 4.0,
+  "px": 600,
+  "north_up": true
+ },
+ "tess": {
+  "file": "tess.png",
+  "sector": 98,
+  "camera": 4,
+  "ccd": 2,
+  "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=77.5084853926217&dec=-61.5997162651889&y=11&x=11&sector=98",
+  "pixels": 11,
+  "arcsec_per_pixel": 21,
+  "frames": 24068,
+  "north_deg": 92.7,
+  "east_deg": -176.3,
+  "turned": {
+   "quarter_turns_ccw": 2,
+   "mirrored": true
+  },
+  "note": "Median of the sector's good full-frame images, soft (asinh) brightness scale."
+ },
+ "stars": [
+  {
+   "dx": 0.0,
+   "dy": 0.0,
+   "mag": 9.55,
+   "band": "Gaia G",
+   "role": "target",
+   "sky": [
+    0.5,
+    0.5
+   ],
+   "tess": [
+    0.5688,
+    0.5166
+   ]
+  },
+  {
+   "dx": -13.17,
+   "dy": 18.07,
+   "mag": 19.38,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5549,
+    0.4247
+   ],
+   "tess": [
+    0.6226,
+    0.4338
+   ]
+  },
+  {
+   "dx": -38.54,
+   "dy": 9.33,
+   "mag": 20.25,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.6606,
+    0.4611
+   ],
+   "tess": [
+    0.7352,
+    0.4649
+   ]
+  },
+  {
+   "dx": -26.41,
+   "dy": -32.49,
+   "mag": 17.25,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.61,
+    0.6354
+   ],
+   "tess": [
+    0.691,
+    0.6514
+   ]
+  },
+  {
+   "dx": -44.91,
+   "dy": 18.79,
+   "mag": 19.28,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.6871,
+    0.4217
+   ],
+   "tess": [
+    0.7611,
+    0.4217
+   ]
+  },
+  {
+   "dx": -51.64,
+   "dy": -8.46,
+   "mag": 20.52,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.7152,
+    0.5353
+   ],
+   "tess": [
+    0.7962,
+    0.5392
+   ]
+  },
+  {
+   "dx": 12.37,
+   "dy": 58.65,
+   "mag": 16.34,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4485,
+    0.2556
+   ],
+   "tess": [
+    0.5025,
+    0.2633
+   ]
+  }
+ ]
+}

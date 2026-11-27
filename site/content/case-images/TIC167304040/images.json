@@ -1,0 +1,535 @@
+{
+ "tic": 167304040,
+ "ra": 98.0075068532669,
+ "dec": -67.8439446632666,
+ "epoch": "J2000 (TIC v8.2)",
+ "pm_mas_yr": [
+  -2.59059,
+  -4.02298
+ ],
+ "fetched_utc": "2026-11-27T23:23:48Z",
+ "made_by": "site/tools/fetch_case_images.py",
+ "neighbours_from": "cases/TIC167304040/charts.json (sky chart, Gaia DR3)",
+ "sky": {
+  "file": "sky.jpg",
+  "survey": "DSS2 colour (CDS/P/DSS2/color)",
+  "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=600&height=600&fov=0.06666666666666667&projection=TAN&coordsys=icrs&ra=98.0075068532669&dec=-67.8439446632666&format=jpg",
+  "fov_arcmin": 4.0,
+  "px": 600,
+  "north_up": true
+ },
+ "tess": {
+  "file": "tess.png",
+  "sector": 98,
+  "camera": 4,
+  "ccd": 4,
+  "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=98.0075068532669&dec=-67.8439446632666&y=11&x=11&sector=98",
+  "pixels": 11,
+  "arcsec_per_pixel": 21,
+  "frames": 24068,
+  "north_deg": 111.8,
+  "east_deg": -158.1,
+  "turned": {
+   "quarter_turns_ccw": 0,
+   "mirrored": true
+  },
+  "note": "Median of the sector's good full-frame images, soft (asinh) brightness scale."
+ },
+ "stars": [
+  {
+   "dx": 0.0,
+   "dy": 0.0,
+   "mag": 10.61,
+   "band": "Gaia G",
+   "role": "target",
+   "sky": [
+    0.5,
+    0.5
+   ],
+   "tess": [
+    0.474,
+    0.4648
+   ]
+  },
+  {
+   "dx": 12.39,
+   "dy": 12.84,
+   "mag": 19.86,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4484,
+    0.4465
+   ],
+   "tess": [
+    0.4039,
+    0.4334
+   ]
+  },
+  {
+   "dx": 16.9,
+   "dy": 13.25,
+   "mag": 19.52,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4296,
+    0.4448
+   ],
+   "tess": [
+    0.3852,
+    0.439
+   ]
+  },
+  {
+   "dx": 17.92,
+   "dy": 12.43,
+   "mag": 18.96,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4253,
+    0.4482
+   ],
+   "tess": [
+    0.3824,
+    0.444
+   ]
+  },
+  {
+   "dx": 23.93,
+   "dy": -9.13,
+   "mag": 20.13,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4003,
+    0.538
+   ],
+   "tess": [
+    0.3927,
+    0.5398
+   ]
+  },
+  {
+   "dx": 24.6,
+   "dy": -10.64,
+   "mag": 20.71,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.3975,
+    0.5443
+   ],
+   "tess": [
+    0.3925,
+    0.5469
+   ]
+  },
+  {
+   "dx": 22.27,
+   "dy": 16.44,
+   "mag": 19.64,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4072,
+    0.4315
+   ],
+   "tess": [
+    0.3586,
+    0.4349
+   ]
+  },
+  {
+   "dx": -17.14,
+   "dy": 21.92,
+   "mag": 20.74,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5714,
+    0.4087
+   ],
+   "tess": [
+    0.5077,
+    0.3496
+   ]
+  },
+  {
+   "dx": -4.67,
+   "dy": 27.82,
+   "mag": 19.12,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5195,
+    0.3841
+   ],
+   "tess": [
+    0.4483,
+    0.3461
+   ]
+  },
+  {
+   "dx": -8.83,
+   "dy": 27.0,
+   "mag": 18.69,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5368,
+    0.3875
+   ],
+   "tess": [
+    0.4663,
+    0.3427
+   ]
+  },
+  {
+   "dx": -32.64,
+   "dy": -7.06,
+   "mag": 19.46,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.636,
+    0.5294
+   ],
+   "tess": [
+    0.6159,
+    0.4405
+   ]
+  },
+  {
+   "dx": 7.3,
+   "dy": 32.78,
+   "mag": 20.29,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4696,
+    0.3634
+   ],
+   "tess": [
+    0.3924,
+    0.3455
+   ]
+  },
+  {
+   "dx": 26.82,
+   "dy": -22.26,
+   "mag": 20.38,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.3882,
+    0.5927
+   ],
+   "tess": [
+    0.4021,
+    0.5969
+   ]
+  },
+  {
+   "dx": -0.13,
+   "dy": -34.88,
+   "mag": 19.65,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5005,
+    0.6453
+   ],
+   "tess": [
+    0.5301,
+    0.604
+   ]
+  },
+  {
+   "dx": -18.25,
+   "dy": 34.08,
+   "mag": 20.91,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.576,
+    0.358
+   ],
+   "tess": [
+    0.4927,
+    0.2992
+   ]
+  },
+  {
+   "dx": 38.32,
+   "dy": 8.48,
+   "mag": 20.88,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.3403,
+    0.4647
+   ],
+   "tess": [
+    0.307,
+    0.4926
+   ]
+  },
+  {
+   "dx": 21.34,
+   "dy": 36.82,
+   "mag": 18.76,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4111,
+    0.3466
+   ],
+   "tess": [
+    0.3297,
+    0.352
+   ]
+  },
+  {
+   "dx": -3.03,
+   "dy": 43.96,
+   "mag": 20.96,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5126,
+    0.3168
+   ],
+   "tess": [
+    0.416,
+    0.2842
+   ]
+  },
+  {
+   "dx": 10.44,
+   "dy": 45.73,
+   "mag": 20.96,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4565,
+    0.3095
+   ],
+   "tess": [
+    0.3592,
+    0.2988
+   ]
+  },
+  {
+   "dx": 13.84,
+   "dy": 47.59,
+   "mag": 20.2,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4423,
+    0.3017
+   ],
+   "tess": [
+    0.3426,
+    0.2969
+   ]
+  },
+  {
+   "dx": 28.17,
+   "dy": -41.11,
+   "mag": 19.24,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.3826,
+    0.6713
+   ],
+   "tess": [
+    0.4268,
+    0.6744
+   ]
+  },
+  {
+   "dx": -18.03,
+   "dy": 49.17,
+   "mag": 18.58,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5751,
+    0.2951
+   ],
+   "tess": [
+    0.4678,
+    0.2393
+   ]
+  },
+  {
+   "dx": 15.16,
+   "dy": -50.4,
+   "mag": 18.58,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4368,
+    0.71
+   ],
+   "tess": [
+    0.4937,
+    0.6906
+   ]
+  },
+  {
+   "dx": 41.81,
+   "dy": -33.88,
+   "mag": 20.46,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.3258,
+    0.6412
+   ],
+   "tess": [
+    0.3607,
+    0.6675
+   ]
+  },
+  {
+   "dx": 49.79,
+   "dy": 22.72,
+   "mag": 20.61,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.2925,
+    0.4053
+   ],
+   "tess": [
+    0.2383,
+    0.4542
+   ]
+  },
+  {
+   "dx": -1.68,
+   "dy": -57.09,
+   "mag": 20.65,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.507,
+    0.7379
+   ],
+   "tess": [
+    0.5718,
+    0.6903
+   ]
+  },
+  {
+   "dx": 11.48,
+   "dy": -56.74,
+   "mag": 20.16,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4522,
+    0.7364
+   ],
+   "tess": [
+    0.5186,
+    0.71
+   ]
+  },
+  {
+   "dx": -22.66,
+   "dy": 54.86,
+   "mag": 20.97,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.5944,
+    0.2714
+   ],
+   "tess": [
+    0.4773,
+    0.2091
+   ]
+  },
+  {
+   "dx": -47.61,
+   "dy": -35.34,
+   "mag": 21.03,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.6984,
+    0.6472
+   ],
+   "tess": [
+    0.7209,
+    0.5295
+   ]
+  },
+  {
+   "dx": 49.52,
+   "dy": -33.42,
+   "mag": 20.26,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.2937,
+    0.6392
+   ],
+   "tess": [
+    0.3291,
+    0.6781
+   ]
+  },
+  {
+   "dx": 57.97,
+   "dy": 15.74,
+   "mag": 20.68,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.2585,
+    0.4344
+   ],
+   "tess": [
+    0.2167,
+    0.4953
+   ]
+  },
+  {
+   "dx": 3.92,
+   "dy": -60.41,
+   "mag": 20.69,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.4837,
+    0.7517
+   ],
+   "tess": [
+    0.5547,
+    0.7126
+   ]
+  },
+  {
+   "dx": -59.39,
+   "dy": 13.78,
+   "mag": 20.68,
+   "band": "Gaia G",
+   "role": "neighbour",
+   "sky": [
+    0.7475,
+    0.4426
+   ],
+   "tess": [
+    0.6899,
+    0.3142
+   ]
+  }
+ ]
+}
