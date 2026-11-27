@@ -679,3 +679,16 @@
     - {label: Passed the gates (false alarms), n: 0, note: "two new long-period noise signals (140 and 185 days) pass every other gate but score below the cutoff"}
   completeness: "Fake planets at 20-200 days: 29 of 40 found (was 21), 14 pass every gate (unchanged). Known 20-200 day TOIs: 41 of 49 found (was 38), 21 pass (unchanged). Source: searches/long-periods-2026-11-27/README.md"
   source: searches/long-periods-2026-11-27/README.md
+- id: giant-gates-validation
+  name: A separate set of cheap checks for giant planets
+  date: 2026-11-27
+  kind: planets
+  sample: "120 NASA candidates whose fate is settled, 8-22.4 Earth radii and 0.5-20 days: 60 confirmed or known planets and 60 false positives, fixed random seed; then every signal from the Gaia transit-candidate check"
+  result: "The small-planet checks throw out anything over 8 Earth radii, so they could never pass a giant planet. The new giant set (frozen before scoring) keeps 24 of 60 real giant planets and catches 49 of 60 false positives. On the Gaia stars it passes the two giant-sized leads, TIC 93622019 and TIC 445886244, and none of the upside-down signals"
+  funnel:
+    - {label: Settled giant-sized candidates scored, n: 120, note: "19 more drawn had no TESS-SPOC light curve"}
+    - {label: Real giant planets kept, n: 24, note: "of 60; lost mostly to light changing between dips (20) and a second eclipse (8), both real effects of hot Jupiters"}
+    - {label: False positives caught, n: 49, note: "of 60; at least 4 of the 11 that pass sit on a neighbouring star, which the pixel test is there for"}
+    - {label: Gaia-check signals passing, n: 2, note: "of 58; 0 of 39 upside-down signals"}
+  completeness: "Not a search. A small answer key (60 + 60). The small-planet set keeps 2 of the same 60 giants. Losing hot Jupiters to phase-curve and secondary-eclipse checks is the next thing to fix, in a version 2 developed on half of the answer key"
+  source: searches/giant-gates-validation-2026-11-27/numbers.json
