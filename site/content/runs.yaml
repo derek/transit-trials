@@ -530,3 +530,52 @@
     - {label: Within 6 arcsec of the target, n: 34, note: "15 planets, 19 false positives: no real difference"}
   completeness: "Not a search, so no completeness number. A small sample, and z magnitude is only a rough stand-in for the TESS band."
   source: searches/ps1-neighbours-2026-11-27/REPORT.md
+- id: hot-subdwarfs
+  name: Eclipses and transits around hot subdwarf stars
+  date: 2026-11-27
+  kind: planets
+  sample: The 1,140 brightest known hot subdwarfs (bare cores of stars, a fifth the Sun's size; Gaia G < 14.5) with TESS 2-minute data (2,306 fainter ones queued)
+  result: "Nothing new. The 6 stars above the noise level, and 4 more strong ones just below it or seen in one sector only, are all published eclipsing pairs (a hot subdwarf and a red dwarf, including HW Vir and AA Dor)"
+  funnel:
+    - {label: Stars searched, n: 1140}
+    - {label: Signals above the upside-down noise after the cheap gates, n: 6}
+    - {label: Not already known, n: 0}
+  completeness: "Of 300 fake planets hidden in real light curves, 80% were found but only 14% passed every check (15-30% of 3-11 Earth radii, none smaller): one large-amplitude variable star set a very high noise level. No new one-off dips."
+  source: searches/hot-subdwarfs-2026-11-27/numbers.md
+- id: hot-subdwarfs-s2a
+  name: Eclipses and transits around hot subdwarf stars (fainter slice, G 14.5-15.5)
+  date: 2026-11-27
+  kind: planets
+  sample: 991 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 14.5-15.5 and TESS 2-minute data (1,315 fainter ones queued)
+  result: "Nothing new. The 3 stars above the strict noise level, and 6 more above this slice's own lower noise level, are all catalogued eclipsing or reflection binaries (for example V470 Cam and the planetary-nebula nucleus A 46)"
+  funnel:
+    - {label: Stars searched, n: 991}
+    - {label: Signals above the strict noise level after the cheap gates, n: 3, note: "9 stars above this slice's own upside-down noise level"}
+    - {label: Not already known, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 128 were found and 10 passed every check at the strict level (45 at this slice's own level); none smaller than 6 Earth radii passed. No new one-off dips."
+  source: searches/hot-subdwarfs-s2a-2026-11-27/numbers.md
+- id: heartbeat-af-south-cvz
+  name: Heartbeat stars among hot stars near the south ecliptic pole
+  date: 2026-11-27
+  kind: stars
+  sample: 210 hot (A and F type) stars brighter than Gaia G 11 within 6° of the south ecliptic pole, with TESS-SPOC light curves
+  result: "No heartbeat candidate, and this first version could not have found one. Planted fake heartbeats all fail the planet-style checks (the dip beside the flash looks like a second eclipse); without those checks, ordinary pulsating stars set the noise cutoff higher than any fake. The 4 signals that got through anyway are plainly pulsating stars"
+  funnel:
+    - {label: Stars searched, n: 210, note: "real (brightenings) and upside-down (dips) runs; no archive errors"}
+    - {label: Signals that stood out, n: 513, note: "on 138 stars, with the standard planet checks; 196 were copies of a stronger signal"}
+    - {label: Not already known, n: 218, note: "99 share a period with a catalogued variable within 2 arcminutes"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between flashes 143, second-eclipse check 71, other 4"}
+  completeness: "24 fake heartbeats planted: 13 found, 0 passed the standard checks; with a heartbeat-specific check set 8 passed but all scored below that set's own noise cutoff. Every real signal above the cutoff is recorded as not measured"
+  source: searches/heartbeat-stars-2026-11-27/data/injections.jsonl
+- id: hot-subdwarfs-s2b
+  name: Eclipses and transits around hot subdwarf stars (faintest slice, G 15.5 and fainter)
+  date: 2026-11-27
+  kind: planets
+  sample: 1,315 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 15.5-20 and TESS 2-minute data; finishes the 2-minute part of the known list
+  result: "Nothing new. The 5 stars above this slice's own noise level (2 above the strict level) are all catalogued eclipsing binaries or variables (for example the planetary-nebula nucleus Abell 63 = UU Sge)"
+  funnel:
+    - {label: Stars searched, n: 1315}
+    - {label: Signals above the strict noise level after the cheap gates, n: 2, note: "5 stars above this slice's own upside-down noise level"}
+    - {label: Not already known, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 110 were found and 6 passed every check at the strict level (27 at this slice's own level); none of 3 Earth radii or smaller passed. No new one-off dips."
+  source: searches/hot-subdwarfs-s2b-2026-11-27/numbers.md

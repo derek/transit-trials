@@ -18,6 +18,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Gaia DR4 preparation | 214 known Gaia transit candidates, 871 Gaia orbits | project folder `discovery-gaia-dr4/` |
 | Vetting-test study | 2,416 settled TOIs (1,347 planets, 990 false positives) | [`searches/vetting-tests-2026-11-26/PROCESS_NOTES.md`](../searches/vetting-tests-2026-11-26/PROCESS_NOTES.md) |
 | Exocomet + crumbling-planet searches | 8,371 A/F stars (single lopsided dips); 1,795 K dwarfs (changing-depth dips, 0.33-3 d) | [`searches/exocomets-crumbling-2026-11-26/PROCESS_NOTES.md`](../searches/exocomets-crumbling-2026-11-26/PROCESS_NOTES.md) |
+| Hot-subdwarf search | 1,140 known hot subdwarfs with 2-min TESS data, G < 14.5 | [`searches/hot-subdwarfs-2026-11-27/PROCESS_NOTES.md`](../searches/hot-subdwarfs-2026-11-27/PROCESS_NOTES.md) |
 
 The detailed notes stay where they are. This page is the version to follow.
 
@@ -209,6 +210,12 @@ From the stellar re-test:
 - Pulsating white dwarfs score high in both orientations; the dip/bump ratio gate (real power / upside-down power, > 3) removes them.
 - Known answer: WD 1856+534 b was recovered blind (P 1.40800 d).
 
+**Hot subdwarfs** (hot-subdwarf search, 27 Nov, [`searches/hot-subdwarfs-2026-11-27/`](../searches/hot-subdwarfs-2026-11-27/README.md)):
+- Reuse the white-dwarf search with box lengths for a 0.2 Rsun star (`calibration/sdb_gates_v1.yaml`): periods 0.05-5 d, FFA duty cycle up to 25% (a red-dwarf eclipse covers up to ~28% of a 0.05-d orbit; 5% would miss it).
+- Sample: Culpan et al. 2022 known hot subdwarfs on the 2-min target lists. Cross-match published variable-subdwarf lists (Barlow 2022, Wang 2023, Schaffenroth 2019, Kupfer 2015, Sahoo 2020/2023, Van Grootel 2021) as well as VSX.
+- One large-amplitude variable (a ~25% swing every 6.4 h) set the upside-down maximum at SDE 1,354, six times the next value: a 6-h running median can't follow it. Keep the strict cutoff, report completeness at both, and fix it in a v2 (fit big short-period waves out first).
+- Stars with one sector can't pass the two-sector rule. When upside-down one-sector peaks stay low (here SDE 13), check the strong real one-sector signals by hand against VSX (three known HW Vir systems, including HW Vir itself, sat there).
+
 **Re-vetting an undecided TOI** (TOI-7871.01):
 - Pick candidates where desk tests can decide: TFOP disposition PC or APC, SNR > 25, 8+ sectors, Tmag < 12.5, P < 30 d, and no follow-up observations on ExoFOP yet, so we don't duplicate TFOP work (13 of 5,322 qualified on 26 Nov 2026). Prefer ones with a checkable red flag.
 - Add the egg-shape test (lesson 14) and a Gaia RV-scatter limit: for `rv_method_used` = 1, the epoch scatter follows from `radial_velocity_error` and the number of epochs, and a companion must not make more scatter than that.
@@ -239,6 +246,12 @@ From the stellar re-test:
 - One outlier rule for real and fake alike (error > 5× median, or > 5 robust σ from a straight line); without it one bad time set the null maximum.
 - Cutoffs (`ttv_gates_v1.yaml`): calibrated Δχ² above the maximum of all fakes, wobble > 5× the star's own-fake maximum, timing not tracking depth, survives dropping a sector.
 - Cross-match the TESS timing catalogues (Ivshina & Winn 2022, Wang et al. 2024, Naponiello 2025, Nabbie et al. 2026) and check Gaia two-body orbits: an orbit at the transit period means a star.
+
+**Heartbeat stars** (flashes at closest approach in eccentric binaries; [searches/heartbeat-stars-2026-11-27](../searches/heartbeat-stars-2026-11-27/README.md)):
+- The toolkit's box search can look for brightenings by searching the flipped light curve; the null is then the same search the right way up (dips).
+- Plant fake heartbeats with the Kumar et al. (1995) tidal shape before trusting any gate. The planet gates fail every one: the dip beside the flash trips G1_sec and the wave around it trips G1_oot. Leaving those two out lets pulsating A/F stars into the null and the cutoff rises above every fake (SDE 470 / 1280). A flash-versus-dip "lopsidedness" ratio does not separate them either (6 of 13 fakes below 1).
+- Until a heartbeat-shape matched filter and pulsation pre-whitening exist, record such signals as *not measured*, never pass or fail.
+- When MAST's TIC cone search is down, get TIC ids by matching a Gaia selection (Heidelberg TAP, 1-degree Dec strips) to the TESS-SPOC per-sector target lists (`hlsps/tess-spoc/target_lists/sNNNN.csv`, 3").
 
 ## Step 9. Reporting
 
