@@ -4,7 +4,7 @@ known:
   name: Already known?
   question: Has anyone reported this before?
   impostor: Not new
-  how: Cross-match ExoFOP's TOI and CTOI lists, the NASA Exoplanet Archive, NASA's own detections (TCEs) at every period ratio up to 10, the literature (ADS), SIMBAD and the variable-star index.
+  how: Cross-match ExoFOP's TOI and CTOI lists, the NASA Exoplanet Archive, NASA's own detections (TCEs, in both the 2-minute lists and the full-frame reports) at every period ratio up to 10, the literature (ADS), SIMBAD and the variable-star index.
   fail_looks_like: Someone already reported it, or NASA's pipeline already flagged and dismissed it.
   group: novelty
   applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]

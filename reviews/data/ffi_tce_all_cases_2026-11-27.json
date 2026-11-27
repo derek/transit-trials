@@ -1,0 +1,254 @@
+{
+ "what": "TESS-SPOC full-frame Data Validation (DV) reports at MAST for every star with a case folder, read 2026-11-27",
+ "how": "MAST API Mast.Caom.Filtered (provenance_name=TESS-SPOC, target_name=<TIC>), rows whose obs_id ends _dvt; values read from the matching _dvr.xml (planetCandidate element). Code: tools/transit/known.py ffi_tces (toolkit pull request that follows this one).",
+ "note": "An empty products list means MAST holds no TESS-SPOC full-frame detection report for the star. Only multi-sector reports (Sectors 56-69) exist for these stars.",
+ "stars": {
+  "4206066": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:34:45Z"
+  },
+  "25154148": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:34:45Z"
+  },
+  "38699429": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000038699429-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0000/3869/9429/hlsp_tess-spoc_tess_phot_0000000038699429-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 11.718294,
+       "t0": 2970.0709253451614,
+       "mes": 11.936449,
+       "n_transits": 16,
+       "depth_ppm": 31660.053342223506,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:34:45Z"
+  },
+  "45636452": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:34:45Z"
+  },
+  "53820968": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:34:45Z"
+  },
+  "55369219": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000055369219-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0000/5536/9219/hlsp_tess-spoc_tess_phot_0000000055369219-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 1.9794568,
+       "t0": 2963.54384045565,
+       "mes": 3915.7234,
+       "n_transits": 91,
+       "depth_ppm": 74251.02475033802,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:14Z"
+  },
+  "64143368": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:14Z"
+  },
+  "167208380": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000167208380-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0001/6720/8380/hlsp_tess-spoc_tess_phot_0000000167208380-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 18.322092,
+       "t0": 2963.08897902904,
+       "mes": 206.45227,
+       "n_transits": 9,
+       "depth_ppm": 52303.43789237244,
+       "eb_flag": false
+      },
+      {
+       "period": 18.319414,
+       "t0": 2971.123697530264,
+       "mes": 14.733327,
+       "n_transits": 8,
+       "depth_ppm": 3659.425240419445,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:14Z"
+  },
+  "167304040": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000167304040-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0001/6730/4040/hlsp_tess-spoc_tess_phot_0000000167304040-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 5.8190336,
+       "t0": 2965.7521722401216,
+       "mes": 3212.5608,
+       "n_transits": 31,
+       "depth_ppm": 179451.93831671367,
+       "eb_flag": false
+      },
+      {
+       "period": 5.8189244,
+       "t0": 2963.241756736064,
+       "mes": 2434.2612,
+       "n_transits": 32,
+       "depth_ppm": 188781.8663870366,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:14Z"
+  },
+  "177037840": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:14Z"
+  },
+  "193980106": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:17Z"
+  },
+  "235057120": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:17Z"
+  },
+  "237926599": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000237926599-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0002/3792/6599/hlsp_tess-spoc_tess_phot_0000000237926599-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 11.181781,
+       "t0": 3046.57563414158,
+       "mes": 8.463763,
+       "n_transits": 9,
+       "depth_ppm": 1825.7564420354865,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:17Z"
+  },
+  "238334463": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:17Z"
+  },
+  "278139343": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000278139343-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0002/7813/9343/hlsp_tess-spoc_tess_phot_0000000278139343-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 6.200354,
+       "t0": 2968.974397303513,
+       "mes": 7.394403,
+       "n_transits": 15,
+       "depth_ppm": 2057.531732837714,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:17Z"
+  },
+  "279475441": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:20Z"
+  },
+  "300560295": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000300560295-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0003/0056/0295/hlsp_tess-spoc_tess_phot_0000000300560295-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 10.294045,
+       "t0": 2972.6816898540674,
+       "mes": 401.1209,
+       "n_transits": 19,
+       "depth_ppm": 38147.93167381774,
+       "eb_flag": false
+      },
+      {
+       "period": 10.2939825,
+       "t0": 2970.7438421722636,
+       "mes": 88.60023,
+       "n_transits": 20,
+       "depth_ppm": 7161.340248730497,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:20Z"
+  },
+  "307036187": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:20Z"
+  },
+  "350132371": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000350132371-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0003/5013/2371/hlsp_tess-spoc_tess_phot_0000000350132371-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 1.0318288,
+       "t0": 2853.497362030634,
+       "mes": 204.95435,
+       "n_transits": 50,
+       "depth_ppm": 6123.1978213569955,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:20Z"
+  },
+  "382068562": {
+   "products": [
+    {
+     "obs_id": "hlsp_tess-spoc_tess_phot_0000000382068562-s0056-s0069_tess_v1_dvt",
+     "uri": "mast:HLSP/tess-spoc/s0056-s0069/target/0000/0003/8206/8562/hlsp_tess-spoc_tess_phot_0000000382068562-s0056-s0069_tess_v1_dvr.xml",
+     "tces": [
+      {
+       "period": 12.126995,
+       "t0": 2967.5535636314266,
+       "mes": 119.42411,
+       "n_transits": 16,
+       "depth_ppm": 19231.381943930304,
+       "eb_flag": false
+      }
+     ]
+    }
+   ],
+   "_fetched_utc": "2026-11-27T10:37:20Z"
+  },
+  "384482338": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:21Z"
+  },
+  "402710280": {
+   "products": [],
+   "_fetched_utc": "2026-11-27T10:37:21Z"
+  }
+ }
+}

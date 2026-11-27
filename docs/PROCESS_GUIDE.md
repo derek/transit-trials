@@ -226,6 +226,13 @@ From the stellar re-test:
 - Stars with neither a TESS-SPOC nor a QLP light curve can still be checked with simple photometry from TESScut image cutouts (`searches/gaia-transit-candidates-2026-11-27/scripts/s05_tesscut.py`); QLP files from sector 91 on carry `DET_FLUX` instead of `KSPSAP_FLUX`.
 - The size gate (G3, under 8 Earth radii) means our periodic gates can never pass a giant planet. Report a giant-sized dip that fails only G3 as a lead, with information-only deep tests, never as a pass.
 
+**Transits of companions with a known orbit** (Gaia DR3 low-mass companions, 27 Nov):
+- Match Gaia DR3 ids to TIC with a small cone per star (0.006°) and the TIC GAIA column (DR2 id); fall back to the nearest star with |Tmag - G| < 1.5. Big TIC-by-id queries hang; small cones don't.
+- Before searching, compute how much of each orbit TESS watched (fold the good TESS times at the Gaia period, in bins one transit-duration wide) and the expected number of transits it could have caught (transit chance R*/a times that coverage). A negative is only as strong as that number; say it.
+- Search single dips with the toolkit's single-dip search and gates, plus a repeating-dip search confined to the Gaia period ± 3σ. The window search's SDE is meaningless on so narrow a grid, so compare its box-search power with the upside-down powers of the same stars instead.
+- The planet gates are built to reject anything bigger than 8 Earth radii (G3_size) or with fewer than 3 transits (G2_ntr), which a transiting brown dwarf at hundreds of days would fail by design. List signals that fail only those gates for a look by eye, and never count them as passes.
+- Plant fake companion dips (Jupiter- and Saturn-size, the star's own transit duration for that orbit) to measure what the single-dip gates keep.
+
 **Transit-timing variations** (TTV search):
 - Time each transit in two stages: a wide box scan first (large swings, ±9.6 h for TOI-216 c, escape a fixed window), then a fixed-shape fit around it.
 - Noise baseline: the planet's own transit injected at other orbital phases of its own light curve and timed with identical code; separate sets for calibration, held-out noise and injected wobbles. Scale each star's errors by its fakes (never down).

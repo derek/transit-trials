@@ -4,12 +4,13 @@ Written 25 Nov 2026. Copied from the original project report (a Claude Doc). Onl
 
 ## Bottom line
 
-Public TESS data show a strong, previously unreported **planet candidate** around the small red dwarf **TIC 38699429** (2MASS J04244516-6200307, Gaia DR3 4676612253064169344). It lies about 57 parsecs (190 light-years) away, in the southern sky in the constellation Reticulum.
+Public TESS data show a strong **planet candidate** that is on no candidate list around the small red dwarf **TIC 38699429** (2MASS J04244516-6200307, Gaia DR3 4676612253064169344). It lies about 57 parsecs (190 light-years) away, in the southern sky in the constellation Reticulum.
 
 - Every **11.71818 days** the star dims by about **2.4%** for about **1.1 hours**.
 - If it is a planet, it is about **2.8 Earth radii** wide, a "sub-Neptune", orbiting a star about a sixth the Sun's size.
 - It would get about **70% of the sunlight Earth gets**. That puts it inside the star's habitable zone, with an equilibrium temperature of roughly 250 K (about -20 °C, before any greenhouse warming).
-- It is not a TOI, not a CTOI, not in the NASA Exoplanet Archive, and NASA's pipeline never flagged it (no SPOC detection, called a TCE). I found no papers about the star.
+- It is not a TOI, not a CTOI and not in the NASA Exoplanet Archive. I found no papers about the star.
+- **Correction, 27 Nov 2026:** this report first said NASA's pipeline never flagged the signal. That was wrong. NASA's search of the full-frame images (TESS-SPOC, Sectors 56-69, report dated September 2024) did detect the same signal: period 11.71829 days, detection strength (MES) 11.9, 16 transits, not marked as an eclipsing binary. We had checked only NASA's list for 2-minute targets. The detection is therefore not new; what is new here is the vetting. It was never made a TOI. Values: `reviews/data/tic38699429_tess_spoc_ffi_dv.json`.
 
 **What is claimed:** a well-vetted transiting *planet candidate*. It passed every test I could run with public data, listed below.
 
