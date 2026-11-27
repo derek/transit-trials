@@ -13,7 +13,7 @@ Two tiers:
         real light curves (24 known TOIs, upside-down null stars, fake planets planted in real light curves).
 
   python3 tools/scorecard.py                     # fast tier, compare with the baseline, exit 1 if anything is worse
-  python3 tools/scorecard.py --deep              # deep tier too (downloads through lccache; about an hour on 4 cores)
+  python3 tools/scorecard.py --deep              # deep tier too (downloads through lccache; about 2.5-3 hours on 4 cores)
   python3 tools/scorecard.py --deep --markdown   # before/after table to paste into the PR body
   python3 tools/scorecard.py --update-baseline   # write the new numbers; refused unless nothing is worse
 
@@ -34,6 +34,7 @@ BASELINE = os.path.join(ROOT, 'tests', 'scorecard_baseline.json')
 TV = os.path.join(ROOT, 'searches', 'toolkit-validation-2026-11-26', 'data')
 TOI_RECOVERY = os.path.join(TV, 'toi_recovery.csv')
 NULL500 = os.path.join(TV, 'null500.csv')
+LONG_TOIS = os.path.join(ROOT, 'searches', 'long-periods-2026-11-27', 'data', 'long_tois.csv')
 PERIOD_TOL = 0.003
 KNOWN_GATES = ('G0b_known', 'G0b_tce')     # "already known" is not a quality judgement; ignored for known answers
 
@@ -53,6 +54,10 @@ METRICS = {
     'deep_null_false_alarms': ('deep', -1, 'upside-down real light curves: signals passing every gate'),
     'deep_inject_found':    ('deep', +1, 'fake planets planted in real light curves that the search finds'),
     'deep_inject_pass':     ('deep', +1, 'planted fakes found AND passing every gate'),
+    'deep_long_toi_found':  ('deep', +1, 'known 20-200 day TOIs (49, each with >= 3 dips in our data) the real search finds'),
+    'deep_long_toi_pass':   ('deep', +1, 'known 20-200 day TOIs found AND passing every quality gate'),
+    'deep_long_inject_found': ('deep', +1, 'fake 20-200 day planets (40, >= 3 dips, S/N 10-25) planted in real light curves, found'),
+    'deep_long_inject_pass':  ('deep', +1, 'planted 20-200 day fakes found AND passing every gate'),
 }
 
 
@@ -76,9 +81,55 @@ def _jsonl(path):
         return [json.loads(l) for l in fh if l.strip()]
 
 
-def _tois():
+def _tois(path=TOI_RECOVERY):
     import csv
-    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period'])) for r in csv.DictReader(open(TOI_RECOVERY))]
+    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period'])) for r in csv.DictReader(open(path))]
+
+
+def _noise15(L):
+    """White noise of 15-minute averages (point-to-point scatter), for planting a fake at a chosen S/N."""
+    from transit import data, periodic
+    g = data.good(L)
+    _, fb, _ = periodic.binlc(L['t'][g], L['f'][g].astype(float), 15 / 1440.)
+    d = np.diff(fb)
+    return float(1.4826 * np.median(np.abs(d - np.median(d))) / np.sqrt(2))
+
+
+def long_injections(stars, n, seed=27, pmin=20.0, pmax=200.0, snr=(10.0, 25.0), min_tr=3, max_rp=6.0):
+    """Fake planets at pmin-pmax days, each with >= min_tr dips in the good data and a chosen total S/N
+    (depth = S/N x 15-min noise / sqrt(15-min points in transit)), duration from the star's density.
+    Stars where that depth would mean a body bigger than max_rp Earth radii are skipped (too noisy to be a
+    fair planet test). Returns [(tic, (P, t0, dur_h, depth))], deterministic for a seed."""
+    from transit import data
+    rng = np.random.default_rng(seed)
+    out, i = [], 0
+    while len(out) < n and i < 10 * len(stars):
+        tic = stars[i % len(stars)]; i += 1
+        try:
+            st = data.star(tic); L = data.load(tic)
+        except Exception:
+            continue
+        R = float(st.get('rad') or np.nan); M = float(st.get('mass') or R)
+        if not (R > 0 and M > 0):
+            continue
+        g = data.good(L); t = L['t'][g]
+        sd = _noise15(L)
+        for _ in range(10):
+            P = float(np.exp(rng.uniform(np.log(pmin), np.log(pmax))))
+            dur_h = 13 * (P / 365.25) ** (1 / 3) * (M / R ** 3) ** (-1 / 3) * np.sqrt(1 - rng.uniform(0, 0.8) ** 2)
+            for _ in range(20):
+                t0 = float(t[0] + rng.uniform(0, P))
+                n_ = np.round((t - t0) / P); intr = np.abs(t - t0 - n_ * P) < dur_h / 48
+                if len(np.unique(n_[intr])) >= min_tr:
+                    break
+            else:
+                continue
+            nb = len(np.unique(np.floor(t[intr] * 96)))           # 15-minute points in transit
+            depth = float(rng.uniform(*snr) * sd / np.sqrt(nb))
+            if np.sqrt(depth) * R * 109.1 <= max_rp:
+                out.append((tic, (P, t0, float(dur_h), depth)))
+            break
+    return out
 
 
 # ---------------------------------------------------------------- fast tier: replays of frozen real measurements
@@ -350,12 +401,13 @@ def _deep_search_triage(args):
         return dict(tic=tic, error=repr(e)[:300])
 
 
-def deep(procs=4, n_null=100, n_inject=60, seed=7):
+def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40):
     """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass)."""
     import csv
     from transit import data
     cal = current_periodic_cal()
     tois = _tois()
+    long_tois = _tois(LONG_TOIS)
     null = [int(r['tic']) for r in csv.DictReader(open(NULL500))][:n_null]
     rng = np.random.default_rng(seed)
     inj_jobs, inj_truth = [], []
@@ -373,11 +425,16 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7):
             inj_jobs.append((tic, False, (P, t0, 2.0, depth)))
         except Exception:
             inj_jobs.append((tic, False, None))
-    jobs = [(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
+    long_inj = [(tic, False, inj) for tic, inj in long_injections(null[::-1], n_long)]
+    jobs = ([(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
+            + [(t['tic'], False, None) for t in long_tois] + long_inj)
     with Pool(procs) as p:
-        res = p.map(_deep_search_triage, jobs)
-    rt, rn, ri = res[:len(tois)], res[len(tois):len(tois) + len(null)], res[len(tois) + len(null):]
-    m = dict(deep_toi_found=0, deep_toi_pass=0, deep_null_false_alarms=0, deep_inject_found=0, deep_inject_pass=0)
+        res = p.map(_deep_search_triage, jobs, chunksize=1)
+    a, b, c, d = len(tois), len(null), len(inj_jobs), len(long_tois)
+    rt, rn, ri = res[:a], res[a:a + b], res[a + b:a + b + c]
+    rlt, rli = res[a + b + c:a + b + c + d], res[a + b + c + d:]
+    m = dict(deep_toi_found=0, deep_toi_pass=0, deep_null_false_alarms=0, deep_inject_found=0, deep_inject_pass=0,
+             deep_long_toi_found=0, deep_long_toi_pass=0, deep_long_inject_found=0, deep_long_inject_pass=0)
     unmeasured = 0
     for t, r in zip(tois, rt):
         if 'error' in r:
@@ -393,8 +450,23 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7):
             unmeasured += 1; continue
         hits = [s for s in r['signals'] if _match(s['P'], j[2][0])]
         m['deep_inject_found'] += bool(hits); m['deep_inject_pass'] += any(s['ok'] for s in hits)
+    for t, r in zip(long_tois, rlt):
+        if 'error' in r:
+            unmeasured += 1; continue
+        hits = [s for s in r['signals'] if _match(s['P'], t['P'])]
+        m['deep_long_toi_found'] += bool(hits); m['deep_long_toi_pass'] += any(s['ok'] for s in hits)
+    if len(long_inj) < n_long:
+        unmeasured += n_long - len(long_inj)
+    for j, r in zip(long_inj, rli):
+        if 'error' in r:
+            unmeasured += 1; continue
+        hits = [s for s in r['signals'] if _match(s['P'], j[2][0])]
+        m['deep_long_inject_found'] += bool(hits); m['deep_long_inject_pass'] += any(s['ok'] for s in hits)
     return m, dict(calibration=f"periodic_gates_v{cal['version']}", n_null=len(null), n_inject=n_inject,
-                   unmeasured=unmeasured, tois=[dict(toi=t['toi'], **r) for t, r in zip(tois, rt)])
+                   n_long_toi=len(long_tois), n_long_inject=len(long_inj),
+                   unmeasured=unmeasured, tois=[dict(toi=t['toi'], **r) for t, r in zip(tois, rt)],
+                   long_tois=[dict(toi=t['toi'], **r) for t, r in zip(long_tois, rlt)],
+                   long_inject=[dict(truth=j[2], **r) for j, r in zip(long_inj, rli)])
 
 
 # ---------------------------------------------------------------- comparison

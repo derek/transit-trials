@@ -11,7 +11,7 @@ Two scores are computed and the stronger one is kept:
 Each score spectrum is turned into an SDE (how far a peak stands above the spectrum's own running
 median, in robust standard deviations). Unlike run 2 (srch3.sde), no fixed number of grid points is
 blanked at the long-period end, which had made periods above ~28 d invisible on short-baseline stars.
-Up to 6 peaks per mode (12 per star) are kept, harmonics excluded, and after a strong detection its transits are
+Up to 6 peaks per mode at periods to 100 d plus 3 beyond (LONG_PEAKS) are kept, harmonics excluded, and after a strong detection its transits are
 masked and the search is repeated so a second planet is not hidden by the first.
 
     from transit import data, periodic
@@ -27,6 +27,12 @@ from scipy.ndimage import median_filter
 from . import data as _data
 
 SEASON_GAP = 60.0        # days without data that separate observing seasons
+PMAX = 400.0             # days: longest trial period (all-data score). Until 27 Nov this was 100 d for both scores
+SEMI_PMAX = 100.0        # days: longest trial period of the per-season score (unchanged: above ~100 d a season
+                         # holds at most one or two dips, so that score only adds up single bumps)
+LONG_FROM = 100.0        # days: peaks beyond this get their own slots (see _peaks)
+LONG_PEAKS = 3           # ...at most this many per score
+MIN_TRANSITS = 3         # a period is tried only if the data span can hold this many dips (gate G2_ntr asks for 3)
 HARMONICS = tuple(sorted({a / b for a in range(1, 6) for b in range(1, 6)}))   # n/m <= 5: aliases of one signal
 KD = np.array([2, 4, 6, 9])          # trial durations in phase bins of D0/6: 0.33-1.5 x D0(P)
 
@@ -288,6 +294,15 @@ def coherent_pmin(t, pmin):
     return pmin
 
 
+def max_period(t, pmax=PMAX):
+    """Longest trial period: pmax, and no longer than the data span allows MIN_TRANSITS dips
+    (P <= span / (MIN_TRANSITS - 1)). Until 27 Nov: min(100, span / 1.5). The 100-day cap made every planet
+    above 100 days invisible, however deep (planted fakes at 104-196 days, 5-10x deeper than the noise, with
+    3-4 dips in the data: 0 of 7 found), and span / 1.5 tried periods that can only show 2 dips, which gate
+    G2_ntr rejects anyway."""
+    return float(min(pmax, (t[-1] - t[0]) / (MIN_TRANSITS - 1)))
+
+
 def _spectra(t, f, sd, D0, pmin, pmax):
     y = 1.0 - f
     DB0 = D0 / 6.0
@@ -295,7 +310,7 @@ def _spectra(t, f, sd, D0, pmin, pmax):
     idx = [i for i in seasons(t) if len(i) > 200]
     if idx:
         Bs = max(t[i[-1]] - t[i[0]] for i in idx)
-        P = grid(max(Bs, 27.0), D0, pmin, pmax)
+        P = grid(max(Bs, 27.0), D0, pmin, min(pmax, SEMI_PMAX))
         tot = np.zeros(len(P)); t0 = None; k = None; dep = None; bestseason = np.full(len(P), -1.0)
         for i in idx:
             b, bt, bk, bd = _bls(t[i], y[i], P, KD, DB0, t[0])
@@ -321,20 +336,31 @@ def _is_harmonic(P, Q, tol=0.002):
     return any(abs(P / (Q * h) - 1) < tol for h in HARMONICS)
 
 
-def _peaks(specs, D0, n):
+def _peaks(specs, D0, n, n_long=None):
     """Top peaks of EACH spectrum separately (each mode has its own null cutoff, so their SDEs are
-    not compared with each other), harmonics of a stronger peak in the same mode excluded."""
+    not compared with each other), harmonics of a stronger peak in the same mode excluded.
+    Up to n peaks at periods up to LONG_FROM days (as before 27 Nov, when the search stopped at 100 d), plus up
+    to n_long (default LONG_PEAKS, never more than n) beyond it, so the longer range adds candidates without
+    taking slots from shorter periods: a broad noise hump at ~150 d took all 6 slots on one calibration star
+    and pushed out a planted 14-day planet. Long peaks within 2% of a stronger long peak are the same hump."""
+    n_long = min(n, LONG_PEAKS if n_long is None else n_long)
     cands = []
     for mode, P, pw, t0, k, dep in specs:
         z = sde(pw)
         order = np.argsort(-z)
-        taken = []
+        short, long_ = [], []
         for j in order[:5000]:
-            if len(taken) >= n:
+            if len(short) >= n and (len(long_) >= n_long or P[-1] <= LONG_FROM):
                 break
-            if any(_is_harmonic(P[j], P[i]) for i in taken):
-                continue
-            taken.append(j)
+            if P[j] <= LONG_FROM:
+                if len(short) >= n or any(_is_harmonic(P[j], P[i]) for i in short):
+                    continue
+                short.append(j)
+            else:
+                if len(long_) >= n_long or any(_is_harmonic(P[j], P[i]) for i in short + long_) \
+                        or any(abs(P[j] / P[i] - 1) < 0.02 for i in long_):
+                    continue
+                long_.append(j)
             step = P[min(j + 1, len(P) - 1)] - P[max(j - 1, 0)]
             cands.append(dict(P=float(P[j]), t0=float(t0[j]), dur=float(k[j] * D0 / 6 * (P[j] / 10) ** (1 / 3)),
                               depth=float(dep[j]), sde=float(z[j]), power=float(pw[j]), mode=mode, dP=float(step)))
@@ -346,14 +372,15 @@ def mask_transits(t, P, t0, dur, width=1.0):
     return np.abs(ph * P) > width * dur
 
 
-def search(L, star=None, invert=False, pmin=0.5, pmax=100.0, npeaks=6, mask_above=None, max_iter=3,
+def search(L, star=None, invert=False, pmin=0.5, pmax=PMAX, npeaks=6, mask_above=None, max_iter=3,
            prepped=None):
     """Run the search; up to `npeaks` peaks per mode (semi, coherent). `mask_above`: {mode: SDE cutoff};
-    after a peak above its mode's cutoff, mask it and search again (up to max_iter passes)."""
+    after a peak above its mode's cutoff, mask it and search again (up to max_iter passes).
+    Periods from pmin to max_period(t, pmax); the per-season score stops at SEMI_PMAX."""
     star = star or {}
     t, f, sd, info = prepped if prepped is not None else prep(L, invert=invert, star=star)
     D0 = ref_duration(star)
-    pmax = min(pmax, (t[-1] - t[0]) / 1.5)
+    pmax = max_period(t, pmax)
     peaks = []
     masked = []
     for it in range(max_iter):

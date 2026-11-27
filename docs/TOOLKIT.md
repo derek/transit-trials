@@ -10,7 +10,7 @@ search, and every result can be compared with every other.
 | Step | Module | What it does | Cost |
 | --- | --- | --- | --- |
 | 1. Data | `data` | Light curve and star numbers through the shared cache (`lccache`). An outage raises `Unavailable` and the star is recorded as *not measured* | < 1 s per star from cache |
-| 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent) and all data together (coherent), both over the whole period range. Up to 6 peaks per score, then the strongest signal is masked and the search repeated | ~15-30 s per star |
+| 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent, 0.5-100 d) and all data together (coherent, 0.5 d up to 400 d or half the data span, whichever is shorter: room for 3 dips). Up to 6 peaks per score at periods to 100 d plus 3 beyond, then the strongest signal is masked and the search repeated | ~15-30 s per star |
 | 2c. Search, planets around both stars of a binary | `circumbinary` | Cuts out the binary's own eclipses, then box-searches on a clock corrected for the star's swing around its partner (see below) | ~30 s per star |
 | 2b. Search, single dips | `single` | 2-15 h boxes slid over each sector, score = depth / measured scatter (SES) | < 1 s per star |
 | 3. Cheap gates | `vet` + `tools/gates.py` (periodic), `sgates` (single) | Already known? (TOI/CTOI/TCE, NASA confirmed planets and published catalogues such as T16, at every period ratio up to 10), odd/even, secondary, seasons, size, duration, asteroid (SkyBoT), common-mode, data quality... | seconds |
@@ -140,12 +140,17 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
   whole multiple of the spin is removed with the spots; under the shorter window a 1.5-hour dip loses about a
   tenth of its depth; on stars spinning faster than about half a day nothing extra is done
   ([report](../searches/toi2267-starspots-2026-11-26/README.md)).
+- **Long orbits (20-400 d) are found but often score below the cutoff.** Until 27 Nov the search stopped at
+  100 days. It now goes to 400 days, which finds more long-period planets (planted fakes at 20-200 d: 29 of 40
+  found, was 21; known 20-200 d TOIs: 41 of 49, was 38), but at long periods a few chance dips in the noise score as high as a real planet with 3-5
+  dips, so many of the new finds stay under the all-data cutoff (passing: 14 of 40, unchanged). A score that
+  ignores the single strongest dip helped little in a first try ([report](../searches/long-periods-2026-11-27/README.md)).
 - **The periodic cutoffs in `periodic_gates_v4.yaml` come from 500 stars.** Run the null on every new
   full sample before quoting a false-alarm rate.
 
 ## How long a candidate takes (measured 26 Nov)
 
 About 8 minutes per repeating-dip candidate without TRICERATOPS (almost all of it the pixel test), and
-13-47 minutes with it. TRICERATOPS now runs by default on every candidate the other deep tests did not rule out (`deep_periodic(run_triceratops='survivors')`), so budget the longer figure for survivors; pass `run_triceratops=False` only for a quick look, and `True` to run it even on a ruled-out signal. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period).
+13-47 minutes with it. TRICERATOPS now runs by default on every candidate the other deep tests did not rule out (`deep_periodic(run_triceratops='survivors')`), so budget the longer figure for survivors; pass `run_triceratops=False` only for a quick look, and `True` to run it even on a ruled-out signal. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period); on long-baseline stars the 27 Nov extension to 400 days adds more, plus up to 3 more peaks per score to vet (500-star upside-down run: about 3.5 hours on 4 cores).
 Details per stage: [validation report](../searches/toolkit-validation-2026-11-26/REPORT.md#how-long-does-each-candidate-take),
 numbers in `searches/toolkit-validation-2026-11-26/numbers.json`.
