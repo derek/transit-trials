@@ -9,9 +9,11 @@ kinds:
   impostor: {label: False positive, plural: False positives}
   eclipsing-binary: {label: Eclipsing binary, plural: Eclipsing binaries}
   triple-star: {label: Hidden third star, plural: Hidden third stars}
-verdicts:
-  survives: {label: Survives, icon: check, text: "Passed every test we could run. Still a candidate, not a confirmed discovery."}
-  lead: {label: Lead only, icon: dash, text: "Something real is there, but the evidence does not support a firm claim."}
+verdicts:   # the tier ladder, top to bottom (the /tiers/ page explains each one)
+  strong: {label: Strong candidate, icon: check, text: "Passed every vetting test, and the TRICERATOPS false-alarm score is under 1.5%. The best a find can do with public data alone. Still a candidate: only a peer-reviewed paper or a professional team can confirm or validate it."}
+  survives: {label: Vetted, icon: check, text: "Passed every vetting test we could run, but the false-alarm score is not yet under 1.5%. A candidate, not a confirmed discovery."}
+  weak: {label: Weak candidate, icon: tilde, text: "A planet is still the favoured explanation, but it fails or only just passes some tests. Not ruled out, not vetted."}
+  lead: {label: Unconfirmed signal, icon: dash, text: "Something real is there, but the evidence does not support a firm claim about what it is."}
   convicted: {label: Ruled out, icon: cross, text: "A test showed it is something else. Kept as teaching material."}
 origins:
   own: {label: Found here, icon: dot, text: "First noticed by one of this project's own searches."}
@@ -53,7 +55,7 @@ triceratops:
   likely_planet: {fpp_below: 0.5, nfpp_below: 0.001}
   likely_nearby: {nfpp_above: 0.1}
   zones:
-    validated: {label: Validation zone, tone: good, text: "Low enough on both scores that the paper would call it statistically validated, provided the other checks it asks for (above all, a sharp image ruling out close neighbours) are also done. Still a candidate until then."}
+    validated: {label: Below both of the paper's lines, tone: good, text: "Low enough on both scores that the paper's authors would treat it as statistically validated, provided the other checks they ask for (above all, a sharp image ruling out close neighbours) are also done. We never use that word for our own finds: validation needs peer review or a professional team. Still a candidate."}
     likely: {label: "“Likely planet” zone", tone: warn, text: "The paper's middle zone: the planet explanation is favoured, but the odds are not low enough to validate it. More evidence is needed. This does not rule the candidate out."}
     undecided: {label: Not in either planet zone, tone: warn, text: "The scores fall outside the paper's planet zones without pointing at a nearby star. More evidence is needed; on its own this neither supports nor rules out the candidate."}
     fp_favoured: {label: Non-planet favoured, tone: bad, text: "FPP is 50% or more: TRICERATOPS finds a non-planet explanation at least as likely as a planet. The paper names no zone here. On its own this does not rule a candidate out, but it weighs against it."}

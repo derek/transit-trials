@@ -45,6 +45,7 @@
 </section>
 <section class="wrap section">
   <h2>What the statuses mean</h2>
+  <p>From top to bottom. The <a href="{{ root }}tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
   <dl class="deflist">
     {% for key, v in site.verdicts.items() %}
     <div><dt><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></dt><dd>{{ v.text }}</dd></div>

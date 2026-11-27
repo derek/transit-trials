@@ -577,10 +577,11 @@ def test_picture_follows_the_verdict(built):
             assert r['scene'] != 'planet' and 'turned out to be' in r['caption'], c['id']
         if r['scene'] == 'planet':
             assert 'if it is a planet' in r['caption'] and 'imagined' in r['caption'], c['id']
-            assert ('if it is there' in r['svg']) == (c['verdict'] != 'survives'), c['id']    # a lead says so in the picture
+            assert ('if it is there' in r['svg']) == (c['verdict'] not in ('strong', 'survives')), c['id']    # a lead says so in the picture
             assert 'Solar System' in r['svg'] and 'AGAINST EARTH' in r['svg'], c['id']
             assert 'ORBITS, TO THE SAME SCALE' in r['svg'] and 'Mercury' in r['svg'] and 'star-widths' in r['caption'], c['id']
-            assert ('still a lead' in r['caption']) == (c['verdict'] == 'lead'), c['id']
+            assert ('still an unconfirmed signal' in r['caption']) == (c['verdict'] == 'lead'), c['id']
+            assert ('weak candidate' in r['caption']) == (c['verdict'] == 'weak'), c['id']
 
 
 def test_ruled_out_case_cannot_be_drawn_as_a_planet():
@@ -765,3 +766,62 @@ def test_old_desk_test_wording_in_the_verdict_log_is_explained(built):
     assert 'Survives every desk test' in page  # the record is left as written
     assert 'old name for a vetting test' in page
     assert 'old name for a vetting test' not in read('cases', 'tic-38699429', 'index.html')
+
+
+# ---- tier ladder (27 Nov 2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out ----
+def _load_with(monkeypatch, folder, **change):
+    real = site_build.load_yaml
+
+    def patched(path):
+        c = real(path)
+        if path.endswith(os.path.join(folder, 'case.yaml')):
+            c.update(change)
+        return c
+    monkeypatch.setattr(site_build, 'load_yaml', patched)
+    return site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
+
+
+def test_strong_candidate_needs_fpp_under_the_bar(monkeypatch):
+    # go-red: TIC 93622019's three runs give FPP 2.2-6.2%, so calling it strong must stop the build
+    with pytest.raises(site_build.SchemaError, match='needs FPP under 1.5%'):
+        _load_with(monkeypatch, 'TIC93622019', verdict='strong')
+
+
+def test_strong_candidate_under_the_bar_is_accepted(monkeypatch):
+    # TIC 38699429.01: mean of 20 runs 1.4% as computed (NFPP is shown but not judged)
+    cases = _load_with(monkeypatch, 'TIC38699429', verdict='strong')
+    assert next(c for c in cases if c['id'] == 'TIC 38699429')['verdict_info']['label'] == 'Strong candidate'
+
+
+def test_no_case_is_strong_before_the_corrected_triceratops_runs():
+    # Derek, 27 Nov: assign Strong candidate only after the background-star re-runs. Remove this test in the PR
+    # that promotes the first case from those runs.
+    assert not [f for f in CASE_FILES if yaml.safe_load(open(f, encoding='utf-8'))['verdict'] == 'strong']
+
+
+@pytest.mark.parametrize('folder,verdict,match', [
+    ('TIC93622019', 'weak', None),                              # all its tests pass or only note: not weak
+    ('TIC4206066', 'survives', 'cannot show a failed'),         # fails the pixel test: not vetted
+])
+def test_tier_needs_matching_test_results(folder, verdict, match):
+    c, d = load_case(folder)
+    c['verdict'] = verdict
+    c.pop('highlight', None)
+    if verdict == 'weak':
+        for t in c['tests']:
+            if t['outcome'] in ('fail', 'caveat'):
+                t['outcome'] = 'pass'
+    with pytest.raises(site_build.SchemaError, match=match or 'weak candidate must show'):
+        site_build.validate_case(c, os.path.join(d, 'case.yaml'), TESTS)
+
+
+def test_tiers_page_lists_the_ladder_in_order(built):
+    page = read('tiers', 'index.html')
+    names = ['Strong candidate', 'Vetted', 'Weak candidate', 'Unconfirmed signal', 'Ruled out']
+    pos = [page.index(n) for n in names]
+    assert pos == sorted(pos)
+    assert '1.5%' in page and 'tiers/' in read('index.html')
+    for old in ('>Survives<', '>Lead only<'):
+        assert old not in read('cases', 'index.html')
+    assert 'Weak candidate' in read('cases', 'tic-4206066', 'index.html')
+    assert 'Weak candidate' in read('cases', 'tic-25154148', 'index.html')

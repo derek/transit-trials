@@ -40,7 +40,11 @@ import charts as chartlib  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
 KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
-VERDICTS = ('survives', 'lead', 'convicted')
+# Tier ladder, top to bottom (docs/PROCESS_GUIDE.md, "Tier ladder"). The keys are the case.yaml values;
+# the names shown on the site are in site/content/site.yaml: strong = Strong candidate, survives = Vetted,
+# weak = Weak candidate, lead = Unconfirmed signal, convicted = Ruled out.
+VERDICTS = ('strong', 'survives', 'weak', 'lead', 'convicted')
+VETTED = ('strong', 'survives')         # passed every vetting test
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
 ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'submitted', 'published')
@@ -124,7 +128,7 @@ def validate_case(c, path, tests):
     hl = c.get('highlight')
     if hl is not None:
         need(isinstance(hl, dict) and hl.get('why'), 'highlight needs why: one plain sentence on why it matters')
-        need(c['verdict'] == 'survives', 'only a case whose verdict is "survives" can be a highlight')
+        need(c['verdict'] in VETTED, 'only a vetted case (verdict "strong" or "survives") can be a highlight')
         steps = hl.get('follow_up')
         need(isinstance(steps, list) and steps, 'highlight needs follow_up: at least one concrete next step')
         for st in steps or []:
@@ -132,6 +136,13 @@ def validate_case(c, path, tests):
             need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
     if c['verdict'] == 'convicted':
         need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
+    if c['verdict'] == 'weak':
+        need(c['kind'] in ('planet-candidate', 'single-transit'), 'a weak candidate must be a planet candidate')
+        need(any(t['outcome'] in ('fail', 'caveat') for t in c['tests']),
+             'a weak candidate must show the test it fails or only just passes')
+    if c['verdict'] in VETTED:
+        need(not any(t['outcome'] == 'fail' and t['test'] != 'fpp' for t in c['tests']),
+             'a vetted case cannot show a failed vetting test (use weak, lead or convicted)')
     # AGENTS.md: a candidate is never called a planet, and gets no "b" name.
     text = json.dumps(c, ensure_ascii=False, default=str)
     need(not re.search(r'TIC ?\d+ ?b\b', text), 'no "b" names: candidates are ".01" until confirmed')
@@ -225,6 +236,7 @@ def load_cases(site, tests):
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
                                 and not r.get('superseded') for r in c['verdict_rows'])
         check_tri_consistency(c)
+        check_strong(c, site['triceratops'])
         cases.append(c)
     cases.sort(key=lambda c: (c.get('order', 999), c['tic']))
     return cases
@@ -424,6 +436,22 @@ def load_triceratops(c, case_dir, cfg):
             'sets': sets, 'head': head, 'n_runs': len(runs), 'unmeasured': unmeasured,
             'sources': srcs, 'note': spec.get('note'),
             'strip': tri_strip(sets, cfg, 'tri-' + c['id'].replace(' ', '').lower()) if sets else None}
+
+
+def check_strong(c, cfg):
+    """A Strong candidate needs a TRICERATOPS FPP under the 1.5% bar, judged on the scores as computed (no
+    hand adjustment): the mean when there are five or more runs, otherwise the worst run. NFPP is shown beside it
+    but is not part of this bar (Derek, 27 Nov 2026)."""
+    if c['verdict'] != 'strong':
+        return
+    bar = cfg['validated']['fpp_below']
+    tri = c.get('tri')
+    if not tri or not tri['sets'] or tri['sets'][0]['adjusted']:
+        raise SchemaError(f'{c["id"]}: a Strong candidate needs TRICERATOPS scores on file')
+    fpp = tri['sets'][0]['vals']['fpp']
+    judged = sum(fpp) / len(fpp) if len(fpp) >= 5 else max(fpp)
+    if not judged < bar:
+        raise SchemaError(f'{c["id"]}: a Strong candidate needs FPP under {bar:.1%}; its scores give {judged:.2%}')
 
 
 def check_tri_thresholds(cfg, cal_dir=None):
@@ -875,7 +903,9 @@ def build():
         'pace': search_pace(runs),
         'runs': len(runs),
         'cases': len(cases),
-        'survive': sum(1 for c in cases if c['verdict'] == 'survives'),
+        'survive': sum(1 for c in cases if c['verdict'] in VETTED),
+        'strong': sum(1 for c in cases if c['verdict'] == 'strong'),
+        'weak': sum(1 for c in cases if c['verdict'] == 'weak'),
         'lead': sum(1 for c in cases if c['verdict'] == 'lead'),
         'convicted': sum(1 for c in cases if c['verdict'] == 'convicted'),
         'tests_run': sum(len(c['tests']) for c in cases),
@@ -909,6 +939,7 @@ def build():
         ('highlights/index.html', 'highlights.html', {'highlights': highlights}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
+        ('tiers/index.html', 'tiers.html', {}),
         ('sources/index.html', 'sources.html', {'src': sources}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
         ('glossary/index.html', 'glossary.html', {}),

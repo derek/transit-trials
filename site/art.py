@@ -15,7 +15,7 @@ Where the numbers come from, first match wins:
   3. The case's own facts ("0.70 solar radii", "K dwarf", "1.64 Earth radii", "13.17 days").
   4. A neutral default, and the caption then says that part is a guess.
 
-The verdict changes the picture: a lead's candidate is labelled "if it is there", and a ruled-out
+The verdict changes the picture: an unconfirmed or weak candidate is labelled "if it is there", and a ruled-out
 case shows what the signal turned out to be, not the planet it is not.
 """
 import json
@@ -376,7 +376,7 @@ def colour_note(stars):
 
 # ---------- scenes ----------
 def scene_planet(cv, c, star, p):
-    lead = c['verdict'] != 'survives'
+    lead = c['verdict'] not in ('strong', 'survives')
     cls, warm = size_class(p.get('radius')), warmth(p.get('teq'))
     ratio = p['radius'] * REARTH_RSUN / star['radius'] if 'radius' in p else None
     imagined = 'imagined' + (', if it is there' if lead else '')
@@ -450,7 +450,9 @@ def scene_planet(cv, c, star, p):
     if c['kind'] == 'single-transit':
         cap.append('Only one dip has been seen, so its orbit is a rough estimate.')
     if c['verdict'] == 'lead':
-        cap.append('This is still a lead: the dimming may come from another star, and then there is nothing like this here.')
+        cap.append('This is still an unconfirmed signal: the dimming may come from another star, and then there is nothing like this here.')
+    elif c['verdict'] == 'weak':
+        cap.append('This is a weak candidate: it fails some tests, so the dimming may come from something else, and then there is nothing like this here.')
     alt = f'Artist\'s impression: a {describe_star(star)[0]} star with a small dark dot crossing it, an imagined view of {SIZE_WORDS[cls]} beside Earth, and its orbit beside the inner Solar System.'
     return ' '.join(cap), alt
 
@@ -512,7 +514,7 @@ def scene_triple(cv, c, stars, period):
     a, b = stars[0], stars[1]
     third = stars[2] if len(stars) > 2 else None
     sep = pair_geometry(a, b, period)
-    lead = c['verdict'] != 'survives'
+    lead = c['verdict'] not in ('strong', 'survives')
     if third and not third.get('unseen') and third['radius'] >= max(a['radius'], b['radius']):
         # the third star is the big bright one: put it in front, the pair behind
         to_scale, px = draw_pair(cv, a, b, 360, 225, 430, sep, rmax=95)
@@ -529,7 +531,7 @@ def scene_triple(cv, c, stars, period):
         cv.label(1010, 256, 'not seen directly', 'middle', 20)
         cv.label(420, 500, 'The eclipsing pair', 'middle')
         third_txt = ('The third star is drawn dashed because it has not been seen: it shows itself only by shifting the pair\'s eclipse times'
-                     + (', and it is still a lead.' if lead else '.') + ' Its colour, size and distance are a guess.')
+                     + (', and it is still an unconfirmed signal.' if lead else '.') + ' Its colour, size and distance are a guess.')
     cap = [f'{c["name"]}: an eclipsing pair of stars' + (f' (one orbit every {period:.7g} days)' if period else '') + ' with a third star farther out.']
     note = colour_note([s for s in stars if not s.get('unseen')])
     if note:

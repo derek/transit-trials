@@ -144,8 +144,8 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .t-pass .ic { color: var(--good); } .t-fail .ic { color: var(--bad); } .t-caveat .ic, .t-unmeasured .ic { color: var(--warn); }
 
 .badge { display: inline-flex; align-items: center; gap: 5px; font: 600 .8rem var(--sans); padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
-.v-survives.badge, .o-pass.badge { background: var(--good-bg); color: var(--good); }
-.v-lead.badge, .o-caveat.badge, .o-unmeasured.badge { background: var(--warn-bg); color: var(--warn); }
+.v-strong.badge, .v-survives.badge, .o-pass.badge { background: var(--good-bg); color: var(--good); }
+.v-weak.badge, .v-lead.badge, .o-caveat.badge, .o-unmeasured.badge { background: var(--warn-bg); color: var(--warn); }
 .v-convicted.badge, .o-fail.badge { background: var(--bad-bg); color: var(--bad); }
 .o-info.badge { background: var(--info-bg); color: var(--info); }
 .badge.meta { background: transparent; color: var(--muted); border-color: var(--line); }
@@ -171,7 +171,7 @@ ul.plain li { margin-bottom: .5em; }
 .catid { font-family: var(--sans); font-size: .55em; font-weight: 500; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
 h3 .catid, h2 .catid { font-size: .72em; }
 .statusline { display: inline-block; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); border-left: 4px solid var(--good); }
-.statusline.v-lead { border-left-color: var(--warn); } .statusline.v-convicted { border-left-color: var(--bad); }
+.statusline.v-lead, .statusline.v-weak { border-left-color: var(--warn); } .statusline.v-convicted { border-left-color: var(--bad); }
 .caseintro { margin-top: 28px; }
 .facts { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px; }
 .facts > div { padding: 12px 0; border-bottom: 1px solid var(--line); }

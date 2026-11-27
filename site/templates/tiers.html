@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros.html" import verdict_badge %}
+{% block title %}Tiers · Transit Trials{% endblock %}
+{% block desc %}The five steps a find can sit on, from strong candidate to ruled out, and the 1.5% bar for the top one.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>The tier ladder</h1>
+  <p class="lede">Every find sits on one of five steps, from strong candidate at the top to ruled out at the bottom. None of them means "confirmed planet": that takes a peer-reviewed paper or a professional team, and this project has neither.</p>
+</section>
+<section class="wrap section">
+  <ol class="cards tiers">
+    {% for key, v in site.verdicts.items() %}
+    {% set n = cases|selectattr('verdict', 'equalto', key)|list|length %}
+    <li class="card" id="tier-{{ key }}">
+      <h2><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></h2>
+      <p>{{ v.text }}</p>
+      <p class="small">{% if n %}<a href="{{ root }}cases/">{{ n }} case{{ 's' if n != 1 }}</a> on this step today.{% else %}No case is on this step yet.{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<section class="wrap section">
+  <h2>The 1.5% bar</h2>
+  <p>TRICERATOPS is a published tool that weighs every way a dip in a star's light could arise: a planet on the star, a pair of stars eclipsing each other, a faint star nearby, and so on. Its main score, FPP, is the chance that the dip is <em>not</em> a planet on the target star.</p>
+  <p>A vetted find becomes a <strong>strong candidate</strong> when its FPP is under {{ (site.triceratops.validated.fpp_below * 100)|round(1) }}%. That is the line the tool's authors (<a href="{{ site.triceratops.paper.url }}" rel="noopener">{{ site.triceratops.paper.label }} {{ icon('ext') }}</a>) use for statistical validation, and the same number is frozen in the project's calibration files, so nobody can quietly move it.</p>
+  <ul>
+    <li><strong>Judged on the scores as computed.</strong> With five or more runs, the average is judged; with fewer, the worst run. Hand-adjusted scores do not count. The site build refuses a strong candidate whose scores miss the bar.</li>
+    <li><strong>The nearby-star part is shown, not judged.</strong> TRICERATOPS also gives NFPP, the part of the risk that comes from a different, nearby star. The authors want that under {{ (site.triceratops.validated.nfpp_below * 100)|round(1) }}% too. Every case page shows both numbers side by side, but our bar uses FPP only, because our own pixel tests already look for nearby stars.</li>
+    <li><strong>We never say "validated".</strong> Even below both lines, the authors also ask for sharp imaging and review by others. A strong candidate is our best result from public data, still a candidate.</li>
+    <li><strong>Only after the corrected runs.</strong> On 27 November 2026 a review found problems in how TRICERATOPS was being set up (which light curve, exposure time and nearby stars it was given). No case is promoted to strong candidate until its scores have been re-run with the corrected setup.</li>
+  </ul>
+</section>
+<section class="wrap section">
+  <h2>How a find moves</h2>
+  <ul>
+    <li>Up: a new test is passed, or a new score clears the bar. Down: a test fails. Every move is recorded, and old results are kept, not edited.</li>
+    <li><strong>Vetted</strong> means it passed every vetting test we can run on public data. <strong>Weak candidate</strong> means a planet is still the favoured explanation, but at least one test fails or raises doubts. <strong>Unconfirmed signal</strong> means something is there, but we cannot yet say what.</li>
+    <li>The full rules are in the <a href="{{ root }}guide/">process guide</a>, under "Tier ladder".</li>
+  </ul>
+</section>
+{% endblock %}
