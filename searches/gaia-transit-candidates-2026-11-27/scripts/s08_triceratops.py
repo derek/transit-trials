@@ -1,6 +1,8 @@
 """TRICERATOPS alone for the two leads (the s07 run hit a broken pytransit install; pixels etc. are in
 data/deep_info/<tic>.json). Same call as pipeline.deep_periodic: last 3 sectors, +-3 durations around transit.
-   python3 scripts/s08_triceratops.py TIC run_dir -> data/deep_info/<tic>_triceratops.json"""
+   python3 scripts/s08_triceratops.py TIC run_dir [N] -> data/deep_info/<tic>_triceratops[_sN].json
+With N, the file also carries top-level FPP and NFPP (the form the website reads); TRICERATOPS draws random
+samples, so repeated runs N = 1, 2, 3 give the spread."""
 import sys, os, json
 sys.path.insert(0, '/home/user/transit-trial/tools'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, yaml
@@ -22,5 +24,9 @@ m = np.abs(ph) < 3 * dur
 secs = sorted(set(int(x) for x in L['s']))[-3:]
 c = vetters.triceratops(tic, secs, ph[m], f[m], sd, P, max(V.get('depth', 0) or 0, 1e-6),
                         validate_below=cal['triceratops']['validate_below'])
-json.dump(jsonable(c.__dict__), open(f'data/deep_info/{tic}_triceratops.json', 'w'), indent=1, default=str)
+out = jsonable(c.__dict__)
+suffix = f'_s{sys.argv[3]}' if len(sys.argv) > 3 else ''
+if suffix:
+    out['FPP'] = out.get('value'); out['NFPP'] = (out.get('extra') or {}).get('NFPP')
+json.dump(out, open(f'data/deep_info/{tic}_triceratops{suffix}.json', 'w'), indent=1, default=str)
 print(c)
