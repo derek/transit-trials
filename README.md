@@ -167,12 +167,15 @@ New cases go in `cases/<TIC id>/`. A planet case keeps its own scripts and data;
 
 ## How likely is it to be a false alarm?
 
-Two numbers appear in this case, and they answer different questions, so they don't conflict.
+Two statements appear in this case, and they answer different questions.
 
-- **Under 1%:** the chance that the object is *not planet-sized at all* (an eclipsing pair of stars, a brown dwarf, a grazing star). Every one of those scenarios fails at least one test at 4.7 sigma or better. This is reasoned from the tests in [`falsify/REPORT.md`](cases/TIC38699429/falsify/REPORT.md), not from a formal tool.
-- **About 7%:** what the standard false-positive calculator, TRICERATOPS, leaves after removing the nearby-star scenarios our pixel tests rule out. Nearly all of that 7% is *"a planet orbiting an unseen companion star"*. That would still be a planet, just around a different star in the pair, and somewhat bigger (up to about 5 Earth radii). TRICERATOPS's raw output, before that removal, is 17 to 19%.
+- **Not planet-sized at all** (an eclipsing pair of stars, a brown dwarf, a grazing star): every one of those scenarios fails at least one test at 4.7 sigma or better ([`falsify/REPORT.md`](cases/TIC38699429/falsify/REPORT.md)). This is a statement about the tests, not a calculated probability, so no percentage is attached to it.
+- **1.4% (range 1.1 to 1.7% over 20 runs):** the false-positive probability from the standard calculator, TRICERATOPS, on the latest fit, of which 0.5% (0.4 to 0.7%) is a nearby star. Validating needs the first number under 1.5% and the second under 0.1%, so it stays a candidate (source: [`paper/data/triceratops_20runs_2026-11-27.json`](cases/TIC38699429/paper/data/triceratops_20runs_2026-11-27.json)).
 
-So the honest summary is: very unlikely to be a non-planet, with a few-percent chance that it orbits a hidden companion rather than the red dwarf itself. Only sharp imaging from a big telescope can settle that.
+This number has moved a lot. Earlier runs gave 7.5% (after removing nearby-star scenarios by hand), 11%, 17%, 19% and 34%. They used older inputs, one or two runs each, and a version of the tool that was silently skipping its background-star scenarios; they are replaced, and kept in the record so the history is visible ([method audit, finding 3](docs/METHOD_AUDIT.md)). Two cautions apply to any such number:
+
+- It assumes the dip is real and that the star is a typical TESS target. Our candidates are what is left after NASA's pipelines have already taken the clear planets from the same stars, so read it as optimistic.
+- It cannot see a companion star too close for Gaia to separate. Only sharp imaging from a big telescope can settle that.
 
 ## Safeguards against fooling ourselves
 

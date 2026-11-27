@@ -27,6 +27,11 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`.
 - Before writing that NASA did not detect a signal, check NASA's second list too: the TESS-SPOC full-frame detection reports at MAST (`known.ffi_check`, test `known.ffi_tce`). The bulk TCE lists cover 2-minute targets only.
 - Look up a TIC star's Gaia data with `lc.gaia_for_tic(tic)`. The TIC's GAIA column holds **DR2** ids, which are not always the same number in DR3 (TIC 193980106); using it as a DR3 id fails silently.
+- Treat real and upside-down (null) data identically at every step: the same clipping, masks, gates and the same rule for copies (`dup_of`). A step applied to one and not the other makes the cutoff meaningless ([docs/METHOD_AUDIT.md](docs/METHOD_AUDIT.md) finding 4).
+- When a result on a particular star prompts a change to a test, say so: put `motivated_by: <star>` in the new calibration file and add a row to [docs/MOTIVATED_BY.md](docs/MOTIVATED_BY.md). That star's result under the new test is then reported next to its result under the old one, and a signal that only passes because of a rule decided after seeing it is a lead until new data confirms it.
+- Quote a 95% range next to every fraction from fewer than about 200 trials (Wilson interval; for a zero count, "under 3/N"). Don't call a change an improvement on a difference smaller than that range.
+- Quote a false-positive probability as the mean and range of repeated runs, with the line "assumes the dip is real and a typical target".
+- When a gate is replaced because it was too strict, mark the rows that failed only that gate with `vd.supersede()` and queue those signals for vetting again.
 - Open every report and reply with the result, in the first sentence: it may be read aloud.
 - Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
 

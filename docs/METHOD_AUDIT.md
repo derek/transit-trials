@@ -18,6 +18,26 @@ The five things that matter most:
 
 None of these overturns a current result. Several mean that a future survivor would deserve less trust than the process currently implies, and finding 3 should be settled before the TIC 38699429 paper is submitted.
 
+## Status of the fixes (updated 27 Nov 2026, afternoon)
+
+Derek asked for all of these to be fixed. This table is kept current as the fixes land.
+
+| # | Finding | Status |
+| --- | --- | --- |
+| 1 | One-sided scorecard | In progress: false-positive line, pooled null and locked half (testing-flow PR, needs the long validation run) |
+| 2 | Tests fixed after an unwelcome result | Rule added to AGENTS.md; existing cases listed in [MOTIVATED_BY.md](MOTIVATED_BY.md). Before/after scoring on false positives waits for finding 1 |
+| 3 | Unstable false-positive probability | Fixed for TIC 38699429.01: 20-run result (1.4%, range 1.1-1.7%) on the case page and README, "under 1%" removed, history kept. The toolkit now averages 20 runs and no longer drops the background-star scenarios (`deep_tests_v5`, PR #114, merged 27 Nov) |
+| 4 | Cutoff from one extreme value; copies in the null | Symmetric rule added to AGENTS.md. Starspot-echo gate merged (`periodic_gates_v6`). Test for the symmetric rule, pooled cutoff and extra nulls: in progress |
+| 5 | Upside-down null covers symmetric noise only | Wording fixed on the TIC 193980106 page (28% margin stated). A dips-stay-dips null for single events: to do |
+| 6 | No count of tries; no held-out gate | To do (toolkit change) |
+| 7 | Over-strict rejections never revisited | Rule added to AGENTS.md; re-vetting of the affected signals in progress |
+| 8 | Fakes too tidy | To do (testing-flow PR) |
+| 9 | No error ranges | Rule added to AGENTS.md; scorecard table to show ranges (with finding 1) |
+| 10 | Re-tests are chosen, not sampled | The two run-1 leads were re-run through the current search and cheap gates (27 Nov): both signals are found again and pass. TIC 167088080, 0.97995 d: all-data score 27.0 (cutoff 14.86), per-season 14.7 (cutoff 12.0). TIC 289623211, 2.30312 d: all-data score 38.4, per-season 10.2 (below 12.0). They have not had the deep tests yet (pixels, density, shape, TRICERATOPS), so they stay leads. The re-run also showed that the copy rule labels the same signal seen by both scores as a copy of itself; fixing that is part of finding 4 |
+| 11 | Star timing false-alarm rate | To do |
+| 12 | Holdout spent | Noted here; next holdout is TOIs settled after 26 Nov 2026. `giant_gates_v1` (27 Nov) was registered before scoring, which is the right pattern |
+| 13 | Record-keeping | To do (with finding 1) |
+
 ## Ranked findings
 
 | # | Trap | Matters | Affects |
