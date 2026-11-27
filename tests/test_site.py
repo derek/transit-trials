@@ -547,7 +547,7 @@ def test_picture_follows_the_verdict(built):
         if r['scene'] == 'planet':
             assert 'if it is a planet' in r['caption'] and 'imagined' in r['caption'], c['id']
             assert ('if it is there' in r['svg']) == (c['verdict'] != 'survives'), c['id']    # a lead says so in the picture
-            assert 'Distance from its star, to scale' in r['svg'] and 'star-widths' in r['caption'], c['id']
+            assert 'Orbits, to the same scale' in r['svg'] and 'Mercury' in r['svg'] and 'star-widths' in r['caption'], c['id']
             assert ('still a lead' in r['caption']) == (c['verdict'] == 'lead'), c['id']
 
 
