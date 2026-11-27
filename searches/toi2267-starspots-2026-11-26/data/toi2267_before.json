@@ -1,0 +1,36 @@
+{
+ "sd": 0.0018517508660702456,
+ "win": 0.5,
+ "rotation": {
+  "P": 0.6899993264765389,
+  "chunks": 31,
+  "skipped_narrow_dips": 0
+ },
+ "tois": {
+  "2267.01": {
+   "found": false
+  },
+  "2267.02": {
+   "found": true,
+   "mode": "coherent",
+   "sde": 9.8,
+   "rank_in_mode": 6,
+   "P": 2.03446,
+   "snr": 9.0,
+   "depth_ppm": 1087,
+   "quality_gates": [
+    "G0_stat"
+   ]
+  },
+  "2267.03": {
+   "found": true,
+   "mode": "coherent",
+   "sde": 22.1,
+   "rank_in_mode": 1,
+   "P": 2.28909,
+   "snr": 10.0,
+   "depth_ppm": 1101,
+   "quality_gates": "pass"
+  }
+ }
+}
