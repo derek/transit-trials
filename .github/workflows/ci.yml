@@ -49,13 +49,15 @@ jobs:
       - name: Decide which tests this change needs
         # A pull request that only touches the website (site/ and its own test file) runs the website
         # tests. Anything else, and every push to main, runs the full suite. See tools/ci_scope.py.
+        # On a pull request the checkout is GitHub's trial merge of the branch into main as it is now, so
+        # HEAD^1 is main and "HEAD^1 HEAD" is exactly what this pull request changes. The base commit
+        # recorded when the pull request opened goes stale as other pull requests merge, and comparing
+        # against it counted their files too, sending website-only changes to the full suite.
         id: scope
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           scope=full
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            scope=$(git diff --name-only "$BASE_SHA"...HEAD | python3 tools/ci_scope.py)
+          if [ "${{ github.event_name }}" = "pull_request" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+            scope=$(git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py)
           fi
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
           echo "Test scope: $scope"
