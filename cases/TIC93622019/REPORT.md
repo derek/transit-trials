@@ -1,6 +1,6 @@
 # TIC 93622019.01 (Gaia DR3 5345417757181174144)
 
-**Status:** Lead from Gaia's own candidate list. Not a TESS candidate, not confirmed, not submitted anywhere.
+**Status:** Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed, not submitted anywhere.
 
 **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
 of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
@@ -11,8 +11,9 @@ Gaia's sparse sampling picked a wrong alias (2.83 is 4/3 of 2.12). It is not a N
 list, and we found no paper that names it.
 
 If the dip is on this star, the body crossing it is about 13-16 Earth radii (1.2-1.4 times Jupiter). That is too
-big for our cheap gates, which reject anything over 8 Earth radii because they are built for small planets. So it is a
-**lead**, not a candidate. Everything else came back clean: no second eclipse, equal odd and even dips, a dip shape
+big for our small-planet gates, which reject anything over 8 Earth radii. Judged with the giant-planet gate set
+(`giant_gates_v1`, 8-22.4 Earth radii, 27 Nov) it passes every cheap check, so it now **survives** as a candidate.
+Everything else came back clean too: no second eclipse, equal odd and even dips, a dip shape
 that matches the star's density and rules out a large eclipsing body, the dip on the right star in the pixels, no
 Gaia sign of a companion, and LEO-Vetter raises no flag. Something this big could be a hot Jupiter, a brown dwarf or
 a small star; only radial-velocity measurements can tell them apart.
@@ -51,7 +52,9 @@ a small star; only radial-velocity measurements can tell them apart.
 
 ## Caveats
 
-- Too big for our small-planet gates (8 Earth radii limit). A giant planet, a brown dwarf and a small star all look like this in a light curve.
+- The TRICERATOPS scores (FPP 0.022-0.062) are above the 0.015 line for statistical validation, and were computed before the 27 Nov fix to its background-star scenarios; they are due a re-run.
+- Surviving our tests does not make it a planet. A giant planet, a brown dwarf and a small star are the same size; only radial-velocity measurements can tell them apart.
+- Too big for our small-planet gates (8 Earth radii limit); judged with `giant_gates_v1` instead.
 - Our star size (1.22 solar radii, 6,500 K) and Gaia's (1.41, 6,075 K) disagree by 14%, so the companion's size is uncertain by about as much.
 - QLP light curves only (no SPOC light curve). The TIC lists 19% extra light from neighbours; if QLP does not remove it, the dip and the size are somewhat larger.
 
