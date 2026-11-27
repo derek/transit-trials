@@ -1,0 +1,117 @@
+{
+ "answer_key": {
+  "source": "data/answer_key.jsonl",
+  "planets": 60,
+  "fps": 60,
+  "skipped_no_light_curve": 19,
+  "giant_v1_planets_kept": 24,
+  "giant_v1_fps_caught": 49,
+  "giant_v1_planets_unmeasured": 0,
+  "giant_v1_fps_unmeasured": 0,
+  "v6_planets_kept": 2,
+  "v6_fps_caught": 56,
+  "planet_first_fail": {
+   "G1_oot": 20,
+   "G3_size": 2,
+   "G1_seasons": 1,
+   "G1_oe": 2,
+   "G1_sec": 8,
+   "G1_rot": 2,
+   "G1_single": 1
+  },
+  "fp_first_fail": {
+   "G1_oot": 15,
+   "G1_seasons": 10,
+   "G1_oe": 6,
+   "G1_sec": 9,
+   "G3_size": 5,
+   "G4_dur": 1,
+   "G1_single": 1,
+   "G1b_consistency": 1,
+   "G1_rot": 1
+  },
+  "fps_passing": [
+   {
+    "toi": "5246.01",
+    "tic": 295807723,
+    "comment": "found in faint-star QLP search"
+   },
+   {
+    "toi": "3644.01",
+    "tic": 445496795,
+    "comment": "found in faint-star QLP search"
+   },
+   {
+    "toi": "4858.01",
+    "tic": 262499797,
+    "comment": "found in faint-star QLP search; v-shaped; Rp likely too large for M dwarf host"
+   },
+   {
+    "toi": "1808.01",
+    "tic": 307734817,
+    "comment": "centroid offset; TIC 307734818 is the true source; retired as TFOP FP/NEB"
+   },
+   {
+    "toi": "1521.01",
+    "tic": 366074069,
+    "comment": "Match to equally bright TIC 366074071 which has been determined as the correct source by TFOP; retired as TFOP NPC"
+   },
+   {
+    "toi": "592.01",
+    "tic": 196286587,
+    "comment": "possible BD; centroid offset to the NW"
+   },
+   {
+    "toi": "367.01",
+    "tic": 9033144,
+    "comment": "TFOP FP; retired as eccentric EB"
+   },
+   {
+    "toi": "5467.01",
+    "tic": 83275782,
+    "comment": "found in faint-star QLP search"
+   },
+   {
+    "toi": "5226.01",
+    "tic": 195093356,
+    "comment": "found in faint-star QLP search; retired as TFOP FP/SEB1"
+   },
+   {
+    "toi": "3358.01",
+    "tic": 146244533,
+    "comment": "possible centroid shift to E"
+   },
+   {
+    "toi": "6343.01",
+    "tic": 256349966,
+    "comment": "found in faint-star QLP search"
+   }
+  ]
+ },
+ "gaia_regate": {
+  "source": "data/gaia_regate.json",
+  "real_signals": 58,
+  "real_passed": [
+   {
+    "tic": 93622019,
+    "P": 2.12391,
+    "sde": 190.3,
+    "verdict": "PASS",
+    "fails": [],
+    "unmeasured": [],
+    "rp_re": 15.435311663140391
+   },
+   {
+    "tic": 445886244,
+    "P": 1.47422,
+    "sde": 56.0,
+    "verdict": "PASS",
+    "fails": [],
+    "unmeasured": [],
+    "rp_re": 11.00075309535521
+   }
+  ],
+  "null_signals": 39,
+  "null_passed": 0
+ }
+}

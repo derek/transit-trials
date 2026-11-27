@@ -1,0 +1,1447 @@
+{
+ "summary": {
+  "real": {
+   "signals": 58,
+   "passed": [
+    {
+     "tic": 93622019,
+     "P": 2.12391,
+     "sde": 190.3,
+     "verdict": "PASS",
+     "fails": [],
+     "unmeasured": [],
+     "rp_re": 15.435311663140391
+    },
+    {
+     "tic": 445886244,
+     "P": 1.47422,
+     "sde": 56.0,
+     "verdict": "PASS",
+     "fails": [],
+     "unmeasured": [],
+     "rp_re": 11.00075309535521
+    }
+   ]
+  },
+  "inverted": {
+   "signals": 39,
+   "passed": []
+  }
+ },
+ "real": [
+  {
+   "tic": 348869022,
+   "P": 1.23295,
+   "sde": 225.9,
+   "verdict": "G1 OOT chi2<3",
+   "fails": [
+    "G1_oot",
+    "G1_seasons"
+   ],
+   "unmeasured": [],
+   "rp_re": 20.362150314425463
+  },
+  {
+   "tic": 279773873,
+   "P": 1.69314,
+   "sde": 134.2,
+   "verdict": "G1 secondary<3sig",
+   "fails": [
+    "G1_sec",
+    "G1_oot",
+    "G1_rot",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 23.294161223518117
+  },
+  {
+   "tic": 400170926,
+   "P": 5.89579,
+   "sde": 44.3,
+   "verdict": "G0b not SPOC TCE",
+   "fails": [
+    "G0b_tce",
+    "G1_sec",
+    "G1_oot",
+    "G1_rot"
+   ],
+   "unmeasured": [],
+   "rp_re": 11.134192424945292
+  },
+  {
+   "tic": 38814673,
+   "P": 56.07693,
+   "sde": 14.2,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 4.6677782135829435
+  },
+  {
+   "tic": 400170926,
+   "P": 13.00028,
+   "sde": 14.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot",
+    "G1_single",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 7.998168600000064
+  },
+  {
+   "tic": 38814673,
+   "P": 4.52924,
+   "sde": 10.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 2.42665853845884
+  },
+  {
+   "tic": 207399049,
+   "P": 35.15731,
+   "sde": 10.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 5.6576869054177505
+  },
+  {
+   "tic": 207399049,
+   "P": 21.60403,
+   "sde": 10.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 3.2929686820071935
+  },
+  {
+   "tic": 38814673,
+   "P": 0.84564,
+   "sde": 9.9,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1b_consistency",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.4445249732098486
+  },
+  {
+   "tic": 38814673,
+   "P": 0.79784,
+   "sde": 9.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.488343186633495
+  },
+  {
+   "tic": 38814673,
+   "P": 0.98477,
+   "sde": 9.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.9746101194887087
+  },
+  {
+   "tic": 207399049,
+   "P": 1.47329,
+   "sde": 9.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.9359693913082534
+  },
+  {
+   "tic": 150431271,
+   "P": 0.84115,
+   "sde": 9.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.512606248471141
+  },
+  {
+   "tic": 248569057,
+   "P": 15.89604,
+   "sde": 9.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oe",
+    "G1_sec",
+    "G1_oot",
+    "G1_single",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 5.616568576521364
+  },
+  {
+   "tic": 207399049,
+   "P": 3.06302,
+   "sde": 9.2,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 2.037261967391892
+  },
+  {
+   "tic": 207399049,
+   "P": 1.30398,
+   "sde": 8.9,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 2.021926376630964
+  },
+  {
+   "tic": 207399049,
+   "P": 1.12624,
+   "sde": 8.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.9919267497254096
+  },
+  {
+   "tic": 150431271,
+   "P": 14.17181,
+   "sde": 8.4,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [
+    "G1b_consistency"
+   ],
+   "rp_re": 1.234603636092915
+  },
+  {
+   "tic": 93622019,
+   "P": 2.12391,
+   "sde": 190.3,
+   "verdict": "PASS",
+   "fails": [],
+   "unmeasured": [],
+   "rp_re": 15.435311663140391
+  },
+  {
+   "tic": 179080553,
+   "P": 3.64841,
+   "sde": 101.0,
+   "verdict": "G1 secondary<3sig",
+   "fails": [
+    "G1_sec",
+    "G1_oot",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 36.608891987935976
+  },
+  {
+   "tic": 4638108,
+   "P": 2.20826,
+   "sde": 76.9,
+   "verdict": "G1 OOT chi2<3",
+   "fails": [
+    "G1_oot"
+   ],
+   "unmeasured": [],
+   "rp_re": 19.383637611820586
+  },
+  {
+   "tic": 470888143,
+   "P": 1.84517,
+   "sde": 66.3,
+   "verdict": "G1 secondary<3sig",
+   "fails": [
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 27.448457137142228
+  },
+  {
+   "tic": 179080553,
+   "P": 3.65148,
+   "sde": 45.3,
+   "verdict": "G1 secondary<3sig",
+   "fails": [
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 32.01984009711404
+  },
+  {
+   "tic": 179080553,
+   "P": 3.64479,
+   "sde": 45.1,
+   "verdict": "G1 secondary<3sig",
+   "fails": [
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 32.153375700757955
+  },
+  {
+   "tic": 5045757,
+   "P": 2.41731,
+   "sde": 42.8,
+   "verdict": "G1 OOT chi2<3",
+   "fails": [
+    "G1_oot",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 26.528015971207225
+  },
+  {
+   "tic": 87433458,
+   "P": 1.61547,
+   "sde": 30.2,
+   "verdict": "G1 secondary<3sig",
+   "fails": [
+    "G1_sec",
+    "G1_oot"
+   ],
+   "unmeasured": [],
+   "rp_re": 16.803467677723727
+  },
+  {
+   "tic": 470993218,
+   "P": 7.06038,
+   "sde": 27.2,
+   "verdict": "G1 secondary<3sig",
+   "fails": [
+    "G1_sec",
+    "G1_oot",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 29.32817301432431
+  },
+  {
+   "tic": 470993218,
+   "P": 1.75655,
+   "sde": 24.3,
+   "verdict": "G1b median/mean transit depth>0.5",
+   "fails": [
+    "G1b_consistency"
+   ],
+   "unmeasured": [],
+   "rp_re": 15.418346661806808
+  },
+  {
+   "tic": 15442434,
+   "P": 6.63709,
+   "sde": 21.1,
+   "verdict": "G1 odd-even<3sig (scatter errors)",
+   "fails": [
+    "G1_oe",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 22.733153399993988
+  },
+  {
+   "tic": 15442434,
+   "P": 2.21919,
+   "sde": 16.0,
+   "verdict": "G1 no single event>max(30%,1.5/N)",
+   "fails": [
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "unmeasured": [],
+   "rp_re": 12.422733340336812
+  },
+  {
+   "tic": 249073816,
+   "P": 0.52713,
+   "sde": 15.6,
+   "verdict": "G1 odd-even<3sig (scatter errors)",
+   "fails": [
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 11.054817234061515
+  },
+  {
+   "tic": 87433458,
+   "P": 0.8824,
+   "sde": 14.4,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot"
+   ],
+   "unmeasured": [],
+   "rp_re": 10.565439366030375
+  },
+  {
+   "tic": 15442434,
+   "P": 6.62606,
+   "sde": 13.6,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single"
+   ],
+   "unmeasured": [],
+   "rp_re": 17.553117066253776
+  },
+  {
+   "tic": 15442434,
+   "P": 6.62168,
+   "sde": 13.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1b_consistency",
+    "G1_seasons"
+   ],
+   "unmeasured": [],
+   "rp_re": 17.206410792069715
+  },
+  {
+   "tic": 249073816,
+   "P": 0.95804,
+   "sde": 12.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 14.917775340779176
+  },
+  {
+   "tic": 15442434,
+   "P": 0.60385,
+   "sde": 11.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1b_consistency",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 7.9150425855779165
+  },
+  {
+   "tic": 249073816,
+   "P": 7.16994,
+   "sde": 10.8,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 19.57810945613292
+  },
+  {
+   "tic": 249073816,
+   "P": 0.5272,
+   "sde": 10.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 11.098392107735467
+  },
+  {
+   "tic": 249073816,
+   "P": 0.58962,
+   "sde": 10.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 6.472420574378274
+  },
+  {
+   "tic": 249073816,
+   "P": 1.26995,
+   "sde": 9.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons"
+   ],
+   "unmeasured": [],
+   "rp_re": 10.359609528955401
+  },
+  {
+   "tic": 249073816,
+   "P": 0.57118,
+   "sde": 9.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 11.892339008157242
+  },
+  {
+   "tic": 305165733,
+   "P": 12.90543,
+   "sde": 9.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 7.2268120820558215
+  },
+  {
+   "tic": 249073816,
+   "P": 1.27084,
+   "sde": 9.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_single",
+    "G1_seasons"
+   ],
+   "unmeasured": [],
+   "rp_re": 14.459518586886706
+  },
+  {
+   "tic": 249073816,
+   "P": 0.95841,
+   "sde": 9.1,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 16.068247857149924
+  },
+  {
+   "tic": 305165733,
+   "P": 12.43387,
+   "sde": 9.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1b_consistency",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 5.560563958567525
+  },
+  {
+   "tic": 151360834,
+   "P": 17.60765,
+   "sde": 9.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 7.285412777393653
+  },
+  {
+   "tic": 305165733,
+   "P": 0.8226,
+   "sde": 9.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G3_size",
+    "G4_dur"
+   ],
+   "unmeasured": [],
+   "rp_re": 2.834452654958941
+  },
+  {
+   "tic": 151360834,
+   "P": 0.51498,
+   "sde": 8.4,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 3.442634519066068
+  },
+  {
+   "tic": 116851260,
+   "P": 2.28077,
+   "sde": 8.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 22.82611038148224
+  },
+  {
+   "tic": 151360834,
+   "P": 1.25664,
+   "sde": 8.2,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 3.7323892856641314
+  },
+  {
+   "tic": 249073816,
+   "P": 0.95839,
+   "sde": 8.1,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 16.091988609912182
+  },
+  {
+   "tic": 435052739,
+   "P": 1.81583,
+   "sde": 57.9,
+   "verdict": "G1 OOT chi2<3",
+   "fails": [
+    "G1_oot",
+    "G1_rot",
+    "G1_seasons"
+   ],
+   "unmeasured": [],
+   "rp_re": 17.657671895009457
+  },
+  {
+   "tic": 445886244,
+   "P": 1.47422,
+   "sde": 56.0,
+   "verdict": "PASS",
+   "fails": [],
+   "unmeasured": [],
+   "rp_re": 11.00075309535521
+  },
+  {
+   "tic": 252932222,
+   "P": 22.40026,
+   "sde": 16.6,
+   "verdict": "G1 odd-even<3sig (scatter errors)",
+   "fails": [
+    "G1_oe",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1b_consistency"
+   ],
+   "rp_re": 16.79818337835932
+  },
+  {
+   "tic": 252932222,
+   "P": 25.4416,
+   "sde": 15.3,
+   "verdict": "G1 odd-even<3sig (scatter errors)",
+   "fails": [
+    "G1_sec",
+    "G1_oot",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency",
+    "G1_seasons"
+   ],
+   "rp_re": 17.158283420050942
+  },
+  {
+   "tic": 252932222,
+   "P": 17.10022,
+   "sde": 14.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 19.477800868492753
+  },
+  {
+   "tic": 2001475735,
+   "P": 14.00052,
+   "sde": 9.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single"
+   ],
+   "unmeasured": [
+    "G3_size",
+    "G4_dur"
+   ],
+   "rp_re": NaN
+  },
+  {
+   "tic": 2001475735,
+   "P": 1.37631,
+   "sde": 8.8,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr"
+   ],
+   "unmeasured": [
+    "G3_size",
+    "G4_dur"
+   ],
+   "rp_re": NaN
+  }
+ ],
+ "inverted": [
+  {
+   "tic": 307793295,
+   "P": 15.79695,
+   "sde": 12.8,
+   "verdict": "G1 SNR>7",
+   "fails": [
+    "G1_snr",
+    "G1_seasons",
+    "G2_ntr",
+    "G3_size"
+   ],
+   "unmeasured": [
+    "G1b_consistency"
+   ],
+   "rp_re": 3.8204081170716915
+  },
+  {
+   "tic": 348869022,
+   "P": 14.08765,
+   "sde": 12.4,
+   "verdict": "G1 odd-even<3sig (scatter errors)",
+   "fails": [
+    "G1_seasons",
+    "G2_ntr"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 17.93312707768887
+  },
+  {
+   "tic": 38814673,
+   "P": 1.00589,
+   "sde": 11.8,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons",
+    "G3_size",
+    "G4_dur"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.1271849816564088
+  },
+  {
+   "tic": 248569057,
+   "P": 0.50945,
+   "sde": 11.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 3.9864824619816384
+  },
+  {
+   "tic": 207399049,
+   "P": 97.70097,
+   "sde": 10.9,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_seasons",
+    "G2_ntr"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 13.887558512505652
+  },
+  {
+   "tic": 150431271,
+   "P": 1.26424,
+   "sde": 10.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.6483153352605284
+  },
+  {
+   "tic": 38814673,
+   "P": 7.54759,
+   "sde": 10.6,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1b_consistency",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 2.7781869985814205
+  },
+  {
+   "tic": 38814673,
+   "P": 3.24513,
+   "sde": 10.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.39653228718285
+  },
+  {
+   "tic": 207399049,
+   "P": 25.70958,
+   "sde": 10.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1b_consistency",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 5.757700757236882
+  },
+  {
+   "tic": 150431271,
+   "P": 2.08965,
+   "sde": 10.1,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.9309419211840397
+  },
+  {
+   "tic": 207399049,
+   "P": 3.36332,
+   "sde": 9.8,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 2.624590751706196
+  },
+  {
+   "tic": 150431271,
+   "P": 1.08822,
+   "sde": 9.8,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.638106067633876
+  },
+  {
+   "tic": 38814673,
+   "P": 1.56205,
+   "sde": 9.6,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.5250504975148607
+  },
+  {
+   "tic": 400170926,
+   "P": 13.1239,
+   "sde": 8.9,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oe",
+    "G1_sec",
+    "G1_oot",
+    "G2_ntr",
+    "G3_size"
+   ],
+   "unmeasured": [
+    "G1b_consistency"
+   ],
+   "rp_re": 4.771307704790383
+  },
+  {
+   "tic": 38814673,
+   "P": 74.85831,
+   "sde": 8.9,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 5.59895821587346
+  },
+  {
+   "tic": 207399049,
+   "P": 9.90791,
+   "sde": 8.4,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1b_consistency",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 3.9416483200086088
+  },
+  {
+   "tic": 248569057,
+   "P": 1.17651,
+   "sde": 8.3,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 4.047442834408309
+  },
+  {
+   "tic": 150431271,
+   "P": 0.6937,
+   "sde": 8.2,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 1.389892892004751
+  },
+  {
+   "tic": 150431271,
+   "P": 3.82718,
+   "sde": 8.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G2_ntr",
+    "G3_size",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 3.2695210444088096
+  },
+  {
+   "tic": 150431271,
+   "P": 9.02733,
+   "sde": 8.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 2.9536571261334292
+  },
+  {
+   "tic": 207399049,
+   "P": 64.28891,
+   "sde": 8.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1b_consistency",
+    "G1_seasons"
+   ],
+   "unmeasured": [],
+   "rp_re": 8.000311623437115
+  },
+  {
+   "tic": 87433458,
+   "P": 0.70679,
+   "sde": 14.6,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot"
+   ],
+   "unmeasured": [],
+   "rp_re": 8.972997667764881
+  },
+  {
+   "tic": 87433458,
+   "P": 1.61548,
+   "sde": 12.6,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot"
+   ],
+   "unmeasured": [],
+   "rp_re": 10.253914541988426
+  },
+  {
+   "tic": 249073816,
+   "P": 0.52707,
+   "sde": 10.1,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 11.234270095383371
+  },
+  {
+   "tic": 249073816,
+   "P": 0.95831,
+   "sde": 9.8,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_sec",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 15.189321804487223
+  },
+  {
+   "tic": 470993218,
+   "P": 21.63317,
+   "sde": 9.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [
+    "G1_oe"
+   ],
+   "rp_re": 6.758175070224912
+  },
+  {
+   "tic": 305165733,
+   "P": 3.54735,
+   "sde": 9.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_single",
+    "G2_ntr",
+    "G3_size",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 4.918973703769983
+  },
+  {
+   "tic": 249073816,
+   "P": 1.27002,
+   "sde": 9.6,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons"
+   ],
+   "unmeasured": [],
+   "rp_re": 11.048782660242967
+  },
+  {
+   "tic": 179080553,
+   "P": 11.17407,
+   "sde": 9.5,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oe",
+    "G1_single"
+   ],
+   "unmeasured": [],
+   "rp_re": 18.97191514046008
+  },
+  {
+   "tic": 305165733,
+   "P": 2.18511,
+   "sde": 8.9,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_single",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 3.74048620671268
+  },
+  {
+   "tic": 179080553,
+   "P": 0.79273,
+   "sde": 8.9,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr"
+   ],
+   "unmeasured": [],
+   "rp_re": 9.926907674800182
+  },
+  {
+   "tic": 15442434,
+   "P": 0.62095,
+   "sde": 8.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_snr",
+    "G1_sec",
+    "G1_oot",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 6.641265927252659
+  },
+  {
+   "tic": 249073816,
+   "P": 3.42721,
+   "sde": 8.4,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1_single",
+    "G1b_consistency"
+   ],
+   "rp_re": 17.21534999989099
+  },
+  {
+   "tic": 305165733,
+   "P": 10.19709,
+   "sde": 8.0,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 4.05393707997948
+  },
+  {
+   "tic": 445886244,
+   "P": 44.15924,
+   "sde": 25.3,
+   "verdict": "G1 odd-even<3sig (scatter errors)",
+   "fails": [
+    "G1_oe",
+    "G1_oot",
+    "G1_single",
+    "G1_seasons",
+    "G3_size"
+   ],
+   "unmeasured": [],
+   "rp_re": 6.7195893127549144
+  },
+  {
+   "tic": 252932222,
+   "P": 17.94631,
+   "sde": 15.7,
+   "verdict": "G1 OOT chi2<3",
+   "fails": [
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1b_consistency"
+   ],
+   "rp_re": 14.946726022103745
+  },
+  {
+   "tic": 252932222,
+   "P": 22.37029,
+   "sde": 15.4,
+   "verdict": "G1 odd-even<3sig (scatter errors)",
+   "fails": [
+    "G1_oe",
+    "G1_oot",
+    "G1_single",
+    "G1_seasons",
+    "G2_ntr",
+    "G4_dur"
+   ],
+   "unmeasured": [
+    "G1b_consistency"
+   ],
+   "rp_re": 14.160657159616195
+  },
+  {
+   "tic": 252932222,
+   "P": 22.35036,
+   "sde": 12.6,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_seasons",
+    "G2_ntr"
+   ],
+   "unmeasured": [
+    "G1_oe",
+    "G1b_consistency"
+   ],
+   "rp_re": 21.24444662176937
+  },
+  {
+   "tic": 2001475735,
+   "P": 8.53828,
+   "sde": 8.7,
+   "verdict": "G0 search statistic above null",
+   "fails": [
+    "G0_stat",
+    "G1_oot",
+    "G1_single",
+    "G1_seasons"
+   ],
+   "unmeasured": [
+    "G3_size",
+    "G4_dur"
+   ],
+   "rp_re": NaN
+  }
+ ]
+}
