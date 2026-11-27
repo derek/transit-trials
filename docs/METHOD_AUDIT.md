@@ -26,10 +26,10 @@ Derek asked for all of these to be fixed. This table is kept current as the fixe
 | --- | --- | --- |
 | 1 | One-sided scorecard | In progress: false-positive line, pooled null and locked half (testing-flow PR, needs the long validation run) |
 | 2 | Tests fixed after an unwelcome result | Rule added to AGENTS.md; existing cases listed in [MOTIVATED_BY.md](MOTIVATED_BY.md). Before/after scoring on false positives waits for finding 1 |
-| 3 | Unstable false-positive probability | Fixed for TIC 38699429.01: 20-run result (1.4%, range 1.1-1.7%) on the case page and README, "under 1%" removed, history kept. Toolkit 20-run default and a bug that dropped background-star scenarios: PR #114 (another thread) |
+| 3 | Unstable false-positive probability | Fixed for TIC 38699429.01: 20-run result (1.4%, range 1.1-1.7%) on the case page and README, "under 1%" removed, history kept. The toolkit now averages 20 runs and no longer drops the background-star scenarios (`deep_tests_v5`, PR #114, merged 27 Nov) |
 | 4 | Cutoff from one extreme value; copies in the null | Symmetric rule added to AGENTS.md. Starspot-echo gate merged (`periodic_gates_v6`). Test for the symmetric rule, pooled cutoff and extra nulls: in progress |
 | 5 | Upside-down null covers symmetric noise only | Wording fixed on the TIC 193980106 page (28% margin stated). A dips-stay-dips null for single events: to do |
-| 6 | No count of tries; no held-out gate | To do (toolkit change, after PR #114) |
+| 6 | No count of tries; no held-out gate | To do (toolkit change) |
 | 7 | Over-strict rejections never revisited | Rule added to AGENTS.md; re-vetting of the affected signals in progress |
 | 8 | Fakes too tidy | To do (testing-flow PR) |
 | 9 | No error ranges | Rule added to AGENTS.md; scorecard table to show ranges (with finding 1) |
