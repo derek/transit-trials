@@ -38,7 +38,7 @@ Each step is one small PR. Steps that change how a signal is judged are testing-
 | --- | --- | --- | --- | --- |
 | 1 | **Gaia DR3 flags for survivors**: RUWE, double-image signs, Gaia orbits (NSS) and accelerations, the target or a neighbour in Gaia's eclipsing-binary list, RV scatter, variability class | a hidden second star; a neighbour that eclipses | no new query for most stars (the row is cached); one small cached query each for orbits, classes and the eclipsing-binary cone | done (PR #57); info only (`calibration/gaia_flags_v1.yaml`) |
 | 2 | **Confirmed planets** (NASA Exoplanet Archive `pscomppars`, daily) in the known-object check | planets from Kepler, K2 or radial-velocity surveys that never became TOIs | one list a day | done: on main with the T16 Planet Hunt list (PR #59, `known.EXTRA_LISTS`): 6,162 planets, 3,144 of their stars are not TOI hosts |
-| 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | Gaia part in this PR (`calibration/star_params_v1.yaml`, info only); LAMOST next |
+| 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | Gaia part done (PR #64, `star_params_v1`); LAMOST part in this PR (`lamost_v1`), info only |
 | 4 | **Promote the validated Gaia tests** (eclipsing neighbour, RV scatter, orbit at the transit period) from info to kill tests | as step 1, but they can now rule a candidate out | none | queued; needs `deep_tests_v3` and the answer key |
 | 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one table download; one batched DR2 query | queued |
 | 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | queued; small gain, Gaia already covers most of this |
@@ -58,7 +58,7 @@ Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel
 
 New cache calls: `lccache.gaia_table(ids, table)` (batched, cached per star) and `lccache.gaia_eb_cone(ra, dec)`. Measured cost: a few seconds per survivor on a cold cache, nothing when cached.
 
-## Step 3 (Gaia part) in detail
+## Step 3 (Gaia part) in detail (PR #64)
 
 `tools/transit/star_params.py`, called from the deep stage right after the star is measured. One batched, cached look-up of Gaia DR3 `astrophysical_parameters` per survivor. Two information-only checks:
 
@@ -66,3 +66,13 @@ New cache calls: `lccache.gaia_table(ids, table)` (batched, cached per star) and
 - `stellar.gaia_teff`: TIC temperature vs Gaia's (from its spectrometer when that measurement's quality flags are clean, else from its prisms). Flagged when they are more than 400 K apart.
 
 Example: TOI-7555.01 (TIC 307036187, already ruled out as off-target) is flagged. Gaia's radius is 18% larger than ours, which fits its high RUWE: two stars blended together look like one bigger star.
+
+## Step 3 (LAMOST part) in detail
+
+`tools/transit/lamost.py`, called from the deep stage next to the Gaia second opinion. One cached cone look-up per survivor (`lccache.lamost_cone`, LAMOST DR5 AFGK parameters, VizieR V/164/stellar5, read through the Harvard VizieR mirror because the CDS server often resets connections). Three information-only checks:
+
+- `stellar.lamost_teff`: TIC temperature vs the best LAMOST spectrum. Flagged when more than 400 K (or 3 sigma) apart.
+- `stellar.lamost_logg`: surface gravity from our star's mass and radius vs LAMOST's. Low gravity means a bigger star than we think, which would make the "planet" bigger too. Flagged when more than 0.3 dex and 3 sigma apart.
+- `stellar.lamost_rv`: with two or more spectra, how much the star's speed changed between nights. Flagged above 20 km/s (or 3 sigma): a sign of a companion star.
+
+Limits: LAMOST sees only the northern sky (dec above about -10), so stars in the southern continuous viewing zone, where most of our searches so far ran, are always *not measured*. It also skips M dwarfs (they are in a separate LAMOST table without temperatures). Example: Kepler-10 (TIC 377780790) agrees on all three: 40 K, 0.16 dex, and two spectra 0.9 km/s apart.

@@ -168,14 +168,18 @@ def _gaia_flags(st, P, depth):
 
 
 def _star_params(st, sm):
-    """Gaia DR3's own star radius and temperature as a second opinion (transit.star_params). Outcome always 'info'."""
-    from . import star_params
+    """Second opinions on the star: Gaia DR3's own radius and temperature (transit.star_params) and LAMOST
+    spectra (transit.lamost). Outcome always 'info'."""
+    from . import star_params, lamost
     from .outcome import Check, INFO
-    try:
-        return star_params.run(st, sm)
-    except Exception as e:                       # never let an information-only step break the deep stage
-        return [Check('stellar.gaia_radius', INFO, None, '', f'not measured: star-parameter step failed ({type(e).__name__}: {e})'[:300],
-                      extra=dict(flag=None))]
+    out = []
+    for mod, test in ((star_params, 'stellar.gaia_radius'), (lamost, 'stellar.lamost_teff')):
+        try:
+            out += mod.run(st, sm)
+        except Exception as e:                   # never let an information-only step break the deep stage
+            out.append(Check(test, INFO, None, '', f'not measured: {mod.__name__} step failed ({type(e).__name__}: {e})'[:300],
+                             extra=dict(flag=None)))
+    return out
 
 
 def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None):
@@ -220,7 +224,7 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
     checks.append(_vt.leo(tic, t, f, np.full(len(t), sd), P, t0, dur, sm, st))
     lap('leo')
     checks += _gaia_flags(st, P, depth)                # information only (gaia_flags_v1): no verdict change
-    checks += _star_params(st, sm)                     # information only (star_params_v1): no verdict change
+    checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
     lap('gaia_flags')
     if run_triceratops == 'survivors':
         verdict, why = overall(checks, cal_deep)
@@ -255,7 +259,7 @@ def deep_single(tic, m, ev, cal_deep, L=None, st=None):
                             f"{len(pd_.get('inside_limit', []))} catalogued stars within dmag {pd_['dmag_max']:.1f}; "
                             f"{len(notex)} not excluded by the pixels", extra=dict(not_excluded=notex[:10])))
     checks += _gaia_flags(st, None, depth)             # information only (gaia_flags_v1): no verdict change
-    checks += _star_params(st, sm)                     # information only (star_params_v1): no verdict change
+    checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
     return checks, dict(star=sm, pixels=pd_, seconds=dict(pixels=round(time.time() - t0_, 1)))
 
 
