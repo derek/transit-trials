@@ -892,6 +892,35 @@ def lamost_cone(tic=None, ra=None, dec=None, radius_arcsec=3):
     return _cone_cached("lamost_dr5_cone", tic, ra, dec, radius_arcsec, f)
 
 
+KERVELLA_COLS = "GaiaEDR3,snrPMaH2EG3b,BinH2EG3b,dVt,e_dVt,M23au,M25au,RUWE"
+
+
+def kervella_pma(source_ids):
+    """Hipparcos-Gaia proper-motion anomaly (Kervella et al. 2022, VizieR J/A+A/657/A7/tablea1) for Gaia DR3
+    source_ids (EDR3 ids are the same numbers). Only Hipparcos stars (roughly V < 11) are in it. A wobble of the
+    star's motion between 1991 and 2016 means an unseen companion on a years-long orbit. Batched 100 ids per
+    query, cached forever per star. Returns {source_id (str): row dict or None (not in the catalogue)}."""
+    single = np.ndim(source_ids) == 0
+    ids = [source_ids] if single else list(source_ids)
+
+    def chunk(c):
+        b = _http(LAMOST_URL, params={"-source": "J/A+A/657/A7/tablea1", "GaiaEDR3": "=" + ",".join(c),
+                                      "-out": KERVELLA_COLS, "-out.max": "10000"}, allow_404=False)
+        if b.lstrip()[:1] == b"<":
+            raise FetchError("VizieR returned HTML instead of TSV")
+        df = _vizier_tsv(b, KERVELLA_COLS.split(","))
+        out = {i: {"row": None} for i in c}
+        for r in df.to_dict("records"):
+            k = str(int(r["GaiaEDR3"]))
+            if k in out:
+                out[k] = {"row": {kk: (None if v != v else v) for kk, v in r.items()}}
+        return out
+    got = _json_cached_many(ids, "kervella2022_pma", chunk, chunk=100, bucket=_gaia_bucket,
+                            valid=lambda r: "row" in r)
+    got = {k: v["row"] for k, v in got.items()}
+    return next(iter(got.values())) if single else got
+
+
 # ----------------------------------------------------------------------------
 # whole-catalogue lists (TOI, CTOI, SPOC TCEs)
 # ----------------------------------------------------------------------------

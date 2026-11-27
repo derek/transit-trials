@@ -38,9 +38,9 @@ Each step is one small PR. Steps that change how a signal is judged are testing-
 | --- | --- | --- | --- | --- |
 | 1 | **Gaia DR3 flags for survivors**: RUWE, double-image signs, Gaia orbits (NSS) and accelerations, the target or a neighbour in Gaia's eclipsing-binary list, RV scatter, variability class | a hidden second star; a neighbour that eclipses | no new query for most stars (the row is cached); one small cached query each for orbits, classes and the eclipsing-binary cone | done (PR #57); info only (`calibration/gaia_flags_v1.yaml`) |
 | 2 | **Confirmed planets** (NASA Exoplanet Archive `pscomppars`, daily) in the known-object check | planets from Kepler, K2 or radial-velocity surveys that never became TOIs | one list a day | done: on main with the T16 Planet Hunt list (PR #59, `known.EXTRA_LISTS`): 6,162 planets, 3,144 of their stars are not TOI hosts |
-| 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | Gaia part done (PR #64, `star_params_v1`); LAMOST part in this PR (`lamost_v1`), info only |
+| 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | Gaia part done (PR #64, `star_params_v1`); LAMOST part done (PR #71, `lamost_v1`), info only |
 | 4 | **Promote the validated Gaia tests** (eclipsing neighbour, RV scatter, orbit at the transit period) from info to kill tests | as step 1, but they can now rule a candidate out | none | queued; needs `deep_tests_v3` and the answer key |
-| 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one table download; one batched DR2 query | queued |
+| 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one batched, cached look-up per survivor | Hipparcos part in this PR (`calibration/pma_v1.yaml`, info only); Gaia DR2-vs-DR3 part dropped (see below) |
 | 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | queued; small gain, Gaia already covers most of this |
 | 7 | **Kepler and K2 light curves** | an independent look at the same star, years earlier: a second set of dips, or a secondary eclipse | biggest: new light-curve reader, only a few % of TESS stars overlap | last |
 
@@ -67,7 +67,7 @@ New cache calls: `lccache.gaia_table(ids, table)` (batched, cached per star) and
 
 Example: TOI-7555.01 (TIC 307036187, already ruled out as off-target) is flagged. Gaia's radius is 18% larger than ours, which fits its high RUWE: two stars blended together look like one bigger star.
 
-## Step 3 (LAMOST part) in detail
+## Step 3 (LAMOST part) in detail (PR #71)
 
 `tools/transit/lamost.py`, called from the deep stage next to the Gaia second opinion. One cached cone look-up per survivor (`lccache.lamost_cone`, LAMOST DR5 AFGK parameters, VizieR V/164/stellar5, read through the Harvard VizieR mirror because the CDS server often resets connections). Three information-only checks:
 
@@ -76,3 +76,13 @@ Example: TOI-7555.01 (TIC 307036187, already ruled out as off-target) is flagged
 - `stellar.lamost_rv`: with two or more spectra, how much the star's speed changed between nights. Flagged above 20 km/s (or 3 sigma): a sign of a companion star.
 
 Limits: LAMOST sees only the northern sky (dec above about -10), so stars in the southern continuous viewing zone, where most of our searches so far ran, are always *not measured*. It also skips M dwarfs (they are in a separate LAMOST table without temperatures). Example: Kepler-10 (TIC 377780790) agrees on all three: 40 K, 0.16 dex, and two spectra 0.9 km/s apart.
+
+## Step 5 in detail
+
+`tools/transit/pma.py`, called from the deep stage with the Gaia flags. One batched, cached look-up per survivor (`lccache.kervella_pma`: Kervella et al. 2022, VizieR J/A+A/657/A7, through the Harvard mirror). One information-only check:
+
+- `gaia.pm_anomaly`: did the star's motion across the sky change between Hipparcos (about 1991) and Gaia (2016)? Flagged when the change is more than 3 times its uncertainty, the catalogue's own binary cut. The report also gives how heavy a companion orbiting at 3 au would have to be.
+
+Only stars Hipparcos measured (roughly V brighter than 11) are covered, so most TESS candidates come out *not measured*. Example: pi Mensae (TIC 261136679) is flagged (S/N 7.9, a companion of about 8 Jupiter masses at 3 au), which matches the known giant planet pi Men b on a 2,100-day orbit.
+
+Dropped from the plan: a Gaia DR2-vs-DR3 motion comparison for fainter stars. The two releases overlap in time and have different reference frames, so the difference needs careful corrections (Brandt's catalogue does this only for Hipparcos stars). A home-made version would raise false alarms, so it is not built.
