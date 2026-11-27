@@ -337,3 +337,16 @@
     - {label: Passed the gates (false alarms), n: 0}
   completeness: "Fake planets planted on 39 real fast-spinning stars: 21 recovered above the cutoff (19 before). Known TOIs passing every gate: 16 of 24 (was 14). Source: tests/scorecard_baseline_run.json"
   source: searches/toi2267-starspots-2026-11-26/README.md
+- id: gdwarf-south-cvz-3b
+  name: Sun-like stars, southern continuous-viewing zone (slice 3, second part)
+  date: 2026-11-27
+  kind: planets
+  sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (the last 30 of this slice were queued for a later run)
+  result: Clean negative. All 12 new signals failed the cheap checks, most because the star itself varies
+  funnel:
+    - {label: Stars searched, n: 40}
+    - {label: Signals that stood out, n: 58, note: "on 11 stars; 20 were copies of a stronger signal"}
+    - {label: Not already known, n: 12, note: "26 match NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 9, secondary eclipse 2, one event 1"}
+  completeness: "12 fake planets planted: 10 found, 9 passed the gates. No known TESS candidate on these stars"
+  source: searches/gdwarf-south-cvz-s3b-2026-11-27/data/injections.json
