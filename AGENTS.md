@@ -5,7 +5,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 ## Never
 - **Never loosen a threshold to make a candidate pass.** Cutoffs live in frozen files in `calibration/`. To change one, add a new version file (`*_vN.yaml`), register it with `python3 tools/frozen.py --add <file> "<why>"`, and say why in the commit. Never edit a registered file or a registry row.
 - **Never count an outage, timeout, empty input or missing value as a pass.** It is `unmeasured`, and an unmeasured gate can't let a candidate through.
-- **Never call a candidate a planet.** It is a candidate until confirmed in a refereed paper. No "b" names.
+- **Never call a candidate a planet**, and never call anything "validated" (that needs peer review or a professional team). It is a candidate until confirmed in a refereed paper. No "b" names. Use the tier ladder in [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out.
 - **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead.
 - **Never put private material on the website.** The site at https://derek.io/transit-trial/ is public even though the repo is private; anything in `case.yaml` or `site/content/` gets published.
 - **Never commit secrets** (for example `ADS_API_TOKEN`; read it from the environment) or files over 5 MB. Bulk data stays on local disk; write down how to regenerate it.

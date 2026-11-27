@@ -49,13 +49,15 @@ publication: {state: none}  # optional: none (default) | drafted | submitted | p
                             # drafted: add href (path to the draft) and a note
                             # submitted: needs where, date and go_ahead (the date Derek approved sending it)
                             # published: also needs url
-highlight:                  # optional: lists the case on the Highlights page. Only allowed when verdict is survives
+highlight:                  # optional: lists the case on the Highlights page. Only allowed when verdict is strong or survives
   why: "One plain sentence on why this find matters."
   rank: 10                  # optional: lower comes first
   follow_up:                # at least one concrete next step; who = amateur | professional | data | project
     - {who: amateur, when: "25 Dec 2026", what: "What to observe and what it would show."}
 kind: planet-candidate      # planet-candidate | single-transit | impostor | eclipsing-binary | triple-star
-verdict: survives           # survives | lead | convicted
+verdict: survives           # the tier ladder, top to bottom (docs/PROCESS_GUIDE.md):
+                            # strong (Strong candidate: needs TRICERATOPS FPP under 1.5%) | survives (Vetted)
+                            # | weak (Weak candidate: needs a failed or caveat test) | lead (Unconfirmed signal) | convicted (Ruled out)
 order: 10                   # optional sort position
 found: {date: 2026-12-01, run: planet-run-4}   # run = an id in site/content/runs.yaml
 headline: One plain sentence.

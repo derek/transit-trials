@@ -291,6 +291,18 @@ From the stellar re-test:
 - Submission rules are in the [README](../README.md#5-submission-the-rules-for-reporting-a-candidate).
 - **Website** ([site/README.md](../site/README.md)). The project's display name is *Transit Trials* (27 Nov); the repository and web address stay `transit-trial`. A search's `site/content/runs.yaml` entry counts toward the homepage's stars-searched-per-day figure only if its first funnel label is "Stars searched" (or "Eclipsing binaries searched" / "timed"). Any archive newly used by `tools/` needs an entry in `site/content/sources.yaml` (the Data page) in the same PR, or the build fails. Case pages draw an artist's impression from the case's own numbers (`site/art.py`); give it better numbers with an `art:` block, and keep picture-only changes under `site/` so CI runs only the website tests.
 
+## Tier ladder (27 Nov 2026)
+
+Every case sits on one of five steps, top to bottom. `case.yaml` stores the key in brackets; the site shows the name and explains the ladder on its [Tiers page](https://derek.io/transit-trial/tiers/).
+
+1. **Strong candidate** (`strong`): vetted, and the TRICERATOPS FPP is under 1.5% (the frozen `validate_below` line). Judged on the scores as computed: the mean of five or more runs, otherwise the worst run; hand-adjusted scores don't count. NFPP is reported beside it but is not part of this bar. The site build refuses a `strong` case that misses it. Assign it only from runs made with the corrected TRICERATOPS setup from the 27 Nov referee review (thread "Apply referee review fixes to our system"); none qualifies yet.
+2. **Vetted** (`survives`): passed every vetting test we can run; FPP not yet under 1.5%. A vetted case may not show a failed test other than the FPP line.
+3. **Weak candidate** (`weak`): a planet is still the favoured explanation, but at least one test fails or comes back with a caveat. First two: TOI-7930.02 (TIC 4206066) and TOI-7673.01 (TIC 25154148).
+4. **Unconfirmed signal** (`lead`): something real is there, but we can't yet say what.
+5. **Ruled out** (`convicted`): a test showed it is something else; the page must show that test.
+
+Never call anything **validated**, even below both TRICERATOPS lines: validation needs peer review or a professional team. Never call a candidate a planet.
+
 ## Step 10. Committing to this repo
 
 Several threads commit here. Right before committing, run `git pull --rebase origin main`. Commit only your own case folder or files, then push. If the push is rejected, pull with rebase again and retry. Never force-push main. Never commit files over 5 MB (note how to regenerate them instead), and never commit tokens. Run `pytest tests` first. CI notes (the website-only scope fix of PR #104, GitHub Actions minutes running out) are in [AGENTS.md](../AGENTS.md#how-changes-reach-main-auto-merge).
