@@ -1,0 +1,2048 @@
+{
+ "metrics": {
+  "toi_signals_pass": 10,
+  "null_false_alarms": 0,
+  "answer_key_planets_kept": 5,
+  "answer_key_fps_caught": 5,
+  "syn_planets_found": 15,
+  "syn_planets_pass": 13,
+  "syn_false_alarms": 0,
+  "deep_toi_found": 22,
+  "deep_toi_pass": 16,
+  "deep_null_false_alarms": 0,
+  "deep_inject_found": 59,
+  "deep_inject_pass": 51
+ },
+ "info": {
+  "calibration": "periodic_gates_v6",
+  "synthetic": [
+   {
+    "name": "planet P=1.3 d=0.004",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=1.3 d=0.0015",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=3.7 d=0.004",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=3.7 d=0.0015",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=8.2 d=0.004",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=8.2 d=0.0015",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=14.5 d=0.004",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=14.5 d=0.0015",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=23.0 d=0.004",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "planet P=23.0 d=0.0015",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "3 transits, P=17",
+    "kind": "planet",
+    "found": true,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "3 transits, P=19.5",
+    "kind": "planet",
+    "found": true,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "3 transits over 2 seasons, P=40",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "3 transits over 2 seasons, P=45",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "spotted star + planet P=3.1",
+    "kind": "planet",
+    "found": true,
+    "passed": true,
+    "false_alarms": 0
+   },
+   {
+    "name": "noise 0",
+    "kind": "noise",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "noise 1",
+    "kind": "noise",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "noise 2",
+    "kind": "noise",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "noise 3",
+    "kind": "noise",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "noise 4",
+    "kind": "noise",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "noise 5",
+    "kind": "noise",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "red noise",
+    "kind": "noise",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "eclipsing binary, odd/even",
+    "kind": "fake",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "eclipsing binary, secondary",
+    "kind": "fake",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "one glitch",
+    "kind": "fake",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   },
+   {
+    "name": "spotted star, no planet",
+    "kind": "fake",
+    "found": false,
+    "passed": false,
+    "false_alarms": 0
+   }
+  ],
+  "deep": {
+   "calibration": "periodic_gates_v6",
+   "n_null": 100,
+   "n_inject": 60,
+   "unmeasured": 0,
+   "tois": [
+    {
+     "toi": "269.01",
+     "tic": 220479565,
+     "signals": [
+      {
+       "P": 3.6977149108006575,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.697713986498973,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.697703066441483,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.697711086960235,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.6977046368605984,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.697707430900074,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.6977100028202523,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 3.697706759026846,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.697702151129167,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.689186529632747,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 3.6977124094370057,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.6977100028202523
+      },
+      {
+       "P": 0.6723127661909035,
+       "ok": false,
+       "verdict": "G1 secondary<3sig",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "864.01",
+     "tic": 231728511,
+     "signals": [
+      {
+       "P": 0.5206657873507681,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 0.5206645472364402
+      },
+      {
+       "P": 0.5206650892131581,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 0.5206645472364402
+      },
+      {
+       "P": 0.5206649648196447,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 0.5206645472364402
+      },
+      {
+       "P": 69.39293915729239,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 0.5206645472364402
+      },
+      {
+       "P": 36.72758662058815,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 0.5206645472364402
+      },
+      {
+       "P": 2.6895641736573173,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 6.870494758143387,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.5206660439502111,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 0.5206645472364402
+      },
+      {
+       "P": 0.5206645472364402,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.1643464403870147,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.03807756123156,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 23.633339968257488,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "873.01",
+     "tic": 237920046,
+     "signals": [
+      {
+       "P": 5.931196983462009,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 5.931226901535417
+      },
+      {
+       "P": 5.931226901535417,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 8.44338183920703,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 72.44432645013339,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 5.931226901535417
+      },
+      {
+       "P": 0.6148664764118578,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.6240847617439704,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 20.29210089152583,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 48.520727555272934,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.0604202438569827,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 20.070889421524775,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.2244177173036908,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 46.30612204249465,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "1640.01",
+     "tic": 396562848,
+     "signals": [
+      {
+       "P": 1.9495387234523425,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 1.949535852902161,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 1.9495408061874837,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 1.9495369046514315,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 25.343795837075994,
+       "ok": false,
+       "verdict": "G1 no single event>max(30%,1.5/N)",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 1.9495381580068838,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 21.44488100609308,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 1.9469476846468725,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": null
+      },
+      {
+       "P": 1.9548432733854215,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": null
+      },
+      {
+       "P": 1.949534313886443,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 1.9495376778110347,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 1.9495369046514315
+      },
+      {
+       "P": 1.9495366581440812,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 1.9495369046514315
+      }
+     ]
+    },
+    {
+     "toi": "1695.01",
+     "tic": 422756130,
+     "signals": [
+      {
+       "P": 3.134295042191785,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.1343008795317093,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.1342829623493547,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.134294346563252,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.1343024378712085,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.1342927175409536,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.1342899472632464,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.134304491501264,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.134298328215525,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.134305168007742,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 6.268555410475166,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 3.134290631800924
+      },
+      {
+       "P": 3.134290631800924,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "2257.01",
+     "tic": 198485881,
+     "signals": [
+      {
+       "P": 35.18932210343617,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 35.189205469513105
+      },
+      {
+       "P": 35.189644320416825,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 35.189205469513105
+      },
+      {
+       "P": 6.151871492909916,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 27.06848874443823,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.1058208775724443,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 35.189205469513105,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 6.152010127105408,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 6.151871492909916
+      },
+      {
+       "P": 3.1614760548694,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.8346189333432091,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.8530646567488877,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 2.678211555603895,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.1165895643671764,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "2267.01",
+     "tic": 459837008,
+     "signals": [
+      {
+       "P": 2.2890858031346077,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 3.4950344776978732,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 2.034459524618195,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 87.65553201978919,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 87.65481231715789
+      },
+      {
+       "P": 1.9697112544176087,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 62.23111612194229,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.500093227327029,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.3876409991693197,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.6956839164471846,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 3.4563418493549722,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 65.48116655660836,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 87.65481231715789,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "2267.02",
+     "tic": 459837008,
+     "signals": [
+      {
+       "P": 2.2890858031346077,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 3.4950344776978732,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 2.034459524618195,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 87.65553201978919,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 87.65481231715789
+      },
+      {
+       "P": 1.9697112544176087,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 62.23111612194229,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.500093227327029,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.3876409991693197,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.6956839164471846,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 3.4563418493549722,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 65.48116655660836,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 87.65481231715789,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "2267.03",
+     "tic": 459837008,
+     "signals": [
+      {
+       "P": 2.2890858031346077,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 3.4950344776978732,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 2.034459524618195,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 87.65553201978919,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 87.65481231715789
+      },
+      {
+       "P": 1.9697112544176087,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 62.23111612194229,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.500093227327029,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.3876409991693197,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.6956839164471846,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 3.4563418493549722,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 65.48116655660836,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 87.65481231715789,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "2441.01",
+     "tic": 219175972,
+     "signals": [
+      {
+       "P": 12.890018797237914,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 12.890139679963792,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 12.890114537673712,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 12.890104425885772,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 12.890005656136696,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 1.1717944904908664,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 33.51376450785691,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 66.71949372257147,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 8.550009786073629,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 99.1819130065515,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.6379407651593978,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 41.73349004344071,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "2441.02",
+     "tic": 219175972,
+     "signals": [
+      {
+       "P": 12.890018797237914,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 12.890139679963792,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 12.890114537673712,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 12.890104425885772,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 12.890005656136696,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 12.890104425885772
+      },
+      {
+       "P": 1.1717944904908664,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 33.51376450785691,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 66.71949372257147,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 8.550009786073629,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 99.1819130065515,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.6379407651593978,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 41.73349004344071,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "4572.01",
+     "tic": 154940895,
+     "signals": [
+      {
+       "P": 13.475569913505039,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 4.899186873161185,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": null
+      },
+      {
+       "P": 19.16872618030528,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 42.699626820982445,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 31.941656373676185,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.9735961449120782,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.6399790975173267,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 16.910208027012953,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.4176260470499749,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 31.941699653150174,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 31.941656373676185
+      },
+      {
+       "P": 1.2784792635203874,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.5043637825880101,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "4572.02",
+     "tic": 154940895,
+     "signals": [
+      {
+       "P": 13.475569913505039,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 4.899186873161185,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": null
+      },
+      {
+       "P": 19.16872618030528,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 42.699626820982445,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 31.941656373676185,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.9735961449120782,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.6399790975173267,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 16.910208027012953,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.4176260470499749,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 31.941699653150174,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 31.941656373676185
+      },
+      {
+       "P": 1.2784792635203874,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.5043637825880101,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "5575.01",
+     "tic": 160162137,
+     "signals": [
+      {
+       "P": 32.0721767180261,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 32.07222690145973
+      },
+      {
+       "P": 32.072141462939435,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": 32.07222690145973
+      },
+      {
+       "P": 58.79931555982567,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": 32.07222690145973
+      },
+      {
+       "P": 32.07215177336917,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": 32.07222690145973
+      },
+      {
+       "P": 2.9156584874168248,
+       "ok": false,
+       "verdict": "G1 no single event>max(30%,1.5/N)",
+       "dup_of": null
+      },
+      {
+       "P": 17.26976544773451,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": null
+      },
+      {
+       "P": 32.07222690145973,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 34.53926184875504,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 17.26976544773451
+      },
+      {
+       "P": 10.417210522344233,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 17.563228153005397,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 74.09178424339038,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 44.67243094083586,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "5598.01",
+     "tic": 237108775,
+     "signals": [
+      {
+       "P": 6.294828014221197,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 6.2948384584458745
+      },
+      {
+       "P": 6.2948384584458745,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 6.294899075209419,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 6.2948384584458745
+      },
+      {
+       "P": 6.294898390428671,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 6.2948384584458745
+      },
+      {
+       "P": 6.294819852628181,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 6.2948384584458745
+      },
+      {
+       "P": 0.5722580590309749,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 0.5722581556635153
+      },
+      {
+       "P": 6.2948741601959926,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 6.2948384584458745
+      },
+      {
+       "P": 12.589671993433878,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 6.2948384584458745
+      },
+      {
+       "P": 56.61946484538585,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 6.294898390428671
+      },
+      {
+       "P": 6.294800947568218,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 6.2948384584458745
+      },
+      {
+       "P": 0.5722581556635153,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.2882234996643878,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "5716.01",
+     "tic": 298074836,
+     "signals": [
+      {
+       "P": 6.766317335835863,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": null
+      },
+      {
+       "P": 99.89987206117549,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 3.359069287949882,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 65.43330508022208,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 2.2044137198129077,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 2.5774517387160163,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.8562171831075918,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.9575851347798598,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.0611930991619782,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.6905216664029266,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 60.582444393784506,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 15.02637807578777,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "5956.01",
+     "tic": 236785891,
+     "signals": [
+      {
+       "P": 0.9291124671863996,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 0.9291133373714923,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 0.9291177976420961,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 0.9291140933454428,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": null
+      },
+      {
+       "P": 0.929117125846818,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 1.858228724002662,
+       "ok": false,
+       "verdict": "G1 secondary<3sig",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 0.9291168547496934,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 10.220298088499153,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 12.078393510906619,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 10.220298442281745,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 1.858223759822045,
+       "ok": false,
+       "verdict": "G1 secondary<3sig",
+       "dup_of": 0.9291140933454428
+      },
+      {
+       "P": 12.078363369010425,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 0.9291140933454428
+      }
+     ]
+    },
+    {
+     "toi": "6004.01",
+     "tic": 48353358,
+     "signals": [
+      {
+       "P": 9.87866827655309,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": 9.878729153478147
+      },
+      {
+       "P": 9.878729153478147,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": null
+      },
+      {
+       "P": 89.08020067176314,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 22.450455945282478,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 5.752929673928717,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 4.8827243308278945,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 9.87865857960738,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 9.878729153478147
+      },
+      {
+       "P": 68.02116944779422,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 70.82204064665572,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 89.08020067176314
+      },
+      {
+       "P": 0.8068630582260787,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 43.09245124215059,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 54.36160233059766,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "6034.01",
+     "tic": 388076422,
+     "signals": [
+      {
+       "P": 2.5761733187075744,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.576178347583261,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.576191816439868,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.5761835158903335,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": null
+      },
+      {
+       "P": 2.576182009791561,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.5761719105187435,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 88.74536999883314,
+       "ok": false,
+       "verdict": "G1 odd-even<3sig (scatter errors)",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.576175445973386,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.5761881001768585,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 1.2858837212636691,
+       "ok": false,
+       "verdict": "G1 secondary<3sig",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.5761724610023586,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      },
+      {
+       "P": 2.5791347217756937,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 2.5761835158903335
+      }
+     ]
+    },
+    {
+     "toi": "6245.01",
+     "tic": 446157122,
+     "signals": [
+      {
+       "P": 3.2149897890542833,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 3.214971166534039
+      },
+      {
+       "P": 31.93106107238229,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 31.930680974768375,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 31.93106107238229
+      },
+      {
+       "P": 0.6250514980556471,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.5926648801376149,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.2717730592948921,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 3.214971166534039,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.2062245556842648,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 37.24245684380578,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 2.473567852271302,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 2.7653316306864086,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 11.852001068699133,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "6387.01",
+     "tic": 459982699,
+     "signals": [
+      {
+       "P": 1.1669463541909029,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": 1.1669552456040142
+      },
+      {
+       "P": 1.1669547493279893,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": 1.1669552456040142
+      },
+      {
+       "P": 1.1669552456040142,
+       "ok": false,
+       "verdict": "G1 >=2 seasons, each SNR>2",
+       "dup_of": null
+      },
+      {
+       "P": 12.836656976596181,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 1.1669552456040142
+      },
+      {
+       "P": 15.170384355345451,
+       "ok": false,
+       "verdict": "G1 OOT chi2<3",
+       "dup_of": 1.1669552456040142
+      },
+      {
+       "P": 2.333911912197028,
+       "ok": false,
+       "verdict": "G1 secondary<3sig",
+       "dup_of": 1.1669552456040142
+      }
+     ]
+    },
+    {
+     "toi": "6708.01",
+     "tic": 269849065,
+     "signals": [
+      {
+       "P": 4.229092159222736,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 4.229080546592169,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": 4.229092159222736
+      },
+      {
+       "P": 4.229097867824878,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 4.229092159222736
+      },
+      {
+       "P": 4.229096706585121,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 4.229092159222736
+      },
+      {
+       "P": 0.62202868190564,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.9220969573605504,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 68.14863113006945,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 42.22811682184812,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.4096947711943326,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 4.229092159222736
+      },
+      {
+       "P": 88.8937200882859,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 68.14863113006945
+      },
+      {
+       "P": 25.441189217967995,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 25.390082795421357,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "6714.01",
+     "tic": 261264800,
+     "signals": [
+      {
+       "P": 27.584251355587988,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 4.767458764642799,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 1.6513848282538732,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.7832180283697379,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 29.827830613342147,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 32.74576131532956,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 3.853989605524072,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.8677770151130693,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 4.35378830377583,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 45.49275134081008,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 0.7832187004301127,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 0.7832180283697379
+      },
+      {
+       "P": 2.27623821750297,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      }
+     ]
+    },
+    {
+     "toi": "7709.01",
+     "tic": 399789568,
+     "signals": [
+      {
+       "P": 20.920020803703924,
+       "ok": true,
+       "verdict": "PASS",
+       "dup_of": null
+      },
+      {
+       "P": 34.642003116831845,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 81.486504646293,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 25.67235195712282,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 9.77095388952312,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 36.375273241033696,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 52.41959166647449,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 58.48793932107343,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 49.84929372776807,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 71.81643521089177,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": null
+      },
+      {
+       "P": 56.49761814329322,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 49.84929372776807
+      },
+      {
+       "P": 63.60092932513546,
+       "ok": false,
+       "verdict": "G0 search statistic above null",
+       "dup_of": 49.84929372776807
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 4794
+}

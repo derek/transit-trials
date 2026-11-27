@@ -83,6 +83,20 @@ def derived(V, star):
     return d
 
 
+def echo_match(P, rotP, g):
+    """(ratio, relative distance) of the closest spin echo to P: P = n x rotP or P = rotP / n.
+
+    A spotted star that spins in rotP repeats its brightness pattern every rotP, so folding the light curve at
+    any whole multiple n x rotP stacks the spot dimming on top of itself and looks like a transit; a fraction
+    rotP / n picks up the spot pattern's harmonics. Echoes found so far sit within 0.01% of the exact ratio
+    (hourly runs 26-27 Nov: 4, 7, 11, 13, 17, 19 x spin)."""
+    lo, hi = g['multiples']
+    flo, fhi = g['fractions']
+    R = [float(n) for n in range(int(lo), int(hi) + 1)] + [1.0 / n for n in range(int(flo), int(fhi) + 1)]
+    best = min(R, key=lambda r: abs(P / (rotP * r) - 1))
+    return best, abs(P / (rotP * best) - 1)
+
+
 @dataclass
 class Result:
     verdict: str
@@ -132,6 +146,16 @@ def evaluate(V, star, tce_periods, known_periods, cal, disabled=()):
             else:
                 rot = min(abs(rp / P * m - 1) for m in (1, 2, 0.5)) < g['rot_tolerance'] and pw > g['rot_min_power']
                 out.append((gid, 'fail' if rot else 'pass', rp, f"not P,2P,P/2 with power>{g['rot_min_power']}"))
+        elif gid == 'G1_echo':                    # v6: starspot echoes at whole multiples / fractions of the spin
+            rp, pw = _num(V.get('rotP')), _num(V.get('rotPow'))
+            if not (_ok(P) and _ok(rp) and _ok(pw)) or rp <= 0:
+                out.append((gid, 'unmeasured', rp, 'rotation'))
+            else:
+                n, dev = echo_match(P, rp, g)
+                hit = dev < g['tolerance'] and pw > g['min_power']
+                out.append((gid, 'fail' if hit else 'pass', round(P / rp, 5),
+                            f"P not n x or 1/n x spin (n {g['multiples'][0]}-{g['multiples'][1]}, "
+                            f"1/n {g['fractions'][0]}-{g['fractions'][1]}) within {g['tolerance']} with power>{g['min_power']}"))
         elif gid == 'G1_seasons':
             ss = D['season_snr']
             if len(ss) < g['min_seasons'] or not all(_ok(s) for s in ss):
