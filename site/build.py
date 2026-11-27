@@ -35,6 +35,7 @@ from markupsafe import Markup
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import art as artlib  # noqa: E402
 import charts as chartlib  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
@@ -151,6 +152,13 @@ def repo_href(site, case_dir, href):
 
 def load_cases(site, tests):
     cases = []
+    art_extra = load_yaml(os.path.join(HERE, 'content', 'art.yaml')) or {}
+    ids = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))}
+    for k, v in art_extra.items():
+        if k.replace(' ', '') not in ids:
+            raise SchemaError(f'site/content/art.yaml: "{k}" is not a case')
+        if not os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), str((v or {}).get('source', '')))):
+            raise SchemaError(f'site/content/art.yaml: "{k}" needs a source that is a file in its case folder')
     for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
         c = load_yaml(path)
         validate_case(c, path, tests)
@@ -196,6 +204,12 @@ def load_cases(site, tests):
             data = json.load(open(vj, encoding='utf-8'))
             c['verdict_rows'] = data['rows']
             c['verdicts_exported'] = data.get('exported_utc')
+        try:    # the artist's impression is drawn from the case's own numbers (site/art.py)
+            if 'art' not in c and c['id'] in art_extra:
+                c['art'] = art_extra[c['id']]
+            c['art_img'] = artlib.render(c, d)
+        except artlib.ArtError as e:
+            raise SchemaError(str(e))
         c['tri'] = load_triceratops(c, d, site['triceratops'])
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
                                 and not r.get('superseded') for r in c['verdict_rows'])
@@ -450,6 +464,8 @@ def copy_case_assets(cases):
             name = f'figure-{i + 1}{ext}'
             shutil.copy(os.path.join(ROOT, 'cases', c['folder'], f['src']), os.path.join(dst, name))
             f['file'] = name
+        with open(os.path.join(dst, 'art.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(c['art_img']['svg'])
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
