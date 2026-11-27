@@ -518,3 +518,15 @@
     - {label: Two-dip signals at the Gaia period vetted, n: 26, note: "none passed; 23 pair two unrelated dips (odd/even)"}
   completeness: "40 fake companion dips (Jupiter and Saturn size) planted: all 40 found, 20 passed every check (Jupiter-size 4 of 13). Expected transits TESS could have caught in this sample: 0.54"
   source: searches/gaia-lowmass-companions-2026-11-27/data/numbers.json
+- id: ps1-neighbours
+  name: Checking whether Pan-STARRS finds neighbours Gaia misses
+  date: 2026-11-27
+  kind: planets
+  sample: 300 NASA candidates whose fate is settled (150 planets, 150 false positives), north of dec -28, fixed random seed
+  result: "Not added. Pan-STARRS sources with no Gaia match, bright enough to fake the dip, turn up as often around real planets (29) as around false positives (25); most are pieces of the bright target's own saturated image"
+  funnel:
+    - {label: Settled candidates checked, n: 300}
+    - {label: With a bright Pan-STARRS source Gaia lacks, n: 54, note: "29 planets, 25 false positives"}
+    - {label: Within 6 arcsec of the target, n: 34, note: "15 planets, 19 false positives: no real difference"}
+  completeness: "Not a search, so no completeness number. A small sample, and z magnitude is only a rough stand-in for the TESS band."
+  source: searches/ps1-neighbours-2026-11-27/REPORT.md
