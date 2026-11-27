@@ -20,13 +20,13 @@
     </ul></details>{% endif %}
   </div>
   {% endif %}
-  <p class="download"><a class="btn" href="{{ c.package.file }}" download>Download the starter package</a> <span class="small">{{ c.package.n }} files, {{ c.package.kb }} KB: case notes, data, scores, verdict history and links to the code, for anyone who wants to follow this case up.</span></p>
+  <p class="download"><a class="btn" href="{{ c.package.file }}" download>Download the starter package</a><span class="small">{{ c.package.n }} files, {{ c.package.kb }} KB: case notes, data, scores, verdict history and links to the code, for anyone who wants to follow this case up.</span></p>
 </section>
 
 <section class="wrap caseart">
   <figure class="art">
     <img src="art.svg" width="1200" height="{{ c.art_img.height }}" alt="{{ c.art_img.alt }}">
-    <figcaption><strong>Artist's impression, not a photo.</strong> {{ c.art_img.caption }}</figcaption>
+    <figcaption>{{ c.art_img.caption }}</figcaption>
   </figure>
 </section>
 
