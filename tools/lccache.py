@@ -858,6 +858,40 @@ def gaia_eb_cone(tic=None, ra=None, dec=None, radius_arcsec=120):
     return _cone_cached("gaia_eb_cone", tic, ra, dec, radius_arcsec, f)
 
 
+LAMOST_URL = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"   # CDS VizieR copy at Harvard (CDS often resets)
+LAMOST_COLS = "ObsID,snrg,Teff,e_Teff,logg,e_logg,[Fe/H],e_[Fe/H],HRV,e_HRV,SubClass"
+
+
+def _vizier_tsv(b, columns=()):
+    """VizieR asu-tsv bytes -> DataFrame (drops # comments, the units row and the dashes row). No match:
+    an empty frame with `columns`, so the cached copy still has a header."""
+    import pandas as pd
+    lines = [l for l in b.decode("utf-8", "replace").splitlines() if l and not l.startswith("#")]
+    if len(lines) < 3:
+        return pd.DataFrame(columns=list(columns))
+    head = lines[0].split("\t")
+    rows = [l.split("\t") for l in lines[3:] if l.strip()]
+    df = pd.DataFrame(rows, columns=head)
+    for c in df.columns:
+        v = pd.to_numeric(df[c].str.strip(), errors="coerce")
+        df[c] = v if v.notna().sum() >= df[c].str.strip().astype(bool).sum() else df[c].str.strip()
+    return df
+
+
+def lamost_cone(tic=None, ra=None, dec=None, radius_arcsec=3):
+    """LAMOST DR5 low-resolution spectra (VizieR V/164/stellar5: AFGK stars, Teff, logg, [Fe/H], radial
+    velocity HRV) within radius of a position, nearest first, one row per spectrum; _r = separation (arcsec).
+    LAMOST covers the northern sky (dec > about -10). Cached; an outage raises FetchError."""
+    def f(ra, dec, r):
+        b = _http(LAMOST_URL, params={"-source": "V/164/stellar5", "-c": "%.7f %+.7f" % (ra, dec),
+                                      "-c.rs": "%g" % (r * 3600), "-out": LAMOST_COLS, "-out.add": "_r",
+                                      "-sort": "_r", "-out.max": "200"}, allow_404=False)
+        if b.lstrip()[:1] == b"<":
+            raise FetchError("VizieR returned HTML instead of TSV")
+        return _vizier_tsv(b, ['_r'] + LAMOST_COLS.split(','))
+    return _cone_cached("lamost_dr5_cone", tic, ra, dec, radius_arcsec, f)
+
+
 # ----------------------------------------------------------------------------
 # whole-catalogue lists (TOI, CTOI, SPOC TCEs)
 # ----------------------------------------------------------------------------
