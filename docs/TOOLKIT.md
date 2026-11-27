@@ -11,6 +11,7 @@ search, and every result can be compared with every other.
 | --- | --- | --- | --- |
 | 1. Data | `data` | Light curve and star numbers through the shared cache (`lccache`). An outage raises `Unavailable` and the star is recorded as *not measured* | < 1 s per star from cache |
 | 2a. Search, repeating dips | `periodic` | Box search, two scores: per season (semi-coherent) and all data together (coherent), both over the whole period range. Up to 6 peaks per score, then the strongest signal is masked and the search repeated | ~15-30 s per star |
+| 2c. Search, planets around both stars of a binary | `circumbinary` | Cuts out the binary's own eclipses, then box-searches on a clock corrected for the star's swing around its partner (see below) | ~30 s per star |
 | 2b. Search, single dips | `single` | 2-15 h boxes slid over each sector, score = depth / measured scatter (SES) | < 1 s per star |
 | 3. Cheap gates | `vet` + `tools/gates.py` (periodic), `sgates` (single) | Already known? (TOI/CTOI/TCE, NASA confirmed planets and published catalogues such as T16, at every period ratio up to 10), odd/even, secondary, seasons, size, duration, asteroid (SkyBoT), common-mode, data quality... | seconds |
 | 4. Deep tests | `pixels`, `aperture`, `star`, `fit`, `vetters`, `gaia_checks`, `star_params`, `lamost`, `pma` | Which star dims (difference images, faint-neighbour limit); whether the missing light sits on the target or a pixel away (aperture-size test, recorded only); the star's own size from Gaia + 2MASS; transit fit with free density; shape test; LEO-Vetter; TRICERATOPS; Gaia companion and variability flags and Gaia's own star size and temperature, LAMOST spectra, the Hipparcos-Gaia motion wobble (information only, [DATA_SOURCES.md](DATA_SOURCES.md)) | minutes, survivors only |
@@ -38,6 +39,37 @@ optionally Dec -30 or higher for northern observers), and `followup.signal(tmag,
 it (at least 3,000 ppm, at most 6 h, and ExoClock's ground S/N of 6 with a 12-inch telescope). It is a
 choice of which stars to look at and a label for case pages, never a test that rules a signal out.
 
+## Planets around both stars (`circumbinary`)
+
+A planet that circles both stars of a close pair does not cross its star on a steady beat. The star it
+crosses is itself swinging around its partner, so each crossing comes up to a day or more early or late
+and lasts longer or shorter. The ordinary repeating-dip search cannot stack such dips, and looking for
+each dip on its own leaves each one too weak (that is how the first circumbinary hunt missed the known
+planet TOI-1338 b).
+
+`circumbinary.search` first measures the binary from its own eclipses (period re-fitted, eclipse times,
+and the eccentricity implied by where the second eclipse falls), cuts the eclipses out and divides out
+the binary's smooth brightness wave. It then moves every timestamp by where the star was at that
+moment, `u = t - A s(t)`, for a grid of trial "swing sizes" A. On that corrected clock the crossings
+are evenly spaced and all the same length again, so the ordinary box search can add them up. Physics
+caps the swing size (`full_swing`), so the search cannot shift dips freely to manufacture a signal.
+
+Each peak is then measured on the ordinary clock (`circumbinary.vet`). The unit of evidence is the
+*passage*: one trip of the planet across the line of sight. Around a fast binary one passage can hold
+several crossings a few hours apart, and a single flare or glitch can fill all of them, so crossings
+within a passage are counted once. The gates in `calibration/circumbinary_gates_v1.yaml`
+(`circumbinary.gate`) then ask for: a star that is not already a TOI/CTOI host; not a strictly periodic
+signal at a whole or half multiple of a SPOC TCE on the star (those are found with no clock correction
+and are the TCE again); at least 3 passages, 3 of them each showing their own dip; no single passage
+carrying the signal; at most a third of the predicted passages empty; crossings spread over the
+binary's cycle (leftovers of the binary's own eclipses always fall at the same binary phase); and a
+combined signal above the upside-down null of the same sample (51.7 with 3-4 passages, 19.38 with 5
+or more).
+
+Validation and limits: [searches/circumbinary-method-2026-11-26](../searches/circumbinary-method-2026-11-26/REPORT.md).
+In short: it needs three or more passages in the data, assumes the planet circles steadily in the
+binary's plane, and loses planets whose period is a whole multiple of the binary's.
+
 ## Cutoffs
 
 Never in the code. They are in frozen, versioned files in `calibration/`:
@@ -48,6 +80,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
 | `pma_v1.yaml` | when a bright star's motion changed between Hipparcos and Gaia (an unseen companion); information only |
 | `lamost_v1.yaml` | when a LAMOST spectrum disagrees on temperature or surface gravity, or shows the star's speed changing; information only |
+| `circumbinary_gates_v1.yaml` | circumbinary gates; combined-signal cutoff from the upside-down null of the 282 binaries |
 | `star_params_v1.yaml` | when our star size or temperature disagrees with Gaia DR3's own; information only |
 | `gaia_flags_v1.yaml` | Gaia DR3 flags shown for survivors (RUWE, double image, orbits, eclipsing binaries, RV scatter, variability); information only |
 | `deep_tests_v4.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict); the Gaia tests that rule a signal out on a clear warning but never hold one back (`rule_out_tests`) |

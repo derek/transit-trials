@@ -76,8 +76,22 @@
     - {label: Passed the per-dip checks, n: 188}
     - {label: Stars above the noise-only cutoff, n: 4, note: "two were the binary's own eclipses, one a background eclipsing binary already flagged by NASA's pipeline, one a camera glitch"}
     - {label: Candidates, n: 0}
-  completeness: Low. The one known circumbinary planet in the sample, TOI-1338 b, scored 23.7 against a cutoff of 24.1 and was missed. Of 846 fake dips, 21% of the deepest (Jupiter-sized) were recovered, 9% of the next size down, and almost none shallower than 0.2%.
+  completeness: Low. The one known circumbinary planet in the sample, TOI-1338 b, scored 23.7 against a cutoff of 24.1 and was missed. Of 846 fake dips, 21% of the deepest (Jupiter-sized) were recovered, 9% of the next size down, and almost none shallower than 0.2%. A later search on a corrected clock recovers TOI-1338 b (see the circumbinary search on a corrected clock).
   source: searches/circumbinary-hunt-2026-11-26/numbers.md
+- id: circumbinary-corrected-clock
+  name: Circumbinary search on a corrected clock
+  date: 2026-11-27
+  kind: planets
+  sample: The same 282 eclipsing binaries as the circumbinary planet hunt, searched again with a method that allows for the star's swing around its partner
+  result: The known planet TOI-1338 b, missed by the first hunt, is recovered. No new candidate; one weak lead written down
+  funnel:
+    - {label: Eclipsing binaries searched, n: 282, note: "12 of the 282 could not be measured"}
+    - {label: Signals examined, n: 2160}
+    - {label: Passed the per-signal checks, n: 148}
+    - {label: Stars above the noise-only cutoff, n: 5, note: "the known planet TOI-1338 b, two stars already on NASA's or the community's lists, and two more: one no stronger than its own star's upside-down data, one a weak lead that looks like eclipse leftovers"}
+    - {label: Candidates, n: 0}
+  completeness: Modest. TOI-1338 b scores 30.3 against a cutoff of 19.38, and 3 of 9 Kepler circumbinary planets are found in Kepler data. Of 265 fake planets planted in the real light curves, 23 were recovered (9%); for dips of 0.2% or deeper with five or more crossings, 18 of 62 (29%). The main loss is a single strong event on a star hiding everything else there.
+  source: searches/circumbinary-method-2026-11-26/numbers.md
 - id: single-transit
   name: Single-transit run
   date: 2026-11-26
@@ -532,6 +546,18 @@
     - {label: Two-dip signals at the Gaia period vetted, n: 26, note: "none passed; 23 pair two unrelated dips (odd/even)"}
   completeness: "40 fake companion dips (Jupiter and Saturn size) planted: all 40 found, 20 passed every check (Jupiter-size 4 of 13). Expected transits TESS could have caught in this sample: 0.54"
   source: searches/gaia-lowmass-companions-2026-11-27/data/numbers.json
+- id: ps1-neighbours
+  name: Checking whether Pan-STARRS finds neighbours Gaia misses
+  date: 2026-11-27
+  kind: planets
+  sample: 300 NASA candidates whose fate is settled (150 planets, 150 false positives), north of dec -28, fixed random seed
+  result: "Not added. Pan-STARRS sources with no Gaia match, bright enough to fake the dip, turn up as often around real planets (29) as around false positives (25); most are pieces of the bright target's own saturated image"
+  funnel:
+    - {label: Settled candidates checked, n: 300}
+    - {label: With a bright Pan-STARRS source Gaia lacks, n: 54, note: "29 planets, 25 false positives"}
+    - {label: Within 6 arcsec of the target, n: 34, note: "15 planets, 19 false positives: no real difference"}
+  completeness: "Not a search, so no completeness number. A small sample, and z magnitude is only a rough stand-in for the TESS band."
+  source: searches/ps1-neighbours-2026-11-27/REPORT.md
 - id: hot-subdwarfs
   name: Eclipses and transits around hot subdwarf stars
   date: 2026-11-27
@@ -581,3 +607,27 @@
     - {label: Not already known, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 110 were found and 6 passed every check at the strict level (27 at this slice's own level); none of 3 Earth radii or smaller passed. No new one-off dips."
   source: searches/hot-subdwarfs-s2b-2026-11-27/numbers.md
+- id: hot-subdwarfs-ffi-s1
+  name: Eclipses and transits around hot-subdwarf candidates with no 2-minute TESS data (full-frame images)
+  date: 2026-11-27
+  kind: planets
+  sample: 1,076 Gaia hot-subdwarf candidates brighter than G 14.5 that TESS never watched at 2-minute cadence; 406 have a ready-made full-frame light curve (10-minute or 200-second exposures), the other 637 are not measured yet
+  result: "Nothing that could be a planet or a companion of the hot subdwarf. Of 3 stars above the noise level, one (TIC 155486257) is an eclipsing binary with two unequal eclipses, not in the catalogues we checked, and two are noise; another dip comes from a known eclipsing binary next door"
+  funnel:
+    - {label: Stars searched, n: 406}
+    - {label: Signals above this slice's own noise level after the cheap gates, n: 3}
+    - {label: Not ruled out by hand, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 156 were found and 104 passed every check at this slice's own noise level (15 at the strict 2-minute level); 3 Earth radii and larger passed 79 of 122. No one-off dips."
+  source: searches/hot-subdwarfs-ffi-s1-2026-11-27/numbers.md
+- id: hot-subdwarfs-tesscut-s2
+  name: Eclipses and transits around hot-subdwarf candidates with no ready-made light curve (TESScut photometry, slice 2)
+  date: 2026-11-27
+  kind: planets
+  sample: The 200 brightest of 637 Gaia hot-subdwarf candidates (brighter than G 14.5) that have no 2-minute TESS data and no ready-made full-frame light curve; light curves made here from TESS full-frame image cutouts
+  result: "Nothing that could be a planet. One star above the noise level, TIC 306247349, is an eclipsing binary: two unequal eclipses every 6.87 hours, on the star itself. Gaia already lists it as an eclipsing binary, but with a different period (0.239 d); TESS gives 0.286 d"
+  funnel:
+    - {label: Stars searched, n: 198}
+    - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
+    - {label: Not ruled out by hand, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 156 were found and 102 passed every check at this slice's own noise level (28 at the strict 2-minute level); 3 Earth radii and larger passed 70 of 111. No one-off dips."
+  source: searches/hot-subdwarfs-tesscut-s2-2026-11-27/numbers.md

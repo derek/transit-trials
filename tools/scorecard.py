@@ -46,6 +46,8 @@ METRICS = {
     'syn_planets_found':    ('fast', +1, 'synthetic planted planets the search finds'),
     'syn_planets_pass':     ('fast', +1, 'synthetic planted planets found AND passing every gate'),
     'syn_false_alarms':     ('fast', -1, 'synthetic signals passing every gate that are not a planted planet'),
+    'cbp_planets_pass':     ('fast', +1, 'synthetic circumbinary planets (dips up to a day early or late) found AND passing every gate'),
+    'cbp_false_alarms':     ('fast', -1, 'synthetic eclipsing binaries: signals passing every gate that are not a planted planet'),
     'deep_toi_found':       ('deep', +1, 'known TOIs the real search finds again (of 24)'),
     'deep_toi_pass':        ('deep', +1, 'known TOIs found AND passing every quality gate'),
     'deep_null_false_alarms': ('deep', -1, 'upside-down real light curves: signals passing every gate'),
@@ -234,6 +236,84 @@ def synthetic(procs=4):
                 syn_false_alarms=sum(r['false_alarms'] for r in rows)), rows
 
 
+# ---------------------------------------------------------------- circumbinary (tools/transit/circumbinary.py)
+
+def current_cbp_cal():
+    from transit import circumbinary as cb
+    vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', 'circumbinary_gates_v*.yaml'))]
+    return cb.load_gates(max(vs))
+
+
+def cbp_lc(seed, Pb, T0=1502.0, days=420, sd=6e-4, cad=10 / 1440., sec_phase=0.5, wave=0.002):
+    """A synthetic eclipsing binary: 12% primary and 3% secondary eclipses, an egg-shape wave, white noise."""
+    L = syn_lc(seed, seasons=((0, days),), sd=sd, cad=cad)
+    t = L['t']
+    for phase, depth in ((0.0, 0.12), (sec_phase, 0.03)):
+        ph = ((t - T0) / Pb - phase + 0.5) % 1 - 0.5
+        L['f'] = L['f'] * (1 - depth * np.clip(1 - np.abs(ph * Pb) / 0.12, 0, 1))
+    L['f'] = L['f'] * (1 + wave * np.cos(4 * np.pi * (t - T0) / Pb))
+    return L
+
+
+def cbp_cases():
+    """Frozen like syn_cases: add cases with a new baseline, never edit old ones."""
+    C = []
+    for k, (Pb, Pp, depth, q) in enumerate([(10.3, 57.3, 0.0025, 0.5), (7.1, 44.9, 0.0020, 0.3), (14.6, 94.1, 0.0030, 0.28),
+                                              (4.2, 31.7, 0.0015, 0.8), (10.3, 66.3, 0.0012, 0.5)]):
+        C.append((f'circumbinary planet Pb={Pb} P={Pp} d={depth}', 'planet', dict(seed=600 + k, Pb=Pb, P=Pp, depth=depth, q=q)))
+    C.append(('circumbinary planet, eccentric binary and planet', 'planet',
+              dict(seed=610, Pb=10.3, P=57.3, depth=0.0025, q=0.5, ecc_b=0.2, ecc_p=0.06, days=600)))
+    for i in range(3):
+        C.append((f'binary, no planet {i}', 'noise', dict(seed=620 + i, Pb=(10.3, 4.2, 14.6)[i])))
+    C.append(('binary + leftover dips at a fixed binary phase', 'fake', dict(seed=630, Pb=10.3, leftover=(0.31, 5, 0.003))))
+    C.append(('binary + one glitch', 'fake', dict(seed=631, Pb=10.3, glitch=(1650.3, 0.01, 6.0))))
+    return C
+
+
+def run_cbp_case(case):
+    from transit import circumbinary as cb, inject
+    from transit.outcome import all_pass
+    name, kind, a = case
+    cal = current_cbp_cal()
+    T0 = 1502.0
+    eb = a.get('ecc_b', 0.0)
+    Btrue = cb.Binary(a['Pb'], T0, eb, 2.0 if eb else np.pi / 2)
+    L = cbp_lc(a['seed'], a['Pb'], T0, days=a.get('days', 420))
+    times = []
+    if kind == 'planet':
+        L, times = cb.inject(L, Btrue, a['P'], a['depth'], 13.0 * (a['P'] / 365.25) ** (1 / 3.), 1521.3, q=a['q'],
+                             ecc_p=a.get('ecc_p', 0.0), omega_p=1.0)
+    if 'leftover' in a:
+        ph, every, depth = a['leftover']
+        k = np.round((L['t'] - T0 - ph * a['Pb']) / (every * a['Pb']))
+        L['f'] = L['f'] * (1 - depth * (np.abs(L['t'] - T0 - ph * a['Pb'] - k * every * a['Pb']) < 0.15))
+    if 'glitch' in a:
+        L = inject.single(L, *a['glitch'][:1], a['glitch'][2], a['glitch'][1])
+    try:
+        B, _ = cb.binary_from_lightcurve(L, a['Pb'] * 1.001)        # the search measures the binary itself
+        res = cb.search(L, B)
+    except Exception as e:                                          # unmeasured: never a find, never a pass
+        return dict(name=name, kind=kind, found=False, passed=False, false_alarms=0, error=repr(e)[:200])
+    found = passed = False
+    fa = 0
+    for pk in res['peaks']:
+        V = cb.vet(res['prepped'], B, pk)
+        ok = all_pass(cb.gate(V, cal, known=dict(host=False, tce_periods=[])))
+        ev = np.array([e['tc'] for e in V['events']])
+        hit = kind == 'planet' and len(ev) >= 3 and np.mean([np.min(np.abs(np.array(times) - x)) < 0.3 for x in ev]) >= 0.6
+        found |= bool(hit)
+        passed |= bool(hit and ok)
+        fa += bool(ok and not hit)
+    return dict(name=name, kind=kind, found=bool(found), passed=bool(passed), false_alarms=int(fa))
+
+
+def circumbinary(procs=4):
+    with Pool(procs) as p:
+        rows = p.map(run_cbp_case, cbp_cases())
+    return dict(cbp_planets_pass=sum(r['passed'] for r in rows if r['kind'] == 'planet'),
+                cbp_false_alarms=sum(r['false_alarms'] for r in rows)), rows
+
+
 def fast(procs=4):
     cal = current_periodic_cal()
     kept, caught = answer_key()
@@ -241,7 +321,9 @@ def fast(procs=4):
              answer_key_planets_kept=kept, answer_key_fps_caught=caught)
     s, rows = synthetic(procs)
     m.update(s)
-    return m, dict(calibration=f"periodic_gates_v{cal['version']}", synthetic=rows)
+    c, crows = circumbinary(procs)
+    m.update(c)
+    return m, dict(calibration=f"periodic_gates_v{cal['version']}", synthetic=rows, circumbinary=crows)
 
 
 # ---------------------------------------------------------------- deep tier: real light curves (lccache / MAST)
