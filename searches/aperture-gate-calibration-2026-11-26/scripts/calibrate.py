@@ -28,7 +28,7 @@ OFF_WORDS = re.compile(r'\bNEB\b|nearby EB|off[- ]target|on (?:a )?neighbo|centr
 
 def template():
     import yaml
-    return yaml.safe_load(open(os.path.join(HERE, 'deep_tests_v3.draft.yaml')))
+    return yaml.safe_load(open(os.path.join(ROOT, 'calibration', 'deep_tests_v3.yaml')))   # measure overrides the widening factor and min_snr
 
 
 def sample(n_planets=40, n_off=30):

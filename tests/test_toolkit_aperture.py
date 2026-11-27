@@ -88,12 +88,14 @@ def test_real_transit_does_not_leak_into_transit_free_times(tmp_path, monkeypatc
     assert max(abs(r['outer']) for r in d['null']) < 0.2 * d['missing_outer'], d['null']
 
 
-def test_it_is_a_kill_test_and_unmeasured_blocks_a_pass():
-    assert aperture.TEST in CAL['kill_tests']
-    ok = [Check(t, PASS) for t in CAL['kill_tests'] if t != aperture.TEST]
-    assert pipeline.overall(ok + [Check(aperture.TEST, PASS)], CAL)[0] == 'pass'
-    assert pipeline.overall(ok + [Check(aperture.TEST, UNMEASURED)], CAL)[0] == 'unmeasured'
-    assert pipeline.overall(ok + [Check(aperture.TEST, FAIL)], CAL)[0] == 'fail'
+def test_it_is_recorded_but_cannot_change_a_verdict():
+    # deep_tests_v3: the aperture test is shown, not judged (calibration could not decide for most stars)
+    assert aperture.TEST in CAL['record_only_tests'] and aperture.TEST not in CAL['kill_tests']
+    ok = [Check(t, PASS) for t in CAL['kill_tests']]
+    for outcome in (PASS, UNMEASURED, FAIL):
+        assert pipeline.overall(ok + [Check(aperture.TEST, outcome)], CAL)[0] == 'pass'
+    # and a real kill test still decides with it present
+    assert pipeline.overall([Check(t, FAIL) for t in CAL['kill_tests']] + [Check(aperture.TEST, PASS)], CAL)[0] == 'fail'
 
 
 def test_combine_drops_one_wild_sector():

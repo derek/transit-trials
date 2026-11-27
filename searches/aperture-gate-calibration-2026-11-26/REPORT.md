@@ -61,14 +61,19 @@ test of the final rule.
 
 - A **fail** is reliable evidence on this sample: 0 of 40 planets, 4 of 30 known blends.
 - A **pass** is weak evidence, because blends closer than two-thirds of a pixel pass.
-- If "not measured" holds a candidate back, more than half of clear, confirmed planets would be held back at four
-  sectors of data. Whether that is the right trade is Derek's call; the cutoff file is not frozen until then.
-- Not yet measured: how many of these blends the existing difference-image test already catches, and how the "not
-  measured" share falls with all available sectors.
+- If "not measured" held a candidate back, more than half of clear, confirmed planets would be held back at four
+  sectors of data.
+
+**Decision (Derek, 26 November 2026): record it, don't block yet.** The test runs on every candidate and its result is
+shown in the case report, with a fail flagged, but it is not one of the tests that can change a verdict. That is what
+`calibration/deep_tests_v3.yaml` freezes (`record_only_tests`).
+
+Before it could become a blocking gate, two things need measuring: how many of these blends the existing
+difference-image test already catches, and how the "not measured" share falls with all available sectors.
 
 ## Files
 
 - `scripts/calibrate.py`: `sample`, `measure` (about 25 minutes on 4 cores once images are cached), `choose`.
-- `scripts/deep_tests_v3.draft.yaml`: the draft cutoff file used here. Not registered.
+- Cutoffs: `calibration/deep_tests_v3.yaml` (`aperture` block), frozen from this run.
 - `data/sample.json`, `data/measure.jsonl`, `data/calibration.json`.
 - TESS cut-outs are bulk data on local disk; `measure` fetches them again through `lccache`.

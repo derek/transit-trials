@@ -47,7 +47,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | `periodic_gates_v5.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single); search cutoff per score type from the upside-down null |
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
 | `gaia_flags_v1.yaml` | Gaia DR3 flags shown for survivors (RUWE, double image, orbits, eclipsing binaries, RV scatter, variability); information only |
-| `deep_tests_v2.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out |
+| `deep_tests_v3.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict) |
 
 To change one, add a new version and register it (`python3 tools/frozen.py --add ...`).
 
