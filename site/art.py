@@ -208,6 +208,7 @@ PLANET_PALETTES = {     # band colours, lightest first; picked by size class and
     ('subneptune', 'hot'): ['#96586a', '#55325a', '#c07a52', '#3c2444', '#a2604a'],
     ('rocky', 'cool'): ['#8fa3ad', '#5e7480', '#a9b9bf', '#4a606c', '#7b909a'],
     ('rocky', 'warm'): ['#b08a68', '#7a5a44', '#c4a482', '#5e4434', '#9a765a'],
+    ('earth', 'cool'): ['#2f6fc4', '#4a9a64', '#e8eef5', '#2a62b0', '#3f8f5a', '#dfe8f2'],
     ('rocky', 'hot'): ['#6a3c32', '#34201e', '#a8502a', '#221416', '#7c4030'],
 }
 
@@ -294,7 +295,7 @@ class Canvas:
             f'baseFrequency="{.9 / r:.4f} {3.2 / r:.4f}" numOctaves="3" seed="{self.rng.randint(1, 999)}"/>'
             f'<feDisplacementMap in="SourceGraphic" scale="{r * .22:.1f}" xChannelSelector="R" yChannelSelector="G"/></filter>')
         parts = [f'<rect x="{cx - r:.1f}" y="{cy - r:.1f}" width="{2 * r:.1f}" height="{2 * r:.1f}" fill="{pal[0]}"/>']
-        n = {'giant': 11, 'neptune': 7, 'subneptune': 5, 'rocky': 0}.get(cls, 5)
+        n = {'giant': 11, 'neptune': 7, 'subneptune': 5, 'rocky': 0, 'earth': 0}.get(cls, 5)
         if n:
             bands, y = [], cy - r * 1.2
             while y < cy + r * 1.2:
@@ -388,16 +389,23 @@ def scene_planet(cv, c, star, p):
     clip = cv.lens(lx, ly, lr, (dx + (dot + 9 if dot < 12 else dot), dy))
     cv.add(f'<g clip-path="url(#{clip})">')
     cv.star(lx - lr * 2.05, ly + 30, lr * 1.5, star['teff'])       # the star's edge, off to the left of the close-up
-    cv.planet(lx + 22, ly + 6, 112, (cls, warm), light=(-1, .1), ghost=lead, glow=star_rgb(star['teff']))
+    # the candidate, and Earth beside it to the same scale and in the same style, both inside the close-up
+    r_p, pxy, exy = 112.0, (lx + 22, ly + 6), None
+    if p.get('radius'):
+        if 100.0 / p['radius'] <= 38:           # Earth is small next to it: tuck it in the lower right
+            r_p, pxy, exy = 100.0, (lx + 2, ly - 22), (lx + 104, ly + 106)
+        elif p['radius'] >= 1.15:               # nearly Earth-sized: shrink the candidate so both fit side by side
+            r_p = max(70.0, 38.0 * p['radius'])
+            pxy, exy = (lx - 42, ly - 28), (lx + 92, ly + 78)
+    cv.planet(pxy[0], pxy[1], r_p, (cls, warm), light=(-1, .1), ghost=lead, glow=star_rgb(star['teff']))
+    earth = bool(exy) and 3 <= r_p / p['radius'] <= 62
+    if earth:
+        cv.planet(exy[0], exy[1], r_p / p['radius'], ('earth', 'temperate'), light=(-1, .1))
     cv.add('</g>')
-    earth = 112.0 / p['radius'] if p.get('radius') else None
-    if earth and 3 <= earth <= 46:      # Earth beside it, to the same scale as the close-up
-        ex, ey = lx + 118, ly + 128
-        cv.add(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="{earth:.1f}" fill="#3f7fd6" stroke="#bcd8ff" stroke-opacity=".8" stroke-width="1.2"/>')
-        cv.add(f'<path d="M{ex - earth * .5:.1f} {ey - earth * .2:.1f} q{earth * .4:.1f} {-earth * .5:.1f} {earth * .8:.1f} {earth * .1:.1f} q{-earth * .2:.1f} {earth * .6:.1f} {-earth * .8:.1f} {-earth * .1:.1f}z" fill="#5fae6a" opacity=".85"/>')
-        cv.label(ex + earth + 10, ey + 7, 'Earth, same scale', 'start', 18)
     cv.lens_rim(lx, ly, lr)
     cv.label(lx, ly + lr + 38, 'Close-up: imagined' + (', if it is there' if lead else ''), 'middle')
+    if earth:
+        cv.label(lx, ly + lr + 66, 'Small globe: Earth, to the same scale', 'middle', 19)
     if ratio:
         cv.label(dx, sy + rs + 52 if sy + rs + 52 < 490 else 486, 'Dark dot: its size against the star, to scale', 'middle', 21)
     name = c['name']
@@ -610,7 +618,7 @@ def render(c, case_dir=None):
     host = star_from_case(c, case_dir)
     given = [fill_star({k: float(v) if k != 'unseen' else v for k, v in s.items()},
                        {k: 'measured' for k in s if k in ('teff', 'radius', 'mass')}) for s in art.get('stars', [])]
-    cv = Canvas(tic, 690 if scene == 'planet' else H)
+    cv = Canvas(tic, 710 if scene == 'planet' else H)
     stars = given or [host]
     cv.sky(star_rgb(stars[0]['teff']))
     m = fact(c, r'period|eclips|inner pair', r'([\d.]+)(?: ± [\d.]+)? days')
