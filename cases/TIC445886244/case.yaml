@@ -8,13 +8,17 @@ order: 31
 found: {date: 2026-11-27, run: gaia-transit-candidates}
 origin: external
 sources:
-  - label: "Gaia DR3 vari_planetary_transit table (Panahi et al. 2022, A&A 663, A101)"
+  - label: "Gaia DR3 transit-candidate list, which first flagged this star (Panahi et al. 2022, A&A 663, A101)"
     url: "https://ui.adsabs.harvard.edu/abs/2022A&A...663A.101P"
     fetched: 2026-11-27
     claim: "Gaia DR3 lists this star as a possible transiting-planet host: 16 points in transit, period 1.4742 days, depth 21.8 mmag."
 publication: {state: none}
 headline: A Jupiter-sized dip every 1.47 days on a faint orange star that Gaia flagged. TESS confirms it at Gaia's period, but this star has no ready-made TESS light curve and the evidence is thinner.
 summary: |
+  **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
+  of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
+  found (ADS, 27 Nov 2026), it has not been published as a planet candidate.
+
   Gaia flagged this star as dipping every 1.4742 days. NASA's TESS pipelines made no light curve for it (it is faint,
   TESS magnitude 14.0), so we measured it ourselves from four sectors of TESS images. The dip is there at exactly
   Gaia's period, about 1.4% deep. It is not a NASA candidate, and we found no paper that names it.
