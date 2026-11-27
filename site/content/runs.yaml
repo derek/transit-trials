@@ -479,3 +479,15 @@
     - {label: Passed the gates, n: 0, note: "first failures: one dip only 7, wavy light between dips 7, second eclipse 2, odd/even 1, depth 1"}
   completeness: "8 fake planets planted: 7 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4f-2026-11-27/data/injections.json
+- id: hot-subdwarfs-s2a
+  name: Eclipses and transits around hot subdwarf stars (fainter slice, G 14.5-15.5)
+  date: 2026-11-27
+  kind: planets
+  sample: 991 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 14.5-15.5 and TESS 2-minute data (1,315 fainter ones queued)
+  result: "Nothing new. The 3 stars above the strict noise level, and 6 more above this slice's own lower noise level, are all catalogued eclipsing or reflection binaries (for example V470 Cam and the planetary-nebula nucleus A 46)"
+  funnel:
+    - {label: Stars searched, n: 991}
+    - {label: Signals above the strict noise level after the cheap gates, n: 3, note: "9 stars above this slice's own upside-down noise level"}
+    - {label: Not already known, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 128 were found and 10 passed every check at the strict level (45 at this slice's own level); none smaller than 6 Earth radii passed. No new one-off dips."
+  source: searches/hot-subdwarfs-s2a-2026-11-27/numbers.md
