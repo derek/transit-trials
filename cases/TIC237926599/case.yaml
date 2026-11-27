@@ -24,6 +24,10 @@ summary: |
   TESS pixel. That star would need to dim by about 10%, which an eclipsing binary easily does. TRICERATOPS gives a
   54-60% chance of a false positive. A ground-based telescope can separate stars 8 arcseconds apart, so one
   transit observed from the ground would settle most of this.
+
+  A 27 November re-check with every sector makes the faint star less likely (the real dip behaves like fake dips
+  placed on the target), but not by enough to rule it out. And most of the false-positive chance is a companion star
+  bound to the target itself, which no pixel test can see.
 status_line: Candidate, not settled. Not submitted anywhere.
 facts:
   - {label: Period, value: "11.1827 days", source: data/target.json}
@@ -39,6 +43,8 @@ tests:
   - {test: secondary, outcome: pass, result: "No second eclipse: 85 ± 121 ppm at phase 0.5 (TESS-SPOC)."}
   - {test: density, outcome: caveat, result: "TESS-SPOC: star density 2.9 g/cc (0.4-7.7), consistent with our 0.93, path b 0.73. QLP prefers a grazing path (b 1.06), which would allow a much larger body. The two disagree."}
   - {test: pixels, outcome: caveat, result: "The target fits best over 11 sectors, but a G 17.3 star 8\" away is only slightly worse (Δχ² 8.2, under the cutoff of 9 needed to exclude it; two G 21 stars are also not excluded, but they are far too faint). Fake dips on the target and on a neighbour 47\" away come back where they were put."}
+  - {test: pixels, outcome: caveat, result: "27 Nov, all 24 usable sectors and a calibrated test. Score = how much better the target fits than the 8\" star. Real dip: +6.0. Five fake dips on the target: +6.3 ± 8.0. Five on the 8\" star: −15.0 ± 7.6. The real dip looks like the target fakes and sits 2.8 scatters from the neighbour fakes: leaning to the target, short of the 3 needed to exclude. (source: searches/settle-leads-2026-11-27/data/pixel/cal_summary.json)"}
+  - {test: independent, outcome: unmeasured, result: "DECam's archive (NOIRLab Source Catalog DR2) has 27 images of the 8\" star from 2014 to 2018. None was taken during a dip (the closest is 2.2 hours from mid-dip), so it can't say whether that star dims. (source: searches/settle-leads-2026-11-27/data/nsc/7879_nsc_fold.json)"}
   - {test: faint_neighbour, outcome: fail, result: "The G 17.3 star 8\" away is bright enough: a 9.8% eclipse would do it, and neither the pixels nor its own light curve can rule that out."}
   - {test: companion, outcome: info, result: "RUWE 1.31 (79th percentile of similar stars). A companion star of 0.4-1.0 solar masses hosting the dip fits as well as the target, with a body of 7-13 Earth radii; 0.3 or less is disfavoured."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on either pipeline."}

@@ -68,3 +68,6 @@ A pixel test is only as good as its fake-dip control. Here the control failed, s
 
 - `numbers.md`: every number above, recomputed from the raw output named next to it.
 - `data/`: the raw outputs (JSON/CSV) of each test. Scripts: `searches/toi-revet-batch-2026-11-26/scripts/`.
+
+## Update, 27 Nov 2026: the last neighbour is excluded
+**Status now: survives every desk test (not validated).** With 33 sectors, the only star the pixels had not excluded was a G 20.0 star 19" away. In a calibrated test, three fake dips placed on that star scored −43.9 ± 6.4 and three on the target −2.3 ± 6.8; the real dip scores +7.9, eight scatters from the neighbour set. DECam's archive has 5 images of that star, none during a dip. Still needed: sharp imaging for a companion under 2". Details: [27 Nov report](../../searches/settle-leads-2026-11-27/REPORT.md).

@@ -60,3 +60,6 @@ The last column asks: would an eclipsing pair of stars (blended in, or bound to 
 
 - `numbers.md`: every number above, recomputed from the raw output named next to it.
 - `data/`: the raw outputs (JSON/CSV) of each test. Scripts: `searches/toi-revet-batch-2026-11-26/scripts/`.
+
+## Update, 27 Nov 2026
+Unchanged. No new TESS sectors exist. The variable star 238" away with nearly the same period is 11 pixels off and 1.5 magnitudes fainter, so it can't add light to the target. Only radial velocities can tell a planet from a small star here. Details: [27 Nov report](../../searches/settle-leads-2026-11-27/REPORT.md).

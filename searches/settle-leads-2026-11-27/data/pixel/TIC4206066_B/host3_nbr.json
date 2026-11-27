@@ -1,0 +1,44 @@
+{
+ "tag": "nbr",
+ "excluded_sectors": "",
+ "version": "host v3 (plane background, 4 px window, per-sector chi2 rescale)",
+ "sectors": [
+  6,
+  32,
+  98,
+  110
+ ],
+ "scales": {
+  "6": 1.3,
+  "32": 1.9,
+  "98": 2.48,
+  "110": 1.0
+ },
+ "per_sector_det": {
+  "6": 921.6,
+  "32": 916.6,
+  "98": 344.1,
+  "110": 6.4
+ },
+ "best": {
+  "source_id": "3220385243255181952",
+  "G": 16.948019,
+  "sep": 55.97890660257493,
+  "is_target": false
+ },
+ "target_dchi2_vs_best": 2180.5614424838454,
+ "target_dchi2_vs_nodip": 8.173890765820943,
+ "next_other": {
+  "source_id": "3220385243255181952",
+  "G": 16.948019,
+  "sep": 55.97890660257493,
+  "dchi2_vs_best": 0.0
+ },
+ "not_excluded_dchi2_lt9": [
+  {
+   "source_id": "3220385243255181952",
+   "phot_g_mean_mag": 16.948019,
+   "sep": 55.97890660257493
+  }
+ ]
+}
