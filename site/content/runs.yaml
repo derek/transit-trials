@@ -567,3 +567,15 @@
     - {label: Not already known, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 110 were found and 6 passed every check at the strict level (27 at this slice's own level); none of 3 Earth radii or smaller passed. No new one-off dips."
   source: searches/hot-subdwarfs-s2b-2026-11-27/numbers.md
+- id: hot-subdwarfs-ffi-s1
+  name: Eclipses and transits around hot-subdwarf candidates with no 2-minute TESS data (full-frame images)
+  date: 2026-11-27
+  kind: planets
+  sample: 1,076 Gaia hot-subdwarf candidates brighter than G 14.5 that TESS never watched at 2-minute cadence; 406 have a ready-made full-frame light curve (10-minute or 200-second exposures), the other 637 are not measured yet
+  result: "Nothing that could be a planet or a companion of the hot subdwarf. Of 3 stars above the noise level, one (TIC 155486257) is an eclipsing binary with two unequal eclipses, not in the catalogues we checked, and two are noise; another dip comes from a known eclipsing binary next door"
+  funnel:
+    - {label: Stars searched, n: 406}
+    - {label: Signals above this slice's own noise level after the cheap gates, n: 3}
+    - {label: Not ruled out by hand, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 156 were found and 104 passed every check at this slice's own noise level (15 at the strict 2-minute level); 3 Earth radii and larger passed 79 of 122. No one-off dips."
+  source: searches/hot-subdwarfs-ffi-s1-2026-11-27/numbers.md
