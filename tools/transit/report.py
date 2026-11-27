@@ -50,6 +50,7 @@ PLAIN = {
     'stellar.lamost_teff': ('Star temperature, LAMOST', 'TIC temperature vs a LAMOST spectrum (info only)', 'n/a'),
     'stellar.lamost_logg': ('Star size, LAMOST', 'Surface gravity from our star size vs a LAMOST spectrum: low gravity means a bigger star (info only)', 'n/a'),
     'stellar.lamost_rv': ('Star speed, LAMOST', 'Speed change between LAMOST spectra on different nights: a sign of a companion star (info only)', 'n/a'),
+    'gaia.pm_anomaly': ('Hipparcos-Gaia wobble', 'Change in the star\'s motion between Hipparcos (1991) and Gaia (2016): an unseen companion on a years-long orbit (info only)', 'n/a'),
     'gaia.variability': ('Gaia variability class', 'Gaia saw the star vary on its own, and what kind of variable it looks like (info only)', 'n/a'),
 }
 MARK = {PASS: 'pass', FAIL: '**FAIL**', UNMEASURED: 'not measured', INFO: 'info'}

@@ -171,13 +171,17 @@ def record_only(check, cal_deep):
 
 def _gaia_flags(st, P, depth):
     """Gaia DR3 companion / variability flags for a survivor (transit.gaia_checks). Outcome always 'info'."""
-    from . import gaia_checks
+    from . import gaia_checks, pma
     from .outcome import Check, INFO
-    try:
-        return gaia_checks.run(st, P=P, depth=depth)
-    except Exception as e:                       # never let an information-only step break the deep stage
-        return [Check('gaia.companion', INFO, None, '', f'not measured: Gaia flags step failed ({type(e).__name__}: {e})'[:300],
-                      extra=dict(flag=None))]
+    out = []
+    for name, fn, test in (('Gaia flags', lambda: gaia_checks.run(st, P=P, depth=depth), 'gaia.companion'),
+                           ('Hipparcos-Gaia motion', lambda: pma.run(st), 'gaia.pm_anomaly')):
+        try:
+            out += fn()
+        except Exception as e:                   # never let an information-only step break the deep stage
+            out.append(Check(test, INFO, None, '', f'not measured: {name} step failed ({type(e).__name__}: {e})'[:300],
+                             extra=dict(flag=None)))
+    return out
 
 
 def _star_params(st, sm):
