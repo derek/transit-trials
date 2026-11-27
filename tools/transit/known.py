@@ -1,4 +1,5 @@
-"""Is this signal already known? TOI, CTOI, NASA SPOC TCE and extra-catalogue cross-match.
+"""Is this signal already known? TOI, CTOI, NASA SPOC TCE (2-minute lists and full-frame reports) and
+extra-catalogue cross-match.
 
 Periodic signals: match at every period ratio n/m with n, m <= 10 (tools/gates.period_match), because
 the search often locks on to 2-5x or 1/2-1/5 of the true period. Single dips: is the star a TOI/CTOI
@@ -173,6 +174,116 @@ def for_star(tic):
         out['tce_epochs'] = [(float(p), float(t0)) for p, t0 in zip(c['tce_period'], c['tce_time0bt']) if p == p and t0 == t0]
         out['tce_dicco_msky'] = [float(x) for x in c['tce_dicco_msky'].dropna()]
     return out
+
+
+# ----------------------------------------------------------------------------
+# TESS-SPOC full-frame-image detections. The bulk TCE lists above cover 2-minute targets only. Since 2021 the
+# same pipeline also searches full-frame targets (all stars within 100 pc, or T <= 13.5, or H <= 10) and files
+# each detection as a "Data Validation" product at MAST (HLSP tess-spoc), one per star and search, not in any
+# list. TIC 38699429.01 was there (Sectors 56-69, made Sept 2024) while our paper said no TCE existed.
+MAST_INVOKE = 'https://mast.stsci.edu/api/v0/invoke'
+MAST_FILE = 'https://mast.stsci.edu/api/v0.1/Download/file'
+FFI_TCE_MAX_AGE_DAYS = 30          # new multi-sector searches appear a few times a year
+
+
+def _mast_invoke(service, params):
+    import json
+    lc = _data.lc
+    req = dict(service=service, format='json', params=params, pagesize=20000, page=1)
+    b = lc._http(MAST_INVOKE, method='POST', data={'request': json.dumps(req)}, allow_404=False, timeout=300)
+    j = json.loads(b)
+    if j.get('status') != 'COMPLETE' or 'data' not in j:
+        raise lc.FetchError('MAST %s: %s' % (service, str(j.get('msg') or j.get('status'))[:200]))
+    return j['data']
+
+
+def parse_dv_xml(b):
+    """[dict(period, t0 (BTJD), mes, n_transits, depth_ppm, eb_flag)] from a SPOC DV results XML."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(b)
+    name = lambda el: el.tag.split('}')[-1]
+    out = []
+    for pr in root.iter():
+        if name(pr) != 'planetResults':
+            continue
+        pc = next((el for el in pr.iter() if name(el) == 'planetCandidate'), None)
+        if pc is None:
+            continue
+        depth = None
+        for fit in pr.iter():
+            if name(fit) == 'allTransitsFit':
+                for mp in fit.iter():
+                    if name(mp) == 'modelParameter' and mp.attrib.get('name') == 'transitDepthPpm':
+                        depth = float(mp.attrib['value'])
+        out.append(dict(period=float(pc.attrib['orbitalPeriodInDays']), t0=float(pc.attrib['epochTjd']),
+                        mes=float(pc.attrib['maxMultipleEventSigma']), n_transits=int(float(pc.attrib['observedTransitCount'])),
+                        depth_ppm=depth, eb_flag=pc.attrib.get('suspectedEclipsingBinary') == 'true'))
+    return out
+
+
+def _ffi_chunk(ids):
+    """{tic: row} for a batch of stars: every TESS-SPOC DV product MAST holds, with its TCEs. Raises on outage."""
+    lc = _data.lc
+    rows = _mast_invoke('Mast.Caom.Filtered', dict(
+        columns='obsid,obs_id,target_name,dataURL',
+        filters=[dict(paramName='provenance_name', values=['TESS-SPOC']),
+                 dict(paramName='target_name', values=[str(int(i)) for i in ids])]))
+    out = {str(int(i)): dict(products=[]) for i in ids}
+    for r in rows:
+        oid, url = str(r.get('obs_id') or ''), str(r.get('dataURL') or '')
+        if not oid.endswith('_dvt') or str(r.get('target_name')) not in out:
+            continue
+        xml_uri = url.replace('_dvt.fits', '_dvr.xml')
+        if not xml_uri.endswith('_dvr.xml'):
+            raise lc.FetchError('unexpected DV product name ' + url[:120])
+        b = lc._http(MAST_FILE, params={'uri': xml_uri}, allow_404=False)
+        out[str(r['target_name'])]['products'].append(dict(obs_id=oid, uri=xml_uri, tces=parse_dv_xml(b)))
+    return out
+
+
+def ffi_tces(tics):
+    """{tic (int): row} where row = dict(products=[dict(obs_id, uri, tces=[...])], _fetched_utc). Looked up in
+    batches through the shared cache and refreshed after FFI_TCE_MAX_AGE_DAYS. Raises FetchError on an outage."""
+    import calendar, time
+    def fresh(row):
+        try:
+            ts = calendar.timegm(time.strptime(row['_fetched_utc'][:19], '%Y-%m-%dT%H:%M:%S'))
+        except Exception:
+            return False
+        return 'products' in row and time.time() - ts < FFI_TCE_MAX_AGE_DAYS * 86400
+    got = _data.lc._json_cached_many([int(t) for t in tics], 'tess_spoc_ffi_dv', _ffi_chunk, chunk=200, valid=fresh)
+    return {int(k): v for k, v in got.items()}
+
+
+def ffi_check(tic, P=None, row=None, match=None):
+    """known.ffi_tce (information only): did NASA's full-frame search flag this star, and at this period?
+
+    P None (single dip): any TCE on the star is reported. An outage, or an unreadable product, is 'not
+    measured'. A match does not rule the signal out; it means the detection is not new, and any novelty
+    claim must say so. match = dict(max_n_m, tolerance) from the deep calibration (period ratios tried)."""
+    from .outcome import Check, INFO
+    from gates import period_match
+    mcal = dict(known_object_match=match or dict(max_n_m=10, tolerance=0.003))
+    name, cut = 'known.ffi_tce', 'information only'
+    try:
+        row = row if row is not None else ffi_tces([tic])[int(tic)]
+        prods = row['products']
+        tces = [dict(t, obs_id=p['obs_id']) for p in prods for t in p['tces']]
+        when = row.get('_fetched_utc', '')
+    except Exception as ex:
+        return Check(name, INFO, None, cut, f'not measured: MAST TESS-SPOC look-up failed ({type(ex).__name__}: {ex})'[:300],
+                     extra=dict(flag=None))
+    hits = [t for t in tces if P is None or period_match(float(P), [t['period']], mcal)]
+    if not tces:
+        return Check(name, INFO, 0, cut, f'no TESS-SPOC full-frame detection report for this star (MAST, fetched {when})',
+                     extra=dict(flag=False, fetched_utc=when, n_products=len(prods)))
+    lab = '; '.join(f"P={t['period']:.5f} d, MES {t['mes']:.1f}, {t['obs_id'].split('-', 1)[-1].replace('_tess_v1_dvt', '')}"
+                    for t in (hits or tces)[:4])
+    if hits:
+        txt = f'NASA\'s full-frame search already flagged this signal ({lab}); the detection is not new (MAST, fetched {when})'
+    else:
+        txt = f'NASA\'s full-frame search flagged this star at other periods only ({lab}) (MAST, fetched {when})'
+    return Check(name, INFO, len(hits), cut, txt, extra=dict(flag=bool(hits), fetched_utc=when, tces=tces[:10]))
 
 
 def tce_transit_near(epochs, t, window=0.3):

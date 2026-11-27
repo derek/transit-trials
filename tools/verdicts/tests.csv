@@ -109,3 +109,5 @@ cbp.corrected_clock,cbp,"Corrected-clock circumbinary search (tools/transit/circ
 kepler.transit,kepler,"Kepler/K2 light curves (tools/transit/kepler.py): the dip at the TESS period seen again years earlier. Value = Kepler depth / TESS depth. Info only (kepler_v1).",
 kepler.secondary,kepler,"Kepler/K2: depth of a second dip half an orbit later (eclipsing-pair sign). Value = depth. Info only (kepler_v1).",
 kepler.odd_even,kepler,"Kepler/K2: odd vs even dip depths. Value = difference in sigma. Info only (kepler_v1).",
+known.ffi_tce,known,"NASA TESS-SPOC full-frame detection reports (Data Validation products at MAST) for this star. Value = number of reported signals matching our period at a ratio n/m up to 10; information only.",0 = not reported at this period
+stellar.density_eccentric,stellar,"Smallest orbital eccentricity that would bring the transit-fit density and the measured star density together. The density test assumes a circular orbit; information only.",flagged above 0.3

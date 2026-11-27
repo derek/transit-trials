@@ -23,7 +23,8 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - Start a hold-out fit from scratch, never from a fit that saw the held-out data.
 - Report every comparison you computed, misses included, and quote the spread between methods next to the statistical error.
 - Write `provenance.json` next to each run's output (`tools/provenance.py`).
-- Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`. NASA also keeps a separate full-frame (TESS-SPOC FFI) detection report per star, which the toolkit does not read yet: check it at MAST before writing that NASA never detected a signal (TIC 38699429.01 was detected there in 2024; [reviews/2026-11-27-ffi-detection-recheck.md](reviews/2026-11-27-ffi-detection-recheck.md)).
+- Cross-match TOIs, CTOIs and SPOC TCEs before vetting, at period ratios n/m up to 10, and quote the list's `fetched_utc`.
+- Before writing that NASA did not detect a signal, check NASA's second list too: the TESS-SPOC full-frame detection reports at MAST (`known.ffi_check`, test `known.ffi_tce`). The bulk TCE lists cover 2-minute targets only.
 - Look up a TIC star's Gaia data with `lc.gaia_for_tic(tic)`. The TIC's GAIA column holds **DR2** ids, which are not always the same number in DR3 (TIC 193980106); using it as a DR3 id fails silently.
 - Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
 

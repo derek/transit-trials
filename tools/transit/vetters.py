@@ -34,12 +34,17 @@ def leo(tic, t, f, e, P, t0, dur_d, sm, st):
                     e_logg=0.1, rho=rho, e_rho=rho * np.hypot(Me / M, 3 * Re / R), u1=float(u1), u2=float(u2))
         o = np.argsort(t)
         tl = TCELightCurve(int(tic), t[o], f[o], f[o], e[o], P, t0, dur_d)
-        with contextlib.redirect_stdout(io.StringIO()):
+        log = io.StringIO()
+        with contextlib.redirect_stdout(log):
             tl.compute_flux_metrics(star, verbose=False)
             fa = check_thresholds(tl.metrics, 'FA', verbose=False)
             fp = check_thresholds(tl.metrics, 'FP', verbose=False)
         keys = ['MES', 'N_transit', 'SHP', 'DMM', 'CHI', 'sig_pri', 'sig_sec', 'sig_oe', 'V_shape', 'Rp', 'rho']
         met = {k: float(tl.metrics[k]) for k in keys if k in tl.metrics and np.ndim(tl.metrics[k]) == 0}
+        from .outcome import outage_in
+        bad = outage_in(log.getvalue())
+        if bad:
+            return Check('vet.leo', UNMEASURED, None, 'no FA/FP flag', f'not measured: the tool\'s log says a service was down ("{bad}")')
         flagged = bool(fa) or bool(fp)
         return Check('vet.leo', FAIL if flagged else PASS, met.get('MES'), 'no FA/FP flag',
                      f"FA={bool(fa)} FP={bool(fp)}", extra=dict(metrics=met, FA=bool(fa), FP=bool(fp)))
@@ -76,13 +81,40 @@ def _patch_triceratops():
     aqg.Gaia = _Shim()
 
 
-def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, ra=None, dec=None, validate_below=0.015):
-    """phase: time from mid-transit (days), flux near transit. Returns Check('fpp.triceratops')."""
+# What TRICERATOPS 1.1 prints when it could not get its star lists and quietly dropped scenarios.
+TRICERATOPS_DEGRADED = ('TRILEGAL unavailable', 'No field-star population', 'Could not obtain a field-star population', 'will be skipped',
+                        'returned no field stars', 'could not be characterized', 'raised exception. Ignoring')
+
+
+def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, ra=None, dec=None, validate_below=0.015,
+                n_runs=1, nfpp_below=None, exptime=None, nsamples=None, parallel=False, inputs=None):
+    """phase: time from mid-transit (days), flux near transit. Returns Check('fpp.triceratops').
+
+    n_runs: calc_probs is repeated this many times on one target and the mean FPP and NFPP are judged
+    (the tool's authors advise about 20; the scatter between runs is recorded). nfpp_below: validating also
+    needs the mean NFPP below this (Giacalone et al. 2021: 0.001); None keeps the old FPP-only rule.
+    exptime (days): the exposure time of the points given; None leaves the tool's 2-minute default.
+    inputs: anything the caller wants written next to the score (which fit, which cadence ...).
+    A captured log that shows the tool lost a star list, or any outage phrase, makes the result unmeasured."""
     lab = f'FPP < {validate_below} validates (failing does not rule out)'
+    if nfpp_below is not None:
+        lab = f'FPP < {validate_below} and NFPP < {nfpp_below} validate (failing does not rule out)'
+    rec = dict(depth=float(depth), P=float(P), n_points=int(len(phase)), flux_err=float(flux_err),
+               sectors=[int(x) for x in sectors], n_runs=int(n_runs), parallel=bool(parallel),
+               exptime_days=None if exptime is None else float(exptime), nsamples=nsamples, **(inputs or {}))
     try:
+        if int(n_runs) < 1:
+            raise ValueError('n_runs must be at least 1')
         _patch_triceratops()
         import triceratops.triceratops as tr
-        with contextlib.redirect_stdout(io.StringIO()):
+        kw = {}
+        if exptime is not None:
+            kw['exptime'] = float(exptime)
+        if nsamples is not None:
+            kw['nsamples'] = int(nsamples)
+        log = io.StringIO()
+        runs = []
+        with contextlib.redirect_stdout(log):
             T = tr.target(ID=int(tic), sectors=np.array(sectors), search_radius=10)
             if apertures is None:
                 apertures = []
@@ -92,14 +124,38 @@ def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, r
                     apertures.append(np.array([[cx + dx, cy + dy] for dx in range(-2, 3) for dy in range(-2, 3)
                                                if np.hypot(cx + dx - tx, cy + dy - ty) < 1.5]))
             T.calc_depths(tdepth=float(depth), all_ap_pixels=apertures)
-            T.calc_probs(time=np.asarray(phase), flux_0=np.asarray(flux), flux_err_0=float(flux_err), P_orb=float(P),
-                         parallel=False)
-        fpp, nfpp = float(T.FPP), float(T.NFPP)
-        if not np.isfinite(fpp):
-            return Check('fpp.triceratops', UNMEASURED, None, lab, 'FPP not finite')
-        top = T.probs.sort_values('prob', ascending=False).head(5)[['ID', 'scenario', 'prob']].values.tolist()
-        return Check('fpp.triceratops', PASS if fpp < validate_below else INFO, fpp, lab,
-                     f'NFPP {nfpp:.2g}' + ('' if fpp < validate_below else f'; not validated (needs < {validate_below}); not a rejection'),
-                     extra=dict(NFPP=nfpp, top=top))
+            for _ in range(int(n_runs)):
+                T.calc_probs(time=np.asarray(phase), flux_0=np.asarray(flux), flux_err_0=float(flux_err), P_orb=float(P),
+                             parallel=bool(parallel), **kw)
+                runs.append((float(T.FPP), float(T.NFPP)))
+        return _triceratops_result(runs, log.getvalue(), validate_below, nfpp_below, lab, rec,
+                                   T.probs.sort_values('prob', ascending=False).head(5)[['ID', 'scenario', 'prob']].values.tolist())
     except Exception as ex:
-        return Check('fpp.triceratops', UNMEASURED, None, lab, f'{type(ex).__name__}: {ex}'[:300])
+        return Check('fpp.triceratops', UNMEASURED, None, lab, f'{type(ex).__name__}: {ex}'[:300], extra=dict(inputs=rec))
+
+
+def _triceratops_result(runs, log, validate_below, nfpp_below, lab, rec, top):
+    """Turn the per-run (FPP, NFPP) pairs and the captured log into one Check. Split out so tests can reach it."""
+    from .outcome import outage_in
+    bad = outage_in(log, extra=TRICERATOPS_DEGRADED)
+    if bad:
+        return Check('fpp.triceratops', UNMEASURED, None, lab,
+                     f'not measured: the tool\'s log says a service was down or a star list was missing ("{bad}")',
+                     extra=dict(inputs=rec, runs=runs, log_tail=log[-400:]))
+    a = np.array(runs, float).reshape(-1, 2)
+    if not len(a) or not np.all(np.isfinite(a)):
+        return Check('fpp.triceratops', UNMEASURED, None, lab, 'FPP or NFPP not finite', extra=dict(inputs=rec, runs=runs))
+    fpp, nfpp = float(a[:, 0].mean()), float(a[:, 1].mean())
+    sd = lambda v: float(np.std(v, ddof=1)) if len(v) > 1 else None
+    good = fpp < validate_below and (nfpp_below is None or nfpp < nfpp_below)
+    why = f'NFPP {nfpp:.2g}'
+    if len(a) > 1:
+        why = (f'mean of {len(a)} runs: FPP {fpp:.3g} (range {a[:, 0].min():.3g} to {a[:, 0].max():.3g}), '
+               f'NFPP {nfpp:.2g} (range {a[:, 1].min():.2g} to {a[:, 1].max():.2g})')
+    if not good:
+        need = f'< {validate_below}' + ('' if nfpp_below is None else f' and NFPP < {nfpp_below}')
+        why += f'; not validated (needs {need}); not a rejection'
+    return Check('fpp.triceratops', PASS if good else INFO, fpp, lab, why,
+                 extra=dict(NFPP=nfpp, top=top, runs=runs, FPP_sd=sd(a[:, 0]), NFPP_sd=sd(a[:, 1]),
+                            FPP_range=[float(a[:, 0].min()), float(a[:, 0].max())],
+                            NFPP_range=[float(a[:, 1].min()), float(a[:, 1].max())], inputs=rec))
