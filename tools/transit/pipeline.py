@@ -169,6 +169,45 @@ def record_only(check, cal_deep):
                  extra=dict(check.extra or {}, recorded_outcome=check.outcome))
 
 
+def rule_out(check, cal_deep, star_mass=None):
+    """A test listed in the cutoff file's rule_out_tests (deep_tests_v4 on) can rule a candidate out but never holds
+    one back: a clear warning turns its 'info' outcome into 'fail'; no warning, or no data, leaves it 'info'.
+    Kinds:
+      'flag'            extra['flag'] is True;
+      'heavy_companion' a Gaia DR3 orbit at the transit period (extra['matched']) whose companion is heavier than
+                        rule_out_min_companion_mjup even at its minimum mass (gaia_checks.companion_min_mass_mjup,
+                        star_mass in solar masses). A planet-mass or unknown-mass orbit stays information only."""
+    from .outcome import Check, FAIL, INFO
+    from .gaia_checks import companion_min_mass_mjup
+    kind = (cal_deep.get('rule_out_tests') or {}).get(check.test)
+    ex = check.extra if isinstance(check.extra, dict) else {}
+    if kind is None or check.outcome != INFO or ex.get('flag') is not True:
+        return check
+    why = check.reason[len('FLAGGED: '):] if check.reason.startswith('FLAGGED: ') else check.reason
+    if kind == 'heavy_companion':
+        lim = cal_deep['rule_out_min_companion_mjup']
+        m = [companion_min_mass_mjup(o, star_mass) for o in ex.get('matched') or []]
+        m = [x for x in m if x == x]                      # drop NaN (mass unknown)
+        if not ex.get('period_match') or not m or max(m) <= lim:
+            return check
+        mm = max(m)
+        why += ('; the companion shows its own light (double-lined), so it is a star' if mm == float('inf') else
+                f'; companion at least {mm:.0f} Jupiter masses (limit {lim})')
+        ex = dict(ex, companion_min_mjup=mm)
+    elif kind != 'flag':
+        raise ValueError(f'rule_out_tests: unknown kind {kind!r} for {check.test}')
+    return Check(check.test, FAIL, check.value, check.cut, f'Ruled out by Gaia: {why}', extra=dict(ex, rule_out=kind))
+
+
+def _mass(sm, st):
+    """Star mass (solar) for the Gaia companion-mass check: ours (transit/star.py), else the TIC's, else None."""
+    from .outcome import num, ok
+    for v in ((sm or {}).get('M'), (st or {}).get('mass')):
+        if ok(num(v)) and num(v) > 0:
+            return num(v)
+    return None
+
+
 def _gaia_flags(st, P, depth):
     """Gaia DR3 companion / variability flags for a survivor (transit.gaia_checks). Outcome always 'info'."""
     from . import gaia_checks, pma
@@ -244,7 +283,7 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
                             f"{len(notex)} not excluded by the pixels", extra=dict(not_excluded=notex[:10])))
     checks.append(_vt.leo(tic, t, f, np.full(len(t), sd), P, t0, dur, sm, st))
     lap('leo')
-    checks += _gaia_flags(st, P, depth)                # information only (gaia_flags_v1): no verdict change
+    checks += [rule_out(c, cal_deep, _mass(sm, st)) for c in _gaia_flags(st, P, depth)]   # deep_tests_v4: rule-out only
     checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
     lap('gaia_flags')
     if run_triceratops == 'survivors':
@@ -283,14 +322,15 @@ def deep_single(tic, m, ev, cal_deep, L=None, st=None):
     if 'aperture' in cal_deep:
         ap, nbr, det['aperture'] = _ap.run(tic, dict(kind='single', tc=m['tc'], dur=ev[1] / 24), depth, st, cal_deep)
         checks += [record_only(ap, cal_deep), nbr]
-    checks += _gaia_flags(st, None, depth)             # information only (gaia_flags_v1): no verdict change
+    checks += [rule_out(c, cal_deep, _mass(sm, st)) for c in _gaia_flags(st, None, depth)]   # deep_tests_v4: rule-out only
     checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
     return checks, det
 
 
 def overall(checks, cal_deep):
-    """'fail' if any kill test failed, 'unmeasured' if one could not be run, else 'pass'."""
-    kill = set(cal_deep['kill_tests'])
+    """'fail' if any kill test or rule-out test failed, 'unmeasured' if a kill test could not be run, else 'pass'.
+    Rule-out tests (deep_tests_v4) only ever fail or stay 'info', so they never make a verdict 'unmeasured'."""
+    kill = set(cal_deep['kill_tests']) | set(cal_deep.get('rule_out_tests') or {})
     k = [c for c in checks if (c.extra.get('test', c.test) if isinstance(c.extra, dict) else c.test) in kill or c.test in kill]
     if any(c.outcome == 'fail' for c in k):
         return 'fail', '; '.join(c.reason or c.test for c in k if c.outcome == 'fail')

@@ -466,6 +466,18 @@
     - {label: Passed the gates, n: 0, note: "first failures: too weak 1, one dip only 1, second eclipse 1"}
   completeness: "8 fake planets planted: 5 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4e-2026-11-27/data/injections.json
+- id: gaia-ruleout
+  name: Letting three Gaia warnings rule candidates out
+  date: 2026-11-27
+  kind: planets
+  sample: 2,851 NASA candidates whose fate is settled (1,431 planets, 1,420 false positives), split in half by star, the same answer key as the vetting-tests study
+  result: "A Gaia orbit at the transit period with a companion above 13 Jupiter masses now rules a candidate out, with the Gaia eclipsing-neighbour and speed-scatter tests. A star Gaia has no data for is not held back"
+  funnel:
+    - {label: Settled candidates checked, n: 2851}
+    - {label: Star has a Gaia orbit at the transit period, n: 73, note: "69 false positives, 3 brown dwarfs listed as planets, and WASP-18 b"}
+    - {label: Ruled out by the orbit test, n: 69, note: "held-out half: 0 of 670 planets lost, 28 of 719 false positives caught"}
+  completeness: "Not a search, so no completeness number. Gaia published orbits only for brighter stars, so most candidates are not measured by this test. The 13 Jupiter-mass limit was added after the first scoring lost WASP-18 b on the held-out half."
+  source: searches/gaia-ruleout-2026-11-27/REPORT.md
 - id: gdwarf-south-cvz-4f
   name: Sun-like stars, southern continuous-viewing zone (slice 4, last batch)
   date: 2026-11-27

@@ -50,7 +50,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | `lamost_v1.yaml` | when a LAMOST spectrum disagrees on temperature or surface gravity, or shows the star's speed changing; information only |
 | `star_params_v1.yaml` | when our star size or temperature disagrees with Gaia DR3's own; information only |
 | `gaia_flags_v1.yaml` | Gaia DR3 flags shown for survivors (RUWE, double image, orbits, eclipsing binaries, RV scatter, variability); information only |
-| `deep_tests_v3.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict) |
+| `deep_tests_v4.yaml` | pixel, density, shape and TRICERATOPS cutoffs; which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict); the Gaia tests that rule a signal out on a clear warning but never hold one back (`rule_out_tests`) |
 
 To change one, add a new version and register it (`python3 tools/frozen.py --add ...`).
 
