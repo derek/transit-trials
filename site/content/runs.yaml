@@ -313,6 +313,18 @@
     - {label: New caveats, n: 1, note: "TOI-7552.01: a little of the missing light appears east of the star, unexplained"}
   completeness: Not a search, so no completeness number. A test idea that failed its own check (Gaia brightness scatter as an eclipse detector) was dropped and is written up in the process notes.
   source: searches/adversarial-pass-2026-11-26/REPORT.md
+- id: aperture-gate-calibration
+  name: Calibrating the aperture-size test on settled TOIs
+  date: 2026-11-26
+  kind: planets
+  sample: 70 TOIs with settled answers, drawn with a fixed seed (40 confirmed or known planets and 30 false positives whose notes say the dip is on a nearby star), up to four sectors of images each
+  result: The test failed no confirmed planet and caught 4 of the 30 known off-target false positives, but could not decide for 45 of the 70 stars and passed 4 known blends. It is now recorded for every candidate and cannot change a verdict
+  funnel:
+    - {label: Stars measured, n: 70}
+    - {label: Confirmed planets that failed, n: 0, note: "of 40; 17 passed, 23 not measured"}
+    - {label: Known off-target false positives that failed, n: 4, note: "of 30; 4 passed, 22 not measured"}
+  completeness: Not a search, so no completeness number. The test is blind to sources closer than about two-thirds of a pixel (14 arcseconds).
+  source: searches/aperture-gate-calibration-2026-11-26/REPORT.md
 - id: mdwarf-south-cvz-spoc
   name: Never-searched red dwarfs with NASA light curves, southern continuous-viewing zone
   date: 2026-11-26

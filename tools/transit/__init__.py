@@ -12,6 +12,7 @@ In plain words: one package that every planet search uses, in the order a signal
               (periodic gates are tools/gates.py, cutoffs from calibration/periodic_gates_vN.yaml)
     star      the star's own radius, mass and density from Gaia + 2MASS
     pixels    which star in the image actually dims? difference image + faint-neighbour limit
+    aperture  is the missing light on the target or a pixel away? our own photometry in two circle sizes
     fit       transit fit with the star's density free, and the shape test
     vetters   LEO-Vetter and TRICERATOPS, each one call
     record    write every result to the shared verdicts table
