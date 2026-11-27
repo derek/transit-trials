@@ -167,8 +167,12 @@ def _gaia_flags(st, P, depth):
                       extra=dict(flag=None))]
 
 
-def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
-    """All expensive tests for a periodic signal (V = vet record). Returns (checks, details)."""
+def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None):
+    """All expensive tests for a periodic signal (V = vet record). Returns (checks, details).
+
+    run_triceratops: 'survivors' (default) runs TRICERATOPS whenever no kill test (star density, fit shape,
+    pixels, LEO-Vetter) has failed, i.e. every candidate not already ruled out (PROCESS_GUIDE step 7);
+    True always runs it; False never does. A skip is noted in details['triceratops_skipped']."""
     from . import star as _star, fit as _fit, pixels as _pix, vetters as _vt
     from .outcome import Check, UNMEASURED, INFO
     L = L if L is not None else data.load(tic)
@@ -206,6 +210,13 @@ def deep_periodic(tic, V, cal_deep, run_triceratops=False, L=None, st=None):
     lap('leo')
     checks += _gaia_flags(st, P, depth)                # information only (gaia_flags_v1): no verdict change
     lap('gaia_flags')
+    if run_triceratops == 'survivors':
+        verdict, why = overall(checks, cal_deep)
+        run_triceratops = verdict != 'fail'
+        if not run_triceratops:
+            det['triceratops_skipped'] = f'already ruled out: {why}'
+    elif run_triceratops not in (True, False):
+        raise ValueError(f"run_triceratops must be 'survivors', True or False, not {run_triceratops!r}")
     if run_triceratops:
         ph = (((t - t0) / P + 0.5) % 1 - 0.5) * P
         m = np.abs(ph) < 3 * dur

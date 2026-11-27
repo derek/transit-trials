@@ -32,6 +32,7 @@ facts:
   - {label: Timing residuals, value: "+4, −20, +4, +37 minutes (author: +4, −23, +7, +36)", source: searches/external-zenodo-2026-11-26/data/evfit_A_tc.json}
   - {label: TRICERATOPS FPP, value: "0.0044, 0.0093, 0.0048 in three runs (author: 0.003 ± 0.004)", source: searches/external-zenodo-2026-11-26/numbers.md}
   - {label: Star, value: "K dwarf, 0.84 solar radii, 67 parsecs, TESS magnitude 9.2", source: searches/external-zenodo-2026-11-26/data/star.json}
+triceratops: {runs: ["searches/external-zenodo-2026-11-26/data/tri/tri_A_s*.json"]}
 tests:
   - {test: known, outcome: info, result: "Not a TOI or community TOI and no SPOC detection (lists fetched 26 Nov 2026). The claim is the author's, posted on Zenodo on 15 Oct 2026 and since also on arXiv (2026arXiv261026056V, found in ADS on 26 Nov 2026)."}
   - {test: independent, outcome: pass, result: "Our own aperture photometry from the raw images finds all four dips at the author's times and depths."}
@@ -69,3 +70,10 @@ links:
   - {label: The author's record, href: "https://zenodo.org/records/23390317"}
   - {label: Numbers and sources, href: searches/external-zenodo-2026-11-26/numbers.md}
   - {label: Short summary, href: REPORT.md}
+
+highlight:
+  rank: 30
+  why: "Someone else's 36-day sub-Neptune candidate. We tried to knock it down and it passed every test, with a false-positive probability under 1% in three runs."
+  follow_up:
+    - {who: professional, what: "Sharp imaging to rule out a star within about 1 arcsecond."}
+    - {who: data, when: "19 Feb 2027", what: "Watch for the dip predicted in TESS Sector 114."}

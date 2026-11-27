@@ -13,6 +13,43 @@
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
 </section>
 
+{% if c.tri %}
+{% set tri = c.tri %}{% set cfg = site.triceratops %}{% set h = tri.head %}
+<section class="wrap section" id="fpp">
+  <div class="tripanel tone-{{ h.zone_info.tone }}">
+    <div class="trihead">
+      <h2>False-positive odds <span class="small">(TRICERATOPS)</span></h2>
+      <span class="badge zone tone-{{ h.zone_info.tone }}">{{ h.zone_info.label }}</span>
+    </div>
+    {% if tri.sets %}
+    <div class="tristats">
+      <div class="stat"><span class="k">FPP</span><span class="v">{{ h.fpp_text }}</span>
+        <span class="d">Chance the dip is not a planet on this star.</span></div>
+      <div class="stat"><span class="k">NFPP</span><span class="v">{{ h.nfpp_text }}</span>
+        <span class="d">The part of that chance from a different, nearby star.{% if h.nfpp_note %} Here {{ h.nfpp_note }}.{% endif %}</span></div>
+      <div class="stat bars"><span class="k">The usual lines</span>
+        <span class="d"><strong>Validated:</strong> FPP under {{ (cfg.validated.fpp_below * 100)|round(1) }}% and NFPP under {{ (cfg.validated.nfpp_below * 100)|round(1) }}%.<br>
+        <strong>“Likely planet”:</strong> FPP under {{ (cfg.likely_planet.fpp_below * 100)|round|int }}% and NFPP under {{ (cfg.likely_planet.nfpp_below * 100)|round(1) }}%.<br>
+        <strong>Likely a nearby star:</strong> NFPP over {{ (cfg.likely_nearby.nfpp_above * 100)|round|int }}%.</span></div>
+    </div>
+    <p>{{ h.zone_info.text }}</p>
+    {% if tri.sets|length > 1 %}<p class="small">Headline numbers are after removing scenarios our own tests exclude ({{ tri.sets[-1].removed|join(', ') }}). As computed, TRICERATOPS gave FPP {{ tri.sets[0].fpp_text }} and NFPP {{ tri.sets[0].nfpp_text }} ({{ tri.sets[0].zone_info.label|lower }}).</p>{% endif %}
+    {% if tri.note %}<p class="small">{{ tri.note }}</p>{% endif %}
+    {% if c.tri_log_fail and c.verdict != 'convicted' %}<p class="small">{{ cfg.log_note }}</p>{% endif %}
+    {{ tri.strip }}
+    <p class="small legend"><span><span class="dot raw"></span>as computed</span>{% if tri.sets|length > 1 %} <span><span class="dot adj"></span>after our tests</span>{% endif %} <span>Shading: green = validation zone, amber = in between, red = not a planet zone.</span> <span>{{ tri.n_runs }} run{{ 's' if tri.n_runs != 1 }}{% if tri.unmeasured %}, plus {{ tri.unmeasured }} that gave no usable score{% endif %}.</span></p>
+    <details class="datatable"><summary>Show every run</summary><div class="tablewrap"><table class="data">
+      <thead><tr><th>Set</th><th>Run</th><th>FPP</th><th>NFPP</th></tr></thead><tbody>
+      {% for s in tri.sets %}{% for v in s.vals.fpp %}<tr><td>{{ s.label }}</td><td>{{ loop.index }}</td><td>{{ '%.3g'|format(v) }}</td><td>{{ '%.3g'|format(s.vals.nfpp[loop.index0]) }}</td></tr>{% endfor %}{% endfor %}
+      </tbody></table></div></details>
+    {% else %}
+    <p>{{ h.zone_info.text }}</p>
+    {% endif %}
+    <p class="src">Lines from <a href="{{ cfg.paper.url }}" rel="noopener">{{ cfg.paper.label }} {{ icon('ext') }}</a>. {{ cfg.cadence_note }} Numbers read from {% for s in tri.sources %}<code>{{ s }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap two caseintro">
   <div class="prose">
     <h2>What was seen</h2>
@@ -29,6 +66,20 @@
     </dl>
   </div>
 </section>
+
+{% if c.get('star') %}
+<section class="wrap section" id="star">
+  <h2>The star</h2>
+  {% if c.star.get('intro') %}<p>{{ c.star.intro | md }}</p>{% endif %}
+  <dl class="deflist star">
+    {% for r in c.star.rows %}
+    <div><dt>{{ r.label }}{% if r.get('kind') == 'estimate' %} <span class="tag">estimate</span>{% elif r.get('kind') == 'not_found' %} <span class="tag">not found</span>{% endif %}</dt>
+      <dd><span class="value">{{ r.value | md }}</span>{% if r.get('note') %}<span class="note">{{ r.note | md }}</span>{% endif %}
+        <span class="src">Source: {% if r.get('source_url') %}<a href="{{ r.source_url }}">{{ r.source }}</a>{% else %}{{ r.source | md }}{% endif %}</span></dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endif %}
 
 <section class="wrap section" id="origin">
   <h2>Where it came from, and where it has gone</h2>
@@ -55,6 +106,38 @@
   <p class="small">Drawn from {{ c.chart_source }}. Hover or tap a point for its value. These are re-binned public data for illustration; the numbers above come from the full analysis.</p>
   <div class="vizgrid">
     {% for ch in c.charts %}{{ figure(ch) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if c.orbit_sim %}
+<section class="wrap section" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
+  <h2>Watch the orbits</h2>
+  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
+  <div class="lab orbitlab">
+    <div class="labview">
+      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
+      <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
+      <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
+      <p class="readout" id="orbit-readout" data-orbit="readout"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
+        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
+      <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
+      <input id="orbit-year" data-orbit="year" type="range" min="1990" max="2060" step="0.05" value="{{ c.orbit_sim.start_year }}">
+      <fieldset>
+        <legend>Speed</legend>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="fast" checked> Fast forward: one year a second</label>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
+      </fieldset>
+      <ul class="legend orbitkey">
+        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
+        <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
+        <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
+      </ul>
+      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the magnified strip mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
+    </form>
   </div>
 </section>
 {% endif %}
@@ -151,3 +234,4 @@
   {% if next %}<a class="next" href="{{ root }}cases/{{ next.slug }}/"><span>Next case</span>{{ next.name }}</a>{% endif %}
 </nav>
 {% endblock %}
+{% block scripts %}{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% endblock %}
