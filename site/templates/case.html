@@ -52,7 +52,7 @@
     {% else %}
     <p>{{ h.zone_info.text }}</p>
     {% endif %}
-    <p class="src">Lines from <a href="{{ cfg.paper.url }}" rel="noopener">{{ cfg.paper.label }} {{ icon('ext') }}</a>. {{ cfg.cadence_note }} Numbers read from {% for s in tri.sources %}<code>{{ s }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+    <p class="src">Zone lines from the paper that describes the TRICERATOPS method, <a href="{{ cfg.paper.url }}" rel="noopener">{{ cfg.paper.label }} {{ icon('ext') }}</a> (it does not mention this star). {{ cfg.cadence_note }} Numbers read from {% for s in tri.sources %}<code>{{ s }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
   </div>
 </section>
 {% endif %}

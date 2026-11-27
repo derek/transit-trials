@@ -6,15 +6,19 @@ kind: planet-candidate
 verdict: lead
 order: 30
 found: {date: 2026-11-27, run: gaia-transit-candidates}
-origin: external
+origin: catalogue
 sources:
-  - label: "Gaia DR3 vari_planetary_transit table (Panahi et al. 2022, A&A 663, A101)"
+  - label: "Gaia DR3 transit-candidate list, which first flagged this star (Panahi et al. 2022, A&A 663, A101)"
     url: "https://ui.adsabs.harvard.edu/abs/2022A&A...663A.101P"
     fetched: 2026-11-27
     claim: "Gaia DR3 lists this star as a possible transiting-planet host: 24 points in transit, period 2.8317 days, depth 11.9 mmag."
 publication: {state: none}
 headline: A giant-sized dip every 2.12 days on an F-type star that Gaia flagged. It passes every test we ran on it except our size limit, which is built for small planets.
 summary: |
+  **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
+  of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
+  found (ADS, 27 Nov 2026), it has not been published as a planet candidate.
+
   Gaia flagged this star as dipping every 2.83 days. TESS shows the dip clearly, 1.08% deep, but every 2.1239 days:
   Gaia's sparse sampling picked a wrong alias (2.83 is 4/3 of 2.12). It is not a NASA candidate, not on SPOC's own
   list, and we found no paper that names it.

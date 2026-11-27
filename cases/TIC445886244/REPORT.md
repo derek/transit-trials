@@ -2,6 +2,10 @@
 
 **Status:** Lead from Gaia's own candidate list. Not a TESS candidate, not confirmed, not submitted anywhere.
 
+**Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
+of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
+found (ADS, 27 Nov 2026), it has not been published as a planet candidate.
+
 Gaia flagged this star as dipping every 1.4742 days. NASA's TESS pipelines made no light curve for it (it is faint,
 TESS magnitude 14.0), so we measured it ourselves from four sectors of TESS images. The dip is there at exactly
 Gaia's period, about 1.4% deep. It is not a NASA candidate, and we found no paper that names it.
