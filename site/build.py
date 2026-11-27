@@ -690,6 +690,62 @@ def check_search_folders(runs, searches_dir=None):
                           'add a run whose source points into the folder, or add the folder to an existing run\'s "folders" list')
 
 
+SOURCE_FIELDS = ('id', 'group', 'name', 'who', 'what', 'used_for', 'role', 'tests', 'limits', 'access', 'code', 'hosts', 'link')
+NOT_A_SOURCE = {'www.ivoa.net'}   # XML namespace addresses, never fetched
+
+
+def toolkit_hosts(root=None):
+    """Every web host named in the shared toolkit's code (tools/**/*.py): what the pipeline can download from."""
+    root = root or ROOT
+    hosts = {}
+    for path in sorted(glob.glob(os.path.join(root, 'tools', '**', '*.py'), recursive=True)):
+        with open(path, encoding='utf-8') as fh:
+            for h in re.findall(r'https?://([A-Za-z0-9.-]+)', fh.read()):
+                if h not in NOT_A_SOURCE:
+                    hosts.setdefault(h, os.path.relpath(path, root))
+    return hosts
+
+
+def load_sources(tests, root=None):
+    """site/content/sources.yaml, checked against the tests and the code. Fail closed on anything missing."""
+    root = root or ROOT
+    data = load_yaml(os.path.join(HERE, 'content', 'sources.yaml'))
+    roles, groups = data['roles'], data['groups']
+    group_ids = [g['id'] for g in groups]
+    seen = set()
+    for s in data['sources']:
+        sid = s.get('id', '?')
+        for f in SOURCE_FIELDS:
+            if f not in s:
+                raise SchemaError(f'site/content/sources.yaml: source "{sid}" is missing "{f}"')
+        if sid in seen:
+            raise SchemaError(f'site/content/sources.yaml: source id "{sid}" is used twice')
+        seen.add(sid)
+        if s['role'] not in roles:
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" has unknown role "{s["role"]}" (one of {sorted(roles)})')
+        if s['group'] not in group_ids:
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" has unknown group "{s["group"]}"')
+        for k in s['tests']:
+            if k not in tests:
+                raise SchemaError(f'site/content/sources.yaml: source "{sid}" names unknown test "{k}" (see site/content/tests.yaml)')
+        if s['code'] and not os.path.exists(os.path.join(root, s['code'])):
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" points at "{s["code"]}", which is not in the repository')
+        if not (s['link'] or {}).get('url', '').startswith('https://'):
+            raise SchemaError(f'site/content/sources.yaml: source "{sid}" needs a link with an https url')
+    claimed = {h for s in data['sources'] for h in s['hosts']}
+    missing = {h: f for h, f in toolkit_hosts(root).items() if h not in claimed}
+    if missing:
+        raise SchemaError('the toolkit downloads from ' + ', '.join(f'{h} ({f})' for h, f in sorted(missing.items()))
+                          + ', which no entry in site/content/sources.yaml claims: add the source (or its host) to the page')
+    for k, t in tests.items():
+        t['sources'] = [s for s in data['sources'] if k in s['tests']]
+        if not t['sources']:
+            raise SchemaError(f'site/content/tests.yaml: test "{k}" uses no data source in site/content/sources.yaml: say where its data comes from')
+    for g in groups:
+        g['sources'] = [s for s in data['sources'] if s['group'] == g['id']]
+    return data
+
+
 def build():
     site = load_yaml(os.path.join(HERE, 'content', 'site.yaml'))
     tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
@@ -704,6 +760,7 @@ def build():
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     check_tri_thresholds(site['triceratops'])
     cases = load_cases(site, tests)
+    sources = load_sources(tests)
 
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -780,6 +837,7 @@ def build():
         ('highlights/index.html', 'highlights.html', {'highlights': sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))}),
         ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
+        ('sources/index.html', 'sources.html', {'src': sources}),
         ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
         ('glossary/index.html', 'glossary.html', {}),
         ('404.html', '404.html', {}),

@@ -509,3 +509,65 @@ def test_cases_page_starts_on_our_own_surviving_finds(built):
     assert 'data-filter="origin" data-default="own"' in page
     for value in ('survives', 'own'):           # the default must be a chip that exists, or the script ignores it
         assert f'data-value="{value}"' in page
+
+
+# ---- Data sources page (site/content/sources.yaml) ----
+
+SOURCES = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'sources.yaml'), encoding='utf-8'))
+
+
+def test_sources_page_is_built_and_linked(built):
+    html = read('sources', 'index.html')
+    for s in SOURCES['sources']:
+        assert f'id="{s["id"]}"' in html, s['id']
+    assert 'href="../sources/"' in read('falsification', 'index.html')      # nav and the tests table
+    assert 'sources/#tess-pixels' in read('falsification', 'index.html')     # each test names its data
+
+
+def test_every_toolkit_host_is_on_the_sources_page():
+    claimed = {h for s in SOURCES['sources'] for h in s['hosts']}
+    hosts = site_build.toolkit_hosts()
+    assert hosts, 'found no web addresses in tools/: the scan is broken'
+    assert set(hosts) <= claimed, set(hosts) - claimed
+
+
+def _with_sources(monkeypatch, change):
+    bad = copy.deepcopy(SOURCES)
+    change(bad)
+    real = site_build.load_yaml
+    monkeypatch.setattr(site_build, 'load_yaml', lambda p: bad if p.endswith('sources.yaml') else real(p))
+
+
+def _drop_host(d):
+    for s in d['sources']:
+        s['hosts'] = [h for h in s['hosts'] if h != 'ssp.imcce.fr']
+
+
+def _unknown_test(d):
+    d['sources'][0]['tests'].append('no_such_test')
+
+
+def _unknown_role(d):
+    d['sources'][0]['role'] = 'maybe'
+
+
+def _orphan_test(d):
+    for s in d['sources']:
+        s['tests'] = [k for k in s['tests'] if k != 'asteroid']
+
+
+def _missing_code(d):
+    d['sources'][0]['code'] = 'tools/no_such_file.py'
+
+
+@pytest.mark.parametrize('change,match', [
+    (_drop_host, 'ssp.imcce.fr'),             # the toolkit downloads from an archive the page doesn't list
+    (_unknown_test, 'no_such_test'),
+    (_unknown_role, 'unknown role'),
+    (_orphan_test, '"asteroid" uses no data source'),
+    (_missing_code, 'not in the repository'),
+])
+def test_bad_sources_file_is_rejected(monkeypatch, change, match):
+    _with_sources(monkeypatch, change)
+    with pytest.raises(site_build.SchemaError, match=match):
+        site_build.build()
