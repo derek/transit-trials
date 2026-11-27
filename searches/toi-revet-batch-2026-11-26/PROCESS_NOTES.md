@@ -9,7 +9,7 @@ Scripts: `scripts/` (generalised from the TOI-7871.01 re-vet; one script per tes
 - Dropped 4: TOI-1190.01 and TOI-1351.01 (already flagged by TFOP: "APC/BEB due to TRES DT" and "APC/SB1" in the ExoFOP notes,
   even though the follow-up counts in the TOI table are 0 — **read the ExoFOP notes field, not just the counts**);
   TOI-7639.01 (appears in two papers found by ADS full-text: RAVEN 2026 and DTARPS-II 2024); TOI-7710.01 (206 ppm on a
-  variable Tmag 9 star: desk tests can't decide).
+  variable Tmag 9 star: vetting tests can't decide).
 
 ## New cheap gate, run first: Gaia DR3 orbit at the transit period
 - Query `gaiadr3.nss_two_body_orbit` (ARI Heidelberg mirror; note it has no `mass_function` column: compute it from

@@ -1,6 +1,6 @@
 # TOI-7555.01 (TIC 307036187): re-vetting an undecided NASA candidate
 
-*Desk analysis of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright, as part of a batch of 8 (see [the batch report](../../searches/toi-revet-batch-2026-11-26/REPORT.md)). Nothing has been submitted anywhere.*
+*Vetting of public data, 26 November 2026. Done by Claude (model `claude-opus-5-5`) for Derek Gathright, as part of a batch of 8 (see [the batch report](../../searches/toi-revet-batch-2026-11-26/REPORT.md)). Nothing has been submitted anywhere.*
 
 **Ruled out. The dip is on a faint neighbouring star. Not submitted anywhere.**
 

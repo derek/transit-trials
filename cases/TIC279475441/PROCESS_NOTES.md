@@ -4,7 +4,7 @@ Every new or changed process step, for merging into the transit-trial guide (Der
 
 ## New: choosing an undecided TOI to re-vet
 - Start from the ExoFOP TOI list (lccache `toi_table()`, quote `fetched_utc`). "Undecided" means TFOPWG disposition PC or APC.
-- Keep targets where desk tests can decide: SNR > 25, ≥ 8 sectors, Tmag < 12.5, P < 30 d, and **zero** follow-up observations on ExoFOP (time-series, spectroscopy and imaging counts all 0), so we are not duplicating TFOP work. 13 of 5,322 passed on 2026-11-26.
+- Keep targets where vetting tests can decide: SNR > 25, ≥ 8 sectors, Tmag < 12.5, P < 30 d, and **zero** follow-up observations on ExoFOP (time-series, spectroscopy and imaging counts all 0), so we are not duplicating TFOP work. 13 of 5,322 passed on 2026-11-26.
 - Prefer candidates with a checkable red flag, such as a duration that doesn't fit the star or a high Gaia RUWE. Check the ExoFOP target JSON (`target.php?id=<TIC>&json`) for notes, and run an ADS full-text search on the TOI and TIC names.
 - Check `vd.explain(tic)` first.
 
