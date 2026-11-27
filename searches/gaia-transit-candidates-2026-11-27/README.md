@@ -57,11 +57,13 @@ search cannot pass one. Two signals failed nothing else:
   neighbour can make it), density matches, no Gaia companion flag, Gaia class "EP". The shape test
   could not rule out a large body (cutout light curve too noisy).
 
+Case pages: `cases/TIC93622019/`, `cases/TIC445886244/`.
+
 Neither is a TOI or CTOI, and an ADS search (27 Nov) found no paper naming either star or Gaia id.
-TRICERATOPS (one run each, `scripts/s08_triceratops.py`): TIC 93622019 FPP 0.022, NFPP ~0 (81% planet on
-the target; just above the 0.015 validation bar); TIC 445886244 FPP 0.44, NFPP 0.37 (30% from a neighbour,
-TIC 445886248, that our own pixel test excludes). LEO-Vetter flags neither. A single TRICERATOPS run varies
-(docs/METHOD_AUDIT.md), so these numbers are indicative. All of it is information only: the verdict stays
+TRICERATOPS (three runs each, `scripts/s08_triceratops.py`): TIC 93622019 FPP 0.022, 0.036, 0.062, NFPP ~0
+(mostly 'planet on the target'; above the 0.015 validation bar); TIC 445886244 FPP 0.39, 0.44, 0.55, NFPP 0.12-0.37
+(much of it from a neighbour, TIC 445886248, that our own pixel test excludes). LEO-Vetter flags neither. The spread
+between runs is large (docs/METHOD_AUDIT.md). All of it is information only: the verdict stays
 'fail' on G3. Both are giant-sized, so a low-mass star is as likely as a planet; only radial velocities can
 tell. Details: `data/deep_info/` (verdict run `2026-11-27_gaia-dr3-transit-candidates-deep-info_fb7b2c`).
 
@@ -90,7 +92,8 @@ QLP_FLUX=det_flux python3 ../scripts/triage.py run_qlp_det_flux --qlp; cd ..
 python3 scripts/s04_gaia_period.py; python3 scripts/s05_tesscut.py 252932222 2001475735 445886244
 python3 scripts/triage_tesscut.py; python3 scripts/s06_catalogues.py
 python3 scripts/s07_deep_info.py 93622019 data/run_qlp; python3 scripts/s07_deep_info.py 445886244 data/run_tesscut
-python3 scripts/s08_triceratops.py 93622019 data/run_qlp; python3 scripts/s08_triceratops.py 445886244 data/run_tesscut
+for n in 2 3; do python3 scripts/s08_triceratops.py 93622019 data/run_qlp $n; python3 scripts/s08_triceratops.py 445886244 data/run_tesscut $n; done
+python3 scripts/s09_figures.py      # case figures
 TT_MODEL=<model id> python3 scripts/record_deep.py
 TT_MODEL=<model id> python3 scripts/analyse.py --record
 ```
