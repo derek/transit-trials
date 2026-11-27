@@ -414,6 +414,19 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 12, one dip only 6, second eclipse 3"}
   completeness: "8 fake planets planted: 5 found, 2 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4b-2026-11-27/data/injections.json
+- id: gdwarf-south-cvz-4c
+  name: Sun-like stars, southern continuous-viewing zone (slice 4, third batch)
+  date: 2026-11-27
+  kind: planets
+  sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (118 of this slice still queued)
+  result: "Clean negative. All 14 new signals failed the cheap checks: most are echoes on two stars with strong known signals (one is our own triple-star case) or show a second dip like a pair of stars"
+  funnel:
+    - {label: Stars searched, n: 40}
+    - {label: Signals that stood out, n: 34, note: "on 11 stars; 4 were copies of a stronger signal"}
+    - {label: Not already known, n: 14, note: "16 match NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: second eclipse 5, wavy light between dips 3, one dip only 2, too weak 2, one season only 1, odd/even 1"}
+  completeness: "8 fake planets planted: 6 found, 5 passed the gates. No NASA TOI on these stars"
+  source: searches/gdwarf-south-cvz-s4c-2026-11-27/data/injections.json
 - id: spot-echo-gate
   name: A test for starspot echoes, and the spin measured without the planet's own dips
   date: 2026-11-27
