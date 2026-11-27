@@ -16,6 +16,7 @@ vet.odd_even,vet,"Odd and even transits have the same depth (sigma of difference
 vet.secondary,vet,"No secondary eclipse at phase 0.5 (sigma).","< 3 sigma"
 vet.oot_chi2,vet,"Out-of-transit folded light curve is flat (chi2 per dof).","< 3"
 vet.rotation_alias,vet,"Period is not the star's rotation period, 2x or 1/2x.","not within 1%"
+vet.spot_echo,vet,"Period is not a starspot echo: not 3-25x or 1/3-1/4x the star's spin period (value = P / spin). Folding a spotted star's light curve at a whole multiple of its spin stacks the spot dimming like a transit.","not within 0.05% (spin power > 0.05)"
 vet.single_event,vet,"No single transit gives > 30% of the total signal.","< 0.3"
 vet.season_snr,vet,"Every season detects it (minimum season SNR).","> 2"
 vet.snr,vet,"Total transit signal-to-noise.","> 7"
