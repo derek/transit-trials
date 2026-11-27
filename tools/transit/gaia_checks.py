@@ -17,7 +17,7 @@ error). pipeline.overall() ignores these, so verdicts are unchanged.
     from transit import gaia_checks
     checks = gaia_checks.run(st, P=11.7, depth=0.002)     # st = data.star(tic); P=None for a single dip
 """
-import os
+import math, os
 
 import yaml
 
@@ -83,6 +83,30 @@ def _period_match(P, Q, ratios, tol, Q_err=None):
     return False
 
 
+def companion_min_mass_mjup(orbit, star_mass):
+    """Smallest mass (Jupiter masses) the companion in a Gaia DR3 spectroscopic orbit can have, from the star's
+    speed swing K (km/s), the period, the eccentricity and the star's mass (solar masses):
+    m sin i = K sqrt(1 - e^2) / 28.4329 m/s x (P / 1 yr)^(1/3) x M^(2/3). The light-companion approximation only
+    makes this smaller than the truth, so 'above X' is a safe statement. NaN when K, P or M is missing.
+    A double-lined orbit (SB2) means the companion's own light is seen: a star, returned as +inf."""
+    if str(orbit.get('nss_solution_type') or '').startswith('SB2'):
+        return math.inf
+    K, P, e = (num(orbit.get(k)) for k in ('semi_amplitude_primary', 'period', 'eccentricity'))
+    M = num(star_mass)
+    if not (ok(K) and ok(P) and ok(M) and K > 0 and P > 0 and M > 0):
+        return math.nan
+    e = e if ok(e) and 0 <= e < 1 else 0.0
+    return K * 1000 * math.sqrt(1 - e * e) / 28.4329 * (P / 365.25) ** (1 / 3) * M ** (2 / 3)
+
+
+def matching_orbits(P, orbits, cal):
+    """The Gaia DR3 orbits whose period matches the transit period P (gaia_flags_v1 ratios and tolerance)."""
+    f = cal['flags']['nss_orbit']
+    return [o for o in orbits or [] if P is not None and
+            _period_match(P, num(o.get('period')), f['period_match_ratios'], f['period_match_tolerance'],
+                          o.get('period_error'))]
+
+
 def column_flag(row, name, cal):
     f = cal['flags'][name]
     cut = f"flag above {f['flag_above']}"
@@ -117,7 +141,7 @@ def nss_flag(row, P, cal, lookup=None):
         why += (f"; Gaia orbit period {num(m['period']):.4g} d matches the transit period {P:.4g} d"
                 + (f", K = {num(m['semi_amplitude_primary']):.3g} km/s" if ok(m.get('semi_amplitude_primary')) else ''))
     return _info(f['test'], True, nss, 'non_single_star == 0', why, solutions=kinds,
-                 period_match=bool(match), orbits=orbits[:3])
+                 period_match=bool(match), orbits=orbits[:3], matched=match[:3])
 
 
 def eb_flags(row, P, depth, cal, vg_cal, cone=None):

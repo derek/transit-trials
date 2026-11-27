@@ -466,6 +466,18 @@
     - {label: Passed the gates, n: 0, note: "first failures: too weak 1, one dip only 1, second eclipse 1"}
   completeness: "8 fake planets planted: 5 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4e-2026-11-27/data/injections.json
+- id: gaia-ruleout
+  name: Letting three Gaia warnings rule candidates out
+  date: 2026-11-27
+  kind: planets
+  sample: 2,851 NASA candidates whose fate is settled (1,431 planets, 1,420 false positives), split in half by star, the same answer key as the vetting-tests study
+  result: "A Gaia orbit at the transit period with a companion above 13 Jupiter masses now rules a candidate out, with the Gaia eclipsing-neighbour and speed-scatter tests. A star Gaia has no data for is not held back"
+  funnel:
+    - {label: Settled candidates checked, n: 2851}
+    - {label: Star has a Gaia orbit at the transit period, n: 73, note: "69 false positives, 3 brown dwarfs listed as planets, and WASP-18 b"}
+    - {label: Ruled out by the orbit test, n: 69, note: "held-out half: 0 of 670 planets lost, 28 of 719 false positives caught"}
+  completeness: "Not a search, so no completeness number. Gaia published orbits only for brighter stars, so most candidates are not measured by this test. The 13 Jupiter-mass limit was added after the first scoring lost WASP-18 b on the held-out half."
+  source: searches/gaia-ruleout-2026-11-27/REPORT.md
 - id: gdwarf-south-cvz-4f
   name: Sun-like stars, southern continuous-viewing zone (slice 4, last batch)
   date: 2026-11-27
@@ -479,6 +491,20 @@
     - {label: Passed the gates, n: 0, note: "first failures: one dip only 7, wavy light between dips 7, second eclipse 2, odd/even 1, depth 1"}
   completeness: "8 fake planets planted: 7 found, 5 passed the gates. No NASA TOI on these stars"
   source: searches/gdwarf-south-cvz-s4f-2026-11-27/data/injections.json
+- id: gaia-transit-candidates
+  name: Gaia's own transit candidates, checked with TESS
+  date: 2026-11-27
+  kind: planets
+  sample: All 214 stars that Gaia DR3 lists as possible transiting-planet hosts (vari_planetary_transit)
+  result: "No new candidate. 185 of the 214 already host a known planet or candidate. Of the other 29, TESS shows no dip at Gaia's period on 14, sees two stars eclipsing each other or a variable star on 10, and never observed 2. Two giant-sized dips failed only our size limit, which is set for small planets; they are kept as leads"
+  funnel:
+    - {label: Gaia candidates, n: 214}
+    - {label: Not already known, n: 29, note: "185 are NASA TOIs, confirmed planets or other listed candidates"}
+    - {label: Searched in TESS, n: 27, note: "8 TESS-SPOC, 16 QLP, 3 from TESS image cutouts; 2 never observed"}
+    - {label: Signals that stood out, n: 13, note: "new, after removing copies of stronger signals and 4 already on NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: second eclipse 5, unequal odd/even dips 3, wavy light between dips 2, one dip dominates 1, uneven depths 1, too big for a small planet 1"}
+  completeness: "No fake planets planted (a check of named stars, not a survey). Upside-down light curves: nothing beat the frozen cutoffs. Gaia's period matched the known one for only 48 of 185 known hosts"
+  source: searches/gaia-transit-candidates-2026-11-27/numbers.json
 - id: gaia-lowmass-companions
   name: Do Gaia's brown-dwarf and giant-planet companions pass in front of their stars?
   date: 2026-11-27
@@ -492,6 +518,18 @@
     - {label: Two-dip signals at the Gaia period vetted, n: 26, note: "none passed; 23 pair two unrelated dips (odd/even)"}
   completeness: "40 fake companion dips (Jupiter and Saturn size) planted: all 40 found, 20 passed every check (Jupiter-size 4 of 13). Expected transits TESS could have caught in this sample: 0.54"
   source: searches/gaia-lowmass-companions-2026-11-27/data/numbers.json
+- id: hot-subdwarfs-s2a
+  name: Eclipses and transits around hot subdwarf stars (fainter slice, G 14.5-15.5)
+  date: 2026-11-27
+  kind: planets
+  sample: 991 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 14.5-15.5 and TESS 2-minute data (1,315 fainter ones queued)
+  result: "Nothing new. The 3 stars above the strict noise level, and 6 more above this slice's own lower noise level, are all catalogued eclipsing or reflection binaries (for example V470 Cam and the planetary-nebula nucleus A 46)"
+  funnel:
+    - {label: Stars searched, n: 991}
+    - {label: Signals above the strict noise level after the cheap gates, n: 3, note: "9 stars above this slice's own upside-down noise level"}
+    - {label: Not already known, n: 0}
+  completeness: "Of 200 fake planets hidden in real light curves, 128 were found and 10 passed every check at the strict level (45 at this slice's own level); none smaller than 6 Earth radii passed. No new one-off dips."
+  source: searches/hot-subdwarfs-s2a-2026-11-27/numbers.md
 - id: settle-leads
   name: Settling undecided candidates and two leads
   date: 2026-11-27
