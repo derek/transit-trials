@@ -3,7 +3,7 @@ id: TIC 177037840
 name: TOI-7900.01
 aka: TIC 177037840.01
 kind: planet-candidate
-verdict: lead
+verdict: survives
 order: 17
 found: {date: 2026-11-26, run: toi-revet}
 origin: toi
@@ -12,7 +12,7 @@ sources:
     url: https://exofop.ipac.caltech.edu/tess/target.php?id=177037840
     fetched: 2026-11-26
     claim: "A planet candidate from MIT's QLP faint-star search, alerted July 2026: a 0.05% dip every 11.24 days, about 3.5 Earth radii. Still undecided, with no follow-up observations listed."
-headline: A NASA candidate about three times Earth's size that passes every light-curve test, but TESS's pixels are too blurry to say which star it is on.
+headline: A NASA candidate about three times Earth's size that passes every desk test. A new pixel check rules out the one faint neighbour that was still in play.
 summary: |
   NASA flagged a 0.05% dip every 11.24 days on a Sun-like star 387 parsecs away. Nobody had followed it up.
 
@@ -20,11 +20,13 @@ summary: |
   odd and even dips match, there is no second eclipse, and the shape fits this star. Gaia's speed measurements rule
   out a star orbiting the target. On the target it would be about 3 Earth radii.
 
-  What we can't settle is where it comes from. The real dip points at the target. But when we put a fake dip of the
-  same size on the target, the pixel test does not reliably find it there: the dip is too shallow for these blurry,
-  scattered-light-affected pixels. So that test counts as "not measured", not as a pass. Faint stars 19-68
-  arcseconds away would need 43-88% eclipses to cause it, which is unlikely but not impossible.
-status_line: Candidate, not settled. Not submitted anywhere.
+  The open question was where it comes from. The standard pixel test couldn't say: a fake dip put on the target
+  sometimes came back on a very faint star 19 arcseconds away. On 27 November we ran a calibrated version over 33
+  sectors. Fake dips were put on the target and on that faint star, and the real dip was compared with both sets.
+  It looks like the target fakes and nothing like the neighbour fakes (8 times their scatter away). Every other
+  star bright enough was already excluded. It isn't validated: the false-positive chance is about 6%, and a
+  companion closer than 2 arcseconds can't be seen from here.
+status_line: Candidate that survives every desk test. Not validated, not submitted anywhere.
 facts:
   - {label: Period, value: "11.2432 days", source: data/target.json}
   - {label: Dip depth, value: "437 ± 48 ppm (TESS-SPOC); 530 ± 51 (QLP)", source: data/basic.json}
@@ -38,11 +40,11 @@ tests:
   - {test: odd_even, outcome: pass, result: "Odd and even dips match within 1.3σ."}
   - {test: secondary, outcome: pass, result: "No second eclipse: 26 ± 48 ppm at phase 0.5, nothing beyond noise elsewhere."}
   - {test: density, outcome: pass, result: "The dip's shape gives a star density of 1.6 g/cc (0.4-2.8), consistent with our 0.66 g/cc."}
-  - {test: pixels, outcome: unmeasured, result: "The real dip fits best on the target, but a fake dip of the same size put on the target came back on a G 20.0 star 19\" away (Δχ² 8.5). The test can't place a dip this shallow, so it is not counted. A fake dip on a neighbour 50\" away did come back there."}
-  - {test: faint_neighbour, outcome: caveat, result: "Stars not excluded by the pixels would need 43-88% eclipses; brighter neighbours 50-105\" away are excluded."}
+  - {test: pixels, outcome: pass, result: "Calibrated test, 33 sectors. Score = how much better the target fits than the G 20.0 star 19\" away. Real dip: +7.9. Three fake dips on the target: −2.3 ± 6.8. Three fake dips on that star: −43.9 ± 6.4. The real dip is 8 scatters from the neighbour fakes and 1.5 from the target fakes. The standard test alone stays inconclusive (a fake on the target came back on the neighbour, Δχ² 8.6). (source: searches/settle-leads-2026-11-27/data/pixel/cal_summary.json)"}
+  - {test: faint_neighbour, outcome: pass, result: "With all 33 sectors the only star the pixels did not exclude was the G 20.0 one 19\" away (it would need a 63% eclipse), and the calibrated test now excludes it. DECam's archive has 5 images of it, none during a dip."}
   - {test: companion, outcome: pass, result: "Gaia's speed scatter (3.4 km/s) excludes a companion over 63 Jupiter masses on the target. A companion star of 0.3 solar masses or less hosting the dip makes the shape worse by Δχ² 25 or more; a bigger one still gives a body under 7 Earth radii."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. Fake odd/even, secondary and oversized signals were flagged; a fake V-shaped one this shallow was not."}
-  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.058-0.066 over three runs. Validation needs under 0.015, and the pixel test it leans on is unmeasured here."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.058-0.066 over three runs. Validation needs under 0.015."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 3.4 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 1.61 days, not the 11.244-day period, twice it or half of it. (source: searches/case-backfill-2026-11-26/data/results.json)"}
@@ -51,10 +53,9 @@ caveats:
   - "The egg-shape test can't help at this period (11 days is too long for measurable stretching)."
   - "No sectors newer than the discovery search yet, so no held-out test."
 next_steps:
-  - "A seeing-limited ground-based light curve during a transit, to see which star dims."
   - "High-resolution imaging to look for a companion within 2 arcseconds."
   - "Nothing is submitted to ExoFOP without Derek's go-ahead."
-lesson: "A pixel test is only as good as its fake-dip control. Here the control failed, so the test counts as unmeasured even though the real dip points at the target."
+lesson: "A pixel test is only as good as its fake-dip control. When the control wobbles, put fakes on both suspects and ask which set the real dip resembles."
 figures:
   - {src: figures/TIC177037840_summary.png, alt: "Three panels: the folded 3.4-hour dip, no dip half an orbit later, and the pixel fit where the target is best but several faint stars are close behind.", caption: "The dip, the place half an orbit later, and which star dims."}
 links:

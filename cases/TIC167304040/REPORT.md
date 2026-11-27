@@ -22,3 +22,15 @@ The drift is real (not noise, not the turning orbit), and a long-period third st
 
 ## Files
 `figures/TIC167304040_etv_retest.png`, `figures/TIC167304040_timing_2026-11-24.png`. Data and code: [`searches/stellar-retest-2026-11-26/`](../../searches/stellar-retest-2026-11-26/).
+
+## Update, 27 Nov 2026: the orbit is measured
+**Status now: survives, with a measured outer orbit.** Eclipse times from the ASAS survey (2000-2009) were added to TESS, giving 26 years. The drift repeats on a **15.9-year** cycle (15.5-16.3 in fake-orbit trials), swing ±26.5 minutes, eccentricity 0.37. The third star must weigh **at least 1.2 Suns**.
+
+| Test | Result |
+|---|---|
+| Steady period change instead of a third star | Fits about 100 times worse (2,635 against 26) |
+| Hindcast: TESS-only best fit, scored on the unseen ASAS points | 13 for 8 points; other orbit lengths 40 to 1,000 |
+| Ten hidden fake 16-year wobbles | All recovered, 15.5-16.3 years |
+| Extra light a 1.2-Sun star must add | Found twice: eclipse fit wants 30% (none is worse by Δχ² 216); Gaia brightness 25-45% above the pair's |
+
+Forecast: eclipses 16 minutes ahead of the average schedule by mid-2027, 26 by 2030. Full account: [27 Nov report](../../searches/settle-leads-2026-11-27/REPORT.md). Figure: `figures/TIC167304040_oc_26yr.png`.

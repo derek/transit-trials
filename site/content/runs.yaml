@@ -492,3 +492,16 @@
     - {label: Two-dip signals at the Gaia period vetted, n: 26, note: "none passed; 23 pair two unrelated dips (odd/even)"}
   completeness: "40 fake companion dips (Jupiter and Saturn size) planted: all 40 found, 20 passed every check (Jupiter-size 4 of 13). Expected transits TESS could have caught in this sample: 0.54"
   source: searches/gaia-lowmass-companions-2026-11-27/data/numbers.json
+- id: settle-leads
+  name: Settling undecided candidates and two leads
+  date: 2026-11-27
+  kind: planets
+  sample: "Four NASA candidates left undecided by the re-vet (TOI-7900, 7879, 7737, 7673) and our two leads (TOI-7930 on TIC 4206066; the triple-star lead TIC 167304040)"
+  result: "One lead became a measured 16-year third-star orbit (TIC 167304040, using 2000-2009 ASAS data); TOI-7900.01 now survives every desk test; four stay unsettled"
+  funnel:
+    - {label: Objects re-examined, n: 6}
+    - {label: Upgraded to survives, n: 2}
+    - {label: Ruled out, n: 0}
+    - {label: Still not settled, n: 4}
+  completeness: "Not a search: six hand-picked open cases. New evidence came from an older ground-based survey (ASAS), every TESS sector instead of a sample, and a calibrated pixel test. No reachable archive had data during a dip for the faint neighbours."
+  source: searches/settle-leads-2026-11-27/REPORT.md
