@@ -1,0 +1,40 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v5.yaml": "357101ed89f9ce942f9fb678148ce1ba6ddd244bf8e2bba28c67e7d4e2fdedd2"
+ },
+ "command": [
+  "-"
+ ],
+ "ctoi_list_fetched_utc": "2026-11-27T03:27:41Z",
+ "git_dirty": true,
+ "git_sha": "29a883718e58a3dc6471b149ed688e4506540032",
+ "how": "prefetch.py -> srch.py K 4 (+ srch_list.py for process 3 stars after a stall) -> triage.py run -> analyse.py run . --record; inject_run.py K 4 2 30 -> record_inject.py run injections.json --record",
+ "inputs": {
+  "searches/gdwarf-south-cvz-s4a-2026-11-27/data/sample.csv": "7c4a23748efb46c95a38083815225ae7147f9100ef67789f7e1aadb68641042d"
+ },
+ "light_curves": "TESS-SPOC FFI light curves via lccache",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gdwarfs-south-cvz-s4a",
+ "toi_list_fetched_utc": "2026-11-27T03:08:43Z",
+ "unmeasured": 0,
+ "utc": "2026-11-27T05:48:40Z",
+ "verdict_runs": {
+  "ctoi_check": "2026-11-27_gdwarfs-south-cvz-s4a_f76522",
+  "injected": "2026-11-27_gdwarfs-south-cvz-s4a_717af1",
+  "inverted": "2026-11-27_gdwarfs-south-cvz-s4a_93f0fb",
+  "real": "2026-11-27_gdwarfs-south-cvz-s4a_ab982b"
+ }
+}
