@@ -1,6 +1,6 @@
 # TIC 55369219 (HD 34001): eclipsing pair with a third star on a 623-day orbit
 
-**Status: survives, strong candidate. Not reported anywhere.**
+**Status: survives (vetted). Not reported anywhere.**
 
 ## What it is
 Two stars hotter than the Sun (about 6,700 K) eclipsing each other every **3.959 days**, about 940 light-years away (287 pc). Catalogues list half that period; Gaia's own orbit for the pair (3.95897 d) confirms the longer one. The eclipses run 5 minutes early and late in a clean cycle of **623 days** (1.7 years), with both kinds of eclipse moving together. That is what a third star in a 623-day orbit does.

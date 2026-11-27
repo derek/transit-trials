@@ -26,7 +26,7 @@ with a hash) **before** scoring. Cutoffs were set on the first half only and the
 
 | File | What |
 |---|---|
-| [paper/vetting_tests.pdf](paper/vetting_tests.pdf) | the paper (LaTeX source alongside) |
+| [paper/figures/](paper/figures/) | the figures (the paper draft itself is kept outside the public repo) |
 | [numbers.md](numbers.md) | every number, with the file it comes from |
 | [prereg/](prereg/) | rules written before scoring, hashes, cutoffs frozen from the first half, and logged deviations |
 | [LITERATURE.md](LITERATURE.md) | which tests already exist, so we don't claim old ones as new |

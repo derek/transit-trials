@@ -46,4 +46,4 @@ A public GALAH spectrum from 15 Jan 2017 shows **two sets of lines 43.6 ± 0.9 k
 | Third set of lines | Not found. Planted fake stars are found if they spin slowly (15% line strength, 4 of 4 bands), never if they spin fast. **Not measured** for a fast spinner |
 | Extra light, redone with the measured mass | Eclipse fit 30% of the pair's light; Gaia brightness about 70% (47 to 94%). Both need extra light; they disagree on how much |
 
-Paper draft: [`paper/TIC167304040_paper_draft.md`](paper/TIC167304040_paper_draft.md). Not submitted anywhere. Spectrum analysis: [`spectrum/`](spectrum/README.md). Figure: `figures/TIC167304040_line_profile.png`.
+A paper draft exists but is kept outside the public repo. Not submitted anywhere. Spectrum analysis: [`spectrum/`](spectrum/README.md). Figure: `figures/TIC167304040_line_profile.png`.
