@@ -1,11 +1,11 @@
 # TIC 300560295 (TYC 9179-1083-1): three stars, fully modelled
 
-**Status: survives, strong candidate triple. Not reported anywhere. Updated 26 Nov 2026 with a full three-star gravity model.**
+**Status: survives, strong candidate triple. The third star is not reported anywhere. Updated 26 Nov 2026 with a full three-star gravity model and a long sampling run.**
 
 ## What it is, in plain words
 Three stars, about 800 light-years away.
 
-- **Two small, cool stars** (about 0.76 and 0.55 times the Sun's mass) circle each other every **10.294 days** on a strongly oval orbit. Once per orbit the smaller one passes in front of the larger (the deep eclipse); 8.3 days later it passes behind (a much shallower eclipse that had not been noticed before).
+- **Two small, cool stars** (about 0.75 and 0.55 times the Sun's mass) circle each other every **10.294 days** on a strongly oval orbit. Once per orbit the smaller one passes in front of the larger (the deep eclipse); 8.3 days later it passes behind (a much shallower eclipse that had not been noticed before).
 - **One Sun-like star** (about 1.11 Suns) is the third body. It gives **82% of the light**, so it is the star everyone has been looking at. The pair and this star circle each other every **5.82 years**, about 4.3 times the Earth-Sun distance apart.
 - The two orbits are **tilted about 51 degrees** to each other. Because of that tilt, the bright star's pull is slowly turning the pair's orbit towards us: both eclipses get deeper every year.
 
@@ -21,16 +21,18 @@ One computer model follows all three stars under gravity (no shortcuts such as "
 | Quantity | Value | Note |
 |---|---|---|
 | Pair's orbit | 10.29416 days, eccentricity 0.532 | very oval |
-| Pair's masses | 0.76 ± 0.03 and 0.55 ± 0.02 Suns | sizes 0.70 and 0.52 Suns |
+| Pair's masses | 0.75 ± 0.03 and 0.55 ± 0.03 Suns | sizes 0.69 and 0.53 Suns |
 | Third star | 1.11 ± 0.03 Suns, 82% of the light | not a minimum: the tilt is measured |
 | Outer orbit | 5.82 ± 0.02 years (2,127 ± 5 days), eccentricity 0.09 | 4.35 AU |
 | Tilt between the orbits | 50.6 ± 0.5 degrees | |
 | Deep eclipse | 2.4% (2018) to 4.5% (2026) of total light | |
 | Shallow eclipse | 0.17% (2018) to 1.2% (2026) | |
 
-Uncertainties are from a short sampling run (1,470 steps, 40 walkers) plus the shift seen when the assumed limb darkening is changed. A longer run is scheduled; small changes are possible.
+Uncertainties are from a sampling run of 14,680 steps with 40 walkers (about 39 independent stretches after discarding the first half; the two halves agree to 1%), plus the shift seen when the assumed limb darkening is changed. The first, short run (1,470 steps) gave the same values within their errors; the larger star of the pair moved from 0.76 to 0.75 Suns.
 
-The masses rest on one assumption: the two cool stars follow the usual size-for-mass relation of ordinary dwarf stars (allowed to be off by 8%). The data then pin the sizes to 2%, so the assumption is doing little work. No spectra of the pair exist; a few would remove the assumption.
+**Earlier listings of the dips (checked 26 Nov 2026).** The 10.29-day dips were already listed three times: as an eclipsing binary by Chakraborty et al. (2020), and as a planet candidate of about 24 Earth radii on ExoFOP's community list (2019) and in the DTARPS-S survey (Melton et al. 2024, candidate 334). So the 10.29-day period is not new; only the 2022 eclipsing-binary catalogue had it doubled. None of the three mentions the second eclipse, the deepening or a third star. Our model shows the dips are eclipses by a small star, not a planet. Sources: `orbit-model/data/headline.json` (`prior_listings`).
+
+The masses rest on one assumption: the two cool stars follow the usual size-for-mass relation of ordinary dwarf stars (allowed to be off by 8%). The data then pin the sizes to about 3%, so the assumption is doing little work. No spectra of the pair exist; a few would remove the assumption.
 
 ## How we tried to prove it wrong (26 Nov 2026)
 | Test | Result |

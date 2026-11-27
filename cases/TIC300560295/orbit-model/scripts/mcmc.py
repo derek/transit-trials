@@ -39,6 +39,7 @@ if __name__=='__main__':
         while time.time()-t0<budget:
             state=s.run_mcmc(state,10,progress=False); n+=10
             chain.extend(s.get_chain()[-10:]); lps.extend(s.get_log_prob()[-10:])
+            acc=s.acceptance_fraction; s.reset()   # keep only the last 10 steps in the sampler; without this a long run fills the memory
             np.savez(fn,chain=np.array(chain),lp=np.array(lps),base=base,sc=sc)
-            if n%100==0: print(n,'steps',round(time.time()-t0),'s acc',round(np.mean(s.acceptance_fraction),3),'max lp',round(np.max(lps[-1]),1),flush=True)
+            if n%100==0: print(n,'steps',round(time.time()-t0),'s acc',round(float(np.mean(acc)),3),'max lp',round(np.max(lps[-1]),1),flush=True)
     print('done',len(chain),'steps total')

@@ -810,6 +810,50 @@ def vsx_cone(tic=None, ra=None, dec=None, radius_arcsec=120):
     return _cone_cached("vsx_cone", tic, ra, dec, radius_arcsec, f)
 
 
+GAIA_TABLES = {   # per-source Gaia DR3 tables gaia_table() may read; key = table, value = columns kept
+    "nss_two_body_orbit": "source_id, nss_solution_type, period, period_error, eccentricity, "
+                          "semi_amplitude_primary, semi_amplitude_primary_error, significance, goodness_of_fit",
+    "nss_acceleration_astro": "source_id, nss_solution_type, significance, goodness_of_fit",
+    "vari_classifier_result": "source_id, classifier_name, best_class_name, best_class_score",
+    "vari_eclipsing_binary": "source_id, frequency, frequency_error, global_ranking",
+}
+
+
+def gaia_table(source_ids, table):
+    """Rows of one per-source Gaia DR3 table (GAIA_TABLES) for DR3 source_ids, batched 500 ids per query and
+    cached forever, one small JSON per star. Returns {source_id (str): [row, ...]}; an empty list means the
+    star is not in that table (a real 'no'), while an archive error raises FetchError (record UNMEASURED).
+    Use DR3 ids (the `source_id` of gaia_for_tic()), never the TIC's DR2 GAIA column."""
+    if table not in GAIA_TABLES:
+        raise ValueError("gaia_table: unknown table %r (add it to GAIA_TABLES)" % table)
+    single = np.ndim(source_ids) == 0
+    ids = [source_ids] if single else list(source_ids)
+
+    def chunk(c):
+        df = _gaia_clean(_tap_csv(GAIA_TAP, "SELECT %s FROM gaiadr3.%s WHERE source_id IN (%s)"
+                                  % (GAIA_TABLES[table], table, ",".join(c))))
+        out = {i: {"rows": []} for i in c}
+        for r in df.to_dict("records"):
+            out[str(int(r["source_id"]))]["rows"].append(r)
+        return out
+    got = _json_cached_many(ids, "gaia_" + table, chunk, bucket=_gaia_bucket, valid=lambda r: "rows" in r)
+    got = {k: v["rows"] for k, v in got.items()}
+    return next(iter(got.values())) if single else got
+
+
+def gaia_eb_cone(tic=None, ra=None, dec=None, radius_arcsec=120):
+    """Gaia DR3 vari_eclipsing_binary sources near a target, with frequency, G and separation (arcsec):
+    the query of tools/vetting_gates.query_eb_neighbours, cached. Pass the Gaia DR3 position as ra/dec."""
+    def f(ra, dec, r):
+        q = ("SELECT e.source_id, e.frequency, g.phot_g_mean_mag, "
+             "DISTANCE(POINT('ICRS',g.ra,g.dec), POINT('ICRS',%.8f,%.8f))*3600 AS sep "
+             "FROM gaiadr3.vari_eclipsing_binary AS e JOIN gaiadr3.gaia_source AS g ON e.source_id=g.source_id "
+             "WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec), CIRCLE('ICRS',%.8f,%.8f,%.8f)) ORDER BY sep"
+             % (ra, dec, ra, dec, r))
+        return _tap_csv(GAIA_TAP, q)
+    return _cone_cached("gaia_eb_cone", tic, ra, dec, radius_arcsec, f)
+
+
 # ----------------------------------------------------------------------------
 # whole-catalogue lists (TOI, CTOI, SPOC TCEs)
 # ----------------------------------------------------------------------------
