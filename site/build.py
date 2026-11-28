@@ -56,39 +56,38 @@ class SchemaError(Exception):
     pass
 
 
-CHANGELOG = os.path.join(ROOT, 'CHANGELOG.md')
-_RELEASE_HEAD = re.compile(r'^## (v\d+\.\d+) \((unreleased|\d{4}-\d{2}-\d{2})\)(?:\s*·\s*DOI (10\.\d{4,}/\S+))?\s*$')
+def _load_tool(name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f'tools_{name}', os.path.join(ROOT, 'tools', f'{name}.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
-def load_changelog(path=CHANGELOG):
-    """Method versions from CHANGELOG.md (docs/VERSIONING.md), newest first:
-    {'v1.0': {'released': '2026-11-28' or None, 'doi': ... or None}}. At most one may be unreleased, the top one."""
-    out = {}
-    for line in open(path, encoding='utf-8'):
-        if not line.startswith('## '):
-            continue
-        m = _RELEASE_HEAD.match(line.rstrip('\n'))
-        if not m:
-            raise SchemaError(f'CHANGELOG.md: heading "{line.strip()}" must look like "## v1.1 (unreleased)" or '
-                              '"## v1.0 (2026-11-28)", optionally followed by " · DOI 10.5281/zenodo.NNN"')
-        v, when, doi = m.groups()
-        if v in out:
-            raise SchemaError(f'CHANGELOG.md: {v} is listed twice')
-        if when == 'unreleased' and out:
-            raise SchemaError(f'CHANGELOG.md: only the top heading may be unreleased ({v} is not at the top)')
-        out[v] = {'released': None if when == 'unreleased' else when, 'doi': doi}
-    if not out:
-        raise SchemaError('CHANGELOG.md lists no versions')
-    return out
-
+releaselib = _load_tool('release')     # release tags and CHANGELOG.md versions (docs/VERSIONING.md)
 
 _PIPELINES = None
+
+
+def load_pipelines(tags=None, changelog=None):
+    """Method versions (docs/VERSIONING.md): every release tag, every version named in CHANGELOG.md and the
+    next one. {'v1.0': {'released': '2026-11-28' or None}}. Released means a git tag exists (tools/release.py
+    makes them automatically); a clone without tags shows every version as not yet released."""
+    tags = releaselib.released_versions() if tags is None else tags
+    try:
+        changelog = releaselib.changelog_versions() if changelog is None else changelog
+    except ValueError as e:
+        raise SchemaError(str(e))
+    out = {v: {'released': d} for v, d in tags.items()}
+    for v in list(changelog) + [releaselib.next_version(tags, changelog)]:
+        out.setdefault(v, {'released': None})
+    return out
 
 
 def pipelines():
     global _PIPELINES
     if _PIPELINES is None:
-        _PIPELINES = load_changelog()
+        _PIPELINES = load_pipelines()
     return _PIPELINES
 
 
@@ -111,7 +110,7 @@ def validate_versions(c, need):
         need(isinstance(v.get('version'), str) and re.fullmatch(r'[1-9]\d*\.\d+', num),
              f'case version "{num}" must be "MAJOR.MINOR" in quotes, such as "1.0"')
         need(v.get('verdict') in VERDICTS, f'case version {num}: verdict must be a tier key')
-        need(v.get('pipeline') in known, f'case version {num}: pipeline "{v.get("pipeline")}" is not a version in CHANGELOG.md ({", ".join(known)})')
+        need(v.get('pipeline') in known, f'case version {num}: pipeline "{v.get("pipeline")}" is not a released, listed or next method version ({", ".join(sorted(known))})')
         if v.get('doi') is not None:
             need(re.fullmatch(r'10\.\d{4,}/\S+', str(v['doi'])), f'case version {num}: doi must look like 10.5281/zenodo.NNN')
         if prev is not None:

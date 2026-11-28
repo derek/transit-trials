@@ -15,7 +15,7 @@ A case.yaml without a number gets the name of its folder when that is a free TTC
 A case without a code name gets the first unused word from the list for its kind below: a plain,
 descriptive word, never one that sounds like a confirmed planet. It is a starting point: replace it with
 a better one-word description of the find (a sub-Neptune round a red dwarf: Ember) before the PR, if you can.
-A case without versions gets case version 1.0, scored with the method version at the top of CHANGELOG.md
+A case without versions gets case version 1.0, scored with the latest released method version
 (docs/VERSIONING.md).
 Lines are appended to the end of case.yaml, so the rest of the file keeps its layout.
 """
@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
 import case_ids  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CODE_ROOT = ROOT          # where this script's code lives (tests point ROOT at a copy of the cases)
 
 WORDS = {
     'planet-candidate': ['Pinprick', 'Shade', 'Flicker', 'Notch', 'Speck', 'Eclipse', 'Ripple', 'Shimmer', 'Glint',
@@ -47,12 +48,15 @@ def load(path):
 
 
 def current_pipeline():
-    """The method version at the top of CHANGELOG.md (the next release while it says unreleased)."""
-    for line in open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8'):
-        m = re.match(r'## (v\d+\.\d+) \(', line)
-        if m:
-            return m.group(1)
-    sys.exit('CHANGELOG.md lists no version (docs/VERSIONING.md)')
+    """The method version a new case is scored with: the latest release, or the first one if none exists yet
+    (tools/release.py, docs/VERSIONING.md). A case scored in a pull request that changes the method names the
+    next version by hand instead (python3 tools/release.py plan)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('tools_release', os.path.join(CODE_ROOT, 'tools', 'release.py'))
+    rel = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rel)
+    rel.ROOT = ROOT
+    return rel.latest() or rel.next_version({}, rel.changelog_versions(os.path.join(ROOT, 'CHANGELOG.md')))
 
 
 def main(check=False):

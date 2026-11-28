@@ -170,3 +170,6 @@ jobs:
         # A merge made by this job does not start other workflows by itself,
         # so start the website deploy explicitly.
         run: gh workflow run site.yml --ref main
+      - name: Make a release if the method changed
+        # Same reason: start release.yml explicitly (tools/release.py, docs/VERSIONING.md).
+        run: gh workflow run release.yml --ref main

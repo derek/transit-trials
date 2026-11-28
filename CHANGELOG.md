@@ -1,13 +1,10 @@
 # Changelog
 
-Each release is a numbered snapshot of the whole repository: the method (code, frozen cutoffs, tests) and every
-case as it stood that day. GitHub releases are archived on Zenodo, which gives each one a permanent DOI. The rules
-for when the numbers go up are in [docs/VERSIONING.md](docs/VERSIONING.md).
+Releases are made automatically when the method changes (docs/VERSIONING.md), and the GitHub release notes
+list every merged pull request. This file holds the hand-written notes for releases that need explaining in
+plain words: the first one, major steps, and method changes worth a paragraph. Newest at the top.
 
-The newest release is at the top. A heading that says *unreleased* is the next release, still being put together:
-cases scored on `main` since the last release name it as their method version.
-
-## v1.0 (unreleased)
+## v1.0
 
 The first numbered release. Everything before it had no release number; each earlier result can still be traced to
 the exact code that made it through the `provenance.json` next to it (git commit) and the git history.

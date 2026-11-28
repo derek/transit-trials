@@ -1056,7 +1056,7 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
     new = tmp_path / 'cases' / 'TIC1'
     new.mkdir()
     (new / 'case.yaml').write_text('kind: impostor\nverdict: convicted\nfound: {date: 2026-12-01, run: x}\n')
-    (tmp_path / 'CHANGELOG.md').write_text('# Changelog\n\n## v1.1 (unreleased)\n\n## v1.0 (2026-11-28)\n')
+    (tmp_path / 'CHANGELOG.md').write_text('# Changelog\n\n## v1.1\n\n## v1.0\n')   # tmp_path has no git tags
     monkeypatch.setattr(nci, 'ROOT', str(tmp_path))
     assert nci.main(check=True) == 1
     nci.main()
@@ -1191,20 +1191,14 @@ def test_case_version_rules_accept_a_proper_bump():
     site_build.validate_case(c, path, TESTS)
 
 
-def test_changelog_headings_are_checked(tmp_path):
-    good = tmp_path / 'good.md'
-    good.write_text('# Changelog\n\n## v1.1 (unreleased)\n\nx\n\n## v1.0 (2026-11-28) · DOI 10.5281/zenodo.1\n')
-    got = site_build.load_changelog(str(good))
-    assert got == {'v1.1': {'released': None, 'doi': None}, 'v1.0': {'released': '2026-11-28', 'doi': '10.5281/zenodo.1'}}
-    for bad in ('## v1.0 (soon)\n', '## v1.1 (2026-12-01)\n## v1.0 (unreleased)\n', '## v1.0 (unreleased)\n## v1.0 (2026-11-28)\n', '# nothing\n'):
-        f = tmp_path / 'bad.md'
-        f.write_text(bad)
-        with pytest.raises(site_build.SchemaError):
-            site_build.load_changelog(str(f))
+def test_method_versions_come_from_tags_changelog_and_the_next_one():
+    got = site_build.load_pipelines(tags={'v1.0': '2026-11-28'}, changelog={'v1.0': 'x'})
+    assert got == {'v1.0': {'released': '2026-11-28'}, 'v1.1': {'released': None}}
+    assert site_build.load_pipelines(tags={}, changelog={}) == {'v1.0': {'released': None}}
 
 
 def test_repo_changelog_parses_and_every_case_names_a_listed_method():
-    known = site_build.load_changelog()
+    known = site_build.load_pipelines()
     for f in CASE_FILES:
         c = yaml.safe_load(open(f, encoding='utf-8'))
         assert c['versions'][-1]['pipeline'] in known, f
