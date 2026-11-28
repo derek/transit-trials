@@ -1,6 +1,6 @@
 # Transit Trials
 
-**Live site: https://derek.io/transit-trial/**
+**Live site: https://derek.io/transit-trials/**
 
 Transit Trials is a plain-language record of searching public astronomy data for new things, and then testing each find as hard as we can before believing it. So far that has produced one vetted planet candidate, one single-transit candidate, two new eclipsing binary stars and four stars with hidden companions, along with several searches that found nothing new and are reported as such.
 
@@ -12,7 +12,7 @@ No new telescopes were used. Everything here comes from public archives (mainly 
 
 > **AI agents do the work, and nothing here is confirmed.** Claude agents run the searches, tests and write-ups, with Derek directing. Every find on this page is a candidate or a lead, not a confirmed planet or star system: confirmation needs a refereed paper or a professional team, and none of these finds has one yet.
 
-**Website:** the same material as an illustrated site, with interactive transit demos and a page per case, is at **https://derek.io/transit-trial/**. It is generated from this repo by [`site/`](site/README.md) and published with GitHub Pages.
+**Website:** the same material as an illustrated site, with interactive transit demos and a page per case, is at **https://derek.io/transit-trials/**. It is generated from this repo by [`site/`](site/README.md) and published with GitHub Pages.
 
 > **This repository and the site are both public.** Anything committed here can be read by anyone. Don't commit unpublished material you'd want to keep private, such as a draft paper or a submission before it is sent.
 
@@ -217,4 +217,4 @@ Each search's completeness (how much it could have found) is in the [limits tabl
 
 - **Code** (`tools/`, `tests/`, `site/` code, and every script in `cases/` and `searches/`): [MIT](LICENSE).
 - **Text, figures and data** (reports, docs, case pages, plots, result tables): [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Reuse freely with credit to Transit Trials.
-- The archive data these results are built from (TESS, Gaia, ZTF, ASAS-SN and others) keep their own terms; see the [Data page](https://derek.io/transit-trial/sources/) and [`site/content/sources.yaml`](site/content/sources.yaml), and credit those archives too.
+- The archive data these results are built from (TESS, Gaia, ZTF, ASAS-SN and others) keep their own terms; see the [Data page](https://derek.io/transit-trials/sources/) and [`site/content/sources.yaml`](site/content/sources.yaml), and credit those archives too.

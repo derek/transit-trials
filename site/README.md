@@ -12,7 +12,7 @@ pytest tests/test_site.py        # build, links, schema go-red checks
 Publishing: `.github/workflows/site.yml` builds on every push to `main` and deploys to GitHub Pages.
 One-time setup: repository **Settings > Pages > Source: GitHub Actions**. (On a private repository,
 Pages needs a paid GitHub plan; on a public one it is free.) If the site is served from somewhere
-other than `/transit-trial/`, change `base_path` in `site/content/site.yaml` (only the 404 page uses it).
+other than `/transit-trials/`, change `base_path` in `site/content/site.yaml` (only the 404 page uses it).
 
 ## Data sources page
 
