@@ -47,5 +47,10 @@ Per-star results: `/mnt/project-files/blind-test/TTS-0057/run/stars/` (project f
 Re-create the draw: `python3 scripts/pick_sample.py --small-key <answer_key_small.jsonl.gz> --verdicts <verdicts.pkl>
 --toi <toi.pkl> --dry-run` (the inputs as of 28 Nov 2026; the TOI list was fetched 2026-11-28T04:12Z).
 
-Expected run time: about 20 hours on one process (about 9 minutes of deep tests per star, plus about
-40 minutes of TRICERATOPS for each signal not already ruled out).
+Expected run time: about 1 to 1.5 days on one process. Measured in the smoke test on two stars outside the
+sample (28 Nov): 5-23 minutes of search and deep tests per star, and about 4 minutes per TRICERATOPS run, so
+about 85 minutes for the 20 runs on each signal no kill test ruled out.
+
+A fresh machine needs TRICERATOPS and LEO-Vetter installed and the TRICERATOPS dependency pytransit patched for
+numpy 2 (`scripts/patch_pytransit.py`; without it every TRICERATOPS score silently comes back unmeasured).
+`scripts/run_tonight.sh` does all of this and refuses to start if TRICERATOPS still does not import.
