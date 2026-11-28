@@ -795,6 +795,7 @@
   name: Star list for the Gaia DR4 dip search, TESS continuous-viewing zones
   date: 2026-11-28
   kind: planets
+  status: prepared
   sample: "Gaia DR3 Sun-like and orange dwarfs, magnitude G 13.5-16.5, closer than about 1 kiloparsec, within 6 degrees of the north ecliptic pole and 5 degrees of the south ecliptic pole"
   result: "Preparation, not a search. The list holds 57,165 stars, but only 99 have a ready-made NASA TESS light curve, so the TESS period check on release day must cut its own photometry from TESS images. That is about 1 GB per star, so it should run only on the stars Gaia's own dips put forward"
   funnel:
@@ -808,6 +809,7 @@
   name: TIC ids and Quick-Look coverage for the Gaia DR4 dip-search star list
   date: 2026-11-28
   kind: planets
+  status: prepared
   sample: "The 57,165 Sun-like and orange dwarfs of TTS-0058 (Gaia DR3 G 13.5-16.5, closer than about 1 kiloparsec, both TESS continuous-viewing zones)"
   result: "Preparation, not a search. 56,325 of the 57,165 stars now have a TESS Input Catalog id. The MIT Quick-Look pipeline has light curves for most of the brightest stars (G 13.5-14.0: 75-84% in a typical sector) but under 1% of stars fainter than G 14.5, so ready-made TESS light curves cover only about the brightest 14% of the list. Three TIC ids in TTS-0058 were a neighbouring star's and are corrected here"
   funnel:
@@ -855,6 +857,7 @@
   name: Forecast Gaia look times for the Gaia DR4 fake-transit test (partial)
   date: 2026-11-28
   kind: planets
+  status: prepared
   sample: "200 quiet stars from the Gaia DR3 brightness files used by the first Gaia fake-transit test (Gaia magnitude 9.5-20.8, median 19.0)"
   result: "Preparation, not a search. ESA's forecast of when Gaia looks at a star matches the real Gaia DR3 data: 97% of real points sit on a forecast look, and 87% of forecast looks (95% range 86-88%) became data. Gaia DR4 should hold about 84 points per star for these stars, a little fewer than the 92 assumed before. The fake-transit test redone with these times did not finish in the time box and is unmeasured"
   funnel:
