@@ -78,3 +78,29 @@ follow_up:   # worth following up: the specific next step
   - {who: project, what: "Fit the star's image in the TESS cutouts to get clean photometry, then run the shape test."}
   - {who: professional, what: "Radial velocities would settle planet against star, but the star is faint (Gaia G = 14.6)."}
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  items:
+  - label: Panahi et al. 2022, The detection of transiting exoplanets by Gaia (method behind the Gaia DR3 transit
+      list)
+    url: https://ui.adsabs.harvard.edu/abs/2022A%26A...663A.101P/abstract
+    id: 2022A&A...663A.101P; doi:10.1051/0004-6361/202243497; arXiv:2205.10197
+    says: Describes how Gaia's photometry was searched for transits and says the resulting candidates would be released
+      in Gaia DR3; it does not discuss this star individually.
+  - label: Gaia DR3 planetary-transit table, row for Gaia DR3 1218568950151657216
+    url: https://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-source=I/358/vpltrans&Source=1218568950151657216
+    id: VizieR I/358/vpltrans (Gaia DR3 vari_planetary_transit), source_id 1218568950151657216
+    says: Gaia lists the star as a transit candidate with period 1.4742 days, depth 21.8 mmag and 16 points in transit.
+  - label: Eyer et al. 2023, Gaia DR3 variability summary
+    url: https://ui.adsabs.harvard.edu/abs/2023A%26A...674A..13E/abstract
+    id: 2023A&A...674A..13E; doi:10.1051/0004-6361/202244242; arXiv:2206.06416
+    says: The Gaia DR3 overview of variable-star processing, which SIMBAD lists as this star's reference; it does
+      not discuss the star individually.
+  - label: Kostov et al. 2025, ApJS 279, 50 (TESS Ten Thousand Catalog; unvetted list, Table 2)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..279...50K/abstract
+    id: 2025ApJS..279...50K
+    says: Lists TIC 445886244 among about 900,000 unvetted, unvalidated TESS targets where a neural network saw
+      eclipse-like features; it gives no period or classification.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

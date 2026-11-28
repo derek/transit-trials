@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="{{ root }}learn/">Learn</a><span aria-hidden="true"> › </span><span>{{ topic.group }}</span></nav>
+{% block learn %}{% endblock %}
+<nav class="wrap section learnnav" aria-label="More topics">
+  {% if prev_topic %}<a class="prev" href="{{ root }}learn/{{ prev_topic.slug }}/"><span class="small">Previous</span><b>{{ prev_topic.title }}</b></a>{% else %}<span></span>{% endif %}
+  <a class="hub" href="{{ root }}learn/"><span class="small">Back to</span><b>All topics</b></a>
+  {% if next_topic %}<a class="next" href="{{ root }}learn/{{ next_topic.slug }}/"><span class="small">Next</span><b>{{ next_topic.title }}</b></a>{% else %}<span></span>{% endif %}
+</nav>
+{% endblock %}

@@ -15,18 +15,6 @@
 <span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span>
 {%- endmacro %}
 
-{% macro case_card(c, root) %}
-<li class="card casecard" data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}">
-  <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
-  <h3><a href="{{ root }}cases/{{ c.slug }}/">{{ case_title(c) }}</a></h3>
-  <p>{{ c.headline }}</p>
-  {% if c.tri and c.tri.sets %}<p class="trichip tone-{{ c.tri.head.zone_info.tone }}"><abbr title="False-positive probability (TRICERATOPS)">FPP</abbr> {{ c.tri.head.fpp_text }} · <abbr title="Nearby-star false-positive probability">NFPP</abbr> {{ c.tri.head.nfpp_text }} · {{ c.tri.head.zone_info.label }} · <span class="when">updated {{ c.scores_updated }}</span></p>{% endif %}
-  <p class="tally" aria-label="Test results">
-    {% for o in ['pass', 'caveat', 'fail', 'unmeasured'] %}{% if c.counts[o] %}<span class="t-{{ o }}">{{ icon(outcomes[o].icon) }}{{ c.counts[o] }} {{ outcomes[o].label|lower }}</span>{% endif %}{% endfor %}
-  </p>
-</li>
-{% endmacro %}
-
 {% macro figure(ch) %}
 <figure class="viz{% if ch.type == 'sky' %} viz-sky{% endif %}">
   <figcaption><h3>{{ ch.title }}</h3><p>{{ ch.caption }}</p></figcaption>
@@ -36,24 +24,41 @@
 </figure>
 {% endmacro %}
 
-{% macro highlight_card(c, root) %}
-    <li class="card hl hl2" id="{{ c.slug }}">
+{# One card for every case (Derek, 28 Nov 2026: the list cards should match the Highlights cards).
+   highlight=True: the Highlights section (no status badge: being there implies Vetted; anchored by the case slug).
+   Otherwise: the full list, with its status badge and the data the filters read. #}
+{% macro case_card(c, root, highlight=False, first=false) %}
+    <li class="card hl hl2{% if not highlight %} casecard{% endif %}"{% if highlight %} id="{{ c.slug }}"{% else %} data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}"{% endif %}>
       {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
+      <div class="hl-head">
+        <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{% if not highlight %}{{ verdict_badge(c) }}{% endif %}{{ meta_badges(c) }}</div>
+        <h3><a href="{{ cu }}">{{ case_title(c) }}</a></h3>
+      </div>
       {% if im %}<a class="hl-pics" href="{{ cu }}#see" aria-label="Real pictures of {{ c.code_name }}'s patch of sky">
-        <span class="picbox"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
-        <span class="picbox pix"><img src="{{ cu }}{{ im.tess.file }}" alt="The same patch through TESS's camera, in large square pixels" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
-        <span class="hl-piccap"><span>↑ Sky photo</span><span>← TESS view</span></span>
+        <span class="picbox" title="Sky photo"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
+        <span class="picbox pix" title="TESS view"><img src="{{ cu }}{{ im.tess.file }}" alt="The same patch through TESS's camera, in large square pixels"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
       </a>{% endif %}
       <div class="hl-main">
-        <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ meta_badges(c) }}</div>
-        <h3><a href="{{ cu }}">{{ case_title(c) }}</a></h3>
-        <p class="hl-why">{{ c.why_it_matters }}</p>
+        <p class="hl-why">{{ c.get('why_it_matters') or c.headline }}</p>
         {% if c.card_facts %}<dl class="hl-facts">{% for f in c.card_facts %}<div><dt>{{ f.card_label }}</dt><dd>{{ f.card_value }}</dd></div>{% endfor %}</dl>{% endif %}
-        {% if c.tri and c.tri.sets %}{% set h = c.tri.head %}<div class="hl-fpp"><span class="k">Planet probability</span> <strong>{{ h.planet_text }}</strong>
+        {% if c.tri and c.tri.sets and c.verdict != 'convicted' %}{% set h = c.tri.head %}<div class="hl-fpp"><span class="k">Planet probability</span> <strong>{{ h.planet_text }}</strong>
           <details class="infotip"><summary aria-label="About this number"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
             <div class="tip">From TRICERATOPS, a published tool that weighs a planet against every kind of star that could make the same dip: 100% minus its false-positive probability{% if h.planet_range %}, averaged over {{ h.vals.fpp|length }} runs (they ranged from {{ h.planet_range }}){% endif %}. It assumes the dip is real and the star typical, so it is not a confirmation: only a mass measurement or sharp imaging can do that. Scored {{ c.scores_updated }}. <a href="{{ cu }}#fpp">Full scores and how they are worked out</a></div>
           </details></div>{% endif %}
+        <p class="tally" aria-label="Test results">
+          {% for o in ['pass', 'caveat', 'fail', 'unmeasured'] %}{% if c.counts[o] %}<span class="t-{{ o }}">{{ icon(outcomes[o].icon) }}{{ c.counts[o] }} {{ outcomes[o].label|lower }}</span>{% endif %}{% endfor %}
+        </p>
       </div>
-      <p class="small hl-more"><a href="{{ cu }}">Full {{ c.number }} Case File {{ icon('arrow') }}</a></p>
+      <p class="small hl-more"><a href="{{ cu }}">{{ c.number }} case file {{ icon('arrow') }}</a></p>
     </li>
 {% endmacro %}
+
+{% macro pred_table(p) -%}
+<table class="ptable" id="{{ p.uid }}">
+  <tr><th scope="row">When</th><td class="p-when">{{ p.when }}</td></tr>
+  <tr><th scope="row">Expectation</th><td class="p-claim">{{ p.claim | md }}</td></tr>
+  <tr><th scope="row">How</th><td>{{ p.how | md }} <span class="p-basis">Numbers from {{ p.basis | md }}.</span></td></tr>
+  <tr><th scope="row">Blind</th><td>{{ 'Yes' if p.blind == 'full' else 'Partly' }}{% if p.get('blind_note') %}. {{ p.blind_note | md }}{% endif %}</td></tr>
+  <tr><th scope="row">Status</th><td><span class="badge ps-{{ p.shown }}">{{ p.label }}</span>{% if p.status != 'pending' %} {{ p.outcome | md }}{% if p.get('outcome_source') %} <span class="p-basis">Source: {{ p.outcome_source | md }} (checked {{ p.checked }}).</span>{% endif %}{% endif %}</td></tr>
+</table>
+{%- endmacro %}

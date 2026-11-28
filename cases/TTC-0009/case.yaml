@@ -74,3 +74,9 @@ follow_up:   # worth following up: the specific next step
   - {who: professional, what: "A ground-based light curve during a 14-hour transit (it needs a long night or two sites), or sharp imaging, to confirm that the target is the star that dims."}
   - {who: professional, what: "Spectra to measure the companion's mass."}
 scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  items: []
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: weak, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

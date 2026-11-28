@@ -74,3 +74,10 @@ code_name: Pebble
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 scores_updated: 2026-11-28   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  items: []
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+  - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "Re-scored with 20 TRICERATOPS runs (mean FPP 0.079); verdict unchanged."}

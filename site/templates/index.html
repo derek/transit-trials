@@ -8,10 +8,10 @@
       <p class="eyebrow">An open research record</p>
       <h1>Hidden planets and unseen stars, found in public data.</h1>
       <p class="lede">Transit Trials searches public space-telescope data for planets and unusual stars. Every find is then put through tests designed to show it is something else: a pair of eclipsing stars, a neighbouring star, noise. Most signals do not pass. The ones that do are candidates for follow-up.</p>
-      <p class="cta"><a class="btn primary" href="{{ root }}transits/">See how a transit works {{ icon('arrow') }}</a> <a class="btn" href="{{ root }}cases/">Browse the {{ stats.cases }} cases</a></p>
+      <p class="cta"><a class="btn primary" href="{{ root }}learn/transits/">See how a transit works {{ icon('arrow') }}</a> <a class="btn" href="{{ root }}cases/">Browse the {{ stats.cases }} cases</a></p>
     </div>
-    <div class="herodemo" aria-hidden="true">
-      <canvas id="herocanvas" width="560" height="420"></canvas>
+    <div class="herodemo">
+      <canvas id="herocanvas" width="560" height="420" role="img" aria-label="Animation: a planet crosses in front of its star, and the graph of the star's brightness dips while it passes, then recovers."></canvas>
     </div>
   </div>
 </section>
@@ -34,26 +34,26 @@
     <p class="cta"><a class="btn primary" href="{{ root }}cases/#highlights">Highlights</a> <a class="btn" href="{{ root }}searches/">{{ stats.runs }} searches</a> <a class="btn" href="{{ root }}cases/">{{ stats.cases }} cases</a></p>
   </div>
   <div class="card door">
-    <p class="eyebrow">How it works</p>
+    <p class="eyebrow">Learn</p>
     <h2>How a find is made and tested</h2>
-    <p>What a transit is, the steps every search follows, the tests each find has to survive, and what the project cannot see.</p>
-    <p class="cta"><a class="btn" href="{{ root }}transits/">Transits</a> <a class="btn" href="{{ root }}process/">Process</a> <a class="btn" href="{{ root }}falsification/">Tests</a> <a class="btn" href="{{ root }}limits/">Limits</a></p>
+    <p>What a transit is, the vetting tests each find has to survive, what the tiers mean, and what the project cannot see.</p>
+    <p class="cta"><a class="btn primary" href="{{ root }}learn/">All topics</a> <a class="btn" href="{{ root }}learn/transits/">Transits</a> <a class="btn" href="{{ root }}learn/vetting-tests/">Vetting tests</a> <a class="btn" href="{{ root }}learn/limits/">Limits</a></p>
   </div>
 </section>
 
 <section class="wrap section">
   <h2>The idea in three steps</h2>
   <ol class="steps">
-    <li><span class="stepn">1</span><h3>Search</h3><p>NASA's TESS satellite records the brightness of millions of stars. A planet crossing its star blocks a sliver of light on a regular schedule. We comb tens of thousands of public light curves for those dips. <a href="{{ root }}transits/">How transits work</a></p></li>
-    <li><span class="stepn">2</span><h3>Screen</h3><p>Most dips are not planets. Cheap automatic gates throw out starspots, eclipsing pairs of stars, glitches and things already known, before any expensive test runs. <a href="{{ root }}process/">The process</a></p></li>
-    <li><span class="stepn">3</span><h3>Test it</h3><p>Whatever is left goes through tests built so that each non-planet explanation would fail one of them. A find that passes is a candidate. One that fails stays on the record. <a href="{{ root }}falsification/">The tests</a></p></li>
+    <li><span class="stepn">1</span><h3>Search</h3><p>NASA's TESS satellite records the brightness of millions of stars. A planet crossing its star blocks a sliver of light on a regular schedule. We comb tens of thousands of public light curves for those dips. <a href="{{ root }}learn/transits/">How transits work</a></p></li>
+    <li><span class="stepn">2</span><h3>Screen</h3><p>Most dips are not planets. Cheap automatic gates throw out starspots, eclipsing pairs of stars, glitches and things already known, before any expensive test runs. <a href="{{ root }}learn/pipeline/">The search pipeline</a></p></li>
+    <li><span class="stepn">3</span><h3>Test it</h3><p>Whatever is left goes through tests built so that each non-planet explanation would fail one of them. A find that passes is a candidate. One that fails stays on the record. <a href="{{ root }}learn/vetting-tests/">The vetting tests</a></p></li>
   </ol>
 </section>
 
 <section class="wrap section">
   <div class="sectionhead"><h2>Highlights</h2><a href="{{ root }}cases/#highlights">Why each matters, and what would settle it {{ icon('arrow') }}</a></div>
-  <ul class="cards">
-    {% for c in highlights %}{{ case_card(c, root) }}{% endfor %}
+  <ul class="hl-list">
+    {% for c in highlights %}{{ case_card(c, root, highlight=True, first=loop.first) }}{% endfor %}
   </ul>
   <p class="small">The finds that have survived every test so far. Every other case, including the ones ruled out, is on the <a href="{{ root }}cases/">Cases</a> page.</p>
 </section>
@@ -62,7 +62,7 @@
   <div>
     <h2>Why negative results stay</h2>
     <p>A search that only reports its wins cannot be trusted. Two of the four planet searches so far found no surviving candidate, and one promising Earth-sized signal turned out to be two faint stars far in the background. Those results are published here in the same detail as the survivors.</p>
-    <p>The same goes for the method. Its blind spots, the real planets its filters throw away, and the bugs found along the way are listed under <a href="{{ root }}limits/">limits</a>.</p>
+    <p>The same goes for the method. Its blind spots, the real planets its filters throw away, and the bugs found along the way are listed under <a href="{{ root }}learn/limits/">limits</a>.</p>
   </div>
   <div class="callout">
     <h3>What "candidate" means here</h3>

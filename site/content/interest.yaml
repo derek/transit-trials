@@ -1,0 +1,41 @@
+# How the Cases page orders cases when it is set to "Most interesting" (site/interest.py).
+# The order is worked out from each case's own file, never kept by hand: change a case and it moves by itself.
+# Points add up; the case with the most comes first. Ruled-out cases always come after every other case.
+# Order of weight (Derek, 28 Nov 2026): who found it > how solid it is > what kind of find > extras.
+
+status:          # how far up the tier ladder it is
+  strong: 40
+  survives: 30
+  weak: 12
+  lead: 6
+  convicted: 0
+
+origin:          # who noticed it first
+  own: 20        # one of our own searches
+  catalogue: 12  # flagged in another survey's list, and we worked out what it is
+  external: 6    # someone else's claim that we tested
+  toi: 0         # already on NASA's candidate list
+
+kind:            # how rare or telling this kind of find is
+  planet-candidate: 15
+  single-transit: 15
+  triple-star: 12
+  eclipsing-binary: 0
+  impostor: 0
+
+planet_probability: 10   # times the TRICERATOPS planet probability (100% minus the false-positive score)
+
+extras:          # each one found in the case's facts adds these points
+  third_star_orbit: 10   # we measured the third star's orbit ("Outer orbit" fact)
+  orbit_model: 3         # a full gravity model of the three stars (orbit-sim.json in the case folder)
+  nothing_earlier: 4     # we looked for earlier work on the star and found none
+  temperate: 4           # gets between a quarter and twice the sunlight Earth does
+  small: 4               # under 4 times Earth's size
+  long_orbit: 4          # an orbit of 30 days or more
+
+per_caveat: -1   # each test that only just passes
+per_fail: -3     # each test that fails
+
+# Optional nudges for a case the rules get wrong, keyed by case number. Each needs a reason, shown on the page.
+# Example:  TTC-0012: {points: 3, why: "One plain sentence on why the rules undersell it."}
+nudges: {}

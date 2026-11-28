@@ -20,6 +20,14 @@ search, and every result can be compared with every other.
 
 `pipeline` strings them together (`triage_star` marks `dup_of` on a signal that re-uses a stronger signal's dips, e.g. 3 of a planet's transits refolded at an unrelated period: it is judged with that signal, never as a new candidate); `inject` plants fake transits to measure what the chain recovers.
 
+Three shared pieces every search uses, so that real and upside-down runs are judged the same way (method audit, finding 4):
+
+- `pipeline.candidate_rows(rows)` turns a star's vetted rows into its list of candidates: the same signal seen by both search scores becomes one row (it passes if either score's row passes), and a signal that only re-uses a stronger signal's dips (`dup_of`) is set aside. Use it for the real run **and** the upside-down run; never write this step again in a search script.
+- `pipeline.null_cutoffs(inv_rows_by_star, cal)` sets the search-score cutoffs from an upside-down run with that same rule, never below the frozen cutoff, and returns the upside-down signals that pass every other gate. Record those with `Recorder.null_survivor(...)` so the project's false-alarm count is one query (`python3 tools/tries.py` writes [TRIES.md](TRIES.md)).
+- `holdout.run` (in `deep_periodic` with `deep_tests_v6`): fits the period and timing on half of the observed dips and looks for the other half where they must fall, both ways round. It is recorded and shown (`holdout.split_half`) and cannot change a verdict yet.
+
+`inject.physical_draw` and `inject.transit` plant fakes with a realistic shape (limb-darkened, any crossing point up to the star's edge, mostly small); the box fakes stay for comparison with earlier runs.
+
 ## Already known? Extra catalogues
 
 `known.EXTRA_LISTS` adds lists that ExoFOP's TOI/CTOI lists don't cover: NASA's confirmed planets (Exoplanet
@@ -78,12 +86,13 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | --- | --- |
 | `periodic_gates_v6.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single; v6: starspot-echo gate G1_echo); search cutoff per score type from the upside-down null |
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
+| `prereg_null_v1.yaml` | `prereg.run`, test `null.prereg`: fixed-period noise test for a signal whose ephemeris was public before the data; only data after the prediction; beside the whole-range null, never instead of it for a blind find |
 | `pma_v1.yaml` | when a bright star's motion changed between Hipparcos and Gaia (an unseen companion); information only |
 | `lamost_v1.yaml` | when a LAMOST spectrum disagrees on temperature or surface gravity, or shows the star's speed changing; information only |
 | `circumbinary_gates_v1.yaml` | circumbinary gates; combined-signal cutoff from the upside-down null of the 282 binaries |
 | `star_params_v1.yaml` | when our star size or temperature disagrees with Gaia DR3's own; information only |
 | `gaia_flags_v1.yaml` | Gaia DR3 flags shown for survivors (RUWE, double image, orbits, eclipsing binaries, RV scatter, variability); information only |
-| `deep_tests_v5.yaml` | pixel, density, shape and TRICERATOPS cutoffs (mean of 20 runs on the final fit; FPP and NFPP both needed to validate); which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict); the Gaia tests that rule a signal out on a clear warning but never hold one back (`rule_out_tests`) |
+| `deep_tests_v6.yaml` | pixel, density, shape and TRICERATOPS cutoffs (mean of 20 runs on the final fit; FPP and NFPP both needed to validate); which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict); the Gaia tests that rule a signal out on a clear warning but never hold one back (`rule_out_tests`); the held-out check's settings (`holdout`, recorded only: v6 is v5 plus this) |
 | `kepler_v2.yaml` | Kepler/K2 second look at survivors (information only; v1 kept for the record) |
 
 To change one, add a new version and register it (`python3 tools/frozen.py --add ...`).

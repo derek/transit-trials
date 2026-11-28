@@ -5,10 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ what }} moved · Transit Trials</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="{{ root }}{{ to }}">
-<meta http-equiv="refresh" content="0; url={{ root }}{{ to }}">
+{% set dest = to if to.startswith('http') else root ~ to %}
+<link rel="canonical" href="{{ dest }}">
+<script>
+/* Keep the #section part of an old link, and send sections that moved to another page there. */
+(function () {
+  var h = location.hash, map = {{ (anchors or {})|tojson }}, dest = {{ dest|tojson }};
+  if (h && map[h] !== undefined) { var m = map[h]; location.replace(m.startsWith('http') ? m : {{ root|tojson }} + m); return; }
+  location.replace(dest + h);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url={{ dest }}"></noscript>
 </head>
 <body>
-<p>{{ what }} are now at the top of the <a href="{{ root }}{{ to }}">Cases</a> page.</p>
+<p>{{ what }} {{ 'are' if plural else 'is' }} now on <a href="{{ dest }}">its new page</a>.</p>
 </body>
 </html>
