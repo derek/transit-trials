@@ -67,6 +67,7 @@ The detailed notes stay where they are. This page is the version to follow.
 32. **A sensitivity test must show that something moved.** "We changed the assumption and the answer stayed the same" only counts if the fit was free to move. In the triple-star model of TIC 300560295, the runs with the stellar prior removed and doubled returned the starting numbers to ten digits: the fit had been restarted at its own best point and never left it. Start such a test away from the best fit (or re-sample), report how far each number moved, and treat a result identical to the start as *not measured* (found by the referee-style review of 27 Nov).
 33. **A hold-out test starts from scratch.** A "fit the early data, predict the late data" test is only a prediction if nothing about the early fit came from the late data. That includes the starting point: the TIC 300560295 hold-out fit was started from the answer fitted to all the data, in a problem where only 3 of 11 random starts find that answer. Run the whole search again on the early data alone, and report the forecast's average miss as well as its scatter (same review).
 34. **Report every comparison, and give the spread between methods.** If five numbers are compared with outside data, all five go in the write-up with both uncertainties, the misses in the main text (a draft write-up of the triple star showed three Gaia matches and left out a miss of about three error bars). And when a measurement depends on how it is made, quote that spread next to the statistical error: the dip of TIC 38699429.01 is 2.4% to 2.9% deep depending on the photometry, so its size is 2.7 to 3.1 Earth radii, not 3.07 ± 0.14 (same review).
+35. **Search the literature, not just the lists, before calling a find new.** The TOI, CTOI and TCE lists only hold what NASA and ExoFOP track, and every novelty miss so far slipped past them. The 10.29-day dips of TIC 300560295 had been listed three times, in a 2020 paper, on ExoFOP's community list (2019) and in the DTARPS-S survey ([TTC-0006](../cases/TTC-0006/REPORT.md)); two of the four "new" eclipsing binaries of 24 Nov were in the IJspeert catalogues; a known HW Vir binary was missed because only two tables of a paper were read (step 8b). Before a case first calls anything new, search ADS full text for the bare TIC number and every other name of the star (HD, Gaia, 2MASS, ...; `full:"300560295"`, token `ADS_API_TOKEN`), look at SIMBAD's reference list, search VizieR by position across all catalogues, and check VSX (`lc.vsx_cone`). Write down what was searched and when. A match with a checkable bibcode, DOI or arXiv id counts; "nothing found", or a search that did not complete, is *unmeasured* and is not evidence that the find is new. An AI literature search may add to these look-ups but never replaces them, and its references count only once looked up ([proposal, 28 Nov](../reviews/2026-11-28-literature-lookup-proposal.md)).
 
 ---
 
@@ -78,7 +79,7 @@ All light curves, TESScut image cutouts and star look-ups come through the share
 - Bulk data (light curves, cutouts, Gaia epoch photometry) stays on each machine's local disk. It never goes in the shared project folder or in this repo: project storage is capped at 10 GB.
 - Never hand-edit or delete cache files.
 - An archive error raises `lc.FetchError`. Record that star as *unmeasured*.
-- Any claim that something is new must quote the `fetched_utc` date of the TOI, CTOI, TCE or VSX list it was checked against.
+- Any claim that something is new must quote the `fetched_utc` date of the TOI, CTOI, TCE or VSX list it was checked against, and the date of the literature look-up (lesson 35).
 - A star with no TESS-SPOC light curve is not skipped for good: try MIT Quick-Look (QLP) light curves (`lc.lightcurve(tic, 'qlp')`), which cover many more faint stars. Run the upside-down null and fake planets on the QLP data itself, since its noise differs (first done 26 Nov, [north-pole red dwarfs](../searches/TTS-0019/README.md)).
 
 ## Step 2. Write down every test
@@ -194,7 +195,7 @@ Run `pytest tests` and `python3 tools/frozen.py` before trusting a change.
 | Archival spectra | ESO archive, RAVE, GALAH, Gaia flags; LAMOST only north of Dec −10° | note what exists |
 | Gaia warnings that rule out (`deep_tests_v4` `rule_out_tests`, 27 Nov) | `gaia.eb_neighbour` (a Gaia eclipsing binary within 2' at the same period, bright enough to make the dip), `gaia.rv_epoch_scatter` (> 8.4 km/s), `gaia.companion` (a Gaia orbit at the transit period with a companion over 13 Jupiter masses even at its minimum) | a clear warning rules the candidate out; no warning or no Gaia data changes nothing, so it can never hold a candidate back or count as a pass ([scoring](../searches/TTS-0039/REPORT.md): held-out half 0 of 670 planets lost, 28 of 719 false positives caught) |
 | Second opinions, information only | Gaia DR3 star size and temperature (`star_params_v1`), LAMOST spectra (`lamost_v1`), Hipparcos-Gaia motion change (`pma_v1`), Gaia flags (`gaia_flags_v1`), aperture-size test (`pixel.aperture_growth`, recorded only) | shown on the report with outcome `info`; never changes a verdict. A new source enters this way and becomes a test only in a later PR scored on the settled-TOI answer key ([DATA_SOURCES.md](DATA_SOURCES.md)) |
-| NASA's full-frame detection report | by hand at MAST until the toolkit reads it (lesson 8) | quote it before any "NASA did not detect it" sentence |
+| NASA's full-frame detection report | read by the toolkit at MAST (`known.ffi_check`, test `known.ffi_tce`, lesson 8) | information only; quote it before any "NASA did not detect it" sentence |
 
 Pan-STARRS neighbours were tried as a blend check on 300 settled TOIs (27 Nov) and did not separate planets from false positives (29 against 25), so they are not a test ([report](../searches/TTS-0043/REPORT.md)). `lccache.ps1_cone` stays for looking at single cases.
 
@@ -286,7 +287,7 @@ From the stellar re-test:
 
 - Recompute every number from raw output and list its source (`numbers.md`).
 - In the test table, add a column saying whether a background eclipsing binary would also pass each test. Those tests aren't evidence against a blend.
-- Quote list dates (`fetched_utc`) for every novelty claim.
+- Quote list dates (`fetched_utc`) for every novelty claim, plus what the literature look-up searched and when (lesson 35). Leave out "new" while the look-up is *unmeasured*.
 - Disclose the AI assistance.
 - Open every report with the result, in the first sentence (it may be read aloud).
 - No papers on the project's own initiative (27 Nov 2026): draft one only when Derek asks. Existing drafts stay as they are.
@@ -342,7 +343,6 @@ A search that finds nothing only means something together with how much it could
 ## Known issues to fix in the shared toolkit
 
 - **The periodic search stops at 100-day orbits** (`periodic.search` and `vet.refine` default to `pmax=100`, and never more than two thirds of the data span). Nothing longer is ever tried, so a negative says nothing above 100 d. A fix (up to 400 d, room for three dips) with new long-period scorecard metrics is in progress (thread "Make the search see long orbits", 27 Nov); it is a testing-flow PR.
-- **The toolkit does not read NASA's full-frame detection reports** (TESS-SPOC FFI TCEs), only the TCE lists. Look them up by hand (lesson 8) until `known` reads them.
 - **TRICERATOPS background-star scenarios.** A fix for the background-star part of the false-positive probability is in progress (27 Nov), and the survivors are being re-run. Until it merges, treat older FPP numbers as provisional and quote the spread over repeated runs ([METHOD_AUDIT.md](METHOD_AUDIT.md) item 3).
 - **Giant-planet gates lose more than half of real hot Jupiters** (`giant_gates_v1`, 27 Nov: 24 of 60 settled giant planets kept, 49 of 60 false positives caught). Most losses are the flatness gate (20) and the second-eclipse gate (8): TESS sees a hot Jupiter's light change around its orbit and its eclipse behind the star. Next: a v2 developed on half the answer key and scored on the other half ([validation](../searches/TTS-0054/README.md)).
 - **QLP light curves from sector 91 on use `DET_FLUX`**, not `KSPSAP_FLUX`; the QLP adapter in the search folders fails on them with a KeyError.
