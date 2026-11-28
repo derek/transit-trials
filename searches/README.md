@@ -71,6 +71,7 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 | [`TTS-0062/`](TTS-0062/) | Forecast Gaia look times (GOST) for the Gaia DR4 fake-transit test | 2026-11-28 | Preparation (partial): GOST matches DR3 (87% of forecast looks became data); ~84 DR4 points per star; fake-transit rerun unmeasured, queued | none (new) |
 | [`TTS-0063/`](TTS-0063/) | Gaia DR4 fake-transit test with forecast (GOST) look times | 2026-11-28 | Preparation: 1% dips on G < 17 stars found with true period 24/50 (DR4) vs 15/50 (DR3); fainter stars almost never; old stand-in agrees | none (new) |
 | [`TTS-0064/`](TTS-0064/) | Gaia DR4 black hole search prep: impostor lists, test names, own orbit fit (GB5) | 2026-11-28 | Preparation: 32 known answers added, 32/32 right on DR3 (39/39 in all); neutron-star candidates miss the mass-gap list (noted, no change); GB5 self-tested | none (new) |
+| [`TTS-0065/`](TTS-0065/) | Gaia DR4 black hole search: planted-orbit recovery rate of our own refit (GB5) | 2026-11-28 | Code check: 9/12 planted orbits kept (95% 47-91%); misses all near the 3-Sun line | none (new) |
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.
