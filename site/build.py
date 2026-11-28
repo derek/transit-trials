@@ -48,7 +48,7 @@ VERDICTS = ('strong', 'survives', 'weak', 'lead', 'convicted')
 VETTED = ('strong', 'survives')         # passed every vetting test
 OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
 ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
-PUB_STATES = ('none', 'drafted', 'submitted', 'published')
+PUB_STATES = ('none', 'drafted', 'archived', 'submitted', 'published')
 FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
 
 
@@ -127,11 +127,11 @@ def validate_case(c, path, tests):
     # Publication: how far the find has gone outside the project. Nothing leaves without Derek's go-ahead.
     pub = c.get('publication', {'state': 'none'})
     need(isinstance(pub, dict) and pub.get('state') in PUB_STATES, f'publication.state must be one of {PUB_STATES}')
-    if pub['state'] in ('submitted', 'published'):
+    if pub['state'] in ('archived', 'submitted', 'published'):
         need(pub.get('where') and pub.get('date'), f'publication "{pub["state"]}" needs where and date')
-        need(pub.get('go_ahead'), 'a submitted or published case needs go_ahead: the date Derek approved sending it out')
-    if pub['state'] == 'published':
-        need(re.match(r'https://\S+$', str(pub.get('url', ''))), 'a published case needs an https url')
+        need(pub.get('go_ahead'), 'an archived, submitted or published case needs go_ahead: the date Derek approved sending it out')
+    if pub['state'] in ('archived', 'published'):
+        need(re.match(r'https://\S+$', str(pub.get('url', ''))), f'a {pub["state"]} case needs an https url')
     # Case number and code name: every case has both (AGENTS.md, "Where things go").
     # A new case gets them from `python3 site/tools/new_case_ids.py`.
     fix = ' (run: python3 site/tools/new_case_ids.py)'

@@ -300,7 +300,9 @@ def test_origin_and_publication_are_shown(built):
     own = read('cases', 'ttc-0016', 'index.html')
     assert 'Origin: Our find' in own and 'Publication: Not submitted' in own
     ember = read('cases', 'ttc-0007', 'index.html')
-    assert 'Paper drafted' not in ember and 'Publication: Not submitted' in ember  # drafts are not shown (Derek, 27 Nov)
+    assert 'Paper drafted' not in ember  # drafts are not shown (Derek, 27 Nov)
+    # Derek published Ember's data record on Zenodo himself (28 Nov 2026): shown with its link and a plain note
+    assert 'Publication: Data archived' in ember and 'doi.org/10.5281/zenodo.24621292' in ember and 'not peer reviewed' in ember
     gaia = read('cases', 'ttc-0023', 'index.html')
     assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
     cards = read('cases', 'index.html')
@@ -378,6 +380,9 @@ def breakers():
     def submitted_without_go_ahead(c):
         c['publication'] = {'state': 'submitted', 'where': 'A journal', 'date': '2026-12-01'}
 
+    def archived_without_link(c):
+        c['publication'] = {'state': 'archived', 'where': 'Zenodo', 'date': '2026-12-01', 'go_ahead': '2026-11-30'}
+
     def published_without_link(c):
         c['publication'] = {'state': 'published', 'where': 'A journal', 'date': '2026-12-01', 'go_ahead': '2026-11-30'}
 
@@ -412,7 +417,7 @@ def breakers():
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             literature_without_id, literature_without_says, literature_without_date,
-            bad_publication, submitted_without_go_ahead, published_without_link,
+            bad_publication, submitted_without_go_ahead, archived_without_link, published_without_link,
             lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
 
 

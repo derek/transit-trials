@@ -30,7 +30,8 @@ publication:
   none: {label: Not submitted, icon: dot, text: "Nothing has been sent anywhere outside this project."}
   drafted: {label: Paper drafted, icon: tilde, text: "A write-up exists in the repository. It has not been sent to a journal or archive."}
   submitted: {label: Submitted, icon: ext, text: "Sent to a journal, archive or catalogue, and waiting for a decision."}
-  published: {label: Published, icon: check, text: "Accepted and public, with a link."}
+  archived: {label: Data archived, icon: check, text: "An open, citable data record with a DOI (for example on Zenodo). Not a paper and not peer reviewed."}
+  published: {label: Published, icon: check, text: "Accepted by a journal or catalogue, and public, with a link."}
 outcomes:
   pass: {label: Passed, icon: check}
   fail: {label: Failed, icon: cross}

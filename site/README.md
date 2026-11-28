@@ -58,9 +58,10 @@ literature:                 # optional: earlier work that mentions this star or 
   items:                    # may be empty (we looked and found nothing); every item needs a resolvable id
     - {label: "Author et al. 2020, AJ 160, 1", url: "https://ui.adsabs.harvard.edu/abs/2020AJ....160....1A", id: 2020AJ....160....1A, says: "What the source itself says about this star, in one sentence."}
                             # with no literature block the page says no search has been recorded yet
-publication: {state: none}  # optional: none (default) | drafted | submitted | published
+publication: {state: none}  # optional: none (default) | drafted | archived | submitted | published
                             # drafted: add href (path to the draft) and a note
                             # submitted: needs where, date and go_ahead (the date Derek approved sending it)
+                            # archived (an open data record with a DOI, e.g. Zenodo; not a paper): needs where, date, go_ahead and url
                             # published: also needs url
 why_it_matters: "One plain sentence on why this find matters."   # optional; required with highlight. Shown on the case page and its Highlights card
 highlight: {rank: 10}       # optional: lists the case on the Highlights page, lower rank first. Only when verdict is strong or survives.
