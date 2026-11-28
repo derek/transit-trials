@@ -1,9 +1,13 @@
 name: CI
 
 # Runs the test suite, the frozen-cutoff check and the website build on every
-# pull request. A website-only pull request runs just the website tests; any
-# other change runs the full suite. Branch protection on main requires the
-# "tests" job, so nothing reaches main untested.
+# pull request. How much of the suite runs depends on what changed (job "scope",
+# tools/ci_scope.py): website-only changes run the website tests, cases/reports/
+# docs skip only the four slow simulated-search tests, and anything touching
+# code, cutoffs or test data runs everything (the scorecard in its own job, side
+# by side with the rest). Drafts get the quick tests until marked ready. Every
+# push to main and a nightly run use the full suite. Branch protection on main
+# requires the "tests" job, which passes only when every needed job passed.
 #
 # If "tests" passes, the "auto-merge" job merges the pull request (merge
 # commit, same as before) and then starts the website deploy. Draft pull
@@ -13,22 +17,57 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
   push:
     branches: [main]
+  schedule:
+    - cron: '41 10 * * *'        # nightly full suite on main (about 2:41 AM Pacific): catches any file the PR shortcuts wrongly treat as safe
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# A new push cancels the run it replaces. Adding or removing a label other than "hold" changes nothing
+# the tests see, so it gets a group of its own (it cannot cancel a real run) and its jobs are skipped.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && github.event.label.name != 'hold' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
+env:
+  LCCACHE_DIR: /nonexistent                      # use the lccache/verdicts snapshots in tools/
+  MPLBACKEND: Agg
+
 jobs:
-  tests:
+  scope:
+    # Decides how much of the suite this change needs (tools/ci_scope.py):
+    #   site   website-only change: website tests
+    #   quick  cases, reports, docs, search folders the slow tests don't read, or a draft: everything except
+    #          the four slow simulated-search tests (about 97% of the run time)
+    #   full   anything else, every push to main and the nightly run: everything, in two jobs side by side
+    # On a pull request the checkout is GitHub's trial merge of the branch into main as it is now, so
+    # HEAD^1 is main and "HEAD^1 HEAD" is exactly what this pull request changes.
+    if: >-
+      !((github.event.action == 'labeled' || github.event.action == 'unlabeled') && github.event.label.name != 'hold')
     runs-on: ubuntu-latest
-    timeout-minutes: 45                          # the full suite passed 20 minutes on 26 Nov 2026 and was cancelled mid-run
-    env:
-      LCCACHE_DIR: /nonexistent                  # use the lccache/verdicts snapshots in tools/
-      MPLBACKEND: Agg
+    outputs:
+      scope: ${{ steps.scope.outputs.scope }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: scope
+        run: |
+          scope=full
+          if [ "${{ github.event_name }}" = "pull_request" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+            draft=""
+            if [ "${{ github.event.pull_request.draft }}" = "true" ]; then draft="--draft"; fi
+            scope=$(git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py $draft)
+          fi
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "Test scope: $scope" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  suite:
+    # Every test the scope needs except the scorecard, plus the frozen-cutoff check and the website build.
+    needs: scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,35 +85,69 @@ jobs:
         run: |
           pip install --require-hashes -r requirements.lock
           pip install -r site/requirements.txt
-      - name: Decide which tests this change needs
-        # A pull request that only touches the website (site/ and its own test file) runs the website
-        # tests. Anything else, and every push to main, runs the full suite. See tools/ci_scope.py.
-        # On a pull request the checkout is GitHub's trial merge of the branch into main as it is now, so
-        # HEAD^1 is main and "HEAD^1 HEAD" is exactly what this pull request changes. The base commit
-        # recorded when the pull request opened goes stale as other pull requests merge, and comparing
-        # against it counted their files too, sending website-only changes to the full suite.
-        id: scope
-        run: |
-          scope=full
-          if [ "${{ github.event_name }}" = "pull_request" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
-            scope=$(git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py)
-          fi
-          echo "scope=$scope" >> "$GITHUB_OUTPUT"
-          echo "Test scope: $scope"
-      - name: Tests (full suite)
-        if: steps.scope.outputs.scope != 'site'
-        run: pytest tests -q
-      - name: Tests (website only)
-        if: steps.scope.outputs.scope == 'site'
-        run: pytest tests/test_site.py tests/test_ci_scope.py -q
+      - name: Tests (${{ needs.scope.outputs.scope }})
+        run: pytest $(python3 tools/ci_scope.py --pytest-args "${{ needs.scope.outputs.scope }}") -q
       - name: Frozen cutoffs unchanged
         run: python3 tools/frozen.py
       - name: Website builds
         run: python3 site/build.py
 
+  scorecard:
+    # The "never get worse" fast tier (tests/test_scorecard.py, about 60% of the suite's time) runs beside
+    # the rest instead of after it. Full scope only.
+    needs: scope
+    if: needs.scope.outputs.scope == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # One maths-library thread per worker: the scorecard already runs one worker per core. On 2 cores
+      # this took the fast tier from 958 s to 847 s locally (28 Nov 2026, one run each, same 6 passes).
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # test_baseline_only_moves_up reads origin/main
+      - name: Empty data cache in the runner temp folder, so tests cannot depend on the archives
+        run: echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install the tested dependencies
+        run: pip install --require-hashes -r requirements.lock
+      - name: Scorecard fast tier
+        run: pytest tests/test_scorecard.py -q
+
+  tests:
+    # The one check that branch protection and auto-merge look at. Passes only if the scope was decided,
+    # the suite passed, and the scorecard passed (or was not needed because the scope is not "full").
+    needs: [scope, suite, scorecard]
+    if: >-
+      !cancelled() &&
+      !((github.event.action == 'labeled' || github.event.action == 'unlabeled') && github.event.label.name != 'hold')
+    runs-on: ubuntu-latest
+    steps:
+      - name: All needed test jobs passed
+        run: |
+          echo "scope=${{ needs.scope.outputs.scope }} scope-job=${{ needs.scope.result }} suite=${{ needs.suite.result }} scorecard=${{ needs.scorecard.result }}"
+          [ "${{ needs.scope.result }}" = "success" ] || exit 1
+          [ "${{ needs.suite.result }}" = "success" ] || exit 1
+          if [ "${{ needs.scope.outputs.scope }}" = "full" ]; then
+            [ "${{ needs.scorecard.result }}" = "success" ] || exit 1
+          else
+            [ "${{ needs.scorecard.result }}" = "skipped" ] || exit 1
+          fi
+
   auto-merge:
     needs: tests
+    # "!cancelled()" is needed: without a status function GitHub skips this job whenever any job further
+    # up the chain was skipped, and "scorecard" is skipped on every site and quick pull request.
     if: >-
+      !cancelled() &&
+      needs.tests.result == 'success' &&
       github.event_name == 'pull_request' &&
       github.event.pull_request.draft == false &&
       github.event.pull_request.head.repo.full_name == github.repository &&
