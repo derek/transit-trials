@@ -998,6 +998,16 @@ def test_code_names_show_next_to_the_catalogue_id(built):
     assert '<span class="codename">Scorch</span> <span class="catid">TOI-7900.01</span>' in read('cases', 'index.html')
 
 
+def test_every_case_explains_its_code_name(built):
+    # Derek, 28 Nov 2026: each case page says in one line why its code name fits.
+    import yaml
+    for f in sorted(glob.glob(os.path.join(ROOT, 'cases', 'TTC-*', 'case.yaml'))):
+        c = yaml.safe_load(open(f))
+        assert str(c.get('code_name_why', '')).strip(), f'{f}: add code_name_why'
+    page = read('cases', 'ttc-0003', 'index.html')
+    assert '<p class="codewhy">Why “Stowaway”? Its eclipses first showed up hidden' in page
+
+
 def test_duplicate_code_name_is_rejected(monkeypatch):
     real = site_build.load_yaml
 
