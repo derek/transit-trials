@@ -186,13 +186,21 @@ by `cases/TTC-0006/orbit-model/scripts/make_sim.py`, for TIC 167208380 by `cases
 
 ### TESS image movie (optional)
 `site/content/case-images/<folder>/movie.json` puts a short movie of real TESS images through one eclipse
-under the pictures in "What we see". `python3 site/tools/make_case_movie.py <folder> --sector N --near BTJD
---period P --t0 T0 --own-depth "<the star's own depth in words>" [--neighbour TIC] [--label-brightest]`
-writes `movie.mp4`, `movie-poster.png` and `movie.json` (sector, ephemeris, frames used, the fade measured
-in the target's pixel, the exact command); the page caption takes its numbers from `movie.json`. Run by hand
-(it needs MAST through the shared cache); the output is committed. The build refuses a `movie.json` whose
-files are missing. Only Stowaway (TTC-0003) has one so far (Derek, 28 Nov 2026), while we work out where
-movies fit; it needs an eclipse deep enough to see in the pixels (the tool refuses a fade under 2%).
+or dip under the pictures in "What we see". `python3 site/tools/make_case_movie.py <folder> --sector N --near BTJD
+--period P [--t0 T0] [--own-depth "<the star's own depth in words>"] [--neighbour TIC] [--label-brightest]`
+writes `movie.mp4`, `movie-poster.png` and `movie.json` (sector, ephemeris, frames used, the fade and the
+frame-to-frame noise in the target's pixel, the exact command); the page caption takes its numbers from
+`movie.json`. Without `--t0`, `--near` is taken as the middle of the event and refined to the faintest
+point. "Normal brightness" for each pixel is a gentle curve through the frames well outside the event, so slow
+drifts and scattered light don't show as change. Eclipsing pairs and triples say "eclipse"; other kinds say
+"dip". The tool refuses an event whose fade in the target pixel is under 2% or under 5 times the frame
+noise, so only events you can see by eye get a movie. Run by hand (it needs MAST through the shared cache);
+the output is committed. The build refuses a `movie.json` whose files are missing.
+
+Movies so far (28 Nov 2026; Derek asked for one wherever possible): Graze, Metronome, Stowaway, Jitter,
+Trinity, Carousel, Waltz, Anchor, Beacon. The commands are in each `movie.json`. Every other case's dip is
+too shallow in a single TESS pixel (Ember's 2.9% transit fades its pixel by about 1%, under the frame noise;
+Mask's eclipse by 1.4%).
 
 ### charts.json
 

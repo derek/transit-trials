@@ -5,6 +5,8 @@
  "height": 792,
  "tic": 64143368,
  "sector": 87,
+ "event": "eclipse",
+ "cadence_s": 200,
  "ephemeris": {
   "period_days": 6.62005,
   "t0_btjd": 2203.9768
@@ -15,9 +17,10 @@
  "images_used": 345,
  "seconds": 11.5,
  "pixel_fade_percent": 10.4,
+ "frame_noise_percent": 0.24,
  "own_depth": "about a third of its light",
  "neighbour_tic": 64143376,
  "source": "MAST TESScut 15x15 full-frame cut-out via the shared lccache",
  "made_by": "python3 site/tools/make_case_movie.py TTC-0003 --sector 87 --near 3673.63 --period 6.620050 --t0 2203.9768 --neighbour 64143376 --own-depth 'about a third of its light' --label-brightest",
- "fetched_utc": "2026-11-28T22:39:42Z"
+ "fetched_utc": "2026-11-28T23:06:02Z"
 }
