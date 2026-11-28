@@ -41,6 +41,8 @@ tests:
   - {test: seasons, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "The ESA Gaia archive was offline; Gaia DR3 was read from the ARI Heidelberg mirror."
+next_steps:
+  - "None for this star: Gaia's published 26.67-day orbit settles it as a pair of stars, and no further observation would change that."
 lesson: "Check Gaia's published orbits first: one query ruled out a candidate that passed every light-curve test, including an independent vetting tool."
 figures:
   - {src: figures/TIC45636452_summary.png, alt: "Three panels: the folded 1.7-hour dip, no dip half an orbit later, and the pixel fit showing the target as the best source.", caption: "The dip, the place half an orbit later, and which star dims."}
@@ -69,3 +71,5 @@ literature:
     id: 2023A&A...674A..34G
     says: SIMBAD links the star to the Gaia DR3 binary-star release and classes it a spectroscopic binary; row not
       checked in the paper itself.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: convicted, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

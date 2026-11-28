@@ -15,6 +15,7 @@
 | Gaia peers, RV limit | gaia_peers.json, rvlimit.json |
 | Plates | plates.json |
 | Null baseline | nullbase.json |
+| Fixed-period noise test (28 Nov, prereg_null_v1) | prereg/prereg_null.json (scripts/prereg_null.py) |
 | Asteroids | skybot_A.json |
 | TOI-7930 rows | lc.toi_table(), fetched_utc 2026-11-26T02:34:21Z |
-| Verdicts | shared-data/verdicts, run 2026-11-26_external-zenodo_d6f9b9 |
+| Verdicts | shared-data/verdicts, run 2026-11-26_external-zenodo_d6f9b9; null.prereg rows: run 2026-11-28_external-zenodo_7ef948 |

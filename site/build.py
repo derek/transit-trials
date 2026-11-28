@@ -40,16 +40,22 @@ import charts as chartlib  # noqa: E402
 import interest as interestlib  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
-KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
+# The typed schema for case.yaml (site/case.schema.json): every field, its type and its allowed values.
+# The lists below are read from it, so the schema and the build can never disagree.
+CASE_SCHEMA_PATH = os.path.join(HERE, 'case.schema.json')
+with open(CASE_SCHEMA_PATH, encoding='utf-8') as _fh:
+    CASE_SCHEMA = json.load(_fh)
+_ENUM = {k: tuple(v['enum']) for k, v in CASE_SCHEMA['$defs'].items() if 'enum' in v}
+KINDS = _ENUM['kind']
 # Tier ladder, top to bottom (docs/PROCESS_GUIDE.md, "Tier ladder"). The keys are the case.yaml values;
 # the names shown on the site are in site/content/site.yaml: strong = Strong candidate, survives = Vetted,
 # weak = Weak candidate, lead = Unconfirmed signal, convicted = Ruled out.
-VERDICTS = ('strong', 'survives', 'weak', 'lead', 'convicted')
+VERDICTS = _ENUM['verdict']
 VETTED = ('strong', 'survives')         # passed every vetting test
-OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
-ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
-PUB_STATES = ('none', 'drafted', 'archived', 'submitted', 'published')
-FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
+OUTCOMES = _ENUM['outcome']
+ORIGINS = _ENUM['origin']            # who first reported the signal
+PUB_STATES = _ENUM['pub_state']
+FOLLOW_UP_WHO = _ENUM['who']
 # Predictions (case.yaml `predictions`): what the follow-up checks should show, with the date it was written down.
 PRED_STATUS = ('pending', 'confirmed', 'missed', 'unmeasured', 'withdrawn')
 PRED_BLIND = ('full', 'partial')
@@ -58,6 +64,78 @@ PRED_RESULT = ('status', 'checked', 'outcome', 'outcome_source')
 
 class SchemaError(Exception):
     pass
+
+
+def _load_tool(name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f'tools_{name}', os.path.join(ROOT, 'tools', f'{name}.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+releaselib = _load_tool('release')     # release tags and CHANGELOG.md versions (docs/VERSIONING.md)
+
+_PIPELINES = None
+
+
+def load_pipelines(tags=None, changelog=None):
+    """Method versions (docs/VERSIONING.md): every release tag, every version named in CHANGELOG.md and the
+    next one. {'v1.0': {'released': '2026-11-28' or None}}. Released means a git tag exists (tools/release.py
+    makes them automatically); a clone without tags shows every version as not yet released."""
+    tags = releaselib.released_versions() if tags is None else tags
+    try:
+        changelog = releaselib.changelog_versions() if changelog is None else changelog
+    except ValueError as e:
+        raise SchemaError(str(e))
+    out = {v: {'released': d} for v, d in tags.items()}
+    for v in list(changelog) + [releaselib.next_version(tags, changelog)]:
+        out.setdefault(v, {'released': None})
+    return out
+
+
+def pipelines():
+    global _PIPELINES
+    if _PIPELINES is None:
+        _PIPELINES = load_pipelines()
+    return _PIPELINES
+
+
+def _vkey(v):
+    a, b = str(v).split('.')
+    return int(a), int(b)
+
+
+def validate_versions(c, need):
+    """Case versions (docs/VERSIONING.md): the major number goes up exactly when the verdict changes, and a new
+    verdict or a new score always comes with a new version."""
+    fix = ' (docs/VERSIONING.md; a new case gets its first one from python3 site/tools/new_case_ids.py)'
+    vs = c.get('versions')
+    need(isinstance(vs, list) and vs, 'versions needs at least one entry: {version, date, verdict, pipeline, why}' + fix)
+    known = pipelines()
+    prev = None
+    for v in vs:
+        need(isinstance(v, dict) and v.get('date') and v.get('why'), 'every versions entry needs version, date, verdict, pipeline and why' + fix)
+        num = str(v.get('version', ''))
+        need(isinstance(v.get('version'), str) and re.fullmatch(r'[1-9]\d*\.\d+', num),
+             f'case version "{num}" must be "MAJOR.MINOR" in quotes, such as "1.0"')
+        need(v.get('verdict') in VERDICTS, f'case version {num}: verdict must be a tier key')
+        need(v.get('pipeline') in known, f'case version {num}: pipeline "{v.get("pipeline")}" is not a released, listed or next method version ({", ".join(sorted(known))})')
+        if v.get('doi') is not None:
+            need(re.fullmatch(r'10\.\d{4,}/\S+', str(v['doi'])), f'case version {num}: doi must look like 10.5281/zenodo.NNN')
+        if prev is not None:
+            need(_vkey(num) > _vkey(prev['version']), f'case version {num} must be higher than {prev["version"]} before it')
+            need(str(v['date']) >= str(prev['date']), 'versions must be oldest first')
+            changed = v['verdict'] != prev['verdict']
+            major_up = _vkey(num)[0] > _vkey(prev['version'])[0]
+            need(changed == major_up, f'case version {num}: the major number goes up exactly when the verdict changes '
+                 f'({prev["verdict"]} -> {v["verdict"]}); use {"%d.0" % (_vkey(prev["version"])[0] + 1) if changed else "%d.%d" % (_vkey(prev["version"])[0], _vkey(prev["version"])[1] + 1)}')
+        prev = v
+    last = vs[-1]
+    need(last['verdict'] == c['verdict'], f'the last case version ({last["version"]}) must have the current verdict ({c["verdict"]})')
+    newest = max([str(h['date']) for h in c.get('history') or []] + [str(c.get('scores_updated') or '')])
+    need(str(last['date']) >= newest, f'the verdict history or the scores changed on {newest}, after case version '
+         f'{last["version"]} ({last["date"]}): add a new case version' + fix)
 
 
 def load_yaml(path):
@@ -74,11 +152,78 @@ def mdinline(text):
     return Markup(re.sub(r'^<p>|</p>$', '', h.strip()))
 
 
+def _plain(v):
+    """case.yaml as plain JSON types for the schema check: YAML dates become "YYYY-MM-DD" strings."""
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_plain(x) for x in v]
+    if isinstance(v, datetime.datetime):
+        return v.isoformat()            # a date with a time does not match the YYYY-MM-DD pattern
+    if isinstance(v, datetime.date):
+        return v.isoformat()
+    return v
+
+
+def _hint(err):
+    """The x-hint nearest the field that failed (site/case.schema.json), in plain words."""
+    node, hint = CASE_SCHEMA, None
+    for seg in err.absolute_schema_path:
+        if isinstance(node, dict) and '$ref' in node and (seg == '$ref' or seg not in node):
+            node = CASE_SCHEMA['$defs'][node['$ref'].split('/')[-1]]
+            if isinstance(node, dict) and node.get('x-hint') and not hint:
+                hint = node['x-hint']
+        if seg == '$ref':
+            continue
+        else:
+            try:
+                node = node[seg]
+            except (KeyError, IndexError, TypeError):
+                break
+        if isinstance(node, dict) and node.get('x-hint'):
+            hint = node['x-hint']
+    return hint
+
+
+def schema_problems(c):
+    """Every way the case breaks site/case.schema.json, as plain sentences naming the field ("tests[2].outcome")."""
+    import jsonschema
+    validator = jsonschema.Draft202012Validator(CASE_SCHEMA)
+    out = []
+    for e in sorted(validator.iter_errors(_plain(c)), key=lambda e: [str(p) for p in e.absolute_path]):
+        where = ''.join(f'[{p}]' if isinstance(p, int) else (f'.{p}' if i else p) for i, p in enumerate(e.absolute_path)) or 'the file'
+        if e.validator == 'additionalProperties':
+            extra = sorted(set(e.instance) - set(e.schema.get('properties', {})))
+            msg = (f'unknown field{"s" if len(extra) > 1 else ""} {", ".join(repr(x) for x in extra)} in {where} '
+                   f'(a typo? allowed: {", ".join(sorted(e.schema.get("properties", {})))})')
+        elif e.validator == 'required':
+            field = e.message.replace(' is a required property', '').strip("'")
+            msg = f'missing required field "{field}"' + ('' if where == 'the file' else f' in {where}')
+        elif e.validator in ('enum', 'const'):
+            allowed = e.schema.get('enum') or [e.schema.get('const')]
+            msg = f'{where}: {e.instance!r} is not allowed; use one of {", ".join(map(str, allowed))}'
+        elif e.validator == 'type':
+            msg = f'{where}: is {type(e.instance).__name__} {e.instance!r}, should be {e.schema["type"]}'
+        elif e.validator == 'pattern':
+            msg = f'{where}: {e.instance!r} is not in the right form'
+        elif e.validator in ('minItems', 'minLength'):
+            msg = f'{where}: must not be empty'
+        else:
+            msg = f'{where}: {e.message}'
+        h = _hint(e)
+        out.append(msg + (f' ({h})' if h and h not in msg else ''))
+    return out
+
+
 def validate_case(c, path, tests):
     """Fail closed: a missing or misspelt field stops the build."""
     def need(cond, msg):
         if not cond:
             raise SchemaError(f'{path}: {msg}')
+
+    need(isinstance(c, dict), 'not a mapping')
+    bad = schema_problems(c)
+    need(not bad, 'does not match site/case.schema.json:\n  - ' + '\n  - '.join(bad))
 
     need(isinstance(c, dict), 'not a mapping')
     need(c.get('schema') == 1, 'schema must be 1')
@@ -151,6 +296,7 @@ def validate_case(c, path, tests):
              'every history entry needs date, verdict (a tier key) and why')
     need([str(h['date']) for h in hist] == sorted(str(h['date']) for h in hist), 'history must be oldest first')
     need(hist[-1]['verdict'] == c['verdict'], f'the last history entry must be the current verdict ({c["verdict"]})')
+    validate_versions(c, need)
     # Worth following up: every case not ruled out names its specific next step.
     steps = c.get('follow_up')
     if c['verdict'] != 'convicted':
@@ -366,6 +512,12 @@ def load_cases(site, tests):
         c['preds'] = [pred_view(p, c) for p in c.get('predictions') or []]
         for h in c['history']:
             h['info'] = site['verdicts'][h['verdict']]
+        for v in c['versions']:
+            v['info'] = site['verdicts'][v['verdict']]
+            v['pipeline_info'] = pipelines()[v['pipeline']]
+            v['pipeline_url'] = (f'{site["repo"]}/releases/tag/{v["pipeline"]}' if v['pipeline_info']['released']
+                                 else f'{site["repo"]}/blob/main/CHANGELOG.md')
+        c['case_version'] = c['versions'][-1]
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
                                 and not r.get('superseded') for r in c['verdict_rows'])
         check_tri_consistency(c)
@@ -869,11 +1021,15 @@ def starter_package(c, site):
         '## Worth following up', *steps, '',
         '## False-alarm scores (TRICERATOPS)', *(score_lines or ['- None on file.']), '',
         '## Verdict history', *[f'- {h["date"]}: {h["info"]["label"]}. {h["why"]}' for h in c['history']], '',
+        '## Case versions (docs/VERSIONING.md)',
+        *[f'- {v["version"]} ({v["date"]}): {v["info"]["label"]}, scored with method {v["pipeline"]}'
+          f'{"" if v["pipeline_info"]["released"] else " (not yet released)"}. {v["why"]}'
+          f'{" Archived: https://doi.org/" + v["doi"] if v.get("doi") else ""}' for v in c['versions']], '',
         '## What is in this package',
         '- `case/case.yaml`: every fact and test result shown on the case page, each with the file it comes from.',
         '- `case/`: the case notes (REPORT.md where there is one) and the small data files from the case folder.',
         '- `case/charts.json` (when present): the light-curve points plotted on the case page.',
-        '- `scores/`: the raw TRICERATOPS runs.  `history.json`: the verdict history.',
+        '- `scores/`: the raw TRICERATOPS runs.  `history.json`: the verdict history.  `versions.json`: the case versions.',
         *(['- Left out because they are over 1 MB (in the repository): ' + ', '.join(skipped)] if skipped else []),
         '',
         '## Light curves and code',
@@ -895,6 +1051,8 @@ def starter_package(c, site):
             listing.append(name)
         add('README.md', readme.encode('utf-8'))
         add('history.json', json.dumps([{k: str(v) for k, v in h.items() if k != 'info'} for h in c['history']], indent=1).encode())
+        add('versions.json', json.dumps([{k: str(x) for k, x in v.items() if k in ('version', 'date', 'verdict', 'pipeline', 'why', 'doi')}
+                                          for v in c['versions']], indent=1).encode())
         for name, full in sorted(files.items()):
             data = open(full, 'rb').read()
             if EMAIL.search(data.decode('utf-8', 'replace')):

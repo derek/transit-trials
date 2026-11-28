@@ -108,7 +108,8 @@ literature:
     url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
     id: 2021A&A...649A...6G
     says: Lists the star within 100 pc, at 66.8 pc.
-
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28

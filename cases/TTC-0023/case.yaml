@@ -106,7 +106,8 @@ literature:
     id: 2023A&A...674A..13E; doi:10.1051/0004-6361/202244242; arXiv:2206.06416
     says: The Gaia DR3 overview of variable-star processing, which SIMBAD lists as this star's reference; it does
       not discuss the star individually.
-
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28

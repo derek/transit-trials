@@ -1,0 +1,25 @@
+{
+ "calibration": {
+  "../calibration/prereg_null_v1.yaml": "3a89b08f4c36b29bbf81536975d6989616a83ecb924ee60e60fe1e366d713548"
+ },
+ "command": [
+  "-c"
+ ],
+ "data": "TESScut S110 15x15 via lccache",
+ "git_dirty": true,
+ "git_sha": "30b4b7d53949d84cea1694c195739b6cac0ec6a0",
+ "inputs": {
+  "../searches/TTS-0010/scripts/cfg.py": "d0eb8fd1050db85612869cfcfa3f3d130d29ab2a6c8d551edcbd772cc59b541a",
+  "../searches/TTS-0010/scripts/prereg_null.py": "64f37a40d1a4267cc6c0192ad9451cb8435d6aad092f0bcf0da57b58455439f6"
+ },
+ "model": "Claude Code (model id in verdicts run 2026-11-28_external-zenodo_7ef948)",
+ "packages": {
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "external-zenodo",
+ "utc": "2026-11-28T06:34:27Z"
+}

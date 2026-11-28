@@ -56,7 +56,7 @@ tests:
   - {test: pixels, outcome: fail, result: "First fit (26 Nov): a G = 18.7 star 11 arcseconds north was preferred over the target by Δχ² 77, all of it from Sector 98; the other three sectors favoured the target. Newer fit (27 Nov; sloping background, measured noise): the pull shrinks to Δχ² 8.5 and is no longer from one sector. But against fake dips it still looks odd: five fakes on the target score +6.3 ± 5.7, five on the 11\" star −18.3 ± 14.6, and the real dip −8.5, nearer the neighbour set. That star is too faint to cause the dip, so this is unexplained, not a culprit. (source: searches/TTS-0029/data/pixel/cal_summary.json)"}
   - {test: faint_neighbour, outcome: pass, result: "That 11-arcsecond star is too faint: even if it were completely blocked, its dip would be at most about 410 ppm, less than what we see. TRICERATOPS also gives it zero possible depth. No other star close enough is bright enough."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on our photometry, QLP or SPOC; injected fakes are all flagged."}
-  - {test: null_run, outcome: fail, result: "Its search score (18.8) is below the best score that the upside-down light curve reaches at any period from 0.6 to 20 days (21.5)."}
+  - {test: null_run, outcome: fail, result: "Its search score (18.8) is below the best score that the upside-down light curve reaches at any period from 0.6 to 20 days (21.5). A second noise test, added 28 Nov for signals whose timing was published in advance, uses only Sector 110 (after the author's 6 Oct prediction): the dip at the predicted times has S/N 6.2, against 2.9 for the strongest of 76 fake dips at the same period. It would pass that test, but the test was prompted by this star, so the verdict does not move until the Sector 110 2-minute light curve agrees. (source: searches/TTS-0010/data/prereg/prereg_null.json)"}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.025-0.030 over three runs, above our 0.015 line for a Strong candidate (the author's own runs give 0.03-0.04). Almost all of it is a planet transiting an unseen companion star rather than the target; eclipsing-star scenarios add almost nothing, and nearby stars add zero (NFPP 0). Assumes the dip is real and a typical target. (Recorded as a failed test until 28 Nov; corrected to match how the same FPP is shown for other cases.)"}
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.21 (55th percentile of similar stars). Gaia radial velocities rule out a companion above about 8 Jupiter masses on this orbit."}
   - {test: old_photos, outcome: info, result: "The star moved 5 arcseconds since the 1954 Palomar plates. Nothing clear is at its present position, but the test is weak."}
@@ -65,7 +65,7 @@ tests:
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 5.76 days, not the 3.183-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 6.4, 9.2; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
 related:
-  - {name: "TOI-7930.01 (11.13 days)", verdict: weak, text: "About 1080 ppm (2.1 Earth radii). Called tentative by the author, but clearly confirmed in Sector 110 (1301 ± 171 ppm, about 7.6 sigma) and on the target in the pixels (27 Nov: next star worse by Δχ² 16.6; real dip matches fake dips on the target and sits 2.5 scatters from fakes on the 11\" star). Its false-positive chance is about 9%, and it narrowly misses the noise test (19.9 vs 21.5), so it is a Weak candidate too (shown as an Unconfirmed signal until 28 Nov, a label left from before the tier ladder)."}
+  - {name: "TOI-7930.01 (11.13 days)", verdict: weak, text: "About 1080 ppm (2.1 Earth radii). Called tentative by the author, but clearly confirmed in Sector 110 (1301 ± 171 ppm, about 7.6 sigma) and on the target in the pixels (27 Nov: next star worse by Δχ² 16.6; real dip matches fake dips on the target and sits 2.5 scatters from fakes on the 11\" star). Its false-positive chance is about 9%, and it narrowly misses the noise test (19.9 vs 21.5; on the newer test for predicted signals, Sector 110 gives S/N 13.1 against 3.5 for the best of 300 fake dips, pending the 2-minute data), so it is a Weak candidate too (shown as an Unconfirmed signal until 28 Nov, a label left from before the tier ladder)."}
 caveats:
   - "Our Sector 110 check uses only the first half of the sector's full-frame images. The author's program had the star recorded every 2 minutes; that light curve was not yet at MAST on 28 Nov 2026."
   - "The off-target pull comes from one long sector (98) and may be a systematic; it is unexplained, so the pixel test is recorded as failed."
@@ -117,7 +117,8 @@ literature:
     url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
     id: 2021A&A...649A...6G
     says: Lists the star within 100 pc, at 35.6 pc.
-
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: weak, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28

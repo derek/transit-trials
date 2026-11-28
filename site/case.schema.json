@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://derek.io/transit-trials/case.schema.json",
+  "title": "Transit Trials case file (cases/TTC-NNNN/case.yaml), schema 1",
+  "description": "Every field a case.yaml may hold, with its type and allowed values. site/build.py checks every case against this file before its own cross-field rules (history order, versions, tiers), so a misspelt or unknown field, a wrong type or a value outside the list stops the build. The lists of allowed values here are the ones the build uses (build.py reads them from this file). Field-by-field notes: site/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "number", "code_name", "kind", "verdict", "found", "headline", "summary",
+               "status_line", "facts", "tests", "history", "versions"],
+  "properties": {
+    "schema": {"const": 1, "description": "Version of this file format."},
+    "id": {"type": "string", "pattern": "^TIC \\d+$", "description": "The star's catalogue name, \"TIC 12345\"."},
+    "name": {"$ref": "#/$defs/text", "description": "Display name; \".01\" for a candidate, never a \"b\"."},
+    "aka": {"$ref": "#/$defs/text", "description": "Another name for the star or signal."},
+    "number": {"type": "string", "pattern": "^TTC-\\d{4}$", "x-hint": "run: python3 site/tools/new_case_ids.py",
+               "description": "Case number; the folder is named after it."},
+    "code_name": {"type": "string", "pattern": "^[A-Z][a-z]{2,15}$",
+                  "x-hint": "one capitalised word of 3-16 letters, such as \"Ember\"; run: python3 site/tools/new_case_ids.py"},
+    "kind": {"$ref": "#/$defs/kind"},
+    "verdict": {"$ref": "#/$defs/verdict"},
+    "order": {"type": "integer", "description": "Optional sort position."},
+    "found": {
+      "type": "object", "additionalProperties": false, "required": ["date", "run"],
+      "properties": {
+        "date": {"$ref": "#/$defs/date"},
+        "run": {"$ref": "#/$defs/text", "description": "A run id in site/content/runs.yaml."}
+      }
+    },
+    "origin": {"$ref": "#/$defs/origin"},
+    "sources": {
+      "type": "array", "description": "Where an outside claim comes from; required unless origin is own.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["label", "url", "fetched", "claim"],
+        "properties": {
+          "label": {"$ref": "#/$defs/text"},
+          "url": {"$ref": "#/$defs/https"},
+          "fetched": {"$ref": "#/$defs/date"},
+          "claim": {"$ref": "#/$defs/text", "description": "What the source itself says, in one sentence."}
+        }
+      }
+    },
+    "headline": {"$ref": "#/$defs/text"},
+    "summary": {"$ref": "#/$defs/text", "description": "Markdown allowed."},
+    "status_line": {"$ref": "#/$defs/text"},
+    "why_it_matters": {"$ref": "#/$defs/text", "x-hint": "one plain sentence on why the find matters"},
+    "highlight": {
+      "type": "object", "additionalProperties": false, "required": ["rank"],
+      "properties": {"rank": {"type": "integer"}},
+      "x-hint": "highlight holds only rank (a whole number); why_it_matters and follow_up are the case's own fields"
+    },
+    "facts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["label", "value", "source"],
+        "properties": {
+          "label": {"$ref": "#/$defs/text"},
+          "value": {"$ref": "#/$defs/text", "x-hint": "write the value as text with its unit, in quotes, e.g. \"11.7 days\""},
+          "note": {"$ref": "#/$defs/text"},
+          "source": {"$ref": "#/$defs/text", "x-hint": "the file the number comes from"}
+        }
+      }
+    },
+    "tests": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["test", "outcome", "result"],
+        "properties": {
+          "test": {"$ref": "#/$defs/text", "description": "A key in site/content/tests.yaml (checked by build.py)."},
+          "outcome": {"$ref": "#/$defs/outcome"},
+          "result": {"$ref": "#/$defs/text", "description": "One sentence saying what was measured."}
+        }
+      }
+    },
+    "star": {
+      "type": "object", "additionalProperties": false, "required": ["rows"],
+      "description": "A profile of the host star, shown as \"The star\".",
+      "properties": {
+        "intro": {"$ref": "#/$defs/text"},
+        "rows": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["label", "value", "source"],
+            "properties": {
+              "label": {"$ref": "#/$defs/text"},
+              "value": {"$ref": "#/$defs/text"},
+              "note": {"$ref": "#/$defs/text"},
+              "kind": {"enum": ["measured", "estimate", "not_found"]},
+              "source": {"$ref": "#/$defs/text", "x-hint": "a file, catalogue or paper"}
+            }
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array", "minItems": 1, "description": "Verdict history, oldest first; the last entry is the current verdict.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["date", "verdict", "why"],
+        "properties": {
+          "date": {"$ref": "#/$defs/date"},
+          "verdict": {"$ref": "#/$defs/verdict"},
+          "why": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "versions": {
+      "type": "array", "minItems": 1, "description": "Case versions, oldest first (docs/VERSIONING.md).",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["version", "date", "verdict", "pipeline", "why"],
+        "properties": {
+          "version": {"type": "string", "pattern": "^[1-9]\\d*\\.\\d+$", "x-hint": "\"MAJOR.MINOR\" in quotes, such as \"1.0\""},
+          "date": {"$ref": "#/$defs/date"},
+          "verdict": {"$ref": "#/$defs/verdict"},
+          "pipeline": {"type": "string", "pattern": "^v\\d+\\.\\d+(\\.\\d+)?$", "description": "A method version in CHANGELOG.md."},
+          "why": {"$ref": "#/$defs/text"},
+          "doi": {"type": "string", "pattern": "^10\\.\\d{4,}/\\S+$", "x-hint": "looks like 10.5281/zenodo.NNN"}
+        }
+      }
+    },
+    "follow_up": {
+      "type": "array", "description": "Required unless ruled out: the specific next steps.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["who", "what"],
+        "properties": {
+          "who": {"$ref": "#/$defs/who"},
+          "what": {"$ref": "#/$defs/text"},
+          "when": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "predictions": {
+      "type": "array", "minItems": 1, "description": "Dated forecasts, append-only (cross-field rules in build.py).",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "made", "check_by", "when", "claim", "who", "how", "basis", "blind"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^P\\d+$"},
+          "made": {"$ref": "#/$defs/date"},
+          "first_stated": {
+            "type": "object", "additionalProperties": false, "required": ["date", "source"],
+            "properties": {"date": {"$ref": "#/$defs/date"}, "source": {"$ref": "#/$defs/text"}}
+          },
+          "check_by": {"$ref": "#/$defs/date"},
+          "when": {"$ref": "#/$defs/text"},
+          "claim": {"$ref": "#/$defs/text"},
+          "who": {"$ref": "#/$defs/who"},
+          "how": {"$ref": "#/$defs/text"},
+          "basis": {"$ref": "#/$defs/text"},
+          "blind": {"enum": ["full", "partial"]},
+          "blind_note": {"$ref": "#/$defs/text"},
+          "status": {"enum": ["pending", "confirmed", "missed", "unmeasured", "withdrawn"]},
+          "checked": {"$ref": "#/$defs/date"},
+          "outcome": {"$ref": "#/$defs/text"},
+          "outcome_source": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "scores_updated": {"$ref": "#/$defs/date", "description": "Required with TRICERATOPS scores: the date of the newest run shown."},
+    "triceratops": {
+      "type": "object", "additionalProperties": false,
+      "description": "Where the TRICERATOPS panel reads its runs (site/README.md, TRICERATOPS panel).",
+      "properties": {
+        "runs": {"$ref": "#/$defs/paths"},
+        "adjusted": {"oneOf": [{"$ref": "#/$defs/text"}, {"const": false}], "description": "A file, or false for none."},
+        "removed": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "Scenarios removed in the adjusted score."},
+        "note": {"$ref": "#/$defs/text"},
+        "superseded": {"$ref": "#/$defs/paths"},
+        "superseded_note": {"$ref": "#/$defs/text"}
+      }
+    },
+    "literature": {
+      "type": "object", "additionalProperties": false, "required": ["checked", "searched", "items"],
+      "properties": {
+        "checked": {"$ref": "#/$defs/date"},
+        "searched": {"$ref": "#/$defs/text"},
+        "items": {
+          "type": "array", "description": "May be empty: we looked and found nothing.",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["label", "url", "id", "says"],
+            "properties": {
+              "label": {"$ref": "#/$defs/text"},
+              "url": {"$ref": "#/$defs/https"},
+              "id": {"$ref": "#/$defs/text", "x-hint": "ADS bibcode, DOI, arXiv id or product id"},
+              "says": {"$ref": "#/$defs/text", "x-hint": "what the source itself says about this star"}
+            }
+          }
+        }
+      }
+    },
+    "publication": {
+      "type": "object", "additionalProperties": false, "required": ["state"],
+      "properties": {
+        "state": {"$ref": "#/$defs/pub_state"},
+        "where": {"$ref": "#/$defs/text"},
+        "date": {"$ref": "#/$defs/date"},
+        "go_ahead": {"$ref": "#/$defs/date", "description": "The date Derek approved sending it out."},
+        "url": {"$ref": "#/$defs/https"},
+        "href": {"$ref": "#/$defs/text"},
+        "note": {"$ref": "#/$defs/text"}
+      }
+    },
+    "art": {
+      "type": "object", "additionalProperties": false, "description": "Star numbers for the artist's impression (site/art.py).",
+      "properties": {
+        "scene": {"enum": ["planet", "pair", "triple", "background"]},
+        "stars": {
+          "type": "array", "minItems": 1, "maxItems": 3,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "teff": {"type": "number", "minimum": 1500, "maximum": 50000},
+              "radius": {"type": "number", "exclusiveMinimum": 0},
+              "mass": {"type": "number", "exclusiveMinimum": 0},
+              "unseen": {"type": "boolean"}
+            }
+          }
+        },
+        "source": {"$ref": "#/$defs/text"},
+        "note": {"$ref": "#/$defs/text"}
+      }
+    },
+    "caveats": {"$ref": "#/$defs/texts"},
+    "next_steps": {"$ref": "#/$defs/texts"},
+    "lesson": {"$ref": "#/$defs/text"},
+    "related": {
+      "type": "array", "description": "Other signals from the same search.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "verdict", "text"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "verdict": {"$ref": "#/$defs/verdict"},
+          "text": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["src", "alt"],
+        "properties": {
+          "src": {"$ref": "#/$defs/text"},
+          "alt": {"$ref": "#/$defs/text"},
+          "caption": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["label", "href"],
+        "properties": {
+          "label": {"$ref": "#/$defs/text"},
+          "href": {"$ref": "#/$defs/text", "description": "A path relative to the case folder or the repository, or a URL."}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "paths": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "x-hint": "a date written YYYY-MM-DD"},
+    "https": {"type": "string", "pattern": "^https://\\S+$", "x-hint": "an https address"},
+    "kind": {"enum": ["planet-candidate", "single-transit", "impostor", "eclipsing-binary", "triple-star"]},
+    "verdict": {"enum": ["strong", "survives", "weak", "lead", "convicted"],
+                "description": "The tier ladder, top to bottom: Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out."},
+    "outcome": {"enum": ["pass", "fail", "caveat", "unmeasured", "info"]},
+    "origin": {"enum": ["own", "toi", "catalogue", "external"]},
+    "pub_state": {"enum": ["none", "drafted", "archived", "submitted", "published"]},
+    "who": {"enum": ["amateur", "professional", "data", "project"]}
+  }
+}

@@ -46,6 +46,10 @@ number: TTC-0007            # case number (Transit Trials Case), 4 digits, never
 code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
+versions:                   # case versions, oldest first (docs/VERSIONING.md); the build checks every rule
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First version of the case."}
+                            # "2.0" when the verdict changes, "1.1" when a headline number changes; pipeline = a version in CHANGELOG.md
+                            # optional doi: when that exact version was archived (Zenodo)
 follow_up:                  # required unless ruled out: the specific next step(s); shown on the case page
   - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
 scores_updated: 2026-11-27  # required when the case has TRICERATOPS scores: date of the newest run shown
@@ -95,7 +99,20 @@ figures:                    # optional: existing PNGs, paths relative to the cas
   - {src: figures/x.png, alt: "What the picture shows.", caption: "..."}
 links:                      # optional: paths relative to the case folder, or URLs
   - {label: Full report, href: REPORT.md}
+predictions:                # optional: dated forecasts, append-only (Predictions page)
+  - {id: P1, made: 2026-11-28, check_by: 2026-12-02, when: "Gaia DR4", claim: "...", who: data, how: "...", basis: "...", blind: full}
 ```
+
+**Typed schema.** Every field above, its type and its allowed values are written down in
+[`case.schema.json`](case.schema.json) (JSON Schema). The build checks each case against it first, so a
+misspelt or unknown field (`follow_ups:`), a wrong type (`order: ten`, a number where text is expected),
+a date not written `YYYY-MM-DD` or a value outside its list (`outcome: probably`) stops the build with
+one line per problem, naming the field (`tests[2].outcome`). The build's lists of kinds, tiers,
+outcomes, origins, publication states and follow-up roles are read from that file, so the two cannot
+disagree. A new field is added to the schema in the same PR as the code that reads it. Rules that link
+two fields (history order, case versions, what each tier needs) stay in `build.py`.
+Editors that read JSON Schema can check a case as you type: put
+`# yaml-language-server: $schema=../../site/case.schema.json` on the first line of the file.
 
 The build stops with a clear message if a required field is missing, a test or run id is unknown,
 a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a

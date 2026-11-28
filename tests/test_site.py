@@ -3,6 +3,7 @@
 Needs only site/requirements.txt (Jinja2, Markdown, PyYAML); skipped if those are missing.
 """
 import copy
+import datetime
 import json
 import glob
 import os
@@ -413,7 +414,77 @@ def breakers():
     def star_row_bad_kind(c):
         c['star'] = {'rows': [{'label': 'Age', 'value': 'old', 'source': 'x.json', 'kind': 'vibes'}]}
 
-    return [status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+    def no_versions(c):
+        c.pop('versions')
+
+    def version_not_quoted(c):
+        c['versions'][-1]['version'] = 1.0
+
+    def version_unknown_pipeline(c):
+        c['versions'][-1]['pipeline'] = 'v9.9'
+
+    def version_wrong_verdict(c):
+        c['versions'][-1]['verdict'] = 'lead'
+
+    def verdict_change_without_major_bump(c):
+        v = dict(c['versions'][-1], version='1.1', verdict='lead', why='x')
+        c['versions'].append(v)
+        c['verdict'] = 'lead'
+        c['history'].append({'date': v['date'], 'verdict': 'lead', 'why': 'x'})
+        c['follow_up'] = [{'who': 'data', 'what': 'y'}]
+
+    def number_change_with_major_bump(c):
+        c['versions'].append(dict(c['versions'][-1], version='2.0', why='x'))
+
+    def version_goes_down(c):
+        c['versions'].append(dict(c['versions'][-1], version='1.0', why='x'))   # not higher than the one before
+
+    def new_score_without_new_version(c):
+        c['scores_updated'] = '2099-01-01'
+
+    def verdict_change_without_new_version(c):
+        c['history'].append({'date': '2099-01-01', 'verdict': c['verdict'], 'why': 'x'})
+
+    def bad_doi(c):
+        c['versions'][-1]['doi'] = 'zenodo 123'
+
+    def misspelt_field(c):
+        c['follow_ups'] = c.pop('next_steps', ['x'])      # a typo is an unknown field, not a missing optional one
+
+    def unknown_nested_field(c):
+        c['tests'][0]['outcomes'] = 'pass'
+
+    def number_where_text_belongs(c):
+        c['facts'][0]['value'] = 11.7
+
+    def order_not_a_number(c):
+        c['order'] = 'ten'
+
+    def date_in_words(c):
+        c['found']['date'] = '28 Nov 2026'
+
+    def date_with_a_time(c):
+        c['history'][0]['date'] = datetime.datetime(2026, 11, 26, 8, 0)
+
+    def empty_text(c):
+        c['headline'] = '   '
+
+    def caveat_not_text(c):
+        c['caveats'] = [{'text': 'x'}]
+
+    def related_bad_verdict(c):
+        c['related'] = [{'name': 'TIC 1', 'verdict': 'planet', 'text': 'x'}]
+
+    def prediction_bad_status(c):
+        c['predictions'] = [{'id': 'P1', 'made': '2026-11-28', 'check_by': '2026-12-02', 'when': 'Gaia DR4', 'claim': 'x',
+                             'who': 'data', 'how': 'x', 'basis': 'x', 'blind': 'full', 'status': 'probably'}]
+
+    return [misspelt_field, unknown_nested_field, number_where_text_belongs, order_not_a_number, date_in_words,
+            date_with_a_time, empty_text, caveat_not_text, related_bad_verdict, prediction_bad_status,
+            no_versions, version_not_quoted, version_unknown_pipeline, version_wrong_verdict,
+            verdict_change_without_major_bump, number_change_with_major_bump, version_goes_down,
+            new_score_without_new_version, verdict_change_without_new_version, bad_doi,
+            status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             literature_without_id, literature_without_says, literature_without_date,
@@ -882,6 +953,14 @@ def test_old_desk_test_wording_in_the_verdict_log_is_explained(built):
     assert 'old name for a vetting test' not in read('cases', 'ttc-0007', 'index.html')
 
 
+def bump_version(c, date):
+    """A test that changes a case's verdict also gives it the new major case version the build asks for."""
+    last = c['versions'][-1]
+    major, minor = (int(x) for x in last['version'].split('.'))
+    num = f'{major + 1}.0' if c['verdict'] != last['verdict'] else f'{major}.{minor + 1}'
+    c['versions'].append(dict(last, version=num, date=date, verdict=c['verdict'], why='test'))
+
+
 # ---- tier ladder (27 Nov 2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out ----
 def _load_with(monkeypatch, folder, **change):
     real = site_build.load_yaml
@@ -892,6 +971,7 @@ def _load_with(monkeypatch, folder, **change):
             c.update(change)
             if 'verdict' in change:
                 c['history'].append({'date': '2099-01-01', 'verdict': change['verdict'], 'why': 'test'})
+                bump_version(c, '2099-01-01')
         return c
     monkeypatch.setattr(site_build, 'load_yaml', patched)
     return site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
@@ -924,6 +1004,7 @@ def test_tier_needs_matching_test_results(folder, verdict, match):
     c, d = load_case(folder)
     c['verdict'] = verdict
     c['history'].append({'date': '2099-01-01', 'verdict': verdict, 'why': 'test'})
+    bump_version(c, '2099-01-01')
     c.pop('highlight', None)
     c.setdefault('follow_up', [{'who': 'data', 'what': 'x'}])
     if verdict == 'weak':
@@ -1008,6 +1089,7 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
     new = tmp_path / 'cases' / 'TIC1'
     new.mkdir()
     (new / 'case.yaml').write_text('kind: impostor\nverdict: convicted\nfound: {date: 2026-12-01, run: x}\n')
+    (tmp_path / 'CHANGELOG.md').write_text('# Changelog\n\n## v1.1\n\n## v1.0\n')   # tmp_path has no git tags
     monkeypatch.setattr(nci, 'ROOT', str(tmp_path))
     assert nci.main(check=True) == 1
     nci.main()
@@ -1016,6 +1098,8 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
     assert c['number'] == f'TTC-{int(top[4:]) + 1:04d}'
     assert re.fullmatch(r'[A-Z][a-z]{2,15}', c['code_name'])
     assert c['history'][-1]['verdict'] == 'convicted'
+    assert c['versions'] == [{'version': '1.0', 'date': datetime.date(2026, 12, 1), 'verdict': 'convicted',
+                              'pipeline': 'v1.1', 'why': 'First version of the case.'}]
     assert nci.main(check=True) == 0
 
 
@@ -1125,6 +1209,90 @@ def test_earlier_work_is_linked(built):
             assert 'adsabs' not in it['url'] or '&' not in it['url'], f'{path}: write & as %26 in {it["url"]}'
 
 
+def test_case_version_rules_accept_a_proper_bump():
+    """A new score -> 1.1 with the same verdict; a verdict change -> 2.0 (docs/VERSIONING.md)."""
+    c, path = good_case()
+    c = copy.deepcopy(c)
+    v0 = c['versions'][-1]
+    c['scores_updated'] = '2099-01-01'
+    c['versions'].append(dict(v0, version='1.1', date='2099-01-01', why='New score.'))
+    site_build.validate_case(c, path, TESTS)
+    c['history'].append({'date': '2099-01-02', 'verdict': 'lead', 'why': 'x'})
+    c['verdict'] = 'lead'
+    c['follow_up'] = [{'who': 'data', 'what': 'y'}]
+    c['versions'].append(dict(v0, version='2.0', date='2099-01-02', verdict='lead', why='Verdict changed.'))
+    site_build.validate_case(c, path, TESTS)
+
+
+def test_method_versions_come_from_tags_changelog_and_the_next_one():
+    got = site_build.load_pipelines(tags={'v1.0': '2026-11-28'}, changelog={'v1.0': 'x'})
+    assert got == {'v1.0': {'released': '2026-11-28'}, 'v1.1': {'released': None}}
+    assert site_build.load_pipelines(tags={}, changelog={}) == {'v1.0': {'released': None}}
+
+
+def test_repo_changelog_parses_and_every_case_names_a_listed_method():
+    known = site_build.load_pipelines()
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        assert c['versions'][-1]['pipeline'] in known, f
+
+
+def test_case_page_shows_its_version_and_method(built):
+    html = read('cases', 'ttc-0007', 'index.html')
+    assert 'Case version 2.0' in html and 'scored with method' in html
+    assert 'id="versions"' in html and '10.5281/zenodo.24621292' in html
+
+
+def test_ember_case_version_matches_its_zenodo_record():
+    """Ember (TTC-0007) was archived on Zenodo as record version 1.0 (DOI 10.5281/zenodo.24621292)."""
+    c = yaml.safe_load(open(os.path.join(ROOT, 'cases', 'TTC-0007', 'case.yaml'), encoding='utf-8'))
+    archived = [v for v in c['versions'] if v.get('doi') == '10.5281/zenodo.24621292']
+    assert [v['version'] for v in archived] == ['1.0']
+
+
+def test_zenodo_metadata_is_valid_and_has_no_email():
+    meta = json.load(open(os.path.join(ROOT, '.zenodo.json'), encoding='utf-8'))
+    assert meta['title'] and meta['creators'] and meta['license']
+    assert 'version' not in meta          # Zenodo takes the version from the release tag
+    assert not re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', json.dumps(meta))
+
+
+# ---- Typed schema (site/case.schema.json) ----
+
+def test_case_schema_is_a_valid_json_schema():
+    jsonschema = pytest.importorskip('jsonschema')
+    jsonschema.Draft202012Validator.check_schema(site_build.CASE_SCHEMA)
+
+
+@pytest.mark.parametrize('path', CASE_FILES, ids=lambda p: os.path.basename(os.path.dirname(p)))
+def test_every_case_file_matches_the_schema(path):
+    assert site_build.schema_problems(yaml.safe_load(open(path, encoding='utf-8'))) == []
+
+
+def test_schema_problems_name_the_field_and_the_fix():
+    c, _ = good_case()
+    c['tests'][2]['outcome'] = 'probably'
+    c['follow_ups'] = []
+    c['found']['date'] = '28 Nov'
+    msgs = '\n'.join(site_build.schema_problems(c))
+    assert "tests[2].outcome: 'probably' is not allowed; use one of pass, fail" in msgs
+    assert "unknown field 'follow_ups'" in msgs
+    assert 'found.date' in msgs and 'YYYY-MM-DD' in msgs
+
+
+def test_build_lists_come_from_the_schema():
+    d = site_build.CASE_SCHEMA['$defs']
+    assert site_build.VERDICTS == tuple(d['verdict']['enum']) == ('strong', 'survives', 'weak', 'lead', 'convicted')
+    assert site_build.KINDS == tuple(d['kind']['enum'])
+    assert site_build.OUTCOMES == tuple(d['outcome']['enum'])
+    import art as artlib
+    assert tuple(site_build.CASE_SCHEMA['properties']['art']['properties']['scene']['enum']) == artlib.SCENES
+
+
+def test_every_schema_field_is_documented():
+    readme = open(os.path.join(ROOT, 'site', 'README.md'), encoding='utf-8').read()
+    missing = [k for k in site_build.CASE_SCHEMA['properties'] if not re.search(rf'(^|\s|`){k}:', readme, re.M)]
+    assert missing == [], f'site/README.md does not document {missing}'
 # ---- Predictions: dated expectations (site/README.md, "Predictions") ----
 import datetime  # noqa: E402
 
