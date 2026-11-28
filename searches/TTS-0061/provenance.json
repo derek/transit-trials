@@ -1,0 +1,49 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "ctoi_list_fetched_utc": "2026-11-28T04:12:24Z",
+ "git_dirty": false,
+ "git_sha": "986ac26ea736012d07e7f5b7f44234e25e082524",
+ "how": "sample_q.py -> pick.py -> srch.py K 4 (NUMBA_NUM_THREADS=1) -> triage.py run --floor 8 -> analyse.py data out --record (pipeline.candidate_rows / null_cutoffs on main); inj.sh (inject_run.py K 4 10 58) -> record_inject.py run injections.json --record; toi2091_check.py",
+ "inputs": {
+  "searches/TTS-0061/data/sample.csv": "b784bf891658928008dfc3cd9f5a3484807e0b3c72030dde3d701db40e254e49"
+ },
+ "light_curves": "TESS-SPOC FFI light curves via lccache; fetched through https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/... because archive.stsci.edu reset every connection from about 10 UTC (same files)",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "longperiod-north-cvz-s1",
+ "search_code_sha": "d09513b (search, triage, injections)",
+ "superseded_runs": [
+  "2026-11-28_longperiod-north-cvz-s1_645dcc",
+  "2026-11-28_longperiod-north-cvz-s1_00c170",
+  "2026-11-28_longperiod-north-cvz-s1_63fb11",
+  "2026-11-28_longperiod-north-cvz-s1_0b4351",
+  "2026-11-28_longperiod-north-cvz-s1_9cb824",
+  "2026-11-28_longperiod-north-cvz-s1_66c96d"
+ ],
+ "toi_list_fetched_utc": "2026-11-28T04:12:21Z",
+ "unmeasured": 0,
+ "utc": "2026-11-28T17:43:39Z",
+ "verdict_runs": [
+  "2026-11-28_longperiod-north-cvz-s1_d07627 (real)",
+  "2026-11-28_longperiod-north-cvz-s1_6528a5 (upside-down, incl. 34 null survivors)",
+  "2026-11-28_longperiod-north-cvz-s1_9fff51 (injected)"
+ ]
+}
