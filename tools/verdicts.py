@@ -207,14 +207,17 @@ class Run:
 
 
 def supersede(note: str, run_id: str = '', test: str = '', threshold_version: str = '',
-              sample: str = '', by: str = ''):
+              sample: str = '', by: str = '', star=None):
     """Mark existing rows as superseded (e.g. their cutoff was later found too loose)
-    without editing them. Blank fields match everything; at least one must be given."""
+    without editing them. Blank fields match everything; at least one of run_id / test /
+    threshold_version / sample must be given. star (optional, e.g. 402710280 or 'TIC 402710280')
+    limits it to that star's rows, for a run that also holds other stars whose rows still stand."""
     if not any([run_id, test, threshold_version, sample]):
         raise ValueError('give at least one of run_id / test / threshold_version / sample')
     date = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%d')
     row = pd.DataFrame([dict(run_id=run_id, sample=sample, test=test, threshold_version=threshold_version,
-                             note=note, date=date, by=by)])
+                             note=note, date=date, by=by,
+                             star_id=star_id(star) if star not in (None, '') else '')])
     path = os.path.join(SUPERSEDE, f'{date}_{uuid.uuid4().hex[:8]}.csv')
     _atomic_write(path, row.to_csv(index=False).encode())
     _invalidate()
@@ -280,8 +283,9 @@ def table(include_superseded: bool = True, refresh: bool = False) -> pd.DataFram
         df['superseded'] = ''
         for _, s in _supersessions().iterrows():
             m = pd.Series(True, index=df.index)
-            for c in ('run_id', 'sample', 'test', 'threshold_version'):
-                if s.get(c, ''):
+            for c in ('run_id', 'sample', 'test', 'threshold_version', 'star_id'):
+                v = s.get(c, '')
+                if isinstance(v, str) and v:        # files written before star_id existed give NaN here
                     m &= df[c] == s[c]
             df.loc[m, 'superseded'] = df.loc[m, 'superseded'].where(df.loc[m, 'superseded'] == '',
                                                                      df.loc[m, 'superseded'] + ' | ') + s['note']
