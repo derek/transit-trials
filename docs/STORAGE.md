@@ -11,7 +11,7 @@ In plain words: big raw data stays on each computer that downloads it, small sha
 | This repo | code, cutoffs, tests, small results, figures, reports | no file over 5 MB; note how to regenerate anything bigger |
 | Website | built from this repo by `site/`, published on GitHub Pages | public (see below) |
 
-**The repo and the website are both public.** GitHub Pages serves https://derek.io/transit-trial/ to anyone, and anyone can read the repository. Keep drafts that should stay private out of the repo until they are ready.
+**The repo and the website are both public.** GitHub Pages serves https://derek.io/transit-trials/ to anyone, and anyone can read the repository. Keep drafts that should stay private out of the repo until they are ready.
 
 ## Cloud database: deferred
 
