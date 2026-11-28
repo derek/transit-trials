@@ -1,0 +1,35 @@
+{
+ "calibration": {
+  "/home/user/transit-trials/calibration/deep_tests_v5.yaml": "90efac20916a08e5c87567c272c7cbbd7e3016def1ca328baa729e432d403f6c"
+ },
+ "command": [
+  "searches/TTS-0009/scripts/record_tri20.py",
+  "/home/user/tri20work",
+  "235057120"
+ ],
+ "git_dirty": true,
+ "git_sha": "6f8db62400f3fe55aace5b5764504e4ac3e61493",
+ "inputs": {
+  "/home/user/tri20work/235057120/235057120_triceratops_20runs.json": "62d1f650a153d7e9664b11e7d7821b95b0b9eeaa4b7fe88c8ad4d520f2afbc7f"
+ },
+ "model": "claude-opus-5-5",
+ "outcome": "info",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "rescore-vetted-triceratops-20runs",
+ "tic": 235057120,
+ "utc": "2026-11-28T08:12:21Z"
+}
