@@ -22,7 +22,7 @@
         <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ meta_badges(c) }}</div>
         <h2><a href="{{ cu }}">{{ case_title(c) }}</a></h2>
         <p class="hl-why">{{ c.why_it_matters }}</p>
-        {% if c.card_facts %}<dl class="hl-facts">{% for f in c.card_facts %}<div><dt>{{ f.shown }}</dt><dd>{{ f.card_value }}</dd></div>{% endfor %}</dl>{% endif %}
+        {% if c.card_facts %}<dl class="hl-facts">{% for f in c.card_facts %}<div><dt>{{ f.card_label }}</dt><dd>{{ f.card_value }}</dd></div>{% endfor %}</dl>{% endif %}
         {% if c.tri and c.tri.sets %}{% set h = c.tri.head %}<div class="hl-fpp"><span class="k">Planet probability</span> <strong>{{ h.planet_text }}</strong>
           <details class="infotip"><summary aria-label="About this number"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
             <div class="tip">From TRICERATOPS, a published tool that weighs a planet against every kind of star that could make the same dip: 100% minus its false-positive probability{% if h.planet_range %}, averaged over {{ h.vals.fpp|length }} runs (they ranged from {{ h.planet_range }}){% endif %}. It assumes the dip is real and the star typical, so it is not a confirmation: only a mass measurement or sharp imaging can do that. Scored {{ c.scores_updated }}. <a href="{{ cu }}#fpp">Full scores and how they are worked out</a></div>
