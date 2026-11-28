@@ -1,0 +1,40 @@
+{% extends "learn_base.html" %}
+{% block title %}Common false positives · Transit Trials{% endblock %}
+{% block desc %}The things that most often look like a planet but are not, and the upside-down null run that sets the detection bar.{% endblock %}
+{% block learn %}
+<section class="wrap pagehead">
+  <h1>Common false positives</h1>
+  <p class="lede">Most dips that look like a planet are something else. These are the usual suspects, and each one has a <a href="{{ root }}learn/vetting-tests/">vetting test</a> built to catch it.</p>
+</section>
+<section class="wrap section" id="impostors">
+  <h2>The usual suspects</h2>
+  <div class="cols3 explain">
+    <div><h3>Eclipsing binaries</h3><p>Two stars eclipsing each other. Alone, they give deep, alternating dips. Grazing, or blended with a brighter star, they shrink to planet size.</p></div>
+    <div><h3>A neighbour in the pixel</h3><p>TESS pixels are 21 arcseconds wide. The dip may belong to any star inside, including one 100 times fainter than the target.</p></div>
+    <div><h3>The star itself</h3><p>Starspots rotating in and out of view make regular dimmings. Flares, flipped upside down in a null test, make deep fake dips.</p></div>
+    <div><h3>The instrument</h3><p>Pointing jitter, scattered light and glitches hit many stars on the camera at the same moment.</p></div>
+    <div><h3>Asteroids</h3><p>An asteroid drifting through the background pixels changes the measured brightness once. Most one-off "dips" turned out to be these.</p></div>
+    <div><h3>Chance</h3><p>Try 100,000 periods on 4,000 stars and noise will line up somewhere. Only a null run tells you how often.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="null">
+  <h2>The null run, in one picture</h2>
+  <div class="two">
+    <div class="prose">
+      <p>How strong must a signal be before it is believed? The honest way to find out is to run the search where there can be nothing to find.</p>
+      <p>Flip every light curve upside down. Real dips become bumps, which the search does not look for. Whatever it reports now is noise, flares or glitches. The strongest of those sets the bar the real search must clear.</p>
+      <p>This replaced a habitual cutoff that turned out to be far too low: about 850 noise-only stars would have cleared it in the first survey.</p>
+    </div>
+    <svg class="chart nullviz" viewBox="0 0 460 250" role="img" aria-label="Diagram: the same search is run on real and on upside-down data. The strongest result from upside-down data sets the detection bar; a real detection must score above it.">
+      <text class="tick" x="0" y="14">Real data</text>
+      <path class="nv-line" d="M0 50h70l6 3 8-5 10 4 12-3 10 2h20v26h22v-26h14l8 3 10-4 12 3 10-2 14 3 10-3 12 2h60l8-3 10 4 12-3h60"/>
+      <text class="tick" x="0" y="118">The same data, upside down</text>
+      <path class="nv-line2" d="M0 170h70l6-3 8 5 10-4 12 3 10-2h20v-26h22v26h14l8-3 10 4 12-3 10 2 14-3 10 3 12-2h60l8 3 10-4 12 3h60"/>
+      <text class="tick" x="150" y="204">a dip is now a bump: ignored</text>
+      <text class="tick" x="0" y="238">Whatever the search still "finds" here is noise. Its strongest score is the bar.</text>
+    </svg>
+  </div>
+</section>
+
+{% endblock %}

@@ -10,12 +10,12 @@ Everything on the site is generated from files in this repo:
   cases/TTC-NNNN/charts.json    chart data (made by site/tools/make_charts.py)
   cases/TTC-NNNN/verdicts.json  machine test log (made by site/tools/export_verdicts.py)
   site/content/*.yaml        test catalogue, search runs, glossary, safeguards, limits
-  docs/PROCESS_GUIDE.md      rendered as the full process guide
   calibration/*.yaml         the frozen gate cutoffs shown on the process page
 
 Adding a case folder with a case.yaml is all it takes for a new page to appear.
 A case.yaml that breaks the schema stops the build with a message saying why.
 """
+import copy
 import csv
 import datetime
 import glob
@@ -1007,24 +1007,6 @@ def load_toolkit(site):
     }
 
 
-def guide_html(site):
-    text = open(os.path.join(ROOT, 'docs', 'PROCESS_GUIDE.md'), encoding='utf-8').read()
-    text = re.sub(r'^# .*\n', '', text, count=1)
-
-    def fix(m):
-        label, href = m.group(1), m.group(2)
-        if re.match(r'https?://|#', href):
-            return m.group(0)
-        p = os.path.normpath(os.path.join('docs', href.split('#')[0])).replace(os.sep, '/')
-        frag = ('#' + href.split('#')[1]) if '#' in href else ''
-        kind = 'tree' if href.split('#')[0].endswith('/') else 'blob'
-        return f'[{label}]({site["repo"]}/{kind}/main/{p}{frag})'
-
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', fix, text)
-    h = md.markdown(text, extensions=['tables', 'sane_lists', 'toc'])
-    return Markup(h.replace('<table>', '<div class="tablewrap"><table>').replace('</table>', '</table></div>'))
-
-
 def check_run_numbers(runs):
     """Every run has a unique id (lower-case, the key cases use in found.run) and a unique search number
     TTS-NNNN; the number is the address of its page (searches/tts-0001/)."""
@@ -1141,6 +1123,58 @@ def load_sources(tests, root=None):
     return data
 
 
+# The Learn section: a hub page (learn/) and one short page per topic, in reading order. A topic with `href`
+# lives outside the site. `read` overrides the measured reading time. Old addresses forward (MOVED below).
+LEARN = [
+    {'title': 'The basics', 'topics': [
+        {'slug': 'transits', 'template': 'transits.html', 'title': 'How transits work',
+         'blurb': 'Interactive demos: make a dip, stack many orbits, flip the data upside down, and fake a planet with two stars.'},
+        {'slug': 'tiers', 'template': 'tiers.html', 'title': 'The five tiers',
+         'blurb': 'What Strong candidate, Vetted and Ruled out mean, and the 1.5% bar for the top step.'},
+        {'slug': 'glossary', 'template': 'glossary.html', 'title': 'Glossary',
+         'blurb': 'Plain meanings for the words used across the site.'}]},
+    {'title': 'How a find is tested', 'topics': [
+        {'slug': 'vetting-tests', 'template': 'vetting_tests.html', 'title': 'Vetting tests',
+         'blurb': 'Each test, the question it asks, and what a failure looks like.'},
+        {'slug': 'false-positives', 'template': 'false_positives.html', 'title': 'Common false positives',
+         'blurb': 'The things that most often look like a planet but are not, and the upside-down run that sets the bar.'},
+        {'slug': 'test-grid', 'template': 'test_grid.html', 'title': 'Every case against every test', 'read': 'Reference table',
+         'blurb': 'The full grid of results, case by case.'}]},
+    {'title': 'Behind the scenes', 'topics': [
+        {'slug': 'pipeline', 'template': 'pipeline.html', 'title': 'The search pipeline',
+         'blurb': 'Every step a search takes, how long a candidate takes, and how the code itself is checked.'},
+        {'slug': 'data', 'template': 'sources.html', 'title': 'Where the data comes from',
+         'blurb': 'Every archive and tool used, and what each one can do to a candidate.'},
+        {'slug': 'safeguards', 'template': 'safeguards.html', 'title': 'Safeguards',
+         'blurb': 'Frozen cutoffs, known-answer stars, and why "no answer" never counts as a pass.'},
+        {'slug': 'limits', 'template': 'limits.html', 'title': 'Limits and known issues',
+         'blurb': 'What the project cannot see, and what its searches miss.'},
+        {'slug': 'sharing', 'template': 'sharing.html', 'title': 'How sharing works',
+         'blurb': 'Who would be told about a Strong candidate, and the rules until then.'},
+        {'slug': 'guide', 'href': 'https://github.com/derek/transit-trials/blob/main/docs/PROCESS_GUIDE.md', 'title': 'Full process guide',
+         'blurb': 'The working manual the AI agents follow, on GitHub.', 'read': 'Long read'}]},
+]
+for _g in LEARN:
+    for _t in _g['topics']:
+        _t['group'] = _g['title']
+
+# Old addresses -> new ones. Each becomes a small forwarding page; `anchors` sends a #section that moved to
+# another page there (anything else keeps its #section on the new page).
+MOVED = {
+    'highlights': ('cases/#highlights', 'Highlights', None),
+    'transits': ('learn/transits/', 'How transits work', None),
+    'process': ('learn/pipeline/', 'The search pipeline', None),
+    'falsification': ('learn/vetting-tests/', 'The vetting tests page', {'#matrix': 'learn/test-grid/', '#impostors': 'learn/false-positives/',
+                                                                          '#null': 'learn/false-positives/#null', '#safeguards': 'learn/safeguards/'}),
+    'tiers': ('learn/tiers/', 'The tiers page', None),
+    'sources': ('learn/data/', 'The data sources page', None),
+    'limits': ('learn/limits/', 'The limits page', None),
+    'glossary': ('learn/glossary/', 'The glossary', None),
+    'guide': ('https://github.com/derek/transit-trials/blob/main/docs/PROCESS_GUIDE.md', 'The process guide', None),
+}
+
+
+
 def build():
     site = load_yaml(os.path.join(HERE, 'content', 'site.yaml'))
     tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
@@ -1227,21 +1261,26 @@ def build():
 
     runs_new = newest_first(runs)
     highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight']['rank'])
+    pubstates = {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
-        ('transits/index.html', 'transits.html', {}),
-        ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
-        ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
-        ('highlights/index.html', 'moved.html', {'to': 'cases/#highlights', 'what': 'Highlights'}),   # old address
-        ('cases/index.html', 'cases.html', {'highlights': highlights, 'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
-        ('limits/index.html', 'limits.html', {'tk': toolkit}),
-        ('tiers/index.html', 'tiers.html', {}),
-        ('sources/index.html', 'sources.html', {'src': sources}),
-        ('guide/index.html', 'guide.html', {'guide': guide_html(site)}),
-        ('glossary/index.html', 'glossary.html', {}),
+        ('cases/index.html', 'cases.html', {'highlights': highlights, 'pubstates': pubstates}),
         ('404.html', '404.html', {}),
     ]
+    extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},
+             'vetting-tests': {'used_tests': env_used}, 'test-grid': {'matrix': matrix}, 'data': {'src': sources},
+             'sharing': {'pubstates': pubstates}}
+    learn = copy.deepcopy(LEARN)
+    topics = [t for g in learn for t in g['topics'] if not t.get('href')]
+    for i, t in enumerate(topics):
+        pages.append((f'learn/{t["slug"]}/index.html', t['template'],
+                      {'topic': t, 'prev_topic': topics[i - 1] if i else None,
+                       'next_topic': topics[i + 1] if i + 1 < len(topics) else None, **extra.get(t['slug'], {})}))
+    # The hub comes after its topics: each card's reading time is measured from the page that was just written.
+    pages.append(('learn/index.html', 'learn.html', {'learn': learn, 'shared': any(pubstates[k] for k in PUB_STATES if k != 'none')}))
+    for old, (to, what, anchors) in MOVED.items():
+        pages.append((f'{old}/index.html', 'moved.html', {'to': to, 'what': what, 'anchors': anchors, 'plural': old == 'highlights'}))
     for c in cases:
         i = cases.index(c)
         pages.append((f'cases/{c["slug"]}/index.html', 'case.html',
@@ -1258,6 +1297,10 @@ def build():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         html = env.get_template(tpl).render(root=root, page=out, **ctx)
         html = linkpaths(html, site['repo'])
+        if out.startswith('learn/') and out != 'learn/index.html':
+            words = len(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style|svg)\b.*?</\1>', ' ', html.split('<main', 1)[1].split('</main>', 1)[0], flags=re.S)).split())
+            t = ctx['topic']
+            t['read'] = t.get('read') or f'{max(1, round(words / 200))} min read'
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(html)
     index = [{'number': c['number'], 'code_name': c['code_name'], 'id': c['id'], 'name': c['name'], 'kind': c['kind'], 'verdict': c['verdict'],
