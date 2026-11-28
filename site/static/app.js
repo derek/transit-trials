@@ -94,6 +94,30 @@
       var d = group.dataset.default;
       if (d && group.querySelector('.chip[data-value="' + d + '"]')) choose(d);
     });
+    // Order: most interesting (the page's own order, worked out at build time), newest change, newest case, or search.
+    var sorter = document.querySelector('.chips[data-sort]');
+    if (sorter) {
+      var sel = sorter.querySelector('select');
+      var keys = {
+        place: function (c) { return [+c.dataset.place]; },
+        updated: function (c) { return [-(+c.dataset.updated.replace(/-/g, '')), +c.dataset.place]; },
+        num: function (c) { return [-(+c.dataset.num.replace(/\D/g, ''))]; },   // newest case first
+        search: function (c) { return [c.dataset.search, c.dataset.num]; }
+      };
+      function order(by) {
+        var cards = Array.prototype.slice.call(list.querySelectorAll('.casecard'));
+        cards.sort(function (a, b) {
+          var x = keys[by](a), y = keys[by](b);
+          for (var i = 0; i < x.length; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; }
+          return 0;
+        });
+        cards.forEach(function (c) { list.appendChild(c); });
+        sorter.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.value === by ? 'true' : 'false'); });
+        if (sel) sel.value = by;
+      }
+      sorter.addEventListener('click', function (ev) { var b = ev.target.closest('.chip'); if (b) order(b.dataset.value); });
+      if (sel) sel.addEventListener('change', function () { order(sel.value); });
+    }
   }
 })();
 
