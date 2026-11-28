@@ -781,11 +781,11 @@
   date: 2026-11-28
   kind: planets
   sample: "The two weak leads of planet run 1 (TIC 167088080 and TIC 289623211), and 330 signals on 116 stars that were rejected by two cheap checks later found too strict"
-  result: "Not finished. One old lead, TIC 167088080, passes today's cheap checks but fails the independent LEO-Vetter false-alarm test, so it is not a candidate. The other lead's deep tests and the re-check of the 330 rejected signals have no result yet: NASA's archive was refusing connections that night"
+  result: "Not finished. One old lead, TIC 167088080, passes today's cheap checks but fails the independent LEO-Vetter false-alarm test, so it is not a candidate. The other lead, TIC 289623211, is not ruled out by the tests run so far but has no false-positive probability yet, so it stays an unconfirmed signal. The re-check of the 330 rejected signals has no result yet: NASA's archive was refusing connections that night"
   funnel:
     - {label: Old leads re-tested, n: 2}
     - {label: Passed today's cheap checks, n: 2}
-    - {label: Deep tests finished, n: 1, note: "TIC 167088080: fails LEO-Vetter"}
-    - {label: Not ruled out so far, n: 1, note: "TIC 289623211, deep tests unfinished; still an unconfirmed signal"}
+    - {label: Ruled out by a deep test, n: 1, note: "TIC 167088080: fails LEO-Vetter"}
+    - {label: Not ruled out so far, n: 1, note: "TIC 289623211: passes the pixel, LEO-Vetter and held-out checks; false-positive probability not measured yet, so still an unconfirmed signal"}
   completeness: "Not a search. The re-check of 330 signals rejected by over-strict checks is listed (searches/TTS-0056/data/overstrict_signals.csv) and waits for the archive"
   source: searches/TTS-0056/README.md

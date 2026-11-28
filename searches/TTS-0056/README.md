@@ -16,13 +16,20 @@ TIC 167088080 (dips every 0.97995 days) and TIC 289623211 (every 2.30312 days) w
 | Star | Cheap checks | Deep tests | Where it stands |
 | --- | --- | --- | --- |
 | TIC 167088080 | pass (all-data score 27.0, cutoff 14.86) | **fails LEO-Vetter**, the independent vetting package, which flags it as a false alarm: a signal that does not look like a real repeating dip | Unconfirmed signal, with a failed test. Not a candidate |
-| TIC 289623211 | pass (all-data score 38.4; the per-season score, 10.2, is below its cutoff of 12.0) | not finished when this was written (the false-positive calculation, 20 repeats, ran for more than three hours) | Unconfirmed signal. Result to follow |
+| TIC 289623211 | pass (all-data score 38.4; the per-season score, 10.2, is below its cutoff of 12.0) | passes the tests that could be measured: the pixels put the dip on the target, LEO-Vetter raises no flag, the density fits, and the held-out check sees it again at the same depth (S/N 7.5). The shape test is not measured (dip too shallow). **The false-positive calculation is not measured yet**: its first pass was lost to an operator error and it is being repeated | Unconfirmed signal. No false-positive probability, so no tier above that |
 
 More on TIC 167088080, from `data/leads_deep.json`: the dip is 0.08% deep and too weak to be located in the
 pixels, so which star dims is not measured; the shape test is not measured either. The new held-out check sees the
 signal again in data that had no say in its timing (S/N 5.2 in the weaker direction), but at half the depth of the
 other half of the data, the edge of what that check accepts. A dip whose depth halves between two halves of the
 data fits LEO-Vetter's verdict. Neither star gets a case page from this: one failed a test, the other is unfinished.
+
+More on TIC 289623211: 341 dips of 0.05% every 2.30312 days, seen over 37 sectors. All seven neighbours bright
+enough to cause the dip are excluded by the pixels. That is a good start and no more than that. The first run of the
+false-positive calculation took over three hours and its result was lost when a working file was deleted while it
+ran (my mistake, not a property of the star); the verdicts table records it as "not measured". A signal this shallow
+on a star observed this long is also exactly where a faint leftover instrument pattern could hide, which the
+false-positive calculation does not test. It stays an unconfirmed signal.
 
 A first pass on a fresh cloud machine lacked the LEO-Vetter and TRICERATOPS packages, so those two tests came
 back "not measured" for want of software. That run is marked superseded in the verdicts table
