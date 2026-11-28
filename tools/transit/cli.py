@@ -25,10 +25,11 @@ The automatic tier (rule proposed in the DIPLO plan, 28 Nov 2026), strictest fir
 - Vetted: every such test passes; the FPP is not under the line (or was not run).
 - Weak candidate: nothing fails, but at least one test that can rule a signal out was not measured.
 - Unconfirmed signal: a dip that clears the cutoff, but most of the deep tests could not run, or one that
-  passes every quick test but does not clear this star's upside-down cutoff.
+  does not clear this star's upside-down cutoff. With --period such a dip still gets the deep tests (not
+  TRICERATOPS), so a failed deep test can rule it out, but nothing lifts it above Unconfirmed signal.
 Never "validated", never a planet: the tier is a candidate's standing on these tests only.
 """
-import argparse, datetime, hashlib, json, os, platform, sys, time
+import argparse, dataclasses, datetime, hashlib, json, os, platform, sys, time
 
 import numpy as np
 
@@ -84,17 +85,18 @@ def tier(cheap, deep, above_cut, deep_cal):
     fails = [c for c in cheap if c.outcome == FAIL and c.test != 'search.sde']
     if fails:
         return 'ruled_out', 'it failed ' + plain_list([c.test for c in fails])
-    if any(c.outcome == FAIL for c in cheap):       # only the search strength: too weak to tell, not ruled out
+    if deep is not None:            # a deep test that rules a signal out does so however weak the signal is
+        verdict, why = overall(deep, deep_cal)
+        if verdict == 'fail':
+            out = set(deep_cal['kill_tests']) | set(deep_cal.get('rule_out_tests') or {})
+            failed = [c.test for c in deep if c.outcome == FAIL and c.test in out]
+            return 'ruled_out', ('it failed ' + plain_list(failed) + ' (details in the table below)') if failed else why
+    if any(c.outcome == FAIL for c in cheap) or not above_cut:   # too weak to tell, not ruled out
         return 'unconfirmed', "the dip is not stronger than what this star's upside-down light curve produces by chance"
     if any(c.outcome == UNMEASURED for c in cheap):
         return 'unconfirmed', 'some quick tests could not be measured: ' + plain_list([c.test for c in cheap if c.outcome == UNMEASURED])
-    if not above_cut:
-        return 'unconfirmed', "passes the quick tests, but is not stronger than what this star's upside-down light curve produces"
     if deep is None:
         return 'unconfirmed', 'deep tests not run'
-    verdict, why = overall(deep, deep_cal)
-    if verdict == 'fail':
-        return 'ruled_out', why
     kill = set(deep_cal['kill_tests'])
     k = [c for c in deep if c.test in kill]
     unm = [c for c in k if c.outcome == UNMEASURED]
@@ -201,13 +203,21 @@ def _report(folder, tic, sig, others, notes):
               f"**{words}:** {sig['why']}. This tier comes from DIPLO's automatic vetting tests only. Even the best tier means "
               'a candidate, never a confirmed planet, and nothing here is "validated". A person still needs to check the points '
               'under "What a person should still check".', '']
+        known_hits = [c for c in sig['checks'] if (c.test.startswith('novelty.') and (c.reason or '').startswith('already known'))
+                      or (c.test == 'known.ffi_tce' and 'already flagged' in (c.reason or ''))]
+        if known_hits:
+            where = {'novelty.known_object': 'the TOI and CTOI lists', 'novelty.spoc_tce': "NASA's 2-minute detection list (SPOC TCEs)",
+                     'known.ffi_tce': "NASA's full-frame detection list (TESS-SPOC)"}
+            hits = [where.get(c.test, c.test) for c in known_hits]
+            verb = 'holds' if len(hits) == 1 else 'hold'
+            L += [f"Not a new find: {' and '.join(hits)} already {verb} a signal at this period (or a simple multiple of it).", '']
         V = sig['vet']
         L += ['## The signal', '', '| Number | Value |', '| --- | --- |',
               f"| Period | {V['P']:.5f} days |", f"| Dip depth | {1e6 * V.get('depth', float('nan')):.0f} ppm ({100 * V.get('depth', float('nan')):.3g}%) |",
               f"| Dip length | {V['dur_h']:.2f} hours |", f"| Dips seen | {V.get('ntr', '?')} |",
               f"| Search score (SDE) | {V.get('sde') or float('nan'):.1f} ({V.get('search_mode')}); this star's cutoff {sig['cut']:.1f} |"]
         if sig.get('size_earth'):
-            L.append(f"| Estimated size | {sig['size_earth']:.1f} Earth radii (from the dip and the star's size) |")
+            L.append(f"| Estimated size | {sig['size_earth']:.1f} Earth radii (from the fitted dip shape and the star's size) |")
         tri = sig.get('triceratops')
         if tri:
             L.append(f"| False-positive score (TRICERATOPS) | {tri} ({FPP_LINE_WORDS}) |")
@@ -246,11 +256,23 @@ def _case_yaml(folder, tic, sig, today):
             ('Dip length', f"{V['dur_h']:.2f} hours", 'results.json')]
     if sig.get('size_earth'):
         nums.append(('Size', f"{sig['size_earth']:.1f} Earth radii", 'results.json'))
-    summary = dict(title=f"{TIERS[sig['tier']][0]} (automatic tier): {sig['why']}.", plain=sig['why'] + '.', numbers=nums)
+    why = sig['why'].replace(' (details in the table below)', '')
+    summary = dict(title=f"{TIERS[sig['tier']][0]} (automatic tier): {why}.", plain=why + '.', numbers=nums)
     overall = {'ruled_out': FAIL, 'unconfirmed': UNMEASURED, 'weak': UNMEASURED}.get(sig['tier'], PASS)
-    d = case_yaml(tic, 'periodic', sig['checks'], summary, f'diplo-{__version__}', today, overall)
+
+    def worded(c):                  # a test with no written reason gets its value and cutoff on the website card
+        if c.reason or c.value is None:
+            return c
+        v = f'{c.value:.4g}' if isinstance(c.value, (int, float)) else str(c.value)
+        return dataclasses.replace(c, reason=f'{plain(c.test)}: {v} (cutoff {c.cut})')
+    d = case_yaml(tic, 'periodic', [worded(c) for c in sig['checks']], summary, f'diplo-{__version__}', today, overall)
     d['verdict'] = TIERS[sig['tier']][1]
     d['status_line'] = f"{TIERS[sig['tier']][0]} on DIPLO's automatic tests. Not confirmed, not validated, not submitted anywhere."
+    d['history'] = [dict(date=today, verdict=d['verdict'], why=f'DIPLO {__version__} automatic tier: {why}.')]
+    d['versions'] = [dict(version='1.0', date=today, verdict=d['verdict'], pipeline=f'v{__version__}',   # DIPLO's own version, not a Transit Trials release
+                          why='First automatic run.')]
+    # number (TTC-NNNN) and code_name belong to the Transit Trials site: python3 site/tools/new_case_ids.py adds them
+    # when a case joins it. Everything else here already matches site/case.schema.json.
     with open(os.path.join(folder, 'case.yaml'), 'w') as fh:
         yaml.safe_dump(d, fh, sort_keys=False, allow_unicode=True, width=110)
 
@@ -328,11 +350,14 @@ def run(tic, period=None, out=None, quick=False, log=print, argv=()):
         above = (V.get('sde') or 0) > cuts.get(mode, 1e9)
         sig = dict(vet=V, cut=cuts.get(mode, float('nan')), above_cut=above)
         deep, det = None, None
-        cheap_ok = all(c.outcome == PASS for c in cheap if c.outcome != INFO)
-        if i == 0 and cheap_ok and above:
+        cheap_ok = all(c.outcome == PASS for c in cheap if c.outcome != INFO and c.test != 'search.sde')
+        # A signal below this star's cutoff still gets the deep tests when the user named its period (one may rule it
+        # out), but never TRICERATOPS and never a tier above Unconfirmed signal.
+        if i == 0 and cheap_ok and (above or period):
+            fpp = not quick and above
             log(f"P = {V['P']:.4f} d passes the quick tests; running the deep tests"
-                + ('' if quick else ' and TRICERATOPS (this can take up to an hour)'))
-            deep, det = pipeline.deep_periodic(tic, V, dcal, run_triceratops=False if quick else 'survivors', L=L, st=st)
+                + (' and TRICERATOPS (this can take up to an hour)' if fpp else ''))
+            deep, det = pipeline.deep_periodic(tic, V, dcal, run_triceratops='survivors' if fpp else False, L=L, st=st)
             sig['details'] = det
         key, why = tier(cheap, deep, above, dcal)
         sig.update(tier=key, why=why, checks=cheap + (deep or []), size_earth=_size_earth(V, det))

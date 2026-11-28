@@ -64,3 +64,24 @@ def test_too_weak_is_unconfirmed_not_ruled_out():
     assert cli.tier(weak, None, False, DCAL)[0] == 'unconfirmed'
     assert cli.tier(weak + [Check('vet.odd_even', FAIL, 9.9, '<3', '')], None, False, DCAL)[0] == 'ruled_out'
     assert 'Odd' in cli.tier(weak + [Check('vet.odd_even', FAIL, 9.9, '<3', '')], None, False, DCAL)[1]
+
+
+def test_weak_signal_can_be_ruled_out_by_a_deep_test_but_never_lifted():
+    weak = OK + [Check('search.sde', FAIL, 10.6, '>14.86', '')]
+    assert cli.tier(weak, deep(host=FAIL), False, DCAL)[0] == 'ruled_out'
+    assert 'Dip is on this star' in cli.tier(weak, deep(host=FAIL), False, DCAL)[1]
+    assert cli.tier(weak, deep(fpp=0.001), False, DCAL)[0] == 'unconfirmed'       # every deep test passed: still too weak
+
+
+def test_case_yaml_matches_the_site_schema(tmp_path):
+    """DIPLO's case.yaml passes the website's schema, apart from the two fields only the project assigns."""
+    import os, sys, yaml
+    pytest.importorskip('markdown')
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site'))
+    import build as site_build
+    checks = OK + [Check('search.sde', PASS, 20.0, '> 14.86', '')] + deep(host=FAIL)
+    key, why = cli.tier(checks[:3], checks[3:], True, DCAL)
+    sig = dict(vet=dict(P=6.2, depth=0.0017, dur_h=2.3), tier=key, why=why, checks=checks, size_earth=1.7)
+    cli._case_yaml(str(tmp_path), 278139343, sig, '2026-11-28')
+    probs = site_build.schema_problems(yaml.safe_load(open(tmp_path / 'case.yaml')))
+    assert sorted(probs) == ['missing required field "code_name"', 'missing required field "number"'], probs
