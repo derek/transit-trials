@@ -19,6 +19,7 @@ for tic, d, err in lc.lightcurves(tics, 'tess-spoc', workers=6):
 | `lightcurve(tic, source)` | all cadences and columns, all sectors (`tess-spoc`, `spoc2min`, `qlp`) |
 | `tesscut(tic, sectors, size=15)` | raw TESScut cutouts on local disk |
 | `tic_info`, `twomass`, `gaia_for_tic`, `gaia_cone`, `vsx_cone` | star look-ups (use `gaia_for_tic`: TIC Gaia ids are DR2) |
+| `gaia_dr4_for_tic(tic)` | the star's Gaia DR4 source id via DR4's `dr3_neighbourhood` (never the DR3 number); says how it matched (`_dr4_match`) ([gaia_dr4_release_day.md](gaia_dr4_release_day.md)) |
 | `gaia_table(ids, table)`, `gaia_eb_cone(ra=, dec=)` | other Gaia DR3 per-star tables (orbits `nss_two_body_orbit`, `nss_acceleration_astro`, `vari_classifier_result`, `vari_eclipsing_binary`, `astrophysical_parameters`), batched 500 ids per query; Gaia eclipsing binaries near a position ([DATA_SOURCES.md](DATA_SOURCES.md)) |
 | `lamost_cone(ra=, dec=)` | LAMOST DR5 spectra (Teff, logg, [Fe/H], radial velocity) near a position, northern sky only |
 | `kervella_pma(ids)` | Hipparcos-Gaia proper-motion anomaly (Kervella et al. 2022) for Gaia DR3 ids, Hipparcos stars only |
