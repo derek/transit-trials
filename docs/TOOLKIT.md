@@ -78,6 +78,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | --- | --- |
 | `periodic_gates_v6.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single; v6: starspot-echo gate G1_echo); search cutoff per score type from the upside-down null |
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
+| `prereg_null_v1.yaml` | `prereg.run`, test `null.prereg`: fixed-period noise test for a signal whose ephemeris was public before the data; only data after the prediction; beside the whole-range null, never instead of it for a blind find |
 | `pma_v1.yaml` | when a bright star's motion changed between Hipparcos and Gaia (an unseen companion); information only |
 | `lamost_v1.yaml` | when a LAMOST spectrum disagrees on temperature or surface gravity, or shows the star's speed changing; information only |
 | `circumbinary_gates_v1.yaml` | circumbinary gates; combined-signal cutoff from the upside-down null of the 282 binaries |
