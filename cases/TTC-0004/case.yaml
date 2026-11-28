@@ -75,3 +75,15 @@ literature:
       detections are all labelled false positives (not planets).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-26, source: discovery-gaia-dr4/companion_predictions.md (project files)}
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 again finds the 18.3-day speed orbit of the eclipsing pair (period 18.2 to 18.4 days), and again cannot fit the star's path as a single star: an acceleration or orbit solution, or RUWE above 1.4 (it was 3.17 in DR3)."
+    who: data
+    how: "Gaia DR4's orbit table and astrometric solution. A plain single-star fit with RUWE below 1.4 would weaken the case for the third star; a speed orbit far from 18.3 days would mean Gaia measured something else. The outer orbit's period cannot be predicted from our timing jumps, so it is not part of this claim."
+    basis: "Gaia DR3 5283302527088185344 (RUWE 3.17, parallax 1.38 mas), Gaia DR3's 18.33-day speed orbit and our 18.32-day eclipses (cases/TTC-0004/REPORT.md); numbers in cases/TTC-0004/predictions/gaia_dr4.json"
+    blind: full
+    status: pending

@@ -1,0 +1,29 @@
+{
+ "case": "TTC-0023",
+ "gaia_dr3": "5345417757181174144",
+ "tic": 93622019,
+ "P_days": 2.1239,
+ "depth_ppm": 10760,
+ "depth_err_ppm": 190,
+ "Mstar": 1.2,
+ "inputs_source": "searches/TTS-0041/data/deep_info/93622019.json (star mass from its 1.22 solar radii, F type)",
+ "plx_mas": 1.6767971413530434,
+ "G": 12.568584,
+ "ruwe_dr3": 0.90267724,
+ "nss_dr3": 0,
+ "grvs": 11.9599085,
+ "rv_nb_transits": 27,
+ "rv_amplitude_robust_dr3": 16.166862,
+ "dr3_epoch_photometry_public": true,
+ "wobble_13MJ_uas": 0.5917770306506159,
+ "K_13MJ_kms": 1.807417290300355,
+ "wobble_0p08_uas": 3.679536304932827,
+ "K_0p08_kms": 11.238113670129737,
+ "gaia_depth_range_ppm": [
+  9342.0,
+  12254.000000000002
+ ],
+ "snapshot_noise_ppm": 1866.0904291911386,
+ "snr_one_snapshot": 5.766065690966514,
+ "method": "wobble = a*m2/(M1+m2)*parallax; K edge-on circular; snapshot noise = DR3 phot_g_mean_flux_error/flux*sqrt(n_obs)/3 (about 9 CCD looks per snapshot; inflated by any real variability); Gaia depth range = TESS depth +-2 sigma, widened 10% each way for the G-band vs TESS-band difference"
+}

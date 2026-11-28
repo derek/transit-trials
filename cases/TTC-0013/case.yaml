@@ -81,3 +81,14 @@ literature:
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
   - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "Re-scored with 20 TRICERATOPS runs (mean FPP 0.079); verdict unchanged."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star at the dip's period (13.1743 days) or twice it with a speed swing of 7.8 km/s or more, which is the least a companion star (0.08 Suns) on that orbit would cause. A planet of up to 13 Jupiter masses would swing the speed by at most 1.3 km/s and move the star by at most 13.2 micro-arcseconds, too little for Gaia."
+    who: data
+    how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 0.89."
+    basis: "Gaia DR3 4768586087193321088 and the case's period, depth and star mass (cases/TTC-0013/data/basic.json, data/star.json); numbers in cases/TTC-0013/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
