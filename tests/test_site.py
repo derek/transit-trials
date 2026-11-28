@@ -1074,7 +1074,7 @@ def test_starter_package_refuses_an_email_address(tmp_path, monkeypatch):
 
 def test_learn_hub_links_every_topic_page(built):
     """The Learn hub is the one way into the explainer pages: every topic has a card with a reading time, a page,
-    a way back to the hub, and the main menu has exactly Cases, Searches and Learn."""
+    a way back to the hub, and the main menu has exactly Cases, Searches, Predictions and Learn."""
     hub = read('learn', 'index.html')
     for g in site_build.LEARN:
         for t in g['topics']:
@@ -1086,7 +1086,7 @@ def test_learn_hub_links_every_topic_page(built):
             assert 'href="../../learn/"' in page and t['group'] in page
     assert re.search(r'<em>\d+ min read</em>', hub)
     nav = read('index.html').split('<nav aria-label="Main">')[1].split('</nav>')[0]
-    assert re.findall(r'>([A-Za-z]+)</a>', nav) == ['Cases', 'Searches', 'Learn']
+    assert re.findall(r'>([A-Za-z]+)</a>', nav) == ['Cases', 'Searches', 'Predictions', 'Learn']
 
 
 def test_old_explainer_addresses_forward(built):
@@ -1123,3 +1123,90 @@ def test_earlier_work_is_linked(built):
         assert c.get('literature'), f'{path}: no literature block'
         for it in c['literature'].get('items', []):
             assert 'adsabs' not in it['url'] or '&' not in it['url'], f'{path}: write & as %26 in {it["url"]}'
+
+
+# ---- Predictions: dated forecasts, append-only (site/README.md, "Predictions") ----
+import datetime  # noqa: E402
+import subprocess  # noqa: E402
+
+PRED = {'id': 'P1', 'made': '2026-11-28', 'check_by': '2026-12-02', 'when': '2 Dec 2026', 'claim': 'Something happens.',
+        'who': 'data', 'how': 'Look at it.', 'basis': 'a fit', 'blind': 'full'}
+TODAY = datetime.date(2026, 11, 28)
+
+
+def _pred_errors(preds, today=TODAY):
+    errs = []
+    site_build.validate_predictions(preds, lambda ok, msg: ok or errs.append(msg), today=today)
+    return errs
+
+
+def test_predictions_page_lists_every_prediction(built):
+    html = read('predictions', 'index.html')
+    n = 0
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        for p in c.get('predictions') or []:
+            n += 1
+            assert f'id="{c["number"].lower()}-{p["id"].lower()}"' in html
+            assert f'id="{c["number"].lower()}-{p["id"].lower()}"' in read('cases', c['number'].lower(), 'index.html')
+    assert n >= 1
+    assert 'href="../predictions/"' in read('cases', 'index.html')      # in the main menu
+
+
+def test_good_prediction_passes():
+    assert _pred_errors([PRED]) == []
+
+
+@pytest.mark.parametrize('change, words', [
+    ({'made': '2026-12-01'}, 'in the future'),
+    ({'check_by': '2026-11-27'}, 'check_by must come after made'),
+    ({'blind': 'partial'}, 'blind_note'),
+    ({'blind': 'maybe'}, 'blind must be'),
+    ({'claim': ''}, 'needs claim'),
+    ({'status': 'confirmed'}, 'needs checked'),
+    ({'status': 'pending', 'outcome': 'It happened.'}, 'pending but has a result'),
+    ({'status': 'confirmed', 'checked': '2026-11-28', 'outcome': 'It happened.'}, 'outcome_source'),
+    ({'first_stated': {'date': '2026-11-29', 'source': 'x.md'}}, 'first_stated is after made'),
+    ({'id': 'one'}, 'needs id'),
+])
+def test_bad_prediction_is_rejected(change, words):
+    errs = _pred_errors([{**PRED, **change}])
+    assert any(words in e for e in errs), errs
+
+
+def test_settled_prediction_is_shown_with_its_result():
+    p = {**PRED, 'status': 'missed', 'checked': '2026-11-28', 'outcome': 'It did not.', 'outcome_source': 'x.json'}
+    assert _pred_errors([p]) == []
+    v = site_build.pred_view(p, {'number': 'TTC-0001'}, today=TODAY)
+    assert v['label'] == 'Did not come true'
+    due = site_build.pred_view(PRED, {'number': 'TTC-0001'}, today=datetime.date(2026, 12, 3))
+    assert due['shown'] == 'due'          # past its date and unchecked: due, never a pass
+
+
+@pytest.mark.parametrize('new, words', [
+    ({'TTC-0001': []}, 'was removed'),
+    ({'TTC-0001': [{**PRED, 'claim': 'Something else happens.'}]}, '"claim" changed'),
+    ({'TTC-0001': [{**PRED, 'check_by': '2027-01-01'}]}, '"check_by" changed'),
+    ({'TTC-0001': [PRED, {**PRED, 'id': 'P2', 'made': '2026-10-01'}]}, 'must be dated within'),
+    ({'TTC-0001': [PRED, {**PRED, 'id': 'P2', 'status': 'confirmed'}]}, 'already settled'),
+])
+def test_prediction_edits_are_refused(new, words):
+    probs = site_build.prediction_problems({'TTC-0001': [PRED]}, new, today=TODAY)
+    assert any(words in p for p in probs), probs
+
+
+def test_prediction_may_be_settled_once():
+    done = {**PRED, 'status': 'confirmed', 'checked': '2026-12-03', 'outcome': 'Seen.', 'outcome_source': 'x.json'}
+    assert site_build.prediction_problems({'TTC-0001': [PRED]}, {'TTC-0001': [done]}, today=TODAY) == []
+    redo = {**done, 'status': 'missed'}
+    assert site_build.prediction_problems({'TTC-0001': [done]}, {'TTC-0001': [redo]}, today=TODAY)
+
+
+def test_predictions_on_main_are_unchanged():
+    """The real check: this branch's predictions against origin/main's (CI fetches full history)."""
+    old = site_build.predictions_on('origin/main')
+    if old is None:
+        pytest.skip('origin/main is not available')
+    new = {str(yaml.safe_load(open(f, encoding='utf-8')).get('number')): yaml.safe_load(open(f, encoding='utf-8')).get('predictions') or []
+           for f in CASE_FILES}
+    assert site_build.prediction_problems(old, new) == []

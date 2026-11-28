@@ -113,3 +113,15 @@ literature:
     id: 2022ApJS..259...50S
     says: Includes ASAS J063202-6750.7 (period 5.8191 days) in its catalogue of Algol-type eclipsing binaries observed
       by TESS.
+
+predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: searches/TTS-0029/REPORT.md}
+    check_by: 2027-09-30
+    when: "mid-2027 (TESS)"
+    claim: "The eclipses keep arriving earlier: about 16 minutes ahead of the average schedule by mid-2027, and 26 minutes by 2030."
+    who: data
+    how: "Eclipse times measured in TESS's 2027 sectors, compared with the same average schedule."
+    basis: "the 16-year orbit fit to TESS and ASAS data from 2000 to 2026 (searches/TTS-0029/REPORT.md)"
+    blind: full

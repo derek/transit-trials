@@ -106,3 +106,15 @@ literature:
     id: 2023A&A...674A..13E; doi:10.1051/0004-6361/202244242; arXiv:2206.06416
     says: The Gaia DR3 overview of variable-star processing, which SIMBAD lists as this star's reference; it does
       not discuss the star individually.
+
+predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2027-04-30
+    when: "Mar-Apr 2027 (TESS Sectors 111 to 114)"
+    claim: "In TESS's current visits the dips keep coming every 2.12390 days on the same schedule (within 30 minutes), 0.9% to 1.3% deep, about 2.9 hours long and flat-bottomed, with odd and even dips equal and no dip half-way between."
+    who: data
+    how: "Our own photometry of Sectors 111 to 114 once they reach MAST, folded on the fixed schedule named in the source. Any one of these failing counts as a miss; unequal odd and even dips or a dip half-way between would point to two stars."
+    basis: "the fit to Sectors 10 to 100 (searches/TTS-0041/data/deep_info/93622019.json: period 2.1238901 days, mid-dip BTJD 1573.70273)"
+    blind: full
+    blind_note: "The forecast is fitted to TESS data from 2019 to early 2026, which we have looked at. Only Sectors 111 to 114 count for this test, and nobody here has looked at them."

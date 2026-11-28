@@ -52,3 +52,21 @@
       <p class="small hl-more"><a href="{{ cu }}">{{ c.number }} case file {{ icon('arrow') }}</a></p>
     </li>
 {% endmacro %}
+
+{% macro pred_card(p, root, show_case=True) -%}
+<li class="pred ps-{{ p.shown }}" id="{{ p.uid }}">
+  <div class="pred-top">
+    <span class="badge ps-{{ p.shown }}">{{ p.label }}</span>
+    <span class="pred-when">Check: <strong>{{ p.when }}</strong></span>
+  </div>
+  {% if show_case %}<p class="pred-case"><a href="{{ root }}cases/{{ p.case.slug }}/">{{ p.case.code_name }}</a> <span class="small">{{ p.case.number }} · {{ p.case.id }}</span></p>{% endif %}
+  <p class="pred-claim">{{ p.claim | md }}</p>
+  <dl class="pred-meta">
+    <div><dt>How it will be checked</dt><dd><span class="who who-{{ p.who }}">{{ site.follow_up[p.who].label }}</span> {{ p.how | md }}</dd></div>
+    <div><dt>Blind?</dt><dd>{% if p.blind == 'full' %}Yes: nobody has seen the data that will decide it.{% if p.get('blind_note') %} {{ p.blind_note | md }}{% endif %}{% else %}Partly. {{ p.blind_note | md }}{% endif %}</dd></div>
+    <div><dt>Written down</dt><dd>{{ p.made_text }}{% if p.get('first_stated') %}; first stated {{ p.first_stated.date }} in <a href="{{ site.repo }}/blob/main/{{ p.first_stated.source }}">{{ p.first_stated.source.split('/')[-1] }}</a>{% endif %}. Based on {{ p.basis | md }}.</dd></div>
+    {% if p.status != 'pending' %}<div class="pred-outcome"><dt>What was found ({{ p.checked }})</dt><dd>{{ p.outcome | md }}{% if p.get('outcome_source') %} <span class="small">Source: {{ p.outcome_source | md }}</span>{% endif %}</dd></div>{% endif %}
+  </dl>
+  <a class="pred-link small" href="{{ root }}predictions/#{{ p.uid }}">{{ p.case.number }}-{{ p.id }}</a>
+</li>
+{%- endmacro %}

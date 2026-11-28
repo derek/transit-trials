@@ -50,6 +50,12 @@ OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
 ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'archived', 'submitted', 'published')
 FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
+# Predictions (case.yaml `predictions`): dated forecasts anyone can check. Append-only: once a prediction is on
+# main only its result (PRED_RESULT) may be filled in, once, and nothing may be removed (prediction_problems).
+PRED_STATUS = ('pending', 'confirmed', 'missed', 'unmeasured', 'withdrawn')
+PRED_BLIND = ('full', 'partial')
+PRED_RESULT = ('status', 'checked', 'outcome', 'outcome_source')
+PRED_NEW_DAYS = 7          # a new prediction's `made` date may be at most this many days old (no back-dating)
 
 
 class SchemaError(Exception):
@@ -154,6 +160,7 @@ def validate_case(c, path, tests):
     for st in steps or []:
         need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
         need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
+    validate_predictions(c.get('predictions'), need)
     if 'why_it_matters' in c:
         need(isinstance(c['why_it_matters'], str) and c['why_it_matters'].strip(), 'why_it_matters must be one plain sentence')
     # Highlight: puts the case in the homepage Highlights (ordered like the Cases page, site/interest.py; the
@@ -186,6 +193,141 @@ def validate_case(c, path, tests):
         need(os.path.exists(p), f'figure not found: {fig["src"]}')
         need(fig.get('alt'), f'figure {fig["src"]} needs alt text')
         need(os.path.getsize(p) < 5_000_000, f'figure over 5 MB: {fig["src"]}')
+
+
+def _date(x):
+    """A YYYY-MM-DD value (YAML may give a date or a string) as a date, or None."""
+    if isinstance(x, datetime.date):
+        return x
+    try:
+        return datetime.date.fromisoformat(str(x))
+    except ValueError:
+        return None
+
+
+def validate_predictions(preds, need, today=None):
+    """Dated forecasts (site/README.md, "Predictions"). The made date is the point: it must be a real date no
+    later than today and before the check date, and a settled prediction must say what was found."""
+    if preds is None:
+        return
+    today = today or datetime.date.today()
+    need(isinstance(preds, list) and preds, 'predictions must be a non-empty list')
+    seen = set()
+    for p in preds:
+        need(isinstance(p, dict), 'every prediction must be a mapping')
+        pid = str(p.get('id', ''))
+        need(re.fullmatch(r'P\d+', pid), 'every prediction needs id: "P1", "P2", ... (never reused)')
+        need(pid not in seen, f'prediction {pid} is listed twice')
+        seen.add(pid)
+        for k in ('claim', 'how', 'basis', 'when'):
+            need(isinstance(p.get(k), str) and p[k].strip(), f'prediction {pid} needs {k}')
+        need(p.get('who') in FOLLOW_UP_WHO, f'prediction {pid}: who must be one of {FOLLOW_UP_WHO}')
+        made, by = _date(p.get('made')), _date(p.get('check_by'))
+        need(made, f'prediction {pid} needs made: the date it was written down (YYYY-MM-DD)')
+        need(by, f'prediction {pid} needs check_by: the date the data to check it should be in hand (YYYY-MM-DD)')
+        need(made <= today, f'prediction {pid}: made ({made}) is in the future')
+        need(by > made, f'prediction {pid}: check_by must come after made (a forecast is about data not yet in hand)')
+        need(p.get('blind') in PRED_BLIND, f'prediction {pid}: blind must be full (nobody has seen the data) or partial')
+        if p['blind'] == 'partial':
+            need(p.get('blind_note'), f'prediction {pid}: a partial blind needs blind_note: what was already looked at')
+        fs = p.get('first_stated')
+        if fs is not None:
+            need(isinstance(fs, dict) and _date(fs.get('date')) and fs.get('source'),
+                 f'prediction {pid}: first_stated needs date and source (the file where it was first written down)')
+            need(_date(fs['date']) <= made, f'prediction {pid}: first_stated is after made')
+        st = p.get('status', 'pending')
+        need(st in PRED_STATUS, f'prediction {pid}: status must be one of {PRED_STATUS}')
+        if st == 'pending':
+            need(not any(p.get(k) for k in PRED_RESULT[1:]), f'prediction {pid} is pending but has a result filled in')
+        else:
+            ch = _date(p.get('checked'))
+            need(ch and made <= ch <= today, f'prediction {pid} ({st}) needs checked: the date it was settled')
+            need(p.get('outcome'), f'prediction {pid} ({st}) needs outcome: one sentence on what was found')
+            need(st == 'withdrawn' or p.get('outcome_source'),
+                 f'prediction {pid} ({st}) needs outcome_source: the file or data the result comes from')
+
+
+def prediction_problems(old, new, today=None):
+    """Append-only rule for predictions. old and new map a case number to its predictions list, as on main and
+    on this branch. Returns a list of plain-language problems (empty when the change is allowed):
+    nothing on main may disappear or change, except that a pending prediction may be settled once; a new
+    prediction must be dated within PRED_NEW_DAYS of today, so nobody can back-date a forecast."""
+    today = today or datetime.date.today()
+    out = []
+    for num in sorted(set(old) | set(new)):
+        o = {str(p.get('id')): p for p in old.get(num) or []}
+        n = {str(p.get('id')): p for p in new.get(num) or []}
+        for pid, op in o.items():
+            if pid not in n:
+                out.append(f'{num} {pid} was removed (predictions are append-only: settle it as withdrawn instead)')
+                continue
+            np_ = n[pid]
+            settled = op.get('status', 'pending') != 'pending'
+            keys = set(op) | set(np_)
+            if not settled:
+                keys -= set(PRED_RESULT)
+            for k in sorted(keys):
+                if str(op.get(k)) != str(np_.get(k)):
+                    why = 'it was already settled' if settled else 'only status, checked, outcome and outcome_source may be filled in'
+                    out.append(f'{num} {pid}: "{k}" changed ({why}); add a new prediction instead')
+        for pid, np_ in n.items():
+            if pid in o:
+                continue
+            made = _date(np_.get('made'))
+            if made is None or (today - made).days > PRED_NEW_DAYS:
+                out.append(f'{num} {pid} is new but dated {np_.get("made")}: a new prediction must be dated within '
+                           f'{PRED_NEW_DAYS} days of when it is added (use first_stated for an older source)')
+            if np_.get('status', 'pending') != 'pending':
+                out.append(f'{num} {pid} is new but already settled: a forecast has to be on main before its check')
+    return out
+
+
+PRED_LABEL = {'pending': 'Waiting for data', 'due': 'Due: being checked', 'confirmed': 'Came true',
+              'missed': 'Did not come true', 'unmeasured': 'Could not be checked', 'withdrawn': 'Withdrawn'}
+
+
+def pred_view(p, c, today=None):
+    """One prediction ready for the templates. A pending prediction past its check date shows as due."""
+    today = today or datetime.date.today()
+    v = dict(p)
+    v['status'] = st = p.get('status', 'pending')
+    v['shown'] = 'due' if st == 'pending' and _date(p['check_by']) < today else st
+    v['label'] = PRED_LABEL[v['shown']]
+    v['made'], v['check_by'] = _date(p['made']), _date(p['check_by'])
+    v['made_text'] = f"{v['made'].day} {v['made']:%b %Y}"
+    v['uid'] = f"{c['number']}-{p['id']}".lower()
+    v['case'] = c
+    return v
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson range for k successes in n trials, as whole percentages (AGENTS.md: small-number fractions)."""
+    if n == 0:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return round(100 * max(0, mid - half)), round(100 * min(1, mid + half))
+
+
+def predictions_on(ref, root=None):
+    """{case number: predictions} from every cases/*/case.yaml at a git ref (None if the ref is not there)."""
+    import subprocess
+    root = root or ROOT
+    try:
+        names = subprocess.run(['git', 'ls-tree', '-r', '--name-only', ref, 'cases/'], cwd=root,
+                               capture_output=True, text=True, check=True).stdout.split()
+    except (subprocess.CalledProcessError, OSError):
+        return None
+    out = {}
+    for n in names:
+        if re.fullmatch(r'cases/[^/]+/case\.yaml', n):
+            c = yaml.safe_load(subprocess.run(['git', 'show', f'{ref}:{n}'], cwd=root, capture_output=True,
+                                              text=True, check=True).stdout) or {}
+            if c.get('predictions'):
+                out[str(c.get('number'))] = c['predictions']
+    return out
 
 
 def repo_href(site, case_dir, href):
@@ -288,6 +430,7 @@ def load_cases(site, tests):
         if c['tri'] and not c.get('scores_updated'):
             raise SchemaError(f'{path}: a case with TRICERATOPS scores needs scores_updated: the date of the newest run shown')
         c['follow_steps'] = c.get('follow_up') or []
+        c['preds'] = [pred_view(p, c) for p in c.get('predictions') or []]
         for h in c['history']:
             h['info'] = site['verdicts'][h['verdict']]
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
@@ -1287,8 +1430,16 @@ def build():
     # The homepage shows the highlights in the same order as the Cases page, so nothing is ranked twice.
     highlights = [c for c in ranked if c.get('highlight')]
     pubstates = {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}
+    preds = sorted((p for c in cases for p in c['preds']), key=lambda p: (p['check_by'], p['case']['number'], p['id']))
+    settled = [p for p in preds if p['status'] in ('confirmed', 'missed')]
+    ptally = {k: sum(1 for p in preds if p['shown'] == k) for k in PRED_LABEL}
+    ptally['settled'], ptally['range'] = len(settled), wilson(ptally['confirmed'], len(settled))
+    pgroups = [('Waiting for data', 'Soonest check first. Each one names the data that will settle it.', [p for p in preds if p['shown'] == 'pending']),
+               ('Due: being checked', 'The data should be in hand. Until someone checks, these stay open; they never count as a pass.', [p for p in preds if p['shown'] == 'due']),
+               ('Settled', 'Came true, did not, could not be checked, or withdrawn before its date, with what was found.', sorted((p for p in preds if p['status'] != 'pending'), key=lambda p: str(p.get('checked')), reverse=True))]
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
+        ('predictions/index.html', 'predictions.html', {'preds': preds, 'ptally': ptally, 'pgroups': pgroups}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates}),
         ('404.html', '404.html', {}),

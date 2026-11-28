@@ -117,3 +117,15 @@ literature:
     url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
     id: 2021A&A...649A...6G
     says: Lists the star within 100 pc, at 35.6 pc.
+
+predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2027-02-28
+    when: "When Sector 110's 2-minute light curve reaches MAST (expected by early 2027)"
+    claim: "In the 2-minute data the 3.18-day dip is centred on the target star, not on the faint star 11 arcseconds away, and falls at the times the author registered in advance."
+    who: data
+    how: "Our pixel test re-run on the Sector 110 2-minute images, and the dip times compared with the author's pre-registered list."
+    basis: "the author's [pre-registered Sector 110 test](https://zenodo.org/records/23175179) and our pixel test (searches/TTS-0010/data/vet_B_tc.json)"
+    blind: partial
+    blind_note: "We have already looked at the first half of Sector 110 in the full-frame images (both dips arrive on time; the pixels lean slightly towards the 11-arcsecond star). The second half and the 2-minute data are unseen."

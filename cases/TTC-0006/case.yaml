@@ -106,3 +106,37 @@ literature:
     id: 2021MNRAS.506..150B
     says: Public GALAH DR3 release whose spectrum of this star (9 Jan 2017) gives Teff 5924 K and radial velocity
       29.5 km/s.
+
+predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
+    check_by: 2026-12-02
+    when: "2 Dec 2026 (Gaia DR4)"
+    claim: "Gaia DR4 shows the bright star tracing a loop on the sky that repeats every 5.8 years, about 4.3 AU across and tilted 108 degrees to the sky."
+    who: data
+    how: "Gaia DR4's orbit solution or its dated positions for this star. A loop of a clearly different size, period or tilt, or a star with no loop at all, means the three-star model is wrong."
+    basis: "the three-star orbit model fitted to TESS eclipse timings (cases/TTC-0006/orbit-model/data/headline.json)"
+    blind: full
+    blind_note: "The model never saw Gaia's dated positions; DR3 published only a summary of the star's curved path."
+  - id: P2
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
+    check_by: 2027-12-31
+    when: "Gaia DR4, or any set of spectra spread over a year"
+    claim: "The bright star's speed towards and away from us swings by ±11.5 km/s over the 5.8-year orbit."
+    who: professional
+    how: "Repeated velocity measurements: Gaia DR4's dated velocities if it publishes them for this star, or a few spectra from a research telescope."
+    basis: "the three-star orbit model (cases/TTC-0006/orbit-model/data/headline.json)"
+    blind: partial
+    blind_note: "Gaia DR3's velocity scatter (a 16 km/s spread, against 15 predicted for its dates) was already compared with the model. Dated velocities from DR4 or new spectra are unseen."
+  - id: P3
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
+    check_by: 2030-12-31
+    when: "2030 (TESS or a ground telescope)"
+    claim: "The deep eclipse keeps getting deeper and reaches about 5.7% of the star's light by 2030 (it was 4.5% in 2025-26)."
+    who: amateur
+    how: "Any eclipse timed and measured in 2030, from TESS or a ground telescope. A depth that stops growing or shrinks means the model is wrong."
+    basis: "the model's depth forecast (cases/TTC-0006/orbit-model/data/depth_forecast.csv)"
+    blind: full

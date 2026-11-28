@@ -108,3 +108,14 @@ literature:
     url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
     id: 2021A&A...649A...6G
     says: Lists the star within 100 pc, at 66.8 pc.
+
+predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2027-04-30
+    when: "19 Feb 2027 (TESS Sector 114)"
+    claim: "A dip about 0.2% deep arrives on 19 February 2027, at the time on the 36.34-day schedule."
+    who: data
+    how: "TESS Sector 114 photometry once it reaches MAST, compared with the time the author registered in advance."
+    basis: "our period and depth (searches/TTS-0010/data/vet_A_tc.json) and the author's pre-registered times"
+    blind: full

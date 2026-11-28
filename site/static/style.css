@@ -68,12 +68,12 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .themebtn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 1.1rem; flex: none; }
 .themebtn:hover { color: var(--text); }
 @media (max-width: 520px) {
-  /* Three links fit beside the name on most phones; on the narrowest they drop to a second row. */
+  /* On phones the four links sit on a second row under the name (Predictions made a fourth, 28 Nov 2026). */
   .bar { gap: 4px; }
   .brand span { font-size: 1rem; }
   .top nav a { padding: 6px 7px; font-size: .92rem; }
 }
-@media (max-width: 370px) {
+@media (max-width: 480px) {
   .bar { flex-wrap: wrap; padding-top: 6px; }
   .top nav { order: 3; width: 100%; padding: 0 0 6px; }
   .top nav ul { margin-left: -7px; }
@@ -575,3 +575,34 @@ details.fold { margin-top: 8px; }
 /* Cases page: how "Most interesting" is worked out */
 .order-rules li { margin-bottom: .5em; }
 .order-table td { vertical-align: top; }
+
+/* Predictions (predictions/ and each case page) */
+.preds { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 14px; }
+.pred { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 12px; padding: 16px 18px; position: relative; }
+.pred.ps-pending { border-left-color: var(--accent); } .pred.ps-due { border-left-color: var(--warn); }
+.pred.ps-confirmed { border-left-color: var(--good); } .pred.ps-missed { border-left-color: var(--bad); }
+.pred-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pred-when { font-size: .92rem; color: var(--muted); }
+.pred-when strong { color: var(--text); }
+.pred-case { margin: 10px 0 0; font-weight: 600; }
+.pred-case a { text-decoration: none; }
+.pred-claim { font: 1.08rem/1.5 var(--serif); margin: 8px 0 10px; }
+.pred-meta { margin: 0; display: grid; gap: 6px; font-size: .92rem; }
+.pred-meta > div { display: grid; grid-template-columns: 11rem 1fr; gap: 10px; }
+.pred-meta dt { color: var(--muted); }
+.pred-meta dd { margin: 0; }
+.pred-outcome { border-top: 1px solid var(--line); padding-top: 6px; }
+.pred-link { position: absolute; top: 16px; right: 18px; color: var(--faint); text-decoration: none; font-family: var(--mono); }
+.badge.ps-pending { background: var(--info-bg); color: var(--accent); }
+.badge.ps-due, .badge.ps-unmeasured { background: var(--warn-bg); color: var(--warn); }
+.badge.ps-confirmed { background: var(--good-bg); color: var(--good); }
+.badge.ps-missed { background: var(--bad-bg); color: var(--bad); }
+.badge.ps-withdrawn { background: transparent; color: var(--muted); border-color: var(--line); }
+.pred-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.pred-rules { margin-top: 18px; }
+.pred-rules summary { cursor: pointer; font-weight: 600; }
+.case-preds { margin-top: 1.4rem; }
+@media (max-width: 640px) {
+  .pred-meta > div { grid-template-columns: 1fr; gap: 0; }
+  .pred-link { position: static; display: inline-block; margin-top: 8px; }
+}
