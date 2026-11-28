@@ -53,13 +53,11 @@
     </li>
 {% endmacro %}
 
-{% macro pred_item(p) -%}
-<li id="{{ p.uid }}">
-  <span class="when">{{ p.when }}</span>{% if p.shown != 'pending' %} <span class="badge ps-{{ p.shown }}">{{ p.label }}</span>{% endif %}
-  <p class="claim">{{ p.claim | md }}</p>
-  <p class="pmeta"><b>How:</b> {{ p.how | md }}</p>
-  <p class="pmeta"><b>{{ 'Blind' if p.blind == 'full' else 'Partly blind' }}:</b> {% if p.get('blind_note') %}{{ p.blind_note | md }}{% else %}nobody has seen the data that will decide it.{% endif %}</p>
-  <p class="pmeta"><b>Written down</b> {{ p.made_text }}{% if p.get('first_stated') %} (first in <a href="{{ site.repo }}/blob/main/{{ p.first_stated.source }}">{{ p.first_stated.source.split('/')[-1] }}</a>, {{ p.first_stated.date }}){% endif %}. Numbers from {{ p.basis | md }}.</p>
-  {% if p.status != 'pending' %}<p class="pmeta"><b>Result ({{ p.checked }}):</b> {{ p.outcome | md }}{% if p.get('outcome_source') %} Source: {{ p.outcome_source | md }}{% endif %}</p>{% endif %}
-</li>
+{% macro pred_row(p) -%}
+<tr id="{{ p.uid }}">
+  <td data-h="When" class="p-when">{{ p.when }}{% if p.shown != 'pending' %}<br><span class="badge ps-{{ p.shown }}">{{ p.label }}</span>{% endif %}</td>
+  <td data-h="Expectation" class="p-claim">{{ p.claim | md }}{% if p.status != 'pending' %}<span class="p-result"><b>Result ({{ p.checked }}):</b> {{ p.outcome | md }}{% if p.get('outcome_source') %} Source: {{ p.outcome_source | md }}{% endif %}</span>{% endif %}</td>
+  <td data-h="How">{{ p.how | md }} <span class="p-basis">Numbers from {{ p.basis | md }}.</span></td>
+  <td data-h="Blind">{{ 'Yes' if p.blind == 'full' else 'Partly' }}{% if p.get('blind_note') %}. {{ p.blind_note | md }}{% endif %}</td>
+</tr>
 {%- endmacro %}
