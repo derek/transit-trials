@@ -803,3 +803,16 @@
     - {label: "TESScut sample covered by 36+ sectors", n: 80, note: "of 80 sampled (95% range 95-100%)"}
   completeness: "Not a search. MIT Quick-Look light-curve coverage could not be measured (MAST's star catalogue did not answer). Source: searches/TTS-0058/numbers.json"
   source: searches/TTS-0058/README.md
+- id: gaia-dr4-search1-tier1-cvz-tic-qlp-2026-11-28
+  number: TTS-0059
+  name: TIC ids and Quick-Look coverage for the Gaia DR4 dip-search star list
+  date: 2026-11-28
+  kind: planets
+  sample: "The 57,165 Sun-like and orange dwarfs of TTS-0058 (Gaia DR3 G 13.5-16.5, closer than about 1 kiloparsec, both TESS continuous-viewing zones)"
+  result: "Preparation, not a search. 56,325 of the 57,165 stars now have a TESS Input Catalog id. The MIT Quick-Look pipeline has light curves for most of the brightest stars (G 13.5-14.0: 75-84% in a typical sector) but under 1% of stars fainter than G 14.5, so ready-made TESS light curves cover only about the brightest 14% of the list. Three TIC ids in TTS-0058 were a neighbouring star's and are corrected here"
+  funnel:
+    - {label: Stars listed, n: 57165, note: "the TTS-0058 list; no star searched"}
+    - {label: TIC id found, n: 56325, note: "808 south stars unmeasured (MAST cones did not answer in time)"}
+    - {label: In a Quick-Look list in at least one sampled sector, n: 8868, note: "14 of the sectors that see the CVZs sampled"}
+  completeness: "Not a search. Quick-Look coverage measured on 14 sampled sectors, so per-star sector counts are lower limits. Source: searches/TTS-0059/numbers.json"
+  source: searches/TTS-0059/README.md
