@@ -3,7 +3,7 @@ id: TIC 402710280
 name: TIC 402710280.01
 aka: TYC 9041-03677-1
 kind: planet-candidate
-verdict: survives
+verdict: strong
 order: 13
 found: {date: 2026-11-26, run: external-zenodo}
 origin: external
@@ -13,7 +13,7 @@ sources:
     fetched: 2026-11-26
     claim: "A 3.75 Earth-radius sub-Neptune candidate on a 36.34-day orbit around a K dwarf 67 parsecs away, found in TESS full-frame images, with a false-positive probability of 0.003."
 publication: {state: none}
-headline: Someone else's 36-day sub-Neptune candidate. We tried to knock it down and it passed every test.
+headline: Someone else's 36-day sub-Neptune candidate. It passed every test we could run, and its false-positive score is now under the 1.5% line. Our first Strong candidate.
 summary: |
   An independent researcher reported this candidate on Zenodo in October 2026: a dip of about 0.2% that lasts
   5.3 hours and repeats every 36.34 days, seen four times between 2021 and 2026. We re-ran it through our own process
@@ -21,18 +21,23 @@ summary: |
 
   Everything held up. We got the same four dips at the same depth, the same size (about 3.7-3.8 Earth radii) and
   the same odd half-hour timing wobble. NASA's own light curves for 2026, published after the paper, show the dips
-  too. The dip's shape fits the star we measured from Gaia, and the pixels put it on the target. It remains a
-  candidate: a faint star 3 arcseconds away can't be separated by TESS, and no sharp image exists yet.
-status_line: Someone else's candidate that survived our tests. Not confirmed. We have submitted nothing.
+  too. The dip's shape fits the star we measured from Gaia, and the pixels put it on the target.
+
+  On 28 Nov 2026 we re-ran the false-positive score (TRICERATOPS) 20 times with our corrected setup. It averages
+  0.19% (range 0.002% to 0.47%), well under the 1.5% line, and the chance that the dip comes from a nearby star
+  is essentially zero. That makes it a Strong candidate. It is still not confirmed or validated: the score assumes
+  the dip is real and a typical target, a faint star 3 arcseconds away can't be separated by TESS, and no sharp
+  image exists yet.
+status_line: Someone else's candidate, now a Strong candidate on our tests. Not confirmed or validated. We have submitted nothing.
 facts:
   - {label: Period, value: "36.340 days (author: 36.33986 ± 0.00051)", source: searches/TTS-0010/data/vet_A_tc.json}
   - {label: Dip depth, value: "1938 ± 69 ppm in our photometry before dilution correction (author: 2092 ± 47)", source: searches/TTS-0010/data/vet_A_tc.json}
   - {label: Size, value: "3.7 Earth radii (3.5-4.0); about 3.8 after the catalogue's 6% contamination (author: 3.75 ± 0.22)", source: searches/TTS-0010/data/fit_A_tc.json}
   - {label: Star density, value: "1.45 from the dip vs 1.43 measured (solar units)", source: searches/TTS-0010/data/fit_A_tc.json}
   - {label: Timing residuals, value: "+4, −20, +4, +37 minutes (author: +4, −23, +7, +36)", source: searches/TTS-0010/data/evfit_A_tc.json}
-  - {label: TRICERATOPS FPP, value: "0.0044, 0.0093, 0.0048 in three runs (author: 0.003 ± 0.004)", source: searches/TTS-0010/numbers.md}
+  - {label: TRICERATOPS FPP, value: "mean 0.0019 over 20 runs (range 0.00002 to 0.0047); NFPP about 0 (author: 0.003 ± 0.004)", source: data/triceratops_20runs_2026-11-28.json}
   - {label: Star, value: "K dwarf, 0.84 solar radii, 67 parsecs, TESS magnitude 9.2", source: searches/TTS-0010/data/star.json}
-triceratops: {runs: ["searches/TTS-0010/data/tri/tri_A_s*.json"]}
+triceratops: {runs: ["data/triceratops_20runs_2026-11-28.json"], adjusted: false, superseded: ["searches/TTS-0010/data/tri/tri_A_s*.json"], note: "Twenty runs on 28 Nov 2026 (UTC) with the corrected setup (deep_tests_v5): the final fit's depth, one exposure length (200 s) with its own noise level, the background-star scenarios included, and each dip folded on its own measured time because of the timing wobble. Assumes the dip is real and a typical target.", superseded_note: "Three single runs from a separate script on 26 Nov 2026 (0.0044, 0.0093, 0.0048), before the 20-run method."}
 tests:
   - {test: known, outcome: info, result: "Not a TOI or community TOI and no SPOC detection (lists fetched 26 Nov 2026). The claim is the author's, posted on Zenodo on 15 Oct 2026 and since also on arXiv (2026arXiv261026056V, found in ADS on 26 Nov 2026)."}
   - {test: independent, outcome: pass, result: "Our own aperture photometry from the raw images finds all four dips at the author's times and depths."}
@@ -46,7 +51,7 @@ tests:
   - {test: faint_neighbour, outcome: caveat, result: "A G = 16.2 background star 2 to 3.6 arcseconds away is too close for TESS to separate. Simple arithmetic now narrows it: it is 350 times fainter than the target, so it would have to lose 74% of its light at every dip. Two ordinary stars eclipsing each other cannot exceed 50%, so only an unusual pair could do it. (source: searches/TTS-0023/data/catalogue_check.log)"}
   - {test: aperture, outcome: pass, result: "The share of the missing light inside one pixel (0.47) matches a fake dip planted on the target (0.45 ± 0.01), not one planted a pixel away (0.30 ± 0.02) or two (0.08 ± 0.07). This rules out the stars 26 to 60 arcseconds away; it cannot speak to the one 2 to 3 arcseconds away. (source: searches/TTS-0023/data/apcal_402710280.json)"}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on our photometry or on QLP; injected odd/even, secondary, V-shaped and oversized fakes are all flagged."}
-  - {test: fpp, outcome: pass, result: "TRICERATOPS FPP 0.004-0.009 over three runs, below the 0.015 validation line. Without a sharp image this is not validation."}
+  - {test: fpp, outcome: pass, result: "TRICERATOPS FPP 0.0019 as the mean of 20 runs (range 0.00002 to 0.0047), NFPP about 0 (1e-23), both below the lines (0.015 and 0.001). Assumes the dip is real and a typical target. Re-run on 28 Nov 2026 (UTC); three earlier runs (0.0044, 0.0093, 0.0048) are replaced. Without a sharp image and peer review this is not validation."}
   - {test: null_run, outcome: pass, result: "Its search score at 36.34 days (53.3) beats the best score that the upside-down light curve reaches at any period from 1 to 60 days (45.0)."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.00 (58th percentile of similar stars). Gaia radial velocities rule out any companion above about 14 Jupiter masses on this orbit."}
   - {test: old_photos, outcome: unmeasured, result: "The star has moved only 2-3 arcseconds since 1979, so old plates can't show what is behind it now."}
@@ -71,7 +76,7 @@ links:
   - {label: Numbers and sources, href: searches/TTS-0010/numbers.md}
   - {label: Short summary, href: REPORT.md}
 
-why_it_matters: "Someone else's 36-day sub-Neptune candidate. We tried to knock it down and it passed every test, with a false-positive probability under 1% in three runs."
+why_it_matters: "Someone else's 36-day sub-Neptune candidate. We tried to knock it down and it passed every test, with a false-positive probability of about 0.2% over 20 runs: our first Strong candidate."
 follow_up:
   - {who: professional, what: "Sharp imaging to rule out a star within about 1 arcsecond."}
   - {who: data, when: "19 Feb 2027", what: "Watch for the dip predicted in TESS Sector 114."}
@@ -80,4 +85,5 @@ number: TTC-0022
 code_name: Outpost
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: survives, why: "First tested here: passed every vetting test we could run."}
-scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
+  - {date: 2026-11-28, verdict: strong, why: "20-run TRICERATOPS score with the corrected setup: FPP 0.0019 (range 0.00002 to 0.0047), under the 1.5% line; NFPP about 0."}
+scores_updated: 2026-11-28   # date of the newest TRICERATOPS run shown (git date of its file)
