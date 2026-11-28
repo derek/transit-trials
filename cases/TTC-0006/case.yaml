@@ -1,0 +1,78 @@
+schema: 1
+id: TIC 300560295
+name: TIC 300560295
+aka: TYC 9179-1083-1
+kind: triple-star
+verdict: survives
+order: 6
+found: {date: 2026-11-24, run: etv-search}
+publication: {state: drafted, note: "A paper draft exists but is kept outside the public repository. It has not been sent to a journal, preprint server or catalogue, and there is no plan to send it."}
+headline: Two small stars eclipse each other every 10 days while circling a Sun-like star every 5.8 years, and the eclipses deepen each year.
+summary: |
+  Three stars, about 800 light-years away. Two small, cool stars circle each other every 10.29 days on a
+  strongly oval orbit and eclipse each other. Together they circle a Sun-like star every 5.82 years. That
+  Sun-like star gives 82% of the light, so it is the one seen in catalogues.
+
+  The two orbits are tilted about 51 degrees to each other. The bright star's pull is slowly turning the
+  pair's orbit towards us, so the eclipses have nearly doubled in depth since 2018, and a second, fainter
+  eclipse appeared. A single gravity model of all three stars reproduces every one of the 169 eclipses
+  TESS has recorded. Run backwards, the same model matches what Gaia saw in 2014 to 2017.
+
+  Two earlier statements on this page were wrong and are corrected: the pair's period is 10.29 days, not
+  20.59, and the bright star is the third body, not one of the eclipsing pair.
+status_line: Triple-star candidate, strong, with a full orbit model. The third star is not reported anywhere.
+facts:
+  - {label: Eclipsing pair, value: "10.294 days, oval orbit (eccentricity 0.53)", note: "the 2022 catalogue lists twice this period", source: orbit-model/data/headline.json}
+  - {label: Pair's masses, value: "0.75 ± 0.03 and 0.55 ± 0.03 Suns", note: "assumes ordinary dwarf stars; no spectra of the pair yet", source: orbit-model/data/headline.json}
+  - {label: Third star, value: "1.11 ± 0.03 Suns, 82% of the light", note: "a measured mass, not a minimum: the orbit's tilt is known", source: orbit-model/data/headline.json}
+  - {label: Outer orbit, value: "5.82 ± 0.02 years (2,127 days), 4.35 AU, nearly round", source: orbit-model/data/headline.json}
+  - {label: Tilt between the two orbits, value: "50.6 ± 0.5 degrees", source: orbit-model/data/headline.json}
+  - {label: Timing swing, value: "36 minutes peak to peak for the deep eclipse; the gap to the shallow eclipse changes by a further 36", source: orbit-model/data/headline.json}
+  - {label: Eclipse depths, value: "deep 2.4% to 4.5%, shallow 0.17% to 1.2% of total light, 2018 to 2026", source: orbit-model/data/headline.json}
+  - {label: Distance, value: "245 parsecs (about 800 light-years)", note: "from Gaia's solution that allows for the curved path", source: searches/TTS-0002/stellar-retest-2026-11-26/data/gaia_nss_acceleration_astro.csv}
+tests:
+  - {test: retime, outcome: pass, result: "Every eclipse fitted on its own with a new method: 82 deep eclipses timed to 0.4 minutes each and 87 shallow ones to about 2 minutes, in 42 sectors."}
+  - {test: noise_ceiling, outcome: pass, result: "The largest wobble this star's own noise and starspots can fake is 1.7 minutes; the real one is 20 times larger. (26 Nov re-test, done at the old 20.59-day period; the eclipses used are the same ones.)"}
+  - {test: wobble_recovery, outcome: pass, result: "Hidden fake wobbles at full, half and quarter size were all found: size within 2%, period within 5%."}
+  - {test: pri_sec, outcome: pass, result: "Corrected. The earlier version compared an eclipse with itself (the period was doubled). The real second eclipse, at phase 0.81, drifts differently from the first by up to 36 minutes. A turning orbit alone would drift one way; this goes back and forth with the 5.8-year orbit, as a third star's pull does."}
+  - {test: physics, outcome: pass, result: "A gravity model of three stars fits all 12,136 brightness points in 169 eclipses (fit score 13,036). Without a third star the score is 204,099. With the bright star placed in the eclipsing pair it is 21,140."}
+  - {test: physics, outcome: pass, result: "Predict the future: fitted to 2018-2023 only, the model forecast the 2025-26 eclipses to 1.5 minutes (deep) and 1.7 minutes (shallow), and their depths to within 2%."}
+  - {test: luminosity, outcome: pass, result: "The third star weighs 1.11 Suns by its gravity. A normal star giving 82% of the light would weigh 1.09 Suns. The fit did not tie these together. GALAH's spectrum says a 5,924 K dwarf."}
+  - {test: independent, outcome: pass, result: "Run backwards to 2014-2017, the model predicts what Gaia measured and the fit never saw: path curvature 7.2 against 7.4 milli-arcseconds per year squared, change in sky motion 3.7 against 3.5 per year, and a 16 km/s velocity swing against 15. Gaia also reports RUWE 8.4."}
+  - {test: independent, outcome: caveat, result: "Two smaller Gaia and GALAH numbers agree less well: how fast the curvature changes (5.3 predicted, 6.0 ± 0.3 measured) and one GALAH velocity (1.5 km/s above Gaia's average predicted, 3.8 ± 1.2 measured). Worth re-checking with Gaia DR4."}
+  - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.2 arcseconds) in 4 sectors. The growing depth also shows in our own pixel images."}
+  - {test: known, outcome: pass, result: "No third-star claim anywhere (SIMBAD's 7 papers and an ADS full-text search, 26 Nov 2026). The eclipses are in the 2022 TESS eclipsing-binary catalogue at 20.59 days and on ExoFOP's community list as a planet candidate at 10.29 days. Two papers also list the 10.29-day dips: Chakraborty et al. 2020 as an eclipsing binary, and Melton et al. 2024 (DTARPS-S candidate 334) as a planet candidate of about 24 Earth radii. None mentions the second eclipse, the deepening or a third star; the model shows the dips are eclipses by a small star. (source: searches/TTS-0023/data/catalogue_check.log)"}
+  - {test: independent, outcome: info, result: "ExoFOP records a sharp (speckle) image from the SOAR telescope on 17 March 2019 with no companion listed, down to 6.8 magnitudes fainter at 1 arcsecond. The pair sits about 0.02 arcseconds from the bright star, too close for that image, so this does not test it. (source: searches/TTS-0023/data/exofop_300560295.json)"}
+  - {test: independent, outcome: unmeasured, result: "Older photometry could show whether the eclipses were absent before about 2005, as the model says. SuperWASP has 6 points, the ASAS-SN server returned an empty file, and ZTF does not cover this sky."}
+caveats:
+  - "The masses assume the two cool stars are ordinary dwarfs. The data fix their sizes to about 3%, so the assumption matters little, but spectra would remove it."
+  - "One other orientation of the outer orbit fits, clearly worse (fit score 16,183 against 13,036)."
+next_steps:
+  - "Gaia DR4 (2 December 2026) should show the 5.8-year orbit directly: about 4.3 AU across, tilted 108 degrees to the sky."
+  - "A few spectra over a year would weigh the bright star's swing (±11.5 km/s predicted)."
+  - "TESS should see the deep eclipse reach about 5.7% by 2030."
+  - "A short paper looks justified."
+lesson: "Check odd against even eclipses on every eclipsing binary before timing it. A doubled catalogue period made one of our tests compare an eclipse with itself."
+figures:
+  - {src: orbit-model/figures/TIC300560295_timing_model.png, caption: "How late each eclipse arrived, with the three-star model. The two kinds of eclipse drift differently.", alt: "Two panels of eclipse timing against year, 2018 to 2026, with a model curve passing through the points in each."}
+  - {src: orbit-model/figures/TIC300560295_eclipse_shapes.png, caption: "Both eclipses in four seasons. Dots are TESS, lines are the model.", alt: "Eight small panels: the deep eclipse grows from 2.4% to 4.5% and the shallow one from 0.2% to 1.0%."}
+  - {src: orbit-model/figures/TIC300560295_depth_forecast.png, caption: "The model's history and forecast of eclipse depth. The deep eclipse began about 2005 and should peak near 9% around 2045.", alt: "Two curves of eclipse depth against year from 1990 to 2060, both rising through the TESS years."}
+  - {src: figures/TIC300560295_etv_retest.png, caption: "Earlier timing figure with the noise band (old 20.59-day period).", alt: "Eclipse timing variations with the noise ceiling shaded."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: "Orbit model: scripts and data", href: orbit-model/README.md}
+  - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
+  - {label: Re-test report, href: ../../searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md}
+  - {label: Search code, href: ../../searches/TTS-0002/}
+
+highlight:
+  rank: 15
+  why: "Three stars in one system. Two small stars eclipse each other every 10 days while circling a Sun-like star every 5.8 years, on an orbit tilted 51 degrees. That tilt is switching the eclipses on: they have nearly doubled in depth since 2018. One gravity model reproduces all 169 eclipses TESS has recorded. The third star is not reported anywhere."
+  follow_up:
+    - {who: data, when: "2 Dec 2026", what: "Gaia DR4 should show the 5.8-year orbit directly: about 4.3 AU across, tilted 108 degrees to the sky."}
+    - {who: professional, what: "A few spectra spread over a year would measure the bright star's swing (±11.5 km/s predicted) and remove the model's one assumption about the two small stars."}
+    - {who: amateur, what: "The deep eclipse is now about 4.6% and lasts roughly 3 hours, on an 11th-magnitude star at declination -68 degrees. Any timed eclipse tests the forecast that it reaches about 5.7% by 2030."}
+number: TTC-0006
+code_name: Carousel
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}

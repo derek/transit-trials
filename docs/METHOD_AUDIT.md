@@ -102,7 +102,7 @@ Derek asked for all of these to be fixed. This table is kept current as the fixe
 **The trap.** A probability that changes by a factor of four between runs is not a measurement yet. Quoting one run, or the most favourable one, overstates what is known.
 
 **Evidence.**
-- TRICERATOPS results for TIC 38699429.01 on record: 0.17 and 0.19 raw (`cases/TIC38699429/paper/numbers.md`), 0.11 and 0.34 from the toolkit (`searches/toolkit-validation-2026-11-26/REPORT.md`; verdicts row `fpp.triceratops` 0.344, NFPP 0.26), and 0.075 after hand-removing the nearby-star scenarios.
+- TRICERATOPS results for TIC 38699429.01 on record: 0.17 and 0.19 raw (`cases/TTC-0007/paper/numbers.md`), 0.11 and 0.34 from the toolkit (`searches/TTS-0013/REPORT.md`; verdicts row `fpp.triceratops` 0.344, NFPP 0.26), and 0.075 after hand-removing the nearby-star scenarios.
 - The README and `case.yaml` lead with "about 7%". The 34% run with NFPP 0.26 is not mentioned on the case page.
 - `tools/transit/vetters.py` makes one `calc_probs` call per candidate. TRICERATOPS draws random samples, so repeated calls differ; published uses average many runs (typically 20 or more) and quote the spread.
 - The 7.5% figure removes scenarios by hand and renormalises. That is legitimate only if the pixel test's own error rate is folded in, and the pixel test for this star was rewritten after first giving the wrong host (finding 2).
@@ -259,8 +259,8 @@ The vetting-test study did this properly: rules written first, cutoffs on one ha
 | 466,330 rows; 43,557 real stars; 112,967 rows without a model id | shared verdicts table, `vd.table()`, read 27 Nov 2026 |
 | 1,703 null stars, 1,173 vetted upside-down signals, 0 passing all gates; 1,218 real stars | same table, rows with `threshold_version` containing `periodic_gates_v4` or `v5`, superseded rows dropped, `data_kind` inverted / real |
 | 312 single-event verdicts, 252 in the K-dwarf run, 44 with share under 0.5; 68 flatness rejections | same table, real `verdict` rows, share parsed from `reason` |
-| TRICERATOPS 0.17, 0.19, 0.075 | `cases/TIC38699429/paper/numbers.md` line 31 |
-| TRICERATOPS 0.344 (NFPP 0.26), 0.11 | verdicts row `fpp.triceratops`, sample `toolkit-validation-2026-11-26`; `searches/toolkit-validation-2026-11-26/REPORT.md` |
+| TRICERATOPS 0.17, 0.19, 0.075 | `cases/TTC-0007/paper/numbers.md` line 31 |
+| TRICERATOPS 0.344 (NFPP 0.26), 0.11 | verdicts row `fpp.triceratops`, sample `toolkit-validation-2026-11-26`; `searches/TTS-0013/REPORT.md` |
 | SDE 127.3, 130.3 | verdicts rows `search.sde` for TIC 38699429 |
 | SES 39.7 vs 30.93 | verdicts `verdict` row for TIC 193980106; `calibration/single_transit_gates_v2.yaml` |
 | Scorecard counts | `tests/scorecard_baseline.json` |

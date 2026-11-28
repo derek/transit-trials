@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Give every new case its case number, code name and first verdict-history entry.
 
-    python3 site/tools/new_case_ids.py            # fill in what is missing, in every case.yaml
-    python3 site/tools/new_case_ids.py --check    # only report; exit 1 if anything is missing
+    python3 site/tools/new_case_ids.py --next-case     # print the next free case number (TTC-0025)
+    python3 site/tools/new_case_ids.py --next-search   # print the next free search number (TTS-0055)
+    python3 site/tools/new_case_ids.py                 # fill in what is missing, in every case.yaml
+    python3 site/tools/new_case_ids.py --check         # only report; exit 1 if anything is missing
 
-Case numbers run TT-0001, TT-0002, ... in the order cases were added, and are never reused or changed.
+Case numbers run TTC-0001, TTC-0002, ... (Transit Trials Case) and search numbers TTS-0001, ...
+(Transit Trials Search), in the order they were added; they are never reused or changed. The folder is
+named after the number: a new case goes in cases/<next case number>/, a new search in
+searches/<next search number>/ with the same `number:` on its run in site/content/runs.yaml.
+A case.yaml without a number gets the name of its folder when that is a free TTC number, else the next one
+(and the folder then has to be renamed to match; the site build checks).
 A case without a code name gets the first unused word from the list for its kind below: a plain,
 descriptive word, never one that sounds like a confirmed planet. It is a starting point: replace it with
 a better one-word description of the find (a sub-Neptune round a red dwarf: Ember) before the PR, if you can.
@@ -16,6 +23,9 @@ import re
 import sys
 
 import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools'))
+import case_ids  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -37,16 +47,21 @@ def load(path):
 def main(check=False):
     files = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
     cases = {f: load(f) for f in files}
-    nums = [int(c['number'][3:]) for c in cases.values() if re.fullmatch(r'TT-\d{4}', str(c.get('number', '')))]
+    nums = [int(c['number'][4:]) for c in cases.values() if re.fullmatch(r'TTC-\d{4}', str(c.get('number', '')))]
     used = {str(c.get('code_name', '')).lower() for c in cases.values()}
-    nxt = max(nums, default=0) + 1
+    nxt = int(case_ids.next_case(ROOT)[4:])
     todo = [f for f, c in cases.items() if not c.get('number') or not c.get('code_name') or not c.get('history')]
     todo.sort(key=lambda f: (str(cases[f].get('found', {}).get('date', '')), f))
     for f in todo:
         c, add = cases[f], []
         if not c.get('number'):
-            add.append(f'number: TT-{nxt:04d}')
-            nxt += 1
+            here = os.path.basename(os.path.dirname(f))
+            if re.fullmatch(r'TTC-\d{4}', here) and int(here[4:]) not in nums:
+                add.append(f'number: {here}')
+            else:
+                add.append(f'number: TTC-{nxt:04d}')
+                print(f'{os.path.relpath(os.path.dirname(f), ROOT)}: rename the folder to cases/TTC-{nxt:04d}/ (git mv)')
+                nxt += 1
         if not c.get('code_name'):
             word = next((w for w in WORDS.get(c.get('kind'), []) if w.lower() not in used), None)
             if word is None:
@@ -70,4 +85,9 @@ def main(check=False):
 
 
 if __name__ == '__main__':
-    sys.exit(main(check='--check' in sys.argv))
+    if '--next-case' in sys.argv:
+        print(case_ids.next_case(ROOT))
+    elif '--next-search' in sys.argv:
+        print(case_ids.next_search(ROOT))
+    else:
+        sys.exit(main(check='--check' in sys.argv))

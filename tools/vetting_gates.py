@@ -1,4 +1,4 @@
-"""Gaia vetting gates validated on settled TOIs (searches/vetting-tests-2026-11-26/).
+"""Gaia vetting gates validated on settled TOIs (searches/TTS-0011/).
 
 In plain words:
 - gaia_eb_neighbour: Gaia, which separates stars TESS blurs together, lists 2.2 million eclipsing

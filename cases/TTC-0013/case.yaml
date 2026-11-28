@@ -1,0 +1,76 @@
+schema: 1
+id: TIC 235057120
+name: TOI-7552.01
+aka: TIC 235057120.01
+kind: planet-candidate
+verdict: survives
+order: 15
+found: {date: 2026-11-26, run: toi-revet}
+origin: toi
+sources:
+  - label: "ExoFOP-TESS: TIC 235057120 (TOI-7552.01)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=235057120
+    fetched: 2026-11-26
+    claim: "A planet candidate from MIT's QLP faint-star search, alerted October 2025: a 0.06% dip every 13.17 days, about 1.6 Earth radii. Still undecided, with no follow-up observations listed."
+headline: A NASA candidate about 1.6 times Earth's size around a nearby orange dwarf star. It survives every vetting test we have.
+summary: |
+  NASA flagged a 0.06% dip every 13.17 days on an orange (K-type) dwarf star only 116 parsecs away. Nobody had followed it up.
+
+  It passes every test we ran. The dip comes from the target's direction, keeps time and depth in data the
+  discovery search never used, and has exactly the shape expected for this star. Gaia's speed measurements rule out a
+  star orbiting the target. On the target, the body is about 1.6 to 1.8 times Earth's size. A small companion star
+  hosting the dip would make the shape wrong, and a larger one would still leave a planet-sized body.
+
+  TRICERATOPS gives a 7-9% chance it is something else, mostly because it can't rule out an unseen companion
+  star. Validation needs under 1.5%. A sharp telescope image and one ground-based light curve could get it there.
+status_line: Candidate. Survives every vetting test. Not confirmed, not submitted anywhere.
+facts:
+  - {label: Period, value: "13.1743 days", source: data/target.json}
+  - {label: Dip depth, value: "585 ± 54 ppm (0.06%, TESS-SPOC)", source: data/basic.json}
+  - {label: Star, value: "K-type dwarf, 0.70 solar radii, 0.81 solar masses, 116 parsecs, Gaia G 11.7", source: data/star.json}
+  - {label: Size if on the target, value: "1.64 Earth radii (1.57-1.75); 1.82 from the QLP light curve", source: data/fit_tess-spoc.json}
+  - {label: Mass limit from Gaia speeds, value: "under 43 Jupiter masses", source: data/gaia.json}
+  - {label: TRICERATOPS FPP, value: "0.070-0.085 over three runs", source: data/fpp_adjusted.json}
+tests:
+  - {test: known, outcome: info, result: "TOI-7552.01 from MIT's faint-star search; no other TOI, NASA detection or variable star at a related period within 10 arcminutes; no papers. Our own K-dwarf search had flagged this star at half the period; that period is ruled out (no dip at phase 0.5)."}
+  - {test: second_pipeline, outcome: pass, result: "TESS-SPOC (20 sectors) and QLP (26 sectors) both show it: 585 ± 54 and 736 ± 65 ppm."}
+  - {test: holdout, outcome: pass, result: "Sectors newer than the discovery search show 862 ± 197 ppm at the predicted times (1.0σ from the rest)."}
+  - {test: odd_even, outcome: pass, result: "Odd and even dips match (0.1σ)."}
+  - {test: secondary, outcome: pass, result: "No second eclipse: 57 ± 57 ppm at phase 0.5, and nothing beyond noise anywhere from phase 0.1 to 0.9."}
+  - {test: density, outcome: pass, result: "The dip's shape gives a star density of 2.6 g/cc (1.3-3.5), matching our 3.4 g/cc for this K dwarf; the path crosses near the middle (b 0.4)."}
+  - {test: pixels, outcome: pass, result: "The target fits the missing light best (next star worse by Δχ² 4.9 in the real data). Fake dips put on the target and on a neighbour 44\" away come back where they were put."}
+  - {test: faint_neighbour, outcome: pass, result: "The bright neighbour 44\" away is excluded by its own light curve (−42 ± 134 ppm where 1,784 would be needed). The G 15.9 star 60\" away, open until 26 Nov 2026, is now excluded too: a circle centred on it holds 0.01 ± 0.13 units of missing light, where about 2.7 would sit if it were the source. (source: searches/TTS-0023/data/apcal_235057120.json)"}
+  - {test: companion, outcome: pass, result: "Gaia's speed scatter (2.2 km/s) excludes a companion over 43 Jupiter masses on the target. A companion star of 0.5 solar masses or less hosting the dip makes the shape fit worse by Δχ² 21 or more; a bigger one still gives a body under 3 Earth radii."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on either pipeline. The held-out sectors alone are flagged as too few transits to judge (11 transits, signal-to-noise 9)."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.070-0.085 over three runs (nearby-star part about 0.01). Validation needs under 0.015."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 2.2 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 9.49 days, not the 13.174-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 3 observing seasons (signal-to-noise 7.5, 7.1, 7.4; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: aperture, outcome: caveat, result: "Our own photometry of 27 sectors finds the dip at 13 times the scatter seen at other points in the orbit, and the share of the missing light inside one pixel (0.51) matches a fake dip planted on the target (0.49 ± 0.08), not one planted two pixels away (0.13 ± 0.06). One loose end: 0.46 ± 0.09 units of missing light appear 30 to 75 arcseconds east, where about 0.1 is expected and Gaia lists no star brighter than magnitude 21. Five of 32 image cut-outs were blank and are not counted. (source: searches/TTS-0023/data/results.json)"}
+caveats:
+  - "A small unexplained excess: roughly a tenth of the missing light shows up 30 to 75 arcseconds east of the star, where no catalogued star could cause it. It stands about 3 to 4 times above the scatter seen at other points in the orbit, so it may be an image artefact. A ground-based light curve would tell."
+  - "Small dip, faint signal per transit: each transit alone is below the noise."
+next_steps:
+  - "A seeing-limited ground-based light curve during a transit, to confirm the dip on the target and look at the patch 30 to 75 arcseconds east."
+  - "High-resolution imaging to look for a companion within 2 arcseconds; with it, TRICERATOPS could reach the validation line."
+  - "Nothing is submitted to ExoFOP without Derek's go-ahead."
+lesson: "A candidate our own search had at the wrong (half) period: the phase-0.5 check settles which period is real."
+figures:
+  - {src: figures/TIC235057120_summary.png, alt: "Three panels: the folded 3-hour dip, no dip half an orbit later, and the pixel fit with the target as the best source.", caption: "The dip, the place half an orbit later, and which star dims."}
+links:
+  - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
+  - {label: Full report, href: REPORT.md}
+  - {label: Numbers and sources, href: numbers.md}
+
+highlight:
+  rank: 40
+  why: "A NASA candidate about 1.6 times Earth's size around a nearby orange dwarf star. It survives every vetting test we have, and sharp imaging could take it to the validation line."
+  follow_up:
+    - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
+    - {who: professional, what: "A ground-based light curve during a transit, to confirm the dip is on the target and check the patch 30 to 75 arcseconds east."}
+number: TTC-0013
+code_name: Pebble
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-26, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)

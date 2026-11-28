@@ -1,0 +1,90 @@
+schema: 1
+id: TIC 93622019
+name: TIC 93622019.01
+code_name: Goliath
+aka: Gaia DR3 5345417757181174144
+kind: planet-candidate
+verdict: survives
+order: 30
+found: {date: 2026-11-27, run: gaia-transit-candidates}
+origin: catalogue
+sources:
+  - label: "Gaia DR3 transit-candidate list, which first flagged this star (Panahi et al. 2022, A&A 663, A101)"
+    url: "https://ui.adsabs.harvard.edu/abs/2022A&A...663A.101P"
+    fetched: 2026-11-27
+    claim: "Gaia DR3 lists this star as a possible transiting-planet host: 24 points in transit, period 2.8317 days, depth 11.9 mmag."
+publication: {state: none}
+headline: A giant-sized dip every 2.12 days on an F-type star that Gaia flagged. It passes every test we can run, including the giant-planet checks; only radial velocities can say whether it is a planet or a small star.
+summary: |
+  **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
+  of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
+  found (ADS, 27 Nov 2026), it has not been published as a planet candidate.
+
+  Gaia flagged this star as dipping every 2.83 days. TESS shows the dip clearly, 1.08% deep, but every 2.1239 days:
+  Gaia's sparse sampling picked a wrong alias (2.83 is 4/3 of 2.12). It is not a NASA candidate, not on SPOC's own
+  list, and we found no paper that names it.
+
+  If the dip is on this star, the body crossing it is about 13-16 Earth radii (1.2-1.4 times Jupiter). That is too
+  big for our small-planet gates, which reject anything over 8 Earth radii. Judged with the giant-planet gate set
+  (`giant_gates_v1`, 8-22.4 Earth radii, 27 Nov; searches/TTS-0054/data/gaia_regate.json) it
+  passes every cheap check, so it now **survives** as a candidate.
+  Everything else came back clean too: no second eclipse, equal odd and even dips, a dip shape
+  that matches the star's density and rules out a large eclipsing body, the dip on the right star in the pixels, no
+  Gaia sign of a companion, and LEO-Vetter raises no flag. Something this big could be a hot Jupiter, a brown dwarf or
+  a small star; only radial-velocity measurements can tell them apart.
+status_line: Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed, not submitted anywhere.
+facts:
+  - {label: Period, value: "2.12390 days (Gaia listed 2.8317, an alias)", source: searches/TTS-0041/data/deep_info/93622019.json}
+  - {label: Dip depth, value: "10,760 ± 190 ppm (1.08%) in QLP light curves over 760 days, 18 dips", source: searches/TTS-0041/data/deep_info/93622019.json}
+  - {label: Dip length, value: "2.9 hours (fit)", source: searches/TTS-0041/data/deep_info/93622019.json}
+  - {label: Size if on the star, value: "about 13.5 Earth radii with our star size (1.22 solar radii); about 15.7 with Gaia's (1.41)", note: "radius ratio 0.102 ± 0.002", source: searches/TTS-0041/data/deep_info/93622019.json}
+  - {label: Star, value: "F-type, 6,100-6,500 K, about 590 parsecs, TESS magnitude 12.2", source: searches/TTS-0041/data/sample_known.csv}
+  - {label: TRICERATOPS FPP, value: "mean 0.025 over 20 runs (range 0.014 to 0.033); NFPP about 0", source: searches/TTS-0041/data/deep_info/93622019_triceratops_20runs_2026-11-28.json}
+  - {label: Search score, value: "SDE 145 (cutoff 12.0; best upside-down signal 10.1)", source: searches/TTS-0041/numbers.json}
+tests:
+  - {test: known, outcome: info, result: "Not a TOI or CTOI, not a NASA confirmed planet, not in T16, no SPOC detection (lists fetched 26-27 Nov 2026). MAST holds no TESS-SPOC full-frame light curve or detection report for this star, so NASA's full-frame search never ran on it (searches/TTS-0041/data/ffi_tce_check.json, 27 Nov). Listed by Gaia DR3 as a transit candidate. No paper names it (ADS, 27 Nov)."}
+  - {test: null_run, outcome: pass, result: "Search score 145 against a cutoff of 12.0; no upside-down light curve in this sample passed the other gates above 10.1."}
+  - {test: independent, outcome: pass, result: "Gaia saw the same dips with a different instrument (11.9 mmag, at an alias of the TESS period)."}
+  - {test: odd_even, outcome: pass, result: "Odd dips 10,810 ± 270 ppm, even dips 11,130 ± 280 ppm: 0.3 sigma apart."}
+  - {test: secondary, outcome: pass, result: "Nothing half-way between dips: 33 ± 192 ppm."}
+  - {test: seasons, outcome: pass, result: "Seen in both observing seasons (signal-to-noise 30.7 and 47.3)."}
+  - {test: rotation, outcome: pass, result: "No spin cycle at the dip period or a multiple of it (starspot-echo gate passed)."}
+  - {test: density, outcome: pass, result: "The dip's shape implies a star of density 0.64 ± 0.08 solar; we measure 0.74 ± 0.10 from Gaia. Not grazing (impact parameter 0.22)."}
+  - {test: shape, outcome: pass, result: "A large eclipsing body (radius ratio 0.3 or more) fits worse by Δχ² 25 or more; the dip has a flat bottom."}
+  - {test: pixels, outcome: pass, result: "In the TESS images (6 sectors) the target is the best source of the dip; the next-best star fits worse by Δχ² 26."}
+  - {test: faint_neighbour, outcome: pass, result: "12 catalogued stars are bright enough to cause the dip if they were eclipsed; the pixels exclude all of them."}
+  - {test: aperture, outcome: unmeasured, result: "The aperture-size test could not tell on-target from one pixel away (recorded only)."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.025 as the mean of 20 runs (range 0.014 to 0.033), above the 0.015 validation line; chance of a nearby star causing it about zero (NFPP below 1e-40). Re-run on 28 Nov 2026 (UTC) with the final fit and the background-star scenarios included; three earlier runs (0.022, 0.036, 0.062) are replaced."}
+  - {test: companion, outcome: pass, result: "Gaia RUWE 0.90, no orbit, acceleration or eclipse solution."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 7.0 km/s; the cutoff is 8.4 km/s."}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "One Gaia eclipsing binary within 2 arcminutes, not at this period."}
+triceratops: {runs: ["searches/TTS-0041/data/deep_info/93622019_triceratops_20runs_2026-11-28.json"], adjusted: false, superseded: ["searches/TTS-0041/data/deep_info/93622019_triceratops_s*.json"], note: "Twenty runs on 28 Nov 2026 (UTC) with the final fit, one exposure length and its own noise level, and the background-star scenarios included. The mean is above the 1.5% line, so this is not a validation.", superseded_note: "They were three single runs made before a toolkit bug was fixed on 27 Nov 2026; the bug left out the background-star scenarios."}
+caveats:
+  - "The TRICERATOPS score (FPP 0.025, mean of 20 runs) is above the 0.015 line for statistical validation, so this is not a validated planet. Almost all of the 2.5% is the chance of an eclipsing pair of stars at this position."
+  - "Surviving our tests does not make it a planet. A giant planet, a brown dwarf and a small star are the same size; only radial-velocity measurements can tell them apart."
+  - "Too big for our small-planet gates (8 Earth radii limit). A giant planet, a brown dwarf and a small star all look like this in a light curve."
+  - "Our star size (1.22 solar radii, 6,500 K) and Gaia's (1.41, 6,075 K) disagree by 14%, so the companion's size is uncertain by about as much."
+  - "QLP light curves only (no SPOC light curve). The TIC lists 19% extra light from neighbours; if QLP does not remove it, the dip and the size are somewhat larger."
+next_steps:
+  - "Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second."
+  - "Re-run TRICERATOPS when new sectors arrive."
+  - "We send nothing to ExoFOP or anyone else without Derek's go-ahead."
+figures:
+  - {src: figures/fold.png, alt: "The TESS light curve folded every 2.1239 days: a flat-bottomed dip about 11 parts per thousand deep lasting about 3 hours, and a flat line half-way between dips.", caption: "QLP light curves folded at the TESS period."}
+links:
+  - {label: Short report, href: REPORT.md}
+  - {label: The search, href: searches/TTS-0041/README.md}
+  - {label: Deep-test details, href: searches/TTS-0041/data/deep_info/93622019.json}
+highlight:
+  rank: 25
+  why: "A dip 1% deep every 2.12 days on a star Gaia flagged at the wrong period. TESS shows it on the right star, and it passes every test we can run. It is the size of a hot Jupiter, but a brown dwarf or a small star would look the same."
+  follow_up:
+    - {who: professional, what: "Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second."}
+    - {who: amateur, what: "A 1% dip on a magnitude-12 star every 2.1 days is within reach of a well-equipped amateur telescope, which could confirm the timing and depth from the ground."}
+    - {who: project, what: "Re-run the false-positive score when new TESS sectors arrive (the 28 Nov re-run with the background-star fix gave 2.5%)."}
+number: TTC-0023
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-27, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
+  - {date: 2026-11-27, verdict: survives, why: "Passed the new giant-planet tests and every deep test."}
+scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the two real pictures shown at the top of a case page, and cache them in the repo.
 
-    python3 site/tools/fetch_case_images.py TIC38699429 [TIC...] [TIC123:45 to use sector 45]
+    python3 site/tools/fetch_case_images.py TTC-0007 [TTC-...] [TTC-0007:45 to use sector 45]
 
 For each case it writes site/content/case-images/<folder>/:
   sky.jpg      a 4 x 4 arcminute colour photo of the star's patch of sky from the Digitized Sky Survey
@@ -28,6 +28,7 @@ import urllib.request
 import zipfile
 
 import numpy as np
+import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -165,8 +166,10 @@ def tess_image(star, folder, stars, sector=None):
 
 def main(folders):
     for arg in folders:
-        folder, _, sec = arg.partition(':')        # TIC123:45 picks sector 45 (e.g. when the newest is at a chip edge)
-        tic = int(folder.replace('TIC', ''))
+        folder, _, sec = arg.partition(':')        # TTC-0007:45 picks sector 45 (e.g. when the newest is at a chip edge)
+        folder = folder.upper()
+        with open(os.path.join(ROOT, 'cases', folder, 'case.yaml'), encoding='utf-8') as fh:
+            tic = int(yaml.safe_load(fh)['id'].split()[1])
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
         star = tic_row(tic)
         stars, nsrc = neighbours(folder, star)

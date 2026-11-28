@@ -1,0 +1,106 @@
+schema: 1
+id: TIC 38699429
+name: TIC 38699429.01
+code_name: Ember
+kind: planet-candidate
+verdict: survives
+order: 1
+found: {date: 2026-11-25, run: planet-run-1}
+headline: A possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away.
+summary: |
+  Every 11.72 days this faint red dwarf dims by nearly 3% for about an hour and a half. If a planet
+  causes it, the planet is about three times as wide as Earth and receives about 70% of the sunlight
+  Earth does. It has passed three rounds of attempts to disprove it using public data.
+
+  It is a **planet candidate**, not a planet. Confirming it needs a measurement of its mass or sharp
+  imaging from a large telescope, which this project cannot do.
+status_line: Vetted candidate. Not confirmed, not submitted anywhere.
+publication: {state: drafted, note: "A paper draft exists but is kept outside the public repository. It has not been sent to a journal, preprint server or catalogue."}
+facts:
+  - {label: Star, value: "M5 red dwarf, 0.166 Sun radii, 0.137 Sun masses", source: paper/data/stellar.json}
+  - {label: Distance, value: "57.4 parsecs (about 190 light-years)", source: Gaia DR3 parallax}
+  - {label: Brightness, value: "TESS magnitude 15.3", source: TIC v8.2}
+  - {label: Period, value: "11.718161 ± 0.000006 days", source: paper/data/tfit.json}
+  - {label: Dip depth, value: "2.9%", note: "2.2 to 3.0% depending on how neighbouring stars' light is removed", source: paper/data/tfit.json}
+  - {label: Dip length, value: "1.43 hours", source: paper/data/tfit.json}
+  - {label: Size if a planet, value: "3.07 ± 0.14 Earth radii", source: paper/numbers.md}
+  - {label: Sunlight received, value: "0.71 × Earth's", note: "equilibrium temperature about 256 K (−17 °C) before any greenhouse warming", source: paper/numbers.md}
+  - {label: Transits seen, value: "93 of 94 individual transits show a dip", source: falsify/REPORT.md}
+star:
+  intro: "What public data say about the host star itself, gathered 26 Nov 2026. Rows marked *estimate* are inferences with stated assumptions; *not found* means we looked and give how deep. None of this changes the candidate's verdict. The full write-up is linked below."
+  rows:
+    - {label: Type, value: "M5 red dwarf, about 2,960 K, 0.166 Sun radii, 0.137 Sun masses", note: "Temperature from Gaia colour (2,961 K) and 2MASS Ks (2,970 K); size and mass from the Mann et al. 2015 and 2019 relations.", source: paper/data/stellar.json}
+    - {label: Motion, value: "0.160 arcseconds a year on the sky, 43.7 km/s sideways", note: "Gaia DR3. Gaia measured no radial velocity (the star is too faint), so its full 3-D motion is unknown.", source: star/data/kinematics.json}
+    - {label: Spin, kind: not_found, value: "No starspot spin found between 0.5 and 13 days", note: "The 6.54-day cycle seen earlier is noise: it is one of several equally weak peaks when all 31 sectors are stitched together, and is absent from single sectors. Fake starspot waves of 0.3% were recovered in 74-90% of sectors at every period tested, 0.5% in 90-97%; spotted red dwarfs typically vary by 0.5-1% (Newton et al. 2016). Spins slower than about 13 days can't be measured with TESS, and no ground survey able to measure one reaches this star.", source: star/data/rot_inj.json}
+    - {label: Flares, value: "4 short flares on the star in 643 days of TESS data, about one every 160 days", note: "9 flare-like brightenings in total; pixel images put 4 on the target, 3 on other stars and 2 unclear. The same search on the flipped light curve finds 1 false alarm. Energies 4 × 10³¹ to 1.9 × 10³² erg in the TESS band. Each lasted one exposure (200 s or 10 min), so a cosmic-ray hit can't be ruled out for any single one. Fake flares are found almost always above about 10³² erg, so smaller flares are surely more common.", source: star/data/flare_summary.json}
+    - {label: Flare rate compared, kind: estimate, value: "Between the active and the quiet red dwarfs", note: "Among similar stars within 15 parsecs (Medina et al. 2020), active ones flare about 4 times more often than this star at these energies, and the quiet majority at least 80 times less. Small-number statistics: 2 flares above 1.2 × 10³² erg.", source: star/README.md}
+    - {label: X-rays, kind: not_found, value: "Not detected by eROSITA, ROSAT, XMM-Newton or Chandra", note: "eROSITA's deepest scan (eRASS:3) gives an upper limit of 1.7 × 10⁻¹⁴ erg/s/cm² (0.2-2.3 keV): X-ray power below about 1/1,000 of the star's total output. The most active red dwarfs sit near 1/1,000 (Wright et al. 2011), so only the very most active state is ruled out. The known X-ray stars AB Doradus and Proxima Centauri were found by the same queries.", source: star/data/xray_summary.json}
+    - {label: Ultraviolet, kind: not_found, value: "Not detected by GALEX", note: "GALEX covered this patch (327 sources within 10 arcminutes) but nothing sits at the star. A weak limit for a faint, cool star.", source: star/data/catalogue_controls.json}
+    - {label: H-alpha, value: "No emission seen in Gaia's low-resolution spectrum", note: "Pseudo-equivalent width +0.54 ± 0.14 Å (negative would mean emission). Gaia warns this is hard to interpret for the coolest stars, so it is weak evidence. No proper spectrum of the star exists.", source: star/data/gaia_neighbours.json}
+    - {label: Metallicity, kind: not_found, value: "No reliable value", note: "The Gaia spectrum catalogues of Andrae et al. 2023 and Zhang et al. 2023 have no entry. Gaia DR3's two-star fit gives −0.20, but the same fit puts the star at 202 pc instead of 57 pc, so it is not used.", source: star/data/catalogues.json}
+    - {label: Place in the Galaxy, kind: estimate, value: "Probably the thin disk, the Milky Way's main disk", note: "Thin disk if its unknown line-of-sight speed is between about −20 and +70 km/s; thick disk beyond about −35 or +85 km/s. With a typical spread of speeds assumed: 76% thin disk, 10% in between, 14% thick disk (Bensby et al. 2014 recipe).", source: star/data/kinematics.json}
+    - {label: Age, kind: estimate, value: "Probably several billion years", note: "A rough inference: no fast spin and no detected X-ray or H-alpha activity. Among similar nearby stars, those spinning faster than 10 days average 2.0 ± 1.2 billion years and those spinning in 10-90 days 5.6 ± 2.7 billion years (Medina et al. 2022). The spin itself is not measured, and the occasional flares show the star is not completely inactive.", source: star/README.md}
+    - {label: Companions, value: "No star in Gaia shares its distance and motion", note: "None of 35 Gaia stars at 42-83 pc within 2 degrees moves with it, and the El-Badry et al. 2021 wide-pair catalogue has no entry. The 7 stars within 1 arcminute are all far in the background (closest: G = 20.1 at 17 arcseconds). A companion closer than about 1 arcsecond is still possible (see the caveats).", source: star/data/gaia_neighbours.json}
+triceratops: {runs: ["paper/data/triceratops_20runs_2026-11-27.json"], adjusted: false, superseded: ["data/triceratops_run*.txt"], note: "Twenty runs on 27 Nov 2026 with the latest fit, one exposure length and its own noise level, and nothing removed by hand. The first score is at the 1.5% line but the nearby-star score is five times its 0.1% line, so this is not a validation.", superseded_note: "They used an older timing and depth, the wrong exposure setting and only two runs; a further 7.5% figure came from removing nearby-star scenarios by hand. Two toolkit runs from 26 Nov (11% and 34%) are also replaced: they used a different aperture and, because of a bug fixed on 27 Nov, left out the background-star scenarios."}
+tests:
+  - {test: known, outcome: info, result: "Not a TOI or CTOI, not in the NASA Exoplanet Archive, no paper in ADS. Corrected 27 Nov 2026: NASA's full-frame search did flag the same 11.72-day signal (TESS-SPOC report for Sectors 56-69, dated September 2024), so the detection itself is not new. It was never made a TOI. (source: reviews/data/ffi_tce_all_cases_2026-11-27.json)"}
+  - {test: pixels, outcome: pass, result: "The dip sits on the target at about 19σ. A two-star fit that includes the faint neighbour 14 arcseconds away gives it no share of the dip."}
+  - {test: density, outcome: pass, result: "The dip's shape implies a star of 50 (+6/−8) g/cm³; our own measurement of the star gives 42 ± 4."}
+  - {test: odd_even, outcome: pass, result: "Odd and even transits agree within 0.6σ."}
+  - {test: secondary, outcome: pass, result: "No second dip anywhere in the orbit."}
+  - {test: shape, outcome: pass, result: "Flat-bottomed. Star-sized companions are excluded at 4.7 to 5.9σ even when blended light is allowed; grazing twins at 5.4 to 6.7σ."}
+  - {test: holdout, outcome: pass, result: "Timing fixed on 2018-2023 data; dips arrive on schedule in 2024-2026 data the search never used (2.46 ± 0.13%)."}
+  - {test: seasons, outcome: pass, result: "Each observing season, hidden in turn, is predicted by the others (12.7σ, 20.7σ, 15.8σ)."}
+  - {test: null_run, outcome: pass, result: "150 wrong schedules give scatter of 0.10% against the real 2.98% (29σ). The rebuilt search null puts the detection far above noise."}
+  - {test: rotation, outcome: pass, result: "No starspot rotation at this period. A fuller search (26 Nov 2026) finds no spin at all between 0.5 and 13 days; the 6.54-day peak seen earlier is noise. (source: star/README.md)"}
+  - {test: old_photos, outcome: pass, result: "The star moves 0.16 arcseconds a year. Photographic plates from 1983 and 1997 show nothing at the spot it occupies today."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter passes it on all data and on held-out sectors."}
+  - {test: injection, outcome: pass, result: "Injected fakes (empty data, unequal eclipses, a second eclipse, a V shape, an oversized eclipse) were each caught by at least one test."}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists no eclipsing binary star anywhere within 2 arcminutes, so no neighbour can be making the dip."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "The star is too faint (Gaia G = 16.8) for Gaia to measure its velocity, so this check could not be made. It counts neither for nor against the candidate."}
+  - {test: companion, outcome: caveat, result: "Gaia sees a single, steady star (RUWE 1.09). But the star is 0.34 magnitudes brighter than typical for its colour, so a faint companion closer than about 1 arcsecond is possible. Hosts below 0.09 Sun masses are excluded."}
+  - {test: fpp, outcome: caveat, result: "Updated 27 Nov 2026: averaged over 20 runs on the latest fit, TRICERATOPS gives a 1.4% chance that this is not a planet on this star (range 1.1 to 1.7%), of which 0.5% (0.4 to 0.7%) is a nearby star. Validating needs the first number under 1.5% and the second under 0.1%, so it stays a candidate; it is not a rejection. The earlier figures (7.5% after removing nearby-star scenarios by hand, 17 to 19% as computed) used older inputs and only two runs, and are replaced. (source: paper/data/triceratops_20runs_2026-11-27.json)"}
+  - {test: independent, outcome: unmeasured, result: "Looked for the dip in archived images from the 4-metre Blanco telescope in Chile (DECam): 72 exposures on 25 nights from 2012 to 2019, but none falls within 3 hours of a transit (the closest is 7.9 hours away). Recorded as unmeasured, not as a pass. (source: searches/TTS-0023/data/nsc_38699429.csv)"}
+  - {test: known, outcome: pass, result: "Second look by position, 26 Nov 2026: SIMBAD lists the star only in Gaia's nearby-stars catalogue, an ADS full-text search finds nothing, and the only catalogued variable within 3 arcminutes is a spotted star 150 arcseconds away. (source: searches/TTS-0023/data/catalogue_check.log)"}
+  - {test: aperture, outcome: pass, result: "Our own photometry of 41 sectors: the share of the missing light inside one pixel (0.57) matches a fake dip planted on the target (0.50 ± 0.03), not one planted a pixel away (0.34 ± 0.03). Circles centred on the four stars 41 to 59 arcseconds away hold only the target's spill-over (0.14 to 0.28 units each, where 2.1 would sit on the true source). The faint star 14 arcseconds away is too close for this test; the two-star fit above covers it. Two cut-outs (sectors 13 and 30) were blank and are not counted. (source: searches/TTS-0023/data/apcal_38699429.json)"}
+caveats:
+  - "Not validated: the standard false-positive calculator gives 1.4% overall, which is at its 1.5% line, but 0.5% for a nearby star, five times the 0.1% it also requires. The largest alternative is a planet on this star with an unseen companion star alongside."
+  - "A companion star closer than about 1 arcsecond cannot be ruled out without high-resolution imaging."
+  - "The depth depends on how blended light is removed (2.2 to 3.0%), so the radius is about 2.7 to 3.1 Earth radii."
+  - "Four supporting checks in the paper draft are quoted from earlier runs and not yet re-derived from raw output."
+next_steps:
+  - "Gaia DR4 check on 2 December 2026."
+  - "A ground-based transit observation. The 3% dip lasting 1.4 hours suits a 0.6 to 1 m telescope, and a well-equipped 0.35 to 0.4 m amateur telescope at a dark Southern Hemisphere site may also catch it (red or near-infrared filter; the star is TESS magnitude 15.3). It would show the dip sits on this star and whether its depth changes with colour. Predicted dates: 25 Dec 2026 (Chile) and 5 Jan 2027 (South Africa) with full coverage, more in late 2027 (transit_windows.md)."
+  - "High-resolution imaging (speckle or adaptive optics on a 4 to 8 m telescope such as SOAR or Gemini South) to look for a companion star closer than 1 arcsecond. This needs professional telescope time."
+  - "Radial velocities in the near-infrared to measure a mass. Only that turns a candidate into a planet."
+  - "Reporting is blocked for now: ExoFOP accepts community candidates only after a refereed paper."
+figures:
+  - {src: paper/figures/fig1.png, caption: "The folded transit and model fit.", alt: "Multi-panel figure showing the folded transit and model."}
+  - {src: falsify/figures/falsify_summary.png, caption: "Summary of the independent falsification pass.", alt: "Summary panels of the falsification tests."}
+  - {src: figures/38699429_archival.png, caption: "Archival sky photographs: the star's present position was empty in 1983.", alt: "Old survey plates with the star's past and present positions marked."}
+links:
+  - {label: "Profile of the star", href: star/README.md}
+  - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
+  - {label: Full report, href: REPORT.md}
+  - {label: Independent falsification pass, href: falsify/REPORT.md}
+  - {label: Where every fitted number comes from, href: paper/numbers.md}
+  - {label: When to watch a transit from the ground, href: transit_windows.md}
+related:
+  - {name: TIC 353875121, verdict: convicted, text: "32.3-day signal from the same search. The dip sits on a star 25.5 arcseconds away: a background eclipsing binary."}
+  - {name: TIC 229479346, verdict: convicted, text: "4.92-day signal. The dip sits on a fainter star 32.7 arcseconds away."}
+  - {name: TIC 167723381, verdict: convicted, text: "2.09-day signal. The dip sits on a star 49 arcseconds away."}
+  - {name: TIC 167088080, verdict: lead, text: "0.98-day, 930 ppm signal, possibly Earth-sized. Kept as a weak lead: the pixel test only weakly favours the target."}
+  - {name: TIC 289623211, verdict: lead, text: "2.30-day, 450 ppm signal. Kept as a weak lead; the most likely of the three to be a statistical fluke."}
+
+highlight:
+  rank: 10
+  why: "A possible sub-Neptune in the habitable zone of a small red dwarf, found by this project and not on any list. Its 2.9% dip is deep enough for a ground-based telescope to check."
+  follow_up:
+    - {who: amateur, when: "25 Dec 2026 (Chile), 5 Jan 2027 (South Africa)", what: "Watch one transit from the ground. The dip lasts 1.4 hours and suits a 0.6 to 1 m telescope; a well-equipped 0.35 to 0.4 m amateur telescope at a dark southern site may also catch it. It would show the dip is on this star."}
+    - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release for signs of a companion star."}
+    - {who: professional, what: "Sharp imaging on a 4 to 8 m telescope, to look for a companion star closer than 1 arcsecond."}
+    - {who: professional, what: "Near-infrared radial velocities to measure a mass. Only that turns a candidate into a planet."}
+number: TTC-0007
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-25, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)

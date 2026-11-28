@@ -1,4 +1,5 @@
-"""Turn a candidate's results into a plain-language case folder: cases/TIC<id>/ (or any folder).
+"""Turn a candidate's results into a plain-language case folder: cases/TTC-NNNN/ (or any folder).
+A new case's folder is named after its case number: case_ids.case_dir(tic) or case_ids.next_case().
 
     report.write_case(folder, tic, summary, checks, fetched, lc_fold=(phase_h, flux), model=MODEL_ID)
 
@@ -141,7 +142,7 @@ SITE_KIND = {'periodic': 'planet-candidate', 'single': 'single-transit'}
 
 
 def case_yaml(tic, kind, checks, summary, run_id, date, overall, facts_source='results.json'):
-    """The dict for cases/TIC<n>/case.yaml. `overall` is pipeline.overall()'s outcome (kill tests only):
+    """The dict for cases/TTC-NNNN/case.yaml. `overall` is pipeline.overall()'s outcome (kill tests only):
     fail -> convicted (kind impostor), unmeasured -> lead, pass -> survives. Never a 'b' name. Only tests the site knows are listed; the
     full list stays in REPORT.md / results.json."""
     ch = [c.as_dict() if hasattr(c, 'as_dict') else c for c in checks]
@@ -173,10 +174,11 @@ def write_case_yaml(folder, *a, **k):
     return d
 
 
-def run_entry(run_id, name, date, kind, sample, result, funnel, completeness, source, cases=()):
-    """One item for site/content/runs.yaml (append it to that list in the same PR as the search folder)."""
-    e = dict(id=run_id, name=name, date=str(date), kind=kind, sample=sample, result=result,
-             funnel=[dict(label=l, n=int(n)) for l, n in funnel], completeness=completeness, source=source)
-    if cases:
-        e['cases'] = [f'TIC{int(c)}' for c in cases]
+def run_entry(run_id, name, date, kind, sample, result, funnel, completeness, source, number=None):
+    """One item for site/content/runs.yaml (append it to that list in the same PR as the search folder).
+    number: the search number TTS-NNNN, which is also the folder name (default: the next free one).
+    Cases point at their run through their own found.run, so a run lists no cases."""
+    import case_ids
+    e = dict(id=run_id, number=number or case_ids.next_search(), name=name, date=str(date), kind=kind, sample=sample,
+             result=result, funnel=[dict(label=l, n=int(n)) for l, n in funnel], completeness=completeness, source=source)
     return e
