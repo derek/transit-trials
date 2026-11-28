@@ -74,7 +74,9 @@ binary's cycle (leftovers of the binary's own eclipses always fall at the same b
 combined signal above the upside-down null of the same sample (51.7 with 3-4 passages, 19.38 with 5
 or more).
 
-Validation and limits: [searches/TTS-0028](../searches/TTS-0028/REPORT.md).
+Validation and limits: [searches/TTS-0028](../searches/TTS-0028/REPORT.md). Two fixes for lone strong events (masking them, capping each
+point's weight) were tested on the 282 binaries and not adopted:
+[report](../searches/TTS-0028/capped-experiment-2026-11-28/REPORT.md).
 In short: it needs three or more passages in the data, assumes the planet circles steadily in the
 binary's plane, and loses planets whose period is a whole multiple of the binary's.
 

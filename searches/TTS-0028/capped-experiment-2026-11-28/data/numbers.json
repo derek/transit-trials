@@ -1,0 +1,875 @@
+{
+ "n_null": 282,
+ "n_real": 282,
+ "n_injected": 282,
+ "statistic": "snr_cap",
+ "unmeasured_null": [
+  [
+   349480752,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   142105299,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   323292655,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   38699825,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   287351976,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   257691369,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   358457398,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   220420534,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   309792357,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   41591173,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   261261490,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   64143368,
+   "unmeasured: no SPOC light curve for this star (QLP only); the toolkit reads SPOC light curves"
+  ]
+ ],
+ "unmeasured_real": [
+  [
+   349480752,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   142105299,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   323292655,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   38699825,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   287351976,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   257691369,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   358457398,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   220420534,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   309792357,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   41591173,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   261261490,
+   "unmeasured: baseline too short for a planet beyond 4 binary periods"
+  ],
+  [
+   64143368,
+   "unmeasured: no SPOC light curve for this star (QLP only); the toolkit reads SPOC light curves"
+  ]
+ ],
+ "null_max": {
+  "3": {
+   "snr": 25.523267848805435,
+   "tic": 177077475,
+   "P": 201.922380638029
+  },
+  "5": {
+   "snr": 27.920178931542768,
+   "tic": 238196979,
+   "P": 106.10298993452224
+  }
+ },
+ "cut": {
+  "3": 25.53,
+  "5": 27.93
+ },
+ "null_top10_snr": [
+  27.92,
+  27.39,
+  25.52,
+  24.57,
+  23.19,
+  23.18,
+  21.87,
+  20.69,
+  20.54,
+  20.42
+ ],
+ "null_peaks_passing_quality": 260,
+ "real_above_cut": [
+  {
+   "tic": 260128333,
+   "P": 94.14129753356686,
+   "A": 0.960620328474535,
+   "snr": 28.473984678850808,
+   "depth": 0.0017490129407260154,
+   "ntr": 10,
+   "n_seen": 10,
+   "dur": 0.4223022437884887,
+   "P_over_Pb": 6.4443784450972,
+   "known_host": true,
+   "names": [
+    "TOI 1338.01",
+    "T16 Roth+2026 P=7.2988",
+    "NASA confirmed planet of TOI-1338 A P=95.4",
+    "NASA confirmed planet of TOI-1338 A P=215.79"
+   ],
+   "events": [
+    [
+     1483.8,
+     1469
+    ],
+    [
+     1578.96,
+     1419
+    ],
+    [
+     2049.91,
+     1802
+    ],
+    [
+     2238.31,
+     1779
+    ],
+    [
+     2331.08,
+     1598
+    ],
+    [
+     3085.58,
+     1394
+    ],
+    [
+     3744.46,
+     1855
+    ],
+    [
+     3836.95,
+     2088
+    ],
+    [
+     3932.85,
+     2214
+    ],
+    [
+     4025.62,
+     1805
+    ]
+   ],
+   "own_null_any": 16.36026397453603,
+   "own_null_gated": 16.36026397453603
+  },
+  {
+   "tic": 140760434,
+   "P": 275.72264165186624,
+   "A": 0.0,
+   "snr": 26.31172632687463,
+   "depth": 0.010219486187699538,
+   "ntr": 3,
+   "n_seen": 3,
+   "dur": 0.4028062620695952,
+   "P_over_Pb": 8.907643045479901,
+   "known_host": true,
+   "names": [
+    "TOI 1229.01"
+   ],
+   "events": [
+    [
+     2238.77,
+     10301
+    ],
+    [
+     3065.94,
+     10237
+    ],
+    [
+     3893.1,
+     10129
+    ]
+   ],
+   "own_null_any": 16.739676650801382,
+   "own_null_gated": 15.36059692433899
+  }
+ ],
+ "real_measured": 270,
+ "real_peaks": 2160,
+ "real_peaks_passing_quality": 242,
+ "real_stars_above_cut": [
+  140760434,
+  260128333
+ ],
+ "real_stars_above_cut_not_known": [],
+ "real_k1_removed": [
+  {
+   "tic": 349911034,
+   "P": 10.748444464736904,
+   "snr": 6.981770273480885,
+   "ntr": 38
+  },
+  {
+   "tic": 349911034,
+   "P": 7.513130745254962,
+   "snr": 5.115184805035687,
+   "ntr": 47
+  },
+  {
+   "tic": 350030939,
+   "P": 5.141077080042124,
+   "snr": 7.007640580909086,
+   "ntr": 55
+  },
+  {
+   "tic": 350030939,
+   "P": 6.212097752707459,
+   "snr": 7.410925618025121,
+   "ntr": 49
+  },
+  {
+   "tic": 309658221,
+   "P": 45.57761966448032,
+   "snr": 7.728358987932543,
+   "ntr": 7
+  },
+  {
+   "tic": 278956474,
+   "P": 22.697923297786527,
+   "snr": 27.754946600922057,
+   "ntr": 24
+  },
+  {
+   "tic": 278956474,
+   "P": 25.535274338764086,
+   "snr": 25.303297649547144,
+   "ntr": 25
+  },
+  {
+   "tic": 278956474,
+   "P": 31.209632237034196,
+   "snr": 24.817487959108696,
+   "ntr": 20
+  },
+  {
+   "tic": 278956474,
+   "P": 36.88356554185503,
+   "snr": 21.020828663686096,
+   "ntr": 18
+  },
+  {
+   "tic": 278956474,
+   "P": 39.721953616546294,
+   "snr": 20.08336025156488,
+   "ntr": 18
+  },
+  {
+   "tic": 278956474,
+   "P": 53.90680864172456,
+   "snr": 16.67973187644602,
+   "ntr": 14
+  },
+  {
+   "tic": 278956474,
+   "P": 48.23231224174434,
+   "snr": 16.472012353101167,
+   "ntr": 12
+  },
+  {
+   "tic": 238196979,
+   "P": 228.7269424565562,
+   "snr": 21.51599822408031,
+   "ntr": 3
+  },
+  {
+   "tic": 287328866,
+   "P": 9.624294070770972,
+   "snr": 5.267871424234385,
+   "ntr": 58
+  },
+  {
+   "tic": 287328866,
+   "P": 8.64973504467176,
+   "snr": 6.75058601491507,
+   "ntr": 71
+  },
+  {
+   "tic": 287328866,
+   "P": 8.630590715092792,
+   "snr": 5.57145389041662,
+   "ntr": 69
+  },
+  {
+   "tic": 308451526,
+   "P": 15.367093446561768,
+   "snr": 5.46332913371992,
+   "ntr": 43
+  },
+  {
+   "tic": 350622185,
+   "P": 5.24094234293835,
+   "snr": 32.78988765266248,
+   "ntr": 88
+  },
+  {
+   "tic": 350622185,
+   "P": 18.343245964417864,
+   "snr": 13.941530110420445,
+   "ntr": 24
+  },
+  {
+   "tic": 350622185,
+   "P": 23.58437737487805,
+   "snr": 12.31197638632358,
+   "ntr": 16
+  },
+  {
+   "tic": 350622185,
+   "P": 4.8307862166997015,
+   "snr": 6.4808571699687185,
+   "ntr": 77
+  },
+  {
+   "tic": 350443417,
+   "P": 5.362204476300745,
+   "snr": 11.227712941768756,
+   "ntr": 123
+  },
+  {
+   "tic": 350443417,
+   "P": 5.8284661688386405,
+   "snr": 10.771051976005745,
+   "ntr": 121
+  },
+  {
+   "tic": 350443417,
+   "P": 5.129045787335068,
+   "snr": 10.322367099195404,
+   "ntr": 134
+  },
+  {
+   "tic": 350443417,
+   "P": 5.595374190969835,
+   "snr": 10.217014418051274,
+   "ntr": 127
+  },
+  {
+   "tic": 350443417,
+   "P": 6.061568202272729,
+   "snr": 9.755453006759682,
+   "ntr": 115
+  },
+  {
+   "tic": 364395234,
+   "P": 14.254424777299327,
+   "snr": 30.60999365601816,
+   "ntr": 34
+  },
+  {
+   "tic": 364395234,
+   "P": 99.78323119108738,
+   "snr": 10.705244188155625,
+   "ntr": 6
+  },
+  {
+   "tic": 364395234,
+   "P": 85.52646193527012,
+   "snr": 12.571661443100682,
+   "ntr": 5
+  },
+  {
+   "tic": 349762699,
+   "P": 134.80665926571896,
+   "snr": 5.063447339871588,
+   "ntr": 2
+  },
+  {
+   "tic": 32150630,
+   "P": 58.94043479242024,
+   "snr": 3.704717407835581,
+   "ntr": 10
+  },
+  {
+   "tic": 140760434,
+   "P": 159.06733099295462,
+   "snr": 32.500205451334686,
+   "ntr": 6
+  },
+  {
+   "tic": 140760434,
+   "P": 174.976118353643,
+   "snr": 22.99424456067729,
+   "ntr": 5
+  },
+  {
+   "tic": 140760434,
+   "P": 286.3220159581494,
+   "snr": 26.147281239331214,
+   "ntr": 4
+  },
+  {
+   "tic": 140760434,
+   "P": 254.50578499177487,
+   "snr": 31.1640965837957,
+   "ntr": 5
+  },
+  {
+   "tic": 140760434,
+   "P": 132.56285345687095,
+   "snr": 22.726902389213617,
+   "ntr": 4
+  },
+  {
+   "tic": 140760434,
+   "P": 222.69680236502808,
+   "snr": 26.898599078157066,
+   "ntr": 4
+  },
+  {
+   "tic": 307927495,
+   "P": 108.2768320143099,
+   "snr": 5.969455932492532,
+   "ntr": 2
+  },
+  {
+   "tic": 381979901,
+   "P": 108.45672438019635,
+   "snr": 8.34103507370231,
+   "ntr": 5
+  },
+  {
+   "tic": 280052690,
+   "P": 47.757469116095834,
+   "snr": 7.937227966543495,
+   "ntr": 3
+  },
+  {
+   "tic": 280095254,
+   "P": 50.451576051469225,
+   "snr": 13.358733445696307,
+   "ntr": 8
+  },
+  {
+   "tic": 280095254,
+   "P": 60.54100567927545,
+   "snr": 12.47060531991304,
+   "ntr": 7
+  },
+  {
+   "tic": 280095254,
+   "P": 70.63239314886071,
+   "snr": 10.742932289959178,
+   "ntr": 6
+  },
+  {
+   "tic": 300446210,
+   "P": 33.34435109322343,
+   "snr": 18.463348149646492,
+   "ntr": 11
+  },
+  {
+   "tic": 300446210,
+   "P": 36.12182030945803,
+   "snr": 16.384217142075755,
+   "ntr": 11
+  },
+  {
+   "tic": 300446210,
+   "P": 52.79365976758501,
+   "snr": 13.595733879304989,
+   "ntr": 8
+  },
+  {
+   "tic": 300446210,
+   "P": 38.89982710565555,
+   "snr": 16.532163420481115,
+   "ntr": 11
+  },
+  {
+   "tic": 300446210,
+   "P": 34.73330700746877,
+   "snr": 11.28303161977989,
+   "ntr": 12
+  },
+  {
+   "tic": 300446210,
+   "P": 61.13020744759481,
+   "snr": 12.519364611454472,
+   "ntr": 6
+  },
+  {
+   "tic": 308307606,
+   "P": 19.77022770163735,
+   "snr": 15.839703759289531,
+   "ntr": 11
+  },
+  {
+   "tic": 294327312,
+   "P": 4.480323157151679,
+   "snr": null,
+   "ntr": 0
+  },
+  {
+   "tic": 294327312,
+   "P": 7.840630763031711,
+   "snr": null,
+   "ntr": 0
+  },
+  {
+   "tic": 294327312,
+   "P": 12.321171137047424,
+   "snr": null,
+   "ntr": 0
+  },
+  {
+   "tic": 294327312,
+   "P": 21.282081015237612,
+   "snr": null,
+   "ntr": 0
+  },
+  {
+   "tic": 294327312,
+   "P": 19.041158498717063,
+   "snr": null,
+   "ntr": 0
+  },
+  {
+   "tic": 294327312,
+   "P": 14.561152860530404,
+   "snr": 2.4393488102952605,
+   "ntr": 1
+  },
+  {
+   "tic": 382069435,
+   "P": 77.08034537427551,
+   "snr": 15.794455763187056,
+   "ntr": 3
+  },
+  {
+   "tic": 307435285,
+   "P": 11.800655589751184,
+   "snr": 5.905467359773481,
+   "ntr": 7
+  }
+ ],
+ "lists_fetched": {
+  "toi": "2026-11-28T04:12:21.645825+00:00",
+  "ctoi": "2026-11-28T04:12:24.403914+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z",
+  "t16": "2026-11-26T20:49:44Z",
+  "nasa_ps": "2026-11-27T21:07:45.168462+00:00"
+ },
+ "median_seconds": 34.6,
+ "median_eclipse_frac": 0.10631826356902738,
+ "median_sectors": 21.0,
+ "star_sectors": 5928,
+ "inj_total": 265,
+ "inj_recovered": 11,
+ "inj_outcomes": {
+  "picked out, below the null cutoff": 51,
+  "the search did not pick it out": 184,
+  "recovered": 11,
+  "picked out, stopped by gate C_single": 1,
+  "picked out, stopped by gate C_phase": 1,
+  "picked out, stopped by gate C_ntr": 13,
+  "picked out, stopped by gate C_consistency": 1,
+  "picked out, stopped by gate C_seen": 2,
+  "picked out, stopped by gate C_missing": 1
+ },
+ "inj_missed": 184,
+ "inj_missed_lone_event_stars": 96,
+ "inj_missed_expected_snr_over_30": 32,
+ "inj_by_depth": {
+  "300-1000 ppm": [
+   0,
+   102
+  ],
+  "1000-2000 ppm": [
+   1,
+   73
+  ],
+  "2000-3500 ppm": [
+   6,
+   56
+  ],
+  "3500-5000 ppm": [
+   4,
+   34
+  ]
+ },
+ "inj_by_depth_5plus_crossings": {
+  "300-1000 ppm": [
+   0,
+   74
+  ],
+  "1000-2000 ppm": [
+   1,
+   50
+  ],
+  "2000-3500 ppm": [
+   6,
+   44
+  ],
+  "3500-5000 ppm": [
+   4,
+   18
+  ]
+ },
+ "inj_by_crossings": {
+  "0-2": [
+   0,
+   39
+  ],
+  "3-5": [
+   0,
+   65
+  ],
+  "6-10": [
+   2,
+   64
+  ],
+  "11+": [
+   9,
+   97
+  ]
+ },
+ "inj_by_binary_period": {
+  "under 3 d": [
+   4,
+   98
+  ],
+  "3-8 d": [
+   3,
+   88
+  ],
+  "8 d or longer": [
+   4,
+   79
+  ]
+ },
+ "inj_unmeasured": [
+  [
+   358111274,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   349480752,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   142105299,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   323292655,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   350298314,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   55383975,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   259543079,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   38699825,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   287351976,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   257691369,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   358457398,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   220420534,
+   "unmeasured: too little data after detrending"
+  ],
+  [
+   350618622,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   309792357,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   41591173,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   261261490,
+   "unmeasured: baseline too short to plant a planet"
+  ],
+  [
+   64143368,
+   "unmeasured: no SPOC light curve for this star (QLP only); the toolkit reads SPOC light curves"
+  ]
+ ],
+ "known": [
+  {
+   "name": "TOI-1338 b",
+   "src": "spoc2min",
+   "P_published": 95.2,
+   "null_best": 14.680864806471147,
+   "found": true,
+   "P": 94.13790269338958,
+   "snr": 27.624910258648935,
+   "ntr": 10,
+   "A": 0.9606207088994174,
+   "depth": 0.0017731344472762878
+  },
+  {
+   "name": "Kepler-16 b",
+   "src": "kepler",
+   "P_published": 228.8,
+   "null_best": 12.453505507951583,
+   "found": true,
+   "P": 225.88469808635634,
+   "snr": 12.348365562543778,
+   "ntr": 6,
+   "A": 2.203385882051448,
+   "depth": 0.010260766160362714
+  },
+  {
+   "name": "Kepler-34 b",
+   "src": "kepler",
+   "P_published": 288.8,
+   "null_best": 11.982782828491592,
+   "found": true,
+   "P": 281.0100243000036,
+   "snr": 17.085309150712266,
+   "ntr": 4,
+   "A": -3.1246027963741043,
+   "depth": 0.001192004074698382
+  },
+  {
+   "name": "Kepler-35 b",
+   "src": "kepler",
+   "P_published": 131.5,
+   "null_best": 0.0,
+   "found": false,
+   "P": null,
+   "snr": null,
+   "ntr": null,
+   "A": null,
+   "depth": null
+  },
+  {
+   "name": "Kepler-38 b",
+   "src": "kepler",
+   "P_published": 105.6,
+   "null_best": 0.0,
+   "found": true,
+   "P": 103.73209256803453,
+   "snr": 18.480088744266915,
+   "ntr": 11,
+   "A": 1.0448147690286913,
+   "depth": 0.00029782345127891415
+  },
+  {
+   "name": "Kepler-47 b",
+   "src": "kepler",
+   "P_published": 49.5,
+   "null_best": 11.4936023723806,
+   "found": false,
+   "P": 46.636956838437335,
+   "snr": 22.086576424715194,
+   "ntr": 29,
+   "A": 0.09592904682406052,
+   "depth": 0.0011881424508380877
+  },
+  {
+   "name": "Kepler-64 b",
+   "src": "kepler",
+   "P_published": 138.5,
+   "null_best": 0.0,
+   "found": true,
+   "P": 135.57346965935912,
+   "snr": 16.501380944116466,
+   "ntr": 10,
+   "A": 1.3333393787625882,
+   "depth": 0.0006934728882959608
+  },
+  {
+   "name": "Kepler-413 b",
+   "src": "kepler",
+   "P_published": 66.3,
+   "null_best": 0.0,
+   "found": false,
+   "P": null,
+   "snr": null,
+   "ntr": null,
+   "A": null,
+   "depth": null
+  },
+  {
+   "name": "Kepler-453 b",
+   "src": "kepler",
+   "P_published": 240.5,
+   "null_best": 10.699179604158958,
+   "found": false,
+   "P": null,
+   "snr": null,
+   "ntr": null,
+   "A": null,
+   "depth": null
+  },
+  {
+   "name": "Kepler-1661 b",
+   "src": "kepler",
+   "P_published": 175.1,
+   "null_best": 10.506811044101433,
+   "found": false,
+   "P": null,
+   "snr": null,
+   "ntr": null,
+   "A": null,
+   "depth": null
+  }
+ ]
+}

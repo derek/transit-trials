@@ -11,6 +11,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('CBP_OUT', os.path.join(HERE, '..', 'data'))
 
 
+STAT = os.environ.get('CBP_STAT', 'snr')     # 'snr' (gates v1) or 'snr_cap' (capped score, gates v2)
+
+
+def _stat(peaks):
+    """make p['snr'] the statistic the cutoff is applied to; the uncapped value stays in p['snr_raw']"""
+    for p in peaks:
+        if 'snr_raw' not in p:
+            p['snr_raw'] = p.get('snr'); p['snr'] = p.get(STAT)
+    return peaks
+
+
 def rows(mode):
     """the re-gated lines of one pass; the committed copy is gzipped (the plain files pass 5 MB)"""
     import gzip
@@ -18,7 +29,10 @@ def rows(mode):
         p = os.path.join(OUT, name)
         if os.path.exists(p):
             with op(p, 'rt') as fh:
-                return [json.loads(l) for l in fh if l.strip()]
+                out = [json.loads(l) for l in fh if l.strip()]
+                for r in out:
+                    _stat(r.get('peaks', []))
+                return out
     return []
 
 
@@ -57,7 +71,7 @@ def recovered(r, cut):
 
 def main():
     inv, real, inj = rows('inverted'), rows('real'), rows('injected')
-    N = dict(n_null=len(inv), n_real=len(real), n_injected=len(inj))
+    N = dict(n_null=len(inv), n_real=len(real), n_injected=len(inj), statistic=STAT)
     N['unmeasured_null'] = [(r['tic'], r['error']) for r in inv if 'error' in r]
     N['unmeasured_real'] = [(r['tic'], r['error']) for r in real if 'error' in r]
     nb = null_cut(inv)
@@ -132,6 +146,8 @@ def main():
     kp = os.path.join(OUT, 'known_answers.json')
     if os.path.exists(kp):
         K = json.load(open(kp))
+        for k in K:
+            _stat(k['real']['peaks']); _stat(k['inverted']['peaks'])
         N['known'] = [dict(name=k['name'], src=k['src'], P_published=k['Pp_published'],
                            best=max(([p for p in k['real']['peaks'] if quality(p)]), key=lambda p: p['snr'], default=None),
                            null_best=max((p['snr'] for p in k['inverted']['peaks'] if quality(p)), default=0.0)) for k in K]

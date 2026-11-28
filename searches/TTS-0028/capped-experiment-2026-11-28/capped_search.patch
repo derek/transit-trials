@@ -1,0 +1,283 @@
+diff --git a/searches/TTS-0028/scripts/known_answers.py b/searches/TTS-0028/scripts/known_answers.py
+index 8b15bc0..1bc2149 100644
+--- a/searches/TTS-0028/scripts/known_answers.py
++++ b/searches/TTS-0028/scripts/known_answers.py
+@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools'))
+ import numpy as np
+ from transit import data, circumbinary as cb
+-from run_sample import GATES, clean, OUT
++from run_sample import GATES, clean, OUT, CLIP
+ 
+ BULK = os.environ.get('CBP_BULK', os.path.expanduser('~/.cache/cbp-kepler'))
+ # name, light-curve source, id (TIC or KIC), binary catalogue period (d), published planet period (d)
+@@ -40,7 +40,7 @@ def one(name, src, i, Pb, Pp):
+     out = dict(name=name, src=src, id=i, Pp_published=Pp, binary=info)
+     for mode in ('real', 'inverted'):
+         t0 = time.time()
+-        r = cb.search(L, B, invert=(mode == 'inverted'), pmax=400 if src == 'kepler' else cb.PMAX, npeaks=8)
++        r = cb.search(L, B, invert=(mode == 'inverted'), pmax=400 if src == 'kepler' else cb.PMAX, npeaks=8, clip=CLIP)
+         rows = []
+         for p in r['peaks']:
+             V = cb.vet(r['prepped'], B, p)
+diff --git a/searches/TTS-0028/scripts/run_sample.py b/searches/TTS-0028/scripts/run_sample.py
+index 4b3f154..b44cedc 100644
+--- a/searches/TTS-0028/scripts/run_sample.py
++++ b/searches/TTS-0028/scripts/run_sample.py
+@@ -20,6 +20,7 @@ from transit.outcome import first_failure
+ OUT = os.environ.get('CBP_OUT', os.path.join(HERE, '..', 'data'))
+ TB = '/mnt/project-files/discovery-third-bodies'
+ EXTRA = {53820968: (4.992027, 'tess-spoc'), 64143368: (6.620050, 'qlp')}     # our two new EBs
++CLIP = float(os.environ['CBP_CLIP']) if os.environ.get('CBP_CLIP') else None     # 4 = the capped-score experiment (searches/TTS-0028/capped-experiment-2026-11-28)
+ GATES = yaml.safe_load(open(os.path.join(HERE, 'gates_no_stat.yaml')))
+ NPEAKS = 8
+ 
+@@ -67,10 +68,11 @@ def one(tic, Pcat, src, mode):
+             tg = L['t'][g]
+             inj['n_in_data'] = int(sum(np.min(np.abs(tg - x)) < 0.05 for x in times))   # crossings that fall on data
+             row['injection'] = inj
+-        r = cb.search(L, B, invert=(mode == 'inverted'), npeaks=NPEAKS)
++        r = cb.search(L, B, invert=(mode == 'inverted'), npeaks=NPEAKS, clip=CLIP)
+         kn = known.for_star(tic)
+         row.update({k: r[k] for k in ('n', 'sd', 'pmin', 'pmax', 'n_periods', 'n_swings', 'swing_step', 'eclipse_frac',
+                                       'per_sector_fits')})
++        row['rounds'] = r.get('rounds', 1); row['masked'] = [[round(lo, 3), round(hi, 3)] for lo, hi in r.get('masked', [])]
+         g = data.good(L)
+         row['n_sectors'] = int(len(np.unique(L['s'][g]))); row['span'] = float(np.ptp(L['t'][g]))
+         row['known_host'] = kn.get('host'); row['known_names'] = kn.get('names'); row['lists_fetched'] = kn.get('fetched')
+diff --git a/tests/test_toolkit_circumbinary.py b/tests/test_toolkit_circumbinary.py
+index a014cd4..b9535c2 100644
+--- a/tests/test_toolkit_circumbinary.py
++++ b/tests/test_toolkit_circumbinary.py
+@@ -274,3 +274,67 @@ def test_tce_half_multiples_are_caught():
+     V = copy.deepcopy(GOOD); V.update(P=5.6741 * 5.5, A=0.0)
+     f = first_failure(cb.gate(V, CAL, known=KNOWN))
+     assert f.test == 'K1' and f.outcome == 'fail'
++
++
++# ---------------------------------------------------------------- lone events are masked and the search repeated
++
++def _planet_plus_lone_event():
++    """A shallow planted planet plus one deep lone 8-hour event (a leaked eclipse of a third star)."""
++    L, times = cb.inject(binary_lc(seed=11), B, PP, 0.0012, 7.0, 1521.3, q=Q)
++    hit = np.abs(L['t'] - 1688.4) < 8 / 48.
++    assert not any(abs(x - 1688.4) < 2 for x in times)            # the event is not on a planted crossing
++    L['f'] = L['f'].copy(); L['f'][hit] *= 1 - 0.03
++    return L, np.array(times)
++
++
++def _finds(r, times):
++    for p in r['peaks'][:3]:
++        V = cb.vet(r['prepped'], B, p)
++        ev = [e for e in V['events'] if np.min(np.abs(times - e['tc'])) < 0.3]
++        if abs(p['P'] / PP - 1) < 0.01 and len(ev) >= 0.6 * len(V['events']) and V['ntr'] >= 5:
++            return True
++    return False
++
++
++def test_lone_event_hides_the_planet_from_the_plain_search_only():
++    """The 2026-11-27 loss: one strong lone event took over the list of peaks on 114 of the 187 stars
++    whose planted planet was not picked out. Canary first: the plain search (no cap, no masking) must
++    lose the planet, otherwise this light curve has stopped testing the options. Then each option alone
++    must find it. (Both options are off by default: on the real 282 binaries they did not pay; see
++    searches/TTS-0028/capped-experiment-2026-11-28.)"""
++    L, times = _planet_plus_lone_event()
++    plain = cb.search(L, B)                                         # the default: no cap, no masking
++    assert not _finds(plain, times)
++    assert cb.lone_events(cb.vet(plain['prepped'], B, plain['peaks'][0]))
++    capped = cb.search(L, B, clip=cb.CLIP_SIGMA)                    # capped score, one search
++    assert capped['rounds'] == 1 and _finds(capped, times)
++    r = cb.search(L, B, clip=None, mask_rounds=2)
++    assert r['rounds'] >= 2 and any(lo < 1688.4 < hi for lo, hi in r['masked'])
++    assert _finds(r, times)
++    for x in (capped, r):                                           # vet still sees the untouched light curve
++        assert len(x['prepped'][0]) == len(plain['prepped'][0])
++        assert np.min(x['prepped'][1]) == np.min(plain['prepped'][1])
++
++
++def test_cap_does_not_change_measured_depths(planted):
++    """The cap acts on the search score only: a deep planet is still found and its depth still measured."""
++    L, times = cb.inject(binary_lc(seed=12), B, PP, 0.012, 7.0, 1521.3, q=Q)
++    r = cb.search(L, B, clip=cb.CLIP_SIGMA)
++    V = cb.vet(r['prepped'], B, r['peaks'][0])
++    assert abs(r['peaks'][0]['P'] / PP - 1) < 0.01 and 0.008 < V['depth'] < 0.014
++
++
++def test_a_repeating_signal_is_never_masked(result, planted):
++    """Masking must not touch a signal that repeats: the clean planted planet takes one search."""
++    r = cb.search(planted[0], B, mask_rounds=2)
++    assert r['rounds'] == 1 and r['masked'] == []
++    assert result['rounds'] == 1 and result['masked'] == []
++    assert not cb.lone_events(cb.vet(result['prepped'], B, result['peaks'][0]))
++
++
++def test_lone_event_definition():
++    ev = lambda k, d: dict(tc=1500.0 + 50 * k, dur=0.3, depth=d, err=1e-4, passage=k)
++    assert cb.lone_events(dict(ntr=1, events=[ev(0, 0.01)]))                                  # one passage
++    assert cb.lone_events(dict(ntr=4, events=[ev(0, 0.02), ev(1, 0.001), ev(2, 0.001), ev(3, 0.001)]))   # one carries it
++    assert cb.lone_events(dict(ntr=4, events=[ev(k, 0.002) for k in range(4)])) == []         # even: repeating
++    assert cb.lone_events(dict(ntr=0, events=[])) == []
+diff --git a/tools/transit/circumbinary.py b/tools/transit/circumbinary.py
+index fc2bc8b..5a667d7 100644
+--- a/tools/transit/circumbinary.py
++++ b/tools/transit/circumbinary.py
+@@ -356,7 +356,8 @@ def swing_grid(B, pmax, step):
+     return step * np.arange(-n, n + 1)
+ 
+ 
+-def search(L, B, invert=False, pmin=None, pmax=PMAX, npeaks=5, swing=True, prepped=None, d0=D0_REF, bin_min=BIN_MIN):
++def _search_once(L, B, invert=False, pmin=None, pmax=PMAX, npeaks=5, swing=True, prepped=None, d0=D0_REF, bin_min=BIN_MIN,
++                 clip=None):
+     """Box search on the corrected clock for every trial swing size. `swing=False` searches the ordinary
+     clock only (A = 0): the comparison that shows what the correction buys.
+     Returns dict(peaks=[...], prepped=(t, f, sd, info), ...). Peaks are sorted by SDE: how far the peak
+@@ -371,6 +372,8 @@ def search(L, B, invert=False, pmin=None, pmax=PMAX, npeaks=5, swing=True, prepp
+         raise _data.Unavailable('baseline too short for a planet beyond 4 binary periods')
+     P = _per.grid(span, D0, pmin, pmax)
+     y = 1.0 - f
++    if clip:                                                  # cap how much one point can add (see search)
++        y = np.minimum(y, clip * sd)
+     step = D0 * (pmin / 10) ** (1 / 3.) / 3.0                 # a third of the typical duration at pmin
+     As = swing_grid(B, pmax, step) if swing else np.array([0.0])
+     best = np.zeros(len(P)); bA = np.zeros(len(P)); bt0 = np.zeros(len(P)); bk = np.zeros(len(P), np.int64)
+@@ -424,7 +427,7 @@ def _box_scatter(t, f, i0, n, dur, tc, span=20.0):
+     return float(1.4826 * np.median(np.abs(v - np.median(v))))
+ 
+ 
+-def vet(prepped, B, pk):
++def vet(prepped, B, pk, clip='default'):
+     """Measure every predicted crossing of one peak on the ordinary clock. Returns a dict the
+     circumbinary gates read (calibration/circumbinary_gates_v*.yaml). The unit of evidence is the
+     PASSAGE (one trip of the planet across the line of sight), not the crossing: around a fast binary
+@@ -442,10 +445,15 @@ def vet(prepped, B, pk):
+       phase_spread   how widely the crossings are spread over the binary's cycle (0 = all at the same
+                      binary phase, which is what leftovers of the binary's own eclipses do; 1 = even)
+       frac_missing   share of passages in good data that show no dip (< 1 sigma)
++      snr_cap        the same combined signal with every 30-min point capped at CLIP_SIGMA sigma of dip, as
++                     in the search score: a few huge events (flares seen upside down, leaked eclipses)
++                     cannot carry it
+       n_seen         passages whose own dip is at least 3 sigma (two big events plus an empty third
+                      passage is not three sightings: most strong null signals looked like that)
+     """
+     t, f, sd, _ = prepped
++    clip = CLIP_SIGMA if clip == 'default' else clip
++    cap = clip * sd if clip else None
+     cad = float(np.median(np.diff(t)))
+     tt, st, npass = _crossings(B, pk['P'], pk['A'], pk['t0u'], t[0], t[-1])
+     wins = []                                             # [passage, start, end], overlaps within a passage merged
+@@ -463,17 +471,18 @@ def vet(prepped, B, pk):
+         if n < max(2, 0.5 * d / cad):
+             continue
+         dep = 1.0 - float(np.mean(f[i0:i1]))
++        dcap = float(np.mean(np.minimum(1.0 - f[i0:i1], cap))) if cap else dep     # same cap as the search score
+         err = _box_scatter(t, f, i0, n, d, tc)
+         if not err == err:
+             continue
+         err = max(err, sd / math.sqrt(n))                 # never better than uncorrelated noise
+-        rows.append(dict(tc=float(tc), dur=float(d), depth=dep, err=err, n=int(n), passage=k,
++        rows.append(dict(tc=float(tc), dur=float(d), depth=dep, depth_cap=dcap, err=err, n=int(n), passage=k,
+                          bphase=float(((tc - B.T0) / B.P) % 1)))
+     out = dict(P=pk['P'], A=pk['A'], t0u=pk['t0u'], dur=pk['dur'], sde=pk.get('sde'), power=pk.get('power'),
+                P_over_Pb=pk['P'] / B.P, events=rows, ncross=len(rows), ntr=len({r['passage'] for r in rows}))
+     if not rows:
+         out.update(snr=math.nan, max_ev_frac=math.nan, max_ev_excess=math.nan, depth_med_over_mean=math.nan,
+-                   phase_spread=math.nan, frac_missing=math.nan, depth=math.nan, n_seen=0)
++                   phase_spread=math.nan, frac_missing=math.nan, depth=math.nan, n_seen=0, snr_cap=math.nan)
+         return out
+     dep = np.array([r['depth'] for r in rows]); err = np.array([r['err'] for r in rows])
+     pas = np.array([r['passage'] for r in rows])
+@@ -486,7 +495,9 @@ def vet(prepped, B, pk):
+     pdep = np.array([np.sum(w[pas == k] * dep[pas == k]) for k in up]) / pw   # depth,
+     pshare = np.array([share[pas == k].sum() for k in up])               # share of the signal
+     ph = 2 * np.pi * np.array([r['bphase'] for r in rows])
++    dc = np.array([r['depth_cap'] for r in rows])
+     out.update(depth=d0, snr=float(d0 * math.sqrt(np.sum(w))),
++               snr_cap=float(np.sum(w * dc) / math.sqrt(np.sum(w))),
+                max_ev_frac=float(np.max(pshare) / tot) if tot > 0 else math.nan,
+                max_ev_excess=float(np.max(pshare / tot - pw / np.sum(w))) if tot > 0 else math.nan,
+                depth_med_over_mean=float(np.median(pdep) / np.mean(pdep)) if np.mean(pdep) > 0 else math.nan,
+@@ -496,6 +507,84 @@ def vet(prepped, B, pk):
+     return out
+ 
+ 
++# ---------------------------------------------------------------- search, with lone events masked
++
++CLIP_SIGMA = 4.0         # sigma of dip at which the optional cap acts (search(clip=...), and vet's snr_cap)
++LONE_FRAC = 0.5          # a passage carrying more than this share of a peak's signal is a lone event
++MASK_PAD = 0.25          # days masked on each side of a lone event, at least (or the event's own length)
++
++
++def lone_events(V):
++    """The time windows [(lo, hi), ...] of the one passage that makes this peak, if the peak is a lone
++    event: seen in 2 passages or fewer, or with one passage carrying more than half of the signal.
++    Otherwise []."""
++    ev = V.get('events') or []
++    if not ev:
++        return []
++    w = np.array([1 / e['err'] ** 2 for e in ev]); dep = np.array([e['depth'] for e in ev])
++    pas = np.array([e['passage'] for e in ev])
++    share = {k: float(np.sum(w[pas == k] * dep[pas == k])) for k in np.unique(pas)}
++    tot = sum(v for v in share.values() if v > 0)
++    if tot <= 0:
++        return []
++    k = max(share, key=share.get)
++    if V['ntr'] > 2 and share[k] / tot <= LONE_FRAC:
++        return []
++    return [(e['tc'] - max(e['dur'], MASK_PAD), e['tc'] + max(e['dur'], MASK_PAD)) for e in ev if e['passage'] == k]
++
++
++def search(L, B, invert=False, pmin=None, pmax=PMAX, npeaks=5, swing=True, prepped=None, d0=D0_REF, bin_min=BIN_MIN,
++           mask_rounds=0, clip=None):
++    """Box search on the corrected clock (`_search_once`), with two optional defences against lone
++    strong events. BOTH ARE OFF BY DEFAULT: they were tried on the 282 binaries and did not help.
++
++    One strong lone event on a star (a leaked eclipse of a third star, a glitch, a flare) lifts every
++    period that happens to include it, fills the list of peaks and hides a real repeating signal
++    (114 of the 187 planted planets the first 282-binary run failed to pick out).
++
++    clip         in the search score only, no 30-minute point counts for more than `clip` sigma of dip.
++    mask_rounds  while the strongest peak is a lone event (`lone_events`), cut the lone events of all
++                 current peaks out and search again, at most this many times.
++
++    What happened (searches/TTS-0028/capped-experiment-2026-11-28): masking uncovered 2 of 12 hidden planted
++    planets at twice the run time; the cap (4 sigma) uncovered 4 of the 12 at no extra time, but on
++    the full sample it also let groups of flares through the gates in the upside-down run, the cutoff
++    for 5 or more passages rose from 19.38 to 27.93 (on the capped score `snr_cap`), and planted-planet
++    recovery fell from 23 to 11 of 265. So the default stays the plain search of circumbinary_gates_v1.
++
++    The returned `prepped` is always the unclipped, unmasked light curve.
++    Adds to the result: rounds (searches run), masked (windows cut)."""
++    kw = dict(pmin=pmin, pmax=pmax, npeaks=npeaks, swing=swing, d0=d0, bin_min=bin_min, clip=clip)
++    r = _search_once(L, B, invert=invert, prepped=prepped, **kw)
++    full = r['prepped']
++    t, f, sd, info = full
++    keep = np.ones(len(t), bool)
++    kept, masked, rounds = [], [], 1
++    while True:
++        wins = [lone_events(vet(full, B, p)) for p in r['peaks']]
++        for p, w in zip(r['peaks'], wins):
++            if not w and not any(_per._is_harmonic(p['P'], q['P']) for q in kept):
++                kept.append(dict(p, round=rounds))
++        if rounds > mask_rounds or not r['peaks'] or not wins[0]:
++            lone = [dict(p, round=rounds) for p, w in zip(r['peaks'], wins) if w]
++            break
++        for w in wins:
++            for lo, hi in w:
++                keep &= ~((t >= lo) & (t <= hi)); masked.append((float(lo), float(hi)))
++        if keep.sum() < 0.5 * len(t):
++            lone = [dict(p, round=rounds) for p, w in zip(r['peaks'], wins) if w]
++            break
++        try:
++            r = _search_once(L, B, invert=invert, prepped=(t[keep], f[keep], sd, info), **kw)
++        except _data.Unavailable:
++            lone = []
++            break
++        rounds += 1
++    peaks = sorted(kept, key=lambda p: -p['sde']) + lone          # repeating signals first, lone events after
++    r = dict(r, peaks=peaks[:max(npeaks, len(kept))], prepped=full, rounds=rounds, masked=masked, n=int(len(t)))
++    return r
++
++
+ # ---------------------------------------------------------------- gates
+ 
+ def load_gates(version):
