@@ -16,6 +16,8 @@
                "description": "Case number; the folder is named after it."},
     "code_name": {"type": "string", "pattern": "^[A-Z][a-z]{2,15}$",
                   "x-hint": "one capitalised word of 3-16 letters, such as \"Ember\"; run: python3 site/tools/new_case_ids.py"},
+    "code_name_why": {"$ref": "#/$defs/text", "x-hint": "one plain sentence on why the code name fits, from the case's own story",
+                      "description": "Shown under the name on the case page."},
     "kind": {"$ref": "#/$defs/kind"},
     "verdict": {"$ref": "#/$defs/verdict"},
     "order": {"type": "integer", "description": "Optional sort position."},

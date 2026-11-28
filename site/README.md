@@ -44,6 +44,7 @@ name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
 aka: HD 12345               # optional
 number: TTC-0007            # case number (Transit Trials Case), 4 digits, never reused; must match the folder name
 code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
+code_name_why: A small, cool red dwarf that glows faintly, like an ember.   # one plain sentence, shown under the name
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
 versions:                   # case versions, oldest first (docs/VERSIONING.md); the build checks every rule
