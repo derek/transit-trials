@@ -1,11 +1,21 @@
-"""The CI shortcut for website-only pull requests must never skip signal tests for anything else."""
+"""The CI shortcuts (tools/ci_scope.py) must never skip a test that a change could affect.
+
+- website-only changes run the website tests;
+- cases, reports, docs and search folders the slow tests don't read run everything but the slow tests;
+- anything else (code, cutoffs, test data, the slow tests, a search folder they read) runs everything;
+- a draft gets the quick tests at most, and the full suite once it is marked ready.
+"""
 import os
+import re
 import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import ci_scope  # noqa: E402
+
+SLOW_IDS = {'TTS-0013', 'TTS-0053'}
 
 
 def test_website_only_change_runs_website_tests():
@@ -13,16 +23,62 @@ def test_website_only_change_runs_website_tests():
 
 
 @pytest.mark.parametrize('paths', [
+    ['cases/TTC-0001/case.yaml'],
+    ['cases/TTC-0001/REPORT.md', 'site/content/runs.yaml'],
+    ['docs/PROCESS_GUIDE.md', 'README.md', 'AGENTS.md'],
+    ['searches/TTS-0040/REPORT.md', 'searches/TTS-0040/data/peaks.csv'],
+    ['reviews/2026-11-27-ffi-detection-recheck.md'],
+    ['tests/test_gates_go_red.py'],                         # a fast test: it still runs in "quick"
+])
+def test_results_change_skips_only_the_slow_tests(paths):
+    assert ci_scope.scope(paths, slow_ids=SLOW_IDS) == 'quick'
+
+
+@pytest.mark.parametrize('paths', [
     [],                                                     # nothing known: run everything
     ['site/templates/base.html', 'tools/gates.py'],         # one signal file is enough
+    ['cases/TTC-0001/case.yaml', 'tools/transit/vet.py'],
     ['calibration/vetting_gates_v1.yaml'],
-    ['cases/TTC-0001/case.yaml'],
-    ['searches/TTS-0001/REPORT.md'],
-    ['tests/test_gates.py'],
+    ['tests/test_scorecard.py'],                            # the slow tests themselves
+    ['tests/test_toolkit_search.py'],
+    ['tests/conftest.py'],
+    ['tests/scorecard_baseline.json'],                      # test data
+    ['tests/expected_values.json'],
+    ['searches/TTS-0053/data/long_tois.csv'],               # a search folder the scorecard reads
+    ['searches/TTS-0013/data/x.json'],
+    ['searches/eb-search-2026-11-24/REPORT.md'],            # not a numbered search folder
+    ['requirements.lock'],
     ['.github/workflows/ci.yml'],
     ['tools/ci_scope.py'],
     ['site/../tools/gates.py'],
+    ['cases/../tools/gates.py'],
     ['sitemap/tools.py'],
+    ['setup.py'],                                           # an unknown top-level file
 ])
 def test_anything_else_runs_the_full_suite(paths):
-    assert ci_scope.scope(paths) == 'full'
+    assert ci_scope.scope(paths, slow_ids=SLOW_IDS) == 'full'
+
+
+def test_draft_gets_quick_tests_until_ready():
+    assert ci_scope.scope(['tools/gates.py'], slow_ids=SLOW_IDS, draft=True) == 'quick'
+    assert ci_scope.scope(['site/static/style.css'], slow_ids=SLOW_IDS, draft=True) == 'site'
+    assert ci_scope.scope([], slow_ids=SLOW_IDS, draft=True) == 'quick'
+
+
+def test_go_red_a_search_folder_read_by_the_slow_tests_is_not_quick():
+    """The real list, from the code: every search folder tools/scorecard.py names must force the full suite."""
+    named = set(re.findall(r'TTS-\d{4}', open(os.path.join(ROOT, 'tools', 'scorecard.py')).read()))
+    assert named, 'scorecard.py names no search folder: update this test'
+    found = ci_scope.slow_inputs()
+    assert named <= found
+    for sid in named:
+        assert ci_scope.scope([f'searches/{sid}/data/x.csv']) == 'full'
+
+
+def test_slow_tests_exist_and_the_jobs_cover_every_test():
+    for t in ci_scope.SLOW_TESTS:
+        assert os.path.exists(os.path.join(ROOT, t)), t
+    quick, full = ci_scope.pytest_args('quick'), ci_scope.pytest_args('full')
+    assert all(f'--ignore={t}' in quick for t in ci_scope.SLOW_TESTS)
+    # full = this job plus the scorecard job: only the scorecard is left out here
+    assert full == f'tests --ignore={ci_scope.SCORECARD_TEST}'
