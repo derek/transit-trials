@@ -3,31 +3,100 @@
 
 Reads the changed file paths (one per line) on stdin and prints one word:
 
-  site   every changed file is website-only, so only the website tests need to run
-  full   anything else, or nothing to go on: run everything
+  site    every changed file is website-only: run the website tests
+  quick   nothing changed that the slow simulated-search tests read (SLOW_TESTS below): run every
+          test except those (all known answers, go-red, frozen-cutoff and site tests still run)
+  full    anything else, or nothing to go on: run everything
 
-It fails towards "full": an empty list, or any file outside the website, means the whole suite runs.
-The website's templates, styles, scripts and wording cannot change how a signal is found or judged.
-`site/content/tests.yaml` and `site/content/runs.yaml` are website wording too; case files, search
-folders, calibration files and tools are not, and always get the full suite.
+It fails towards "full". An empty list, a path it does not recognise, or any file under tools/,
+calibration/, .github/, a requirements file, a test data file, one of the slow tests themselves or a
+search folder named in tools/ or the slow tests means the whole suite runs. Case folders, reports,
+docs and the website cannot change how a signal is found or judged, so they get "quick".
+
+A nightly run of the full suite on main (.github/workflows/ci.yml, schedule) catches anything this
+rule wrongly treats as safe.
+
+`--draft` caps the answer at "quick": a draft pull request gets the quick tests while it is being
+worked on, and the full suite when it is marked ready for review (that event starts a new run).
+
+`--pytest-args SCOPE` prints the pytest arguments for the second test job of that scope.
 """
+import os
+import re
 import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SITE_ONLY = ('site/',)
 SITE_FILES = ('tests/test_site.py',)
 
+# The slow group: about 97% of the suite's run time (timed 28 Nov 2026). They simulate light curves and
+# re-run the search on them, so they read only code, cutoffs, their own test files and a few search folders.
+SCORECARD_TEST = 'tests/test_scorecard.py'
+SLOW_TESTS = (SCORECARD_TEST, 'tests/test_toolkit_search.py', 'tests/test_toolkit_deep.py',
+              'tests/test_toolkit_circumbinary.py')
 
-def scope(paths):
+# Folders and top-level files that the slow tests never read. Everything else counts as code.
+QUICK_DIRS = ('cases/', 'docs/', 'reviews/', 'site/')
+QUICK_FILES = ('README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'LICENSE-CC-BY-4.0.txt', 'tests/test_site.py')
+SEARCH_ID = re.compile(r'searches/(TTS-\d{4})/')
+
+
+def slow_inputs(root=ROOT):
+    """Search folders (TTS-NNNN) named anywhere in tools/ or the slow tests: their files can change a slow result."""
+    files = [os.path.join(root, p) for p in SLOW_TESTS + ('tests/conftest.py',)]
+    for d, _, names in os.walk(os.path.join(root, 'tools')):
+        files += [os.path.join(d, n) for n in names if n.endswith('.py')]
+    ids = set()
+    for f in files:
+        try:
+            ids |= set(re.findall(r'TTS-\d{4}', open(f, encoding='utf-8').read()))
+        except OSError:
+            pass
+    return ids
+
+
+def _quick_ok(p, slow_ids):
+    if p.startswith(QUICK_DIRS) or p in QUICK_FILES:
+        return True
+    if p.startswith('tests/'):
+        # another fast test file: it still runs in "quick"; data files and the slow tests do not qualify
+        return p.endswith('.py') and '/' not in p[len('tests/'):] and p not in SLOW_TESTS + ('tests/conftest.py',)
+    m = SEARCH_ID.match(p)
+    return bool(m) and m.group(1) not in slow_ids
+
+
+def scope(paths, slow_ids=None, draft=False):
+    sc = _scope(paths, slow_ids)
+    return 'quick' if draft and sc == 'full' else sc
+
+
+def _scope(paths, slow_ids=None):
     paths = [p.strip() for p in paths if p.strip()]
     if not paths:
         return 'full'
     for p in paths:
         if p.startswith('/') or '..' in p.split('/'):
             return 'full'
-        if not (p.startswith(SITE_ONLY) or p in SITE_FILES):
-            return 'full'
-    return 'site'
+    if all(p.startswith(SITE_ONLY) or p in SITE_FILES for p in paths):
+        return 'site'
+    slow_ids = slow_inputs() if slow_ids is None else slow_ids
+    if all(_quick_ok(p, slow_ids) for p in paths):
+        return 'quick'
+    return 'full'
+
+
+def pytest_args(sc):
+    """Arguments for the main test job. In "full" the scorecard runs in a job of its own, side by side."""
+    if sc == 'site':
+        return 'tests/test_site.py tests/test_ci_scope.py'
+    if sc == 'quick':
+        return 'tests ' + ' '.join(f'--ignore={t}' for t in SLOW_TESTS)
+    return f'tests --ignore={SCORECARD_TEST}'
 
 
 if __name__ == '__main__':
-    print(scope(sys.stdin.read().splitlines()))
+    if sys.argv[1:2] == ['--pytest-args']:
+        print(pytest_args(sys.argv[2]))
+    else:
+        print(scope(sys.stdin.read().splitlines(), draft='--draft' in sys.argv[1:]))
