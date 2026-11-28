@@ -52,8 +52,8 @@
 
 <section class="wrap section">
   <div class="sectionhead"><h2>Highlights</h2><a href="{{ root }}cases/#highlights">Why each matters, and what would settle it {{ icon('arrow') }}</a></div>
-  <ul class="cards">
-    {% for c in highlights %}{{ case_card(c, root) }}{% endfor %}
+  <ul class="hl-list">
+    {% for c in highlights %}{{ case_card(c, root, highlight=True, first=loop.first) }}{% endfor %}
   </ul>
   <p class="small">The finds that have survived every test so far. Every other case, including the ones ruled out, is on the <a href="{{ root }}cases/">Cases</a> page.</p>
 </section>

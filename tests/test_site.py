@@ -186,7 +186,7 @@ def test_cases_page_leads_with_highlights_of_surviving_cases(built):
             assert c['verdict'] in ('survives', 'strong') and f'id="{slug}"' in page
         else:
             assert f'id="{slug}"' not in page
-    assert n >= 1 and full.count('class="card casecard"') == len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
+    assert n >= 1 and full.count('class="card hl hl2 casecard"') == len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
     assert 'badge v-survives' not in page                  # implied by being in this section
     assert 'highlights/' not in read('index.html')         # no page of its own any more
     assert 'url=../cases/#highlights' in read('highlights', 'index.html')   # the old address forwards
@@ -517,7 +517,7 @@ def test_case_pages_show_triceratops_scores(built):
     other = read('cases', 'ttc-0021', 'index.html')
     assert 'records this test as “fail”' in other      # the log's "fail" is explained next to the scores
     cards = read('cases', 'index.html')
-    assert re.search(r'FPP</abbr> 1.4%', cards)
+    assert re.search(r'Planet probability</span> <strong>98.6%</strong>', cards)   # 100% - FPP 1.4%, same card as Highlights
     for f in CASE_FILES:                                 # every fpp result shows its numbers
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
@@ -706,8 +706,25 @@ def test_home_lists_only_the_highlights(built):
     cases = [yaml.safe_load(open(f)) for f in glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml'))]
     hl = [c for c in cases if c.get('highlight')]
     assert hl and '<h2>Highlights</h2>' in home and '<h2>Cases</h2>' not in home
-    assert home.count('class="card casecard"') == len(hl)
+    assert home.count('class="card hl hl2"') == len(hl)
     assert 'href="cases/"' in home                      # full list still one click away
+
+
+def test_every_case_gets_the_same_card(built):
+    # Derek, 2026-11-28: the full list uses the Highlights card: pictures, plain numbers, link to the case file.
+    full = read('cases', 'index.html')
+    listed = full[full.index('id="all"'):]
+    n = len(glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml')))
+    assert listed.count('class="hl-pics"') == n and listed.count('Case File') == n
+    assert listed.count('class="badge v-') >= n           # the list still shows each case's status
+    decoy = listed[listed.index('Decoy'):]
+    decoy = decoy[:decoy.index('</li>')]
+    assert 'Planet probability' not in decoy and 'failed' in decoy   # ruled out: no planet score, the failed tests show
+
+
+def test_card_numbers_keep_their_units():
+    assert site_build.short_value('1.45 (1.36-1.57) Earth radii (author: 1.4 ± 0.1)') == '1.4 Earth radii'
+    assert site_build.short_value('11.718161 ± 0.0001 days') == '11.7 days'
 
 
 # ---- Data sources page (site/content/sources.yaml) ----
@@ -950,7 +967,7 @@ def test_case_page_shows_number_follow_up_history_and_score_date(built):
     page = read('cases', 'ttc-0007', 'index.html')
     assert 'TTC-0007' in page and 'Worth following up' in page and 'Verdict history' in page
     assert 'last updated 2026-11-27' in page
-    assert 'updated 2026-11-27' in read('cases', 'index.html')
+    assert 'Scored 2026-11-27' in read('cases', 'index.html')
     assert 'AI agents run this work' in read('index.html')
     for f in CASE_FILES:                                     # every page, not only the flagship
         c = yaml.safe_load(open(f, encoding='utf-8'))

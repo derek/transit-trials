@@ -558,3 +558,9 @@ details.card.ds > summary h3::after { content: " +"; color: var(--accent); font-
 details.card.ds[open] > summary h3::after { content: " −"; }
 details.card.ds[open] > summary { margin-bottom: 10px; }
 details.fold { margin-top: 8px; }
+
+/* Full-list cards use the Highlights card (28 Nov 2026): the old whole-card link would cover the pictures and the ⓘ */
+.hl2.casecard { display: grid; }
+.hl2.casecard[hidden] { display: none; }
+.hl2.casecard h3 a::after { content: none; }
+.hl2 .tally { margin: 12px 0 0; font-size: .9rem; }
