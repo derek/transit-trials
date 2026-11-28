@@ -1005,7 +1005,7 @@ def test_every_case_explains_its_code_name(built):
         c = yaml.safe_load(open(f))
         assert str(c.get('code_name_why', '')).strip(), f'{f}: add code_name_why'
     page = read('cases', 'ttc-0003', 'index.html')
-    assert '<p class="codewhy">Why “Stowaway”? Its eclipses first showed up hidden' in page
+    assert '<p class="codewhy"><strong>Behind the name:</strong> Its eclipses first showed up hidden' in page
 
 
 def test_duplicate_code_name_is_rejected(monkeypatch):

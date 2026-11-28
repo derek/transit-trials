@@ -9,7 +9,7 @@
   <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}{{ meta_badges(c) }}</div>
   <h1><span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span></h1>
   {% if c.aka is defined %}<p class="aka">Also known as {{ c.aka }}</p>{% endif %}
-  {% if c.code_name_why is defined %}<p class="codewhy">Why “{{ c.code_name }}”? {{ c.code_name_why }}</p>{% endif %}
+  {% if c.code_name_why is defined %}<p class="codewhy"><strong>Behind the name:</strong> {{ c.code_name_why }}</p>{% endif %}
   <p class="lede">{{ c.headline }}</p>
   {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
