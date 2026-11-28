@@ -1,0 +1,66 @@
+schema: 1
+id: TIC 255921197
+name: BD+70 1123
+aka: TYC 4455-1250-1
+kind: triple-star
+verdict: lead
+found: {date: 2026-11-28, run: etv-search-2}
+headline: A hot star's eclipses every 21 hours run 10 minutes early and late on a 2.8-year cycle, as an unseen third star would cause.
+summary: |
+  BD+70 1123 is a star a little hotter and larger than the Sun, about 950 light-years away. TESS
+  sees it dim by about 2 to 3% every 0.89 days, as a companion passes in front of it.
+
+  From 2019 to 2024 these eclipses arrive up to about 10 minutes early, then 10 minutes late, on
+  a cycle of about 2.8 years. The simplest cause is a third star circling the pair, swinging it
+  nearer and farther so that the light takes more or less time to reach us. Gaia also sees the
+  system's path across the sky curving. The third star would have to be fairly heavy (at least
+  about 1.4 Suns), which still needs checking against the light we see.
+status_line: Unconfirmed signal. A third star fits the timing, but it would have to be heavy and its light has not been looked for; no pixel test yet.
+facts:
+  - {label: Eclipses, value: "every 0.8893 days", source: ../../searches/TTS-0058/data/etv_summary.csv}
+  - {label: Timing swing, value: "±10.3 minutes (light-travel orbit, ± 0.1)", source: ../../searches/TTS-0058/data/fits/255921197.json}
+  - {label: Third star's orbit, value: "1,040 ± 6 days (2.8 years)", source: ../../searches/TTS-0058/data/fits/255921197.json}
+  - {label: Third star's minimum mass, value: "about 1.4 to 1.6 Suns", note: "for a pair of 2.0 to 2.6 Suns, not yet weighed", source: ../../searches/TTS-0058/README.md}
+  - {label: Distance, value: "about 950 light-years (Gaia parallax 3.44 mas)", source: ../../searches/TTS-0058/data/gaia_shortlist.csv}
+tests:
+  - {test: null_run, outcome: pass, result: "Timing score 9,855 against a sample cutoff of 3,098, the 95th percentile of fake eclipses copied into 270 stars' own data."}
+  - {test: noise_ceiling, outcome: pass, result: "The wobble is 19.2 minutes peak to peak; the largest of 12 fakes in the star's own data reached 0.57. 34 times larger (rule: 5 times)."}
+  - {test: wobble_recovery, outcome: pass, result: "The same wobble planted in the star's own data came back with the right size and period at full, half and quarter size: 9 of 9 tries."}
+  - {test: pri_sec, outcome: unmeasured, result: "Only one kind of eclipse is visible, so we can't check that both move together."}
+  - {test: faint_neighbour, outcome: pass, result: "Every other Gaia star within 60 arcseconds is at least 4.2 magnitudes fainter: too faint to make these eclipses."}
+  - {test: pixels, outcome: unmeasured, result: "No pixel test was run."}
+  - {test: independent, outcome: pass, result: "Gaia DR3 fits an accelerating path across the sky (Acceleration7 solution, RUWE 4.5): a separate sign of a companion. Gaia gives no orbit."}
+  - {test: physics, outcome: unmeasured, result: "A normal star of at least 1.4 Suns would supply a third or more of the system's light. That has not been looked for in the eclipse shape; if it is missing, the light-travel reading is in trouble."}
+  - {test: known, outcome: pass, result: "No third star or timing study found (scripted look-up of ADS, SIMBAD, VizieR and VSX, 28 Nov 2026; the 2024 and 2026 north-pole timing papers do not list it)."}
+caveats:
+  - "The third star comes out heavy. Unless its light is found, a different cause of the timing change (or a dark companion) would be needed."
+  - "A 2025 study lists this star as a possible pulsating star of two kinds (gamma Doradus / delta Scuti hybrid). Pulsations repeat in hours to days and should not make a 2.8-year cycle, but they add scatter to each eclipse time."
+next_steps:
+  - "Fit the eclipses with a third-light term, and run a pixel test."
+  - "Gaia DR4 (December 2026) should show the 2.8-year orbit in the star's position."
+figures:
+  - {src: figures/oc_255921197.png, alt: "Eclipse times minus a constant schedule, in minutes, swinging between about minus 10 and plus 10 minutes from 2019 to 2024.", caption: "Eclipse timing. Top: how early or late each eclipse came (large dots are sector averages). Bottom: eclipse depth."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search report, href: ../../searches/TTS-0058/README.md}
+follow_up:
+  - {who: project, what: "Look for the third star's light in the eclipse fit; pixel test."}
+  - {who: data, when: "December 2026", what: "Gaia DR4 should show the 2.8-year orbit in the star's position."}
+literature:
+  checked: '2026-11-28'
+  searched: Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX), plus the 2024 and 2026 north-pole timing papers matched by TIC number (literature/literature_lookup.json)
+  items:
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 255921197 as an eclipsing binary with a 0.8893-day period.
+  - label: Chen et al. 2022, ApJS 263, 34 (delta Scuti pulsators in TESS eclipsing binaries)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..263...34C/abstract
+    id: 2022ApJS..263...34C
+    says: A search for delta Scuti pulsations in 6,431 TESS eclipsing binaries; SIMBAD links this star to it.
+number: TTC-0027
+code_name: Anchor
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-28, verdict: lead, why: "First result of the tests: a third star is the likely cause and its timing orbit is measured, but the pixel test has not been run."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case."}

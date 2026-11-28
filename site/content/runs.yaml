@@ -790,3 +790,21 @@
     - {label: Not ruled out, n: 1, note: "TIC 289623211: false-positive probability 9.5% (range 8.9-10.0% over 20 runs), shape test not measured; an unconfirmed signal"}
   completeness: "Not a search. The re-check of 330 signals rejected by over-strict checks is listed (searches/TTS-0056/data/overstrict_signals.csv) and waits for the archive"
   source: searches/TTS-0056/README.md
+- id: etv-search-2
+  number: TTS-0058
+  name: Hidden-third-star search, round 2
+  date: 2026-11-28
+  kind: stars
+  sample: "363 eclipsing star pairs from the TESS eclipsing-binary catalogue that the project had never timed: 208 near the north ecliptic pole and 156 in a southern band next to round 1"
+  result: "Three new third-star candidates with measured orbits (TIC 237290473, BD+70 1123 and HD 160861), all unconfirmed signals until a pixel test is run; one triple proposed from Gaia data in 2023 confirmed by eclipse timing; nine more pairs with a real timing change but no measurable orbit yet"
+  funnel:
+    - {label: Stars searched, n: 363}
+    - {label: Eclipsing pairs timed, n: 334}
+    - {label: Above the sample's null cutoff, n: 43}
+    - {label: Wobble 5x larger than the star's own fakes, n: 18}
+    - {label: Third-star-like and not already published, n: 12}
+    - {label: Orbit measurable (planted wobble recovered at quarter size), n: 6}
+    - {label: New probable third stars (unconfirmed signals), n: 3}
+  completeness: "Each shortlisted pair's noise ceiling comes from 12 fake eclipses in its own data; the planted-wobble test recovered orbits down to 1-2.6 minutes in the six best pairs. Wobbles under about 1-3 minutes or slower than about 5 years are mostly out of reach. Source: searches/TTS-0058/data/ceiling_result.csv"
+  source: searches/TTS-0058/README.md
+  folders: [searches/TTS-0058/]

@@ -1,0 +1,70 @@
+schema: 1
+id: TIC 237290473
+name: TIC 237290473
+aka: 2MASS J20032322+7331458
+kind: triple-star
+verdict: lead
+found: {date: 2026-11-28, run: etv-search-2}
+headline: Two cool stars eclipsing each other every 20 hours, with eclipses that run up to 8 minutes early and late on a 3.6-year cycle.
+summary: |
+  Two cool orange-red stars, about 1,270 light-years away, orbit each other every 0.83 days and
+  eclipse each other on every turn.
+
+  Over 2019 to 2024 the eclipses arrive up to about 8 minutes early, then up to 8 minutes late,
+  and repeat on a cycle of about 3.6 years. Both kinds of eclipse move together. That is what
+  happens when a third star circles the pair and carries it nearer to us and farther away: the
+  light has a different distance to travel. Gaia also sees the system's path across the sky
+  curving, a separate sign of an unseen companion.
+status_line: Unconfirmed signal. A third star is the likely cause and its timing orbit is measured; the pixel test that would make it a vetted candidate has not been run.
+facts:
+  - {label: Eclipses, value: "every 0.8324 days", source: ../../searches/TTS-0058/data/etv_summary.csv}
+  - {label: Timing swing, value: "±7.7 minutes (light-travel orbit, ± 0.04)", source: ../../searches/TTS-0058/data/fits/237290473.json}
+  - {label: Third star's orbit, value: "1,333 ± 6 days (3.6 years)", source: ../../searches/TTS-0058/data/fits/237290473.json}
+  - {label: Third star's minimum mass, value: "about 0.5 to 0.6 Suns", note: "for a pair of 1.0 to 1.3 Suns, not yet weighed", source: ../../searches/TTS-0058/README.md}
+  - {label: Distance, value: "about 1,270 light-years (Gaia parallax 2.56 mas)", source: ../../searches/TTS-0058/data/gaia_shortlist.csv}
+tests:
+  - {test: null_run, outcome: pass, result: "Timing score 135,516 against a sample cutoff of 3,098, the 95th percentile of fake eclipses copied into 270 stars' own data."}
+  - {test: noise_ceiling, outcome: pass, result: "The wobble is 17.3 minutes peak to peak; the largest of 12 fakes in the star's own data reached 0.77. 22 times larger (rule: 5 times)."}
+  - {test: wobble_recovery, outcome: pass, result: "The same wobble planted in the star's own data came back with the right size and period at full, half and quarter size: 9 of 9 tries."}
+  - {test: pri_sec, outcome: pass, result: "Deeper and shallower eclipses move together (average swing 7.8 minutes, half-difference 0.3 minutes), as a third star causes; a turning orbit would move them apart."}
+  - {test: faint_neighbour, outcome: pass, result: "The brightest other Gaia star within 60 arcseconds is 0.7 magnitudes fainter and 52 arcseconds away: too far and too faint to make eclipses 12 to 27% deep."}
+  - {test: pixels, outcome: unmeasured, result: "No pixel test was run."}
+  - {test: independent, outcome: pass, result: "Gaia DR3 fits an accelerating path across the sky (Acceleration7 solution, RUWE 2.2): a separate sign of a companion. Gaia gives no orbit."}
+  - {test: physics, outcome: pass, result: "A third star of at least about 0.5 to 0.6 Suns would add about a quarter of the light: possible for this pair, not yet checked in the eclipse shape."}
+  - {test: known, outcome: pass, result: "No third star or timing study found (scripted look-up of ADS, SIMBAD, VizieR and VSX, 28 Nov 2026; the 2024 and 2026 north-pole timing papers do not list it)."}
+caveats:
+  - "The minimum mass depends on the pair's mass, which nobody has measured; 1.0 to 1.3 Suns is a guess from the TESS catalogue."
+  - "A 2026 study (Zasche) shows almost all sub-day 'eccentric' binaries are really circular; this pair's shallower eclipse sits slightly off half phase in our fold (0.47), which we have not looked into."
+next_steps:
+  - "A pixel test, and a check for the third star's light in the eclipse shape."
+  - "Gaia DR4 (December 2026) should show the 3.6-year orbit on the sky."
+figures:
+  - {src: figures/oc_237290473.png, alt: "Eclipse times minus a constant schedule, in minutes, rising and falling by about 8 minutes between 2019 and 2024, with blue and orange points (two kinds of eclipse) moving together.", caption: "Eclipse timing. Top: how early or late each eclipse came (blue deeper, orange shallower; large dots are sector averages). Bottom: eclipse depth."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search report, href: ../../searches/TTS-0058/README.md}
+follow_up:
+  - {who: data, when: "December 2026", what: "Gaia DR4 should show the 3.6-year orbit in the star's position."}
+  - {who: project, what: "Pixel test and a third-light check in the eclipse fit."}
+literature:
+  checked: '2026-11-28'
+  searched: Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX), plus the 2024 and 2026 north-pole timing papers matched by TIC number (literature/literature_lookup.json)
+  items:
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 237290473 as an eclipsing binary with a 0.8324-day period.
+  - label: Tang et al. 2025, AJ 170, 356 (eccentric eclipsing binaries in TESS)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..356T/abstract
+    id: 2025AJ....170..356T
+    says: Includes this star in a sample of eclipsing binaries with eccentric orbits.
+  - label: Zasche 2026, arXiv 2609.26036
+    url: https://ui.adsabs.harvard.edu/abs/2026arXiv260926036Z/abstract
+    id: 2026arXiv260926036Z
+    says: Re-examines over 140 binaries with periods under a day that were published as eccentric and finds over 98% are circular; mentions this star by its TIC and UCAC4 numbers.
+number: TTC-0026
+code_name: Waltz
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-28, verdict: lead, why: "First result of the tests: a third star is the likely cause and its timing orbit is measured, but the pixel test has not been run."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case."}
