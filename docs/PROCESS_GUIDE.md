@@ -290,7 +290,7 @@ From the stellar re-test:
 - Disclose the AI assistance.
 - Open every report with the result, in the first sentence (it may be read aloud).
 - No papers on the project's own initiative (27 Nov 2026): draft one only when Derek asks. Existing drafts stay as they are.
-- Submission rules are in the [README](../README.md#5-submission-the-rules-for-reporting-a-candidate); the steps for sharing a Strong candidate with ExoFOP and its follow-up observers are in [SHARING.md](SHARING.md). Each case page offers a starter package (case notes, data, scores, verdict history, code links), built by `site/build.py`; drafts and `paper/` folders are never put in it.
+- Submission rules and the steps for sharing a Strong candidate with ExoFOP and its follow-up observers are in [SHARING.md](SHARING.md). Each case page offers a starter package (case notes, data, scores, verdict history, code links), built by `site/build.py`; drafts and `paper/` folders are never put in it.
 - **Website** ([site/README.md](../site/README.md)). The project's display name is *Transit Trials* (27 Nov); the repository and web address stay `transit-trial`. A search's `site/content/runs.yaml` entry counts toward the homepage's stars-searched-per-day figure only if its first funnel label is "Stars searched" (or "Eclipsing binaries searched" / "timed"). Any archive newly used by `tools/` needs an entry in `site/content/sources.yaml` (the Data page) in the same PR, or the build fails. Case pages draw an artist's impression from the case's own numbers (`site/art.py`); give it better numbers with an `art:` block, and keep picture-only changes under `site/` so CI runs only the website tests.
 
 ## Tier ladder (27 Nov 2026)
