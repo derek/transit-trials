@@ -12,7 +12,7 @@
   <h2 id="hl-head">Highlights</h2>
   <p>The finds most worth a closer look. Each has survived every vetting test this project can run on public data, and each has a specific observation that would settle it. None is confirmed: they are candidates until someone makes that observation.</p>
   <ul class="hl-list">
-    {% for c in highlights %}{{ highlight_card(c, root) }}{% endfor %}
+    {% for c in highlights %}{{ highlight_card(c, root, loop.first) }}{% endfor %}
   </ul>
 </section>
 {% endif %}
