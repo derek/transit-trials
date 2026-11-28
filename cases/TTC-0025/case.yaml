@@ -1,0 +1,96 @@
+schema: 1
+id: TIC 289623211
+name: TIC 289623211.01
+aka: 2MASS J16564552+6318543
+kind: planet-candidate
+verdict: lead
+order: 32
+found: {date: 2026-11-25, run: planet-run-1}
+origin: own
+publication: {state: none}
+headline: A very faint dip every 2.3 days on a nearby red dwarf. If it is on the star, the body is a little smaller than Earth. It passes every test we could measure, but it is not strong enough to call a candidate.
+summary: |
+  This small red star, 135 light years away, dims by 0.05% every 2.30312 days. Our first planet search flagged it
+  on 25 Nov 2026 as a weak lead. On 28 Nov we put it through the full set of vetting tests as part of an audit of
+  old decisions.
+
+  It passed every test that could be measured. The TESS images put the dip on this star and exclude every
+  neighbour bright enough to cause it. The dip's length fits the star's density. An independent vetting package,
+  LEO-Vetter, raises no flag. When the schedule is fixed from one half of the data, the dip shows up on time and at
+  the same depth in the other half.
+
+  It is still only an **unconfirmed signal**, for three reasons. The false-positive probability from TRICERATOPS is
+  9.5%, against the 1.5% a Strong candidate needs. The dip is too shallow for the shape test, which could not be
+  measured. And the search score that looks at each observing season separately is below its cutoff, so the
+  detection rests on the all-data score alone. A dip this shallow, on a star watched this long, is also where a
+  faint leftover instrument pattern could hide.
+
+  NASA has not listed it as a candidate. NASA's own search of this star flagged only an unrelated signal, which was
+  later labelled a false positive.
+status_line: An unconfirmed signal, not a candidate. Not ruled out, not confirmed, not submitted anywhere.
+facts:
+  - {label: Period, value: "2.30312 days", source: searches/TTS-0056/data/leads_deep.json}
+  - {label: Dip depth, value: "520 ± 43 ppm (0.05%), 341 dips over 37 TESS sectors", source: searches/TTS-0056/data/leads_deep.json}
+  - {label: Dip length, value: "0.97 hours (fit)", source: searches/TTS-0056/data/leads_deep.json}
+  - {label: Size if on the star, value: "about 0.77 ± 0.08 Earth radii", note: "radius ratio 0.0228 ± 0.0023 times a star of 0.31 solar radii", source: searches/TTS-0056/data/leads_deep.json}
+  - {label: Star, value: "red dwarf, 0.31 solar radii, 0.29 solar masses, 41.4 parsecs (135 light years) away", note: "size and mass from its infrared brightness and Gaia distance", source: searches/TTS-0056/data/leads_deep.json}
+  - {label: TRICERATOPS FPP, value: "mean 0.095 over 20 runs (range 0.089 to 0.100); NFPP 0.00044 (0.00042 to 0.00047)", note: "assumes the dip is real and a typical target", source: data/triceratops_20runs_2026-11-28.json}
+  - {label: Search score, value: "all-data score 38.4 (cutoff 14.86); per-season score 10.2, below its cutoff of 12.0", source: searches/TTS-0056/README.md}
+tests:
+  - {test: known, outcome: info, result: "Not a TOI or CTOI, not a NASA confirmed planet and not in the T16 list (lists fetched 26-28 Nov 2026). NASA's 2-minute search flagged this star three times, each time at an unrelated period of 884.9 days (no simple ratio to 2.30312 days), and the ExoMiner++ catalogue labels those detections false positives. MAST holds no TESS-SPOC full-frame detection report for the star (fetched 28 Nov 2026). No paper names this signal (literature/literature_lookup.json)."}
+  - {test: null_run, outcome: caveat, result: "The all-data search score is 38.4 against a cutoff of 14.86 set from upside-down light curves. The score that takes each season separately is 10.2, below its cutoff of 12.0, so the detection rests on the all-data score alone."}
+  - {test: odd_even, outcome: pass, result: "Odd dips 444 ± 61 ppm, even dips 596 ± 60 ppm: 1.8 sigma apart, within the limit."}
+  - {test: secondary, outcome: pass, result: "Half-way between dips: -12 ± 43 ppm, nothing there."}
+  - {test: seasons, outcome: pass, result: "Seen in all four observing seasons (signal-to-noise 5.6, 3.6, 6.5, 7.9)."}
+  - {test: rotation, outcome: pass, result: "No brightness cycle related to the dip; the strongest is a very weak one near 9.5 days."}
+  - {test: density, outcome: pass, result: "The dip's shape implies a star of density 8.8 solar; we measure 9.7 ± 0.9 from its brightness and distance."}
+  - {test: shape, outcome: unmeasured, result: "The dip is too shallow for the light curve to rule out a large grazing body."}
+  - {test: pixels, outcome: pass, result: "In the TESS images (37 sectors) the target is the best source of the dip; the next-best star fits worse by Δχ² 15.2."}
+  - {test: faint_neighbour, outcome: pass, result: "3 catalogued stars near the target are bright enough to cause the dip if they were eclipsed; the pixels exclude all 3. A second method, measured on 7 neighbours farther out, excludes all 7."}
+  - {test: aperture, outcome: unmeasured, result: "Recorded only. The dip is too weak to tell on-target from one pixel away (score 0.66 ± 0.52)."}
+  - {test: holdout, outcome: pass, result: "Recorded only (a new check, not yet scored). With the schedule fixed from one half of the data, the other half shows the dip on time in both directions: signal-to-noise 8.0 and 7.5, at 0.91 and 0.98 of the fitted depth."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.095 as the mean of 20 runs (range 0.089 to 0.100), NFPP 0.00044 (0.00042 to 0.00047). The first is above the 0.015 line for a Strong candidate; the nearby-star part is below its 0.001 line. Nearly all of the 9.5% is one case: a planet circling an unseen companion star bound to the target (9.2%). Not a rejection. Assumes the dip is real and a typical target. Run on 28 Nov 2026 (UTC)."}
+  - {test: companion, outcome: pass, result: "Gaia RUWE 1.14, no orbit, acceleration or eclipse solution, and no sign of a blended second star."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "Gaia publishes no usable speed measurement for this star."}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia eclipsing binary within 2 arcminutes."}
+triceratops: {runs: ["data/triceratops_20runs_2026-11-28.json"], adjusted: false, note: "Twenty runs on 28 Nov 2026 (UTC) with the final fit and nothing removed by hand. About 9 points of the 9.5% are a planet circling an unseen companion star bound to the target, which no test here can exclude."}
+caveats:
+  - "The dip is 0.05% deep. On a star watched for 37 sectors, a faint leftover instrument pattern could add up to something this small, and the false-positive calculation does not test for that. The held-out check speaks against it, but that check is new and has not been scored yet."
+  - "The per-season search score is below its cutoff."
+  - "The shape test could not be measured, so a large body grazing the star's edge is not excluded by the light curve alone."
+  - "An unseen companion star bound to the target is not excluded. If the dip were on such a companion, the body would be larger than stated."
+  - "This star's results prompted a change to how candidate lists are built (docs/MOTIVATED_BY.md), so it stays an unconfirmed signal until new data confirms it."
+next_steps:
+  - "Score the held-out check on known planets and false positives, so its pass here can count."
+  - "A sharp image of the star would show or exclude a close companion, which is most of the 9.5%."
+  - "We send nothing to ExoFOP or anyone else without Derek's go-ahead."
+figures:
+  - {src: figures/fold_run1.png, alt: "Four panels of the TESS light curve folded every 2.30312 days: a dip about 0.05% deep at the centre, odd and even dips overlapping, a flat line half-way between dips, and the dip in each of four observing seasons.", caption: "From the first search (25 Nov 2026): the folded dip, odd against even dips, the full orbit, and each observing season."}
+links:
+  - {label: Short report, href: REPORT.md}
+  - {label: The re-check that tested it, href: searches/TTS-0056/README.md}
+  - {label: Deep-test details, href: searches/TTS-0056/data/leads_deep.json}
+  - {label: First search, href: cases/TTC-0007/REPORT.md}
+code_name: Whisper
+follow_up:   # worth following up: the specific next step
+  - {who: project, what: "Score the held-out check on known planets and false positives, then judge this signal again."}
+  - {who: professional, what: "Sharp imaging to look for a companion star within about 1 arcsecond."}
+scores_updated: 2026-11-28   # date of the newest TRICERATOPS run shown
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and VSX, by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json). Six more papers that SIMBAD links to this star are survey catalogues we have not read row by row; they are listed in that file.
+  items:
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Lists two NASA detections on this star, both at 884.9 days, and labels both false positives. It lists nothing at 2.3 days.
+  - label: Heinze et al. 2018, AJ 156, 241 (ATLAS catalogue of variable stars)
+    url: https://ui.adsabs.harvard.edu/abs/2018AJ....156..241H/abstract
+    id: 2018AJ....156..241H
+    says: Lists a source 2 arcseconds from this star in its "dubious" class, meaning the variability it measured is probably not real.
+number: TTC-0025
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-25, verdict: lead, why: "Flagged as a weak lead by the first planet search. The full vetting tests on 28 Nov 2026 ruled nothing out but left it short of a candidate."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case: the full vetting tests of 28 Nov, run with method v1.1."}

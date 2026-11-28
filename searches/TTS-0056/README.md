@@ -22,7 +22,7 @@ More on TIC 167088080, from `data/leads_deep.json`: the dip is 0.08% deep and to
 pixels, so which star dims is not measured; the shape test is not measured either. The new held-out check sees the
 signal again in data that had no say in its timing (S/N 5.2 in the weaker direction), but at half the depth of the
 other half of the data, the edge of what that check accepts. A dip whose depth halves between two halves of the
-data fits LEO-Vetter's verdict. Neither star gets a case page from this run: one failed a test, the other is not strong.
+data fits LEO-Vetter's verdict. Neither star gets a case page from this run: one failed a test, the other is not strong. (Later on 28 Nov Derek chose to give TIC 289623211 a case page as an unconfirmed signal: `cases/TTC-0025/`.)
 
 More on TIC 289623211: 341 dips of 0.05% every 2.30312 days, seen over 37 sectors. All seven neighbours bright
 enough to cause the dip are excluded by the pixels, and the chance that the dip belongs to a known nearby star is
