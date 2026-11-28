@@ -836,3 +836,17 @@
   completeness: "Each shortlisted pair's noise ceiling comes from 12 fake eclipses in its own data; the planted-wobble test recovered orbits down to 1-2.6 minutes in the six best pairs. Wobbles under about 1-3 minutes or slower than about 5 years are mostly out of reach. Source: searches/TTS-0060/data/ceiling_result.csv"
   source: searches/TTS-0060/README.md
   folders: [searches/TTS-0060/]
+- id: longperiod-north-cvz-s1
+  number: TTS-0061
+  name: Long-period planets, Sun-like and orange dwarfs, northern continuous-viewing zone
+  date: 2026-11-28
+  kind: planets
+  sample: 243 Sun-like and orange (G and K) dwarfs within 5° of the north ecliptic pole, T mag < 11, a median 38 TESS sectors each, searched for orbits up to 400 days
+  result: "Clean negative. 46 new signals stood out and each failed a cheap check; most long ones sit near one year or fail the odd/even check, an instrument pattern. NASA's 177-day candidate TOI-2091.01 shows its first two dips but none at four later predicted times"
+  funnel:
+    - {label: Stars searched, n: 243, note: "real and upside-down; none unmeasured"}
+    - {label: Signals that stood out, n: 68, note: "on 41 stars"}
+    - {label: Not already known, n: 46, note: "22 match NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: odd/even 19, wavy light between dips 14, one dip only 7, second eclipse 5, depth 1"}
+  completeness: "40 fake planets of 2-8 Earth radii at 20-300 days: 26 found, 18 passed the gates. Beyond 100 days: 6 of 15 found, 2 passed, so a negative there is weak"
+  source: searches/TTS-0061/data/injections.json
