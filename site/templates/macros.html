@@ -49,6 +49,6 @@
           {% for o in ['pass', 'caveat', 'fail', 'unmeasured'] %}{% if c.counts[o] %}<span class="t-{{ o }}">{{ icon(outcomes[o].icon) }}{{ c.counts[o] }} {{ outcomes[o].label|lower }}</span>{% endif %}{% endfor %}
         </p>
       </div>
-      <p class="small hl-more"><a href="{{ cu }}">Full {{ c.number }} Case File {{ icon('arrow') }}</a></p>
+      <p class="small hl-more"><a href="{{ cu }}">{{ c.number }} case file {{ icon('arrow') }}</a></p>
     </li>
 {% endmacro %}

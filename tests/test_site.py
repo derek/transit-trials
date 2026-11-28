@@ -765,7 +765,7 @@ def test_every_case_gets_the_same_card(built):
     full = read('cases', 'index.html')
     listed = full[full.index('id="all"'):]
     n = len(glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml')))
-    assert listed.count('class="hl-pics"') == n and listed.count('Case File') == n
+    assert listed.count('class="hl-pics"') == n and listed.count(' case file <') == n
     assert listed.count('class="badge v-') >= n           # the list still shows each case's status
     decoy = listed[listed.index('Decoy'):]
     decoy = decoy[:decoy.index('</li>')]
