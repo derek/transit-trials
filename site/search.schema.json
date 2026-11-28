@@ -18,6 +18,9 @@
                      "x-hint": "an ISO date-time with a time zone, such as 2026-12-01T14:30:00Z",
                      "description": "Optional finish time; without it the build uses the utc in the folder's provenance.json."},
     "kind": {"$ref": "#/$defs/run_kind"},
+    "status": {"enum": ["done", "prepared"], "default": "done",
+               "x-hint": "done = the search ran; prepared = a star list or other groundwork for a search that has not run yet",
+               "description": "Optional, default done. A prepared entry is listed on the Searches page but never counts as stars searched on the homepage."},
     "sample": {"$ref": "#/$defs/text", "description": "Which stars or signals were searched, in plain words."},
     "result": {"$ref": "#/$defs/text", "description": "The outcome in one or two plain sentences, misses included."},
     "funnel": {

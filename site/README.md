@@ -212,6 +212,7 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
   date: 2026-12-01          # YYYY-MM-DD, the day it ran
   finished_utc: 2026-12-01T14:30:00Z   # optional; else the utc in the folder's provenance.json
   kind: planets             # planets | stars (eclipsing binaries, third stars, other star systems)
+  status: done              # optional: done (default) | prepared (a star list or groundwork; never counted as stars searched)
   sample: 3,000 red dwarfs with 10 or more TESS sectors
   result: Clean negative. No new signal passed the gates
   funnel:                   # counts at each stage, in order; start with "Stars searched" for a fresh light-curve search
@@ -229,6 +230,13 @@ its source or in its folders list, that ids and numbers are unique, and that eve
 is claimed by some search. Funnel counts are whole numbers; a funnel `label:` or `note:` holding a comma or
 a colon must be quoted, or YAML splits it (this once turned a label into an unknown field).
 The search's kinds are read from the schema (`build.RUN_KINDS`).
+
+**Stars searched on the homepage.** The headline count and the stars-a-day figure add up the first funnel
+step of the same searches (`build.searched_runs`): runs whose first step is "Stars searched", "Eclipsing
+binaries searched" or "... timed", and whose `status` is not `prepared`. Re-checks of known signals,
+upside-down copies and prepared star lists (start their funnel with "Stars listed" and set
+`status: prepared`) are listed on the Searches page but not counted. A star searched by two searches
+counts twice.
 
 **Provenance.** Each `provenance.json` under `searches/` is checked against
 [`provenance.schema.json`](provenance.schema.json): the fields `tools/provenance.py` writes (`utc`,

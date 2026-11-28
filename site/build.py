@@ -1287,6 +1287,11 @@ def check_run_schema(runs):
     for i, r in enumerate(runs):
         who = (r.get('number') or r.get('id') or f'entry {i + 1}') if isinstance(r, dict) else f'entry {i + 1}'
         bad += [f'{who}: {m}' for m in schema_problems(r, SEARCH_SCHEMA)]
+    for i, r in enumerate(runs):   # a star list made ready for later must say so, or it would count as searched
+        if isinstance(r, dict) and r.get('status', 'done') != 'prepared' and r.get('funnel') and \
+                isinstance(r['funnel'][0], dict) and r['funnel'][0].get('label') == 'Stars listed':
+            bad.append(f"{r.get('number') or r.get('id') or f'entry {i + 1}'}: starts with \"Stars listed\", so it is a "
+                       'prepared star list: add "status: prepared" (it then does not count as stars searched)')
     if bad:
         raise SchemaError('site/content/runs.yaml does not match site/search.schema.json:\n  - ' + '\n  - '.join(bad))
 
@@ -1378,14 +1383,21 @@ def check_search_folders(runs, searches_dir=None):
 
 
 # Runs whose first step is a light-curve search of a fresh set of stars. Re-checks of known
-# objects (TOI re-vets, claims, catalogue cross-checks) and upside-down calibration runs are left out.
+# objects (TOI re-vets, claims, catalogue cross-checks), upside-down calibration runs and
+# prepared star lists (status: prepared, first step "Stars listed") are left out.
 PACE_LABEL = re.compile(r'(Stars|Eclipsing binaries) (searched|timed)')
+
+
+def searched_runs(runs):
+    """The runs that count as stars searched on the homepage: light-curve searches of fresh stars
+    that have run. Both the headline count and the stars-a-day figure use this one list."""
+    return [r for r in runs if r.get('status', 'done') != 'prepared' and PACE_LABEL.fullmatch(r['funnel'][0]['label'])]
 
 
 def search_pace(runs):
     """Stars searched per day, from site/content/runs.yaml: stars in light-curve searches,
     divided by the calendar days from the first search to the latest one (both counted)."""
-    rows = [r for r in runs if PACE_LABEL.fullmatch(r['funnel'][0]['label'])]
+    rows = searched_runs(runs)
     if not rows:
         return None
     dates = [datetime.date.fromisoformat(str(r['date'])) for r in rows]
@@ -1571,7 +1583,7 @@ def build():
         matrix.append(row)
 
     stats = {
-        'stars': sum(r['funnel'][0]['n'] for r in runs),
+        'stars': sum(r['funnel'][0]['n'] for r in searched_runs(runs)),
         'pace': search_pace(runs),
         'runs': len(runs),
         'cases': len(cases),
