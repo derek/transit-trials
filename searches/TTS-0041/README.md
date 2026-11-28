@@ -73,6 +73,8 @@ was fixed (it left out the background-star scenarios). Re-run through `vetters.t
 NFPP about 0, still above the 0.015 bar. Raw: `data/deep_info/93622019_triceratops_20runs_2026-11-28.json`.
 A first attempt two hours earlier returned *unmeasured* because the Gaia look-up failed
 (`data/deep_info/93622019_triceratops_20runs_attempt1_unmeasured.json`); it is kept and not quoted.
+TIC 445886244, same settings, on our image-cutout photometry: mean FPP 0.58 (range 0.52 to 0.63), NFPP 0.41
+(0.33 to 0.47); its three earlier runs are replaced too. Raw: `data/deep_info/445886244_triceratops_20runs_2026-11-28.json`.
 
 ## Side finding about Gaia's periods
 
