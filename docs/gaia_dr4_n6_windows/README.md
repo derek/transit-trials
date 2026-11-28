@@ -120,5 +120,15 @@ python3 docs/gaia_dr4_n6_windows/ephem.py docs/gaia_dr4_n6_windows/inputs.yaml e
 python3 docs/gaia_dr4_n6_windows/windows.py docs/gaia_dr4_n6_windows/inputs.yaml ephem.json \
     docs/gaia_dr4_n6_windows/gost_2026-11-28.csv docs/gaia_dr4_n6_windows/cases_gaia.json n6_windows.csv n6_summary.csv
 (cd docs/gaia_dr4_n6_windows/dr3_check && python3 check.py)
+python3 docs/gaia_dr4_n6_windows/case_forecasts.py   # numbers for the case pages' dated N6 forecasts
 ```
+
+## Forecasts on the case pages (28 Nov 2026)
+
+`case_forecasts.py` turns the two tables into `cases/<case>/predictions/gaia_dr4_snapshots.json` for Graze,
+Metronome, Trinity and Ember, which back their dated "What we expect to see" forecasts (Graze P3, Metronome P2,
+Trinity P2, Ember P2). Goliath (P3), Sprint (P2) and Stowaway (P3) already had a snapshot forecast and were left
+as written. It sets no threshold: the pass and fail lines are N6's. Note that `mean_depth_in_dip_ppm` in
+`n6_summary.csv` is the cautious depth (the smallest the timing range allows); the forecasts quote the
+best-estimate mean next to it.
 Run from the repository root. `provenance.json` records the inputs, code version and model.
