@@ -3,11 +3,11 @@
 **Status: unconfirmed signal.** A third star is the likely cause. The timing change is clean and large, but its full cycle is longer than the data so far.
 
 * **What it is.** HD 160861 is an F5 star about 340 light-years away (V = 8.1). A 1976 study measured its 2.506-day spectroscopic orbit; TESS shows that the partner also eclipses it.
-* **What we found.** We timed 481 eclipses over 2019–2024 in the round-2 hidden-third-star search ([TTS-0058](../../searches/TTS-0058/README.md)).
+* **What we found.** We timed 481 eclipses over 2019–2024 in the round-2 hidden-third-star search ([TTS-0059](../../searches/TTS-0059/README.md)).
   * They drift from about 5 minutes late to 5 minutes early and back.
   * Deeper and shallower eclipses move together (4.95-minute average swing, 0.12-minute difference): the mark of a third star.
 * **Orbit.**
-  * The full light-travel fit gives 3,089 ± 141 days with eccentricity 0.71, longer than the 1,897-day span of usable data. So the period is rough: roughly 6 to 8 years ([fit](../../searches/TTS-0058/data/fits/233193944.json)).
+  * The full light-travel fit gives 3,089 ± 141 days with eccentricity 0.71, longer than the 1,897-day span of usable data. So the period is rough: roughly 6 to 8 years ([fit](../../searches/TTS-0059/data/fits/233193944.json)).
   * The third star weighs at least about 0.4–0.5 Suns, about 1% of the light. That fits nobody having seen it.
 * **Noise checks.**
   * The swing is 68 times the largest of 12 fake wobbles from the star's own data.

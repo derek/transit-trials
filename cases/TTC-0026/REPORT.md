@@ -3,9 +3,9 @@
 **Status: unconfirmed signal.** A third star is the likely cause. The timing orbit is measured. No pixel test has been run, and the pair has not been weighed.
 
 * **What it is.** Two cool stars, about 1,270 light-years away, eclipse each other every 0.8324 days. TESS watched them in 25 sectors from 2019 to 2024.
-* **What we found.** We timed 1,304 eclipses in the round-2 hidden-third-star search ([TTS-0058](../../searches/TTS-0058/README.md)).
+* **What we found.** We timed 1,304 eclipses in the round-2 hidden-third-star search ([TTS-0059](../../searches/TTS-0059/README.md)).
   * The eclipses swing up to about 8 minutes early and late on a repeating cycle.
-  * Fitted as light-travel time, the third star's orbit is 1,333 ± 6 days, with a swing of 7.69 ± 0.04 minutes and eccentricity 0.28 ([fit](../../searches/TTS-0058/data/fits/237290473.json)).
+  * Fitted as light-travel time, the third star's orbit is 1,333 ± 6 days, with a swing of 7.69 ± 0.04 minutes and eccentricity 0.28 ([fit](../../searches/TTS-0059/data/fits/237290473.json)).
   * For a pair of 1.0–1.3 Suns, the third star weighs at least about 0.5–0.6 Suns.
 * **Both eclipses move together.** The deeper and shallower eclipses shift by the same amount: an average swing of 7.8 minutes, against a 0.3-minute difference. A third star moves both the same way; a turning orbit would move them apart.
 * **Noise checks.**

@@ -1,4 +1,4 @@
-# TTS-0058: hidden third stars, round 2 (eclipse timing of 363 more eclipsing pairs)
+# TTS-0059: hidden third stars, round 2 (eclipse timing of 363 more eclipsing pairs)
 
 **Result: three new probable third stars, each with a measured timing orbit**: TIC 237290473 ("Waltz", 3.6-year orbit), BD+70 1123 (TIC 255921197, "Anchor", 2.8 years) and HD 160861 (TIC 233193944, "Beacon", roughly 6 to 8 years). All three are unconfirmed signals for now, because none has had a pixel test. Nine more pairs show a real timing change that we can't yet pin down. Run on 28 Nov 2026. Nothing was sent outside the project.
 
@@ -95,3 +95,5 @@ The minimum mass assumes a pair mass of 1.0–1.3 Suns (TIC 237290473), 2.0–2.
 - Verdicts table: sample `etv-ncvz-sband-ebs`, runs `2026-11-28_etv-ncvz-sband-ebs_1be047` (all rows) and `_3655f5` (corrected tier of the three cases: the first run's verdict rows called them weak candidates, a tier the site keeps for planet candidates; those rows are marked superseded).
 
 New process steps are in [PROCESS_NOTES.md](PROCESS_NOTES.md).
+
+This search was first filed as TTS-0058. That number went to the Gaia DR4 star-list run, which merged first, so this folder was renumbered to TTS-0059 before it reached main.

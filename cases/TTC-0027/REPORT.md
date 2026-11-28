@@ -3,9 +3,9 @@
 **Status: unconfirmed signal.** A third star is the likely cause. The timing orbit is measured. The third star's light and the pixels have not been checked.
 
 * **What it is.** BD+70 1123 is an F-type star about 950 light-years away. It dims by 2–3% every 0.8893 days. Only one kind of eclipse is visible.
-* **What we found.** We timed 361 eclipses over 2019–2024 in the round-2 hidden-third-star search ([TTS-0058](../../searches/TTS-0058/README.md)).
+* **What we found.** We timed 361 eclipses over 2019–2024 in the round-2 hidden-third-star search ([TTS-0059](../../searches/TTS-0059/README.md)).
   * They swing about ±10 minutes on a repeating cycle.
-  * As light-travel time, the third star's orbit is 1,040 ± 6 days, with a swing of 10.3 ± 0.1 minutes and eccentricity 0.38 ([fit](../../searches/TTS-0058/data/fits/255921197.json)).
+  * As light-travel time, the third star's orbit is 1,040 ± 6 days, with a swing of 10.3 ± 0.1 minutes and eccentricity 0.38 ([fit](../../searches/TTS-0059/data/fits/255921197.json)).
 * **Noise checks.**
   * The swing is 34 times the largest of 12 fake wobbles from the star's own data.
   * The same wobble planted in those fakes came back at full, half and quarter size (9 of 9).

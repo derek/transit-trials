@@ -19,11 +19,11 @@ summary: |
   explain.
 status_line: Unconfirmed signal. A clean, large timing change from a probable third star; its full orbit is longer than the data and no pixel test has been run.
 facts:
-  - {label: Eclipses, value: "every 2.5055 days", source: ../../searches/TTS-0058/data/etv_summary.csv}
-  - {label: Timing swing, value: "about ±5 minutes, 2019 to 2024", source: ../../searches/TTS-0058/data/ceiling_result.csv}
-  - {label: Third star's orbit, value: "roughly 6 to 8 years (fit 3,089 ± 141 days, longer than the 1,897-day data span)", source: ../../searches/TTS-0058/data/fits/233193944.json}
-  - {label: Third star's minimum mass, value: "about 0.4 to 0.5 Suns", note: "for a pair of 2.1 to 2.8 Suns; rough, because the orbit is not complete", source: ../../searches/TTS-0058/README.md}
-  - {label: Distance, value: "about 340 light-years (Gaia parallax 9.61 mas)", source: ../../searches/TTS-0058/data/gaia_shortlist.csv}
+  - {label: Eclipses, value: "every 2.5055 days", source: ../../searches/TTS-0059/data/etv_summary.csv}
+  - {label: Timing swing, value: "about ±5 minutes, 2019 to 2024", source: ../../searches/TTS-0059/data/ceiling_result.csv}
+  - {label: Third star's orbit, value: "roughly 6 to 8 years (fit 3,089 ± 141 days, longer than the 1,897-day data span)", source: ../../searches/TTS-0059/data/fits/233193944.json}
+  - {label: Third star's minimum mass, value: "about 0.4 to 0.5 Suns", note: "for a pair of 2.1 to 2.8 Suns; rough, because the orbit is not complete", source: ../../searches/TTS-0059/README.md}
+  - {label: Distance, value: "about 340 light-years (Gaia parallax 9.61 mas)", source: ../../searches/TTS-0059/data/gaia_shortlist.csv}
 tests:
   - {test: null_run, outcome: pass, result: "Timing score 304,619 against a sample cutoff of 3,098, the 95th percentile of fake eclipses copied into 270 stars' own data."}
   - {test: noise_ceiling, outcome: pass, result: "The wobble is 9.5 minutes peak to peak; the largest of 12 fakes in the star's own data reached 0.14. 68 times larger (rule: 5 times)."}
@@ -44,7 +44,7 @@ figures:
   - {src: figures/oc_233193944.png, alt: "Eclipse times minus a constant schedule, in minutes, falling from plus 5 to minus 5 minutes between 2019 and 2022 and rising again by 2024, blue and orange points together.", caption: "Eclipse timing. Top: how early or late each eclipse came (blue deeper, orange shallower; large dots are sector averages). Bottom: eclipse depth."}
 links:
   - {label: Case report, href: REPORT.md}
-  - {label: Search report, href: ../../searches/TTS-0058/README.md}
+  - {label: Search report, href: ../../searches/TTS-0059/README.md}
 follow_up:
   - {who: data, when: "December 2026", what: "Gaia DR4 should show the orbit in the star's position."}
   - {who: project, what: "Pixel test; add new TESS sectors to close the cycle."}
