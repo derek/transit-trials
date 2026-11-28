@@ -592,8 +592,8 @@ def copy_case_assets(cases, site):
 
 
 def card_facts(c, n=3):
-    """Up to n of the case's own facts for its Highlights card: size first, then the clock, then the dip."""
-    order = [r'^size', r'^period|^outer orbit|^inner pair|^eclipsing pair', r'dip depth|eclipse depth', r'dip length|timing swing|third star']
+    """Up to n of the case's own facts for its Highlights card: size first, then the clock."""
+    order = [r'^size', r'^period|^outer orbit|^inner pair|^eclipsing pair', r'third star|timing swing']   # no dip depths: they mean little to most readers (Derek)
     skip = r'^(star|distance|brightness|triceratops|search score)'
     out = []
     for pat in order:
