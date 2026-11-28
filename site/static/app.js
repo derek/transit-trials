@@ -94,14 +94,14 @@
       var d = group.dataset.default;
       if (d && group.querySelector('.chip[data-value="' + d + '"]')) choose(d);
     });
-    // Order: most interesting (the page's own order, worked out at build time), newest change, or case number.
+    // Order: most interesting (the page's own order, worked out at build time), newest change, newest case, or search.
     var sorter = document.querySelector('.chips[data-sort]');
     if (sorter) {
       var sel = sorter.querySelector('select');
       var keys = {
         place: function (c) { return [+c.dataset.place]; },
         updated: function (c) { return [-(+c.dataset.updated.replace(/-/g, '')), +c.dataset.place]; },
-        num: function (c) { return [c.dataset.num]; },
+        num: function (c) { return [-(+c.dataset.num.replace(/\D/g, ''))]; },   // newest case first
         search: function (c) { return [c.dataset.search, c.dataset.num]; }
       };
       function order(by) {
