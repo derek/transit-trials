@@ -39,7 +39,7 @@ facts:
   - {label: Dip length, value: "2.9 hours (fit)", source: searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019.json}
   - {label: Size if on the star, value: "about 13.5 Earth radii with our star size (1.22 solar radii); about 15.7 with Gaia's (1.41)", note: "radius ratio 0.102 ± 0.002", source: searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019.json}
   - {label: Star, value: "F-type, 6,100-6,500 K, about 590 parsecs, TESS magnitude 12.2", source: searches/gaia-transit-candidates-2026-11-27/data/sample_known.csv}
-  - {label: TRICERATOPS FPP, value: "0.022, 0.036, 0.062 in three runs (NFPP about 0)", source: searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_s1.json}
+  - {label: TRICERATOPS FPP, value: "mean 0.025 over 20 runs (range 0.014 to 0.033); NFPP about 0", source: searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_20runs_2026-11-28.json}
   - {label: Search score, value: "SDE 145 (cutoff 12.0; best upside-down signal 10.1)", source: searches/gaia-transit-candidates-2026-11-27/numbers.json}
 tests:
   - {test: known, outcome: info, result: "Not a TOI or CTOI, not a NASA confirmed planet, not in T16, no SPOC detection (lists fetched 26-27 Nov 2026). MAST holds no TESS-SPOC full-frame light curve or detection report for this star, so NASA's full-frame search never ran on it (searches/gaia-transit-candidates-2026-11-27/data/ffi_tce_check.json, 27 Nov). Listed by Gaia DR3 as a transit candidate. No paper names it (ADS, 27 Nov)."}
@@ -55,20 +55,20 @@ tests:
   - {test: faint_neighbour, outcome: pass, result: "12 catalogued stars are bright enough to cause the dip if they were eclipsed; the pixels exclude all of them."}
   - {test: aperture, outcome: unmeasured, result: "The aperture-size test could not tell on-target from one pixel away (recorded only)."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag."}
-  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.022, 0.036 and 0.062 in three runs, above the 0.015 validation line; chance of a nearby star causing it about zero (NFPP below 1e-75)."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.025 as the mean of 20 runs (range 0.014 to 0.033), above the 0.015 validation line; chance of a nearby star causing it about zero (NFPP below 1e-40). Re-run on 28 Nov 2026 (UTC) with the final fit and the background-star scenarios included; three earlier runs (0.022, 0.036, 0.062) are replaced."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 0.90, no orbit, acceleration or eclipse solution."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 7.0 km/s; the cutoff is 8.4 km/s."}
   - {test: gaia_eb_neighbour, outcome: pass, result: "One Gaia eclipsing binary within 2 arcminutes, not at this period."}
-triceratops: {runs: ["searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_s*.json"]}
+triceratops: {runs: ["searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_20runs_2026-11-28.json"], adjusted: false, superseded: ["searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_s*.json"], note: "Twenty runs on 28 Nov 2026 (UTC) with the final fit, one exposure length and its own noise level, and the background-star scenarios included. The mean is above the 1.5% line, so this is not a validation.", superseded_note: "They were three single runs made before a toolkit bug was fixed on 27 Nov 2026; the bug left out the background-star scenarios."}
 caveats:
-  - "The TRICERATOPS scores (FPP 0.022-0.062) are above the 0.015 line for statistical validation, and were computed before the 27 Nov fix to its background-star scenarios; they are due a re-run."
+  - "The TRICERATOPS score (FPP 0.025, mean of 20 runs) is above the 0.015 line for statistical validation, so this is not a validated planet. Almost all of the 2.5% is the chance of an eclipsing pair of stars at this position."
   - "Surviving our tests does not make it a planet. A giant planet, a brown dwarf and a small star are the same size; only radial-velocity measurements can tell them apart."
   - "Too big for our small-planet gates (8 Earth radii limit). A giant planet, a brown dwarf and a small star all look like this in a light curve."
   - "Our star size (1.22 solar radii, 6,500 K) and Gaia's (1.41, 6,075 K) disagree by 14%, so the companion's size is uncertain by about as much."
   - "QLP light curves only (no SPOC light curve). The TIC lists 19% extra light from neighbours; if QLP does not remove it, the dip and the size are somewhat larger."
 next_steps:
   - "Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second."
-  - "Re-run TRICERATOPS more times and with any new sectors."
+  - "Re-run TRICERATOPS when new sectors arrive."
   - "We send nothing to ExoFOP or anyone else without Derek's go-ahead."
 figures:
   - {src: figures/fold.png, alt: "The TESS light curve folded every 2.1239 days: a flat-bottomed dip about 11 parts per thousand deep lasting about 3 hours, and a flat line half-way between dips.", caption: "QLP light curves folded at the TESS period."}
@@ -82,7 +82,7 @@ highlight:
   follow_up:
     - {who: professional, what: "Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second."}
     - {who: amateur, what: "A 1% dip on a magnitude-12 star every 2.1 days is within reach of a well-equipped amateur telescope, which could confirm the timing and depth from the ground."}
-    - {who: project, what: "Re-run TRICERATOPS with the background-star fix."}
+    - {who: project, what: "Re-run the false-positive score when new TESS sectors arrive (the 28 Nov re-run with the background-star fix gave 2.5%)."}
 number: TT-0023
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-27, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
