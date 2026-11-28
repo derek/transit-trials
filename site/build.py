@@ -597,9 +597,9 @@ def card_facts(c, site_cfg, n=3):
     Star systems: how fast the pair circles, how fast the third star circles them (or how far it shifts the
     eclipses, if its orbit is not measured), and how far away it is."""
     stars = c['kind'] in ('triple-star', 'eclipsing-binary')
-    order = ([r'^eclipsing pair|^inner pair', r'^outer orbit', r'^timing swing', r'^distance'] if stars
+    order = ([r'^eclipsing pair|^inner pair', r'^outer orbit', r'^timing swing'] if stars
              else [r'^size', r'^period|^outer orbit|^inner pair|^eclipsing pair', r'third star|timing swing'])
-    skip = r'^(star|brightness|triceratops|search score)' + ('' if stars else r'|^distance')
+    skip = r'^(star|brightness|triceratops|search score|distance)'
     out = []
     for pat in order:
         for f in c.get('facts', []):
@@ -612,7 +612,25 @@ def card_facts(c, site_cfg, n=3):
     for f in out:
         f['card_value'] = short_value(f['value'])
         f['card_label'] = labels.get(f['label'], f.get('shown', f['label']))
-    return out[:n]
+    out = out[:n - 1]
+    d = card_distance(c)
+    if d:
+        out.append(d)
+    return out
+
+
+def card_distance(c):
+    """Distance from Earth for a Highlights card, from the case's own Distance fact or the parsecs in its Star fact."""
+    for f in c.get('facts', []):
+        if re.match(r'distance', f['label'], re.I) or re.match(r'star$', f['label'], re.I):
+            v = str(f['value'])
+            ly = re.search(r'(about )?[\d,.]+ light-years', v)
+            pc = re.search(r'([\d,.]+) parsecs', v)
+            if ly or pc:
+                text = ly.group(0) if ly else 'about ' + f'{float(f"{_n(pc.group(1)) * 3.2616:.2g}"):,.0f}' + ' light-years'
+                return {'label': f['label'], 'value': v, 'source': f['source'], 'card_label': 'Distance from Earth',
+                        'card_value': text}
+    return None
 
 
 def short_value(v):
