@@ -4,7 +4,7 @@ Releases are made automatically when the method changes (docs/VERSIONING.md), an
 list every merged pull request. This file holds the hand-written notes for releases that need explaining in
 plain words: the first one, major steps, and method changes worth a paragraph. Newest at the top.
 
-## v1.2
+## v1.3
 
 **TRICERATOPS uses our pixel test.** The false-positive score no longer asks whether the dip is on a nearby star
 that our pixel test has already clearly excluded (`deep_tests_v7`, `vetters.pixel_drops`). A neighbour is left out
