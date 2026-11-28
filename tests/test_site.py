@@ -448,7 +448,40 @@ def breakers():
     def bad_doi(c):
         c['versions'][-1]['doi'] = 'zenodo 123'
 
-    return [no_versions, version_not_quoted, version_unknown_pipeline, version_wrong_verdict,
+    def misspelt_field(c):
+        c['follow_ups'] = c.pop('next_steps', ['x'])      # a typo is an unknown field, not a missing optional one
+
+    def unknown_nested_field(c):
+        c['tests'][0]['outcomes'] = 'pass'
+
+    def number_where_text_belongs(c):
+        c['facts'][0]['value'] = 11.7
+
+    def order_not_a_number(c):
+        c['order'] = 'ten'
+
+    def date_in_words(c):
+        c['found']['date'] = '28 Nov 2026'
+
+    def date_with_a_time(c):
+        c['history'][0]['date'] = datetime.datetime(2026, 11, 26, 8, 0)
+
+    def empty_text(c):
+        c['headline'] = '   '
+
+    def caveat_not_text(c):
+        c['caveats'] = [{'text': 'x'}]
+
+    def related_bad_verdict(c):
+        c['related'] = [{'name': 'TIC 1', 'verdict': 'planet', 'text': 'x'}]
+
+    def prediction_bad_status(c):
+        c['predictions'] = [{'id': 'P1', 'made': '2026-11-28', 'check_by': '2026-12-02', 'when': 'Gaia DR4', 'claim': 'x',
+                             'who': 'data', 'how': 'x', 'basis': 'x', 'blind': 'full', 'status': 'probably'}]
+
+    return [misspelt_field, unknown_nested_field, number_where_text_belongs, order_not_a_number, date_in_words,
+            date_with_a_time, empty_text, caveat_not_text, related_bad_verdict, prediction_bad_status,
+            no_versions, version_not_quoted, version_unknown_pipeline, version_wrong_verdict,
             verdict_change_without_major_bump, number_change_with_major_bump, version_goes_down,
             new_score_without_new_version, verdict_change_without_new_version, bad_doi,
             status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
@@ -1222,3 +1255,41 @@ def test_zenodo_metadata_is_valid_and_has_no_email():
     assert meta['title'] and meta['creators'] and meta['license']
     assert 'version' not in meta          # Zenodo takes the version from the release tag
     assert not re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', json.dumps(meta))
+
+
+# ---- Typed schema (site/case.schema.json) ----
+
+def test_case_schema_is_a_valid_json_schema():
+    jsonschema = pytest.importorskip('jsonschema')
+    jsonschema.Draft202012Validator.check_schema(site_build.CASE_SCHEMA)
+
+
+@pytest.mark.parametrize('path', CASE_FILES, ids=lambda p: os.path.basename(os.path.dirname(p)))
+def test_every_case_file_matches_the_schema(path):
+    assert site_build.schema_problems(yaml.safe_load(open(path, encoding='utf-8'))) == []
+
+
+def test_schema_problems_name_the_field_and_the_fix():
+    c, _ = good_case()
+    c['tests'][2]['outcome'] = 'probably'
+    c['follow_ups'] = []
+    c['found']['date'] = '28 Nov'
+    msgs = '\n'.join(site_build.schema_problems(c))
+    assert "tests[2].outcome: 'probably' is not allowed; use one of pass, fail" in msgs
+    assert "unknown field 'follow_ups'" in msgs
+    assert 'found.date' in msgs and 'YYYY-MM-DD' in msgs
+
+
+def test_build_lists_come_from_the_schema():
+    d = site_build.CASE_SCHEMA['$defs']
+    assert site_build.VERDICTS == tuple(d['verdict']['enum']) == ('strong', 'survives', 'weak', 'lead', 'convicted')
+    assert site_build.KINDS == tuple(d['kind']['enum'])
+    assert site_build.OUTCOMES == tuple(d['outcome']['enum'])
+    import art as artlib
+    assert tuple(site_build.CASE_SCHEMA['properties']['art']['properties']['scene']['enum']) == artlib.SCENES
+
+
+def test_every_schema_field_is_documented():
+    readme = open(os.path.join(ROOT, 'site', 'README.md'), encoding='utf-8').read()
+    missing = [k for k in site_build.CASE_SCHEMA['properties'] if not re.search(rf'(^|\s|`){k}:', readme, re.M)]
+    assert missing == [], f'site/README.md does not document {missing}'
