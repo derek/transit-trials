@@ -143,7 +143,10 @@ jobs:
 
   auto-merge:
     needs: tests
+    # "!cancelled()" is needed: without a status function GitHub skips this job whenever any job further
+    # up the chain was skipped, and "scorecard" is skipped on every site and quick pull request.
     if: >-
+      !cancelled() &&
       needs.tests.result == 'success' &&
       github.event_name == 'pull_request' &&
       github.event.pull_request.draft == false &&
