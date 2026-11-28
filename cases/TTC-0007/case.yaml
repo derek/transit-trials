@@ -123,3 +123,13 @@ literature:
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "The case as archived on Zenodo on 28 Nov 2026 (record version 1.0).", doi: 10.5281/zenodo.24621292}
   - {version: "2.0", date: 2026-11-28, verdict: strong, pipeline: v1.0, why: "Promoted to Strong candidate on Derek's go-ahead (mean FPP 1.44% over 20 runs). Every number is unchanged from version 1.0, the copy on Zenodo; only the rating changed."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-02
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 sees a single, steady star: no orbit solution and a fit-quality score (RUWE) below 1.4."
+    who: data
+    how: "The star's entry in Gaia DR4. We expect this, since DR3 already looked steady (RUWE 1.09); it is a consistency check, not a test of the planet. A companion star would not rule the candidate out, but would make the dip's size and origin uncertain again. TESS has no visits planned before September 2028, so this is the nearest check."
+    basis: "Gaia DR3 (RUWE 1.09, no orbit solution)"
+    blind: full

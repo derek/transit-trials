@@ -118,6 +118,29 @@ The build stops with a clear message if a required field is missing, a test or r
 a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a
 candidate is given a "b" name. `tests/test_site.py` makes each of those checks fail once on purpose.
 
+### Predictions (optional)
+
+Dated, checkable forecasts: what the follow-up checks should show if our reading of the case is right. They appear
+in the case page's follow-up box as "What we expect to see". Every range comes from the fit's own error bars, never a
+number picked by hand; say in `how` what result would count against it. Put the block at the end of `case.yaml`:
+
+```yaml
+predictions:
+  - id: P1                  # P1, P2, ... within the case; never reused. Shown as TTC-0006-P1
+    made: 2026-11-28        # the date it was written down
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}   # optional: an earlier file that already said it
+    check_by: 2026-12-02    # when the data to settle it should be in hand; after that, an open one shows as "due"
+    when: "2 Dec 2026 (Gaia DR4)"   # the same, in words
+    claim: "One sentence that can turn out wrong, with its numbers and what counts as a match."
+    who: data               # amateur | professional | data | project (as in follow_up)
+    how: "What data settles it and what result would count against it."
+    basis: "where the numbers come from (a file path)"
+    blind: full             # full: nobody has seen the deciding data | partial: needs blind_note
+    blind_note: "..."       # what was already looked at (optional with full)
+    status: pending         # pending | confirmed | missed | unmeasured (data missing or can't decide) | withdrawn
+    # when settled, add: checked (date), outcome (one sentence), outcome_source (file); withdrawn needs only checked and outcome
+```
+
 ### The artist's impression (automatic)
 
 Every case page gets a picture, drawn by `site/art.py` at build time and saved as `art.svg` beside the

@@ -115,3 +115,14 @@ literature:
       by TESS.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: searches/TTS-0029/REPORT.md}
+    check_by: 2027-09-30
+    when: "Mid-2027, TESS"
+    claim: "The eclipses keep arriving earlier than the average schedule: 14 to 18 minutes early by mid-2027, and 24 to 27 minutes by 2030."
+    who: data
+    how: "Eclipse times from TESS's 2027 sectors, compared with the same average schedule. The ranges are 95% ranges from re-fitting the timings; the orbit's length rests on rough 2000-2009 ASAS timings, so a miss would most likely mean the orbit is longer or shorter than fitted."
+    basis: "the 16-year orbit fit to TESS and ASAS timings (cases/TTC-0005/predictions/timing_forecast.json)"
+    blind: full

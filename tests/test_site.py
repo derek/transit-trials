@@ -1293,3 +1293,55 @@ def test_every_schema_field_is_documented():
     readme = open(os.path.join(ROOT, 'site', 'README.md'), encoding='utf-8').read()
     missing = [k for k in site_build.CASE_SCHEMA['properties'] if not re.search(rf'(^|\s|`){k}:', readme, re.M)]
     assert missing == [], f'site/README.md does not document {missing}'
+# ---- Predictions: dated expectations (site/README.md, "Predictions") ----
+import datetime  # noqa: E402
+
+PRED = {'id': 'P1', 'made': '2026-11-28', 'check_by': '2026-12-02', 'when': '2 Dec 2026', 'claim': 'Something happens.',
+        'who': 'data', 'how': 'Look at it.', 'basis': 'a fit', 'blind': 'full'}
+TODAY = datetime.date(2026, 11, 28)
+
+
+def _pred_errors(preds, today=TODAY):
+    errs = []
+    site_build.validate_predictions(preds, lambda ok, msg: ok or errs.append(msg), today=today)
+    return errs
+
+
+def test_case_page_lists_its_predictions(built):
+    n = 0
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        for p in c.get('predictions') or []:
+            n += 1
+            assert f'id="{c["number"].lower()}-{p["id"].lower()}"' in read('cases', c['number'].lower(), 'index.html')
+    assert n >= 1
+
+
+def test_good_prediction_passes():
+    assert _pred_errors([PRED]) == []
+
+
+@pytest.mark.parametrize('change, words', [
+    ({'made': '2026-12-01'}, 'in the future'),
+    ({'check_by': '2026-11-27'}, 'check_by must come after made'),
+    ({'blind': 'partial'}, 'blind_note'),
+    ({'blind': 'maybe'}, 'blind must be'),
+    ({'claim': ''}, 'needs claim'),
+    ({'status': 'confirmed'}, 'needs checked'),
+    ({'status': 'pending', 'outcome': 'It happened.'}, 'pending but has a result'),
+    ({'status': 'confirmed', 'checked': '2026-11-28', 'outcome': 'It happened.'}, 'outcome_source'),
+    ({'first_stated': {'date': '2026-11-29', 'source': 'x.md'}}, 'first_stated is after made'),
+    ({'id': 'one'}, 'needs id'),
+])
+def test_bad_prediction_is_rejected(change, words):
+    errs = _pred_errors([{**PRED, **change}])
+    assert any(words in e for e in errs), errs
+
+
+def test_settled_prediction_is_shown_with_its_result():
+    p = {**PRED, 'status': 'missed', 'checked': '2026-11-28', 'outcome': 'It did not.', 'outcome_source': 'x.json'}
+    assert _pred_errors([p]) == []
+    v = site_build.pred_view(p, {'number': 'TTC-0001'}, today=TODAY)
+    assert v['label'] == 'Did not come true'
+    due = site_build.pred_view(PRED, {'number': 'TTC-0001'}, today=datetime.date(2026, 12, 3))
+    assert due['shown'] == 'due'          # past its date and unchecked: due, never a pass

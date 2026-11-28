@@ -70,3 +70,13 @@ literature:
       its motion across the sky.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-02
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds the star moving on an orbit of 623 days (our 95% range is 622 to 624 days)."
+    who: data
+    how: "Gaia DR4's orbit solution for this star. A period that misses ours by more than three times the combined error bars counts against the third star; if Gaia gives no orbit, this is recorded as not checkable. Gaia DR3 already saw the star's path curving."
+    basis: "a fit to 30 sectors of eclipse timings (cases/TTC-0002/predictions/orbit_period.json)"
+    blind: full

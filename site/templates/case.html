@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure %}
+{% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure, pred_table %}
 {% block title %}{% set c = case %}{{ c.code_name }} ({{ c.name }}), {{ c.number }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
@@ -199,6 +199,13 @@
     {% if c.follow_steps|length > 1 %}<details><summary>{{ c.follow_steps|length - 1 }} more step{{ 's' if c.follow_steps|length > 2 }}</summary><ul class="plain">
       {% for s in c.follow_steps[1:] %}<li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</li>{% endfor %}
     </ul></details>{% endif %}
+    {% if c.preds %}
+    <div class="expect" id="predictions">
+      <h3>What we expect to see</h3>
+      <p class="small">Specific results these checks should give if our reading of the case is right, written down before the data exists.</p>
+      {% for p in c.preds %}{{ pred_table(p) }}{% endfor %}
+    </div>
+    {% endif %}
   </div>
   {% endif %}
 <div class="two">

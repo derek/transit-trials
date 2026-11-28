@@ -56,6 +56,10 @@ OUTCOMES = _ENUM['outcome']
 ORIGINS = _ENUM['origin']            # who first reported the signal
 PUB_STATES = _ENUM['pub_state']
 FOLLOW_UP_WHO = _ENUM['who']
+# Predictions (case.yaml `predictions`): what the follow-up checks should show, with the date it was written down.
+PRED_STATUS = ('pending', 'confirmed', 'missed', 'unmeasured', 'withdrawn')
+PRED_BLIND = ('full', 'partial')
+PRED_RESULT = ('status', 'checked', 'outcome', 'outcome_source')
 
 
 class SchemaError(Exception):
@@ -300,6 +304,7 @@ def validate_case(c, path, tests):
     for st in steps or []:
         need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
         need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
+    validate_predictions(c.get('predictions'), need)
     if 'why_it_matters' in c:
         need(isinstance(c['why_it_matters'], str) and c['why_it_matters'].strip(), 'why_it_matters must be one plain sentence')
     # Highlight: puts the case in the homepage Highlights (ordered like the Cases page, site/interest.py; the
@@ -332,6 +337,76 @@ def validate_case(c, path, tests):
         need(os.path.exists(p), f'figure not found: {fig["src"]}')
         need(fig.get('alt'), f'figure {fig["src"]} needs alt text')
         need(os.path.getsize(p) < 5_000_000, f'figure over 5 MB: {fig["src"]}')
+
+
+def _date(x):
+    """A YYYY-MM-DD value (YAML may give a date or a string) as a date, or None."""
+    if isinstance(x, datetime.date):
+        return x
+    try:
+        return datetime.date.fromisoformat(str(x))
+    except ValueError:
+        return None
+
+
+def validate_predictions(preds, need, today=None):
+    """Dated forecasts (site/README.md, "Predictions"). The made date is the point: it must be a real date no
+    later than today and before the check date, and a settled prediction must say what was found."""
+    if preds is None:
+        return
+    today = today or datetime.date.today()
+    need(isinstance(preds, list) and preds, 'predictions must be a non-empty list')
+    seen = set()
+    for p in preds:
+        need(isinstance(p, dict), 'every prediction must be a mapping')
+        pid = str(p.get('id', ''))
+        need(re.fullmatch(r'P\d+', pid), 'every prediction needs id: "P1", "P2", ... (never reused)')
+        need(pid not in seen, f'prediction {pid} is listed twice')
+        seen.add(pid)
+        for k in ('claim', 'how', 'basis', 'when'):
+            need(isinstance(p.get(k), str) and p[k].strip(), f'prediction {pid} needs {k}')
+        need(p.get('who') in FOLLOW_UP_WHO, f'prediction {pid}: who must be one of {FOLLOW_UP_WHO}')
+        made, by = _date(p.get('made')), _date(p.get('check_by'))
+        need(made, f'prediction {pid} needs made: the date it was written down (YYYY-MM-DD)')
+        need(by, f'prediction {pid} needs check_by: the date the data to check it should be in hand (YYYY-MM-DD)')
+        need(made <= today, f'prediction {pid}: made ({made}) is in the future')
+        need(by > made, f'prediction {pid}: check_by must come after made (a forecast is about data not yet in hand)')
+        need(p.get('blind') in PRED_BLIND, f'prediction {pid}: blind must be full (nobody has seen the data) or partial')
+        if p['blind'] == 'partial':
+            need(p.get('blind_note'), f'prediction {pid}: a partial blind needs blind_note: what was already looked at')
+        fs = p.get('first_stated')
+        if fs is not None:
+            need(isinstance(fs, dict) and _date(fs.get('date')) and fs.get('source'),
+                 f'prediction {pid}: first_stated needs date and source (the file where it was first written down)')
+            need(_date(fs['date']) <= made, f'prediction {pid}: first_stated is after made')
+        st = p.get('status', 'pending')
+        need(st in PRED_STATUS, f'prediction {pid}: status must be one of {PRED_STATUS}')
+        if st == 'pending':
+            need(not any(p.get(k) for k in PRED_RESULT[1:]), f'prediction {pid} is pending but has a result filled in')
+        else:
+            ch = _date(p.get('checked'))
+            need(ch and made <= ch <= today, f'prediction {pid} ({st}) needs checked: the date it was settled')
+            need(p.get('outcome'), f'prediction {pid} ({st}) needs outcome: one sentence on what was found')
+            need(st == 'withdrawn' or p.get('outcome_source'),
+                 f'prediction {pid} ({st}) needs outcome_source: the file or data the result comes from')
+
+
+PRED_LABEL = {'pending': 'Pending', 'due': 'Pending (due, not checked yet)', 'confirmed': 'Came true',
+              'missed': 'Did not come true', 'unmeasured': 'Could not be checked', 'withdrawn': 'Withdrawn'}
+
+
+def pred_view(p, c, today=None):
+    """One prediction ready for the templates. A pending prediction past its check date shows as due."""
+    today = today or datetime.date.today()
+    v = dict(p)
+    v['status'] = st = p.get('status', 'pending')
+    v['shown'] = 'due' if st == 'pending' and _date(p['check_by']) < today else st
+    v['label'] = PRED_LABEL[v['shown']]
+    v['made'], v['check_by'] = _date(p['made']), _date(p['check_by'])
+    v['made_text'] = f"{v['made'].day} {v['made']:%b %Y}"
+    v['uid'] = f"{c['number']}-{p['id']}".lower()
+    v['case'] = c
+    return v
 
 
 def repo_href(site, case_dir, href):
@@ -434,6 +509,7 @@ def load_cases(site, tests):
         if c['tri'] and not c.get('scores_updated'):
             raise SchemaError(f'{path}: a case with TRICERATOPS scores needs scores_updated: the date of the newest run shown')
         c['follow_steps'] = c.get('follow_up') or []
+        c['preds'] = [pred_view(p, c) for p in c.get('predictions') or []]
         for h in c['history']:
             h['info'] = site['verdicts'][h['verdict']]
         for v in c['versions']:

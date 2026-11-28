@@ -108,3 +108,14 @@ literature:
       not discuss the star individually.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2027-04-30
+    when: "Spring 2027, TESS Sectors 111 to 114"
+    claim: "The dips keep to their schedule: one every 2.1238877 days, each sector's dips landing on average within 4 minutes of the predicted times, with odd and even dips equally deep and each sector's depth within the 0.85% to 1.03% range of earlier sectors (measured the same way)."
+    who: data
+    how: "Our photometry of Sectors 111 to 114 once they reach MAST, timed and measured with the same script. The schedule's own uncertainty there is under 1 minute. Unequal odd and even dips, or a dip half-way between, would point to two stars."
+    basis: "41 dips in Sectors 64 to 100, timed one by one (cases/TTC-0023/predictions/timing.json). The depths there come from a simpler shape than the 1.08% headline fit, so they run lower"
+    blind: full
+    blind_note: "The schedule is fitted to TESS data from 2019 to early 2026, which we have looked at. Only Sectors 111 to 114 decide it, and nobody here has looked at them."
