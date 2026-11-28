@@ -955,10 +955,11 @@ def test_strong_candidate_under_the_bar_is_accepted(monkeypatch):
     assert next(c for c in cases if c['id'] == 'TIC 38699429')['verdict_info']['label'] == 'Strong candidate'
 
 
-def test_no_case_is_strong_before_the_corrected_triceratops_runs():
-    # Derek, 27 Nov: assign Strong candidate only after the background-star re-runs. Remove this test in the PR
-    # that promotes the first case from those runs.
-    assert not [f for f in CASE_FILES if yaml.safe_load(open(f, encoding='utf-8'))['verdict'] == 'strong']
+def test_ember_is_the_strong_candidate():
+    # Derek, 28 Nov: Ember (TTC-0007) promoted from the corrected 20-run TRICERATOPS scores (mean FPP 1.44%).
+    # Replaces the 27 Nov guard that no case was strong before those runs.
+    c, _ = load_case('TTC-0007')
+    assert c['verdict'] == 'strong' and c['history'][-1]['verdict'] == 'strong'
 
 
 @pytest.mark.parametrize('folder,verdict,match', [
