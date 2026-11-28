@@ -524,6 +524,7 @@ def load_cases(site, tests):
         except artlib.ArtError as e:
             raise SchemaError(str(e))
         c['images'] = load_case_images(folder)
+        c['movie'] = load_case_movie(folder)
         c['card_facts'] = card_facts(c, site)
         c['anim'] = transit_anim(c, d)
         c['tri'] = load_triceratops(c, d, site['triceratops'])
@@ -861,6 +862,10 @@ def copy_case_assets(cases, site):
             for k in ('sky', 'tess'):
                 shutil.copy(os.path.join(HERE, 'content', 'case-images', c['folder'], c['images'][k]['file']),
                             os.path.join(dst, c['images'][k]['file']))
+        if c.get('movie'):
+            for k in ('file', 'poster'):
+                shutil.copy(os.path.join(HERE, 'content', 'case-images', c['folder'], c['movie'][k]),
+                            os.path.join(dst, c['movie'][k]))
         name, data, listing = starter_package(c, site)
         with open(os.path.join(dst, name), 'wb') as fh:
             fh.write(data)
@@ -954,6 +959,19 @@ def load_case_images(folder):
     m['marks'] = stars
     m['target'] = next((s for s in stars if s['role'] == 'target'), None)
     m['culprit'] = next((s for s in stars if s['role'] == 'culprit'), None)
+    return m
+
+
+def load_case_movie(folder):
+    """The TESS image movie for the top of a case page (site/tools/make_case_movie.py), or None."""
+    mj = os.path.join(HERE, 'content', 'case-images', folder, 'movie.json')
+    if not os.path.exists(mj):
+        return None
+    m = json.load(open(mj, encoding='utf-8'))
+    for k in ('file', 'poster'):
+        if not os.path.exists(os.path.join(os.path.dirname(mj), m[k])):
+            raise SchemaError(f'site/content/case-images/{folder}: {m[k]} listed in movie.json but missing')
+    m['url'] = f'site/content/case-images/{folder}/movie.json'
     return m
 
 

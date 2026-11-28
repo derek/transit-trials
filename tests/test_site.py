@@ -325,6 +325,26 @@ def test_images_have_alt_text(built):
             assert re.search(r'alt="[^"]+"', img), f'{path}: {img}'
 
 
+def test_case_movie_on_stowaway_page(built):
+    """Derek, 28 Nov 2026: the TESS image movie goes on Stowaway's page only, for now."""
+    page = read('cases', 'ttc-0003', 'index.html')
+    mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0003', 'movie.json'), encoding='utf-8'))
+    assert '<video' in page and 'src="movie.mp4"' in page and 'poster="movie-poster.png"' in page
+    assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page
+    for f in ('movie.mp4', 'movie-poster.png'):
+        assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
+    assert '<video' not in read('cases', 'ttc-0007', 'index.html')
+
+
+def test_case_movie_missing_file_fails(tmp_path, monkeypatch):
+    d = tmp_path / 'content' / 'case-images' / 'TTC-9999'
+    d.mkdir(parents=True)
+    (d / 'movie.json').write_text(json.dumps({'file': 'movie.mp4', 'poster': 'movie-poster.png'}))
+    monkeypatch.setattr(site_build, 'HERE', str(tmp_path))
+    with pytest.raises(site_build.SchemaError, match='movie.mp4 listed in movie.json but missing'):
+        site_build.load_case_movie('TTC-9999')
+
+
 # ---- go-red: the schema check must be able to fail ----
 def good_case():
     path = os.path.join(ROOT, 'cases', 'TTC-0016', 'case.yaml')
