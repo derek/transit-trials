@@ -923,8 +923,9 @@ def test_old_desk_test_wording_in_the_verdict_log_is_explained(built):
 def bump_version(c, date):
     """A test that changes a case's verdict also gives it the new major case version the build asks for."""
     last = c['versions'][-1]
-    c['versions'].append(dict(last, version=f'{int(last["version"].split(".")[0]) + 1}.0', date=date,
-                              verdict=c['verdict'], why='test'))
+    major, minor = (int(x) for x in last['version'].split('.'))
+    num = f'{major + 1}.0' if c['verdict'] != last['verdict'] else f'{major}.{minor + 1}'
+    c['versions'].append(dict(last, version=num, date=date, verdict=c['verdict'], why='test'))
 
 
 # ---- tier ladder (27 Nov 2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out ----
@@ -1211,7 +1212,7 @@ def test_repo_changelog_parses_and_every_case_names_a_listed_method():
 
 def test_case_page_shows_its_version_and_method(built):
     html = read('cases', 'ttc-0007', 'index.html')
-    assert 'Case version 1.0' in html and 'scored with method' in html
+    assert 'Case version 2.0' in html and 'scored with method' in html
     assert 'id="versions"' in html and '10.5281/zenodo.24621292' in html
 
 
