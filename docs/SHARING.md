@@ -46,6 +46,9 @@ before any step below: these rules change.
 5. **Record it.** Set `publication` in `case.yaml` (`state: submitted`, `where`, `date`, and `go_ahead`: the date
    Derek approved it); the site build refuses a submitted case without `go_ahead`. Add a `history` note if the
    answer changes the case. Open that PR as a draft or with the `hold` label so Derek sees it before it merges.
+   An open data record with a DOI (for example Zenodo) is `state: archived`, with `where`, `date`, `go_ahead` and
+   `url`: it is shown as "Data archived", never as published or as a preprint, because it is not a paper and not
+   reviewed. Ember's Zenodo record (28 Nov 2026, posted by Derek) is the first.
 
 ## What we always say
 
