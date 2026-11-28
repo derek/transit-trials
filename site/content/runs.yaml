@@ -908,3 +908,17 @@
     - {label: Kept by GB5, n: 9, note: "misses: 2 dropped-year check, 1 cautious mass below 3 Suns"}
   completeness: "Not a search. GB5 keeps 9/12 planted orbits (47-91%). Source: searches/TTS-0065/numbers.json"
   source: searches/TTS-0065/README.md
+- id: gaia-dr4-bh-gb5-planted-2
+  number: TTS-0066
+  name: More planted black holes for our own black hole orbit refit
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "16 more fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 16 new test stars (G 12-17, periods 100-2000 days), pooled with TTS-0065's 12"
+  result: "Code check, not a search. Our own orbit refit (gate GB5) kept 14 of 16 new planted orbits; with TTS-0065, 23 of 28 (95% range 64-92%). Every orbit of 10 Suns or more was kept (10 of 10); BH1/BH2-like orbits of 5-10 Suns 8 of 11 (43-90%). No rule changed"
+  funnel:
+    - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 16 stars' look times"}
+    - {label: Planted orbits, n: 16, note: "28 pooled with TTS-0065"}
+    - {label: Kept by GB5, n: 14, note: "both misses failed only the dropped-year check (true 3.8 and 6.3 Suns)"}
+  completeness: "Not a search. GB5 keeps 23/28 pooled planted orbits (64-92%). Source: searches/TTS-0066/numbers.json"
+  source: searches/TTS-0066/README.md
