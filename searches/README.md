@@ -69,6 +69,7 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 | [`TTS-0060/`](TTS-0060/) | Hidden third stars, round 2 (363 more eclipsing pairs) | 2026-11-28 | Three new third-star candidates with measured orbits, all on target in a pixel test: TIC 237290473 and HD 160861 vetted, BD+70 1123 an unconfirmed signal (its third star's light is unchecked); one Gaia triple confirmed by timing; nine unconfirmed timing changes | `etv-ncvz-sband-ebs` |
 | [`TTS-0061/`](TTS-0061/) | Long-period planets, northern continuous-viewing zone | 2026-11-28 | Clean negative out to 400 days. 46 new signals each failed a cheap check; NASA's TOI-2091.01 shows no dip at four later predicted times | none (new folder) |
 | [`TTS-0062/`](TTS-0062/) | Forecast Gaia look times (GOST) for the Gaia DR4 fake-transit test | 2026-11-28 | Preparation (partial): GOST matches DR3 (87% of forecast looks became data); ~84 DR4 points per star; fake-transit rerun unmeasured, queued | none (new) |
+| [`TTS-0063/`](TTS-0063/) | Gaia DR4 fake-transit test with forecast (GOST) look times | 2026-11-28 | Preparation: 1% dips on G < 17 stars found with true period 24/50 (DR4) vs 15/50 (DR3); fainter stars almost never; old stand-in agrees | none (new) |
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.
