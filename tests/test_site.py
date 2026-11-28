@@ -1026,3 +1026,11 @@ def test_old_explainer_addresses_forward(built):
         for frag, dest in (anchors or {}).items():
             assert f'"{frag}": "{dest}"' in page, (old, frag)
     assert '"#matrix": "learn/test-grid/"' in read('falsification', 'index.html')
+
+
+def test_every_animation_has_a_text_description(built):
+    """Screen readers get a description of every canvas animation (the home page one was missing until 28 Nov)."""
+    pages = [read('index.html')] + [read('learn', t['slug'], 'index.html') for g in site_build.LEARN for t in g['topics'] if not t.get('href')]
+    for html in pages:
+        for tag in re.findall(r'<canvas\b[^>]*>', html):
+            assert 'role="img"' in tag and ('aria-label=' in tag or 'aria-labelledby=' in tag), tag
