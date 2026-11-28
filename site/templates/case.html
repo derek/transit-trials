@@ -58,7 +58,7 @@
     <h3 class="visually-hidden">Key numbers</h3>
     <dl class="facts">
       {% for f in c.facts %}
-      <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if f.note is defined %}<span class="note">{{ f.note }}</span>{% endif %}
+      <div><dt>{{ f.shown }}</dt><dd>{{ f.value }}{% if f.note is defined %}<span class="note">{{ f.note }}</span>{% endif %}
         <span class="src">Source: {% if f.source_url %}<a href="{{ f.source_url }}">{{ f.source }}</a>{% else %}{{ f.source }}{% endif %}</span></dd></div>
       {% endfor %}
     </dl>

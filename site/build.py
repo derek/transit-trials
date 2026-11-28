@@ -228,6 +228,8 @@ def load_cases(site, tests):
         c['counts'] = {o: sum(1 for t in c['tests'] if t['outcome'] == o) for o in OUTCOMES}
         for l in c.get('links', []):
             l['url'] = repo_href(site, folder, l['href'])
+        for f in c.get('facts', []):     # clearer wording for a few short labels, the same on every page
+            f['shown'] = site.get('fact_labels', {}).get(f['label'], f['label'])
         for f in c.get('facts', []) + (c.get('star') or {}).get('rows', []):
             s = f['source']
             f['source_url'] = repo_href(site, folder, s) if re.search(r'\.(md|json|jsonl|csv|txt|yaml)$|/$', s) and ' ' not in s else None
