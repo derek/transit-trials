@@ -1458,3 +1458,12 @@ def test_every_page_counts_views_once(built):
     assert len(pages) > 20
     for page in pages:
         assert open(page, encoding='utf-8').read().count(tag) == 1, os.path.relpath(page, site_build.OUT)
+
+
+def test_art_never_calls_a_sub_earth_bigger_than_earth():
+    """Derek, 2026-11-28: Whisper (0.77 Earth radii) was captioned 'a bit bigger than Earth'."""
+    import art
+    assert 'smaller than Earth' in art.size_words('rocky', 0.77)
+    assert 'size of Earth' in art.size_words('rocky', 1.0)
+    assert 'bigger than Earth' in art.size_words('rocky', 1.5)
+    assert art.size_words('giant', 11) == art.SIZE_WORDS['giant']
