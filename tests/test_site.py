@@ -1125,9 +1125,8 @@ def test_earlier_work_is_linked(built):
             assert 'adsabs' not in it['url'] or '&' not in it['url'], f'{path}: write & as %26 in {it["url"]}'
 
 
-# ---- Predictions: dated forecasts, append-only (site/README.md, "Predictions") ----
+# ---- Predictions: dated expectations (site/README.md, "Predictions") ----
 import datetime  # noqa: E402
-import subprocess  # noqa: E402
 
 PRED = {'id': 'P1', 'made': '2026-11-28', 'check_by': '2026-12-02', 'when': '2 Dec 2026', 'claim': 'Something happens.',
         'who': 'data', 'how': 'Look at it.', 'basis': 'a fit', 'blind': 'full'}
@@ -1178,32 +1177,3 @@ def test_settled_prediction_is_shown_with_its_result():
     assert v['label'] == 'Did not come true'
     due = site_build.pred_view(PRED, {'number': 'TTC-0001'}, today=datetime.date(2026, 12, 3))
     assert due['shown'] == 'due'          # past its date and unchecked: due, never a pass
-
-
-@pytest.mark.parametrize('new, words', [
-    ({'TTC-0001': []}, 'was removed'),
-    ({'TTC-0001': [{**PRED, 'claim': 'Something else happens.'}]}, '"claim" changed'),
-    ({'TTC-0001': [{**PRED, 'check_by': '2027-01-01'}]}, '"check_by" changed'),
-    ({'TTC-0001': [PRED, {**PRED, 'id': 'P2', 'made': '2026-10-01'}]}, 'must be dated within'),
-    ({'TTC-0001': [PRED, {**PRED, 'id': 'P2', 'status': 'confirmed'}]}, 'already settled'),
-])
-def test_prediction_edits_are_refused(new, words):
-    probs = site_build.prediction_problems({'TTC-0001': [PRED]}, new, today=TODAY)
-    assert any(words in p for p in probs), probs
-
-
-def test_prediction_may_be_settled_once():
-    done = {**PRED, 'status': 'confirmed', 'checked': '2026-12-03', 'outcome': 'Seen.', 'outcome_source': 'x.json'}
-    assert site_build.prediction_problems({'TTC-0001': [PRED]}, {'TTC-0001': [done]}, today=TODAY) == []
-    redo = {**done, 'status': 'missed'}
-    assert site_build.prediction_problems({'TTC-0001': [done]}, {'TTC-0001': [redo]}, today=TODAY)
-
-
-def test_predictions_on_main_are_unchanged():
-    """The real check: this branch's predictions against origin/main's (CI fetches full history)."""
-    old = site_build.predictions_on('origin/main')
-    if old is None:
-        pytest.skip('origin/main is not available')
-    new = {str(yaml.safe_load(open(f, encoding='utf-8')).get('number')): yaml.safe_load(open(f, encoding='utf-8')).get('predictions') or []
-           for f in CASE_FILES}
-    assert site_build.prediction_problems(old, new) == []

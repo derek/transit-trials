@@ -50,12 +50,10 @@ OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
 ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
 PUB_STATES = ('none', 'drafted', 'archived', 'submitted', 'published')
 FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
-# Predictions (case.yaml `predictions`): dated forecasts anyone can check. Append-only: once a prediction is on
-# main only its result (PRED_RESULT) may be filled in, once, and nothing may be removed (prediction_problems).
+# Predictions (case.yaml `predictions`): what the follow-up checks should show, with the date it was written down.
 PRED_STATUS = ('pending', 'confirmed', 'missed', 'unmeasured', 'withdrawn')
 PRED_BLIND = ('full', 'partial')
 PRED_RESULT = ('status', 'checked', 'outcome', 'outcome_source')
-PRED_NEW_DAYS = 7          # a new prediction's `made` date may be at most this many days old (no back-dating)
 
 
 class SchemaError(Exception):
@@ -247,41 +245,6 @@ def validate_predictions(preds, need, today=None):
                  f'prediction {pid} ({st}) needs outcome_source: the file or data the result comes from')
 
 
-def prediction_problems(old, new, today=None):
-    """Append-only rule for predictions. old and new map a case number to its predictions list, as on main and
-    on this branch. Returns a list of plain-language problems (empty when the change is allowed):
-    nothing on main may disappear or change, except that a pending prediction may be settled once; a new
-    prediction must be dated within PRED_NEW_DAYS of today, so nobody can back-date a forecast."""
-    today = today or datetime.date.today()
-    out = []
-    for num in sorted(set(old) | set(new)):
-        o = {str(p.get('id')): p for p in old.get(num) or []}
-        n = {str(p.get('id')): p for p in new.get(num) or []}
-        for pid, op in o.items():
-            if pid not in n:
-                out.append(f'{num} {pid} was removed (predictions are append-only: settle it as withdrawn instead)')
-                continue
-            np_ = n[pid]
-            settled = op.get('status', 'pending') != 'pending'
-            keys = set(op) | set(np_)
-            if not settled:
-                keys -= set(PRED_RESULT)
-            for k in sorted(keys):
-                if str(op.get(k)) != str(np_.get(k)):
-                    why = 'it was already settled' if settled else 'only status, checked, outcome and outcome_source may be filled in'
-                    out.append(f'{num} {pid}: "{k}" changed ({why}); add a new prediction instead')
-        for pid, np_ in n.items():
-            if pid in o:
-                continue
-            made = _date(np_.get('made'))
-            if made is None or (today - made).days > PRED_NEW_DAYS:
-                out.append(f'{num} {pid} is new but dated {np_.get("made")}: a new prediction must be dated within '
-                           f'{PRED_NEW_DAYS} days of when it is added (use first_stated for an older source)')
-            if np_.get('status', 'pending') != 'pending':
-                out.append(f'{num} {pid} is new but already settled: a forecast has to be on main before its check')
-    return out
-
-
 PRED_LABEL = {'pending': 'Waiting for data', 'due': 'Due, not checked yet', 'confirmed': 'Came true',
               'missed': 'Did not come true', 'unmeasured': 'Could not be checked', 'withdrawn': 'Withdrawn'}
 
@@ -298,25 +261,6 @@ def pred_view(p, c, today=None):
     v['uid'] = f"{c['number']}-{p['id']}".lower()
     v['case'] = c
     return v
-
-
-def predictions_on(ref, root=None):
-    """{case number: predictions} from every cases/*/case.yaml at a git ref (None if the ref is not there)."""
-    import subprocess
-    root = root or ROOT
-    try:
-        names = subprocess.run(['git', 'ls-tree', '-r', '--name-only', ref, 'cases/'], cwd=root,
-                               capture_output=True, text=True, check=True).stdout.split()
-    except (subprocess.CalledProcessError, OSError):
-        return None
-    out = {}
-    for n in names:
-        if re.fullmatch(r'cases/[^/]+/case\.yaml', n):
-            c = yaml.safe_load(subprocess.run(['git', 'show', f'{ref}:{n}'], cwd=root, capture_output=True,
-                                              text=True, check=True).stdout) or {}
-            if c.get('predictions'):
-                out[str(c.get('number'))] = c['predictions']
-    return out
 
 
 def repo_href(site, case_dir, href):

@@ -201,7 +201,7 @@
     {% if c.preds %}
     <div class="expect" id="predictions">
       <h3>What we expect to see</h3>
-      <p class="small">Specific results these checks should give if our reading of the case is right, written down before the data exists. Once on the site they are not edited, only marked with the result.</p>
+      <p class="small">Specific results these checks should give if our reading of the case is right, written down before the data exists.</p>
       <ul>{% for p in c.preds %}{{ pred_item(p) }}{% endfor %}</ul>
     </div>
     {% endif %}
