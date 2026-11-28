@@ -25,7 +25,7 @@ a small star; only radial-velocity measurements can tell them apart.
 - **Dip length:** 2.9 hours (fit) (source: `searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019.json`)
 - **Size if on the star:** about 13.5 Earth radii with our star size (1.22 solar radii); about 15.7 with Gaia's (1.41) (radius ratio 0.102 ± 0.002) (source: `searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019.json`)
 - **Star:** F-type, 6,100-6,500 K, about 590 parsecs, TESS magnitude 12.2 (source: `searches/gaia-transit-candidates-2026-11-27/data/sample_known.csv`)
-- **TRICERATOPS FPP:** 0.022, 0.036, 0.062 in three runs (NFPP about 0) (source: `searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_s1.json`)
+- **TRICERATOPS FPP:** mean 0.025 over 20 runs (range 0.014 to 0.033); NFPP about 0 (source: `searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019_triceratops_20runs_2026-11-28.json`)
 - **Search score:** SDE 145 (cutoff 12.0; best upside-down signal 10.1) (source: `searches/gaia-transit-candidates-2026-11-27/numbers.json`)
 
 ## Tests
@@ -45,14 +45,14 @@ a small star; only radial-velocity measurements can tell them apart.
 | faint_neighbour | pass | 12 catalogued stars are bright enough to cause the dip if they were eclipsed; the pixels exclude all of them. |
 | aperture | unmeasured | The aperture-size test could not tell on-target from one pixel away (recorded only). |
 | second_vetter | pass | LEO-Vetter raises no false-alarm or false-positive flag. |
-| fpp | caveat | TRICERATOPS FPP 0.022, 0.036 and 0.062 in three runs, above the 0.015 validation line; chance of a nearby star causing it about zero (NFPP below 1e-75). |
+| fpp | caveat | TRICERATOPS FPP 0.025 as the mean of 20 runs (range 0.014 to 0.033), above the 0.015 validation line; chance of a nearby star causing it about zero (NFPP below 1e-40). Re-run on 28 Nov 2026 (UTC) with the final fit and the background-star scenarios included; three earlier runs (0.022, 0.036, 0.062) are replaced. |
 | companion | pass | Gaia RUWE 0.90, no orbit, acceleration or eclipse solution. |
 | gaia_rv_scatter | pass | Gaia's measured speed scatters by 7.0 km/s; the cutoff is 8.4 km/s. |
 | gaia_eb_neighbour | pass | One Gaia eclipsing binary within 2 arcminutes, not at this period. |
 
 ## Caveats
 
-- The TRICERATOPS scores (FPP 0.022-0.062) are above the 0.015 line for statistical validation, and were computed before the 27 Nov fix to its background-star scenarios; they are due a re-run.
+- The TRICERATOPS score (FPP 0.025, mean of 20 runs) is above the 0.015 line for statistical validation, so this is not a validated planet. Almost all of the 2.5% is the chance of an eclipsing pair of stars at this position.
 - Surviving our tests does not make it a planet. A giant planet, a brown dwarf and a small star are the same size; only radial-velocity measurements can tell them apart.
 - Too big for our small-planet gates (8 Earth radii limit); judged with `giant_gates_v1` instead.
 - Our star size (1.22 solar radii, 6,500 K) and Gaia's (1.41, 6,075 K) disagree by 14%, so the companion's size is uncertain by about as much.
@@ -61,7 +61,7 @@ a small star; only radial-velocity measurements can tell them apart.
 ## Next steps
 
 - Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second.
-- Re-run TRICERATOPS more times and with any new sectors.
+- Re-run TRICERATOPS when new sectors arrive.
 - We send nothing to ExoFOP or anyone else without Derek's go-ahead.
 
 Found by the search `searches/gaia-transit-candidates-2026-11-27/` (see its README for every step and how to re-run it).

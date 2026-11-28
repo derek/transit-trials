@@ -67,6 +67,13 @@ between runs is large (docs/METHOD_AUDIT.md). All of it is information only: the
 'fail' on G3. Both are giant-sized, so a low-mass star is as likely as a planet; only radial velocities can
 tell. Details: `data/deep_info/` (verdict run `2026-11-27_gaia-dr3-transit-candidates-deep-info_fb7b2c`).
 
+**Update, 28 Nov 2026 (UTC):** the three TIC 93622019 runs above are replaced. They were made before a toolkit bug
+was fixed (it left out the background-star scenarios). Re-run through `vetters.triceratops` with the
+`deep_tests_v5` settings (final fit, one exposure length, 20 runs): mean FPP 0.025 (range 0.014 to 0.033),
+NFPP about 0, still above the 0.015 bar. Raw: `data/deep_info/93622019_triceratops_20runs_2026-11-28.json`.
+A first attempt two hours earlier returned *unmeasured* because the Gaia look-up failed
+(`data/deep_info/93622019_triceratops_20runs_attempt1_unmeasured.json`); it is kept and not quoted.
+
 ## Side finding about Gaia's periods
 
 For the 185 known hosts, Gaia's period matched a known period (within 0.5%, ratios up to 10) for only
