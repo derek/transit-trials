@@ -25,6 +25,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Gaia DR3 transit candidates | Gaia's 214 `vari_planetary_transit` stars | [`searches/TTS-0041/README.md`](../searches/TTS-0041/README.md) |
 | Gaia DR3 low-mass companions | 783 stars with a Gaia wobble companion under 80 Jupiter masses | [`searches/TTS-0042/README.md`](../searches/TTS-0042/README.md) |
 | Gaia DR4 black hole companions (pre-registered 28 Nov) | DR3 rehearsal: 1,902 heavy-wobble orbits, 7 known answers | [`docs/gaia_dr4_black_holes/README.md`](gaia_dr4_black_holes/README.md) |
+| Gaia DR4 snapshot windows for test N6 (28 Nov) | 24 periodic cases, 3,098 predicted Gaia looks | [`docs/gaia_dr4_n6_windows/README.md`](gaia_dr4_n6_windows/README.md) |
 | Heartbeat stars | 210 hot stars near the south ecliptic pole | [`searches/TTS-0046/README.md`](../searches/TTS-0046/README.md) |
 | Settle leads | TIC 167304040 (third star), TOI-7900, 7879, 7737, 7673, 7930.02 | [`searches/TTS-0029/PROCESS_NOTES.md`](../searches/TTS-0029/PROCESS_NOTES.md) |
 | Hidden third stars, round 2 | 363 detached TESS eclipsing pairs (north ecliptic pole + southern band) | [`searches/TTS-0061/PROCESS_NOTES.md`](../searches/TTS-0061/PROCESS_NOTES.md) |
@@ -308,6 +309,11 @@ From the stellar re-test:
 - Use the mass function's lower 2σ bound (> 3 Suns). It needs no star mass, and a glowing partner would only make it heavier. Where a star mass is needed, use its lowest value (Gaia's FLAME masses can be badly off for giants: BH2 2.6 vs 1.07 Suns).
 - Bad orbit fits are the main trap: very stretched orbits and implied masses of 100+ Suns. Check that Gaia's own speeds swing as much as the wobble predicts, and refit the positions ourselves from scratch, with time-shuffled copies as the upside-down run.
 - Test a hidden *pair* of ordinary stars, not just one, as the alternative to a dark partner.
+
+**Gaia snapshots inside a dip** (test N6 prep, 28 Nov; [docs/gaia_dr4_n6_windows](gaia_dr4_n6_windows/README.md)):
+- Gaia's look times come from ESA's forecaster GOST (one CSV upload for all stars; covers all of DR4). Checked against Gaia DR3's real snapshots: 94% of predicted looks are there and times agree to about 20 s, so expect a few predicted looks to be missing in DR4.
+- Measure every case's dip schedule the same way (per-sector dip times, straight line, errors scaled up by the scatter) and carry the catalogue's schedule back too; use the larger error plus the gap between the two.
+- A snapshot counts as in the dip only if it is inside it for every timing the errors allow (3 sigma, plus timing swings for triples). If the allowed range is as wide as the dip, it is *window too wide*: unmeasured, never a pass.
 
 ## Step 9. Reporting
 

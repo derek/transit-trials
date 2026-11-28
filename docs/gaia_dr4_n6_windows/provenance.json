@@ -1,0 +1,31 @@
+{
+ "calibration": {},
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "36c39f2f6dc28ba43aa2d8d21eb60cb8142c2aff",
+ "gost_query_utc": "2026-11-28T15:09Z",
+ "inputs": {
+  "docs/gaia_dr4_n6_windows/cases_gaia.json": "6973eb70a478b8a3ecb5072e9f638d7ff72e34446903311476a46d72b9ee28da",
+  "docs/gaia_dr4_n6_windows/ephem.json": "03753f0b77708c9e199874237f0a3bde180103e817e3b6b728a67be05f57e0e1",
+  "docs/gaia_dr4_n6_windows/gost_2026-11-28.csv": "0986f48bb399cbeb65a2def0d2c945b973e957ae9b4f6e7f954c1d0e10da3a58",
+  "docs/gaia_dr4_n6_windows/inputs.yaml": "56ff6bf8f7bed79374ef4280304d2db392e84d567dacefb7f5ab6136e786703a"
+ },
+ "job": "Gaia focus A2 (N6 snapshot windows)",
+ "model": "claude-opus-5-5",
+ "outputs": [
+  "n6_windows.csv",
+  "n6_summary.csv"
+ ],
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "toi_list_fetched_utc": "2026-11-28T09:47:41Z",
+ "utc": "2026-11-28T19:55:41Z"
+}
