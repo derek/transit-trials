@@ -38,16 +38,9 @@ Each find gets a rating, from **Strong candidate** down through **Vetted**, **We
 
 <a href="https://derek.io/transit-trials/"><img src="docs/readme/website.jpg" alt="The Transit Trials homepage: a headline, an animated planet crossing a star, and the brightness dip it causes." width="100%"></a>
 
-## Contributing
+## Thoughts or ideas?
 
-```bash
-git clone https://github.com/derek/transit-trials && cd transit-trials
-pip install --require-hashes -r requirements.lock   # pinned packages
-pytest tests                                         # run the checks
-python3 site/build.py                                # build the website into site/_site/
-```
-
-Spotted a mistake in a case? Please open an issue. Before changing anything, read [AGENTS.md](AGENTS.md) (the rules every change follows) and the [process guide](docs/PROCESS_GUIDE.md).
+Please share them in [GitHub Discussions](https://github.com/derek/transit-trials/discussions).
 
 ## License
 
