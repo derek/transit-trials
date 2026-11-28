@@ -61,6 +61,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **A blind test of the vetting** (TTS-0057, 28 Nov 2026): its answer key is sealed in the project folder
   and must not enter the repo before every star is run; only the fingerprint
   ([searches/TTS-0057/prereg/HASHES.txt](../searches/TTS-0057/prereg/HASHES.txt)) is public.
+- **Stand-alone toolkit first, Kepler/K2 after** (28 Nov 2026): the toolkit becomes a download anyone can
+  run (working name DIPLO, Dip Investigation Pipeline for Light-curve Observations; plan in the thread
+  "Make the toolkit a stand-alone download"). Derek asked to hold off on the Kepler/K2 integration until
+  DIPLO is finished; the 1 Dec scheduled task was cancelled, and Kepler will build on DIPLO's single copy
+  of the data cache. Exomoons stay waiting on Kepler.
 
 ## Website and README
 
