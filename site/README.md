@@ -184,6 +184,16 @@ refuses a file with missing keys, uneven years or impossible orbits. For TIC 300
 by `cases/TTC-0006/orbit-model/scripts/make_sim.py`, for TIC 167208380 by `cases/TTC-0004/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
 `measured_years` are labelled as the model's forecast.
 
+### TESS image movie (optional)
+`site/content/case-images/<folder>/movie.json` puts a short movie of real TESS images through one eclipse
+under the pictures in "What we see". `python3 site/tools/make_case_movie.py <folder> --sector N --near BTJD
+--period P --t0 T0 --own-depth "<the star's own depth in words>" [--neighbour TIC] [--label-brightest]`
+writes `movie.mp4`, `movie-poster.png` and `movie.json` (sector, ephemeris, frames used, the fade measured
+in the target's pixel, the exact command); the page caption takes its numbers from `movie.json`. Run by hand
+(it needs MAST through the shared cache); the output is committed. The build refuses a `movie.json` whose
+files are missing. Only Stowaway (TTC-0003) has one so far (Derek, 28 Nov 2026), while we work out where
+movies fit; it needs an eclipse deep enough to see in the pixels (the tool refuses a fade under 2%).
+
 ### charts.json
 
 A list of charts; two reusable types are drawn by `site/charts.py`:

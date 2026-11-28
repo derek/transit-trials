@@ -47,6 +47,16 @@
   </div>
   <p class="src">Pictures fetched {{ im.fetched_utc[:10] }} from <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits" rel="noopener">CDS hips2fits</a> and <a href="https://mast.stsci.edu/tesscut/" rel="noopener">MAST TESScut</a>; star positions from {{ im.neighbours_from }}. Positions are for the year 2000, so a fast-moving star can sit slightly off its ring in the old plates. Details: <code>{{ im.url }}</code>.</p>
 {% endif %}
+{% if c.movie %}{% set mv = c.movie %}
+  <figure class="realpic casemovie">
+    <video controls loop muted playsinline preload="none" poster="{{ mv.poster }}" width="{{ mv.width }}" height="{{ mv.height }}" aria-describedby="casemovie-cap">
+      <source src="{{ mv.file }}" type="video/mp4">
+      <a href="{{ mv.file }}">Download the movie (MP4)</a>
+    </video>
+    <figcaption id="casemovie-cap"><strong>One eclipse, frame by frame.</strong> {{ mv.images_used }} real TESS images taken 200 seconds apart over {{ mv.hours_shown|round|int }} hours on {{ mv.mid_eclipse_utc[:10] }} (sector {{ mv.sector }}), played in about {{ mv.seconds|int }} seconds. Left: what the camera recorded. Right: how much each pixel changed from its normal brightness; the red patch is centred on {{ c.code_name }}, not on its brighter neighbours. Below: the brightness of {{ c.code_name }}'s pixel, with a marker that follows the movie. Neighbouring light shares that pixel, so it fades by about {{ mv.pixel_fade_percent|round|int }}%, less than the star's own fade ({{ mv.own_depth }}).</figcaption>
+  </figure>
+  <p class="src">Made from a <a href="https://mast.stsci.edu/tesscut/" rel="noopener">MAST TESScut</a> cut-out fetched {{ mv.fetched_utc[:10] }} by <code>site/tools/make_case_movie.py</code>. Details: <code>{{ mv.url }}</code>.</p>
+{% endif %}
   <div class="seegrid">
 {% if c.charts %}<div class="seedata">
   <h3>The measurements</h3>
