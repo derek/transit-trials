@@ -64,6 +64,7 @@
     var m = D.masses, m12 = m[0] + m[1], mAll = m12 + m[2];
     var R1 = D.radii[0], R2 = D.radii[1], L = D.light, U1 = D.limb[0], U2 = D.limb[1];
     var names = D.names || ['larger star of the pair', 'smaller star of the pair', 'third star'];
+    var SZ = D.sizes || [6, 4.5, 9];   // drawn disc sizes in the top view: pair star 1, pair star 2, third star
     var measured = D.measured_years || [y0, y0];
     function yearOf(t) { return y0 + (t - t0) / step * (D.years[1] - D.years[0]); }
     function timeOf(y) { return t0 + (y - y0) / (D.years[1] - D.years[0]) * step; }
@@ -201,8 +202,8 @@
       }
       label(ctx, len < 7 ? (e3[2] > 0 ? 'you are looking from Earth' : 'Earth is straight ahead') : 'to Earth', g.w - 12, g.h - 34, 'right', C.accent, '600');
       var bodies = [
-        { p: px(third), r: 9, c: C.star, name: names[2] },
-        { p: px(s1), r: 6, c: C.s1 }, { p: px(s2), r: 4.5, c: C.s2 }
+        { p: px(third), r: SZ[2], c: C.star, name: names[2] },
+        { p: px(s1), r: SZ[0], c: C.s1 }, { p: px(s2), r: SZ[1], c: C.s2 }
       ].sort(function (a, b) { return a.p[2] - b.p[2]; });
       bodies.forEach(function (b) { disc(ctx, b.p[0], b.p[1], b.r, b.c, C.bg2); });
       var t3 = px(third), pc = px(pairC);

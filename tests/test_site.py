@@ -699,6 +699,8 @@ def test_orbit_data_matches_the_fit_it_names():
     (lambda d: d['years'].__setitem__(4, d['years'][4] + 0.1), 'evenly spaced'),
     (lambda d: d.__setitem__('light', [0.5, 0.5, 0.5]), 'add up to 1'),
     (lambda d: d.__setitem__('source', 'cases/nowhere/best_fit.json'), 'not in the repository'),
+    (lambda d: d.__setitem__('sizes', [6, 0, 9]), 'drawn disc sizes'),
+    (lambda d: d.__setitem__('caveat', ''), 'line of text'),
 ])
 def test_broken_orbit_data_is_rejected(breaker, why):
     f = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')))[0]

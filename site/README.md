@@ -179,9 +179,9 @@ Preview one picture with `python3 site/art.py <TIC number> > /tmp/art.svg`.
 If a case folder holds `orbit-sim.json`, its page gets an orbit player ("Watch the orbits", drawn by
 `site/static/orbit.js`). The file lists the fitted orbits every half year: `masses`, `radii`, `light`
 (three shares adding up to 1), `limb`, `names`, `measured_years`, `start_year`, `years`, `columns` and
-`rows`, plus `source` (the fit it came from) and `made_by` (the script that wrote it). The build
+`rows`, plus `source` (the fit it came from) and `made_by` (the script that wrote it). Optional: `sizes` (drawn disc sizes in the top view, pair star 1, pair star 2, third star; default `[6, 4.5, 9]`, for a bright third star) and `caveat` (one plain-language line shown under the player). The build
 refuses a file with missing keys, uneven years or impossible orbits. For TIC 300560295 it is written
-by `cases/TTC-0006/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
+by `cases/TTC-0006/orbit-model/scripts/make_sim.py`, for TIC 167208380 by `cases/TTC-0004/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
 `measured_years` are labelled as the model's forecast.
 
 ### charts.json
