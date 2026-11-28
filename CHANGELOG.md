@@ -4,6 +4,27 @@ Releases are made automatically when the method changes (docs/VERSIONING.md), an
 list every merged pull request. This file holds the hand-written notes for releases that need explaining in
 plain words: the first one, major steps, and method changes worth a paragraph. Newest at the top.
 
+## v1.1
+
+Fixes from the method audit (docs/METHOD_AUDIT.md). No existing cutoff changes and no case verdict changes.
+
+**The scorecard now has a false-positive side.** Every change to the method is scored against a fixed set of
+numbers that may not get worse. Until now those numbers mostly counted real planets kept, so a change that passed
+more of everything looked like pure gain. Three kinds of line were added (`searches/TTS-0055`): an answer key of 300
+settled small NASA candidates (on its development half the cheap gates keep 52 of 87 real planets and catch 38 of
+69 false positives; the other half is locked for confirming changes), upside-down signals from six searches the
+cutoff was not set on (0 of 575 pass), and fake planets with realistic shapes (22 of 40 found and 15 pass, against
+59 and 51 of 60 for the older box-shaped fakes: the old fakes flattered the search). The table prints a 95% range
+beside each count.
+
+**One rule for copies, in real and upside-down runs alike.** `pipeline.candidate_rows` and `pipeline.null_cutoffs`
+replace per-search code, so the cutoff and the candidates are always built the same way.
+
+**A held-out check.** `holdout.split_half` (`deep_tests_v6`) fits a signal on half of its dips and looks for the
+other half where they must fall. It is recorded and shown, and cannot change a verdict yet.
+
+**A count of tries.** `docs/TRIES.md` lists every search with how many noise survivors its upside-down run allows.
+
 ## v1.0
 
 The first numbered release. Everything before it had no release number; each earlier result can still be traced to

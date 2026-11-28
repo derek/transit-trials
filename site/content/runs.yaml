@@ -751,6 +751,19 @@
     - {label: Gaia-check signals passing, n: 2, note: "of 58; 0 of 39 upside-down signals"}
   completeness: "Not a search. A small answer key (60 + 60). The small-planet set keeps 2 of the same 60 giants. Losing hot Jupiters to phase-curve and secondary-eclipse checks is the next thing to fix, in a version 2 developed on half of the answer key"
   source: searches/TTS-0054/numbers.json
+- id: scorecard-purity
+  number: TTS-0055
+  name: Giving the scorecard a false-positive side
+  date: 2026-11-27
+  kind: planets
+  sample: "300 NASA candidates under 8 Earth radii whose fate is settled (150 confirmed or known planets, 150 false positives, fixed random seed), and the stored upside-down signals of six earlier searches (906 stars)"
+  result: "Not a search: new lines for the scorecard that every change is scored against, after an audit found it only measured planets kept. On the development half of the answer key the cheap checks keep 52 of 87 real small planets and catch 38 of 69 false positives; most of the false positives that slip through sit on a neighbouring star, which the pixel test is there for. No upside-down signal passes"
+  funnel:
+    - {label: Stars searched upside down (replayed), n: 906}
+    - {label: Upside-down signals judged, n: 575}
+    - {label: Passed the gates (false alarms), n: 0, note: "none passes even with the search-score gate switched off"}
+  completeness: "Not a search. Answer key, development half: 52 of 87 planets kept (95% range 49-69%), 38 of 69 false positives caught (43-66%). Source: searches/TTS-0055/numbers.json"
+  source: searches/TTS-0055/numbers.json
 - id: blind-vetting-test
   number: TTS-0057
   name: Blind test of the vetting pipeline (set up; results to follow)
@@ -762,3 +775,17 @@
     - {label: Settled signals drawn, n: 40, note: "20 real planets and 20 false positives, from 241 and 333 eligible"}
   completeness: "Not a search. Pass marks are pre-registered in searches/TTS-0057/prereg/PREREGISTRATION.md"
   source: searches/TTS-0057/README.md
+- id: audit-rechecks
+  number: TTS-0056
+  name: Going back over old decisions (audit follow-up)
+  date: 2026-11-28
+  kind: planets
+  sample: "The two weak leads of planet run 1 (TIC 167088080 and TIC 289623211), and 330 signals on 116 stars that were rejected by two cheap checks later found too strict"
+  result: "Not finished. One old lead, TIC 167088080, passes today's cheap checks but fails the independent LEO-Vetter false-alarm test, so it is not a candidate. The other lead, TIC 289623211, is not ruled out by the tests run so far but has no false-positive probability yet, so it stays an unconfirmed signal. The re-check of the 330 rejected signals has no result yet: NASA's archive was refusing connections that night"
+  funnel:
+    - {label: Old leads re-tested, n: 2}
+    - {label: Passed today's cheap checks, n: 2}
+    - {label: Ruled out by a deep test, n: 1, note: "TIC 167088080: fails LEO-Vetter"}
+    - {label: Not ruled out so far, n: 1, note: "TIC 289623211: passes the pixel, LEO-Vetter and held-out checks; false-positive probability not measured yet, so still an unconfirmed signal"}
+  completeness: "Not a search. The re-check of 330 signals rejected by over-strict checks is listed (searches/TTS-0056/data/overstrict_signals.csv) and waits for the archive"
+  source: searches/TTS-0056/README.md

@@ -148,6 +148,8 @@ The cutoffs live in frozen calibration files ([calibration/](../calibration/)), 
 | G6 | pixels: dip on the target (step 7) | ~10 min per star |
 | G7 | held-out data: newer TESS sectors the search never used | dip at the predicted time and depth |
 
+G7 in the toolkit (27 Nov): no search so far kept sectors back, so the toolkit holds data back after the fact. `holdout.split_half` fits the signal on half of its observed dips and looks for the other half where they must fall, both ways round. It is recorded and shown for every candidate that reaches the deep tests, and cannot change a verdict until it has been scored on settled candidates and upside-down light curves (`deep_tests_v6`).
+
 Only signals that pass G0-G7 get the expensive tests in step 7.
 
 **Single events** (`single_transit_gates_v1.yaml`): K0-K1 known objects, C0-C10 data quality (camera-wide common mode, coverage, gaps, flags, background, centroid, symmetry, nearby bumps, quiet star, re-measured depth), P1-P2 physical size and duration, A1 no known asteroid within 3 arcminutes (SkyBoT, TESS observer code C57), then SES above the null.
