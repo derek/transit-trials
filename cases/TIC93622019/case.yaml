@@ -76,13 +76,12 @@ links:
   - {label: Short report, href: REPORT.md}
   - {label: The search, href: searches/gaia-transit-candidates-2026-11-27/README.md}
   - {label: Deep-test details, href: searches/gaia-transit-candidates-2026-11-27/data/deep_info/93622019.json}
-highlight:
-  rank: 25
-  why: "A dip 1% deep every 2.12 days on a star Gaia flagged at the wrong period. TESS shows it on the right star, and it passes every test we can run. It is the size of a hot Jupiter, but a brown dwarf or a small star would look the same."
-  follow_up:
-    - {who: professional, what: "Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second."}
-    - {who: amateur, what: "A 1% dip on a magnitude-12 star every 2.1 days is within reach of a well-equipped amateur telescope, which could confirm the timing and depth from the ground."}
-    - {who: project, what: "Re-run TRICERATOPS with the background-star fix."}
+why_it_matters: "A dip 1% deep every 2.12 days on a star Gaia flagged at the wrong period. TESS shows it on the right star, and it passes every test we can run. It is the size of a hot Jupiter, but a brown dwarf or a small star would look the same."
+follow_up:
+  - {who: professional, what: "Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second."}
+  - {who: amateur, what: "A 1% dip on a magnitude-12 star every 2.1 days is within reach of a well-equipped amateur telescope, which could confirm the timing and depth from the ground."}
+  - {who: project, what: "Re-run TRICERATOPS with the background-star fix."}
+highlight: {rank: 25}
 number: TT-0023
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-27, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}

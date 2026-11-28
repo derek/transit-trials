@@ -92,14 +92,13 @@ related:
   - {name: TIC 167088080, verdict: lead, text: "0.98-day, 930 ppm signal, possibly Earth-sized. Kept as a weak lead: the pixel test only weakly favours the target."}
   - {name: TIC 289623211, verdict: lead, text: "2.30-day, 450 ppm signal. Kept as a weak lead; the most likely of the three to be a statistical fluke."}
 
-highlight:
-  rank: 10
-  why: "A possible sub-Neptune in the habitable zone of a small red dwarf, found by this project and not on any list. Its 2.9% dip is deep enough for a ground-based telescope to check."
-  follow_up:
-    - {who: amateur, when: "25 Dec 2026 (Chile), 5 Jan 2027 (South Africa)", what: "Watch one transit from the ground. The dip lasts 1.4 hours and suits a 0.6 to 1 m telescope; a well-equipped 0.35 to 0.4 m amateur telescope at a dark southern site may also catch it. It would show the dip is on this star."}
-    - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release for signs of a companion star."}
-    - {who: professional, what: "Sharp imaging on a 4 to 8 m telescope, to look for a companion star closer than 1 arcsecond."}
-    - {who: professional, what: "Near-infrared radial velocities to measure a mass. Only that turns a candidate into a planet."}
+why_it_matters: "A possible sub-Neptune in the habitable zone of a small red dwarf, found by this project and not on any list. Its 2.9% dip is deep enough for a ground-based telescope to check."
+follow_up:
+  - {who: amateur, when: "25 Dec 2026 (Chile), 5 Jan 2027 (South Africa)", what: "Watch one transit from the ground. The dip lasts 1.4 hours and suits a 0.6 to 1 m telescope; a well-equipped 0.35 to 0.4 m amateur telescope at a dark southern site may also catch it. It would show the dip is on this star."}
+  - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release for signs of a companion star."}
+  - {who: professional, what: "Sharp imaging on a 4 to 8 m telescope, to look for a companion star closer than 1 arcsecond."}
+  - {who: professional, what: "Near-infrared radial velocities to measure a mass. Only that turns a candidate into a planet."}
+highlight: {rank: 10}
 number: TT-0007
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-25, verdict: survives, why: "First tested here: passed every vetting test we could run."}
