@@ -1,0 +1,22 @@
+{
+ "what": "forecast mid-times and depths of every deep and shallow eclipse, 6 Aug 2026 to 27 Feb 2031 (cycles 258-419), from 300 posterior samples of the three-star fit",
+ "samples": 300,
+ "seed": 20261128,
+ "cycles": [
+  258,
+  419
+ ],
+ "check_against_timing_model_curve": {
+  "primary_max_diff_min": 0.1482441841653781,
+  "secondary_max_diff_min": 0.16973579447949305
+ },
+ "limb_darkening": [
+  0.47,
+  0.19
+ ],
+ "note": "mid-time = least sky separation of the pair, light-travel corrected (photodyn.Model.geometry); depth = light blocked at that moment",
+ "file": "eclipse_forecast_2026-2031.csv",
+ "times": "BTJD = BJD_TDB - 2457000; mid_utc_approx = BJD_TDB minus 69.184 s, to the minute",
+ "spread": "spread_95_minutes is the 95% range across the posterior samples only. It does not include model error: in the hold-out test (fit to 2018-2023, forecast 2025-26) the forecast eclipse times were off by about 1.5 minutes (deep) and 1.7 minutes (shallow), so allow a few minutes, growing with time",
+ "made_by": "scripts/eclipse_forecast.py, run 2026-11-28 with rebound 5.2.3 on repository commit 8d52f2a"
+}

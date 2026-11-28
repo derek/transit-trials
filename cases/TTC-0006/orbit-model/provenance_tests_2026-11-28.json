@@ -1,0 +1,47 @@
+{
+ "best_fit_chi2_on_original_windows": 13036.1,
+ "best_fit_chi2_on_rebuilt_windows": 12971.2,
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "data": "SPOC 2-minute light curves, 42 sectors, QUALITY==0, via the MAST download API (getlc_alt.py); archive.stsci.edu refused connections, so lccache could not fetch them",
+ "extra_packages": {
+  "rebound": "5.2.3"
+ },
+ "git_dirty": true,
+ "git_sha": "64e00dc38113180e341ed2e5b7fe4e89d86535ac",
+ "inputs": {
+  "cases/TTC-0006/orbit-model/data/best_fit.json": "3cc6499b4de3d9cccf10a68c8302d68c75486a9fbbaf50a0f19cc280ded9f71a",
+  "cases/TTC-0006/orbit-model/data/posterior_samples_thinned.csv": "db0d28dd8edf7a49492e72985bc5149f5003dcead138bbe0ddcc6a464db351db",
+  "cases/TTC-0006/orbit-model/scripts/eclipse_forecast.py": "28aff15f22a121abd997ede99d72d9a68959ede82308d66e274da7c401f59ba6",
+  "cases/TTC-0006/orbit-model/scripts/events.py": "a23244e79aa928b62394ca99a14d572fb80aa7bcdb6a2667894dea832ebfedd4",
+  "cases/TTC-0006/orbit-model/scripts/fitlc.py": "57b6966c8d861d4a9232b1685b716669da2367209271a9d7a9ab191325380e1c",
+  "cases/TTC-0006/orbit-model/scripts/gaia_band_share.py": "1d2a5900b40afa4a9e057b46720333c552b32c8df4bc0227d38b0a9852297e93",
+  "cases/TTC-0006/orbit-model/scripts/getlc_alt.py": "6a5888174a47b50845dac799fdb4fe9edf27e6ab54d6c7d04bfc06d211cd4663",
+  "cases/TTC-0006/orbit-model/scripts/holdout_scratch.py": "c76470a888114103020c5868c7b812139b5f4073705661fb1a89fd6146ace414",
+  "cases/TTC-0006/orbit-model/scripts/photodyn.py": "fd70329bc6b271d613c0dca8fb22488efebc18bda7cede299df95dceff0e6719",
+  "cases/TTC-0006/orbit-model/scripts/prep.py": "09e1b2462f865f8b634d88db7e3fc8a415ce9085e6df04deaa6be177942a8aa4",
+  "cases/TTC-0006/orbit-model/scripts/priors.py": "47d2bc37a64bff44683652b86ef0dea462f0213a59098dac716fffee4128c2f8",
+  "cases/TTC-0006/orbit-model/scripts/sens_moved.py": "3c4295c1c916b0e952a0fe57fdd228fe3ac553f1b08354b5c1315f8b3b80910d",
+  "cases/TTC-0006/orbit-model/scripts/tests_common.py": "762ee03225d0da4f83c8a6e18a3d299446ec436f706a70bc56894587989bb1b5",
+  "cases/TTC-0006/orbit-model/scripts/wide_period.py": "ebea7a33e9876ee2bc4754eb607b62eb8af6f9bab3e005f5a2a871048eee2671"
+ },
+ "model": "claude-fable-5-2",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "triple-orbit-tests-2026-11-28-tic300560295",
+ "seeds": "holdout 1-24; sensitivity 1-3 per mode; period scan starts 0-2 at 18 periods; eclipse forecast 300 samples seed 20261128 (that table was made with claude-opus-5-5)",
+ "unmeasured": [],
+ "utc": "2026-11-28T10:57:52Z",
+ "verdicts_run_id": "2026-11-28_triple-orbit-tests-2026-11-28-tic300560295_b9907d",
+ "windows_npz_sha256": "5a65734ce1421fa2fcbe607d8e024dcb5862039a0b2308e81190489297d1f264"
+}
