@@ -323,6 +323,17 @@ def breakers():
         c['origin'] = 'toi'
         c['sources'] = [{'label': 'ExoFOP', 'url': 'https://example.org/x', 'fetched': '2026-11-26'}]
 
+    def literature_without_id(c):
+        c['literature'] = {'checked': '2026-11-28', 'searched': 'ADS full text',
+                           'items': [{'label': 'A paper', 'url': 'https://example.org/x', 'says': 'x'}]}
+
+    def literature_without_says(c):
+        c['literature'] = {'checked': '2026-11-28', 'searched': 'ADS full text',
+                           'items': [{'label': 'A paper', 'url': 'https://example.org/x', 'id': '2020AJ....160....1X'}]}
+
+    def literature_without_date(c):
+        c['literature'] = {'searched': 'ADS full text', 'items': []}
+
     def bad_publication(c):
         c['publication'] = {'state': 'famous'}
 
@@ -362,6 +373,7 @@ def breakers():
     return [status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
+            literature_without_id, literature_without_says, literature_without_date,
             bad_publication, submitted_without_go_ahead, published_without_link,
             lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
 
@@ -1051,3 +1063,19 @@ def test_every_animation_has_a_text_description(built):
     for html in pages:
         for tag in re.findall(r'<canvas\b[^>]*>', html):
             assert 'role="img"' in tag and ('aria-label=' in tag or 'aria-labelledby=' in tag), tag
+
+
+def test_earlier_work_is_linked(built):
+    """Every case page has an "Earlier work on this star" section (28 Nov 2026). Carousel's earlier
+    listings of its dips are linked by their ADS ids; a case we searched with no hit says so; and
+    an A&A bibcode's '&' is written %26 so the link survives copying."""
+    carousel = read('cases', 'ttc-0006', 'index.html')
+    assert 'Earlier work on this star' in carousel
+    assert 'ui.adsabs.harvard.edu/abs/2020MNRAS.499.4011C' in carousel and '2024AJ....167..203M' in carousel
+    blank = read('cases', 'ttc-0021', 'index.html')
+    assert 'We found no earlier paper' in blank
+    for path in glob.glob(os.path.join(ROOT, 'cases', 'TTC-*', 'case.yaml')):
+        c = yaml.safe_load(open(path, encoding='utf-8'))
+        assert c.get('literature'), f'{path}: no literature block'
+        for it in c['literature'].get('items', []):
+            assert 'adsabs' not in it['url'] or '&' not in it['url'], f'{path}: write & as %26 in {it["url"]}'

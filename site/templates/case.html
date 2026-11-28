@@ -248,6 +248,24 @@
       {% if p.url is defined %} <a href="{{ p.url }}" rel="noopener">Read it {{ icon('ext') }}</a>{% elif p.href_url is defined %} <a href="{{ p.href_url }}">See the draft {{ icon('ext') }}</a>{% endif %}</dd></div>
   </dl>
 </div>
+<div id="literature">
+  <h3>Earlier work on this star</h3>
+  {% set lit = c.get('literature') %}
+  {% if lit %}
+  {% if lit.get('items') %}
+  <p class="small">Papers, catalogues and data products that already mention this star or its signal, as far as we found ({{ lit.searched }}, {{ lit.checked }}). Finding nothing more is not proof that nothing more exists.</p>
+  <ul class="sources">
+    {% for s in lit['items'] %}
+    <li><a href="{{ s.url }}" rel="noopener">{{ s.label }} {{ icon('ext') }}</a><span class="claim">What it says: {{ s.says }}</span><span class="src">{{ s.id }}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="small">We found no earlier paper about this star or its signal ({{ lit.searched }}, {{ lit.checked }}). Large survey catalogues may still list the star, and finding nothing is not proof that nothing exists.</p>
+  {% endif %}
+  {% else %}
+  <p class="small">No literature search has been recorded for this star yet.</p>
+  {% endif %}
+</div>
 {% if c.lesson is defined %}
 <div class="callout"><h3>Lesson for the process</h3><p>{{ c.lesson }}</p></div>
 {% endif %}

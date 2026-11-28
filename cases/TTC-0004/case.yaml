@@ -9,8 +9,8 @@ found: {date: 2026-11-24, run: etv-search}
 headline: Eclipses that shift by up to two hours, the mark of a tight triple star.
 summary: |
   A star hotter than the Sun has a small red-dwarf companion that passes in front of it every 18.32
-  days, about 2,400 light-years away. The pair was found in 2017 by the EBLM project, which noted an
-  unexplained slow drift.
+  days, about 2,400 light-years away. The pair's orbit was measured in 2017 by the EBLM project, which also found a slow drift in the
+  star's velocity that it said points to an outer third body, without measuring that body.
 
   In TESS data the eclipses shift by up to two hours over months, which you can see by eye in the raw
   data, and they have become 30 to 50% deeper since 2020. Light-travel time alone cannot do this: a
@@ -27,7 +27,7 @@ tests:
   - {test: wobble_recovery, outcome: pass, result: "Hidden fake wobbles all found: size within 6%, period within 1%."}
   - {test: pixels, outcome: pass, result: "On target (0.4 ± 0.2 arcseconds). The 2017 velocity orbit also ties the eclipses to this star."}
   - {test: independent, outcome: pass, result: "Gaia DR3 sees the path curving (acceleration solution, RUWE 3.2), and its own 18.33-day orbit matches the eclipses."}
-  - {test: known, outcome: pass, result: "Only the 2017 discovery paper and catalogue listings; no third-star claim."}
+  - {test: known, outcome: caveat, result: "The 2017 orbit paper (Triaud et al. 2017) found a slow drift in the star's velocity that it calls indicative of an outer third body, but gave no orbit or mass for it. As far as we found (ADS, SIMBAD, 28 Nov 2026), nobody has measured that third star; the eclipse timing here is the first measurement of it, not the first hint."}
   - {test: physics, outcome: caveat, result: "Light-travel time alone would need a third star of over 70 Suns, which is impossible. The direct pull of a close third star is required, so the simple model does not give its mass."}
 caveats:
   - "The outer orbit's period is not pinned down: TESS watches this star only part of each year."
@@ -50,3 +50,21 @@ number: TTC-0004
 code_name: Jitter
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  items:
+  - label: 'Triaud et al. 2017, A&A 608, A129 (EBLM Project IV: spectroscopic orbits)'
+    url: https://ui.adsabs.harvard.edu/abs/2017A%26A...608A.129T/abstract
+    id: 2017A&A...608A.129T
+    says: Measures EBLM J0629-67's velocity orbit (18.29 days, a 0.43-solar-mass companion) and fits an extra cubic
+      drift, which the paper says is indicative of an outer third body; it gives no orbit or mass for that body.
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 167208380 as an eclipsing binary with an 18.3196-day period.
+  - label: Gaia DR3 orbit and acceleration solutions (Gaia Collaboration, Vallenari et al. 2023)
+    url: https://ui.adsabs.harvard.edu/abs/2023A%26A...674A...1G/abstract
+    id: 2023A&A...674A...1G
+    says: Gaia DR3 gives this star a single-lined spectroscopic orbit of 18.33 days and an acceleration solution
+      for its motion across the sky.

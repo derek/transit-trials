@@ -103,3 +103,17 @@ number: TTC-0007
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-25, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  items:
+  - label: TESS-SPOC full-frame Data Validation report, Sectors 56-69
+    url: https://archive.stsci.edu/hlsps/tess-spoc/s0056-s0069/target/0000/0000/3869/9429/hlsp_tess-spoc_tess_phot_0000000038699429-s0056-s0069_tess_v1_dvr.pdf
+    id: hlsp_tess-spoc_tess_phot_0000000038699429-s0056-s0069_tess_v1_dvr (MAST obsid 380995221)
+    says: NASA's full-frame search found one repeating dip on this star at 11.718 days (detection strength 11.9,
+      16 transits seen) and did not flag it as an eclipsing binary.
+  - label: Gaia Catalogue of Nearby Stars (Gaia Collaboration, Smart et al. 2021)
+    url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
+    id: 2021A&A...649A...6G; doi:10.1051/0004-6361/202039498; arXiv:2012.02061
+    says: Lists the star among the stars within 100 parsecs, at a distance of 57.4 parsecs (VizieR J/A+A/649/A6/table1c,
+      Dist50 0.05744 kpc).

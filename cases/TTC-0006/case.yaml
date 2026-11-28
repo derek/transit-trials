@@ -42,7 +42,7 @@ tests:
   - {test: independent, outcome: caveat, result: "Two smaller Gaia and GALAH numbers agree less well: how fast the curvature changes (5.3 predicted, 6.0 ± 0.3 measured) and one GALAH velocity (1.5 km/s above Gaia's average predicted, 3.8 ± 1.2 measured). Worth re-checking with Gaia DR4."}
   - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.2 arcseconds) in 4 sectors. The growing depth also shows in our own pixel images."}
   - {test: known, outcome: pass, result: "No third-star claim anywhere (SIMBAD's 7 papers and an ADS full-text search, 26 Nov 2026). The eclipses are in the 2022 TESS eclipsing-binary catalogue at 20.59 days and on ExoFOP's community list as a planet candidate at 10.29 days. Two papers also list the 10.29-day dips: Chakraborty et al. 2020 as an eclipsing binary, and Melton et al. 2024 (DTARPS-S candidate 334) as a planet candidate of about 24 Earth radii. None mentions the second eclipse, the deepening or a third star; the model shows the dips are eclipses by a small star. (source: searches/TTS-0023/data/catalogue_check.log)"}
-  - {test: independent, outcome: info, result: "ExoFOP records a sharp (speckle) image from the SOAR telescope on 17 March 2019 with no companion listed, down to 6.8 magnitudes fainter at 1 arcsecond. The pair sits about 0.02 arcseconds from the bright star, too close for that image, so this does not test it. (source: searches/TTS-0023/data/exofop_300560295.json)"}
+  - {test: independent, outcome: info, result: "ExoFOP records a sharp (speckle) image from the SOAR telescope on 17 March 2019 with no companion listed, down to 6.8 magnitudes fainter at 1 arcsecond (the published survey table, Ziegler et al. 2021, gives 5.0 magnitudes at 1 arcsecond for the same image). The pair sits about 0.02 arcseconds from the bright star, too close for that image, so this does not test it. (source: searches/TTS-0023/data/exofop_300560295.json)"}
   - {test: independent, outcome: unmeasured, result: "Older photometry could show whether the eclipses were absent before about 2005, as the model says. SuperWASP has 6 points, the ASAS-SN server returned an empty file, and ZTF does not cover this sky."}
 caveats:
   - "The masses assume the two cool stars are ordinary dwarfs. The data fix their sizes to about 3%, so the assumption matters little, but spectra would remove it."
@@ -75,3 +75,34 @@ number: TTC-0006
 code_name: Carousel
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  items:
+  - label: Chakraborty et al. 2020, MNRAS 499, 4011 (weirddetector signal list)
+    url: https://ui.adsabs.harvard.edu/abs/2020MNRAS.499.4011C/abstract
+    id: 2020MNRAS.499.4011C
+    says: Lists TIC 300560295 as a likely eclipsing binary with a 10.292-day period and 2.4% dips.
+  - label: ExoFOP community candidate CTOI 300560295.01 (2019)
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=300560295
+    id: CTOI 300560295.01
+    says: Posted 17 May 2019 as a planet candidate with a 10.289-day period and 17.7 Earth radii.
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 300560295 as an eclipsing binary with a 20.5888-day period, twice the true one.
+  - label: Melton et al. 2024, AJ 167, 203 (DTARPS-S candidate 334)
+    url: https://ui.adsabs.harvard.edu/abs/2024AJ....167..203M/abstract
+    id: 2024AJ....167..203M
+    says: Lists TIC 300560295 as planet candidate DTARPS-S 334 with a 10.2945-day period and a radius of 24.3 Earth
+      radii.
+  - label: Ziegler et al. 2021, AJ 162, 192 (SOAR TESS speckle survey II)
+    url: https://ui.adsabs.harvard.edu/abs/2021AJ....162..192Z/abstract
+    id: 2021AJ....162..192Z
+    says: Speckle imaging in 2019 found no companion, with limits of 2.9 mag at 0.15 arcseconds and 5.0 mag at 1
+      arcsecond.
+  - label: GALAH DR3 spectrum 170109003801395 (Buder et al. 2021, MNRAS 506, 150)
+    url: https://ui.adsabs.harvard.edu/abs/2021MNRAS.506..150B/abstract
+    id: 2021MNRAS.506..150B
+    says: Public GALAH DR3 release whose spectrum of this star (9 Jan 2017) gives Teff 5924 K and radial velocity
+      29.5 km/s.
