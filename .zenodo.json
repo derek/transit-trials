@@ -1,0 +1,19 @@
+{
+  "upload_type": "software",
+  "title": "Transit Trials: a public record of searching TESS data for planet candidates and testing them",
+  "creators": [
+    {
+      "name": "Gathright, Derek",
+      "affiliation": "Independent (Transit Trials project)",
+      "orcid": "0009-0008-3721-9694"
+    }
+  ],
+  "description": "<p>A snapshot of the Transit Trials repository: the code, frozen test cutoffs, validation tests and every case record as of this release. The project searches public NASA TESS light curves for repeating dips in brightness and then tries to rule each signal out with tests on public data. <strong>Every find is a candidate, not a confirmed planet, and nothing here has been peer reviewed or validated.</strong></p><p>The analysis is done by AI agents (Claude, made by Anthropic) with Derek Gathright directing and reviewing. What changed in this release is in CHANGELOG.md; how versions are numbered is in docs/VERSIONING.md. Website: https://derek.io/transit-trials/</p><p>Code is under the MIT licence (LICENSE); text, figures and data are under CC BY 4.0 (LICENSE-CC-BY-4.0.txt). Archive data used by the project keep their own terms.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["TESS", "exoplanet candidates", "transit search", "vetting", "false positives", "TRICERATOPS", "open science", "Transit Trials"],
+  "related_identifiers": [
+    {"relation": "isDocumentedBy", "identifier": "https://derek.io/transit-trials/", "resource_type": "other", "scheme": "url"}
+  ]
+}

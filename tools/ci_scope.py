@@ -38,7 +38,8 @@ SLOW_TESTS = (SCORECARD_TEST, 'tests/test_toolkit_search.py', 'tests/test_toolki
 
 # Folders and top-level files that the slow tests never read. Everything else counts as code.
 QUICK_DIRS = ('cases/', 'docs/', 'reviews/', 'site/')
-QUICK_FILES = ('README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'LICENSE-CC-BY-4.0.txt', 'tests/test_site.py')
+QUICK_FILES = ('README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'LICENSE-CC-BY-4.0.txt', 'CHANGELOG.md', '.zenodo.json',
+               'tests/test_site.py')
 SEARCH_ID = re.compile(r'searches/(TTS-\d{4})/')
 
 

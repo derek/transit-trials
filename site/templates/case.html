@@ -13,7 +13,8 @@
   {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
   <div class="casesummary prose">{{ c.summary_html }}
-    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p></div>
+    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).
+    {% set cv = c.case_version %}<span class="caseversion">Case version {{ cv.version }} ({{ cv.date }}), scored with method <a href="{{ cv.pipeline_url }}">{{ cv.pipeline }}</a>{% if not cv.pipeline_info.released %} (not yet released){% endif %}{% if cv.get("doi") %}, <a href="https://doi.org/{{ cv.doi }}">archived</a>{% endif %}. <a href="#versions">All versions</a>.</span></p></div>
   <nav class="casenav" aria-label="On this page">
     <a href="#see"><span>1</span>What we see</a><a href="#maybe"><span>2</span>What it might be</a><a href="#tests"><span>3</span>The tests</a>{% if c.get('star') %}<a href="#star"><span>4</span>The star</a>{% endif %}<a href="#next"><span>{{ 5 if c.get('star') else 4 }}</span>What's next</a><a href="#record"><span>{{ 6 if c.get('star') else 5 }}</span>The record</a>
   </nav>
@@ -229,6 +230,13 @@
     {% for h in c.history %}<li><span class="when">{{ h.date }}</span> <span class="badge v-{{ h.verdict }}">{{ icon(h.info.icon) }}{{ h.info.label }}</span> {{ h.why }}</li>{% endfor %}
   </ol>
   <p class="small">Oldest first. Names are today's: "Vetted" was called "Survives" and "Unconfirmed signal" was called "Lead only" before 27 November 2026. See <a href="{{ root }}learn/tiers/">Tiers</a>.</p>
+</div>
+<div id="versions">
+  <h3>Case versions</h3>
+  <ol class="history">
+    {% for v in c.versions %}<li><span class="when">{{ v.date }}</span> <strong>Version {{ v.version }}</strong> <span class="badge v-{{ v.verdict }}">{{ icon(v.info.icon) }}{{ v.info.label }}</span> Scored with method <a href="{{ v.pipeline_url }}">{{ v.pipeline }}</a>{% if not v.pipeline_info.released %} (not yet released){% endif %}. {{ v.why }}{% if v.get("doi") %} <a href="https://doi.org/{{ v.doi }}">Archived copy (DOI {{ v.doi }}) {{ icon('ext') }}</a>{% endif %}</li>{% endfor %}
+  </ol>
+  <p class="small">Oldest first. The case version goes up when the verdict changes (1.0 to 2.0) or a headline number changes (1.0 to 1.1), not for wording. The method version is the numbered release of the whole project's code and cutoffs that produced the numbers; a new one is made automatically whenever the method changes. See <a href="{{ site.repo }}/blob/main/docs/VERSIONING.md">how versions work</a> and <a href="{{ site.repo }}/releases">what changed in each release</a>.</p>
 </div>
 <div id="origin">
   <h3>Where it came from, and where it has gone</h3>
