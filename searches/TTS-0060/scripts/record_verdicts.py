@@ -2,8 +2,8 @@ import sys, json, glob, numpy as np, pandas as pd
 sys.path.insert(0,'/mnt/project-files/shared-data'); import verdicts as vd
 S=pd.read_csv('etv_summary.csv'); J=pd.read_csv('etv_with_null.csv').set_index('tic')
 C=pd.read_csv('ceiling_result.csv').set_index('tic'); G=pd.read_csv('gaia_shortlist.csv').set_index('tic')
-run=vd.Run(sample='etv-ncvz-sband-ebs', code_version='TTS-0059/scripts@2026-11-28;model=claude-opus-5-5',
-           threshold_version='etv-5x-own-fakes (step 8); shortlist = score above 95th pct of sample null', source='searches/TTS-0059/')
+run=vd.Run(sample='etv-ncvz-sband-ebs', code_version='TTS-0060/scripts@2026-11-28;model=claude-opus-5-5',
+           threshold_version='etv-5x-own-fakes (step 8); shortlist = score above 95th pct of sample null', source='searches/TTS-0060/')
 for _,r in S.iterrows():
     t=int(r.tic); st=str(r.status)
     if st=='timed':

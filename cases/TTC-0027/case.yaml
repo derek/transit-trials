@@ -17,11 +17,11 @@ summary: |
   about 1.4 Suns), which still needs checking against the light we see.
 status_line: Unconfirmed signal. A third star fits the timing and the eclipses are on this star, but the third star would have to be heavy and its light has not been looked for.
 facts:
-  - {label: Eclipses, value: "every 0.8893 days", source: ../../searches/TTS-0059/data/etv_summary.csv}
-  - {label: Timing swing, value: "±10.3 minutes (light-travel orbit, ± 0.1)", source: ../../searches/TTS-0059/data/fits/255921197.json}
-  - {label: Third star's orbit, value: "1,040 ± 6 days (2.8 years)", source: ../../searches/TTS-0059/data/fits/255921197.json}
-  - {label: Third star's minimum mass, value: "about 1.4 to 1.6 Suns", note: "for a pair of 2.0 to 2.6 Suns, not yet weighed", source: ../../searches/TTS-0059/README.md}
-  - {label: Distance, value: "about 950 light-years (Gaia parallax 3.44 mas)", source: ../../searches/TTS-0059/data/gaia_shortlist.csv}
+  - {label: Eclipses, value: "every 0.8893 days", source: ../../searches/TTS-0060/data/etv_summary.csv}
+  - {label: Timing swing, value: "±10.3 minutes (light-travel orbit, ± 0.1)", source: ../../searches/TTS-0060/data/fits/255921197.json}
+  - {label: Third star's orbit, value: "1,040 ± 6 days (2.8 years)", source: ../../searches/TTS-0060/data/fits/255921197.json}
+  - {label: Third star's minimum mass, value: "about 1.4 to 1.6 Suns", note: "for a pair of 2.0 to 2.6 Suns, not yet weighed", source: ../../searches/TTS-0060/README.md}
+  - {label: Distance, value: "about 950 light-years (Gaia parallax 3.44 mas)", source: ../../searches/TTS-0060/data/gaia_shortlist.csv}
 tests:
   - {test: null_run, outcome: pass, result: "Timing score 9,855 against a sample cutoff of 3,098, the 95th percentile of fake eclipses copied into 270 stars' own data."}
   - {test: noise_ceiling, outcome: pass, result: "The wobble is 19.2 minutes peak to peak; the largest of 12 fakes in the star's own data reached 0.57. 34 times larger (rule: 5 times)."}
@@ -42,7 +42,7 @@ figures:
   - {src: figures/oc_255921197.png, alt: "Eclipse times minus a constant schedule, in minutes, swinging between about minus 10 and plus 10 minutes from 2019 to 2024.", caption: "Eclipse timing. Top: how early or late each eclipse came (large dots are sector averages). Bottom: eclipse depth."}
 links:
   - {label: Case report, href: REPORT.md}
-  - {label: Search report, href: ../../searches/TTS-0059/README.md}
+  - {label: Search report, href: ../../searches/TTS-0060/README.md}
 follow_up:
   - {who: project, what: "Look for the third star's light in the eclipse fit."}
   - {who: data, when: "December 2026", what: "Gaia DR4 should show the 2.8-year orbit in the star's position."}

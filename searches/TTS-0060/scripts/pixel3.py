@@ -16,7 +16,7 @@ OUT = '/root/work2/pixel'
 NB = pd.read_csv(f'{OUT}/gaia100_{tic}.csv').rename(columns={'sep_arcsec': 'sep'})
 NB = NB[np.isfinite(NB.phot_g_mean_mag)].sort_values('sep').reset_index(drop=True)
 tgt = NB.iloc[0]; assert tgt.sep < 2, tgt.sep
-S0 = pd.read_csv('/home/user/transit-trials/searches/TTS-0059/data/etv_summary.csv').set_index('tic').loc[tic]
+S0 = pd.read_csv('/home/user/transit-trials/searches/TTS-0060/data/etv_summary.csv').set_index('tic').loc[tic]
 dur = 2 * S0.half_d / 1.1
 z = np.load(f'/root/work2/etv/{tic}.npz')
 TE = np.concatenate([z[k][z[k][:, -2] > 0, 1] for k in ('p', 's') if k in z.files])   # measured eclipse mid-times, good eclipses

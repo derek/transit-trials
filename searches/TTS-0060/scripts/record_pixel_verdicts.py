@@ -2,8 +2,8 @@
 import sys, json; sys.path.insert(0, '/mnt/project-files/shared-data'); import verdicts as vd
 PREV = '2026-11-28_etv-ncvz-sband-ebs_3655f5'
 S = json.load(open('data/pixel/pixel_summary.json'))
-run = vd.Run(sample='etv-ncvz-sband-ebs', code_version='TTS-0059/scripts/pixel3.py@2026-11-28;model=claude-opus-5-5',
-             threshold_version='pixel: best single source = target; every neighbour bright enough rejected at dchi2 > 25', source='searches/TTS-0059/')
+run = vd.Run(sample='etv-ncvz-sband-ebs', code_version='TTS-0060/scripts/pixel3.py@2026-11-28;model=claude-opus-5-5',
+             threshold_version='pixel: best single source = target; every neighbour bright enough rejected at dchi2 > 25', source='searches/TTS-0060/')
 for t, s in S.items():
     t = int(t)
     host_ok = s['best_fit_source_is_target'] and s['n_bright_enough_not_excluded'] == 0

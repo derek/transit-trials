@@ -3,8 +3,8 @@ Prsa+2022 table (MAST TIC look-up was failing on 28 Nov, so lccache._coords is b
 import sys, json
 sys.path.insert(0, '/home/user/transit-trials/tools')
 import lccache as lc, pandas as pd
-T = pd.read_csv('/home/user/transit-trials/searches/TTS-0059/data/targets.csv').drop_duplicates('TIC').set_index('TIC')
-FS = json.load(open('/home/user/transit-trials/searches/TTS-0059/data/fetch_status.json'))
+T = pd.read_csv('/home/user/transit-trials/searches/TTS-0060/data/targets.csv').drop_duplicates('TIC').set_index('TIC')
+FS = json.load(open('/home/user/transit-trials/searches/TTS-0060/data/fetch_status.json'))
 lc._coords = lambda tic: (float(T.loc[int(tic), 'RAJ2000']), float(T.loc[int(tic), 'DEJ2000']))
 for tic in map(int, sys.argv[1:]):
     secs = FS[str(tic)]['sectors']
