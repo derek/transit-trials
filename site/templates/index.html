@@ -31,7 +31,7 @@
     <p class="eyebrow">Results</p>
     <h2>What has been found</h2>
     <p>Every search that has run and every find it produced, including the ones that were ruled out.</p>
-    <p class="cta"><a class="btn primary" href="{{ root }}highlights/">Highlights</a> <a class="btn" href="{{ root }}searches/">{{ stats.runs }} searches</a> <a class="btn" href="{{ root }}cases/">{{ stats.cases }} cases</a></p>
+    <p class="cta"><a class="btn primary" href="{{ root }}cases/#highlights">Highlights</a> <a class="btn" href="{{ root }}searches/">{{ stats.runs }} searches</a> <a class="btn" href="{{ root }}cases/">{{ stats.cases }} cases</a></p>
   </div>
   <div class="card door">
     <p class="eyebrow">How it works</p>
@@ -51,7 +51,7 @@
 </section>
 
 <section class="wrap section">
-  <div class="sectionhead"><h2>Highlights</h2><a href="{{ root }}highlights/">Why each matters, and what would settle it {{ icon('arrow') }}</a></div>
+  <div class="sectionhead"><h2>Highlights</h2><a href="{{ root }}cases/#highlights">Why each matters, and what would settle it {{ icon('arrow') }}</a></div>
   <ul class="cards">
     {% for c in highlights %}{{ case_card(c, root) }}{% endfor %}
   </ul>

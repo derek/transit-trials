@@ -1,7 +1,7 @@
 title: Transit Trials
 tagline: Hidden planets and unseen stars, found in public data, then tested hard to see if they hold up.
-repo: https://github.com/derek/transit-trial
-base_path: /transit-trial/   # where GitHub Pages serves the site (used only by the 404 page)
+repo: https://github.com/derek/transit-trials
+base_path: /transit-trials/   # where GitHub Pages serves the site (used only by the 404 page)
 updated: 2026-11-26
 ai_note: "AI agents run this work. The searches, the tests, the write-ups and this website are all done by AI agents (Claude, made by Anthropic). Derek, who runs the project, decides what to look into next and approves anything sent outside it. The safeguards on the Process page exist partly because of this: every number links back to the code and data that made it, so anyone can check it."
 kinds:
@@ -68,10 +68,10 @@ triceratops:
 # The shared toolkit. Every number shown for it is read at build time from `numbers`, and cross-checked
 # against the raw files named here. Only the plain-language wording lives in this file.
 toolkit:
-  numbers: searches/toolkit-validation-2026-11-26/numbers.json
-  raw_recovery: searches/toolkit-validation-2026-11-26/data/toi_recovery.csv
-  raw_single: searches/toolkit-validation-2026-11-26/data/single_inject_summary.csv
-  report: searches/toolkit-validation-2026-11-26/REPORT.md
+  numbers: searches/TTS-0013/numbers.json
+  raw_recovery: searches/TTS-0013/data/toi_recovery.csv
+  raw_single: searches/TTS-0013/data/single_inject_summary.csv
+  report: searches/TTS-0013/REPORT.md
   doc: docs/TOOLKIT.md
   stages:          # keyed by the step number in numbers.json; a step with no entry here stops the build
     "1": {title: Get the data, text: "Light curves and star measurements come through one shared cache, so every search sees the same files. An archive outage is recorded as <em>unmeasured</em>, never as \"nothing there\"."}
@@ -105,3 +105,19 @@ limits:
   - {title: "Odd/even is weak at 30-minute sampling", text: "A 30% difference between alternate eclipses would show at only 2.5σ in 30-minute data alone."}
   - {title: "Search code was written per run", fixed: "Fixed 26 Nov 2026", text: "Search, gates, pixel tests, fits, vetting tools, records and reports are now one shared, tested package. Searches run before that date used their own scripts. One early pixel script had a bug and must not be reused."}
   - {title: "AI did the analysis", text: "The searches, tests and write-ups were done by an AI assistant (Claude, by Anthropic) at Derek's request and reviewed by him. That is disclosed everywhere, and it is one reason the safeguards exist."}
+
+# Shown in place of a case fact's label everywhere on the site (case page, Highlights card). The case files keep
+# the short label, which the toolkit writes and the art and animations look up.
+fact_labels:
+  Period: Orbital period
+  Period estimate: Orbital period (estimate)
+  Size if a planet: Size of candidate
+  Size if on the target: Size of candidate (if on this star)
+  Size if on the star: Size of candidate (if on this star)
+
+# Highlights cards only: plainer names for a star system's numbers (the case page keeps the full label).
+card_labels:
+  Eclipsing pair: The pair circles every
+  Inner pair: The pair circles every
+  Outer orbit: The third star circles them every
+  Timing swing: Its pull shifts the eclipses by

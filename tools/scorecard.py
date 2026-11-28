@@ -31,10 +31,10 @@ sys.path.insert(0, HERE)
 import gates  # noqa: E402
 
 BASELINE = os.path.join(ROOT, 'tests', 'scorecard_baseline.json')
-TV = os.path.join(ROOT, 'searches', 'toolkit-validation-2026-11-26', 'data')
+TV = os.path.join(ROOT, 'searches', 'TTS-0013', 'data')
 TOI_RECOVERY = os.path.join(TV, 'toi_recovery.csv')
 NULL500 = os.path.join(TV, 'null500.csv')
-LONG_TOIS = os.path.join(ROOT, 'searches', 'long-periods-2026-11-27', 'data', 'long_tois.csv')
+LONG_TOIS = os.path.join(ROOT, 'searches', 'TTS-0053', 'data', 'long_tois.csv')
 PERIOD_TOL = 0.003
 KNOWN_GATES = ('G0b_known', 'G0b_tce')     # "already known" is not a quality judgement; ignored for known answers
 
@@ -74,9 +74,9 @@ DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'dee
 
 # Upside-down results of searches run on stars the frozen cutoffs were NOT derived from (the 500-star calibration
 # null and its re-runs are left out on purpose). Frozen list: add a search with a new baseline, never edit old ones.
-POOLED_NULL = ['gdwarf-south-cvz-2026-11-26', 'gdwarf-south-cvz-s2-2026-11-26', 'mdwarf-north-cvz-2026-11-26',
-               'mdwarf-north-cvz-qlp-2026-11-26', 'mdwarf-south-cvz-qlp-2026-11-26', 'usp-kmdwarfs-2026-11-26']
-SMALL_KEY = os.path.join(ROOT, 'searches', 'scorecard-purity-2026-11-27', 'data', 'answer_key_small.jsonl.gz')
+POOLED_NULL = ['TTS-0014', 'TTS-0017', 'TTS-0018',
+               'TTS-0019', 'TTS-0022', 'TTS-0021']
+SMALL_KEY = os.path.join(ROOT, 'searches', 'TTS-0055', 'data', 'answer_key_small.jsonl.gz')
 
 
 def wilson(k, n, z=1.96):

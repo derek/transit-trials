@@ -212,7 +212,7 @@ gaia_eb_neighbour:
   name: Gaia eclipsing binary next door?
   question: Does Gaia already list an eclipsing pair nearby with the same period?
   impostor: A neighbouring eclipsing binary leaking into the TESS pixel
-  how: Look within 2 arcminutes in Gaia's catalogue of eclipsing binaries for one whose period matches the dip's (or is double or half of it) and that is bright enough to cause it. Checked on settled NASA candidates the cutoff was never tuned on, it flagged 0 of 623 real planets and 62 of 502 false positives (searches/vetting-tests-2026-11-26/results/test_table_holdout.csv).
+  how: Look within 2 arcminutes in Gaia's catalogue of eclipsing binaries for one whose period matches the dip's (or is double or half of it) and that is bright enough to cause it. Checked on settled NASA candidates the cutoff was never tuned on, it flagged 0 of 623 real planets and 62 of 502 false positives (searches/TTS-0011/results/test_table_holdout.csv).
   fail_looks_like: A catalogued eclipsing binary next door, at the same period, bright enough to make the dip.
   group: pixels
   applies_to: [planet-candidate, impostor]

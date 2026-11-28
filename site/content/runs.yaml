@@ -1,7 +1,9 @@
-# One entry per search. funnel: counts at each stage, in order. cases: TIC folders it produced.
+# One entry per search. number: its search number TTS-NNNN (also its folder, searches/TTS-NNNN/, and page address).
+# funnel: counts at each stage, in order. Cases point at their run with found.run.
 # Every folder in searches/ must be claimed here, by a run's source or its optional folders list,
 # or the build fails.
 - id: eb-search
+  number: TTS-0001
   name: Eclipsing-binary search
   date: 2026-11-24
   kind: stars
@@ -11,8 +13,9 @@
     - {label: Stars searched, n: 2255}
     - {label: New eclipsing binaries, n: 2}
   completeness: Not measured for this early search.
-  source: searches/eb-search-2026-11-24/
+  source: searches/TTS-0001/
 - id: etv-search
+  number: TTS-0002
   name: Hidden-third-star search
   date: 2026-11-24
   kind: stars
@@ -22,9 +25,10 @@
     - {label: Eclipsing binaries timed, n: 280}
     - {label: Candidates after the re-test, n: 3}
   completeness: Each star's own noise ceiling was measured in the 26 Nov re-test; the search as a whole has no completeness number yet.
-  source: searches/third-body-search-2026-11-24/
-  folders: [searches/stellar-retest-2026-11-26/]
+  source: searches/TTS-0002/
+  folders: [searches/TTS-0002/stellar-retest-2026-11-26/]
 - id: planet-run-1
+  number: TTS-0003
   name: Planet run 1
   date: 2026-11-25
   kind: planets
@@ -37,8 +41,10 @@
     - {label: Survived the pixel test, n: 3}
     - {label: Vetted candidate, n: 1}
   completeness: Recovered 52 of 58 known planets and candidates in the same stars (90%).
-  source: cases/TIC38699429/REPORT.md
+  source: cases/TTC-0007/REPORT.md
+  folders: [searches/TTS-0003/]
 - id: planet-run-2
+  number: TTS-0004
   name: Planet run 2
   date: 2026-11-26
   kind: planets
@@ -50,8 +56,10 @@
     - {label: Passed the cheap screens, n: 1, note: "failed only the already-flagged-by-NASA gate; tested on purpose"}
     - {label: Survived the expensive tests, n: 0}
   completeness: Recovered only 12 of 24 known TOIs. The search was blind above about 28 days for stars with short observing seasons.
-  source: cases/TIC278139343/REPORT.md
+  source: cases/TTC-0016/REPORT.md
+  folders: [searches/TTS-0004/]
 - id: planet-run-3
+  number: TTS-0005
   name: Planet run 3
   date: 2026-11-26
   kind: planets
@@ -63,8 +71,9 @@
     - {label: Not already known, n: 171}
     - {label: Passed the gates, n: 0, note: "195 signals that were new at the time were put through the gates; 193 failed the first light-curve gate and 2 the consistency gate"}
   completeness: Found 68 of the 102 known planet candidates in these stars among its top five signals. Of 69 known planets and candidates put through the same gates, 43 passed (62%), so the gates lose more than a third of real planets.
-  source: searches/kdwarf-planet-search-2026-11-26/numbers.md
+  source: searches/TTS-0005/numbers.md
 - id: circumbinary
+  number: TTS-0006
   name: Circumbinary planet hunt
   date: 2026-11-26
   kind: planets
@@ -77,8 +86,9 @@
     - {label: Stars above the noise-only cutoff, n: 4, note: "two were the binary's own eclipses, one a background eclipsing binary already flagged by NASA's pipeline, one a camera glitch"}
     - {label: Candidates, n: 0}
   completeness: Low. The one known circumbinary planet in the sample, TOI-1338 b, scored 23.7 against a cutoff of 24.1 and was missed. Of 846 fake dips, 21% of the deepest (Jupiter-sized) were recovered, 9% of the next size down, and almost none shallower than 0.2%. A later search on a corrected clock recovers TOI-1338 b (see the circumbinary search on a corrected clock).
-  source: searches/circumbinary-hunt-2026-11-26/numbers.md
+  source: searches/TTS-0006/numbers.md
 - id: circumbinary-corrected-clock
+  number: TTS-0028
   name: Circumbinary search on a corrected clock
   date: 2026-11-27
   kind: planets
@@ -91,8 +101,9 @@
     - {label: Stars above the noise-only cutoff, n: 5, note: "the known planet TOI-1338 b, two stars already on NASA's or the community's lists, and two more: one no stronger than its own star's upside-down data, one a weak lead that looks like eclipse leftovers"}
     - {label: Candidates, n: 0}
   completeness: Modest. TOI-1338 b scores 30.3 against a cutoff of 19.38, and 3 of 9 Kepler circumbinary planets are found in Kepler data. Of 265 fake planets planted in the real light curves, 23 were recovered (9%); for dips of 0.2% or deeper with five or more crossings, 18 of 62 (29%). The main loss is a single strong event on a star hiding everything else there.
-  source: searches/circumbinary-method-2026-11-26/numbers.md
+  source: searches/TTS-0028/numbers.md
 - id: single-transit
+  number: TTS-0007
   name: Single-transit run
   date: 2026-11-26
   kind: planets
@@ -105,8 +116,10 @@
     - {label: Above the noise-only bar, n: 3}
     - {label: Planet-sized candidate, n: 1}
   completeness: Finds about one in three Saturn-sized single dips, and almost none shallower than 0.2%.
-  source: cases/TIC193980106/numbers.md
+  source: cases/TTC-0012/numbers.md
+  folders: [searches/TTS-0007/]
 - id: white-dwarfs
+  number: TTS-0008
   name: White dwarf planet hunt
   date: 2026-11-26
   kind: planets
@@ -117,8 +130,9 @@
     - {label: Signals above the upside-down noise after the cheap gates, n: 9}
     - {label: Not already known or blended, n: 0}
   completeness: Of 600 fake planets hidden in real light curves, 53-68% of those 1.2-11 Earth radii passed every gate; 9-17% below Earth size. Found the known planet WD 1856+534 b blind.
-  source: searches/white-dwarfs-2026-11-26/numbers.md
+  source: searches/TTS-0008/numbers.md
 - id: toi-revet
+  number: TTS-0009
   name: Re-vetting undecided NASA candidates
   date: 2026-11-26
   kind: planets
@@ -132,9 +146,10 @@
     - {label: Ruled out, n: 2}
     - {label: Survive every vetting test, n: 2}
   completeness: "Not a search: 9 hand-picked candidates. Of the 13 that passed the filter, 2 already had TFOP notes calling them binaries, 1 is in two papers, and 1 is too shallow on a variable star to test."
-  source: searches/toi-revet-batch-2026-11-26/REPORT.md
-  folders: [searches/toi-revet-batch-2026-11-26/]
+  source: searches/TTS-0009/REPORT.md
+  folders: [searches/TTS-0009/]
 - id: external-zenodo
+  number: TTS-0010
   name: Checking other people's claims
   date: 2026-11-26
   kind: planets
@@ -146,9 +161,10 @@
     - {label: Survived every test, n: 1}
     - {label: Ruled out, n: 0}
   completeness: Targeted checks of specific claims; not a search.
-  source: searches/external-zenodo-2026-11-26/REPORT.md
+  source: searches/TTS-0010/REPORT.md
 
 - id: settle-leads
+  number: TTS-0029
   name: Settling undecided candidates and two leads
   date: 2026-11-27
   kind: planets
@@ -160,9 +176,10 @@
     - {label: Ruled out, n: 0}
     - {label: Still not settled, n: 4}
   completeness: "Not a search: six hand-picked open cases. New evidence came from an older ground-based survey (ASAS), every TESS sector instead of a sample, and a calibrated pixel test. No reachable archive had data during a dip for the faint neighbours."
-  source: searches/settle-leads-2026-11-27/REPORT.md
+  source: searches/TTS-0029/REPORT.md
 
 - id: vetting-tests
+  number: TTS-0011
   name: Inventing and testing new vetting tests
   date: 2026-11-26
   kind: planets
@@ -173,9 +190,10 @@
     - {label: Passed every rule on the held-out half, n: 3}
     - {label: Added to the toolkit as gates, n: 2}
   completeness: "Held-out half: the Gaia eclipsing-binary neighbour test failed 0 of 623 planets and caught 62 of 502 false positives; the velocity-scatter test failed 8 of 484 planets and caught 96 of 380."
-  source: searches/vetting-tests-2026-11-26/README.md
-  folders: [searches/vetting-tests-2026-11-26/, searches/case-backfill-2026-11-26/]   # second folder: the two Gaia tests (plus rotation and seasons) run on every existing case, 2026-11-26
+  source: searches/TTS-0011/README.md
+  folders: [searches/TTS-0011/, searches/TTS-0011/case-backfill-2026-11-26/]   # second folder: the two Gaia tests (plus rotation and seasons) run on every existing case, 2026-11-26
 - id: ttv-search
+  number: TTS-0012
   name: Transit-timing search for hidden planets
   date: 2026-11-26
   kind: planets
@@ -187,8 +205,9 @@
     - {label: Passed all timing checks, n: 9, note: "seven already published: TOI-216, TOI-2202, HD 28109, TOI-1408, TOI-1859, and the star triples TOI-275 and TOI-827"}
     - {label: New leads (third stars, not planets), n: 2}
   completeness: Of fake timing wobbles hidden in the stars' own data, 61% were found at 8 times the timing error (median 18 minutes), 23% at 4 times and 1% at 2 times. None of 1,227 noise-only fakes passed. Missed published small wobbles (TOI-1611, 6.5 minutes) and TOI-270.
-  source: searches/ttv-search-2026-11-26/REPORT.md
+  source: searches/TTS-0012/REPORT.md
 - id: toolkit-validation
+  number: TTS-0013
   name: Shared toolkit validation
   date: 2026-11-26
   kind: planets
@@ -198,9 +217,10 @@
     - {label: Known TOIs in run-2 stars, n: 24}
     - {label: Found by the old search, n: 12}
     - {label: Found by the toolkit, n: 16}
-  completeness: "Known TOIs 16 of 24 (was 12). Planted single dips: 44% of 4,000-10,000 ppm and 31% of 2,000-4,000 ppm pass (were 40% and 7%). Numbers: searches/toolkit-validation-2026-11-26/numbers.json"
-  source: searches/toolkit-validation-2026-11-26/REPORT.md
+  completeness: "Known TOIs 16 of 24 (was 12). Planted single dips: 44% of 4,000-10,000 ppm and 31% of 2,000-4,000 ppm pass (were 40% and 7%). Numbers: searches/TTS-0013/numbers.json"
+  source: searches/TTS-0013/REPORT.md
 - id: gdwarf-south-cvz-1
+  number: TTS-0014
   name: Sun-like stars, southern continuous-viewing zone (slice 1)
   date: 2026-11-26
   kind: planets
@@ -212,8 +232,9 @@
     - {label: Not already known, n: 59}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 39, secondary eclipse 8, odd/even 8, one event 4"}
   completeness: Weak. The two known candidates inside the 100-day range (TOI-707.01 and .02) were not found above the cutoff; the next slices should add fake-transit injections.
-  source: searches/gdwarf-south-cvz-2026-11-26/data/numbers.json
+  source: searches/TTS-0014/data/numbers.json
 - id: exocomets
+  number: TTS-0015
   name: Exocomet search
   date: 2026-11-26
   kind: planets
@@ -224,9 +245,10 @@
     - {label: Dips that passed every check, n: 12}
     - {label: Above the upside-down noise bar, n: 0}
   completeness: Low. None of 400 fake comet dips (0.01-1% deep) cleared the bar, which a flipped stellar flare set at 52; the known Beta Pictoris comet scores 11. Pulsations of A stars leave too much noise.
-  source: searches/exocomets-crumbling-2026-11-26/REPORT.md
-  folders: [searches/exocomets-crumbling-2026-11-26/]
+  source: searches/TTS-0015/REPORT.md
+  folders: [searches/TTS-0015/]
 - id: crumbling-planets
+  number: TTS-0016
   name: Crumbling-planet search
   date: 2026-11-26
   kind: planets
@@ -237,8 +259,10 @@
     - {label: Stars above the upside-down noise bar, n: 44}
     - {label: Not known and passing every check, n: 0}
   completeness: 145 of 200 fake crumbling planets (0.05-1% mean depth, changing from orbit to orbit) were recovered. Found the known crumbling planet BD+05 4868 Ab blind. Steady dips shallower than about 0.07% are missed.
-  source: searches/exocomets-crumbling-2026-11-26/numbers.md
+  source: searches/TTS-0015/numbers.md
+  folders: [searches/TTS-0016/]
 - id: gdwarf-south-cvz-2
+  number: TTS-0017
   name: Sun-like stars, southern continuous-viewing zone (slice 2)
   date: 2026-11-26
   kind: planets
@@ -250,8 +274,9 @@
     - {label: Not already known, n: 43}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 33, secondary eclipse 4, odd/even 3, one event 2, uneven depths 1"}
   completeness: "120 fake planets planted: 74% found, 30% passed the gates. The flatness check rejects most strong short-period fakes (49 of 50 found, 6 passed); small planets beyond 10 days not found (0 of 19). TOI-214.01 found, TOI-214.02 missed."
-  source: searches/gdwarf-south-cvz-s2-2026-11-26/data/injections.json
+  source: searches/TTS-0017/data/injections.json
 - id: gdwarf-south-cvz-3
+  number: TTS-0030
   name: Sun-like stars, southern continuous-viewing zone (slice 3)
   date: 2026-11-27
   kind: planets
@@ -263,8 +288,9 @@
     - {label: Not already known, n: 2, note: "7 match NASA's own lists"}
     - {label: Passed the gates, n: 0, note: "both failed the secondary-eclipse check"}
   completeness: "24 fake planets planted: 19 found, 12 passed the gates. 2-4 Earth radii: 15 of 15 found, 8 passed; 1-2 Earth radii: 4 of 9 found. Known candidates TOI-695.01, 1218.01, 1221.01 found; TOI-4413.01 and 2327.01 missed"
-  source: searches/gdwarf-south-cvz-s3-2026-11-27/data/injections.json
+  source: searches/TTS-0030/data/injections.json
 - id: mdwarf-north-cvz-faint
+  number: TTS-0018
   name: Faint red dwarfs, northern continuous-viewing zone
   date: 2026-11-26
   kind: planets
@@ -276,8 +302,9 @@
     - {label: Not already known, n: 31}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 15, odd/even 7, secondary eclipse 5, one event 3, weak seasons 1"}
   completeness: "No fake planets planted this run. The one known candidate in the sample (TOI-5711.01, 16.3 d) was found."
-  source: searches/mdwarf-north-cvz-2026-11-26/data/numbers.json
+  source: searches/TTS-0018/data/numbers.json
 - id: mdwarf-north-cvz-faint-qlp
+  number: TTS-0019
   name: Faint red dwarfs, northern continuous-viewing zone (MIT Quick-Look light curves)
   date: 2026-11-26
   kind: planets
@@ -289,8 +316,9 @@
     - {label: Not already known, n: 33, note: "none of these stars is on a NASA list"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 16, secondary eclipse 12, odd/even 5"}
   completeness: "40 fake planets planted: 12 found, 11 passed the gates. 2-4 Earth radii under 5 days: 9 of 11 found; 1-2 Earth radii: 1 of 18. No known candidate in the sample."
-  source: searches/mdwarf-north-cvz-qlp-2026-11-26/data/injections.json
+  source: searches/TTS-0019/data/injections.json
 - id: close-binary-check-qlp
+  number: TTS-0020
   name: Check of three possible close binaries (from the faint red-dwarf run)
   date: 2026-11-26
   kind: stars
@@ -301,8 +329,9 @@
     - {label: Not already catalogued, n: 2, note: "TIC 233075746 is already in VSX as a spotted star; SIMBAD/VizieR could not be reached"}
     - {label: Eclipsing binaries, n: 0, note: "no eclipse: the two equal low points per cycle are one wave at half the period"}
   completeness: Follow-up of three stars, not a search; no completeness number applies.
-  source: searches/close-binary-check-qlp-2026-11-26/README.md
+  source: searches/TTS-0020/README.md
 - id: usp-kmdwarfs-nearest500
+  number: TTS-0021
   name: Ultra-short-period planets, 500 nearest orange and red dwarfs
   date: 2026-11-26
   kind: planets
@@ -314,8 +343,9 @@
     - {label: Not already known, n: 442}
     - {label: Passed the gates, n: 0, note: "first failures: too weak 178, wavy light between dips 113, odd/even 76, secondary eclipse 68, other 7"}
   completeness: "60 fake planets planted (0.7-3 Earth radii, 0.2-1 d): 47 found, 15 passed the gates. Both known planets in range were found, but both fail the flatness check by a small margin, so they would have been rejected if new."
-  source: searches/usp-kmdwarfs-2026-11-26/README.md
+  source: searches/TTS-0021/README.md
 - id: mdwarf-south-cvz-faint-qlp
+  number: TTS-0022
   name: Faint red dwarfs, southern continuous-viewing zone (MIT Quick-Look light curves)
   date: 2026-11-26
   kind: planets
@@ -327,8 +357,9 @@
     - {label: Not already known, n: 9, note: "none of these stars is on a NASA list"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 6, secondary eclipse 2, odd/even 1"}
   completeness: "40 fake planets planted: 23 found, 15 passed the gates. 2-4 Earth radii under 5 days: 14 of 14 found, 8 passed; 1-2 Earth radii: 5 of 18 found. No known candidate in the sample."
-  source: searches/mdwarf-south-cvz-qlp-2026-11-26/data/injections.json
+  source: searches/TTS-0022/data/injections.json
 - id: adversarial-pass
+  number: TTS-0023
   name: Adversarial pass on the strongest survivors
   date: 2026-11-26
   kind: planets
@@ -340,8 +371,9 @@
     - {label: Caveats closed or narrowed, n: 3}
     - {label: New caveats, n: 1, note: "TOI-7552.01: a little of the missing light appears east of the star, unexplained"}
   completeness: Not a search, so no completeness number. A test idea that failed its own check (Gaia brightness scatter as an eclipse detector) was dropped and is written up in the process notes.
-  source: searches/adversarial-pass-2026-11-26/REPORT.md
+  source: searches/TTS-0023/REPORT.md
 - id: aperture-gate-calibration
+  number: TTS-0024
   name: Calibrating the aperture-size test on settled TOIs
   date: 2026-11-26
   kind: planets
@@ -352,8 +384,9 @@
     - {label: Confirmed planets that failed, n: 0, note: "of 40; 17 passed, 23 not measured"}
     - {label: Known off-target false positives that failed, n: 4, note: "of 30; 4 passed, 22 not measured"}
   completeness: Not a search, so no completeness number. The test is blind to sources closer than about two-thirds of a pixel (14 arcseconds).
-  source: searches/aperture-gate-calibration-2026-11-26/REPORT.md
+  source: searches/TTS-0024/REPORT.md
 - id: mdwarf-south-cvz-spoc
+  number: TTS-0025
   name: Never-searched red dwarfs with NASA light curves, southern continuous-viewing zone
   date: 2026-11-26
   kind: planets
@@ -365,8 +398,9 @@
     - {label: Not already known, n: 16, note: "47 match NASA's own lists"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 10, secondary eclipse 2, other 4"}
   completeness: "40 fake planets planted: 20 found, 16 passed the gates (8 before today's flatness-check fix). 2-4 Earth radii under 5 days: 11 of 11 found, 8 passed; 1-2 Earth radii: 4 of 21 found."
-  source: searches/mdwarf-south-cvz-spoc-2026-11-26/data/injections.json
+  source: searches/TTS-0025/data/injections.json
 - id: coherent-range-null
+  number: TTS-0026
   name: Why a known candidate was missed (TOI-7709.01), and the check on the fix
   date: 2026-11-26
   kind: planets
@@ -377,8 +411,9 @@
     - {label: Upside-down signals that stood out, n: 559}
     - {label: Passed the gates (false alarms), n: 0, note: "first failures above the cutoff: wavy light between dips 47, odd/even 46, second eclipse 40, one event dominating 12"}
   completeness: "Known TOIs in the 20 test stars: 22 of 24 among the search's top signals (was 16), 14 pass every gate (was 12). Planted fake planets: 59 of 60 found, 42 pass every gate (was 41). Source: tests/scorecard_baseline_run.json"
-  source: searches/coherent-range-null-2026-11-26/README.md
+  source: searches/TTS-0026/README.md
 - id: toi2267-starspots
+  number: TTS-0027
   name: Why TOI-2267's signals stayed hidden behind starspots, and the check on the fix
   date: 2026-11-26
   kind: planets
@@ -389,8 +424,9 @@
     - {label: Upside-down signals that stood out, n: 145}
     - {label: Passed the gates (false alarms), n: 0}
   completeness: "Fake planets planted on 39 real fast-spinning stars: 21 recovered above the cutoff (19 before). Known TOIs passing every gate: 16 of 24 (was 14). Source: tests/scorecard_baseline_run.json"
-  source: searches/toi2267-starspots-2026-11-26/README.md
+  source: searches/TTS-0027/README.md
 - id: gdwarf-south-cvz-3b
+  number: TTS-0031
   name: Sun-like stars, southern continuous-viewing zone (slice 3, second part)
   date: 2026-11-27
   kind: planets
@@ -402,8 +438,9 @@
     - {label: Not already known, n: 12, note: "26 match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 9, secondary eclipse 2, one event 1"}
   completeness: "12 fake planets planted: 10 found, 9 passed the gates. No known TESS candidate on these stars"
-  source: searches/gdwarf-south-cvz-s3b-2026-11-27/data/injections.json
+  source: searches/TTS-0031/data/injections.json
 - id: gdwarf-south-cvz-3c
+  number: TTS-0032
   name: Sun-like stars, southern continuous-viewing zone (slice 3, last part)
   date: 2026-11-27
   kind: planets
@@ -415,8 +452,9 @@
     - {label: Not already known, n: 4, note: "13 match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: one event 1, too weak 1, wavy light between dips 1, secondary eclipse 1"}
   completeness: "8 fake planets planted: 7 found, 6 passed the gates. The one known TESS candidate on these stars (TOI-2327.01, 82.8 days) was not found"
-  source: searches/gdwarf-south-cvz-s3c-2026-11-27/data/injections.json
+  source: searches/TTS-0032/data/injections.json
 - id: gdwarf-south-cvz-4a
+  number: TTS-0033
   name: Sun-like stars, southern continuous-viewing zone (slice 4, first full batch)
   date: 2026-11-27
   kind: planets
@@ -428,8 +466,9 @@
     - {label: Not already known, n: 9, note: "10 match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 7, one season only 1, odd/even 1"}
   completeness: "8 fake planets planted: 4 found, 3 passed the gates. No NASA TOI on these stars"
-  source: searches/gdwarf-south-cvz-s4a-2026-11-27/data/injections.json
+  source: searches/TTS-0033/data/injections.json
 - id: gdwarf-south-cvz-4b
+  number: TTS-0034
   name: Sun-like stars, southern continuous-viewing zone (slice 4, second batch)
   date: 2026-11-27
   kind: planets
@@ -441,8 +480,9 @@
     - {label: Not already known, n: 21, note: "26 match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 12, one dip only 6, second eclipse 3"}
   completeness: "8 fake planets planted: 5 found, 2 passed the gates. No NASA TOI on these stars"
-  source: searches/gdwarf-south-cvz-s4b-2026-11-27/data/injections.json
+  source: searches/TTS-0034/data/injections.json
 - id: gdwarf-south-cvz-4c
+  number: TTS-0035
   name: Sun-like stars, southern continuous-viewing zone (slice 4, third batch)
   date: 2026-11-27
   kind: planets
@@ -454,8 +494,9 @@
     - {label: Not already known, n: 14, note: "16 match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: second eclipse 5, wavy light between dips 3, one dip only 2, too weak 2, one season only 1, odd/even 1"}
   completeness: "8 fake planets planted: 6 found, 5 passed the gates. No NASA TOI on these stars"
-  source: searches/gdwarf-south-cvz-s4c-2026-11-27/data/injections.json
+  source: searches/TTS-0035/data/injections.json
 - id: spot-echo-gate
+  number: TTS-0036
   name: A test for starspot echoes, and the spin measured without the planet's own dips
   date: 2026-11-27
   kind: planets
@@ -466,9 +507,10 @@
     - {label: Caught by the new check, n: 17}
     - {label: Planted sub-day planets wrongly rejected as spin, n: 13, note: "0 after the fix"}
     - {label: Upside-down sub-day signals passing every gate, n: 0, note: "before and after"}
-  completeness: "Validation scorecard: planted fakes passing every gate 51 of 60 (was 42); known TOIs passing 16 of 24 (unchanged); no new false alarm. Source: searches/spot-echo-gate-2026-11-27/README.md"
-  source: searches/spot-echo-gate-2026-11-27/README.md
+  completeness: "Validation scorecard: planted fakes passing every gate 51 of 60 (was 42); known TOIs passing 16 of 24 (unchanged); no new false alarm. Source: searches/TTS-0036/README.md"
+  source: searches/TTS-0036/README.md
 - id: gdwarf-south-cvz-4d
+  number: TTS-0037
   name: Sun-like stars, southern continuous-viewing zone (slice 4, fourth batch)
   date: 2026-11-27
   kind: planets
@@ -480,8 +522,9 @@
     - {label: Not already known, n: 3, note: "none match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between dips 2, one season only 1"}
   completeness: "8 fake planets planted: 7 found, 4 passed the gates. No NASA TOI on these stars"
-  source: searches/gdwarf-south-cvz-s4d-2026-11-27/data/injections.json
+  source: searches/TTS-0037/data/injections.json
 - id: gdwarf-south-cvz-4e
+  number: TTS-0038
   name: Sun-like stars, southern continuous-viewing zone (slice 4, fifth batch)
   date: 2026-11-27
   kind: planets
@@ -493,8 +536,9 @@
     - {label: Not already known, n: 3, note: "11 match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: too weak 1, one dip only 1, second eclipse 1"}
   completeness: "8 fake planets planted: 5 found, 5 passed the gates. No NASA TOI on these stars"
-  source: searches/gdwarf-south-cvz-s4e-2026-11-27/data/injections.json
+  source: searches/TTS-0038/data/injections.json
 - id: gaia-ruleout
+  number: TTS-0039
   name: Letting three Gaia warnings rule candidates out
   date: 2026-11-27
   kind: planets
@@ -505,8 +549,9 @@
     - {label: Star has a Gaia orbit at the transit period, n: 73, note: "69 false positives, 3 brown dwarfs listed as planets, and WASP-18 b"}
     - {label: Ruled out by the orbit test, n: 69, note: "held-out half: 0 of 670 planets lost, 28 of 719 false positives caught"}
   completeness: "Not a search, so no completeness number. Gaia published orbits only for brighter stars, so most candidates are not measured by this test. The 13 Jupiter-mass limit was added after the first scoring lost WASP-18 b on the held-out half."
-  source: searches/gaia-ruleout-2026-11-27/REPORT.md
+  source: searches/TTS-0039/REPORT.md
 - id: gdwarf-south-cvz-4f
+  number: TTS-0040
   name: Sun-like stars, southern continuous-viewing zone (slice 4, last batch)
   date: 2026-11-27
   kind: planets
@@ -518,8 +563,9 @@
     - {label: Not already known, n: 18, note: "9 match NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: one dip only 7, wavy light between dips 7, second eclipse 2, odd/even 1, depth 1"}
   completeness: "8 fake planets planted: 7 found, 5 passed the gates. No NASA TOI on these stars"
-  source: searches/gdwarf-south-cvz-s4f-2026-11-27/data/injections.json
+  source: searches/TTS-0040/data/injections.json
 - id: gaia-transit-candidates
+  number: TTS-0041
   name: Gaia's own transit candidates, checked with TESS
   date: 2026-11-27
   kind: planets
@@ -532,8 +578,9 @@
     - {label: Signals that stood out, n: 13, note: "new, after removing copies of stronger signals and 4 already on NASA's own pipeline list"}
     - {label: Passed the gates, n: 0, note: "first failures: second eclipse 5, unequal odd/even dips 3, wavy light between dips 2, one dip dominates 1, uneven depths 1, too big for a small planet 1"}
   completeness: "No fake planets planted (a check of named stars, not a survey). Upside-down light curves: nothing beat the frozen cutoffs. Gaia's period matched the known one for only 48 of 185 known hosts"
-  source: searches/gaia-transit-candidates-2026-11-27/numbers.json
+  source: searches/TTS-0041/numbers.json
 - id: gaia-lowmass-companions
+  number: TTS-0042
   name: Do Gaia's brown-dwarf and giant-planet companions pass in front of their stars?
   date: 2026-11-27
   kind: planets
@@ -545,8 +592,9 @@
     - {label: Passed every single-dip check, n: 0, note: "first failures: next to a data gap 234, NASA pipeline signal 45, bump nearby 33, known planet host 26"}
     - {label: Two-dip signals at the Gaia period vetted, n: 26, note: "none passed; 23 pair two unrelated dips (odd/even)"}
   completeness: "40 fake companion dips (Jupiter and Saturn size) planted: all 40 found, 20 passed every check (Jupiter-size 4 of 13). Expected transits TESS could have caught in this sample: 0.54"
-  source: searches/gaia-lowmass-companions-2026-11-27/data/numbers.json
+  source: searches/TTS-0042/data/numbers.json
 - id: ps1-neighbours
+  number: TTS-0043
   name: Checking whether Pan-STARRS finds neighbours Gaia misses
   date: 2026-11-27
   kind: planets
@@ -557,8 +605,9 @@
     - {label: With a bright Pan-STARRS source Gaia lacks, n: 54, note: "29 planets, 25 false positives"}
     - {label: Within 6 arcsec of the target, n: 34, note: "15 planets, 19 false positives: no real difference"}
   completeness: "Not a search, so no completeness number. A small sample, and z magnitude is only a rough stand-in for the TESS band."
-  source: searches/ps1-neighbours-2026-11-27/REPORT.md
+  source: searches/TTS-0043/REPORT.md
 - id: hot-subdwarfs
+  number: TTS-0044
   name: Eclipses and transits around hot subdwarf stars
   date: 2026-11-27
   kind: planets
@@ -569,8 +618,9 @@
     - {label: Signals above the upside-down noise after the cheap gates, n: 6}
     - {label: Not already known, n: 0}
   completeness: "Of 300 fake planets hidden in real light curves, 80% were found but only 14% passed every check (15-30% of 3-11 Earth radii, none smaller): one large-amplitude variable star set a very high noise level. No new one-off dips."
-  source: searches/hot-subdwarfs-2026-11-27/numbers.md
+  source: searches/TTS-0044/numbers.md
 - id: hot-subdwarfs-s2a
+  number: TTS-0045
   name: Eclipses and transits around hot subdwarf stars (fainter slice, G 14.5-15.5)
   date: 2026-11-27
   kind: planets
@@ -581,8 +631,9 @@
     - {label: Signals above the strict noise level after the cheap gates, n: 3, note: "9 stars above this slice's own upside-down noise level"}
     - {label: Not already known, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 128 were found and 10 passed every check at the strict level (45 at this slice's own level); none smaller than 6 Earth radii passed. No new one-off dips."
-  source: searches/hot-subdwarfs-s2a-2026-11-27/numbers.md
+  source: searches/TTS-0045/numbers.md
 - id: heartbeat-af-south-cvz
+  number: TTS-0046
   name: Heartbeat stars among hot stars near the south ecliptic pole
   date: 2026-11-27
   kind: stars
@@ -594,8 +645,9 @@
     - {label: Not already known, n: 218, note: "99 share a period with a catalogued variable within 2 arcminutes"}
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between flashes 143, second-eclipse check 71, other 4"}
   completeness: "24 fake heartbeats planted: 13 found, 0 passed the standard checks; with a heartbeat-specific check set 8 passed but all scored below that set's own noise cutoff. Every real signal above the cutoff is recorded as not measured"
-  source: searches/heartbeat-stars-2026-11-27/data/injections.jsonl
+  source: searches/TTS-0046/data/injections.jsonl
 - id: hot-subdwarfs-s2b
+  number: TTS-0047
   name: Eclipses and transits around hot subdwarf stars (faintest slice, G 15.5 and fainter)
   date: 2026-11-27
   kind: planets
@@ -606,8 +658,9 @@
     - {label: Signals above the strict noise level after the cheap gates, n: 2, note: "5 stars above this slice's own upside-down noise level"}
     - {label: Not already known, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 110 were found and 6 passed every check at the strict level (27 at this slice's own level); none of 3 Earth radii or smaller passed. No new one-off dips."
-  source: searches/hot-subdwarfs-s2b-2026-11-27/numbers.md
+  source: searches/TTS-0047/numbers.md
 - id: hot-subdwarfs-ffi-s1
+  number: TTS-0048
   name: Eclipses and transits around hot-subdwarf candidates with no 2-minute TESS data (full-frame images)
   date: 2026-11-27
   kind: planets
@@ -618,8 +671,9 @@
     - {label: Signals above this slice's own noise level after the cheap gates, n: 3}
     - {label: Not ruled out by hand, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 156 were found and 104 passed every check at this slice's own noise level (15 at the strict 2-minute level); 3 Earth radii and larger passed 79 of 122. No one-off dips."
-  source: searches/hot-subdwarfs-ffi-s1-2026-11-27/numbers.md
+  source: searches/TTS-0048/numbers.md
 - id: hot-subdwarfs-tesscut-s2
+  number: TTS-0049
   name: Eclipses and transits around hot-subdwarf candidates with no ready-made light curve (TESScut photometry, slice 2)
   date: 2026-11-27
   kind: planets
@@ -630,8 +684,9 @@
     - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
     - {label: Not ruled out by hand, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 156 were found and 102 passed every check at this slice's own noise level (28 at the strict 2-minute level); 3 Earth radii and larger passed 70 of 111. No one-off dips."
-  source: searches/hot-subdwarfs-tesscut-s2-2026-11-27/numbers.md
+  source: searches/TTS-0049/numbers.md
 - id: kepler-check
+  number: TTS-0050
   name: Kepler and K2 as a second look at candidates
   date: 2026-11-27
   kind: planets
@@ -642,8 +697,9 @@
     - {label: With usable Kepler or K2 data, n: 110, note: "100 planets, 10 false positives"}
     - {label: Flagged by at least one check, n: 17, note: "9 planets (most with known timing wobbles or a doubled period), 8 false positives"}
   completeness: "Not a search, so no completeness number. The rules were chosen on this same sample, so the numbers are optimistic."
-  source: searches/kepler-check-2026-11-27/REPORT.md
+  source: searches/TTS-0050/REPORT.md
 - id: hot-subdwarfs-tesscut-s3a
+  number: TTS-0051
   name: Eclipses and transits around hot-subdwarf candidates with no ready-made light curve (TESScut photometry, slice 3a)
   date: 2026-11-27
   kind: planets
@@ -654,8 +710,9 @@
     - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
     - {label: Not ruled out by hand, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 154 were found and 82 passed every check at this slice's own noise level (20 at the strict 2-minute level); 3 Earth radii and larger passed 73 of 108. No one-off dips."
-  source: searches/hot-subdwarfs-tesscut-s3a-2026-11-27/numbers.md
+  source: searches/TTS-0051/numbers.md
 - id: hot-subdwarfs-tesscut-s3b
+  number: TTS-0052
   name: Eclipses and transits around hot-subdwarf candidates with no ready-made light curve (TESScut photometry, slice 3b)
   date: 2026-11-27
   kind: planets
@@ -666,8 +723,9 @@
     - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
     - {label: Not ruled out by hand, n: 0}
   completeness: "Of 200 fake planets hidden in real light curves, 165 were found and 104 passed every check at this slice's own noise level (25 at the strict 2-minute level); 3 Earth radii and larger passed 87 of 130. No one-off dips."
-  source: searches/hot-subdwarfs-tesscut-s3b-2026-11-27/numbers.md
+  source: searches/TTS-0052/numbers.md
 - id: long-periods
+  number: TTS-0053
   name: Why the search missed long orbits, and the check on the fix
   date: 2026-11-27
   kind: planets
@@ -677,9 +735,10 @@
     - {label: Stars searched upside down, n: 500}
     - {label: Upside-down signals that stood out, n: 850}
     - {label: Passed the gates (false alarms), n: 0, note: "two new long-period noise signals (140 and 185 days) pass every other gate but score below the cutoff"}
-  completeness: "Fake planets at 20-200 days: 29 of 40 found (was 21), 14 pass every gate (unchanged). Known 20-200 day TOIs: 41 of 49 found (was 38), 21 pass (unchanged). Source: searches/long-periods-2026-11-27/README.md"
-  source: searches/long-periods-2026-11-27/README.md
+  completeness: "Fake planets at 20-200 days: 29 of 40 found (was 21), 14 pass every gate (unchanged). Known 20-200 day TOIs: 41 of 49 found (was 38), 21 pass (unchanged). Source: searches/TTS-0053/README.md"
+  source: searches/TTS-0053/README.md
 - id: giant-gates-validation
+  number: TTS-0054
   name: A separate set of cheap checks for giant planets
   date: 2026-11-27
   kind: planets
@@ -691,8 +750,9 @@
     - {label: False positives caught, n: 49, note: "of 60; at least 4 of the 11 that pass sit on a neighbouring star, which the pixel test is there for"}
     - {label: Gaia-check signals passing, n: 2, note: "of 58; 0 of 39 upside-down signals"}
   completeness: "Not a search. A small answer key (60 + 60). The small-planet set keeps 2 of the same 60 giants. Losing hot Jupiters to phase-curve and secondary-eclipse checks is the next thing to fix, in a version 2 developed on half of the answer key"
-  source: searches/giant-gates-validation-2026-11-27/numbers.json
+  source: searches/TTS-0054/numbers.json
 - id: scorecard-purity
+  number: TTS-0055
   name: Giving the scorecard a false-positive side
   date: 2026-11-27
   kind: planets
@@ -702,5 +762,5 @@
     - {label: Stars searched upside down (replayed), n: 906}
     - {label: Upside-down signals judged, n: 575}
     - {label: Passed the gates (false alarms), n: 0, note: "none passes even with the search-score gate switched off"}
-  completeness: "Not a search. Answer key, development half: 52 of 87 planets kept (95% range 49-69%), 38 of 69 false positives caught (43-66%). Source: searches/scorecard-purity-2026-11-27/numbers.json"
-  source: searches/scorecard-purity-2026-11-27/numbers.json
+  completeness: "Not a search. Answer key, development half: 52 of 87 planets kept (95% range 49-69%), 38 of 69 false positives caught (43-66%). Source: searches/TTS-0055/numbers.json"
+  source: searches/TTS-0055/numbers.json

@@ -1,0 +1,80 @@
+schema: 1
+id: TIC 445886244
+name: TIC 445886244.01
+aka: Gaia DR3 1218568950151657216
+kind: planet-candidate
+verdict: lead
+order: 31
+found: {date: 2026-11-27, run: gaia-transit-candidates}
+origin: catalogue
+sources:
+  - label: "Gaia DR3 transit-candidate list, which first flagged this star (Panahi et al. 2022, A&A 663, A101)"
+    url: "https://ui.adsabs.harvard.edu/abs/2022A&A...663A.101P"
+    fetched: 2026-11-27
+    claim: "Gaia DR3 lists this star as a possible transiting-planet host: 16 points in transit, period 1.4742 days, depth 21.8 mmag."
+publication: {state: none}
+headline: A Jupiter-sized dip every 1.47 days on a faint orange star that Gaia flagged. TESS confirms it at Gaia's period, but this star has no ready-made TESS light curve and the evidence is thinner.
+summary: |
+  **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
+  of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
+  found (ADS, 27 Nov 2026), it has not been published as a planet candidate.
+
+  Gaia flagged this star as dipping every 1.4742 days. NASA's TESS pipelines made no light curve for it (it is faint,
+  TESS magnitude 14.0), so we measured it ourselves from four sectors of TESS images. The dip is there at exactly
+  Gaia's period, about 1.4% deep. It is not a NASA candidate, and we found no paper that names it.
+
+  If the dip is on this star, the body is about 10 Earth radii (about Jupiter's size), too big for our small-planet
+  gates, so it is a **lead**, not a candidate. The pixels put the dip on the target, the dip's shape roughly matches the
+  star's density, there is no second eclipse and no Gaia sign of a companion, and LEO-Vetter raises no flag. Our own
+  photometry is too noisy for the shape test, though, and TRICERATOPS gives it a high false-positive chance, mostly
+  from a neighbouring star that our pixel test does exclude.
+status_line: Lead from Gaia's own candidate list. Not a TESS candidate, not confirmed, not submitted anywhere.
+facts:
+  - {label: Period, value: "1.47422 days (Gaia: 1.47421)", source: searches/TTS-0041/data/deep_info/445886244.json}
+  - {label: Dip depth, value: "13,780 ± 340 ppm (1.4%) in our cutout photometry, 4 sectors, 43 dips", note: "no correction for light from neighbours", source: searches/TTS-0041/data/deep_info/445886244.json}
+  - {label: Dip length, value: "2.2 hours (fit)", source: searches/TTS-0041/data/deep_info/445886244.json}
+  - {label: Size if on the star, value: "about 9.7 Earth radii (0.87 Jupiter radii) with our star size (0.80 solar radii)", note: "radius ratio 0.112 ± 0.009", source: searches/TTS-0041/data/deep_info/445886244.json}
+  - {label: Star, value: "K-type, 5,100-5,200 K, about 600 parsecs, TESS magnitude 14.0", source: searches/TTS-0041/data/sample_known.csv}
+  - {label: TRICERATOPS FPP, value: "mean 0.58 over 20 runs (range 0.52 to 0.63); NFPP 0.41 (0.33 to 0.47)", source: searches/TTS-0041/data/deep_info/445886244_triceratops_20runs_2026-11-28.json}
+  - {label: Search score, value: "SDE 36 (cutoff 12.0; best upside-down signal 10.1)", source: searches/TTS-0041/numbers.json}
+tests:
+  - {test: known, outcome: info, result: "Not a TOI or CTOI, not a NASA confirmed planet, not in T16, no SPOC detection (lists fetched 26-27 Nov 2026). MAST holds no TESS-SPOC full-frame light curve or detection report for this star, so NASA's full-frame search never ran on it (searches/TTS-0041/data/ffi_tce_check.json, 27 Nov). Listed by Gaia DR3 as a transit candidate. No paper names it (ADS, 27 Nov)."}
+  - {test: null_run, outcome: pass, result: "Search score 36 against a cutoff of 12.0; no upside-down light curve in this sample passed the other gates above 10.1."}
+  - {test: independent, outcome: pass, result: "Gaia saw the dips with a different instrument at the same period (1.47421 days)."}
+  - {test: odd_even, outcome: pass, result: "Odd dips 13,430 ± 490 ppm, even dips 14,860 ± 470 ppm: 1.3 sigma apart with the measured scatter."}
+  - {test: secondary, outcome: pass, result: "Half-way between dips: 560 ± 330 ppm, 1.7 sigma, below the 3-sigma limit."}
+  - {test: seasons, outcome: pass, result: "Seen in all three observing seasons (signal-to-noise 28.8, 22.6, 20.2)."}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is about 15 days, unrelated to the dip."}
+  - {test: density, outcome: pass, result: "The dip's shape implies a star of density 0.83 ± 0.33 solar; we measure 1.74 ± 0.31 from Gaia (2 sigma apart, within the 3-sigma limit)."}
+  - {test: shape, outcome: unmeasured, result: "Our cutout light curve is too noisy to rule out a large eclipsing body."}
+  - {test: pixels, outcome: pass, result: "In the TESS images (4 sectors) the target is the best source of the dip; the next-best star fits worse by Δχ² 133."}
+  - {test: faint_neighbour, outcome: pass, result: "4 catalogued stars are bright enough to cause the dip if they were eclipsed; the pixels exclude all of them."}
+  - {test: aperture, outcome: pass, result: "The missing light sits on the target, not a pixel away (score 0.97 ± 0.07; recorded only)."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag."}
+  - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.58 as the mean of 20 runs (range 0.52 to 0.63), NFPP 0.41 (0.33 to 0.47), far above the 0.015 validation line. Most of it is the dip being on the neighbour TIC 445886248 (as a planet there 38%, as an eclipsing pair there 8%), which our pixel test excludes; TRICERATOPS does not use our pixel result. Re-run on 28 Nov 2026 (UTC) with the final fit and the background-star scenarios included; three earlier runs (0.39, 0.44, 0.55) are replaced."}
+  - {test: companion, outcome: pass, result: "Gaia RUWE 1.01, no orbit, acceleration or eclipse solution."}
+  - {test: gaia_rv_scatter, outcome: unmeasured, result: "Too faint for a Gaia speed measurement."}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia eclipsing binary within 2 arcminutes."}
+triceratops: {runs: ["searches/TTS-0041/data/deep_info/445886244_triceratops_20runs_2026-11-28.json"], adjusted: false, superseded: ["searches/TTS-0041/data/deep_info/445886244_triceratops_s*.json"], note: "Twenty runs on 28 Nov 2026 (UTC) with the final fit, one exposure length and its own noise level, and the background-star scenarios included. About 40 points of the 58% are the chance that the dip is on the neighbour TIC 445886248, which our pixel test excludes; the tool does not use that result.", superseded_note: "They were three single runs made before a toolkit bug was fixed on 27 Nov 2026; the bug left out the background-star scenarios."}
+caveats:
+  - "Too big for our small-planet gates (8 Earth radii limit). A giant planet, a brown dwarf and a small star all look like this in a light curve."
+  - "Only our own simple photometry from TESS images (3x3 pixels, no correction for neighbours' light); no NASA light curve exists."
+  - "The shape test could not be done, and the measured dip looks somewhat V-shaped in the folded data."
+next_steps:
+  - "Proper photometry of the cutouts (fitting the star's image) to run the shape test."
+  - "Radial velocities would settle planet against star, but the star is faint (Gaia G = 14.6)."
+  - "We send nothing to ExoFOP or anyone else without Derek's go-ahead."
+figures:
+  - {src: figures/fold.png, alt: "Our TESS cutout light curve folded every 1.4742 days: a dip about 14 parts per thousand deep lasting about 2 hours, and a flat line half-way between dips.", caption: "Our own photometry from TESS images, folded at the period Gaia and TESS share."}
+links:
+  - {label: Short report, href: REPORT.md}
+  - {label: The search, href: searches/TTS-0041/README.md}
+  - {label: Deep-test details, href: searches/TTS-0041/data/deep_info/445886244.json}
+number: TTC-0024
+code_name: Sprint
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-27, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
+follow_up:   # worth following up: the specific next step
+  - {who: project, what: "Fit the star's image in the TESS cutouts to get clean photometry, then run the shape test."}
+  - {who: professional, what: "Radial velocities would settle planet against star, but the star is faint (Gaia G = 14.6)."}
+scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)

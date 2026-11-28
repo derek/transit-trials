@@ -74,7 +74,7 @@ binary's cycle (leftovers of the binary's own eclipses always fall at the same b
 combined signal above the upside-down null of the same sample (51.7 with 3-4 passages, 19.38 with 5
 or more).
 
-Validation and limits: [searches/circumbinary-method-2026-11-26](../searches/circumbinary-method-2026-11-26/REPORT.md).
+Validation and limits: [searches/TTS-0028](../searches/TTS-0028/REPORT.md).
 In short: it needs three or more passages in the data, assumes the planet circles steadily in the
 binary's plane, and loses planets whose period is a whole multiple of the binary's.
 
@@ -103,7 +103,7 @@ To change one, add a new version and register it (`python3 tools/frozen.py --add
 - Missing data, NaN, empty input and archive outages come out *not measured*, never *pass*.
 - The search cutoffs come from running the identical search on upside-down light curves.
 - Known answers: the chain must re-find TIC 38699429 and TIC 193980106 and reject TIC 278139343
-  and TIC 353875121 (`searches/toolkit-validation-2026-11-26/`).
+  and TIC 353875121 (`searches/TTS-0013/`).
 - Every verdict row carries the code version (git commit) and the AI model.
 
 ## Running a search
@@ -115,7 +115,7 @@ python3 -m transit.pipeline search --tics my_sample.csv --out run/ --invert     
 ```
 then vet and gate the peaks (`pipeline.triage_star`), run the deep tests on survivors
 (`pipeline.deep_periodic` / `deep_single`), and record everything (`record.Recorder`). The
-known-answer script `searches/toolkit-validation-2026-11-26/scripts/known_answers.py` is a
+known-answer script `searches/TTS-0013/scripts/known_answers.py` is a
 complete worked example of all six steps.
 
 **Re-derive the null cutoff for every new sample** (different stars, different noise). The values in
@@ -132,7 +132,7 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
 - Every pull request: `.github/workflows/ci.yml` runs `pytest tests`, `tools/frozen.py` and the website
   build with the hash-pinned `requirements.lock` and an empty data cache, and merges the PR if they pass. The fixtures are synthetic light curves and FITS cutouts
   built inside the tests, so no archive is needed.
-- Every pull request is also scored by `tools/scorecard.py` (fast tier, ~4 min; `tests/test_scorecard.py`): no metric may get worse than
+- Every pull request is also scored by `tools/scorecard.py` (fast tier, about 10 min on 4 cores, in its own CI job; `tests/test_scorecard.py`; skipped for PRs that change only cases, reports, docs or the website): no metric may get worse than
   `tests/scorecard_baseline.json`. Testing-flow PRs run the real-star deep tier first (`--deep`) and paste the before/after table (AGENTS.md).
 - Weekly (Mondays) and on demand: `.github/workflows/known-answers.yml` re-runs the four known-answer
   stars on live data. An archive outage shows up as *unmeasured* in the job summary and does not fail
@@ -148,12 +148,12 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
   most half a spin. TOI-2267's three signals are now found and pass. What remains: a planet whose period is a
   whole multiple of the spin is removed with the spots; under the shorter window a 1.5-hour dip loses about a
   tenth of its depth; on stars spinning faster than about half a day nothing extra is done
-  ([report](../searches/toi2267-starspots-2026-11-26/README.md)).
+  ([report](../searches/TTS-0027/README.md)).
 - **Long orbits (20-400 d) are found but often score below the cutoff.** Until 27 Nov the search stopped at
   100 days. It now goes to 400 days, which finds more long-period planets (planted fakes at 20-200 d: 29 of 40
   found, was 21; known 20-200 d TOIs: 41 of 49, was 38), but at long periods a few chance dips in the noise score as high as a real planet with 3-5
   dips, so many of the new finds stay under the all-data cutoff (passing: 14 of 40, unchanged). A score that
-  ignores the single strongest dip helped little in a first try ([report](../searches/long-periods-2026-11-27/README.md)).
+  ignores the single strongest dip helped little in a first try ([report](../searches/TTS-0053/README.md)).
 - **The periodic cutoffs in `periodic_gates_v4.yaml` come from 500 stars.** Run the null on every new
   full sample before quoting a false-alarm rate.
 
@@ -161,5 +161,5 @@ case's `case.yaml` (see `site/README.md`); a new search folder needs its entry i
 
 About 8 minutes per repeating-dip candidate without TRICERATOPS (almost all of it the pixel test), and
 13-47 minutes with it. TRICERATOPS now runs by default on every candidate the other deep tests did not rule out (`deep_periodic(run_triceratops='survivors')`), so budget the longer figure for survivors (with `deep_tests_v5` the score is the mean of 20 runs: about 40 minutes for TIC 38699429.01 on 27 Nov, 100 s per run); pass `run_triceratops=False` only for a quick look, and `True` to run it even on a ruled-out signal. A single dip takes about 30 seconds. The search itself takes about 15-30 s per star (it doubled on 26 Nov when the all-data score was extended to every period); on long-baseline stars the 27 Nov extension to 400 days adds more, plus up to 3 more peaks per score to vet (500-star upside-down run: about 3.5 hours on 4 cores).
-Details per stage: [validation report](../searches/toolkit-validation-2026-11-26/REPORT.md#how-long-does-each-candidate-take),
-numbers in `searches/toolkit-validation-2026-11-26/numbers.json`.
+Details per stage: [validation report](../searches/TTS-0013/REPORT.md#how-long-does-each-candidate-take),
+numbers in `searches/TTS-0013/numbers.json`.

@@ -10,29 +10,117 @@
   <h1><span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span></h1>
   {% if c.aka is defined %}<p class="aka">Also known as {{ c.aka }}</p>{% endif %}
   <p class="lede">{{ c.headline }}</p>
+  {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
-  {% if c.follow_steps %}{% set s = c.follow_steps[0] %}
-  <div class="followup" id="follow-up">
-    <h2>Worth following up</h2>
-    <p><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</p>
-    {% if c.follow_steps|length > 1 %}<details><summary>{{ c.follow_steps|length - 1 }} more step{{ 's' if c.follow_steps|length > 2 }}</summary><ul class="plain">
-      {% for s in c.follow_steps[1:] %}<li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</li>{% endfor %}
-    </ul></details>{% endif %}
-  </div>
-  {% endif %}
-  <p class="download"><a class="btn" href="{{ c.package.file }}" download>Download the starter package</a> <span class="small">{{ c.package.n }} files, {{ c.package.kb }} KB: case notes, data, scores, verdict history and links to the code, for anyone who wants to follow this case up.</span></p>
+  <div class="casesummary prose">{{ c.summary_html }}
+    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p></div>
+  <nav class="casenav" aria-label="On this page">
+    <a href="#see"><span>1</span>What we see</a><a href="#maybe"><span>2</span>What it might be</a><a href="#tests"><span>3</span>The tests</a>{% if c.get('star') %}<a href="#star"><span>4</span>The star</a>{% endif %}<a href="#next"><span>{{ 5 if c.get('star') else 4 }}</span>What's next</a><a href="#record"><span>{{ 6 if c.get('star') else 5 }}</span>The record</a>
+  </nav>
 </section>
 
-<section class="wrap caseart">
+<section class="wrap section" id="see">
+  <h2 class="secthead"><span>1</span>What we see</h2>
+{% if c.images %}{% set im = c.images %}
+  <div class="realpics">
+    <figure class="realpic">
+      <div class="picbox"><img src="{{ im.sky.file }}" width="600" height="600" alt="A real photograph of the sky around {{ c.id }}, {{ im.sky.fov_arcmin|int }} arcminutes across, with the star circled." loading="lazy">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          {% for s in im.marks %}{% set x, y = s.sky %}{% if 0 < x < 1 and 0 < y < 1 %}
+          <circle class="mk mk-{{ s.role }}" cx="{{ x * 100 }}" cy="{{ y * 100 }}" r="{{ 3.6 if s.role != 'neighbour' else 2.2 }}"/>{% endif %}{% endfor %}
+          <rect class="tesspx" x="4" y="{{ 96 - 21 / (im.sky.fov_arcmin * 60) * 100 }}" width="{{ 21 / (im.sky.fov_arcmin * 60) * 100 }}" height="{{ 21 / (im.sky.fov_arcmin * 60) * 100 }}"/>
+          <text x="{{ 6 + 21 / (im.sky.fov_arcmin * 60) * 100 }}" y="95">one TESS pixel</text>
+          <text x="96" y="6" text-anchor="end">N ↑  E ←</text>
+        </svg></div>
+      <figcaption><strong>Through a telescope.</strong> A photographic plate from the Digitized Sky Survey (1980s-90s), {{ im.sky.fov_arcmin|int }}′ across. The ringed star is {{ c.code_name or c.id }}{% if im.culprit %}; the <span class="key-bad">red ring</span> is the faint star the dip really comes from{% endif %}; small rings are catalogued neighbours.</figcaption>
+    </figure>
+    <figure class="realpic">
+      <div class="picbox pix"><img src="{{ im.tess.file }}" width="440" height="440" alt="What the TESS camera recorded for the same patch of sky: an 11 by 11 grid of large square pixels." loading="lazy">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          {% for s in im.marks %}{% set x, y = s.tess %}{% if 0 < x < 1 and 0 < y < 1 %}
+          <circle class="mk mk-{{ s.role }}" cx="{{ x * 100 }}" cy="{{ y * 100 }}" r="{{ 3.6 if s.role != 'neighbour' else 2.2 }}"/>{% endif %}{% endfor %}
+          <g class="compass" transform="translate(90 90)"><line x1="0" y1="0" x2="{{ 7 * cos(im.tess.north_deg) }}" y2="{{ -7 * sin(im.tess.north_deg) }}"/><text x="{{ 10 * cos(im.tess.north_deg) }}" y="{{ -10 * sin(im.tess.north_deg) + 2 }}">N</text><line x1="0" y1="0" x2="{{ 7 * cos(im.tess.east_deg) }}" y2="{{ -7 * sin(im.tess.east_deg) }}"/><text x="{{ 10 * cos(im.tess.east_deg) }}" y="{{ -10 * sin(im.tess.east_deg) + 2 }}">E</text></g>
+        </svg></div>
+      <figcaption><strong>Through TESS's camera.</strong> The same patch as TESS saw it in sector {{ im.tess.sector }} (median of {{ im.tess.frames }} images). Each square is one 21″ pixel, so neighbouring stars share pixels with {{ c.code_name or c.id }}: that is why every find gets the pixel tests below.</figcaption>
+    </figure>
+  </div>
+  <p class="src">Pictures fetched {{ im.fetched_utc[:10] }} from <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits" rel="noopener">CDS hips2fits</a> and <a href="https://mast.stsci.edu/tesscut/" rel="noopener">MAST TESScut</a>; star positions from {{ im.neighbours_from }}. Positions are for the year 2000, so a fast-moving star can sit slightly off its ring in the old plates. Details: <code>{{ im.url }}</code>.</p>
+{% endif %}
+  <div class="seegrid">
+{% if c.charts %}<div class="seedata">
+  <h3>The measurements</h3>
+  <p class="small">Drawn from {{ c.chart_source }}. Hover or tap a point for its value. These are re-binned public data for illustration; the numbers above come from the full analysis.</p>
+  <div class="vizgrid">{{ figure(c.charts[0]) }}</div>
+  {% if c.charts|length > 1 %}<details class="morecharts"><summary>{{ c.charts|length - 1 }} more chart{{ 's' if c.charts|length > 2 }}: {% for ch in c.charts[1:] %}{{ ch.title|lower if ch.title is defined else '' }}{% if not loop.last %}, {% endif %}{% endfor %}</summary>
+  <div class="vizgrid">{% for ch in c.charts[1:] %}{{ figure(ch) }}{% endfor %}</div></details>{% endif %}</div>
+{% endif %}
+  <div class="seefacts">
+    <h3 class="visually-hidden">Key numbers</h3>
+    <dl class="facts">
+      {% for f in c.facts %}
+      <div><dt>{{ f.shown }}</dt><dd>{{ f.value }}{% if f.note is defined %}<span class="note">{{ f.note }}</span>{% endif %}
+        <span class="src">Source: {% if f.source_url %}<a href="{{ f.source_url }}">{{ f.source }}</a>{% else %}{{ f.source }}{% endif %}</span></dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+  </div>
+</section>
+
+<section class="wrap section" id="maybe">
+  <h2 class="secthead"><span>2</span>What it might be</h2>
+{% if c.anim %}{% set a = c.anim %}
+  <div class="animlab" id="transit-anim" data-anim='{{ a|tojson }}'>
+    <h3>{% if a.mode == 'blend' %}What made the dip{% else %}The dip, replayed{% endif %}</h3>
+    <canvas data-t="sky" width="900" height="300" role="img" aria-label="{% if a.mode == 'blend' %}The target star next to a much fainter pair of stars that eclipse each other{% else %}A dark disc the measured size crossing the star{% endif %}"></canvas>
+    <canvas data-t="curve" width="900" height="240" role="img" aria-labelledby="transit-readout"></canvas>
+    <div class="animctl"><button type="button" class="btn primary" data-t="play" aria-pressed="false">Play</button><p class="readout" id="transit-readout" data-t="readout"></p></div>
+    <p class="small">{% if a.mode == 'blend' %}The dots are the real measurements, every orbit stacked. The pair is drawn magnified: it is {{ a.ratio }} times fainter than the target (from {{ a.band }}), so an eclipse of about {{ (a.pair_depth * 100)|round|int }}% in the pair shows up as a dip of only {{ '%.2f'|format(a.depth * 100) }}% in the combined light. The blue line is a simple model of a grazing eclipse scaled to the measured depth and length, not a fit.{% else %}The dots are the real measurements, every orbit stacked. The dark disc is drawn {{ '%.2f'|format(a.k) }} times the star's width, the size the measured dip implies, crossing the middle of the star in {{ a.dur }} hours. The blue line is a simple model scaled to the measured depth and length, not the fit; real transits may cross off-centre.{% endif %} {% if a.period %}In the sky this repeats every {{ a.period|round(3) }} days.{% endif %}</p>
+  </div>
+{% endif %}
+{% if c.orbit_sim %}
+<div class="orbitwrap" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
+  <h3>Watch the orbits</h3>
+  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
+  <div class="lab orbitlab">
+    <div class="labview">
+      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
+      <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
+      <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
+      <p class="readout" id="orbit-readout" data-orbit="readout"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
+        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
+      <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
+      <input id="orbit-year" data-orbit="year" type="range" min="1990" max="2060" step="0.05" value="{{ c.orbit_sim.start_year }}">
+      <fieldset>
+        <legend>Speed</legend>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="fast" checked> Fast forward: one year a second</label>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
+      </fieldset>
+      <ul class="legend orbitkey">
+        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
+        <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
+        <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
+      </ul>
+      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the magnified strip mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
+    </form>
+  </div>
+</div>
+{% endif %}
+  <h3>An artist's impression</h3>
+
   <figure class="art">
     <img src="art.svg" width="1200" height="{{ c.art_img.height }}" alt="{{ c.art_img.alt }}">
-    <figcaption><strong>Artist's impression, not a photo.</strong> {{ c.art_img.caption }}</figcaption>
+    <figcaption>{{ c.art_img.caption }}</figcaption>
   </figure>
 </section>
 
+<section class="wrap section" id="tests">
+  <h2 class="secthead"><span>3</span>The tests</h2>
 {% if c.tri %}
 {% set tri = c.tri %}{% set cfg = site.triceratops %}{% set h = tri.head %}
-<section class="wrap section" id="fpp">
+<div id="fpp">
   <div class="tripanel tone-{{ h.zone_info.tone }}">
     <div class="trihead">
       <h2>False-positive odds <span class="small">(TRICERATOPS, last updated {{ c.scores_updated }})</span></h2>
@@ -68,103 +156,9 @@
     {% endif %}
     <p class="src">Zone lines from the paper that describes the TRICERATOPS method, <a href="{{ cfg.paper.url }}" rel="noopener">{{ cfg.paper.label }} {{ icon('ext') }}</a> (it does not mention this star). {{ cfg.cadence_note }} Numbers read from {% for s in tri.sources %}<code>{{ s }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
   </div>
-</section>
+</div>
 {% endif %}
 
-<section class="wrap two caseintro">
-  <div class="prose">
-    <h2>What was seen</h2>
-    {{ c.summary_html }}
-    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.id }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p>
-  </div>
-  <div>
-    <h2 class="visually-hidden">Key numbers</h2>
-    <dl class="facts">
-      {% for f in c.facts %}
-      <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if f.note is defined %}<span class="note">{{ f.note }}</span>{% endif %}
-        <span class="src">Source: {% if f.source_url %}<a href="{{ f.source_url }}">{{ f.source }}</a>{% else %}{{ f.source }}{% endif %}</span></dd></div>
-      {% endfor %}
-    </dl>
-  </div>
-</section>
-
-{% if c.get('star') %}
-<section class="wrap section" id="star">
-  <h2>The star</h2>
-  {% if c.star.get('intro') %}<p>{{ c.star.intro | md }}</p>{% endif %}
-  <dl class="deflist star">
-    {% for r in c.star.rows %}
-    <div><dt>{{ r.label }}{% if r.get('kind') == 'estimate' %} <span class="tag">estimate</span>{% elif r.get('kind') == 'not_found' %} <span class="tag">not found</span>{% endif %}</dt>
-      <dd><span class="value">{{ r.value | md }}</span>{% if r.get('note') %}<span class="note">{{ r.note | md }}</span>{% endif %}
-        <span class="src">Source: {% if r.get('source_url') %}<a href="{{ r.source_url }}">{{ r.source }}</a>{% else %}{{ r.source | md }}{% endif %}</span></dd></div>
-    {% endfor %}
-  </dl>
-</section>
-{% endif %}
-
-<section class="wrap section" id="origin">
-  <h2>Where it came from, and where it has gone</h2>
-  <dl class="deflist">
-    <div><dt>Origin: {{ c.origin_info.label }}</dt><dd>{{ c.origin_info.text }}
-      {% if c.sources %}
-      <ul class="sources">
-        {% for s in c.sources %}
-        <li><a href="{{ s.url }}" rel="noopener">{{ s.label }} {{ icon('ext') }}</a><span class="claim">What the source says: {{ s.claim }}</span><span class="src">Fetched {{ s.fetched }}</span></li>
-        {% endfor %}
-      </ul>
-      {% endif %}</dd></div>
-    <div><dt>Publication: {{ c.publication_info.label }}</dt><dd>{{ c.publication_info.text }}
-      {% set p = c.publication %}
-      {% if p.where is defined %} {{ p.where }}{% if p.date is defined %}, {{ p.date }}{% endif %}.{% endif %}
-      {% if p.note is defined %} {{ p.note }}{% endif %}
-      {% if p.url is defined %} <a href="{{ p.url }}" rel="noopener">Read it {{ icon('ext') }}</a>{% elif p.href_url is defined %} <a href="{{ p.href_url }}">See the draft {{ icon('ext') }}</a>{% endif %}</dd></div>
-  </dl>
-</section>
-
-{% if c.charts %}
-<section class="wrap section">
-  <h2>The data</h2>
-  <p class="small">Drawn from {{ c.chart_source }}. Hover or tap a point for its value. These are re-binned public data for illustration; the numbers above come from the full analysis.</p>
-  <div class="vizgrid">
-    {% for ch in c.charts %}{{ figure(ch) }}{% endfor %}
-  </div>
-</section>
-{% endif %}
-
-{% if c.orbit_sim %}
-<section class="wrap section" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
-  <h2>Watch the orbits</h2>
-  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
-  <div class="lab orbitlab">
-    <div class="labview">
-      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
-      <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
-      <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
-      <p class="readout" id="orbit-readout" data-orbit="readout"></p>
-    </div>
-    <form class="labctl" onsubmit="return false">
-      <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
-        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
-      <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
-      <input id="orbit-year" data-orbit="year" type="range" min="1990" max="2060" step="0.05" value="{{ c.orbit_sim.start_year }}">
-      <fieldset>
-        <legend>Speed</legend>
-        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="fast" checked> Fast forward: one year a second</label>
-        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
-      </fieldset>
-      <ul class="legend orbitkey">
-        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
-        <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
-        <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
-      </ul>
-      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the magnified strip mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
-    </form>
-  </div>
-</section>
-{% endif %}
-
-<section class="wrap section">
-  <h2>The tests</h2>
   <p class="small">Each test targets one way the find could be wrong. {{ c.tests|length }} results are listed:
     {% for o in ['pass', 'caveat', 'fail', 'unmeasured', 'info'] %}{% if c.counts[o] %}{{ c.counts[o] }} {{ outcomes[o].label|lower }}{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}.</p>
   <ol class="trial">
@@ -181,58 +175,105 @@
   </ol>
 </section>
 
-<section class="wrap section two">
+{% if c.get('star') %}
+<section class="wrap section" id="star">
+  <h2 class="secthead"><span>4</span>The star</h2>
+  {% if c.star.get('intro') %}<p>{{ c.star.intro | md }}</p>{% endif %}
+  <dl class="deflist star">
+    {% for r in c.star.rows %}
+    <div><dt>{{ r.label }}{% if r.get('kind') == 'estimate' %} <span class="tag">estimate</span>{% elif r.get('kind') == 'not_found' %} <span class="tag">not found</span>{% endif %}</dt>
+      <dd><span class="value">{{ r.value | md }}</span>{% if r.get('note') %}<span class="note">{{ r.note | md }}</span>{% endif %}
+        <span class="src">Source: {% if r.get('source_url') %}<a href="{{ r.source_url }}">{{ r.source }}</a>{% else %}{{ r.source | md }}{% endif %}</span></dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endif %}
+
+<section class="wrap section" id="next">
+  <h2 class="secthead"><span>{{ 5 if c.get('star') else 4 }}</span>What's next</h2>
+  {% if c.follow_steps %}{% set s = c.follow_steps[0] %}
+  <div class="followup" id="follow-up">
+    <h2>Worth following up</h2>
+    <p><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</p>
+    {% if c.follow_steps|length > 1 %}<details><summary>{{ c.follow_steps|length - 1 }} more step{{ 's' if c.follow_steps|length > 2 }}</summary><ul class="plain">
+      {% for s in c.follow_steps[1:] %}<li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</li>{% endfor %}
+    </ul></details>{% endif %}
+  </div>
+  {% endif %}
+<div class="two">
   {% if c.caveats is defined %}
   <div>
-    <h2>What is not settled</h2>
+    <h3>What is not settled</h3>
     <ul class="plain">{% for x in c.caveats %}<li>{{ x }}</li>{% endfor %}</ul>
   </div>
   {% endif %}
   {% if c.next_steps is defined %}
   <div>
-    <h2>What would move it forward</h2>
+    <h3>What would move it forward</h3>
     <ul class="plain">{% for x in c.next_steps %}<li>{{ x }}</li>{% endfor %}</ul>
   </div>
   {% endif %}
+</div>
+  <p class="download"><a class="btn" href="{{ c.package.file }}" download>Download the starter package</a><span class="small">{{ c.package.n }} files, {{ c.package.kb }} KB: case notes, data, scores, verdict history and links to the code, for anyone who wants to follow this case up.</span></p>
+  <ul class="links">
+    {% for l in c.links|default([]) %}<li><a href="{{ l.url }}">{{ l.label }} {{ icon('ext') }}</a></li>{% endfor %}
+    <li><a href="{{ c.repo_url }}">Case folder on GitHub {{ icon('ext') }}</a></li>
+  </ul>
 </section>
 
-<section class="wrap section" id="history">
-  <h2>Verdict history</h2>
+<section class="wrap section" id="record">
+  <h2 class="secthead"><span>{{ 6 if c.get('star') else 5 }}</span>The record</h2>
+<div id="history">
+  <h3>Verdict history</h3>
   <ol class="history">
     {% for h in c.history %}<li><span class="when">{{ h.date }}</span> <span class="badge v-{{ h.verdict }}">{{ icon(h.info.icon) }}{{ h.info.label }}</span> {{ h.why }}</li>{% endfor %}
   </ol>
   <p class="small">Oldest first. Names are today's: "Vetted" was called "Survives" and "Unconfirmed signal" was called "Lead only" before 27 November 2026. See <a href="{{ root }}tiers/">Tiers</a>.</p>
-</section>
-
+</div>
+<div id="origin">
+  <h3>Where it came from, and where it has gone</h3>
+  <dl class="deflist">
+    <div><dt>Origin: {{ c.origin_info.label }}</dt><dd>{{ c.origin_info.text }}
+      {% if c.sources %}
+      <ul class="sources">
+        {% for s in c.sources %}
+        <li><a href="{{ s.url }}" rel="noopener">{{ s.label }} {{ icon('ext') }}</a><span class="claim">What the source says: {{ s.claim }}</span><span class="src">Fetched {{ s.fetched }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}</dd></div>
+    <div><dt>Publication: {{ c.publication_info.label }}</dt><dd>{{ c.publication_info.text }}
+      {% set p = c.publication %}
+      {% if p.where is defined %} {{ p.where }}{% if p.date is defined %}, {{ p.date }}{% endif %}.{% endif %}
+      {% if p.note is defined %} {{ p.note }}{% endif %}
+      {% if p.url is defined %} <a href="{{ p.url }}" rel="noopener">Read it {{ icon('ext') }}</a>{% elif p.href_url is defined %} <a href="{{ p.href_url }}">See the draft {{ icon('ext') }}</a>{% endif %}</dd></div>
+  </dl>
+</div>
 {% if c.lesson is defined %}
-<section class="wrap section"><div class="callout"><h2>Lesson for the process</h2><p>{{ c.lesson }}</p></div></section>
+<div class="callout"><h3>Lesson for the process</h3><p>{{ c.lesson }}</p></div>
 {% endif %}
-
 {% if c.related is defined %}
-<section class="wrap section">
-  <h2>Other signals from the same search</h2>
+<div>
+  <h3>Other signals from the same search</h3>
   <ul class="related">
     {% for r in c.related %}
     <li><span class="badge v-{{ r.verdict }}">{{ icon(site.verdicts[r.verdict].icon) }}{{ site.verdicts[r.verdict].label }}</span> <strong>{{ r.name }}</strong> {{ r.text }}</li>
     {% endfor %}
   </ul>
-</section>
+</div>
 {% endif %}
-
 {% if c.figures is defined %}
-<section class="wrap section">
-  <h2>Figures from the original analysis</h2>
+<div>
+  <h3>Figures from the original analysis</h3>
   <div class="gallery">
     {% for f in c.figures %}
     <figure><a href="{{ f.file }}"><img src="{{ f.file }}" alt="{{ f.alt }}" loading="lazy"></a><figcaption>{{ f.caption }}</figcaption></figure>
     {% endfor %}
   </div>
-</section>
+</div>
 {% endif %}
-
 {% if c.verdict_rows %}
-<section class="wrap section">
-  <h2>Machine test log</h2>
+<div>
+  <h3>Machine test log</h3>
   <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited.{% if c.old_test_name %} Older rows say "desk test": that is the old name for a vetting test.{% endif %}</p>
   <details class="datatable"><summary>Show {{ c.verdict_rows|length }} recorded rows</summary>
   <div class="tablewrap"><table class="data log">
@@ -247,15 +288,8 @@
     {% endfor %}
     </tbody>
   </table></div></details>
-</section>
+</div>
 {% endif %}
-
-<section class="wrap section">
-  <h2>Files</h2>
-  <ul class="links">
-    {% for l in c.links|default([]) %}<li><a href="{{ l.url }}">{{ l.label }} {{ icon('ext') }}</a></li>{% endfor %}
-    <li><a href="{{ c.repo_url }}">Case folder on GitHub {{ icon('ext') }}</a></li>
-  </ul>
 </section>
 
 <nav class="wrap pager" aria-label="Other cases">
@@ -263,4 +297,4 @@
   {% if next %}<a class="next" href="{{ root }}cases/{{ next.slug }}/"><span>Next case</span>{{ next.name }}</a>{% endif %}
 </nav>
 {% endblock %}
-{% block scripts %}{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% if case.anim %}<script src="{{ root }}{{ asset('transit.js') }}" defer></script>{% endif %}{% endblock %}

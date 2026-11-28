@@ -43,7 +43,7 @@
 </section>
 
 <nav class="wrap pager" aria-label="Other searches">
-  {% if newer %}<a class="prev" href="{{ root }}searches/{{ newer.id }}/"><span>Newer search</span>{{ newer.name }}</a>{% else %}<span></span>{% endif %}
-  {% if older %}<a class="next" href="{{ root }}searches/{{ older.id }}/"><span>Older search</span>{{ older.name }}</a>{% endif %}
+  {% if newer %}<a class="prev" href="{{ root }}searches/{{ newer.slug }}/"><span>Newer search</span>{{ newer.name }}</a>{% else %}<span></span>{% endif %}
+  {% if older %}<a class="next" href="{{ root }}searches/{{ older.slug }}/"><span>Older search</span>{{ older.name }}</a>{% endif %}
 </nav>
 {% endblock %}

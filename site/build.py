@@ -6,9 +6,9 @@
     python3 site/build.py --serve    # build, then serve http://localhost:8000
 
 Everything on the site is generated from files in this repo:
-  cases/<TIC>/case.yaml      one page per case (schema in site/README.md)
-  cases/<TIC>/charts.json    chart data (made by site/tools/make_charts.py)
-  cases/<TIC>/verdicts.json  machine test log (made by site/tools/export_verdicts.py)
+  cases/TTC-NNNN/case.yaml      one page per case (schema in site/README.md)
+  cases/TTC-NNNN/charts.json    chart data (made by site/tools/make_charts.py)
+  cases/TTC-NNNN/verdicts.json  machine test log (made by site/tools/export_verdicts.py)
   site/content/*.yaml        test catalogue, search runs, glossary, safeguards, limits
   docs/PROCESS_GUIDE.md      rendered as the full process guide
   calibration/*.yaml         the frozen gate cutoffs shown on the process page
@@ -81,7 +81,7 @@ def validate_case(c, path, tests):
         need(c.get(k), f'missing required field "{k}"')
     need(re.fullmatch(r'TIC \d+', c['id']), 'id must look like "TIC 12345"')
     folder = os.path.basename(os.path.dirname(path))
-    need(folder == c['id'].replace(' ', ''), f'id {c["id"]} does not match folder {folder}')
+    need(folder == str(c.get('number')), f'the case folder {folder} must be named after its case number, cases/{c.get("number")}/ (git mv it)')
     need(c['kind'] in KINDS, f'kind must be one of {KINDS}')
     need(c['verdict'] in VERDICTS, f'verdict must be one of {VERDICTS}')
     need(isinstance(c['found'], dict) and c['found'].get('date') and c['found'].get('run'), 'found needs date and run')
@@ -122,7 +122,7 @@ def validate_case(c, path, tests):
     # Case number and code name: every case has both (AGENTS.md, "Where things go").
     # A new case gets them from `python3 site/tools/new_case_ids.py`.
     fix = ' (run: python3 site/tools/new_case_ids.py)'
-    need(re.fullmatch(r'TT-\d{4}', str(c.get('number', ''))), 'number must look like "TT-0001"' + fix)
+    need(re.fullmatch(r'TTC-\d{4}', str(c.get('number', ''))), 'number must look like "TTC-0001"' + fix)
     cn = c.get('code_name')
     need(isinstance(cn, str) and re.fullmatch(r'[A-Z][a-z]{2,15}', cn),
          'code_name must be one capitalised word of 3-16 letters, such as "Ember"' + fix)
@@ -135,22 +135,23 @@ def validate_case(c, path, tests):
     need([str(h['date']) for h in hist] == sorted(str(h['date']) for h in hist), 'history must be oldest first')
     need(hist[-1]['verdict'] == c['verdict'], f'the last history entry must be the current verdict ({c["verdict"]})')
     # Worth following up: every case not ruled out names its specific next step.
-    steps = (c.get('highlight') or {}).get('follow_up') or c.get('follow_up')
+    steps = c.get('follow_up')
     if c['verdict'] != 'convicted':
         need(isinstance(steps, list) and steps, 'a case that is not ruled out needs follow_up: at least one {who, what} step')
-    for st in c.get('follow_up') or []:
+    for st in steps or []:
         need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
         need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
-    # Highlight: puts the case on the Highlights page. Only for finds that survive, and only with a concrete next step.
+    if 'why_it_matters' in c:
+        need(isinstance(c['why_it_matters'], str) and c['why_it_matters'].strip(), 'why_it_matters must be one plain sentence')
+    # Highlight: puts the case on the Highlights page, in rank order. Everything the card shows comes from the
+    # case's own fields (Derek, 27 Nov 2026), so the entry holds nothing but its place in the list.
     hl = c.get('highlight')
     if hl is not None:
-        need(isinstance(hl, dict) and hl.get('why'), 'highlight needs why: one plain sentence on why it matters')
+        need(isinstance(hl, dict) and set(hl) == {'rank'} and isinstance(hl['rank'], int),
+             'highlight holds only rank (a whole number); why_it_matters and follow_up are the case\'s own fields')
         need(c['verdict'] in VETTED, 'only a vetted case (verdict "strong" or "survives") can be a highlight')
-        steps = hl.get('follow_up')
-        need(isinstance(steps, list) and steps, 'highlight needs follow_up: at least one concrete next step')
-        for st in steps or []:
-            need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
-            need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
+        need(c.get('why_it_matters'), 'a highlight needs why_it_matters: one plain sentence on why the find matters')
+        need(isinstance(steps, list) and steps, 'a highlight needs follow_up: at least one concrete next step')
     if c['verdict'] == 'convicted':
         need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
     if c['verdict'] == 'weak':
@@ -186,26 +187,34 @@ def repo_href(site, case_dir, href):
     return f'{site["repo"]}/{kind}/main/{p}'
 
 
+def case_folders(root=None):
+    """{case id ("TIC 38699429"): its folder name ("TTC-0007")}, read from every cases/*/case.yaml."""
+    out = {}
+    for p in glob.glob(os.path.join(root or ROOT, 'cases', '*', 'case.yaml')):
+        out[str(load_yaml(p).get('id'))] = os.path.basename(os.path.dirname(p))
+    return out
+
+
 def load_cases(site, tests):
     cases = []
     art_extra = load_yaml(os.path.join(HERE, 'content', 'art.yaml')) or {}
-    ids = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))}
+    ids = case_folders()
     for k, v in art_extra.items():
-        if k.replace(' ', '') not in ids:
+        if k not in ids:
             raise SchemaError(f'site/content/art.yaml: "{k}" is not a case')
-        if not os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), str((v or {}).get('source', '')))):
+        if not os.path.exists(os.path.join(ROOT, 'cases', ids[k], str((v or {}).get('source', '')))):
             raise SchemaError(f'site/content/art.yaml: "{k}" needs a source that is a file in its case folder')
     for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
         c = load_yaml(path)
-        validate_case(c, path, tests)
         for key in ('code_name', 'number'):
-            clash = [o['id'] for o in cases if str(o.get(key, '')).lower() == str(c[key]).lower()]
+            clash = [o['id'] for o in cases if c.get(key) and str(o.get(key, '')).lower() == str(c[key]).lower()]
             if clash:
                 raise SchemaError(f'{path}: {key} "{c[key]}" is already used by {clash[0]}')
+        validate_case(c, path, tests)
         d = os.path.dirname(path)
         folder = os.path.basename(d)
         c['folder'] = folder
-        c['slug'] = c['id'].lower().replace(' ', '-')
+        c['slug'] = c['number'].lower()          # page address: cases/ttc-0007/
         c['tic'] = int(c['id'].split()[1])
         c['summary_html'] = mdown(c['summary'])
         c['kind_label'] = site['kinds'][c['kind']]['label']
@@ -214,6 +223,10 @@ def load_cases(site, tests):
         c['origin_info'] = site['origins'][c['origin']]
         c['sources'] = c.get('sources', [])
         c['publication'] = c.get('publication', {'state': 'none'})
+        if c['publication']['state'] == 'drafted':
+            # Paper drafts left the public repo (PR #118) and Derek's rule is no papers
+            # unless he asks, so a draft is not shown on the site (Derek, 27 Nov 2026).
+            c['publication'] = {'state': 'none'}
         c['publication_info'] = site['publication'][c['publication']['state']]
         if c['publication'].get('href'):
             c['publication']['href_url'] = repo_href(site, os.path.basename(os.path.dirname(path)), c['publication']['href'])
@@ -223,6 +236,8 @@ def load_cases(site, tests):
         c['counts'] = {o: sum(1 for t in c['tests'] if t['outcome'] == o) for o in OUTCOMES}
         for l in c.get('links', []):
             l['url'] = repo_href(site, folder, l['href'])
+        for f in c.get('facts', []):     # clearer wording for a few short labels, the same on every page
+            f['shown'] = site.get('fact_labels', {}).get(f['label'], f['label'])
         for f in c.get('facts', []) + (c.get('star') or {}).get('rows', []):
             s = f['source']
             f['source_url'] = repo_href(site, folder, s) if re.search(r'\.(md|json|jsonl|csv|txt|yaml)$|/$', s) and ' ' not in s else None
@@ -252,10 +267,13 @@ def load_cases(site, tests):
             c['art_img'] = artlib.render(c, d)
         except artlib.ArtError as e:
             raise SchemaError(str(e))
+        c['images'] = load_case_images(folder)
+        c['card_facts'] = card_facts(c, site)
+        c['anim'] = transit_anim(c, d)
         c['tri'] = load_triceratops(c, d, site['triceratops'])
         if c['tri'] and not c.get('scores_updated'):
             raise SchemaError(f'{path}: a case with TRICERATOPS scores needs scores_updated: the date of the newest run shown')
-        c['follow_steps'] = (c.get('highlight') or {}).get('follow_up') or c.get('follow_up') or []
+        c['follow_steps'] = c.get('follow_up') or []
         for h in c['history']:
             h['info'] = site['verdicts'][h['verdict']]
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
@@ -334,6 +352,14 @@ def pct(x):
     if v < 1:
         return f'{float(f"{v:.2g}"):g}%'
     return f'{v:.1f}%' if v < 10 else f'{v:.0f}%'
+
+
+def planet_pct(fpp):
+    """TRICERATOPS's own planet probability, 1 - FPP, for the Highlights card (Derek, 27 Nov 2026)."""
+    v = 100 * (1 - fpp)
+    if v > 99.99:
+        return 'over 99.99%'
+    return f'{v:.1f}%' if v >= 10 else f'{v:.2g}%'
 
 
 def pct_range(xs):
@@ -430,6 +456,10 @@ def load_triceratops(c, case_dir, cfg):
                          'zone': tri_zone(max(fpp), max(nfpp), cfg)})
             srcs.append(os.path.relpath(adj_files[0], ROOT).replace(os.sep, '/'))
     for s in sets:
+        f = s['vals']['fpp']
+        s['planet_text'] = planet_pct(sum(f) / len(f)) if len(f) >= 5 else (
+            planet_pct(max(f)) if planet_pct(max(f)) == planet_pct(min(f)) else f'{planet_pct(max(f))} to {planet_pct(min(f))}')
+        s['planet_range'] = f'{planet_pct(max(f))} to {planet_pct(min(f))}' if len(f) >= 5 else None
         s['fpp_text'] = pct_range(s['vals']['fpp'])
         s['nfpp_text'] = pct_range(s['vals']['nfpp'])
         if len(s['vals']['fpp']) >= 5:          # many runs: the mean is the headline, the range sits under it
@@ -559,10 +589,144 @@ def copy_case_assets(cases, site):
         oj = os.path.join(ROOT, 'cases', c['folder'], 'orbit-sim.json')
         if os.path.exists(oj):
             shutil.copy(oj, os.path.join(dst, 'orbit-sim.json'))
+        if c.get('images'):
+            for k in ('sky', 'tess'):
+                shutil.copy(os.path.join(HERE, 'content', 'case-images', c['folder'], c['images'][k]['file']),
+                            os.path.join(dst, c['images'][k]['file']))
         name, data, listing = starter_package(c, site)
         with open(os.path.join(dst, name), 'wb') as fh:
             fh.write(data)
         c['package'] = {'file': name, 'kb': max(1, round(len(data) / 1024)), 'n': len(listing)}
+
+
+def card_facts(c, site_cfg, n=3):
+    """Up to n of the case's own facts for its Highlights card, in plain words.
+    Candidates: size, then orbital period (no dip depths: they mean little to most readers, Derek 27 Nov 2026).
+    Star systems: how fast the pair circles, how fast the third star circles them (or how far it shifts the
+    eclipses, if its orbit is not measured), and how far away it is."""
+    stars = c['kind'] in ('triple-star', 'eclipsing-binary')
+    order = ([r'^eclipsing pair|^inner pair', r'^outer orbit', r'^timing swing'] if stars
+             else [r'^size', r'^period|^outer orbit|^inner pair|^eclipsing pair', r'third star|timing swing'])
+    skip = r'^(star|brightness|triceratops|search score|distance)'
+    out = []
+    for pat in order:
+        for f in c.get('facts', []):
+            if re.search(pat, f['label'], re.I) and not re.search(skip, f['label'], re.I) and f not in out:
+                if stars and pat == r'^timing swing' and any(re.match(r'outer orbit', g['label'], re.I) for g in out):
+                    continue            # the third star's orbit says it better than the timing it causes
+                out.append(f)
+                break
+    labels = site_cfg.get('card_labels', {})
+    for f in out:
+        f['card_value'] = short_value(f['value'])
+        f['card_label'] = labels.get(f['label'], f.get('shown', f['label']))
+    out = out[:n - 1]
+    d = card_distance(c)
+    if d:
+        out.append(d)
+    return out
+
+
+def card_distance(c):
+    """Distance from Earth for a Highlights card, from the case's own Distance fact or the parsecs in its Star fact."""
+    for f in c.get('facts', []):
+        if re.match(r'distance', f['label'], re.I) or re.match(r'star$', f['label'], re.I):
+            v = str(f['value'])
+            ly = re.search(r'(about )?[\d,.]+ light-years', v)
+            pc = re.search(r'([\d,.]+) parsecs', v)
+            if ly or pc:
+                text = ly.group(0) if ly else 'about ' + f'{float(f"{_n(pc.group(1)) * 3.2616:.2g}"):,.0f}' + ' light-years'
+                return {'label': f['label'], 'value': v, 'source': f['source'], 'card_label': 'Distance from Earth',
+                        'card_value': text}
+    return None
+
+
+def short_value(v):
+    """A card-sized version of a fact's value: the first clause, no error bars, 2-3 significant figures.
+    The case page keeps the full value; this only rounds it (Derek, 27 Nov 2026: "11.7 days is fine")."""
+    ly = re.search(r'(about )?[\d,.]+ light-years', str(v))
+    if ly:                                      # a distance: light-years mean more to most readers than parsecs
+        return ly.group(0)
+    v = re.split(r', |;| \(| in | with | from ', str(v))[0].strip()
+    v = re.sub(r'^eclipses every |^up to | peak to peak$', '', v)
+    v = re.sub(r'(?<=\d)\s*±\s*[\d.,]+', '', v)
+    m = re.search(r'([\d,]+(?:\.\d+)?)\s*ppm', v)
+    if m:                                       # parts per million read better as a percentage here
+        return v[:m.start()] + short_num(_n(m.group(1)) / 1e4) + '%' + v[m.end():]
+    return re.sub(r'\d[\d,]*(?:\.\d+)?', lambda m: short_num(_n(m.group(0))), v)
+
+
+def _n(t):
+    return float(t.replace(',', ''))
+
+
+def short_num(x):
+    if x >= 1000:
+        return f'{x:,.0f}'
+    return f'{x:.3g}' if x >= 10 else f'{x:#.2g}'.rstrip('.')
+
+
+# ---- real pictures and a data-driven animation at the top of a case page (Derek, 27 Nov 2026) ----
+def load_case_images(folder):
+    """The cached sky photo and TESS pixel picture (site/tools/fetch_case_images.py), or None."""
+    pj = os.path.join(HERE, 'content', 'case-images', folder, 'images.json')
+    if not os.path.exists(pj):
+        return None
+    m = json.load(open(pj, encoding='utf-8'))
+    for k in ('sky', 'tess'):
+        if not os.path.exists(os.path.join(os.path.dirname(pj), m[k]['file'])):
+            raise SchemaError(f'site/content/case-images/{folder}: {m[k]["file"]} listed but missing')
+    m['url'] = f'site/content/case-images/{folder}/images.json'
+    # ring the target and culprit, plus at most the 25 brightest neighbours, so a crowded field stays readable
+    nb = sorted((s for s in m['stars'] if s['role'] == 'neighbour'), key=lambda s: s['mag'])[:25]
+    stars = [s for s in m['stars'] if s['role'] != 'neighbour'] + nb
+    m['marks'] = stars
+    m['target'] = next((s for s in stars if s['role'] == 'target'), None)
+    m['culprit'] = next((s for s in stars if s['role'] == 'culprit'), None)
+    return m
+
+
+def transit_anim(c, d):
+    """Numbers for the transit animation (static/transit.js), taken from the case's own facts and charts."""
+    if c['kind'] not in ('planet-candidate', 'single-transit', 'impostor'):
+        return None
+    cj = os.path.join(d, 'charts.json')
+    fold = None
+    if os.path.exists(cj):
+        for ch in json.load(open(cj, encoding='utf-8'))['charts']:
+            if ch['id'] == 'fold':
+                s = ch['series'][0]
+                f = 1e-4 if 'ppm' in ch.get('ylabel', '') else 1.0      # the player works in percent
+                fold = {'x': s['x'], 'y': [round(v * f, 6) for v in s['y']]}
+    m = artlib.fact(c, r'dip depth', r'([\d.,]+) ?(%|ppm)')
+    depth = (artlib._num(m.group(1)) / (100 if m.group(2) == '%' else 1e6)) if m else None
+    m = artlib.fact(c, r'dip length|duration', r'([\d.]+) hours')
+    dur = float(m.group(1)) if m else None
+    m = artlib.fact(c, r'^period', r'([\d.]+)(?: ± [\d.]+)? days')
+    period = float(m.group(1)) if m else None
+    if not (fold and depth and dur):
+        return None
+    host = artlib.star_from_case(c, d)
+    a = {'mode': 'planet', 'depth': depth, 'dur': dur, 'period': period, 'fold': fold,
+         'teff': round(host['teff']), 'star_r': host['radius'], 'colour': artlib.hexc(artlib.star_rgb(host['teff']))}
+    if c['verdict'] == 'convicted' and c['kind'] == 'impostor':
+        img = load_case_images(c['folder'])
+        cul = img and img['culprit']
+        tgt = img and img['target']
+        if not (cul and tgt):
+            return None
+        # the case's own "N times fainter" wins, so the page quotes one number; else Gaia magnitudes
+        m = re.search(r'([\d,]+) times fainter', c.get('summary', '') + ' '.join(str(f.get('value', '')) for f in c['facts']))
+        ratio, band = (artlib._num(m.group(1)), 'the case notes') if m else (10 ** (0.4 * (cul['mag'] - tgt['mag'])), cul['band'] + ' magnitudes')
+        a.update(mode='blend', ratio=round(ratio), sep=(float(ms.group(1)) if (ms := artlib.fact(c, r'real source|culprit', r'([\d.]+) arcseconds')) else round(math.hypot(cul['dx'], cul['dy']), 1)),
+                 pair_depth=min(0.9, depth * (1 + ratio)), band=band)
+    else:
+        p = artlib.planet_from_case(c, host)
+        if 'radius' in p:
+            a['k'] = p['radius'] / (host['radius'] * 109.1)
+        else:
+            a['k'] = math.sqrt(depth)
+    return a
 
 
 # ---- starter package: one zip per case for anyone who wants to follow it up (Derek, 27 Nov 2026) ----
@@ -589,7 +753,7 @@ def starter_package(c, site):
                 (files.__setitem__(f'case/{rel}', full) if os.path.getsize(full) <= PKG_MAX_FILE else skipped.append(rel))
     for src in (c['tri'] or {}).get('sources', []):          # the score files, wherever they live
         files[f'scores/{os.path.basename(src)}'] = os.path.join(ROOT, src)
-    base = f'{c["number"]}-{c["code_name"]}-{c["folder"]}'
+    base = f'{c["number"]}-{c["code_name"]}-{c["id"].replace(" ", "")}'
     gh = site['repo']
     tri = c['tri']
     score_lines = []
@@ -625,7 +789,7 @@ def starter_package(c, site):
         f'- ExoFOP target page: https://exofop.ipac.caltech.edu/tess/target.php?id={c["tic"]}',
         f'- Case folder: {gh}/tree/main/cases/{c["folder"]}',
         f'- Search and vetting code: {gh}/tree/main/tools/transit (toolkit), {gh}/blob/main/docs/PROCESS_GUIDE.md (process)',
-        f'- Case page: https://derek.io/transit-trial/cases/{c["slug"]}/',
+        f'- Case page: https://derek.io/transit-trials/cases/{c["slug"]}/',
         '',
     ])
     buf = io.BytesIO()
@@ -861,6 +1025,23 @@ def guide_html(site):
     return Markup(h.replace('<table>', '<div class="tablewrap"><table>').replace('</table>', '</table></div>'))
 
 
+def check_run_numbers(runs):
+    """Every run has a unique id (lower-case, the key cases use in found.run) and a unique search number
+    TTS-NNNN; the number is the address of its page (searches/tts-0001/)."""
+    seen = {}
+    for r in runs:
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
+            raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens')
+        n = str(r.get('number', ''))
+        if not re.fullmatch(r'TTS-\d{4}', n):
+            raise SchemaError(f'run "{r["id"]}": number must look like "TTS-0001" (python3 site/tools/new_case_ids.py --next-search)')
+        for key in ('id', 'number'):
+            if str(r[key]).lower() in seen.get(key, set()):
+                raise SchemaError(f'run {key} "{r[key]}" is used twice in site/content/runs.yaml')
+            seen.setdefault(key, set()).add(str(r[key]).lower())
+        r['slug'] = n.lower()
+
+
 def check_search_folders(runs, searches_dir=None):
     """Every folder in searches/ must be claimed by a run in runs.yaml (its source, or its folders list)."""
     searches_dir = searches_dir or os.path.join(ROOT, 'searches')
@@ -874,6 +1055,11 @@ def check_search_folders(runs, searches_dir=None):
         return
     missing = sorted(d for d in os.listdir(searches_dir)
                      if os.path.isdir(os.path.join(searches_dir, d)) and not d.startswith('.') and d not in claimed)
+    badname = sorted(d for d in os.listdir(searches_dir)
+                     if os.path.isdir(os.path.join(searches_dir, d)) and not d.startswith('.') and not re.fullmatch(r'TTS-\d{4}', d))
+    if badname:
+        raise SchemaError('searches/' + ', searches/'.join(badname) + ': a search folder is named after its search number, '
+                          'such as searches/TTS-0055/ (python3 site/tools/new_case_ids.py --next-search)')
     if missing:
         raise SchemaError('searches/' + ', searches/'.join(missing) + ' not listed in site/content/runs.yaml: '
                           'add a run whose source points into the folder, or add the folder to an existing run\'s "folders" list')
@@ -964,6 +1150,7 @@ def build():
         if not isinstance(t.get('applies_to'), list) or bad:
             raise SchemaError(f'site/content/tests.yaml: test "{k}" needs applies_to, a list of case kinds from {KINDS}')
     runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
+    check_run_numbers(runs)
     check_search_folders(runs)
     toolkit = load_toolkit(site)
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
@@ -1033,22 +1220,21 @@ def build():
         with open(os.path.join(HERE, 'static', name), 'rb') as fh:
             return f'static/{name}?v={hashlib.sha256(fh.read()).hexdigest()[:10]}'
     env.globals['asset'] = asset
+    env.globals['cos'] = lambda d: round(math.cos(math.radians(d)), 3)
+    env.globals['sin'] = lambda d: round(math.sin(math.radians(d)), 3)
     env.globals.update(site=site, cases=cases, tests=tests, runs=runs, stats=stats, glossary=glossary,
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
     runs_new = newest_first(runs)
-    for r in runs:
-        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
-            raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens: it is the address of its page')
-    highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))
+    highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight']['rank'])
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
         ('transits/index.html', 'transits.html', {}),
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
-        ('highlights/index.html', 'highlights.html', {'highlights': highlights}),
-        ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
+        ('highlights/index.html', 'moved.html', {'to': 'cases/#highlights', 'what': 'Highlights'}),   # old address
+        ('cases/index.html', 'cases.html', {'highlights': highlights, 'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
         ('tiers/index.html', 'tiers.html', {}),
         ('sources/index.html', 'sources.html', {'src': sources}),
@@ -1062,7 +1248,7 @@ def build():
                       {'case': c, 'prev': cases[i - 1] if i else None,
                        'next': cases[i + 1] if i + 1 < len(cases) else None}))
     for i, r in enumerate(runs_new):
-        pages.append((f'searches/{r["id"]}/index.html', 'search.html',
+        pages.append((f'searches/{r["slug"]}/index.html', 'search.html',
                       {'run': r, 'newer': runs_new[i - 1] if i else None,
                        'older': runs_new[i + 1] if i + 1 < len(runs_new) else None}))
     for out, tpl, ctx in pages:

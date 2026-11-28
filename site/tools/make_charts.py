@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the small chart-data files the website draws (cases/<TIC>/charts.json).
+"""Build the small chart-data files the website draws (cases/TTC-NNNN/charts.json).
 
 Run by hand when a case is added or its numbers change; the site build itself
 (site/build.py) only reads the committed JSON, so it needs no network.
@@ -22,9 +22,11 @@ for p in ('/mnt/project-files/shared-data', os.path.join(ROOT, 'tools')):
         sys.path.insert(0, p)
         break
 import lccache as lc  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import case_ids  # noqa: E402
 
-RETEST = os.path.join(ROOT, 'searches', 'stellar-retest-2026-11-26', 'data')
-EBS = os.path.join(ROOT, 'searches', 'eb-search-2026-11-24', 'data')
+RETEST = os.path.join(ROOT, 'searches', 'TTS-0002', 'stellar-retest-2026-11-26', 'data')
+EBS = os.path.join(ROOT, 'searches', 'TTS-0001', 'data')
 
 
 # ---------- helpers ----------
@@ -206,13 +208,13 @@ def linear_ephem(tic):
 
 # ---------- per-case recipes ----------
 def case_38699429():
-    P, t0, dur = 11.718161, 1329.5278, 1.43      # cases/TIC38699429/paper/data/tfit.json
+    P, t0, dur = 11.718161, 1329.5278, 1.43      # cases/TTC-0007/paper/data/tfit.json
     t, f, s, secs = load_spoc(38699429)
     m = np.abs(phase(t, P, t0) * P * 24) < dur
     fl = detrend(t, f, m, 0.5)
     seasons = [('2018-19', 1300, 1700), ('2020-21', 2030, 2400), ('2023', 2950, 3250)]
     ch = fold_charts(t, fl, P, t0, dur, 'transit', seasons=seasons, zoom_half_h=5, binmin=10)
-    g = pd.read_csv(os.path.join(ROOT, 'cases/TIC38699429/falsify/data/gaia_field.csv'))
+    g = pd.read_csv(os.path.join(ROOT, 'cases/TTC-0007/falsify/data/gaia_field.csv'))
     tg = g.iloc[0]
     stars = []
     for _, q in g.iterrows():
@@ -234,7 +236,7 @@ def case_278139343():
     m = np.abs(phase(t, P, t0) * P * 24) < dur
     fl = detrend(t, f, m, 0.5)
     ch = fold_charts(t, fl, P, t0, dur, 'dip', pct=False, zoom_half_h=6, binmin=20, nbin_full=120)
-    h = pd.read_csv(os.path.join(ROOT, 'cases/TIC278139343/data/hostfit.csv'))
+    h = pd.read_csv(os.path.join(ROOT, 'cases/TTC-0016/data/hostfit.csv'))
     tg = h[h.gaia_id == 5208248046606743168].iloc[0]
     stars = []
     for _, q in h.iterrows():
@@ -242,7 +244,7 @@ def case_278139343():
         dy = (q.dec - tg.dec) * 3600
         role = 'target' if q.gaia_id == tg.gaia_id else ('culprit' if q.dchi2_vs_best == 0 else 'neighbour')
         stars.append({'dx': round(dx, 2), 'dy': round(dy, 2), 'g': round(float(q.g), 2), 'role': role})
-    dc = json.load(open(os.path.join(ROOT, 'cases/TIC278139343/data/diffcen.json')))
+    dc = json.load(open(os.path.join(ROOT, 'cases/TTC-0016/data/diffcen.json')))
     pts = [{'dx': round(d['dE'], 1), 'dy': round(d['dN'], 1), 'label': f"sector {d['sector']}"}
            for d in dc if isinstance(d, dict) and d.get('err', 99) < 12]
     ch.append(sky_chart(stars, 'Where the dip really comes from',
@@ -253,7 +255,7 @@ def case_278139343():
 
 
 def case_193980106():
-    t0, dur = 3575.8466, 8.8          # cases/TIC193980106/data/fit.json
+    t0, dur = 3575.8466, 8.8          # cases/TTC-0012/data/fit.json
     t, f, s, secs = load_spoc(193980106)
     m = np.abs(t - t0) < 0.75 * dur / 24 * 1.5
     fl = detrend(t, f, m, 2.0)
@@ -327,8 +329,8 @@ def triple(tic, dur_h, note, radius=62):
 
 
 def case_300560295():
-    """Timing and depth of both eclipses from the three-star orbit model (cases/TIC300560295/orbit-model)."""
-    D = os.path.join(ROOT, 'cases', 'TIC300560295', 'orbit-model', 'data')
+    """Timing and depth of both eclipses from the three-star orbit model (cases/TTC-0006/orbit-model)."""
+    D = os.path.join(case_ids.case_dir(300560295, ROOT), 'orbit-model', 'data')
     P0, T0, SEC = 10.294157548508283, 1603.5695134619502, 0.8105   # mean period, epoch, phase of the shallow eclipse
     yr = lambda t: 2014.9966 + np.asarray(t, float) / 365.25
     pri = pd.read_csv(os.path.join(D, 'primary_eclipse_times.csv'))
@@ -356,7 +358,7 @@ def case_300560295():
                             'eclipses on the target.', source={'dx': 0, 'dy': 0, 'label': 'eclipses measured here'}))
     except Exception as ex:
         print('  no sky map', ex)
-    return ch, 'TESS SPOC 2-minute light curves, 42 sectors; eclipse fits from cases/TIC300560295/orbit-model'
+    return ch, 'TESS SPOC 2-minute light curves, 42 sectors; eclipse fits from cases/TTC-0006/orbit-model'
 
 
 RECIPES = {
@@ -380,7 +382,7 @@ def main():
         charts, src = RECIPES[tic]()
         out = {'tic': tic, 'generated_utc': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                'made_by': 'site/tools/make_charts.py', 'data_source': src, 'charts': charts}
-        p = os.path.join(ROOT, 'cases', f'TIC{tic}', 'charts.json')
+        p = os.path.join(case_ids.case_dir(tic, ROOT), 'charts.json')
         with open(p, 'w') as fh:
             json.dump(out, fh, separators=(',', ':'))
         print('  wrote', p, os.path.getsize(p) // 1024, 'KB', [c['id'] for c in charts])

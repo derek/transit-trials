@@ -139,7 +139,7 @@ sources:
     checks: [gaia.eb_neighbour, gaia.rv_epoch_scatter, gaia.companion, gaia.eb_target, gaia.variability]
     limits:
       - "Speeds exist only for bright stars (about 1 in 50 Gaia stars), and orbits for far fewer. When Gaia has nothing, the tests simply do not apply: missing Gaia data never holds a candidate back and never counts as a pass."
-      - "Tested on settled NASA candidates the cutoffs were not tuned on, the three rule-out tests lost 0 of 670 real planets (searches/gaia-ruleout-2026-11-27)."
+      - "Tested on settled NASA candidates the cutoffs were not tuned on, the three rule-out tests lost 0 of 670 real planets (searches/TTS-0039)."
     access: "lccache.gaia_table, gaia_eb_cone"
     code: tools/transit/gaia_checks.py
     hosts: [gaia.ari.uni-heidelberg.de]
@@ -166,7 +166,7 @@ sources:
     name: Pan-STARRS catalogue
     who: "The Pan-STARRS telescopes on Haleakalā, Hawaii (University of Hawaii). Data release 2, served by MAST."
     what: "A sky catalogue of the northern three quarters of the sky, deeper than Gaia for faint, red stars."
-    used_for: "We checked whether faint neighbours that Gaia misses turn up more often around false positives than around real planets. On 300 settled NASA candidates they did not (29 around planets, 25 around false positives), so it is not a test. The look-up stays for single cases (searches/ps1-neighbours-2026-11-27)."
+    used_for: "We checked whether faint neighbours that Gaia misses turn up more often around false positives than around real planets. On 300 settled NASA candidates they did not (29 around planets, 25 around false positives), so it is not a test. The look-up stays for single cases (searches/TTS-0043)."
     role: not_used
     tests: []
     limits:
@@ -277,7 +277,7 @@ sources:
       - "Matching is by name and position. A claim in a paper with no machine-readable table can be missed, which is why a human-readable search of ADS is part of the check."
       - "ADS needs a personal key, kept outside the repository."
     access: "per-search scripts"
-    code: searches/eb-search-2026-11-24/scripts/vizcheck.py
+    code: searches/TTS-0001/scripts/vizcheck.py
     hosts: []
     link: {label: NASA ADS, url: "https://ui.adsabs.harvard.edu/"}
 
@@ -342,9 +342,25 @@ sources:
       - "Each covers only part of the sky or of the years; servers are sometimes down (ASAS-SN returned empty files during several checks)."
       - "Too coarse to see most planet-sized dips."
     access: "case scripts"
-    code: searches/adversarial-pass-2026-11-26
+    code: searches/TTS-0023
     hosts: []
     link: {label: ZTF, url: "https://www.ztf.caltech.edu/"}
+
+  - id: dss-pictures
+    group: by_hand
+    name: "Digitized Sky Survey photos (via CDS hips2fits)"
+    who: "Photographic sky plates from the 1980s and 1990s, scanned by the Space Telescope Science Institute; cut out on request by the CDS hips2fits service (Strasbourg)."
+    what: "A real colour photo of the patch of sky around a star, much sharper than TESS's 21-arcsecond pixels."
+    used_for: "The photo at the top of each case page, next to TESS's own pixels for the same patch, so readers can see which neighbours share TESS's pixels. Pictures only: no test uses them."
+    role: info
+    tests: []
+    limits:
+      - "Decades old: a fast-moving star can sit a few arcseconds from today's position."
+      - "Too coarse to separate stars closer than a few arcseconds."
+    access: "site/tools/fetch_case_images.py, run by hand; pictures cached in site/content/case-images/"
+    code: site/tools/fetch_case_images.py
+    hosts: [alasky.cds.unistra.fr]
+    link: {label: hips2fits, url: "https://alasky.cds.unistra.fr/hips-image-services/hips2fits"}
 
   - id: sharp-images
     group: by_hand
@@ -358,7 +374,7 @@ sources:
       - "Old plates only help if the star has moved more than a few arcseconds since they were taken."
       - "Archive images are rarely taken during a dip."
     access: "case scripts"
-    code: searches/adversarial-pass-2026-11-26
+    code: searches/TTS-0023
     hosts: []
     link: {label: Digitized Sky Survey, url: "https://archive.stsci.edu/cgi-bin/dss_form"}
 
@@ -373,7 +389,7 @@ sources:
     limits:
       - "Most stars have no spectrum in any of them, and usually only one or two visits."
     access: "case scripts"
-    code: searches/settle-leads-2026-11-27
+    code: searches/TTS-0029
     hosts: []
     link: {label: GALAH, url: "https://www.galah-survey.org/"}
 
@@ -388,7 +404,7 @@ sources:
     limits:
       - "Faint stars are often below what these surveys can detect, so 'not detected' is a weak limit."
     access: "case scripts"
-    code: cases/TIC38699429/star/scripts
+    code: cases/TTC-0007/star/scripts
     hosts: []
     link: {label: eROSITA, url: "https://erosita.mpe.mpg.de/"}
 
@@ -403,7 +419,7 @@ sources:
     limits:
       - "Only one small patch of sky, so few TESS candidates overlap. Not yet a check on our own candidates."
     access: "one search script"
-    code: searches/circumbinary-method-2026-11-26/scripts/kepler_fetch.py
+    code: searches/TTS-0028/scripts/kepler_fetch.py
     hosts: []
     link: {label: Kepler at MAST, url: "https://archive.stsci.edu/missions-and-data/kepler"}
 

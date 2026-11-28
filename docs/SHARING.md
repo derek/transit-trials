@@ -12,7 +12,7 @@ always as a candidate with its starter package. Nothing is submitted, posted or 
 
 As of 25 Nov 2026, ExoFOP's CTOI guidelines (https://exofop.ipac.caltech.edu/tess/candidate_help.php) say a CTOI must
 already be published in a refereed journal, and upload access needs its own approval (see the
-[README, section 5](../README.md#5-submission-the-rules-for-reporting-a-candidate)). Read the current page again
+[the reporting rules](#the-reporting-rules) below). Read the current page again
 before any step below: these rules change.
 
 ## Which cases qualify
@@ -28,7 +28,7 @@ before any step below: these rules change.
 1. **Check the case is ready.** Its page is up to date: tier, false-alarm score with its date, verdict history and the
    "worth following up" step. Re-run the "already known?" check (TOI, CTOI, TCE, full-frame report at MAST) and quote
    the `fetched_utc` date. If someone reported it meanwhile, stop and record that instead.
-2. **Prepare the package.** The starter package on the case page (`TT-NNNN-<CodeName>-TIC<id>.zip`) is what we
+2. **Prepare the package.** The starter package on the case page (`TTC-NNNN-<CodeName>-TIC<id>.zip`) is what we
    share: case notes, data, scores, verdict history and links to the code. Check it opens and holds no private material.
 3. **Write a short note for Derek** in the case's thread. Open with the ask, then: the case number and code name, the
    tier, FPP and NFPP with the date, the one next step that would settle it, who we propose to contact (below) and the
@@ -50,3 +50,14 @@ before any step below: these rules change.
 - It is a candidate, not a planet, and not validated.
 - The work was done by AI agents from public data, and Derek directs the project.
 - The false-alarm score, its date and that NFPP is reported but not part of our bar.
+
+## The reporting rules
+
+Moved here from the README on 28 Nov 2026.
+
+- **ExoFOP CTOI list.** ExoFOP is the community board that follow-up observers use to choose targets. A non-NASA candidate is a **CTOI** (Community TESS Object of Interest). As of 25 Nov 2026, ExoFOP's guidelines (exofop.ipac.caltech.edu/tess/candidate_help.php) say a CTOI must already be **published in a refereed journal**, the paper URL is a required field, and upload access needs a separate approval.
+- **AAS Research Notes (RNAAS)** won't do it for this kind of work: RNAAS no longer accepts notes that use open data and standard tools to find TESS or Kepler transit candidates.
+- **TFOP (the TESS Follow-up Observing Program)** coordinates the professional follow-up. Its working groups pick up TOIs and CTOIs; they don't take candidates by email from the public as a matter of routine, and their data have their own sharing rules.
+- **Naming.** A candidate is called `.01` (TIC 38699429.01). The letter "b" is only used once a planet is confirmed in a refereed paper.
+
+So the realistic routes for an amateur-found candidate are: (1) contact the ExoFOP/TESS team and ask, (2) bring in a professional collaborator, or (3) a refereed paper, disclosing the AI use, but only if Derek asks for one: since 27 Nov 2026 the project does not write papers on its own.
