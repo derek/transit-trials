@@ -159,17 +159,20 @@ def test_highlights_page_lists_only_surviving_cases(built):
     assert 'badge v-survives' not in page                  # implied by being on this page
 
 
-@pytest.mark.parametrize('highlight', [
-    {'why': 'x', 'follow_up': []},                                       # no concrete next step
-    {'why': 'x', 'follow_up': [{'who': 'someone', 'what': 'y'}]},        # unknown kind of follow-up
-    {'follow_up': [{'who': 'data', 'what': 'y'}]},                       # no reason given
+@pytest.mark.parametrize('change', [
+    lambda c: c.update(follow_up=[]),                                            # no concrete next step
+    lambda c: c.update(follow_up=[{'who': 'someone', 'what': 'y'}]),             # unknown kind of follow-up
+    lambda c: c.pop('why_it_matters'),                                           # no reason given
+    lambda c: c['highlight'].update(why='x'),                                    # card-only text is not allowed
+    lambda c: c['highlight'].update(follow_up=[{'who': 'data', 'what': 'y'}]),   # nor card-only steps
+    lambda c: c.update(highlight={}),                                            # no place in the list
 ])
-def test_incomplete_highlight_is_rejected(highlight):
+def test_incomplete_highlight_is_rejected(change):
     import yaml
     path = os.path.join(ROOT, 'cases', 'TIC38699429', 'case.yaml')
     c = yaml.safe_load(open(path, encoding='utf-8'))
     site_build.validate_case(c, path, TESTS)             # fine as it stands
-    c['highlight'] = highlight
+    change(c)
     with pytest.raises(site_build.SchemaError):
         site_build.validate_case(c, path, TESTS)
 
@@ -269,7 +272,9 @@ def breakers():
 
     def highlight_on_a_lead(c):
         c['verdict'] = 'lead'
-        c['highlight'] = {'why': 'x', 'follow_up': [{'who': 'data', 'what': 'y'}]}
+        c['highlight'] = {'rank': 1}
+        c['why_it_matters'] = 'x'
+        c['follow_up'] = [{'who': 'data', 'what': 'y'}]
 
     def bad_origin(c):
         c['origin'] = 'rumour'

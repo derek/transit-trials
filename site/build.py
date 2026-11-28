@@ -135,22 +135,23 @@ def validate_case(c, path, tests):
     need([str(h['date']) for h in hist] == sorted(str(h['date']) for h in hist), 'history must be oldest first')
     need(hist[-1]['verdict'] == c['verdict'], f'the last history entry must be the current verdict ({c["verdict"]})')
     # Worth following up: every case not ruled out names its specific next step.
-    steps = (c.get('highlight') or {}).get('follow_up') or c.get('follow_up')
+    steps = c.get('follow_up')
     if c['verdict'] != 'convicted':
         need(isinstance(steps, list) and steps, 'a case that is not ruled out needs follow_up: at least one {who, what} step')
-    for st in c.get('follow_up') or []:
+    for st in steps or []:
         need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
         need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
-    # Highlight: puts the case on the Highlights page. Only for finds that survive, and only with a concrete next step.
+    if 'why_it_matters' in c:
+        need(isinstance(c['why_it_matters'], str) and c['why_it_matters'].strip(), 'why_it_matters must be one plain sentence')
+    # Highlight: puts the case on the Highlights page, in rank order. Everything the card shows comes from the
+    # case's own fields (Derek, 27 Nov 2026), so the entry holds nothing but its place in the list.
     hl = c.get('highlight')
     if hl is not None:
-        need(isinstance(hl, dict) and hl.get('why'), 'highlight needs why: one plain sentence on why it matters')
+        need(isinstance(hl, dict) and set(hl) == {'rank'} and isinstance(hl['rank'], int),
+             'highlight holds only rank (a whole number); why_it_matters and follow_up are the case\'s own fields')
         need(c['verdict'] in VETTED, 'only a vetted case (verdict "strong" or "survives") can be a highlight')
-        steps = hl.get('follow_up')
-        need(isinstance(steps, list) and steps, 'highlight needs follow_up: at least one concrete next step')
-        for st in steps or []:
-            need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
-            need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
+        need(c.get('why_it_matters'), 'a highlight needs why_it_matters: one plain sentence on why the find matters')
+        need(isinstance(steps, list) and steps, 'a highlight needs follow_up: at least one concrete next step')
     if c['verdict'] == 'convicted':
         need(any(t['outcome'] == 'fail' for t in c['tests']), 'a ruled-out case must show the test it failed')
     if c['verdict'] == 'weak':
@@ -227,6 +228,8 @@ def load_cases(site, tests):
         c['counts'] = {o: sum(1 for t in c['tests'] if t['outcome'] == o) for o in OUTCOMES}
         for l in c.get('links', []):
             l['url'] = repo_href(site, folder, l['href'])
+        for f in c.get('facts', []):     # clearer wording for a few short labels, the same on every page
+            f['shown'] = site.get('fact_labels', {}).get(f['label'], f['label'])
         for f in c.get('facts', []) + (c.get('star') or {}).get('rows', []):
             s = f['source']
             f['source_url'] = repo_href(site, folder, s) if re.search(r'\.(md|json|jsonl|csv|txt|yaml)$|/$', s) and ' ' not in s else None
@@ -257,11 +260,12 @@ def load_cases(site, tests):
         except artlib.ArtError as e:
             raise SchemaError(str(e))
         c['images'] = load_case_images(folder)
+        c['card_facts'] = card_facts(c, site)
         c['anim'] = transit_anim(c, d)
         c['tri'] = load_triceratops(c, d, site['triceratops'])
         if c['tri'] and not c.get('scores_updated'):
             raise SchemaError(f'{path}: a case with TRICERATOPS scores needs scores_updated: the date of the newest run shown')
-        c['follow_steps'] = (c.get('highlight') or {}).get('follow_up') or c.get('follow_up') or []
+        c['follow_steps'] = c.get('follow_up') or []
         for h in c['history']:
             h['info'] = site['verdicts'][h['verdict']]
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
@@ -340,6 +344,14 @@ def pct(x):
     if v < 1:
         return f'{float(f"{v:.2g}"):g}%'
     return f'{v:.1f}%' if v < 10 else f'{v:.0f}%'
+
+
+def planet_pct(fpp):
+    """TRICERATOPS's own planet probability, 1 - FPP, for the Highlights card (Derek, 27 Nov 2026)."""
+    v = 100 * (1 - fpp)
+    if v > 99.99:
+        return 'over 99.99%'
+    return f'{v:.1f}%' if v >= 10 else f'{v:.2g}%'
 
 
 def pct_range(xs):
@@ -436,6 +448,10 @@ def load_triceratops(c, case_dir, cfg):
                          'zone': tri_zone(max(fpp), max(nfpp), cfg)})
             srcs.append(os.path.relpath(adj_files[0], ROOT).replace(os.sep, '/'))
     for s in sets:
+        f = s['vals']['fpp']
+        s['planet_text'] = planet_pct(sum(f) / len(f)) if len(f) >= 5 else (
+            planet_pct(max(f)) if planet_pct(max(f)) == planet_pct(min(f)) else f'{planet_pct(max(f))} to {planet_pct(min(f))}')
+        s['planet_range'] = f'{planet_pct(max(f))} to {planet_pct(min(f))}' if len(f) >= 5 else None
         s['fpp_text'] = pct_range(s['vals']['fpp'])
         s['nfpp_text'] = pct_range(s['vals']['nfpp'])
         if len(s['vals']['fpp']) >= 5:          # many runs: the mean is the headline, the range sits under it
@@ -573,6 +589,73 @@ def copy_case_assets(cases, site):
         with open(os.path.join(dst, name), 'wb') as fh:
             fh.write(data)
         c['package'] = {'file': name, 'kb': max(1, round(len(data) / 1024)), 'n': len(listing)}
+
+
+def card_facts(c, site_cfg, n=3):
+    """Up to n of the case's own facts for its Highlights card, in plain words.
+    Candidates: size, then orbital period (no dip depths: they mean little to most readers, Derek 27 Nov 2026).
+    Star systems: how fast the pair circles, how fast the third star circles them (or how far it shifts the
+    eclipses, if its orbit is not measured), and how far away it is."""
+    stars = c['kind'] in ('triple-star', 'eclipsing-binary')
+    order = ([r'^eclipsing pair|^inner pair', r'^outer orbit', r'^timing swing'] if stars
+             else [r'^size', r'^period|^outer orbit|^inner pair|^eclipsing pair', r'third star|timing swing'])
+    skip = r'^(star|brightness|triceratops|search score|distance)'
+    out = []
+    for pat in order:
+        for f in c.get('facts', []):
+            if re.search(pat, f['label'], re.I) and not re.search(skip, f['label'], re.I) and f not in out:
+                if stars and pat == r'^timing swing' and any(re.match(r'outer orbit', g['label'], re.I) for g in out):
+                    continue            # the third star's orbit says it better than the timing it causes
+                out.append(f)
+                break
+    labels = site_cfg.get('card_labels', {})
+    for f in out:
+        f['card_value'] = short_value(f['value'])
+        f['card_label'] = labels.get(f['label'], f.get('shown', f['label']))
+    out = out[:n - 1]
+    d = card_distance(c)
+    if d:
+        out.append(d)
+    return out
+
+
+def card_distance(c):
+    """Distance from Earth for a Highlights card, from the case's own Distance fact or the parsecs in its Star fact."""
+    for f in c.get('facts', []):
+        if re.match(r'distance', f['label'], re.I) or re.match(r'star$', f['label'], re.I):
+            v = str(f['value'])
+            ly = re.search(r'(about )?[\d,.]+ light-years', v)
+            pc = re.search(r'([\d,.]+) parsecs', v)
+            if ly or pc:
+                text = ly.group(0) if ly else 'about ' + f'{float(f"{_n(pc.group(1)) * 3.2616:.2g}"):,.0f}' + ' light-years'
+                return {'label': f['label'], 'value': v, 'source': f['source'], 'card_label': 'Distance from Earth',
+                        'card_value': text}
+    return None
+
+
+def short_value(v):
+    """A card-sized version of a fact's value: the first clause, no error bars, 2-3 significant figures.
+    The case page keeps the full value; this only rounds it (Derek, 27 Nov 2026: "11.7 days is fine")."""
+    ly = re.search(r'(about )?[\d,.]+ light-years', str(v))
+    if ly:                                      # a distance: light-years mean more to most readers than parsecs
+        return ly.group(0)
+    v = re.split(r', |;| \(| in | with | from ', str(v))[0].strip()
+    v = re.sub(r'^eclipses every |^up to | peak to peak$', '', v)
+    v = re.sub(r'(?<=\d)\s*±\s*[\d.,]+', '', v)
+    m = re.search(r'([\d,]+(?:\.\d+)?)\s*ppm', v)
+    if m:                                       # parts per million read better as a percentage here
+        return v[:m.start()] + short_num(_n(m.group(1)) / 1e4) + '%' + v[m.end():]
+    return re.sub(r'\d[\d,]*(?:\.\d+)?', lambda m: short_num(_n(m.group(0))), v)
+
+
+def _n(t):
+    return float(t.replace(',', ''))
+
+
+def short_num(x):
+    if x >= 1000:
+        return f'{x:,.0f}'
+    return f'{x:.3g}' if x >= 10 else f'{x:#.2g}'.rstrip('.')
 
 
 # ---- real pictures and a data-driven animation at the top of a case page (Derek, 27 Nov 2026) ----
@@ -1115,7 +1198,7 @@ def build():
     for r in runs:
         if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
             raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens: it is the address of its page')
-    highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight'].get('rank', 100))
+    highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight']['rank'])
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
         ('transits/index.html', 'transits.html', {}),

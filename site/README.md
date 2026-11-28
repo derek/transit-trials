@@ -45,7 +45,7 @@ number: TT-0007             # case number, 4 digits, never reused (site/tools/ne
 code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
-follow_up:                  # required unless ruled out (or give highlight.follow_up): the specific next step
+follow_up:                  # required unless ruled out: the specific next step(s); shown on the case page
   - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
 scores_updated: 2026-11-27  # required when the case has TRICERATOPS scores: date of the newest run shown
 origin: own                 # optional: own (default) | toi (a NASA candidate) | catalogue (flagged in a survey catalogue such as Gaia DR3) | external (someone else's claim)
@@ -55,11 +55,9 @@ publication: {state: none}  # optional: none (default) | drafted | submitted | p
                             # drafted: add href (path to the draft) and a note
                             # submitted: needs where, date and go_ahead (the date Derek approved sending it)
                             # published: also needs url
-highlight:                  # optional: lists the case on the Highlights page. Only allowed when verdict is strong or survives
-  why: "One plain sentence on why this find matters."
-  rank: 10                  # optional: lower comes first
-  follow_up:                # at least one concrete next step; who = amateur | professional | data | project
-    - {who: amateur, when: "25 Dec 2026", what: "What to observe and what it would show."}
+why_it_matters: "One plain sentence on why this find matters."   # optional; required with highlight. Shown on the case page and its Highlights card
+highlight: {rank: 10}       # optional: lists the case on the Highlights page, lower rank first. Only when verdict is strong or survives.
+                            # It holds only the rank: the card shows the case's own why_it_matters, facts, pictures and score
 kind: planet-candidate      # planet-candidate | single-transit | impostor | eclipsing-binary | triple-star
 verdict: survives           # the tier ladder, top to bottom (docs/PROCESS_GUIDE.md):
                             # strong (Strong candidate: needs TRICERATOPS FPP under 1.5%) | survives (Vetted)

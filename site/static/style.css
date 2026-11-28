@@ -484,3 +484,38 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .morecharts { margin-top: 16px; }
 .morecharts > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .morecharts .vizgrid { margin-top: 12px; }
+
+/* Highlights card: real pictures, case number and tier, the case's own numbers (27 Nov 2026) */
+.hl2 { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: start; }
+
+@media (max-width: 600px) { .hl2 { grid-template-columns: 1fr; } }
+.hl-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-decoration: none; }
+.hl-pics .picbox:first-child { grid-column: 1 / -1; }
+.hl-pics .picbox { border-radius: 8px; overflow: hidden; }
+.hl-pics .mk { stroke-width: 1.4; }
+.hl-piccap { align-self: start; font-size: .78rem; line-height: 1.35; color: var(--muted); }
+@media (max-width: 600px) { .hl-pics { grid-template-columns: 1fr 1fr; } .hl-pics .picbox:first-child { grid-column: auto; } }
+.hl2 h2 { margin: 10px 0 6px; }
+.hl-why { margin: 0 0 12px; }
+.hl-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 12px; }
+.hl-facts dt { font: 700 .7rem var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.hl-facts dd { margin: 0; font-weight: 600; }
+.hl-fpp { margin: 0; font-size: .95rem; }
+.hl-fpp .k { color: var(--muted); }
+.hl-next h3 { font: 700 .74rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; }
+.hl2 .hl-more { grid-column: 1 / -1; margin: 0; align-self: end; justify-self: end; }
+
+.hl-fpp .d { display: block; }
+.hl-list:has(.hl2) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); }
+.whymatters { max-width: 72ch; color: var(--muted); }
+.whymatters strong { color: var(--text); }
+.hl-fpp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; }
+.infotip { display: inline-block; }
+.infotip > summary { list-style: none; cursor: pointer; color: var(--muted); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.infotip > summary::-webkit-details-marker { display: none; }
+.infotip > summary:hover, .infotip[open] > summary { color: var(--accent); }
+.infotip .tip { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .85rem; color: var(--muted); box-shadow: var(--shadow); }
+.codename::before { content: "“"; } .codename::after { content: "”"; }
+.hl-piccap > span { display: block; }
+.hl-piccap > span + span { margin-top: 6px; }
+.hl-piccap > span { white-space: nowrap; }
