@@ -751,3 +751,14 @@
     - {label: Gaia-check signals passing, n: 2, note: "of 58; 0 of 39 upside-down signals"}
   completeness: "Not a search. A small answer key (60 + 60). The small-planet set keeps 2 of the same 60 giants. Losing hot Jupiters to phase-curve and secondary-eclipse checks is the next thing to fix, in a version 2 developed on half of the answer key"
   source: searches/TTS-0054/numbers.json
+- id: blind-vetting-test
+  number: TTS-0057
+  name: Blind test of the vetting pipeline (set up; results to follow)
+  date: 2026-11-28
+  kind: planets
+  sample: "40 settled NASA candidates that none of our cutoffs or scorecards had used: 20 confirmed or known planets and 20 false positives, drawn at random with a seed fixed by the pre-registered rules, labels sealed outside the repository"
+  result: "Not run yet. The rules, the sample and a fingerprint of the sealed answer key were fixed before any star was tested; the run is scheduled in the cloud"
+  funnel:
+    - {label: Settled signals drawn, n: 40, note: "20 real planets and 20 false positives, from 241 and 333 eligible"}
+  completeness: "Not a search. Pass marks are pre-registered in searches/TTS-0057/prereg/PREREGISTRATION.md"
+  source: searches/TTS-0057/README.md
