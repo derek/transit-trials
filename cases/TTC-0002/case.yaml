@@ -73,9 +73,9 @@ predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28
     check_by: 2026-12-02
-    when: "2 Dec 2026 (Gaia DR4)"
-    claim: "Gaia DR4 shows the pair being pulled around on a 623-day orbit (anything from 560 to 690 days counts)."
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds the star moving on an orbit of 623 days (our 95% range is 622 to 624 days)."
     who: data
-    how: "Gaia DR4's orbit solution or dated positions for this star. No orbit near 623 days, with good enough data to see one, would count against the third star."
-    basis: "the eclipse-timing fit (searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json)"
+    how: "Gaia DR4's orbit solution for this star. A period that misses ours by more than three times the combined error bars counts against the third star; if Gaia gives no orbit, this is recorded as not checkable. Gaia DR3 already saw the star's path curving."
+    basis: "a fit to 30 sectors of eclipse timings (cases/TTC-0002/predictions/orbit_period.json)"
     blind: full

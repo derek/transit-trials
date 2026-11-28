@@ -113,9 +113,9 @@ predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28
     check_by: 2027-04-30
-    when: "19 Feb 2027 (TESS Sector 114)"
-    claim: "A dip about 0.2% deep arrives on 19 February 2027, at the time on the 36.34-day schedule."
+    when: "19 Feb 2027, TESS Sector 114"
+    claim: "A dip arrives on 19 February 2027 around 11:30 UTC (within about 40 minutes), between 0.16% and 0.25% deep."
     who: data
-    how: "TESS Sector 114 photometry once it reaches MAST, compared with the time the author registered in advance."
-    basis: "our period and depth (searches/TTS-0010/data/vet_A_tc.json) and the author's pre-registered times"
+    how: "TESS Sector 114 photometry once it reaches MAST. The time is 17 orbits of 36.33986 days after the author's reference dip; 40 minutes is three times the 13-minute uncertainty from the period's error alone. The depth range is the spread of single dips so far."
+    basis: "the author's period and reference time, and our per-sector depths (searches/TTS-0010/data/vet_A_tc.json)"
     blind: full

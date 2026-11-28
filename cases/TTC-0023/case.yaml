@@ -111,10 +111,10 @@ predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28
     check_by: 2027-04-30
-    when: "Mar-Apr 2027 (TESS Sectors 111 to 114)"
-    claim: "In TESS's current visits the dips keep coming every 2.12390 days on the same schedule (within 30 minutes), 0.9% to 1.3% deep, about 2.9 hours long and flat-bottomed, with odd and even dips equal and no dip half-way between."
+    when: "Spring 2027, TESS Sectors 111 to 114"
+    claim: "The dips keep to their schedule: one every 2.1238877 days, each sector's dips landing on average within 4 minutes of the predicted times, with odd and even dips equally deep and each sector's depth within the 0.85% to 1.03% range of earlier sectors (measured the same way)."
     who: data
-    how: "Our own photometry of Sectors 111 to 114 once they reach MAST, folded on the fixed schedule named in the source. Any one of these failing counts as a miss; unequal odd and even dips or a dip half-way between would point to two stars."
-    basis: "the fit to Sectors 10 to 100 (searches/TTS-0041/data/deep_info/93622019.json: period 2.1238901 days, mid-dip BTJD 1573.70273)"
+    how: "Our photometry of Sectors 111 to 114 once they reach MAST, timed and measured with the same script. The schedule's own uncertainty there is under 1 minute. Unequal odd and even dips, or a dip half-way between, would point to two stars."
+    basis: "41 dips in Sectors 64 to 100, timed one by one (cases/TTC-0023/predictions/timing.json). The depths there come from a simpler shape than the 1.08% headline fit, so they run lower"
     blind: full
-    blind_note: "The forecast is fitted to TESS data from 2019 to early 2026, which we have looked at. Only Sectors 111 to 114 count for this test, and nobody here has looked at them."
+    blind_note: "The schedule is fitted to TESS data from 2019 to early 2026, which we have looked at. Only Sectors 111 to 114 decide it, and nobody here has looked at them."

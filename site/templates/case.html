@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure, pred_card %}
+{% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure, pred_item %}
 {% block title %}{% set c = case %}{{ c.code_name }} ({{ c.name }}), {{ c.number }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
@@ -198,13 +198,13 @@
     {% if c.follow_steps|length > 1 %}<details><summary>{{ c.follow_steps|length - 1 }} more step{{ 's' if c.follow_steps|length > 2 }}</summary><ul class="plain">
       {% for s in c.follow_steps[1:] %}<li><span class="who who-{{ s.who }}">{{ site.follow_up[s.who].label }}</span>{% if s.when is defined %} <span class="when">{{ s.when }}</span>{% endif %} {{ s.what }}</li>{% endfor %}
     </ul></details>{% endif %}
-  </div>
-  {% endif %}
-  {% if c.preds %}
-  <div class="case-preds" id="predictions">
-    <h3>Predictions on record</h3>
-    <p class="small">Forecasts written down before the data to test them exists. They are frozen once made; the <a href="{{ root }}predictions/">Predictions page</a> tracks every case's.</p>
-    <ul class="preds">{% for p in c.preds %}{{ pred_card(p, root, show_case=False) }}{% endfor %}</ul>
+    {% if c.preds %}
+    <div class="expect" id="predictions">
+      <h3>What we expect to see</h3>
+      <p class="small">Specific results these checks should give if our reading of the case is right, written down before the data exists. Once on the site they are not edited, only marked with the result.</p>
+      <ul>{% for p in c.preds %}{{ pred_item(p) }}{% endfor %}</ul>
+    </div>
+    {% endif %}
   </div>
   {% endif %}
 <div class="two">

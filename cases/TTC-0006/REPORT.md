@@ -52,8 +52,8 @@ Older photometry would test whether the eclipses really were absent before about
 
 ## Predictions (ways to prove it wrong later)
 - Deep eclipse about 5.7% and shallow about 1.7% by 2030; the deep one peaks near 9% around 2045.
-- Gaia DR4 (2 Dec 2026) should show a 5.8-year orbit about 4.3 AU across, tilted 108 degrees to the sky.
-- The bright star's velocity should swing by ±11.5 km/s over 5.8 years.
+- Gaia DR4 (2 Dec 2026) should show a 5.8-year orbit of the star's light centre, a loop 6.2 to 7.1 milliarcseconds in size, tilted 108 degrees to the sky or its mirror image, 72 (corrected 28 Nov 2026: this line first said "about 4.3 AU across", which is the distance between the stars, not the size of the loop Gaia sees; numbers in `orbit-model/data/predictions.json`).
+- The bright star's velocity should swing by ±11.5 km/s over 5.8 years (95% range 11.1 to 11.8).
 - Over about 1,050 years the pair's orbit should breathe between eccentricity 0.46 and 0.60 (a Kozai-Lidov cycle). Nobody will check this one.
 
 ## Files

@@ -48,7 +48,7 @@ caveats:
   - "The masses assume the two cool stars are ordinary dwarfs. The data fix their sizes to about 3%, so the assumption matters little, but spectra would remove it."
   - "One other orientation of the outer orbit fits, clearly worse (fit score 16,183 against 13,036)."
 next_steps:
-  - "Gaia DR4 (2 December 2026) should show the 5.8-year orbit directly: about 4.3 AU across, tilted 108 degrees to the sky."
+  - "Gaia DR4 (2 December 2026) should show the 5.8-year orbit directly: a loop 6.2 to 7.1 milliarcseconds in size (the stars themselves are 4.3 AU apart), tilted 108 degrees to the sky or its mirror image, 72."
   - "A few spectra over a year would weigh the bright star's swing (±11.5 km/s predicted)."
   - "TESS should see the deep eclipse reach about 5.7% by 2030."
   - "A short paper looks justified."
@@ -67,7 +67,7 @@ links:
 
 why_it_matters: "Three stars in one system. Two small stars eclipse each other every 10 days while circling a Sun-like star every 5.8 years, on an orbit tilted 51 degrees. That tilt is switching the eclipses on: they have nearly doubled in depth since 2018. One gravity model reproduces all 169 eclipses TESS has recorded. The third star is not reported anywhere."
 follow_up:
-  - {who: data, when: "2 Dec 2026", what: "Gaia DR4 should show the 5.8-year orbit directly: about 4.3 AU across, tilted 108 degrees to the sky."}
+  - {who: data, when: "2 Dec 2026", what: "Gaia DR4 should show the 5.8-year orbit directly, as a small loop in the star's position (expected numbers below)."}
   - {who: professional, what: "A few spectra spread over a year would measure the bright star's swing (±11.5 km/s predicted) and remove the model's one assumption about the two small stars."}
   - {who: amateur, what: "The deep eclipse is now about 4.6% and lasts roughly 3 hours, on an 11th-magnitude star at declination -68 degrees. Any timed eclipse tests the forecast that it reaches about 5.7% by 2030."}
 highlight: {rank: 15}
@@ -112,31 +112,31 @@ predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
     made: 2026-11-28
     first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
     check_by: 2026-12-02
-    when: "2 Dec 2026 (Gaia DR4)"
-    claim: "Gaia DR4 shows the bright star tracing a loop on the sky that repeats every 5.8 years, about 4.3 AU across and tilted 108 degrees to the sky."
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds the star's light centre moving on an orbit of 5.79 to 5.85 years, tilted 108 degrees to the sky (or its mirror image, 72), with a loop 6.2 to 7.1 milliarcseconds in size (half the long axis)."
     who: data
-    how: "Gaia DR4's orbit solution or its dated positions for this star. A loop of a clearly different size, period or tilt, or a star with no loop at all, means the three-star model is wrong."
-    basis: "the three-star orbit model fitted to TESS eclipse timings (cases/TTC-0006/orbit-model/data/headline.json)"
+    how: "Gaia DR4's orbit solution for this star. A clearly different period, tilt or loop size counts against the three-star model. DR4 covers about 5.5 years, a little under one orbit; if Gaia gives only a curved path and no orbit, this is recorded as not checkable."
+    basis: "the 1,960 posterior samples of the three-star fit (cases/TTC-0006/orbit-model/data/predictions.json). The loop is smaller than the 4.3 AU between the stars because the bright star does only part of the moving and the pair's light pulls the other way"
     blind: full
-    blind_note: "The model never saw Gaia's dated positions; DR3 published only a summary of the star's curved path."
+    blind_note: "The model never saw Gaia's dated positions; Gaia DR3 published only a summary of the curved path."
   - id: P2
     made: 2026-11-28
     first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
     check_by: 2027-12-31
-    when: "Gaia DR4, or any set of spectra spread over a year"
-    claim: "The bright star's speed towards and away from us swings by ±11.5 km/s over the 5.8-year orbit."
+    when: "Gaia DR4, or any spectra spread over a year"
+    claim: "The bright star's speed towards and away from us swings by 11.1 to 11.8 km/s either side of its average, over the 5.8-year orbit."
     who: professional
     how: "Repeated velocity measurements: Gaia DR4's dated velocities if it publishes them for this star, or a few spectra from a research telescope."
-    basis: "the three-star orbit model (cases/TTC-0006/orbit-model/data/headline.json)"
+    basis: "the posterior samples of the three-star fit (cases/TTC-0006/orbit-model/data/predictions.json)"
     blind: partial
-    blind_note: "Gaia DR3's velocity scatter (a 16 km/s spread, against 15 predicted for its dates) was already compared with the model. Dated velocities from DR4 or new spectra are unseen."
+    blind_note: "Gaia DR3's velocity scatter (a 15 km/s spread, against 16 predicted for its dates) was already compared with the model. Dated velocities from DR4 or new spectra are unseen."
   - id: P3
     made: 2026-11-28
     first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
     check_by: 2030-12-31
-    when: "2030 (TESS or a ground telescope)"
-    claim: "The deep eclipse keeps getting deeper and reaches about 5.7% of the star's light by 2030 (it was 4.5% in 2025-26)."
+    when: "2030, TESS or a ground telescope"
+    claim: "The deep eclipse keeps deepening, to 5.6% to 5.8% of the star's light at the start of 2030 (it was 4.5% in 2025-26)."
     who: amateur
-    how: "Any eclipse timed and measured in 2030, from TESS or a ground telescope. A depth that stops growing or shrinks means the model is wrong."
-    basis: "the model's depth forecast (cases/TTC-0006/orbit-model/data/depth_forecast.csv)"
+    how: "Eclipse depths measured in early 2030. The model's own range is 5.66% to 5.71%; it is widened to the 2% accuracy the model showed when it forecast the 2025-26 eclipses from earlier data."
+    basis: "the posterior samples of the three-star fit (cases/TTC-0006/orbit-model/data/predictions.json) and its hold-out test (cases/TTC-0006/orbit-model/data/headline.json)"
     blind: full

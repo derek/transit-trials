@@ -282,7 +282,7 @@ def prediction_problems(old, new, today=None):
     return out
 
 
-PRED_LABEL = {'pending': 'Waiting for data', 'due': 'Due: being checked', 'confirmed': 'Came true',
+PRED_LABEL = {'pending': 'Waiting for data', 'due': 'Due, not checked yet', 'confirmed': 'Came true',
               'missed': 'Did not come true', 'unmeasured': 'Could not be checked', 'withdrawn': 'Withdrawn'}
 
 
@@ -298,17 +298,6 @@ def pred_view(p, c, today=None):
     v['uid'] = f"{c['number']}-{p['id']}".lower()
     v['case'] = c
     return v
-
-
-def wilson(k, n, z=1.96):
-    """95% Wilson range for k successes in n trials, as whole percentages (AGENTS.md: small-number fractions)."""
-    if n == 0:
-        return None
-    p = k / n
-    d = 1 + z * z / n
-    mid = (p + z * z / (2 * n)) / d
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return round(100 * max(0, mid - half)), round(100 * min(1, mid + half))
 
 
 def predictions_on(ref, root=None):
@@ -1430,16 +1419,8 @@ def build():
     # The homepage shows the highlights in the same order as the Cases page, so nothing is ranked twice.
     highlights = [c for c in ranked if c.get('highlight')]
     pubstates = {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}
-    preds = sorted((p for c in cases for p in c['preds']), key=lambda p: (p['check_by'], p['case']['number'], p['id']))
-    settled = [p for p in preds if p['status'] in ('confirmed', 'missed')]
-    ptally = {k: sum(1 for p in preds if p['shown'] == k) for k in PRED_LABEL}
-    ptally['settled'], ptally['range'] = len(settled), wilson(ptally['confirmed'], len(settled))
-    pgroups = [('Waiting for data', 'Soonest check first. Each one names the data that will settle it.', [p for p in preds if p['shown'] == 'pending']),
-               ('Due: being checked', 'The data should be in hand. Until someone checks, these stay open; they never count as a pass.', [p for p in preds if p['shown'] == 'due']),
-               ('Settled', 'Came true, did not, could not be checked, or withdrawn before its date, with what was found.', sorted((p for p in preds if p['status'] != 'pending'), key=lambda p: str(p.get('checked')), reverse=True))]
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
-        ('predictions/index.html', 'predictions.html', {'preds': preds, 'ptally': ptally, 'pgroups': pgroups}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates}),
         ('404.html', '404.html', {}),

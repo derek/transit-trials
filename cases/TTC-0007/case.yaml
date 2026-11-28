@@ -125,9 +125,9 @@ predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28
     check_by: 2026-12-02
-    when: "2 Dec 2026 (Gaia DR4)"
-    claim: "Gaia DR4 shows a single, steady star: no orbit solution and a goodness-of-fit (RUWE) below 1.4."
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 sees a single, steady star: no orbit solution and a fit-quality score (RUWE) below 1.4."
     who: data
-    how: "The star's entry in Gaia DR4. TESS has no visits planned for this star before September 2028, so this is its nearest check. A companion star would not rule out a planet, but it would make the dip's size and origin uncertain again."
-    basis: "Gaia DR3 (RUWE 1.09, no orbit solution) and the candidate's vetting tests"
+    how: "The star's entry in Gaia DR4. We expect this, since DR3 already looked steady (RUWE 1.09); it is a consistency check, not a test of the planet. A companion star would not rule the candidate out, but would make the dip's size and origin uncertain again. TESS has no visits planned before September 2028, so this is the nearest check."
+    basis: "Gaia DR3 (RUWE 1.09, no orbit solution)"
     blind: full

@@ -103,8 +103,9 @@ candidate is given a "b" name. `tests/test_site.py` makes each of those checks f
 
 ### Predictions (optional)
 
-Dated, checkable forecasts. They appear on the case page ("Predictions on record") and on the Predictions page
-(`/predictions/`, in the main menu), soonest check first. Put the block at the end of `case.yaml`:
+Dated, checkable forecasts: what the follow-up checks should show if our reading of the case is right. They appear
+in the case page's follow-up box as "What we expect to see". Every range comes from the fit's own error bars, never a
+number picked by hand; say in `how` what result would count against it. Put the block at the end of `case.yaml`:
 
 ```yaml
 predictions:

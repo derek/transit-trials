@@ -1074,7 +1074,7 @@ def test_starter_package_refuses_an_email_address(tmp_path, monkeypatch):
 
 def test_learn_hub_links_every_topic_page(built):
     """The Learn hub is the one way into the explainer pages: every topic has a card with a reading time, a page,
-    a way back to the hub, and the main menu has exactly Cases, Searches, Predictions and Learn."""
+    a way back to the hub, and the main menu has exactly Cases, Searches and Learn."""
     hub = read('learn', 'index.html')
     for g in site_build.LEARN:
         for t in g['topics']:
@@ -1086,7 +1086,7 @@ def test_learn_hub_links_every_topic_page(built):
             assert 'href="../../learn/"' in page and t['group'] in page
     assert re.search(r'<em>\d+ min read</em>', hub)
     nav = read('index.html').split('<nav aria-label="Main">')[1].split('</nav>')[0]
-    assert re.findall(r'>([A-Za-z]+)</a>', nav) == ['Cases', 'Searches', 'Predictions', 'Learn']
+    assert re.findall(r'>([A-Za-z]+)</a>', nav) == ['Cases', 'Searches', 'Learn']
 
 
 def test_old_explainer_addresses_forward(built):
@@ -1140,17 +1140,14 @@ def _pred_errors(preds, today=TODAY):
     return errs
 
 
-def test_predictions_page_lists_every_prediction(built):
-    html = read('predictions', 'index.html')
+def test_case_page_lists_its_predictions(built):
     n = 0
     for f in CASE_FILES:
         c = yaml.safe_load(open(f, encoding='utf-8'))
         for p in c.get('predictions') or []:
             n += 1
-            assert f'id="{c["number"].lower()}-{p["id"].lower()}"' in html
             assert f'id="{c["number"].lower()}-{p["id"].lower()}"' in read('cases', c['number'].lower(), 'index.html')
     assert n >= 1
-    assert 'href="../predictions/"' in read('cases', 'index.html')      # in the main menu
 
 
 def test_good_prediction_passes():

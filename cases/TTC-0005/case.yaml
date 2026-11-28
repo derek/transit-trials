@@ -119,9 +119,9 @@ predictions:   # dated forecasts, append-only (site/README.md, "Predictions")
     made: 2026-11-28
     first_stated: {date: 2026-11-27, source: searches/TTS-0029/REPORT.md}
     check_by: 2027-09-30
-    when: "mid-2027 (TESS)"
-    claim: "The eclipses keep arriving earlier: about 16 minutes ahead of the average schedule by mid-2027, and 26 minutes by 2030."
+    when: "Mid-2027, TESS"
+    claim: "The eclipses keep arriving earlier than the average schedule: 14 to 18 minutes early by mid-2027, and 24 to 27 minutes by 2030."
     who: data
-    how: "Eclipse times measured in TESS's 2027 sectors, compared with the same average schedule."
-    basis: "the 16-year orbit fit to TESS and ASAS data from 2000 to 2026 (searches/TTS-0029/REPORT.md)"
+    how: "Eclipse times from TESS's 2027 sectors, compared with the same average schedule. The ranges are 95% ranges from re-fitting the timings; the orbit's length rests on rough 2000-2009 ASAS timings, so a miss would most likely mean the orbit is longer or shorter than fitted."
+    basis: "the 16-year orbit fit to TESS and ASAS timings (cases/TTC-0005/predictions/timing_forecast.json)"
     blind: full
