@@ -1,0 +1,36 @@
+# Search 4 pre-registration v1, ADDENDUM (written 2026-11-28 ~20:50 UTC, before Gaia DR4 exists; release 2 Dec 2026).
+# Adds only what prereg_bh_v1.yaml's `pre_release_additions` allowed: impostor lists for the recovery test, plus the
+# GB5 code reference. No threshold or gate changes. After 2 Dec 2026 12:00 UTC nothing is added (hash in HASHES.txt).
+
+recovery_test_additions:
+  must_be_ruled_out_or_absent:   # on DR4 numbers: tier Ruled out, or no DR4 orbit published
+    el_badry_2023_appendix_E:    # Gaia BH1 paper, arXiv:2209.06833, table of 6 DR3 candidates with fM-like mass > 3 Msun
+      note: "4 of the 6 are spurious; 3 are already in v1 (3640889032890567040, 4467000291193143808, 6281177228434199296). The other 2 are BH1 and BH2."
+      add:
+        - {dr3_id: 3664684869697065984, why: "AstroSpectroSB1, P 1220 d; ruled out by APOGEE RVs. DR3 rehearsal: fails GB0, GB1 (bound 0.96 Msun)"}
+    el_badry_2024b_rv_spurious:  # arXiv:2405.00089 appendix A table: astrometric orbits ruled out by RV follow-up
+      add: [4482912934572480384, 3263804373319076480, 2912474227443068544, 6001459821083925120, 3869650535947137920,
+            6593763230249162112, 6092954989675820416, 1749013354127453696, 6588211521163024640, 747174436620510976]
+      note: "3509370326763016704 and 6281177228434199296 from the same table are already in v1. DR3 rehearsal: all 10 fail GB1 (bounds 0.17-0.69 Msun)."
+  must_not_reach_black_hole_list:   # real neutron-star candidates: GB1 must fail
+    el_badry_2024b_neutron_stars:   # arXiv:2405.00089 table 1, companions 1.26-1.90 Msun from astrometry + RVs (incl. Gaia NS1)
+      add: [2995961897685517312, 6481502062263141504, 5820382041374661888, 1871419337958702720, 5530442371304582912,
+            5136025521527939072, 4922744974687373440, 1434445448240677376, 3494029910469026432, 1694708646628402048,
+            4637171465304969216, 5580526947012630912, 1350295047363872512, 2426116249713980416, 6328149636482597888,
+            1058875159778407808, 1801110822095134848, 2397135910639986304, 1028887114002082432, 465093354131112960,
+            1007185297091149824]
+      expect: "GB1 fails (not in the black hole list). DR3 rehearsal: all 21 fail GB1, bounds 0.07-0.92 Msun."
+      observation_not_a_change: >
+        v1 said these "should land in the 1-3 Msun mass gap list". On DR3 numbers none do (0 of 21): the gap list
+        uses the fM lower bound, and fM = M2^3/(M1+M2)^2 is well below the companion's mass when the visible star
+        weighs ~1 Msun (a 1.4 Msun neutron star with a Sun-like star gives fM ~0.4). The gap list is information only,
+        so nothing in the search changes; a better gap list (e.g. on M2 with the star's lowest mass, as GB3 already
+        computes) would need prereg_bh_v2 with Derek's look. Reported as is.
+  dr3_rehearsal_of_additions: "32 of 32 come out right (dr3_rehearsal/rehearse_addendum.py -> known_answers_addendum_dr3.csv)."
+
+gb5_code:
+  file: discovery-gaia-dr4/scripts/bh_gb5.py
+  self_test: discovery-gaia-dr4/scripts/test_bh_gb5.py (planted BH1-like orbit must pass; same data with time stamps shuffled and a no-orbit star must fail)
+  fit_recipe: "circular periodogram on a fixed grid (10 d to 1.5 x baseline) + 20 random starting periods, Nelder-Mead in (log P, e, phase), linear in the other 9 parameters; covariance from the Jacobian, inflated by reduced chi2 if > 1; fM lower bound = 2.275th percentile of 4000 draws. Null: single-star residuals shuffled among transits (scan geometry kept), 200 copies. Jackknife by calendar year (TCB)."
+
+recording: "DR3 rehearsal verdict rows written: run 2026-11-28_gaia-dr3-bh-rehearsal_c241da (39 stars, 312 rows, sample gaia-dr3-bh-rehearsal). Test names bh.GB0-GB6 registered in shared-data/verdicts/tests.csv and tools/verdicts/tests.csv."

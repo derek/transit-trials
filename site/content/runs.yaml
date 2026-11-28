@@ -880,3 +880,17 @@
     - {label: Upside-down trials above cutoff, n: 0, note: "300 no-dip trials, strongest SNR 5.5-6.0; none above 7"}
   completeness: "Not a search. 3% deep dips found with true period: 35/100 (DR4 forecast), 18/100 (DR3). Source: searches/TTS-0063/numbers.json"
   source: searches/TTS-0063/README.md
+- id: gaia-dr4-bh-prep-addendum
+  number: TTS-0064
+  name: Getting the Gaia DR4 black hole search ready (impostor lists and our own orbit fit)
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "39 known answers from Gaia DR3 (black holes BH1 and BH2, 21 neutron-star candidates, 16 stars whose black-hole-like orbits turned out wrong), plus fake Gaia DR4 position data for the orbit-fit self-test"
+  result: "Preparation, not a search. 32 more known answers added to the frozen black hole plan before Gaia DR4; on DR3 numbers all 32 come out right (39 of 39 with the plan's first 7). None of the 21 neutron-star candidates lands on the plan's 1-3 Sun 'mass gap' list, contrary to what the plan expected; that list is information only, so nothing changes. Our own orbit fit of DR4's individual positions (gate GB5) is written and self-tested on fake data"
+  funnel:
+    - {label: Stars listed, n: 39, note: "DR3 known answers; no star searched for a new signal"}
+    - {label: Added before DR4, n: 32, note: "1 bad orbit (BH1 paper), 10 bad orbits and 21 neutron-star candidates (El-Badry+2024)"}
+    - {label: Come out right on DR3, n: 39, note: "all 32 additions fail GB1; BH1 and BH2 still Weak candidates"}
+  completeness: "Not a search. GB5 self-test on fake data: see searches/TTS-0064/data/gb5_selftest.json. Source: searches/TTS-0064/data/known_answers_addendum_dr3.csv"
+  source: searches/TTS-0064/README.md

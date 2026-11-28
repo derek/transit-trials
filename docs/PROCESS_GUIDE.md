@@ -309,6 +309,8 @@ From the stellar re-test:
 - Use the mass function's lower 2σ bound (> 3 Suns). It needs no star mass, and a glowing partner would only make it heavier. Where a star mass is needed, use its lowest value (Gaia's FLAME masses can be badly off for giants: BH2 2.6 vs 1.07 Suns).
 - Bad orbit fits are the main trap: very stretched orbits and implied masses of 100+ Suns. Check that Gaia's own speeds swing as much as the wobble predicts, and refit the positions ourselves from scratch, with time-shuffled copies as the upside-down run.
 - Test a hidden *pair* of ordinary stars, not just one, as the alternative to a dark partner.
+- Our own refit (GB5, `bh_gb5.py`, 28 Nov): fit DR4's per-transit along-scan positions from a periodogram plus 20 random starting periods, never from the Gaia team's orbit; the upside-down copies shuffle the single-star residuals among transits (scan geometry kept); go-red self-test: a planted orbit must pass, its time-shuffled copy and a no-orbit star must fail.
+- The mass function is far below the partner's real mass when the visible star is Sun-like, so neutron-star partners (1.3-1.9 Suns) give mass functions of only ~0.3-0.9 Suns: don't expect them on a list cut on the mass function alone (TTS-0064).
 
 **Gaia snapshots inside a dip** (test N6 prep, 28 Nov; [docs/gaia_dr4_n6_windows](gaia_dr4_n6_windows/README.md)):
 - Gaia's look times come from ESA's forecaster GOST (one CSV upload for all stars; covers all of DR4). Checked against Gaia DR3's real snapshots: 94% of predicted looks are there and times agree to about 20 s, so expect a few predicted looks to be missing in DR4.
