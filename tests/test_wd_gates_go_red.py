@@ -1,6 +1,6 @@
-"""White-dwarf search gates (searches/white-dwarfs-2026-11-26/scripts/wdgates.py): go-red and fail-closed."""
+"""White-dwarf search gates (searches/TTS-0008/scripts/wdgates.py): go-red and fail-closed."""
 """Go-red tests: every gate must reject an input built to fail it, and never pass empty input."""
-import sys, math, json; sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'searches', 'white-dwarfs-2026-11-26', 'scripts'))
+import sys, math, json; sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'searches', 'TTS-0008', 'scripts'))
 import wdgates as g
 NAN = float('nan')
 def test_sde():

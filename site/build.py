@@ -6,9 +6,9 @@
     python3 site/build.py --serve    # build, then serve http://localhost:8000
 
 Everything on the site is generated from files in this repo:
-  cases/<TIC>/case.yaml      one page per case (schema in site/README.md)
-  cases/<TIC>/charts.json    chart data (made by site/tools/make_charts.py)
-  cases/<TIC>/verdicts.json  machine test log (made by site/tools/export_verdicts.py)
+  cases/TTC-NNNN/case.yaml      one page per case (schema in site/README.md)
+  cases/TTC-NNNN/charts.json    chart data (made by site/tools/make_charts.py)
+  cases/TTC-NNNN/verdicts.json  machine test log (made by site/tools/export_verdicts.py)
   site/content/*.yaml        test catalogue, search runs, glossary, safeguards, limits
   docs/PROCESS_GUIDE.md      rendered as the full process guide
   calibration/*.yaml         the frozen gate cutoffs shown on the process page
@@ -81,7 +81,7 @@ def validate_case(c, path, tests):
         need(c.get(k), f'missing required field "{k}"')
     need(re.fullmatch(r'TIC \d+', c['id']), 'id must look like "TIC 12345"')
     folder = os.path.basename(os.path.dirname(path))
-    need(folder == c['id'].replace(' ', ''), f'id {c["id"]} does not match folder {folder}')
+    need(folder == str(c.get('number')), f'the case folder {folder} must be named after its case number, cases/{c.get("number")}/ (git mv it)')
     need(c['kind'] in KINDS, f'kind must be one of {KINDS}')
     need(c['verdict'] in VERDICTS, f'verdict must be one of {VERDICTS}')
     need(isinstance(c['found'], dict) and c['found'].get('date') and c['found'].get('run'), 'found needs date and run')
@@ -122,7 +122,7 @@ def validate_case(c, path, tests):
     # Case number and code name: every case has both (AGENTS.md, "Where things go").
     # A new case gets them from `python3 site/tools/new_case_ids.py`.
     fix = ' (run: python3 site/tools/new_case_ids.py)'
-    need(re.fullmatch(r'TT-\d{4}', str(c.get('number', ''))), 'number must look like "TT-0001"' + fix)
+    need(re.fullmatch(r'TTC-\d{4}', str(c.get('number', ''))), 'number must look like "TTC-0001"' + fix)
     cn = c.get('code_name')
     need(isinstance(cn, str) and re.fullmatch(r'[A-Z][a-z]{2,15}', cn),
          'code_name must be one capitalised word of 3-16 letters, such as "Ember"' + fix)
@@ -187,26 +187,34 @@ def repo_href(site, case_dir, href):
     return f'{site["repo"]}/{kind}/main/{p}'
 
 
+def case_folders(root=None):
+    """{case id ("TIC 38699429"): its folder name ("TTC-0007")}, read from every cases/*/case.yaml."""
+    out = {}
+    for p in glob.glob(os.path.join(root or ROOT, 'cases', '*', 'case.yaml')):
+        out[str(load_yaml(p).get('id'))] = os.path.basename(os.path.dirname(p))
+    return out
+
+
 def load_cases(site, tests):
     cases = []
     art_extra = load_yaml(os.path.join(HERE, 'content', 'art.yaml')) or {}
-    ids = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))}
+    ids = case_folders()
     for k, v in art_extra.items():
-        if k.replace(' ', '') not in ids:
+        if k not in ids:
             raise SchemaError(f'site/content/art.yaml: "{k}" is not a case')
-        if not os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), str((v or {}).get('source', '')))):
+        if not os.path.exists(os.path.join(ROOT, 'cases', ids[k], str((v or {}).get('source', '')))):
             raise SchemaError(f'site/content/art.yaml: "{k}" needs a source that is a file in its case folder')
     for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
         c = load_yaml(path)
-        validate_case(c, path, tests)
         for key in ('code_name', 'number'):
-            clash = [o['id'] for o in cases if str(o.get(key, '')).lower() == str(c[key]).lower()]
+            clash = [o['id'] for o in cases if c.get(key) and str(o.get(key, '')).lower() == str(c[key]).lower()]
             if clash:
                 raise SchemaError(f'{path}: {key} "{c[key]}" is already used by {clash[0]}')
+        validate_case(c, path, tests)
         d = os.path.dirname(path)
         folder = os.path.basename(d)
         c['folder'] = folder
-        c['slug'] = c['id'].lower().replace(' ', '-')
+        c['slug'] = c['number'].lower()          # page address: cases/ttc-0007/
         c['tic'] = int(c['id'].split()[1])
         c['summary_html'] = mdown(c['summary'])
         c['kind_label'] = site['kinds'][c['kind']]['label']
@@ -745,7 +753,7 @@ def starter_package(c, site):
                 (files.__setitem__(f'case/{rel}', full) if os.path.getsize(full) <= PKG_MAX_FILE else skipped.append(rel))
     for src in (c['tri'] or {}).get('sources', []):          # the score files, wherever they live
         files[f'scores/{os.path.basename(src)}'] = os.path.join(ROOT, src)
-    base = f'{c["number"]}-{c["code_name"]}-{c["folder"]}'
+    base = f'{c["number"]}-{c["code_name"]}-{c["id"].replace(" ", "")}'
     gh = site['repo']
     tri = c['tri']
     score_lines = []
@@ -1017,6 +1025,23 @@ def guide_html(site):
     return Markup(h.replace('<table>', '<div class="tablewrap"><table>').replace('</table>', '</table></div>'))
 
 
+def check_run_numbers(runs):
+    """Every run has a unique id (lower-case, the key cases use in found.run) and a unique search number
+    TTS-NNNN; the number is the address of its page (searches/tts-0001/)."""
+    seen = {}
+    for r in runs:
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
+            raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens')
+        n = str(r.get('number', ''))
+        if not re.fullmatch(r'TTS-\d{4}', n):
+            raise SchemaError(f'run "{r["id"]}": number must look like "TTS-0001" (python3 site/tools/new_case_ids.py --next-search)')
+        for key in ('id', 'number'):
+            if str(r[key]).lower() in seen.get(key, set()):
+                raise SchemaError(f'run {key} "{r[key]}" is used twice in site/content/runs.yaml')
+            seen.setdefault(key, set()).add(str(r[key]).lower())
+        r['slug'] = n.lower()
+
+
 def check_search_folders(runs, searches_dir=None):
     """Every folder in searches/ must be claimed by a run in runs.yaml (its source, or its folders list)."""
     searches_dir = searches_dir or os.path.join(ROOT, 'searches')
@@ -1030,6 +1055,11 @@ def check_search_folders(runs, searches_dir=None):
         return
     missing = sorted(d for d in os.listdir(searches_dir)
                      if os.path.isdir(os.path.join(searches_dir, d)) and not d.startswith('.') and d not in claimed)
+    badname = sorted(d for d in os.listdir(searches_dir)
+                     if os.path.isdir(os.path.join(searches_dir, d)) and not d.startswith('.') and not re.fullmatch(r'TTS-\d{4}', d))
+    if badname:
+        raise SchemaError('searches/' + ', searches/'.join(badname) + ': a search folder is named after its search number, '
+                          'such as searches/TTS-0055/ (python3 site/tools/new_case_ids.py --next-search)')
     if missing:
         raise SchemaError('searches/' + ', searches/'.join(missing) + ' not listed in site/content/runs.yaml: '
                           'add a run whose source points into the folder, or add the folder to an existing run\'s "folders" list')
@@ -1120,6 +1150,7 @@ def build():
         if not isinstance(t.get('applies_to'), list) or bad:
             raise SchemaError(f'site/content/tests.yaml: test "{k}" needs applies_to, a list of case kinds from {KINDS}')
     runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
+    check_run_numbers(runs)
     check_search_folders(runs)
     toolkit = load_toolkit(site)
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
@@ -1195,9 +1226,6 @@ def build():
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
     runs_new = newest_first(runs)
-    for r in runs:
-        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', str(r['id'])):
-            raise SchemaError(f'run id "{r["id"]}" must be lower-case letters, digits and hyphens: it is the address of its page')
     highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight']['rank'])
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
@@ -1220,7 +1248,7 @@ def build():
                       {'case': c, 'prev': cases[i - 1] if i else None,
                        'next': cases[i + 1] if i + 1 < len(cases) else None}))
     for i, r in enumerate(runs_new):
-        pages.append((f'searches/{r["id"]}/index.html', 'search.html',
+        pages.append((f'searches/{r["slug"]}/index.html', 'search.html',
                       {'run': r, 'newer': runs_new[i - 1] if i else None,
                        'older': runs_new[i + 1] if i + 1 < len(runs_new) else None}))
     for out, tpl, ctx in pages:

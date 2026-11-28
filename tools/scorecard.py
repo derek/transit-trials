@@ -31,10 +31,10 @@ sys.path.insert(0, HERE)
 import gates  # noqa: E402
 
 BASELINE = os.path.join(ROOT, 'tests', 'scorecard_baseline.json')
-TV = os.path.join(ROOT, 'searches', 'toolkit-validation-2026-11-26', 'data')
+TV = os.path.join(ROOT, 'searches', 'TTS-0013', 'data')
 TOI_RECOVERY = os.path.join(TV, 'toi_recovery.csv')
 NULL500 = os.path.join(TV, 'null500.csv')
-LONG_TOIS = os.path.join(ROOT, 'searches', 'long-periods-2026-11-27', 'data', 'long_tois.csv')
+LONG_TOIS = os.path.join(ROOT, 'searches', 'TTS-0053', 'data', 'long_tois.csv')
 PERIOD_TOL = 0.003
 KNOWN_GATES = ('G0b_known', 'G0b_tce')     # "already known" is not a quality judgement; ignored for known answers
 

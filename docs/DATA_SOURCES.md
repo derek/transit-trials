@@ -41,7 +41,7 @@ Each step is one small PR. Steps that change how a signal is judged are testing-
 | 3 | **Gaia DR3 astrophysical parameters** (FLAME radius and mass, GSP-Spec temperature from Gaia's own spectra), then **LAMOST** spectra (northern sky) as a second opinion | a wrong star size, which makes a big object look planet-sized | one batched query per run | Gaia part done (PR #64, `star_params_v1`); LAMOST part done (PR #71, `lamost_v1`), info only |
 | 4 | **Promote the validated Gaia tests** (eclipsing neighbour, RV scatter, orbit at the transit period) from info to kill tests | as step 1, but they can now rule a candidate out | none | done in this PR (`deep_tests_v4`, rule-out only: a warning rules out, missing data never holds back) |
 | 5 | **Proper-motion anomaly**: Hipparcos vs Gaia (Kervella et al. 2022, one 118k-star table) for bright stars; Gaia DR2 vs DR3 for the rest | a heavy companion on a years-long orbit | one batched, cached look-up per survivor | Hipparcos part in this PR (`calibration/pma_v1.yaml`, info only); Gaia DR2-vs-DR3 part dropped (see below) |
-| 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | checked and not added: no difference between planets and false positives (`searches/ps1-neighbours-2026-11-27`) |
+| 6 | **Pan-STARRS catalog** (and 2MASS for the far south) for neighbours Gaia misses (very faint or red, or within ~1 arcsec) | a faint blended eclipsing binary | one cached cone per survivor | checked and not added: no difference between planets and false positives (`searches/TTS-0043`) |
 | 7 | **Kepler and K2 light curves** | an independent look at the same star, years earlier: a second set of dips, or a secondary eclipse | biggest: new light-curve reader, only a few % of TESS stars overlap | done in this PR (`kepler_v2`), info only |
 
 Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel test already uses Gaia's positions, which are sharper than either survey's images. The old-photo check (DSS) already exists in a search folder and moves into the toolkit only if a case needs it.
@@ -50,7 +50,7 @@ Not planned: images (as opposed to catalogs) from Pan-STARRS or 2MASS. The pixel
 
 `tools/transit/gaia_checks.py`, called from the deep stage (`pipeline.deep_periodic`, `deep_single`) for survivors only. It records these tests (names from `verdicts/tests.csv`), each with outcome `info` and a flag of *flagged*, *not flagged* or *not measured*:
 
-- `gaia.ruwe`, `gaia.ipd_multi_peak`, `gaia.ipd_harmonic`: signs of a close double star. Cutoffs from the vetting study (`searches/vetting-tests-2026-11-26`). They lose 2-4% of real planets, which is too many to rule anything out.
+- `gaia.ruwe`, `gaia.ipd_multi_peak`, `gaia.ipd_harmonic`: signs of a close double star. Cutoffs from the vetting study (`searches/TTS-0011`). They lose 2-4% of real planets, which is too many to rule anything out.
 - `gaia.companion`: Gaia found an orbit, an acceleration or an eclipse. The report says loudly when the orbit's period matches the transit period. This is how TOI-7761.01 was ruled out by hand (PR #22), and the new step finds it automatically.
 - `gaia.eb_target`, `gaia.eb_neighbour`: the star itself, or a neighbour within 2 arcmin bright enough to make the dip, is in Gaia's eclipsing-binary list at the same period.
 - `gaia.rv_epoch_scatter`: Gaia's speed measurements spread more than a planet can cause.
@@ -85,10 +85,10 @@ warning, or no Gaia data for the star, leaves it as information and changes noth
 the pixel test, would have held almost every survivor back, because Gaia has speeds and orbits for only a minority
 of stars.
 
-- `gaia.eb_neighbour`, `gaia.rv_epoch_scatter`: the two tests validated in `searches/vetting-tests-2026-11-26`.
+- `gaia.eb_neighbour`, `gaia.rv_epoch_scatter`: the two tests validated in `searches/TTS-0011`.
 - `gaia.companion`: only when Gaia's orbit has the transit period **and** the companion is heavier than 13 Jupiter
   masses even at its lightest (`gaia_checks.companion_min_mass_mjup`, from the speed swing and our star mass), or
-  the orbit is double-lined (the companion's own light is seen). Scored in `searches/gaia-ruleout-2026-11-27`:
+  the orbit is double-lined (the companion's own light is seen). Scored in `searches/TTS-0039`:
   held-out half 0 of 670 planets lost, 28 of 719 false positives caught.
 
 Everything else from step 1 stays information only.
@@ -104,7 +104,7 @@ MAST query to see whether Kepler or K2 watched the star (official long-cadence l
 - `kepler.secondary`: a dip half an orbit later, S/N above 5 and at least 5% of the main dip.
 - `kepler.odd_even`: odd and even dips more than 3 sigma and more than 10% apart.
 
-On the 144 settled TOIs in the Kepler field (`searches/kepler-check-2026-11-27`), at least one check flags 9 of 100
+On the 144 settled TOIs in the Kepler field (`searches/TTS-0050`), at least one check flags 9 of 100
 real planets (most with known timing wobbles or a doubled TESS period) and 8 of 10 false positives. Version 1 of the
 rules flagged 74 of the 100 planets and was replaced. Both versions are reported.
 
@@ -114,7 +114,7 @@ On 300 settled TOIs (150 planets, 150 false positives), Pan-STARRS sources with 
 to make the dip turn up about as often around real planets (29) as around false positives (25). Within 6 arcsec the
 split is 15 vs 19, which is chance. Most of these sources are pieces of the bright target's own saturated image.
 A test built on them would flag about 1 in 10 real planets for nothing, so it is not added. The cached look-up
-`lccache.ps1_cone` stays for looking at a case by hand. Details: `searches/ps1-neighbours-2026-11-27/REPORT.md`.
+`lccache.ps1_cone` stays for looking at a case by hand. Details: `searches/TTS-0043/REPORT.md`.
 
 ## Step 5 in detail
 

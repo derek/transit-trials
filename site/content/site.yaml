@@ -68,10 +68,10 @@ triceratops:
 # The shared toolkit. Every number shown for it is read at build time from `numbers`, and cross-checked
 # against the raw files named here. Only the plain-language wording lives in this file.
 toolkit:
-  numbers: searches/toolkit-validation-2026-11-26/numbers.json
-  raw_recovery: searches/toolkit-validation-2026-11-26/data/toi_recovery.csv
-  raw_single: searches/toolkit-validation-2026-11-26/data/single_inject_summary.csv
-  report: searches/toolkit-validation-2026-11-26/REPORT.md
+  numbers: searches/TTS-0013/numbers.json
+  raw_recovery: searches/TTS-0013/data/toi_recovery.csv
+  raw_single: searches/TTS-0013/data/single_inject_summary.csv
+  report: searches/TTS-0013/REPORT.md
   doc: docs/TOOLKIT.md
   stages:          # keyed by the step number in numbers.json; a step with no entry here stops the build
     "1": {title: Get the data, text: "Light curves and star measurements come through one shared cache, so every search sees the same files. An archive outage is recorded as <em>unmeasured</em>, never as \"nothing there\"."}
