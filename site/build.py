@@ -601,7 +601,30 @@ def card_facts(c, n=3):
             if re.search(pat, f['label'], re.I) and not re.search(skip, f['label'], re.I) and f not in out:
                 out.append(f)
                 break
+    for f in out:
+        f['card_value'] = short_value(f['value'])
     return out[:n]
+
+
+def short_value(v):
+    """A card-sized version of a fact's value: the first clause, no error bars, 2-3 significant figures.
+    The case page keeps the full value; this only rounds it (Derek, 27 Nov 2026: "11.7 days is fine")."""
+    v = re.split(r', |;| \(| in | with | from ', str(v))[0].strip()
+    v = re.sub(r'(?<=\d)\s*±\s*[\d.,]+', '', v)
+    m = re.search(r'([\d,]+(?:\.\d+)?)\s*ppm', v)
+    if m:                                       # parts per million read better as a percentage here
+        return v[:m.start()] + short_num(_n(m.group(1)) / 1e4) + '%' + v[m.end():]
+    return re.sub(r'\d[\d,]*(?:\.\d+)?', lambda m: short_num(_n(m.group(0))), v)
+
+
+def _n(t):
+    return float(t.replace(',', ''))
+
+
+def short_num(x):
+    if x >= 1000:
+        return f'{x:,.0f}'
+    return f'{x:.3g}' if x >= 10 else f'{x:#.2g}'.rstrip('.')
 
 
 # ---- real pictures and a data-driven animation at the top of a case page (Derek, 27 Nov 2026) ----
