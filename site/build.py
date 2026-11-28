@@ -40,16 +40,22 @@ import charts as chartlib  # noqa: E402
 import interest as interestlib  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
-KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
+# The typed schema for case.yaml (site/case.schema.json): every field, its type and its allowed values.
+# The lists below are read from it, so the schema and the build can never disagree.
+CASE_SCHEMA_PATH = os.path.join(HERE, 'case.schema.json')
+with open(CASE_SCHEMA_PATH, encoding='utf-8') as _fh:
+    CASE_SCHEMA = json.load(_fh)
+_ENUM = {k: tuple(v['enum']) for k, v in CASE_SCHEMA['$defs'].items() if 'enum' in v}
+KINDS = _ENUM['kind']
 # Tier ladder, top to bottom (docs/PROCESS_GUIDE.md, "Tier ladder"). The keys are the case.yaml values;
 # the names shown on the site are in site/content/site.yaml: strong = Strong candidate, survives = Vetted,
 # weak = Weak candidate, lead = Unconfirmed signal, convicted = Ruled out.
-VERDICTS = ('strong', 'survives', 'weak', 'lead', 'convicted')
+VERDICTS = _ENUM['verdict']
 VETTED = ('strong', 'survives')         # passed every vetting test
-OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
-ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
-PUB_STATES = ('none', 'drafted', 'archived', 'submitted', 'published')
-FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
+OUTCOMES = _ENUM['outcome']
+ORIGINS = _ENUM['origin']            # who first reported the signal
+PUB_STATES = _ENUM['pub_state']
+FOLLOW_UP_WHO = _ENUM['who']
 
 
 class SchemaError(Exception):
@@ -142,11 +148,78 @@ def mdinline(text):
     return Markup(re.sub(r'^<p>|</p>$', '', h.strip()))
 
 
+def _plain(v):
+    """case.yaml as plain JSON types for the schema check: YAML dates become "YYYY-MM-DD" strings."""
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_plain(x) for x in v]
+    if isinstance(v, datetime.datetime):
+        return v.isoformat()            # a date with a time does not match the YYYY-MM-DD pattern
+    if isinstance(v, datetime.date):
+        return v.isoformat()
+    return v
+
+
+def _hint(err):
+    """The x-hint nearest the field that failed (site/case.schema.json), in plain words."""
+    node, hint = CASE_SCHEMA, None
+    for seg in err.absolute_schema_path:
+        if isinstance(node, dict) and '$ref' in node and (seg == '$ref' or seg not in node):
+            node = CASE_SCHEMA['$defs'][node['$ref'].split('/')[-1]]
+            if isinstance(node, dict) and node.get('x-hint') and not hint:
+                hint = node['x-hint']
+        if seg == '$ref':
+            continue
+        else:
+            try:
+                node = node[seg]
+            except (KeyError, IndexError, TypeError):
+                break
+        if isinstance(node, dict) and node.get('x-hint'):
+            hint = node['x-hint']
+    return hint
+
+
+def schema_problems(c):
+    """Every way the case breaks site/case.schema.json, as plain sentences naming the field ("tests[2].outcome")."""
+    import jsonschema
+    validator = jsonschema.Draft202012Validator(CASE_SCHEMA)
+    out = []
+    for e in sorted(validator.iter_errors(_plain(c)), key=lambda e: [str(p) for p in e.absolute_path]):
+        where = ''.join(f'[{p}]' if isinstance(p, int) else (f'.{p}' if i else p) for i, p in enumerate(e.absolute_path)) or 'the file'
+        if e.validator == 'additionalProperties':
+            extra = sorted(set(e.instance) - set(e.schema.get('properties', {})))
+            msg = (f'unknown field{"s" if len(extra) > 1 else ""} {", ".join(repr(x) for x in extra)} in {where} '
+                   f'(a typo? allowed: {", ".join(sorted(e.schema.get("properties", {})))})')
+        elif e.validator == 'required':
+            field = e.message.replace(' is a required property', '').strip("'")
+            msg = f'missing required field "{field}"' + ('' if where == 'the file' else f' in {where}')
+        elif e.validator in ('enum', 'const'):
+            allowed = e.schema.get('enum') or [e.schema.get('const')]
+            msg = f'{where}: {e.instance!r} is not allowed; use one of {", ".join(map(str, allowed))}'
+        elif e.validator == 'type':
+            msg = f'{where}: is {type(e.instance).__name__} {e.instance!r}, should be {e.schema["type"]}'
+        elif e.validator == 'pattern':
+            msg = f'{where}: {e.instance!r} is not in the right form'
+        elif e.validator in ('minItems', 'minLength'):
+            msg = f'{where}: must not be empty'
+        else:
+            msg = f'{where}: {e.message}'
+        h = _hint(e)
+        out.append(msg + (f' ({h})' if h and h not in msg else ''))
+    return out
+
+
 def validate_case(c, path, tests):
     """Fail closed: a missing or misspelt field stops the build."""
     def need(cond, msg):
         if not cond:
             raise SchemaError(f'{path}: {msg}')
+
+    need(isinstance(c, dict), 'not a mapping')
+    bad = schema_problems(c)
+    need(not bad, 'does not match site/case.schema.json:\n  - ' + '\n  - '.join(bad))
 
     need(isinstance(c, dict), 'not a mapping')
     need(c.get('schema') == 1, 'schema must be 1')
