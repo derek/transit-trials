@@ -100,8 +100,9 @@
     - {label: Passed the per-signal checks, n: 148}
     - {label: Stars above the noise-only cutoff, n: 5, note: "the known planet TOI-1338 b, two stars already on NASA's or the community's lists, and two more: one no stronger than its own star's upside-down data, one a weak lead that looks like eclipse leftovers"}
     - {label: Candidates, n: 0}
-  completeness: Modest. TOI-1338 b scores 30.3 against a cutoff of 19.38, and 3 of 9 Kepler circumbinary planets are found in Kepler data. Of 265 fake planets planted in the real light curves, 23 were recovered (9%); for dips of 0.2% or deeper with five or more crossings, 18 of 62 (29%). The main loss is a single strong event on a star hiding everything else there.
+  completeness: Modest. TOI-1338 b scores 30.3 against a cutoff of 19.38, and 3 of 9 Kepler circumbinary planets are found in Kepler data. Of 265 fake planets planted in the real light curves, 23 were recovered (9%); for dips of 0.2% or deeper with five or more crossings, 18 of 62 (29%). The main loss is a single strong event on a star hiding everything else there. Two fixes for that were tested on 28 Nov and did not help (11 of 265 against 23), so the search is unchanged.
   source: searches/TTS-0028/numbers.md
+  folders: [searches/TTS-0028/capped-experiment-2026-11-28/]   # 2026-11-28: two attempted upgrades (mask-and-repeat, capped score) tested on the same 282 binaries; neither helped (11 of 265 fake planets against 23), so the search is unchanged
 - id: single-transit
   number: TTS-0007
   name: Single-transit run
