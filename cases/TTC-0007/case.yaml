@@ -14,8 +14,8 @@ summary: |
 
   It is a **planet candidate**, not a planet. Confirming it needs a measurement of its mass or sharp
   imaging from a large telescope, which this project cannot do.
-status_line: Vetted candidate. Not confirmed, not submitted anywhere.
-publication: {state: drafted, note: "A paper draft exists but is kept outside the public repository. It has not been sent to a journal, preprint server or catalogue."}
+status_line: Vetted candidate. Not confirmed. Data archived on Zenodo (28 Nov 2026); not submitted to ExoFOP or a journal.
+publication: {state: published, where: "Zenodo, as an open data record (DOI 10.5281/zenodo.24621292)", date: 2026-11-28, go_ahead: 2026-11-28, url: "https://doi.org/10.5281/zenodo.24621292", note: "Derek published the light curve, transit fit, test results and false-positive scores himself, as a dated record. It is a data archive, not a peer-reviewed paper, and it does not claim the first detection: NASA's full-frame search flagged the signal in 2024. Nothing has been sent to ExoFOP or a journal."}
 facts:
   - {label: Star, value: "M5 red dwarf, 0.166 Sun radii, 0.137 Sun masses", source: paper/data/stellar.json}
   - {label: Distance, value: "57.4 parsecs (about 190 light-years)", source: Gaia DR3 parallax}
@@ -79,6 +79,7 @@ figures:
   - {src: falsify/figures/falsify_summary.png, caption: "Summary of the independent falsification pass.", alt: "Summary panels of the falsification tests."}
   - {src: figures/38699429_archival.png, caption: "Archival sky photographs: the star's present position was empty in 1983.", alt: "Old survey plates with the star's past and present positions marked."}
 links:
+  - {label: "Data record on Zenodo (DOI 10.5281/zenodo.24621292)", href: "https://doi.org/10.5281/zenodo.24621292"}
   - {label: "Profile of the star", href: star/README.md}
   - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
   - {label: Full report, href: REPORT.md}

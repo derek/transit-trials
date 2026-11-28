@@ -300,7 +300,9 @@ def test_origin_and_publication_are_shown(built):
     own = read('cases', 'ttc-0016', 'index.html')
     assert 'Origin: Our find' in own and 'Publication: Not submitted' in own
     ember = read('cases', 'ttc-0007', 'index.html')
-    assert 'Paper drafted' not in ember and 'Publication: Not submitted' in ember  # drafts are not shown (Derek, 27 Nov)
+    assert 'Paper drafted' not in ember  # drafts are not shown (Derek, 27 Nov)
+    # Derek published Ember's data record on Zenodo himself (28 Nov 2026): shown with its link and a plain note
+    assert 'Publication: Published' in ember and 'doi.org/10.5281/zenodo.24621292' in ember and 'not a peer-reviewed paper' in ember
     gaia = read('cases', 'ttc-0023', 'index.html')
     assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
     cards = read('cases', 'index.html')
