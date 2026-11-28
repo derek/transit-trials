@@ -116,3 +116,27 @@ def test_vizier_parser_counts_rows_and_reads_title(monkeypatch):
 
 def test_ads_url_escapes_ampersand():
     assert lit.ads_url('2021A&A...652A.120I') == 'https://ui.adsabs.harvard.edu/abs/2021A%26A...652A.120I/abstract'
+
+
+def test_too_common_name_is_dropped_not_counted(monkeypatch):
+    class R:
+        status_code = 200
+        def json(self):
+            return {'response': {'numFound': 14662, 'docs': [dict(bibcode='1955Natur.175S1108.', title=['SAO'])]}}
+    monkeypatch.setenv('ADS_API_TOKEN', 'x')
+    monkeypatch.setattr(lit.requests, 'request', lambda *a, **k: R())
+    try:
+        lit.ads_search('SAO 249206')
+    except lit.TooBroad:
+        pass
+    else:
+        raise AssertionError('a name matching thousands of papers must not count as hits')
+    def ads(term):
+        if term == 'SAO 249206':
+            raise lit.TooBroad('too broad')
+        return []
+    s = dict(CAROUSEL, simbad_names=lambda t: ['SAO 249206'], ads_search=ads, simbad_refs=lambda t: [],
+             vizier_cone=lambda *a, **k: {})
+    res = lit.lookup(1, sources=s)
+    assert res['items'] == [] and res['status'] == 'nothing found'
+    assert any('SAO' in x['query'] and x['status'] == 'unmeasured' for x in res['searched'])

@@ -52,7 +52,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: 'Triaud et al. 2017, A&A 608, A129 (EBLM Project IV: spectroscopic orbits)'
     url: https://ui.adsabs.harvard.edu/abs/2017A%26A...608A.129T/abstract
@@ -68,5 +68,10 @@ literature:
     id: 2023A&A...674A...1G
     says: Gaia DR3 gives this star a single-lined spectroscopic orbit of 18.33 days and an acceleration solution
       for its motion across the sky.
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Its training table labels 9 NASA detections of this star at 18.32 days as eclipsing binaries; 11 further
+      detections are all labelled false positives (not planets).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

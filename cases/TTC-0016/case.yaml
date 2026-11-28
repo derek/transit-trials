@@ -51,7 +51,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-26, verdict: convicted, why: "Found, then ruled out: the pixels showed the dip comes from a faint pair of stars in the background."}
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: NASA SPOC Data Validation report, 2-minute data, Sectors 1-39 (TCE 278139343-01)
     url: https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018206190142-s0001-s0039-0000000278139343-00493_dvr.pdf
@@ -67,5 +67,9 @@ literature:
     url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
     id: 2021A&A...649A...6G
     says: Lists the target red dwarf within 100 pc, at 84.4 pc.
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Lists one NASA detection of this star at 6.2 days and labels it a false positive (not a planet).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: convicted, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
