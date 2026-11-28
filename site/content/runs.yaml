@@ -866,3 +866,16 @@
     - {label: Forecast looks checked against DR3, n: 10707, note: "9,321 matched a real DR3 point"}
   completeness: "Not a search. Fake-transit trials with the forecast times unmeasured (stopped at the hourly hard stop), queued. Source: searches/TTS-0062/numbers.json"
   source: searches/TTS-0062/README.md
+- id: gaia-dr4-inject-gost-trials
+  number: TTS-0063
+  name: How often would Gaia DR4 catch a planet's dip? Fake-transit test with forecast look times
+  date: 2026-11-28
+  kind: planets
+  sample: "Fake dips planted in noisy copies of 200 quiet Gaia DR3 test stars (from TTS-0062), half the trials on stars brighter than Gaia magnitude 17"
+  result: "Preparation, not a search. With ESA's forecast of Gaia DR4's look times, a 1% deep dip on a star brighter than magnitude 17 is found with its true period in 24 of 50 trials (95% range 35-61%), against 15 of 50 (19-44%) with DR3's look times; on fainter stars dips of 1% or less are almost never found. The old stand-in for DR4's look times gives the same answers within the ranges"
+  funnel:
+    - {label: Stars listed, n: 200, note: "fake-transit test stars; no real star searched for dips"}
+    - {label: Fake-transit trials, n: 1200, note: "100 per depth (0, 0.3, 1, 3%) for each of 3 look-time versions"}
+    - {label: Upside-down trials above cutoff, n: 0, note: "300 no-dip trials, strongest SNR 5.5-6.0; none above 7"}
+  completeness: "Not a search. 3% deep dips found with true period: 35/100 (DR4 forecast), 18/100 (DR3). Source: searches/TTS-0063/numbers.json"
+  source: searches/TTS-0063/README.md
