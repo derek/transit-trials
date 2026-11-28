@@ -516,3 +516,6 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .infotip > summary:hover, .infotip[open] > summary { color: var(--accent); }
 .infotip .tip { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .85rem; color: var(--muted); box-shadow: var(--shadow); }
 .codename::before { content: "“"; } .codename::after { content: "”"; }
+.hl-piccap > span { display: block; }
+.hl-piccap > span + span { margin-top: 6px; }
+.hl-piccap > span { white-space: nowrap; }
