@@ -24,6 +24,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Gaia warnings as rule-out tests; Pan-STARRS neighbours | settled TOIs (answer key) | [`searches/TTS-0039/REPORT.md`](../searches/TTS-0039/REPORT.md), [`searches/TTS-0043/REPORT.md`](../searches/TTS-0043/REPORT.md), [DATA_SOURCES.md](DATA_SOURCES.md) |
 | Gaia DR3 transit candidates | Gaia's 214 `vari_planetary_transit` stars | [`searches/TTS-0041/README.md`](../searches/TTS-0041/README.md) |
 | Gaia DR3 low-mass companions | 783 stars with a Gaia wobble companion under 80 Jupiter masses | [`searches/TTS-0042/README.md`](../searches/TTS-0042/README.md) |
+| Gaia DR4 black hole companions (pre-registered 28 Nov) | DR3 rehearsal: 1,902 heavy-wobble orbits, 7 known answers | [`docs/gaia_dr4_black_holes/README.md`](gaia_dr4_black_holes/README.md) |
 | Heartbeat stars | 210 hot stars near the south ecliptic pole | [`searches/TTS-0046/README.md`](../searches/TTS-0046/README.md) |
 | Settle leads | TIC 167304040 (third star), TOI-7900, 7879, 7737, 7673, 7930.02 | [`searches/TTS-0029/PROCESS_NOTES.md`](../searches/TTS-0029/PROCESS_NOTES.md) |
 
@@ -288,6 +289,13 @@ From the stellar re-test:
 - Plant fake heartbeats with the Kumar et al. (1995) tidal shape before trusting any gate. The planet gates fail every one: the dip beside the flash trips G1_sec and the wave around it trips G1_oot. Leaving those two out lets pulsating A/F stars into the null and the cutoff rises above every fake (SDE 470 / 1280). A flash-versus-dip "lopsidedness" ratio does not separate them either (6 of 13 fakes below 1).
 - Until a heartbeat-shape matched filter and pulsation pre-whitening exist, record such signals as *not measured*, never pass or fail.
 - When MAST's TIC cone search is down, get TIC ids by matching a Gaia selection (Heidelberg TAP, 1-degree Dec strips) to the TESS-SPOC per-sector target lists (`hlsps/tess-spoc/target_lists/sNNNN.csv`, 3").
+
+**Black hole companions from Gaia wobbles** (Gaia DR4 Search 4, frozen 28 Nov before DR4; [docs/gaia_dr4_black_holes](gaia_dr4_black_holes/README.md)):
+- Learn from the known ones first: Gaia BH1, BH2 and BH3 set the recovery test. They must pass, and published impostors must be ruled out, before any new candidate is believed.
+- **No RUWE cut.** An orbit this big raises RUWE (BH1-3: 3.4-9.2), so the usual RUWE < 1.4 cut deletes every real black hole host.
+- Use the mass function's lower 2σ bound (> 3 Suns). It needs no star mass, and a glowing partner would only make it heavier. Where a star mass is needed, use its lowest value (Gaia's FLAME masses can be badly off for giants: BH2 2.6 vs 1.07 Suns).
+- Bad orbit fits are the main trap: very stretched orbits and implied masses of 100+ Suns. Check that Gaia's own speeds swing as much as the wobble predicts, and refit the positions ourselves from scratch, with time-shuffled copies as the upside-down run.
+- Test a hidden *pair* of ordinary stars, not just one, as the alternative to a dark partner.
 
 ## Step 9. Reporting
 
