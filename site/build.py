@@ -831,6 +831,11 @@ def check_orbit_sim(data, folder):
     for f in ('source', 'made_by'):
         if not os.path.exists(os.path.join(ROOT, data[f])):
             bad(f'"{f}" points at {data[f]}, which is not in the repository')
+    if 'sizes' in data and not (isinstance(data['sizes'], list) and len(data['sizes']) == 3
+                                and all(isinstance(v, (int, float)) and 0 < v <= 20 for v in data['sizes'])):
+        bad('"sizes" must be three drawn disc sizes between 0 and 20')
+    if 'caveat' in data and not (isinstance(data['caveat'], str) and data['caveat'].strip()):
+        bad('"caveat" must be a line of text')
     data['pair_period'] = rows[len(rows) // 2][7]
     return data
 
