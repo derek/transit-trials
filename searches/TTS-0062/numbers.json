@@ -1,0 +1,27 @@
+{
+ "source": "searches/TTS-0062/data/inject_v2.csv, data/check_dr3.csv",
+ "n_templates": 200,
+ "gost_vs_dr3": {
+  "dr3_points": 9601,
+  "gost_forecast_looks_in_dr3_span": 10707,
+  "matched": 9321,
+  "frac_forecast_looks_kept": 0.871,
+  "wilson_kept": [
+   0.864,
+   0.877
+  ],
+  "frac_dr3_points_forecast": 0.971,
+  "median_keep_frac_per_star": 0.896,
+  "keep_frac_5_95": [
+   0.612,
+   0.974
+  ],
+  "median_points": {
+   "dr3": 46.0,
+   "gost_after_dr3": 46.0,
+   "dr4_gost_expected": 84.15232974910394,
+   "dr4_shift": 92.0
+  }
+ },
+ "inject_v2": "unmeasured: fake-transit run did not finish inside the hourly time box"
+}
