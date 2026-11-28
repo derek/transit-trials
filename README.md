@@ -21,10 +21,10 @@ When a planet passes in front of its star, the star dims slightly. NASA's TESS s
 
 ```mermaid
 flowchart LR
-    A["🛰️ Public data"] --> B["🔎 Search for<br/>regular dips"]
-    B --> C["🧪 Tests that try<br/>to rule it out"]
-    C --> D["🏷️ Rated and<br/>published on the site"]
-    C -. fails a test .-> X["❌ Ruled out,<br/>kept on record"]
+    A["🛰️ Public data"] --> B["🔎 Search for<br/> dips in brightness"]
+    B --> C["🧪 Tests that try<br/>to disprove"]
+    C -. passes .-> D["🏷️ Rated and<br/>published on the site"]
+    C -. fails .-> X["❌ Ruled out,<br/>kept on record"]
 ```
 
 Each find gets a rating, from **Strong candidate** down through **Vetted**, **Weak candidate** and **Unconfirmed signal** to **Ruled out**. The cases, the tests and what each rating means are all on the website:
