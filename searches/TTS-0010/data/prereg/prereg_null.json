@@ -1,0 +1,58 @@
+{
+ "tic": 4206066,
+ "record": "doi:10.5281/zenodo.23175179",
+ "data_after_btjd": 4319.5,
+ "sectors": {
+  "110": {
+   "radius_px": 2.5,
+   "hour_scatter_ppm": 181.68492135413624,
+   "n": 4638,
+   "t_min": 4345.502580554428,
+   "t_max": 4358.325060497498
+  }
+ },
+ "clip": "6 robust sigma both ways, all points",
+ "calibration": "calibration/prereg_null_v1.yaml",
+ "results": {
+  "TIC 4206066 3.18 d": {
+   "test": "null.prereg",
+   "outcome": "pass",
+   "value": 6.193360013241174,
+   "cut": "S/N > max(null) and >= 3.0",
+   "reason": "predicted-time dip S/N 6.2 vs strongest of 76 fake dips at the same period 2.9; 3 dips after the prediction",
+   "extra": {
+    "n_transits": 3,
+    "n_in": 88,
+    "n_null": 76,
+    "null_max": 2.9227300301195656,
+    "null_max_real": 2.9227300301195656,
+    "null_max_flipped": 2.8693385686610067,
+    "null_p99": 2.882686434025646,
+    "data_after": 4319.5,
+    "record": "doi:10.5281/zenodo.23175179",
+    "calibration": "prereg_null_v1.yaml"
+   },
+   "whole_range_null": "see nullbase.json (fail: 18.8 / 19.9 vs 21.5)"
+  },
+  "TIC 4206066 11.13 d": {
+   "test": "null.prereg",
+   "outcome": "pass",
+   "value": 13.06626290513017,
+   "cut": "S/N > max(null) and >= 3.0",
+   "reason": "predicted-time dip S/N 13.1 vs strongest of 300 fake dips at the same period 3.5; 2 dips after the prediction",
+   "extra": {
+    "n_transits": 2,
+    "n_in": 47,
+    "n_null": 300,
+    "null_max": 3.513963674837548,
+    "null_max_real": 3.513963674837548,
+    "null_max_flipped": 2.7635432016685963,
+    "null_p99": 2.7657565518748353,
+    "data_after": 4319.5,
+    "record": "doi:10.5281/zenodo.23175179",
+    "calibration": "prereg_null_v1.yaml"
+   },
+   "whole_range_null": "see nullbase.json (fail: 18.8 / 19.9 vs 21.5)"
+  }
+ }
+}

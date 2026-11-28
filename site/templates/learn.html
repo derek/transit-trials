@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Learn · Transit Trials{% endblock %}
+{% block desc %}How a dip in a star's light becomes a candidate, and everything done to try to explain it away.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Learn</h1>
+  <p class="lede">How a dip in a star's light becomes a candidate, and everything we do to try to explain it away. Start with the four steps, then pick any topic.</p>
+</section>
+<section class="wrap section">
+  <ol class="l-steps">
+    <li><span class="stepn">1</span><h2>Search</h2><p>Comb public TESS light curves for small dips that repeat on a schedule. The bar a dip must clear comes from running the same search on upside-down data.</p><p><a href="{{ root }}learn/transits/">How transits work {{ icon('arrow') }}</a></p></li>
+    <li><span class="stepn">2</span><h2>Vetting tests</h2><p>Try every other explanation: two stars eclipsing, a faint neighbour in the same pixel, starspots, glitches. Each test is built so one of them would fail it.</p><p><a href="{{ root }}learn/vetting-tests/">The vetting tests {{ icon('arrow') }}</a></p></li>
+    <li><span class="stepn">3</span><h2>Tiers</h2><p>Place what is left on a five-step ladder, from Strong candidate down to Ruled out. None of the steps means "confirmed planet".</p><p><a href="{{ root }}learn/tiers/">The five tiers {{ icon('arrow') }}</a></p></li>
+    <li><span class="stepn">4</span><h2>Sharing</h2><p>Offer only Strong candidates to follow-up astronomers, and only after Derek says yes.{% if not shared %} Nothing has been sent anywhere yet.{% endif %}</p><p><a href="{{ root }}learn/sharing/">How sharing works {{ icon('arrow') }}</a></p></li>
+  </ol>
+  {% for g in learn %}
+  <div class="l-group"><h2>{{ g.title }}</h2>
+    <ul class="l-cards">{% for t in g.topics %}<li><a href="{{ t.get('href') or root ~ 'learn/' ~ t.slug ~ '/' }}"><b>{{ t.title }}{% if t.get('href') %} {{ icon('ext') }}{% endif %}</b><span>{{ t.blurb }}</span><em>{{ t.read }}</em></a></li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

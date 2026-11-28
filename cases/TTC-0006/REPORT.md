@@ -30,7 +30,7 @@ One computer model follows all three stars under gravity (no shortcuts such as "
 
 Uncertainties are from a sampling run of 14,680 steps with 40 walkers (about 39 independent stretches after discarding the first half; the two halves agree to 1%), plus the shift seen when the assumed limb darkening is changed. The first, short run (1,470 steps) gave the same values within their errors; the larger star of the pair moved from 0.76 to 0.75 Suns.
 
-**Earlier listings of the dips (checked 26 Nov 2026).** The 10.29-day dips were already listed three times: as an eclipsing binary by Chakraborty et al. (2020), and as a planet candidate of about 24 Earth radii on ExoFOP's community list (2019) and in the DTARPS-S survey (Melton et al. 2024, candidate 334). So the 10.29-day period is not new; only the 2022 eclipsing-binary catalogue had it doubled. None of the three mentions the second eclipse, the deepening or a third star. Our model shows the dips are eclipses by a small star, not a planet. Sources: `orbit-model/data/headline.json` (`prior_listings`).
+**Earlier listings of the dips (checked 26 Nov 2026).** The 10.29-day dips were already listed three times: as an eclipsing binary by Chakraborty et al. (2020), and as a planet candidate on ExoFOP's community list (2019, about 18 Earth radii) and in the DTARPS-S survey (about 24 Earth radii) (Melton et al. 2024, candidate 334). So the 10.29-day period is not new; only the 2022 eclipsing-binary catalogue had it doubled. None of the three mentions the second eclipse, the deepening or a third star. Our model shows the dips are eclipses by a small star, not a planet. Sources: `orbit-model/data/headline.json` (`prior_listings`).
 
 The masses rest on one assumption: the two cool stars follow the usual size-for-mass relation of ordinary dwarf stars (allowed to be off by 8%). The data then pin the sizes to about 3%, so the assumption is doing little work. No spectra of the pair exist; a few would remove the assumption.
 
@@ -52,8 +52,8 @@ Older photometry would test whether the eclipses really were absent before about
 
 ## Predictions (ways to prove it wrong later)
 - Deep eclipse about 5.7% and shallow about 1.7% by 2030; the deep one peaks near 9% around 2045.
-- Gaia DR4 (2 Dec 2026) should show a 5.8-year orbit about 4.3 AU across, tilted 108 degrees to the sky.
-- The bright star's velocity should swing by ±11.5 km/s over 5.8 years.
+- Gaia DR4 (2 Dec 2026) should show a 5.8-year orbit of the star's light centre, a loop 6.2 to 7.1 milliarcseconds in size, tilted 108 degrees to the sky or its mirror image, 72 (corrected 28 Nov 2026: this line first said "about 4.3 AU across", which is the distance between the stars, not the size of the loop Gaia sees; numbers in `orbit-model/data/predictions.json`).
+- The bright star's velocity should swing by ±11.5 km/s over 5.8 years (95% range 11.1 to 11.8).
 - Over about 1,050 years the pair's orbit should breathe between eccentricity 0.46 and 0.60 (a Kozai-Lidov cycle). Nobody will check this one.
 
 ## Files

@@ -27,7 +27,9 @@ before any step below: these rules change.
 
 1. **Check the case is ready.** Its page is up to date: tier, false-alarm score with its date, verdict history and the
    "worth following up" step. Re-run the "already known?" check (TOI, CTOI, TCE, full-frame report at MAST) and quote
-   the `fetched_utc` date. If someone reported it meanwhile, stop and record that instead.
+   the `fetched_utc` date. Re-run the literature look-up too (ADS full text under every name of the star, SIMBAD,
+   VizieR by position, VSX; [PROCESS_GUIDE.md](PROCESS_GUIDE.md) lesson 35) and quote its date; if it did not complete,
+   the case is not ready. If someone reported it meanwhile, stop and record that instead.
 2. **Prepare the package.** The starter package on the case page (`TTC-NNNN-<CodeName>-TIC<id>.zip`) is what we
    share: case notes, data, scores, verdict history and links to the code. Check it opens and holds no private material.
 3. **Write a short note for Derek** in the case's thread. Open with the ask, then: the case number and code name, the
@@ -44,6 +46,9 @@ before any step below: these rules change.
 5. **Record it.** Set `publication` in `case.yaml` (`state: submitted`, `where`, `date`, and `go_ahead`: the date
    Derek approved it); the site build refuses a submitted case without `go_ahead`. Add a `history` note if the
    answer changes the case. Open that PR as a draft or with the `hold` label so Derek sees it before it merges.
+   An open data record with a DOI (for example Zenodo) is `state: archived`, with `where`, `date`, `go_ahead` and
+   `url`: it is shown as "Data archived", never as published or as a preprint, because it is not a paper and not
+   reviewed. Ember's Zenodo record (28 Nov 2026, posted by Derek) is the first.
 
 ## What we always say
 

@@ -61,25 +61,22 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .bar { display: flex; align-items: center; gap: 12px; min-height: 56px; }
 .brand { display: flex; align-items: center; gap: 8px; font: 600 1.1rem var(--serif); color: var(--text); text-decoration: none; margin-right: auto; white-space: nowrap; }
 .top nav { display: flex; align-items: center; gap: 18px; }
-.navgroup { display: flex; align-items: center; gap: 6px; }
-.navgroup + .navgroup { border-left: 1px solid var(--line); padding-left: 18px; }
-.navlabel { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint, var(--muted)); white-space: nowrap; }
 .top nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .top nav a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: .95rem; white-space: nowrap; }
 .top nav a:hover { color: var(--text); background: var(--card); }
 .top nav a[aria-current] { color: var(--text); background: var(--card2); }
 .themebtn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 1.1rem; flex: none; }
 .themebtn:hover { color: var(--text); }
-@media (max-width: 860px) {
+@media (max-width: 520px) {
+  /* Three links fit beside the name on most phones; on the narrowest they drop to a second row. */
+  .bar { gap: 4px; }
+  .brand span { font-size: 1rem; }
+  .top nav a { padding: 6px 7px; font-size: .92rem; }
+}
+@media (max-width: 370px) {
   .bar { flex-wrap: wrap; padding-top: 6px; }
-  /* Two groups side by side, each with its label above its links; they stack when there is no room. */
-  .top nav { order: 3; width: 100%; padding: 2px 0 8px; flex-wrap: wrap; align-items: flex-start; gap: 6px 22px; }
-  .navgroup { flex-direction: column; align-items: flex-start; gap: 0; }
-  .navgroup + .navgroup { border-left: 0; padding-left: 0; }
-  .navlabel { font-size: .64rem; }
-  .top nav ul { flex-wrap: wrap; margin-left: -8px; }
-  .top nav a { padding: 6px 8px; }
-  .top { position: static; }
+  .top nav { order: 3; width: 100%; padding: 0 0 6px; }
+  .top nav ul { margin-left: -7px; }
 }
 
 /* hero */
@@ -519,3 +516,80 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .hl-piccap > span { display: block; }
 .hl-piccap > span + span { margin-top: 6px; }
 .hl-piccap > span { white-space: nowrap; }
+
+/* Learn: hub page, topic pages */
+.l-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); }
+.l-steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; }
+.l-steps h2 { margin: .5rem 0 .3rem; font-size: 1.1rem; }
+.l-steps p { margin: 0 0 .6rem; font-size: .95rem; }
+.l-steps p:last-child { margin: auto 0 0; }
+.l-group { margin-top: 36px; }
+.l-group > h2 { font-size: 1.3rem; margin-bottom: 12px; }
+.l-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+.l-cards a { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--text); }
+.l-cards a:hover, .l-cards a:focus-visible { border-color: var(--accent); }
+.l-cards b { color: var(--accent); font-size: 1.03rem; margin-bottom: 4px; }
+.l-cards span { font-size: .93rem; color: var(--muted); }
+.l-cards em { font-style: normal; font-size: .8rem; color: var(--muted); margin-top: auto; padding-top: 10px; }
+@media (max-width: 900px) { .l-steps, .l-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .l-steps, .l-cards { grid-template-columns: 1fr; } }
+.crumbs { padding-top: 22px; font-size: .9rem; color: var(--muted); }
+.crumbs a { color: var(--accent); }
+.crumbs + .pagehead { padding-top: 8px; }
+.learnnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; border-top: 1px solid var(--line); }
+.learnnav a { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; }
+.learnnav a:hover { border-color: var(--accent); }
+.learnnav b { color: var(--accent); font-weight: 600; }
+.learnnav .next { text-align: right; }
+@media (max-width: 600px) { .learnnav { grid-template-columns: 1fr; } .learnnav .next { text-align: left; } .learnnav > span { display: none; } }
+.testcards { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .testcards { grid-template-columns: 1fr; } }
+.testcards .card { padding: 16px 18px; scroll-margin-top: 80px; }
+.testcards h3 { font-size: 1.08rem; margin: 0 0 4px; }
+.testcards .tq { margin: 0 0 10px; color: var(--muted); }
+.tc-dl { margin: 0 0 6px; display: grid; gap: 6px; }
+.tc-dl dt { font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.tc-dl dd { margin: 0; }
+.testcards details p { font-size: .93rem; }
+.testcards .note { display: inline-block; font-size: .72rem; font-weight: 500; }
+details.card.ds > summary { list-style: none; cursor: pointer; padding: 0; color: var(--text); }
+details.card.ds > summary::-webkit-details-marker { display: none; }
+details.card.ds > summary h3::after { content: " +"; color: var(--accent); font-weight: 400; }
+details.card.ds[open] > summary h3::after { content: " −"; }
+details.card.ds[open] > summary { margin-bottom: 10px; }
+details.fold { margin-top: 8px; }
+
+/* Full-list cards use the Highlights card (28 Nov 2026): the old whole-card link would cover the pictures and the ⓘ */
+.hl2.casecard { display: grid; }
+.hl2.casecard[hidden] { display: none; }
+.hl2.casecard h3 a::after { content: none; }
+.hl2 .tally { margin: 12px 0 0; font-size: .9rem; }
+
+/* Case cards, 28 Nov 2026 (Derek): code name and type across the top, pictures without captions */
+.hl2 .hl-head { grid-column: 1 / -1; }
+.hl2 .hl-head h3 { margin: 6px 0 0; }
+.hl2 .hl-pics { grid-template-columns: 1fr; gap: 8px; }
+.hl2 .hl-pics .picbox:first-child { grid-column: auto; }
+@media (max-width: 600px) { .hl2 .hl-pics { grid-template-columns: 1fr 1fr; } }
+
+/* Cases page: how "Most interesting" is worked out */
+.order-rules li { margin-bottom: .5em; }
+.order-table td { vertical-align: top; }
+
+/* Predictions: "What we expect to see" table inside a case's follow-up box */
+.expect { margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.expect h3 { font-size: .98rem; margin: 0 0 .2rem; }
+.expect > p.small { margin: 0 0 .5rem; }
+.ptable { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; }
+.ptable th { text-align: left; vertical-align: top; width: 8.5rem; font: 600 .78rem var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--card2); }
+.ptable td { vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.ptable tr:last-child th, .ptable tr:last-child td { border-bottom: 0; }
+.ptable .p-when { font-weight: 600; color: var(--text); }
+.ptable .p-claim { color: var(--text); }
+.ptable .p-basis { display: block; margin-top: 4px; font-size: .85rem; }
+.badge.ps-pending { background: var(--info-bg); color: var(--info); }
+.badge.ps-due, .badge.ps-unmeasured { background: var(--warn-bg); color: var(--warn); }
+.badge.ps-confirmed { background: var(--good-bg); color: var(--good); }
+.badge.ps-missed { background: var(--bad-bg); color: var(--bad); }
+.badge.ps-withdrawn { background: transparent; color: var(--muted); border-color: var(--line); }
+@media (max-width: 520px) { .ptable th { width: 6rem; padding: 8px; } .ptable td { padding: 8px; } }

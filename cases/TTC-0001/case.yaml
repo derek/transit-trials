@@ -21,7 +21,7 @@ facts:
   - {label: Distance, value: "495 parsecs (about 1,600 light-years)", source: Gaia DR3}
   - {label: The two stars, value: "about 5,950 K and 5,630 K", source: REPORT.md}
 tests:
-  - {test: known, outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list. It appears only in an unvetted machine-learning list of about 870,000 candidates, without a period."}
+  - {test: known, outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list. It appears only in an unvetted machine-learning list of about 900,000 candidates (Kostov et al. 2025), without a period."}
   - {test: odd_even, outcome: pass, result: "Odd and even eclipses are equal."}
   - {test: secondary, outcome: info, result: "A real second eclipse is present, as expected for two stars."}
   - {test: holdout, outcome: pass, result: "Timing from 2020-21 predicts the eclipses of 2019, 2023, 2025 and 2026. All found."}
@@ -50,3 +50,14 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 follow_up:   # worth following up: the specific next step
   - {who: project, what: "A submission to the variable-star index (VSX) is drafted and waits for Derek's decision."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  items:
+  - label: Kostov et al. 2025, ApJS 279, 50 (TESS Ten Thousand Catalog; unvetted list, Table 2)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..279...50K/abstract
+    id: 2025ApJS..279...50K
+    says: Lists TIC 53820968 among about 900,000 unvetted, unvalidated TESS targets where a neural network saw eclipse-like
+      features; it gives no period or classification.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

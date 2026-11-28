@@ -1,0 +1,81 @@
+{
+ "prereg_sha256": "a733e32acd1be003b222b73994c8445ee9714f70c34f332f330e513ca33a13d2",
+ "seed": 12048223201115496451,
+ "toi_list_fetched_utc": "2026-11-28T04:12:21.645825+00:00",
+ "sample_sha256": "af06f8b177c9480d607d26ecf325c6d3069c3ccc03baf2c9f141bf277c8ef937",
+ "answer_key_sha256": "8deb214aff1e8dc1218320f35ad08cebae06ca55aec88b3daa2ab7936ca62dc5",
+ "eligible_planets": 241,
+ "eligible_false_positives": 333,
+ "funnel_planets_fps": [
+  [
+   "settled TOIs in the answer key",
+   1431,
+   1322
+  ],
+  [
+   "held-out half",
+   670,
+   672
+  ],
+  [
+   "CP, KP or FP",
+   670,
+   672
+  ],
+  [
+   "same disposition in live list",
+   670,
+   672
+  ],
+  [
+   "one TOI on the star",
+   545,
+   665
+  ],
+  [
+   "0.5 <= P <= 100 d, t0 and duration given",
+   521,
+   645
+  ],
+  [
+   "measured by the vetting-test study",
+   488,
+   485
+  ],
+  [
+   "not in tests/vetting_known_answers.json",
+   488,
+   485
+  ],
+  [
+   "not in searches/TTS-0013/data/*.csv",
+   483,
+   485
+  ],
+  [
+   "not in searches/TTS-0053/data/*.csv",
+   481,
+   485
+  ],
+  [
+   "not in searches/TTS-0043/data/feasibility.jsonl",
+   425,
+   431
+  ],
+  [
+   "not in audit answer_key_small",
+   382,
+   357
+  ],
+  [
+   "not in cases/*/case.yaml",
+   382,
+   357
+  ],
+  [
+   "not in verdicts table, other runs",
+   241,
+   333
+  ]
+ ]
+}

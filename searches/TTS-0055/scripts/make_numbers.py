@@ -31,7 +31,8 @@ out = dict(gate_file='periodic_gates_v6', answer_key_rows=dict(n), development_h
            pooled_null=dict(false_alarms=nulls, vetted_upside_down_signals=n_null, searches=sc.POOLED_NULL),
            summary=json.load(open(os.path.join(HERE, '..', 'data', 'answer_key_small_summary.json'))))
 json.dump(out, open(os.path.join(HERE, '..', 'numbers.json'), 'w'), indent=1, default=str)
-provenance.write(os.path.join(HERE, '..'), inputs=[sc.SMALL_KEY],
-                 calibration=[os.path.join(ROOT, 'calibration', 'periodic_gates_v6.yaml')],
+os.chdir(ROOT)                                            # so provenance.json holds paths inside the repository
+provenance.write(os.path.relpath(os.path.join(HERE, '..'), ROOT), inputs=[os.path.relpath(sc.SMALL_KEY, ROOT)],
+                 calibration=['calibration/periodic_gates_v6.yaml'],
                  model=os.environ.get('TT_MODEL'), extra=dict(sample='TTS-0055'))
 print(json.dumps({k: v for k, v in out.items() if k != 'false_positives_not_caught'}, indent=1, default=str))

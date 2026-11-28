@@ -1,24 +1,24 @@
 {% extends "base.html" %}
-{% from "macros.html" import case_card, highlight_card %}
+{% from "macros.html" import case_card %}
 {% block title %}Cases · Transit Trials{% endblock %}
 {% block desc %}Every find so far, starting with the ones most worth a closer look, with its tests and their outcome, including the ones that were ruled out.{% endblock %}
 {% block main %}
 <section class="wrap pagehead">
   <h1>Cases</h1>
-  <p class="lede">Every find gets a case file: what was seen, how it was tested, and the result. The highlights come first; every other case follows, and ruled-out cases are never deleted.</p>
+  <p class="lede">Every find gets a case file: what was seen, how it was tested, and the result. The most interesting finds come first, and ruled-out cases are never deleted.</p>
 </section>
-{% if highlights %}
-<section class="wrap" id="highlights" aria-labelledby="hl-head">
-  <h2 id="hl-head">Highlights</h2>
-  <p>The finds most worth a closer look. Each has survived every vetting test this project can run on public data, and each has a specific observation that would settle it. None is confirmed: they are candidates until someone makes that observation.</p>
-  <ul class="hl-list">
-    {% for c in highlights %}{{ highlight_card(c, root) }}{% endfor %}
-  </ul>
-</section>
-{% endif %}
-<section class="wrap section" id="all" aria-labelledby="all-head">
-  <h2 id="all-head">All cases</h2>
-  <div class="filters" role="group" aria-label="Filter cases">
+<section class="wrap" id="all" aria-labelledby="all-head">
+  <span id="highlights"></span>
+  <h2 id="all-head" class="visually-hidden">All cases</h2>
+  <div class="filters" role="group" aria-label="Order and filter cases">
+    <div class="chips" data-sort>
+      <span class="chiplabel" id="fl-s">Order</span>
+      <button type="button" class="chip" aria-pressed="true" data-value="place">Most interesting</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="updated">Recently updated</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="num">Newest</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="search">Search number</button>
+      <select class="chipselect" aria-labelledby="fl-s"><option value="place">Most interesting</option><option value="updated">Recently updated</option><option value="num">Newest</option><option value="search">Search number</option></select>
+    </div>
     <div class="chips" data-filter="verdict">
       <span class="chiplabel" id="fl-v">Status</span>
       <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
@@ -40,23 +40,35 @@
       <select class="chipselect" aria-labelledby="fl-o"><option value="">Any</option>
       {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<option value="{{ key }}">{{ o.label }}</option>{% endif %}{% endfor %}</select>
     </div>
-    <div class="chips" data-filter="publication">
-      <span class="chiplabel" id="fl-p">Sent out</span>
-      <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
-      {% for key, p in site.publication.items() %}{% if pubstates[key] %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ p.label }}</button>{% endif %}{% endfor %}
-      <select class="chipselect" aria-labelledby="fl-p"><option value="">Any</option>
-      {% for key, p in site.publication.items() %}{% if pubstates[key] %}<option value="{{ key }}">{{ p.label }}</option>{% endif %}{% endfor %}</select>
-    </div>
   </div>
   <p class="small" id="casecount" aria-live="polite">Showing all {{ cases|length }} cases.</p>
-  <ul class="cards" id="caselist">
-    {% for c in cases %}{{ case_card(c, root) }}{% endfor %}
+  <ul class="hl-list" id="caselist">
+    {% for c in ranked %}{{ case_card(c, root) }}{% endfor %}
   </ul>
+  <p class="small"><a href="#order">How "Most interesting" is worked out</a></p>
+</section>
+<section class="wrap section" id="order" aria-labelledby="order-head">
+  <h2 id="order-head">How "Most interesting" is worked out</h2>
+  <p>The order is not kept by hand. Each case collects points from facts in its own file, and the case with the most comes first. When a case's file changes (a new test, a new score), it moves by itself. Ruled-out cases always come last.</p>
+  <ol class="order-rules">
+    <li><strong>Who found it.</strong> One of our own searches: {{ interest.origin.own }} points. Flagged in another survey's list: {{ interest.origin.catalogue }}. Someone else's claim we tested: {{ interest.origin.external }}. Already on NASA's list: {{ interest.origin.toi }}.</li>
+    <li><strong>How solid it is.</strong> Strong candidate {{ interest.status.strong }}, Vetted {{ interest.status.survives }}, Weak candidate {{ interest.status.weak }}, Unconfirmed signal {{ interest.status.lead }}. A planet candidate also gets its planet probability times {{ interest.planet_probability }} (so 98% adds 9.8). Each test that only just passed takes off {{ -interest.per_caveat }}, each failed test {{ -interest.per_fail }}.</li>
+    <li><strong>What kind of find.</strong> A planet candidate or a single dip: {{ interest.kind['planet-candidate'] }}. A hidden third star: {{ interest.kind['triple-star'] }}. A plain pair of stars: {{ interest.kind['eclipsing-binary'] }}, because they are common.</li>
+    <li><strong>Extras.</strong> We measured a third star's orbit: {{ interest.extras.third_star_orbit }}; with one model of all three orbits: {{ interest.extras.orbit_model }} more. No earlier work found on the star: {{ interest.extras.nothing_earlier }}. About as much sunlight as Earth gets, under 4 times Earth's size, or an orbit of 30 days or more: {{ interest.extras.temperate }} each.</li>
+  </ol>
+  <p>Points are a way to sort, not a measure of how likely a find is to be real. Ties go to the older case.</p>
+  <details class="fold">
+    <summary>Every case's points</summary>
+    <div class="tablewrap"><table class="order-table">
+      <thead><tr><th scope="col">#</th><th scope="col">Case</th><th scope="col">Points</th><th scope="col">Where they come from</th></tr></thead>
+      <tbody>{% for c in ranked %}<tr><td>{{ c.interest.place }}</td><td><a href="{{ root }}cases/{{ c.slug }}/">{{ c.code_name }}</a> <span class="small">{{ c.number }}</span></td><td>{{ c.interest.points|round(1) }}</td><td class="small">{% for pts, why in c.interest.parts %}{{ '%+g'|format(pts) }} {{ why }}{% if not loop.last %}; {% endif %}{% endfor %}{% if c.verdict == 'convicted' %}; ruled out, so listed last{% endif %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
 </section>
 <section class="wrap section">
-  <p class="small">A case is a highlight when its file has a <code>highlight</code> entry (just its place in the list), and only if it is vetted. The card's sentence, numbers, pictures and score all come from the case's own file, the same ones its page shows. Nothing here has been submitted anywhere.</p>
+  <p class="small">The card's sentence, numbers, pictures and score all come from the case's own file, the same ones its page shows. Nothing here has been submitted anywhere.</p>
   <h2>What the statuses mean</h2>
-  <p>From top to bottom. The <a href="{{ root }}tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
+  <p>From top to bottom. The <a href="{{ root }}learn/tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
   <dl class="deflist">
     {% for key, v in site.verdicts.items() %}
     <div><dt><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></dt><dd>{{ v.text }}</dd></div>

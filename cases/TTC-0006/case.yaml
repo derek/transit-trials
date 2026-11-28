@@ -42,13 +42,13 @@ tests:
   - {test: independent, outcome: caveat, result: "Two smaller Gaia and GALAH numbers agree less well: how fast the curvature changes (5.3 predicted, 6.0 ± 0.3 measured) and one GALAH velocity (1.5 km/s above Gaia's average predicted, 3.8 ± 1.2 measured). Worth re-checking with Gaia DR4."}
   - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.2 arcseconds) in 4 sectors. The growing depth also shows in our own pixel images."}
   - {test: known, outcome: pass, result: "No third-star claim anywhere (SIMBAD's 7 papers and an ADS full-text search, 26 Nov 2026). The eclipses are in the 2022 TESS eclipsing-binary catalogue at 20.59 days and on ExoFOP's community list as a planet candidate at 10.29 days. Two papers also list the 10.29-day dips: Chakraborty et al. 2020 as an eclipsing binary, and Melton et al. 2024 (DTARPS-S candidate 334) as a planet candidate of about 24 Earth radii. None mentions the second eclipse, the deepening or a third star; the model shows the dips are eclipses by a small star. (source: searches/TTS-0023/data/catalogue_check.log)"}
-  - {test: independent, outcome: info, result: "ExoFOP records a sharp (speckle) image from the SOAR telescope on 17 March 2019 with no companion listed, down to 6.8 magnitudes fainter at 1 arcsecond. The pair sits about 0.02 arcseconds from the bright star, too close for that image, so this does not test it. (source: searches/TTS-0023/data/exofop_300560295.json)"}
+  - {test: independent, outcome: info, result: "ExoFOP records a sharp (speckle) image from the SOAR telescope on 17 March 2019 with no companion listed, down to 6.8 magnitudes fainter at 1 arcsecond (the published survey table, Ziegler et al. 2021, gives 5.0 magnitudes at 1 arcsecond for the same image). The pair sits about 0.02 arcseconds from the bright star, too close for that image, so this does not test it. (source: searches/TTS-0023/data/exofop_300560295.json)"}
   - {test: independent, outcome: unmeasured, result: "Older photometry could show whether the eclipses were absent before about 2005, as the model says. SuperWASP has 6 points, the ASAS-SN server returned an empty file, and ZTF does not cover this sky."}
 caveats:
   - "The masses assume the two cool stars are ordinary dwarfs. The data fix their sizes to about 3%, so the assumption matters little, but spectra would remove it."
   - "One other orientation of the outer orbit fits, clearly worse (fit score 16,183 against 13,036)."
 next_steps:
-  - "Gaia DR4 (2 December 2026) should show the 5.8-year orbit directly: about 4.3 AU across, tilted 108 degrees to the sky."
+  - "Gaia DR4 (2 December 2026) should show the 5.8-year orbit directly: a loop 6.2 to 7.1 milliarcseconds in size (the stars themselves are 4.3 AU apart), tilted 108 degrees to the sky or its mirror image, 72."
   - "A few spectra over a year would weigh the bright star's swing (±11.5 km/s predicted)."
   - "TESS should see the deep eclipse reach about 5.7% by 2030."
   - "A short paper looks justified."
@@ -67,7 +67,7 @@ links:
 
 why_it_matters: "Three stars in one system. Two small stars eclipse each other every 10 days while circling a Sun-like star every 5.8 years, on an orbit tilted 51 degrees. That tilt is switching the eclipses on: they have nearly doubled in depth since 2018. One gravity model reproduces all 169 eclipses TESS has recorded. The third star is not reported anywhere."
 follow_up:
-  - {who: data, when: "2 Dec 2026", what: "Gaia DR4 should show the 5.8-year orbit directly: about 4.3 AU across, tilted 108 degrees to the sky."}
+  - {who: data, when: "2 Dec 2026", what: "Gaia DR4 should show the 5.8-year orbit directly, as a small loop in the star's position (expected numbers below)."}
   - {who: professional, what: "A few spectra spread over a year would measure the bright star's swing (±11.5 km/s predicted) and remove the model's one assumption about the two small stars."}
   - {who: amateur, what: "The deep eclipse is now about 4.6% and lasts roughly 3 hours, on an 11th-magnitude star at declination -68 degrees. Any timed eclipse tests the forecast that it reaches about 5.7% by 2030."}
 highlight: {rank: 15}
@@ -75,3 +75,86 @@ number: TTC-0006
 code_name: Carousel
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR (every catalogue within 2 arcseconds,
+    plus 17 binary and variable-star catalogues), VSX and ExoFOP; repeated by the scripted look-up tools/literature.py on
+    28 Nov (literature/literature_lookup.json)
+  items:
+  - label: Chakraborty et al. 2020, MNRAS 499, 4011 (weirddetector signal list)
+    url: https://ui.adsabs.harvard.edu/abs/2020MNRAS.499.4011C/abstract
+    id: 2020MNRAS.499.4011C
+    says: Lists TIC 300560295 as a likely eclipsing binary with a 10.292-day period and 2.4% dips.
+  - label: ExoFOP community candidate CTOI 300560295.01 (2019)
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=300560295
+    id: CTOI 300560295.01
+    says: Posted 17 May 2019 as a planet candidate with a 10.289-day period and 17.7 Earth radii.
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 300560295 as an eclipsing binary with a 20.5888-day period, twice the true one.
+  - label: Melton et al. 2024, AJ 167, 203 (DTARPS-S candidate 334)
+    url: https://ui.adsabs.harvard.edu/abs/2024AJ....167..203M/abstract
+    id: 2024AJ....167..203M
+    says: Lists TIC 300560295 as planet candidate DTARPS-S 334 with a 10.2945-day period and a radius of 24.3 Earth
+      radii.
+  - label: Ziegler et al. 2021, AJ 162, 192 (SOAR TESS speckle survey II)
+    url: https://ui.adsabs.harvard.edu/abs/2021AJ....162..192Z/abstract
+    id: 2021AJ....162..192Z
+    says: Speckle imaging in 2019 found no companion, with limits of 2.9 mag at 0.15 arcseconds and 5.0 mag at 1
+      arcsecond.
+  - label: GALAH DR3 spectrum 170109003801395 (Buder et al. 2021, MNRAS 506, 150)
+    url: https://ui.adsabs.harvard.edu/abs/2021MNRAS.506..150B/abstract
+    id: 2021MNRAS.506..150B
+    says: Public GALAH DR3 release whose spectrum of this star (9 Jan 2017) gives Teff 5924 K and radial velocity
+      29.5 km/s.
+  - label: Osborn et al. 2020, A&A 633, A53 (neural-network classification of TESS signals)
+    url: https://ui.adsabs.harvard.edu/abs/2020A%26A...633A..53O/abstract
+    id: 2020A&A...633A..53O
+    says: Its table of NASA 2-minute detections (sectors 1-3) lists this star's 10.294-day signal, which the network
+      scored as planet-like, not as an eclipsing binary.
+  - label: Bashi & Tokovinin 2024, A&A 692, A247 (triple-star candidates from Gaia)
+    url: https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.247B/abstract
+    id: 2024A&A...692A.247B
+    says: Lists the star (Gaia DR3 5268829762908402560) among 70,610 Gaia sources with an accelerating path, RV scatter
+      3.7 km/s. It is not among the 3,115 the paper flags as likely close binaries, and no third star is proposed.
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Lists 54 NASA 2-minute detections of this star, 47 of them at 10.29 days and 3 at 20.59 days; every one is
+      labelled a false positive (not a planet), and its training table labels five of them eclipsing binaries.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
+    check_by: 2026-12-02
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds the star's light centre moving on an orbit of 5.79 to 5.85 years, tilted 108 degrees to the sky (or its mirror image, 72), with a loop 6.2 to 7.1 milliarcseconds in size (half the long axis)."
+    who: data
+    how: "Gaia DR4's orbit solution for this star. A clearly different period, tilt or loop size counts against the three-star model. DR4 covers about 5.5 years, a little under one orbit; if Gaia gives only a curved path and no orbit, this is recorded as not checkable."
+    basis: "the 1,960 posterior samples of the three-star fit (cases/TTC-0006/orbit-model/data/predictions.json). The loop is smaller than the 4.3 AU between the stars because the bright star does only part of the moving and the pair's light pulls the other way"
+    blind: full
+    blind_note: "The model never saw Gaia's dated positions; Gaia DR3 published only a summary of the curved path."
+  - id: P2
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
+    check_by: 2027-12-31
+    when: "Gaia DR4, or any spectra spread over a year"
+    claim: "The bright star's speed towards and away from us swings by 11.1 to 11.8 km/s either side of its average, over the 5.8-year orbit."
+    who: professional
+    how: "Repeated velocity measurements: Gaia DR4's dated velocities if it publishes them for this star, or a few spectra from a research telescope."
+    basis: "the posterior samples of the three-star fit (cases/TTC-0006/orbit-model/data/predictions.json)"
+    blind: partial
+    blind_note: "Gaia DR3's velocity scatter (a 15 km/s spread, against 16 predicted for its dates) was already compared with the model. Dated velocities from DR4 or new spectra are unseen."
+  - id: P3
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}
+    check_by: 2030-12-31
+    when: "2030, TESS or a ground telescope"
+    claim: "The deep eclipse keeps deepening, to 5.6% to 5.8% of the star's light at the start of 2030 (it was 4.5% in 2025-26)."
+    who: amateur
+    how: "Eclipse depths measured in early 2030. The model's own range is 5.66% to 5.71%; it is widened to the 2% accuracy the model showed when it forecast the 2025-26 eclipses from earlier data."
+    basis: "the posterior samples of the three-star fit (cases/TTC-0006/orbit-model/data/predictions.json) and its hold-out test (cases/TTC-0006/orbit-model/data/headline.json)"
+    blind: full

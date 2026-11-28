@@ -55,7 +55,7 @@ def one(tic):
 def run():
     from multiprocessing import Pool
     sig = pd.read_csv(LIST)
-    tics = sorted(sig.tic.unique()); t0 = time.time(); res = {}
+    tics = sorted(int(t) for t in sig.tic.unique()); t0 = time.time(); res = {}
     path = os.path.join(DATA, 'revet.jsonl')              # plain text so a killed run can be picked up again
     if os.path.exists(path):
         for line in open(path):

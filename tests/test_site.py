@@ -3,6 +3,7 @@
 Needs only site/requirements.txt (Jinja2, Markdown, PyYAML); skipped if those are missing.
 """
 import copy
+import datetime
 import json
 import glob
 import os
@@ -103,9 +104,9 @@ def test_toolkit_numbers_come_from_the_validation_file(built):
     cfg = _site_cfg()
     nums = json.load(open(os.path.join(ROOT, cfg['toolkit']['numbers'])))
     rec = nums['toi_recovery']
-    limits = read('limits', 'index.html')
+    limits = read('learn', 'limits', 'index.html')
     assert f"{rec['found']} of {rec['total']}" in limits
-    process = read('process', 'index.html')
+    process = read('learn', 'pipeline', 'index.html')
     for key in cfg['toolkit']['stages']:
         assert cfg['toolkit']['stages'][key]['title'] in process
 
@@ -142,7 +143,7 @@ def test_file_paths_in_text_become_links(built, tmp_path):
     assert 'missing calibration/nope.yaml.' in out          # no dead links
     assert out.count('<a ') == 3                             # nothing nested inside the existing link or the script
     # the page Derek pointed at: the test table names its files as links
-    page = read('falsification', 'index.html')
+    page = read('learn', 'vetting-tests', 'index.html')
     assert re.search(r'<a class="path" href="[^"]+/blob/main/calibration/vetting_gates_v1\.yaml">', page)
 
 
@@ -173,23 +174,61 @@ def test_searches_are_listed_newest_first(tmp_path):
         site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
 
 
-def test_cases_page_leads_with_highlights_of_surviving_cases(built):
-    full = read('cases', 'index.html')
-    page = full[full.index('id="highlights"'):full.index('id="all"')]     # the highlights section only
+def test_cases_page_is_one_list_ranked_by_interest(built):
+    # Derek, 2026-11-28: the Cases page is ordered by how interesting each case is, with the filters kept.
+    # The separate Highlights block is gone (it repeated the top of the list); old #highlights links still land.
     import yaml
-    n = 0
-    for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')):
-        c = yaml.safe_load(open(f, encoding='utf-8'))
-        slug = c['number'].lower()
-        if c.get('highlight'):
-            n += 1
-            assert c['verdict'] in ('survives', 'strong') and f'id="{slug}"' in page
-        else:
-            assert f'id="{slug}"' not in page
-    assert n >= 1 and full.count('class="card casecard"') == len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
-    assert 'badge v-survives' not in page                  # implied by being in this section
+    full = read('cases', 'index.html')
+    n = len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
+    assert full.count('class="card hl hl2 casecard"') == n and 'id="highlights"' in full
+    places = [int(x) for x in re.findall(r'data-place="(\d+)"', full)]
+    assert places == list(range(1, n + 1))                          # the page opens on "Most interesting"
+    verdicts = re.findall(r'data-verdict="(\w+)" data-origin', full)
+    first_out = verdicts.index('convicted')
+    assert all(v == 'convicted' for v in verdicts[first_out:])       # ruled-out cases come last
+    assert 'data-sort' in full and '>Newest<' in full and 'Recently updated' in full
+    assert 'Search number' in full and full.count('data-search="TTS-') == n      # Derek, 2026-11-28
+    assert 'data-filter="publication"' not in full                  # Derek, 2026-11-28: no "Sent out" filter
+    assert 'id="order"' in full and 'Every case\'s points' in full    # the order is explained, case by case
     assert 'highlights/' not in read('index.html')         # no page of its own any more
     assert 'url=../cases/#highlights' in read('highlights', 'index.html')   # the old address forwards
+
+
+def _ranked():
+    site = site_build.load_yaml(os.path.join(site_build.HERE, 'content', 'site.yaml'))
+    cases = site_build.load_cases(site, TESTS)
+    cfg = site_build.load_yaml(os.path.join(site_build.HERE, 'content', 'interest.yaml'))
+    return cases, cfg
+
+
+def test_interest_order_follows_the_rules():
+    import interest
+    cases, cfg = _ranked()
+    order = interest.rank(cases, cfg)
+    by = {c['number']: c for c in order}
+    assert order[0]['number'] == 'TTC-0007'                         # Ember: our own temperate planet candidate
+    # every point has a plain reason, and the reasons add up to the total
+    for c in order:
+        assert all(why for _, why in c['interest']['parts'])
+        assert abs(sum(p for p, _ in c['interest']['parts']) - c['interest']['points']) < 0.05
+    # go-red: a vetted case that is ruled out drops below every case still standing
+    c = by['TTC-0012']
+    c['verdict'], c['verdict_info'] = 'convicted', {'label': 'Ruled out'}
+    again = interest.rank(cases, cfg)
+    standing = [x for x in again if x['verdict'] != 'convicted']
+    assert again.index(c) >= len(standing)
+
+
+def test_interest_nudge_needs_a_reason():
+    import interest
+    cases, cfg = _ranked()
+    cfg = copy.deepcopy(cfg)
+    cfg['nudges'] = {'TTC-0013': {'points': 50, 'why': 'test'}}
+    assert interest.rank(cases, cfg)[0]['number'] == 'TTC-0013'      # a nudge moves the case
+    for bad in ({'TTC-0013': {'points': 5}}, {'TTC-0013': {'points': 5, 'why': ' '}}, {'TTC-9999': {'points': 1, 'why': 'x'}}):
+        cfg['nudges'] = bad
+        with pytest.raises(interest.InterestError):
+            interest.rank(cases, cfg)
 
 
 @pytest.mark.parametrize('change', [
@@ -260,9 +299,11 @@ def test_origin_and_publication_are_shown(built):
     toi = read('cases', 'ttc-0017', 'index.html')
     assert 'Origin: NASA candidate' in toi and 'exofop.ipac.caltech.edu' in toi and 'What the source says' in toi
     own = read('cases', 'ttc-0016', 'index.html')
-    assert 'Origin: Found here' in own and 'Publication: Not submitted' in own
+    assert 'Origin: Our find' in own and 'Publication: Not submitted' in own
     ember = read('cases', 'ttc-0007', 'index.html')
-    assert 'Paper drafted' not in ember and 'Publication: Not submitted' in ember  # drafts are not shown (Derek, 27 Nov)
+    assert 'Paper drafted' not in ember  # drafts are not shown (Derek, 27 Nov)
+    # Derek published Ember's data record on Zenodo himself (28 Nov 2026): shown with its link and a plain note
+    assert 'Publication: Data archived' in ember and 'doi.org/10.5281/zenodo.24621292' in ember and 'not peer reviewed' in ember
     gaia = read('cases', 'ttc-0023', 'index.html')
     assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
     cards = read('cases', 'index.html')
@@ -323,11 +364,25 @@ def breakers():
         c['origin'] = 'toi'
         c['sources'] = [{'label': 'ExoFOP', 'url': 'https://example.org/x', 'fetched': '2026-11-26'}]
 
+    def literature_without_id(c):
+        c['literature'] = {'checked': '2026-11-28', 'searched': 'ADS full text',
+                           'items': [{'label': 'A paper', 'url': 'https://example.org/x', 'says': 'x'}]}
+
+    def literature_without_says(c):
+        c['literature'] = {'checked': '2026-11-28', 'searched': 'ADS full text',
+                           'items': [{'label': 'A paper', 'url': 'https://example.org/x', 'id': '2020AJ....160....1X'}]}
+
+    def literature_without_date(c):
+        c['literature'] = {'searched': 'ADS full text', 'items': []}
+
     def bad_publication(c):
         c['publication'] = {'state': 'famous'}
 
     def submitted_without_go_ahead(c):
         c['publication'] = {'state': 'submitted', 'where': 'A journal', 'date': '2026-12-01'}
+
+    def archived_without_link(c):
+        c['publication'] = {'state': 'archived', 'where': 'Zenodo', 'date': '2026-12-01', 'go_ahead': '2026-11-30'}
 
     def published_without_link(c):
         c['publication'] = {'state': 'published', 'where': 'A journal', 'date': '2026-12-01', 'go_ahead': '2026-11-30'}
@@ -359,10 +414,81 @@ def breakers():
     def star_row_bad_kind(c):
         c['star'] = {'rows': [{'label': 'Age', 'value': 'old', 'source': 'x.json', 'kind': 'vibes'}]}
 
-    return [status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+    def no_versions(c):
+        c.pop('versions')
+
+    def version_not_quoted(c):
+        c['versions'][-1]['version'] = 1.0
+
+    def version_unknown_pipeline(c):
+        c['versions'][-1]['pipeline'] = 'v9.9'
+
+    def version_wrong_verdict(c):
+        c['versions'][-1]['verdict'] = 'lead'
+
+    def verdict_change_without_major_bump(c):
+        v = dict(c['versions'][-1], version='1.1', verdict='lead', why='x')
+        c['versions'].append(v)
+        c['verdict'] = 'lead'
+        c['history'].append({'date': v['date'], 'verdict': 'lead', 'why': 'x'})
+        c['follow_up'] = [{'who': 'data', 'what': 'y'}]
+
+    def number_change_with_major_bump(c):
+        c['versions'].append(dict(c['versions'][-1], version='2.0', why='x'))
+
+    def version_goes_down(c):
+        c['versions'].append(dict(c['versions'][-1], version='1.0', why='x'))   # not higher than the one before
+
+    def new_score_without_new_version(c):
+        c['scores_updated'] = '2099-01-01'
+
+    def verdict_change_without_new_version(c):
+        c['history'].append({'date': '2099-01-01', 'verdict': c['verdict'], 'why': 'x'})
+
+    def bad_doi(c):
+        c['versions'][-1]['doi'] = 'zenodo 123'
+
+    def misspelt_field(c):
+        c['follow_ups'] = c.pop('next_steps', ['x'])      # a typo is an unknown field, not a missing optional one
+
+    def unknown_nested_field(c):
+        c['tests'][0]['outcomes'] = 'pass'
+
+    def number_where_text_belongs(c):
+        c['facts'][0]['value'] = 11.7
+
+    def order_not_a_number(c):
+        c['order'] = 'ten'
+
+    def date_in_words(c):
+        c['found']['date'] = '28 Nov 2026'
+
+    def date_with_a_time(c):
+        c['history'][0]['date'] = datetime.datetime(2026, 11, 26, 8, 0)
+
+    def empty_text(c):
+        c['headline'] = '   '
+
+    def caveat_not_text(c):
+        c['caveats'] = [{'text': 'x'}]
+
+    def related_bad_verdict(c):
+        c['related'] = [{'name': 'TIC 1', 'verdict': 'planet', 'text': 'x'}]
+
+    def prediction_bad_status(c):
+        c['predictions'] = [{'id': 'P1', 'made': '2026-11-28', 'check_by': '2026-12-02', 'when': 'Gaia DR4', 'claim': 'x',
+                             'who': 'data', 'how': 'x', 'basis': 'x', 'blind': 'full', 'status': 'probably'}]
+
+    return [misspelt_field, unknown_nested_field, number_where_text_belongs, order_not_a_number, date_in_words,
+            date_with_a_time, empty_text, caveat_not_text, related_bad_verdict, prediction_bad_status,
+            no_versions, version_not_quoted, version_unknown_pipeline, version_wrong_verdict,
+            verdict_change_without_major_bump, number_change_with_major_bump, version_goes_down,
+            new_score_without_new_version, verdict_change_without_new_version, bad_doi,
+            status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
-            bad_publication, submitted_without_go_ahead, published_without_link,
+            literature_without_id, literature_without_says, literature_without_date,
+            bad_publication, submitted_without_go_ahead, archived_without_link, published_without_link,
             lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
 
 
@@ -385,7 +511,7 @@ def test_unmeasured_is_not_shown_as_passed(built):
 
 def test_matrix_marks_not_applicable_cells(built):
     """Star-pair tests on a planet candidate show "n/a"; tests that apply but were never run stay empty."""
-    html = read('falsification', 'index.html')
+    html = read('learn', 'test-grid', 'index.html')
     assert 'title="Does not apply to this kind of case">n/a<' in html
     for k, t in TESTS.items():
         assert t.get('applies_to'), f'{k} needs applies_to'
@@ -517,7 +643,7 @@ def test_case_pages_show_triceratops_scores(built):
     other = read('cases', 'ttc-0021', 'index.html')
     assert 'records this test as “fail”' in other      # the log's "fail" is explained next to the scores
     cards = read('cases', 'index.html')
-    assert re.search(r'FPP</abbr> 1.4%', cards)
+    assert re.search(r'Planet probability</span> <strong>98.6%</strong>', cards)   # 100% - FPP 1.4%, same card as Highlights
     for f in CASE_FILES:                                 # every fpp result shows its numbers
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
@@ -706,8 +832,25 @@ def test_home_lists_only_the_highlights(built):
     cases = [yaml.safe_load(open(f)) for f in glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml'))]
     hl = [c for c in cases if c.get('highlight')]
     assert hl and '<h2>Highlights</h2>' in home and '<h2>Cases</h2>' not in home
-    assert home.count('class="card casecard"') == len(hl)
+    assert home.count('class="card hl hl2"') == len(hl)
     assert 'href="cases/"' in home                      # full list still one click away
+
+
+def test_every_case_gets_the_same_card(built):
+    # Derek, 2026-11-28: the full list uses the Highlights card: pictures, plain numbers, link to the case file.
+    full = read('cases', 'index.html')
+    listed = full[full.index('id="all"'):]
+    n = len(glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml')))
+    assert listed.count('class="hl-pics"') == n and listed.count(' case file <') == n
+    assert listed.count('class="badge v-') >= n           # the list still shows each case's status
+    decoy = listed[listed.index('Decoy'):]
+    decoy = decoy[:decoy.index('</li>')]
+    assert 'Planet probability' not in decoy and 'failed' in decoy   # ruled out: no planet score, the failed tests show
+
+
+def test_card_numbers_keep_their_units():
+    assert site_build.short_value('1.45 (1.36-1.57) Earth radii (author: 1.4 ± 0.1)') == '1.4 Earth radii'
+    assert site_build.short_value('11.718161 ± 0.0001 days') == '11.7 days'
 
 
 # ---- Data sources page (site/content/sources.yaml) ----
@@ -716,11 +859,11 @@ SOURCES = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'sources.yam
 
 
 def test_sources_page_is_built_and_linked(built):
-    html = read('sources', 'index.html')
+    html = read('learn', 'data', 'index.html')
     for s in SOURCES['sources']:
         assert f'id="{s["id"]}"' in html, s['id']
-    assert 'href="../sources/"' in read('falsification', 'index.html')      # nav and the tests table
-    assert 'sources/#tess-pixels' in read('falsification', 'index.html')     # each test names its data
+    assert 'href="../../learn/data/"' in read('learn', 'vetting-tests', 'index.html')      # the tests page links it
+    assert 'learn/data/#tess-pixels' in read('learn', 'vetting-tests', 'index.html')     # each test names its data
 
 
 def test_every_toolkit_host_is_on_the_sources_page():
@@ -810,6 +953,14 @@ def test_old_desk_test_wording_in_the_verdict_log_is_explained(built):
     assert 'old name for a vetting test' not in read('cases', 'ttc-0007', 'index.html')
 
 
+def bump_version(c, date):
+    """A test that changes a case's verdict also gives it the new major case version the build asks for."""
+    last = c['versions'][-1]
+    major, minor = (int(x) for x in last['version'].split('.'))
+    num = f'{major + 1}.0' if c['verdict'] != last['verdict'] else f'{major}.{minor + 1}'
+    c['versions'].append(dict(last, version=num, date=date, verdict=c['verdict'], why='test'))
+
+
 # ---- tier ladder (27 Nov 2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out ----
 def _load_with(monkeypatch, folder, **change):
     real = site_build.load_yaml
@@ -820,6 +971,7 @@ def _load_with(monkeypatch, folder, **change):
             c.update(change)
             if 'verdict' in change:
                 c['history'].append({'date': '2099-01-01', 'verdict': change['verdict'], 'why': 'test'})
+                bump_version(c, '2099-01-01')
         return c
     monkeypatch.setattr(site_build, 'load_yaml', patched)
     return site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
@@ -837,10 +989,11 @@ def test_strong_candidate_under_the_bar_is_accepted(monkeypatch):
     assert next(c for c in cases if c['id'] == 'TIC 38699429')['verdict_info']['label'] == 'Strong candidate'
 
 
-def test_no_case_is_strong_before_the_corrected_triceratops_runs():
-    # Derek, 27 Nov: assign Strong candidate only after the background-star re-runs. Remove this test in the PR
-    # that promotes the first case from those runs.
-    assert not [f for f in CASE_FILES if yaml.safe_load(open(f, encoding='utf-8'))['verdict'] == 'strong']
+def test_ember_is_the_strong_candidate():
+    # Derek, 28 Nov: Ember (TTC-0007) promoted from the corrected 20-run TRICERATOPS scores (mean FPP 1.44%).
+    # Replaces the 27 Nov guard that no case was strong before those runs.
+    c, _ = load_case('TTC-0007')
+    assert c['verdict'] == 'strong' and c['history'][-1]['verdict'] == 'strong'
 
 
 @pytest.mark.parametrize('folder,verdict,match', [
@@ -851,6 +1004,7 @@ def test_tier_needs_matching_test_results(folder, verdict, match):
     c, d = load_case(folder)
     c['verdict'] = verdict
     c['history'].append({'date': '2099-01-01', 'verdict': verdict, 'why': 'test'})
+    bump_version(c, '2099-01-01')
     c.pop('highlight', None)
     c.setdefault('follow_up', [{'who': 'data', 'what': 'x'}])
     if verdict == 'weak':
@@ -862,11 +1016,11 @@ def test_tier_needs_matching_test_results(folder, verdict, match):
 
 
 def test_tiers_page_lists_the_ladder_in_order(built):
-    page = read('tiers', 'index.html')
+    page = read('learn', 'tiers', 'index.html')
     names = ['Strong candidate', 'Vetted', 'Weak candidate', 'Unconfirmed signal', 'Ruled out']
     pos = [page.index(n) for n in names]
     assert pos == sorted(pos)
-    assert '1.5%' in page and 'tiers/' in read('index.html')
+    assert '1.5%' in page and 'learn/tiers/' in read('learn', 'index.html')
     for old in ('>Survives<', '>Lead only<'):
         assert old not in read('cases', 'index.html')
     assert 'Weak candidate' in read('cases', 'ttc-0008', 'index.html')
@@ -935,6 +1089,7 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
     new = tmp_path / 'cases' / 'TIC1'
     new.mkdir()
     (new / 'case.yaml').write_text('kind: impostor\nverdict: convicted\nfound: {date: 2026-12-01, run: x}\n')
+    (tmp_path / 'CHANGELOG.md').write_text('# Changelog\n\n## v1.1\n\n## v1.0\n')   # tmp_path has no git tags
     monkeypatch.setattr(nci, 'ROOT', str(tmp_path))
     assert nci.main(check=True) == 1
     nci.main()
@@ -943,6 +1098,8 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
     assert c['number'] == f'TTC-{int(top[4:]) + 1:04d}'
     assert re.fullmatch(r'[A-Z][a-z]{2,15}', c['code_name'])
     assert c['history'][-1]['verdict'] == 'convicted'
+    assert c['versions'] == [{'version': '1.0', 'date': datetime.date(2026, 12, 1), 'verdict': 'convicted',
+                              'pipeline': 'v1.1', 'why': 'First version of the case.'}]
     assert nci.main(check=True) == 0
 
 
@@ -950,7 +1107,7 @@ def test_case_page_shows_number_follow_up_history_and_score_date(built):
     page = read('cases', 'ttc-0007', 'index.html')
     assert 'TTC-0007' in page and 'Worth following up' in page and 'Verdict history' in page
     assert 'last updated 2026-11-27' in page
-    assert 'updated 2026-11-27' in read('cases', 'index.html')
+    assert 'Scored 2026-11-27' in read('cases', 'index.html')
     assert 'AI agents run this work' in read('index.html')
     for f in CASE_FILES:                                     # every page, not only the flagship
         c = yaml.safe_load(open(f, encoding='utf-8'))
@@ -997,3 +1154,307 @@ def test_starter_package_refuses_an_email_address(tmp_path, monkeypatch):
     c = dict(c, tri=None)
     with pytest.raises(site_build.SchemaError, match='email address'):
         site_build.starter_package(c, site)
+
+
+def test_learn_hub_links_every_topic_page(built):
+    """The Learn hub is the one way into the explainer pages: every topic has a card with a reading time, a page,
+    a way back to the hub, and the main menu has exactly Cases, Searches and Learn."""
+    hub = read('learn', 'index.html')
+    for g in site_build.LEARN:
+        for t in g['topics']:
+            if t.get('href'):
+                assert t['href'] in hub
+                continue
+            assert f'href="{t["slug"]}/"' in hub.replace('href="../learn/', 'href="'), t['slug']
+            page = read('learn', t['slug'], 'index.html')
+            assert 'href="../../learn/"' in page and t['group'] in page
+    assert re.search(r'<em>\d+ min read</em>', hub)
+    nav = read('index.html').split('<nav aria-label="Main">')[1].split('</nav>')[0]
+    assert re.findall(r'>([A-Za-z]+)</a>', nav) == ['Cases', 'Searches', 'Learn']
+
+
+def test_old_explainer_addresses_forward(built):
+    """Links to the old pages (README, other sites, old notes) still land on the right page and section."""
+    for old, (to, _, anchors) in site_build.MOVED.items():
+        page = read(old, 'index.html')
+        assert 'location.replace' in page and to in page, old
+        if not to.startswith('http'):
+            assert os.path.exists(os.path.join(site_build.OUT, *to.split('#')[0].split('/'), 'index.html')), to
+        for frag, dest in (anchors or {}).items():
+            assert f'"{frag}": "{dest}"' in page, (old, frag)
+    assert '"#matrix": "learn/test-grid/"' in read('falsification', 'index.html')
+
+
+def test_every_animation_has_a_text_description(built):
+    """Screen readers get a description of every canvas animation (the home page one was missing until 28 Nov)."""
+    pages = [read('index.html')] + [read('learn', t['slug'], 'index.html') for g in site_build.LEARN for t in g['topics'] if not t.get('href')]
+    for html in pages:
+        for tag in re.findall(r'<canvas\b[^>]*>', html):
+            assert 'role="img"' in tag and ('aria-label=' in tag or 'aria-labelledby=' in tag), tag
+
+
+def test_earlier_work_is_linked(built):
+    """Every case page has an "Earlier work on this star" section (28 Nov 2026). Carousel's earlier
+    listings of its dips are linked by their ADS ids; a case we searched with no hit says so; and
+    an A&A bibcode's '&' is written %26 so the link survives copying."""
+    carousel = read('cases', 'ttc-0006', 'index.html')
+    assert 'Earlier work on this star' in carousel
+    assert 'ui.adsabs.harvard.edu/abs/2020MNRAS.499.4011C' in carousel and '2024AJ....167..203M' in carousel
+    blank = read('cases', 'ttc-0021', 'index.html')
+    assert 'We found no earlier paper' in blank
+    for path in glob.glob(os.path.join(ROOT, 'cases', 'TTC-*', 'case.yaml')):
+        c = yaml.safe_load(open(path, encoding='utf-8'))
+        assert c.get('literature'), f'{path}: no literature block'
+        for it in c['literature'].get('items', []):
+            assert 'adsabs' not in it['url'] or '&' not in it['url'], f'{path}: write & as %26 in {it["url"]}'
+
+
+def test_case_version_rules_accept_a_proper_bump():
+    """A new score -> 1.1 with the same verdict; a verdict change -> 2.0 (docs/VERSIONING.md)."""
+    c, path = good_case()
+    c = copy.deepcopy(c)
+    v0 = c['versions'][-1]
+    c['scores_updated'] = '2099-01-01'
+    c['versions'].append(dict(v0, version='1.1', date='2099-01-01', why='New score.'))
+    site_build.validate_case(c, path, TESTS)
+    c['history'].append({'date': '2099-01-02', 'verdict': 'lead', 'why': 'x'})
+    c['verdict'] = 'lead'
+    c['follow_up'] = [{'who': 'data', 'what': 'y'}]
+    c['versions'].append(dict(v0, version='2.0', date='2099-01-02', verdict='lead', why='Verdict changed.'))
+    site_build.validate_case(c, path, TESTS)
+
+
+def test_method_versions_come_from_tags_changelog_and_the_next_one():
+    got = site_build.load_pipelines(tags={'v1.0': '2026-11-28'}, changelog={'v1.0': 'x'})
+    assert got == {'v1.0': {'released': '2026-11-28'}, 'v1.1': {'released': None}}
+    assert site_build.load_pipelines(tags={}, changelog={}) == {'v1.0': {'released': None}}
+
+
+def test_repo_changelog_parses_and_every_case_names_a_listed_method():
+    known = site_build.load_pipelines()
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        assert c['versions'][-1]['pipeline'] in known, f
+
+
+def test_case_page_shows_its_version_and_method(built):
+    html = read('cases', 'ttc-0007', 'index.html')
+    assert 'Case version 2.0' in html and 'scored with method' in html
+    assert 'id="versions"' in html and '10.5281/zenodo.24621292' in html
+
+
+def test_ember_case_version_matches_its_zenodo_record():
+    """Ember (TTC-0007) was archived on Zenodo as record version 1.0 (DOI 10.5281/zenodo.24621292)."""
+    c = yaml.safe_load(open(os.path.join(ROOT, 'cases', 'TTC-0007', 'case.yaml'), encoding='utf-8'))
+    archived = [v for v in c['versions'] if v.get('doi') == '10.5281/zenodo.24621292']
+    assert [v['version'] for v in archived] == ['1.0']
+
+
+def test_zenodo_metadata_is_valid_and_has_no_email():
+    meta = json.load(open(os.path.join(ROOT, '.zenodo.json'), encoding='utf-8'))
+    assert meta['title'] and meta['creators'] and meta['license']
+    assert 'version' not in meta          # Zenodo takes the version from the release tag
+    assert not re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', json.dumps(meta))
+
+
+# ---- Typed schema (site/case.schema.json) ----
+
+def test_case_schema_is_a_valid_json_schema():
+    jsonschema = pytest.importorskip('jsonschema')
+    jsonschema.Draft202012Validator.check_schema(site_build.CASE_SCHEMA)
+
+
+@pytest.mark.parametrize('path', CASE_FILES, ids=lambda p: os.path.basename(os.path.dirname(p)))
+def test_every_case_file_matches_the_schema(path):
+    assert site_build.schema_problems(yaml.safe_load(open(path, encoding='utf-8'))) == []
+
+
+def test_schema_problems_name_the_field_and_the_fix():
+    c, _ = good_case()
+    c['tests'][2]['outcome'] = 'probably'
+    c['follow_ups'] = []
+    c['found']['date'] = '28 Nov'
+    msgs = '\n'.join(site_build.schema_problems(c))
+    assert "tests[2].outcome: 'probably' is not allowed; use one of pass, fail" in msgs
+    assert "unknown field 'follow_ups'" in msgs
+    assert 'found.date' in msgs and 'YYYY-MM-DD' in msgs
+
+
+def test_build_lists_come_from_the_schema():
+    d = site_build.CASE_SCHEMA['$defs']
+    assert site_build.VERDICTS == tuple(d['verdict']['enum']) == ('strong', 'survives', 'weak', 'lead', 'convicted')
+    assert site_build.KINDS == tuple(d['kind']['enum'])
+    assert site_build.OUTCOMES == tuple(d['outcome']['enum'])
+    import art as artlib
+    assert tuple(site_build.CASE_SCHEMA['properties']['art']['properties']['scene']['enum']) == artlib.SCENES
+
+
+def test_every_schema_field_is_documented():
+    readme = open(os.path.join(ROOT, 'site', 'README.md'), encoding='utf-8').read()
+    missing = [k for k in site_build.CASE_SCHEMA['properties'] if not re.search(rf'(^|\s|`){k}:', readme, re.M)]
+    assert missing == [], f'site/README.md does not document {missing}'
+# ---- Predictions: dated expectations (site/README.md, "Predictions") ----
+import datetime  # noqa: E402
+
+PRED = {'id': 'P1', 'made': '2026-11-28', 'check_by': '2026-12-02', 'when': '2 Dec 2026', 'claim': 'Something happens.',
+        'who': 'data', 'how': 'Look at it.', 'basis': 'a fit', 'blind': 'full'}
+TODAY = datetime.date(2026, 11, 28)
+
+
+def _pred_errors(preds, today=TODAY):
+    errs = []
+    site_build.validate_predictions(preds, lambda ok, msg: ok or errs.append(msg), today=today)
+    return errs
+
+
+def test_case_page_lists_its_predictions(built):
+    n = 0
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        for p in c.get('predictions') or []:
+            n += 1
+            assert f'id="{c["number"].lower()}-{p["id"].lower()}"' in read('cases', c['number'].lower(), 'index.html')
+    assert n >= 1
+
+
+def test_good_prediction_passes():
+    assert _pred_errors([PRED]) == []
+
+
+@pytest.mark.parametrize('change, words', [
+    ({'made': '2026-12-01'}, 'in the future'),
+    ({'check_by': '2026-11-27'}, 'check_by must come after made'),
+    ({'blind': 'partial'}, 'blind_note'),
+    ({'blind': 'maybe'}, 'blind must be'),
+    ({'claim': ''}, 'needs claim'),
+    ({'status': 'confirmed'}, 'needs checked'),
+    ({'status': 'pending', 'outcome': 'It happened.'}, 'pending but has a result'),
+    ({'status': 'confirmed', 'checked': '2026-11-28', 'outcome': 'It happened.'}, 'outcome_source'),
+    ({'first_stated': {'date': '2026-11-29', 'source': 'x.md'}}, 'first_stated is after made'),
+    ({'id': 'one'}, 'needs id'),
+])
+def test_bad_prediction_is_rejected(change, words):
+    errs = _pred_errors([{**PRED, **change}])
+    assert any(words in e for e in errs), errs
+
+
+def test_settled_prediction_is_shown_with_its_result():
+    p = {**PRED, 'status': 'missed', 'checked': '2026-11-28', 'outcome': 'It did not.', 'outcome_source': 'x.json'}
+    assert _pred_errors([p]) == []
+    v = site_build.pred_view(p, {'number': 'TTC-0001'}, today=TODAY)
+    assert v['label'] == 'Did not come true'
+    due = site_build.pred_view(PRED, {'number': 'TTC-0001'}, today=datetime.date(2026, 12, 3))
+    assert due['shown'] == 'due'          # past its date and unchecked: due, never a pass
+
+
+# ---- Typed schema for searches (site/search.schema.json) and provenance (site/provenance.schema.json) ----
+
+RUNS_PATH = os.path.join(ROOT, 'site', 'content', 'runs.yaml')
+
+
+def _runs():
+    return yaml.safe_load(open(RUNS_PATH, encoding='utf-8'))
+
+
+def test_search_and_provenance_schemas_are_valid_json_schemas():
+    jsonschema = pytest.importorskip('jsonschema')
+    jsonschema.Draft202012Validator.check_schema(site_build.SEARCH_SCHEMA)
+    jsonschema.Draft202012Validator.check_schema(site_build.PROVENANCE_SCHEMA)
+
+
+def test_every_search_matches_the_schema():
+    runs = _runs()
+    site_build.check_run_schema(runs)
+    site_build.check_run_paths(runs)
+
+
+def test_every_provenance_file_matches_the_schema():
+    assert site_build.provenance_problems() == []
+
+
+def test_search_schema_names_the_field_and_the_fix():
+    pytest.importorskip('jsonschema')
+    r = copy.deepcopy(_runs()[0])
+    r['kind'] = 'comets'
+    r['funnel'][0]['n'] = 'many'
+    r['funnel'].append({'label': 'New leads (third stars', 'n': 2, 'not planets)': None})   # an unquoted comma in YAML
+    r['date'] = '24 Nov'
+    r['finished'] = '2026-11-24'
+    with pytest.raises(site_build.SchemaError) as e:
+        site_build.check_run_schema([r])
+    msg = str(e.value)
+    assert "kind: 'comets' is not allowed; use one of planets, stars" in msg
+    assert 'funnel[0].n' in msg and "unknown field 'not planets)'" in msg and 'quote a label' in msg
+    assert 'date' in msg and 'YYYY-MM-DD' in msg and "unknown field 'finished'" in msg
+    r = copy.deepcopy(_runs()[0]); del r['completeness']
+    with pytest.raises(site_build.SchemaError, match='missing required field "completeness"'):
+        site_build.check_run_schema([r])
+
+
+def test_search_paths_must_exist_and_claim_their_own_folder(tmp_path):
+    (tmp_path / 'searches' / 'TTS-0001').mkdir(parents=True)
+    (tmp_path / 'cases' / 'TTC-0001').mkdir(parents=True)
+    r = {'id': 'x', 'number': 'TTS-0001', 'source': 'searches/TTS-0002/'}
+    with pytest.raises(site_build.SchemaError, match='does not exist'):
+        site_build.check_run_paths([r], str(tmp_path))
+    r['source'] = 'cases/TTC-0001/'
+    with pytest.raises(site_build.SchemaError, match='its folder searches/TTS-0001/ must be its source'):
+        site_build.check_run_paths([r], str(tmp_path))
+    r['folders'] = ['searches/TTS-0001/']
+    site_build.check_run_paths([r], str(tmp_path))
+
+
+def test_provenance_check_fails_on_bad_files(tmp_path):
+    import provenance
+    good = provenance.record(model='claude-opus-5-5')
+    d = tmp_path / 'searches' / 'TTS-0099'
+    d.mkdir(parents=True)
+    assert site_build.provenance_problems(str(tmp_path)) == ['searches/TTS-0099/: no provenance.json (write it with tools/provenance.py)']
+    (d / 'provenance.json').write_text(json.dumps(good))
+    assert site_build.provenance_problems(str(tmp_path)) == []
+    bad = dict(good, model='an AI assistant', git_dirty='no', inputs={'a.csv': 'abc'})
+    del bad['utc']
+    (d / 'provenance.json').write_text(json.dumps(bad))
+    msgs = '\n'.join(site_build.provenance_problems(str(tmp_path)))
+    assert 'missing required field "utc"' in msgs and 'git_dirty' in msgs and 'inputs.a.csv' in msgs
+    assert "model 'an AI assistant' is not a model id" in msgs
+    with pytest.raises(site_build.SchemaError):
+        site_build.check_provenance(str(tmp_path))
+
+
+def test_run_kinds_come_from_the_schema():
+    assert site_build.RUN_KINDS == ('planets', 'stars')
+    assert {r['kind'] for r in _runs()} <= set(site_build.RUN_KINDS)
+
+
+def test_toolkit_run_entry_matches_the_search_schema():
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from transit import report
+    e = report.run_entry('planet-run-9', 'Planet run 9', '2026-12-01', 'planets', '100 stars', 'Clean negative.',
+                         [('Stars searched', 100), ('Passed the gates', 0)], 'Not measured.', 'searches/TTS-0099/',
+                         number='TTS-0099')
+    assert site_build.schema_problems(e, site_build.SEARCH_SCHEMA) == []
+
+
+def test_every_search_field_is_documented():
+    readme = open(os.path.join(ROOT, 'site', 'README.md'), encoding='utf-8').read()
+    section = readme.split('### Searches (runs.yaml)')[1].split('\n## ')[0]
+    fields = list(site_build.SEARCH_SCHEMA['properties']) + ['label', 'n', 'note']
+    missing = [k for k in fields if not re.search(rf'(^|\s|`|{{){k}:', section, re.M)]
+    assert missing == [], f'site/README.md "Searches" does not document {missing}'
+
+
+def test_every_search_is_in_the_searches_readme():
+    readme = open(os.path.join(ROOT, 'searches', 'README.md'), encoding='utf-8').read()
+    missing = [r['number'] for r in _runs() if f'[`{r["number"]}/`]' not in readme]
+    assert missing == [], f'searches/README.md has no row for {missing}'
+
+
+def test_every_page_counts_views_once(built):
+    """Derek asked for GoatCounter page counts (28 Nov): every page carries the snippet once, from base.html."""
+    tag = '<script data-goatcounter="https://transit-trials.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+    pages = [p for p in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True)
+             if 'http-equiv="refresh"' not in open(p, encoding='utf-8').read()]   # redirect stubs are not page views
+    assert len(pages) > 20
+    for page in pages:
+        assert open(page, encoding='utf-8').read().count(tag) == 1, os.path.relpath(page, site_build.OUT)

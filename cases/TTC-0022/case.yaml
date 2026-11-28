@@ -81,3 +81,42 @@ code_name: Outpost
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  items:
+  - label: Vora 2026, Zenodo preprint
+    url: https://zenodo.org/records/23390317
+    id: doi:10.5281/zenodo.23390317
+    says: Reports a 36.34-day, 3.75-Earth-radius sub-Neptune candidate from four TESS transits, and says it remains
+      a candidate without high-resolution imaging.
+  - label: Vora 2026, arXiv:2610.26056
+    url: https://arxiv.org/abs/2610.26056
+    id: 2026arXiv261026056V; arXiv:2610.26056; doi:10.48550/arXiv.2610.26056
+    says: 'The same paper on arXiv: FPP 0.003 ± 0.004, timing scatter 21.8 minutes, and a possible second signal
+      at 3.78 days.'
+  - label: Vora 2026, data products and analysis code
+    url: https://zenodo.org/records/23390274
+    id: doi:10.5281/zenodo.23390274
+    says: The author's light curves, transit times and fit results for the preprint.
+  - label: Vora 2026, pre-registered test of the 2027 transits
+    url: https://zenodo.org/records/23390325
+    id: doi:10.5281/zenodo.23390325
+    says: Registers in advance the predicted 2027 transit times (TESS Sector 114 on 19 Feb 2027, and a later ground-based
+      window) as a test of the candidate.
+  - label: Gaia Catalogue of Nearby Stars
+    url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
+    id: 2021A&A...649A...6G
+    says: Lists the star within 100 pc, at 66.8 pc.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2027-04-30
+    when: "19 Feb 2027, TESS Sector 114"
+    claim: "A dip arrives on 19 February 2027 around 11:30 UTC (within about 40 minutes), between 0.16% and 0.25% deep."
+    who: data
+    how: "TESS Sector 114 photometry once it reaches MAST. The time is 17 orbits of 36.33986 days after the author's reference dip; 40 minutes is three times the 13-minute uncertainty from the period's error alone. The depth range is the spread of single dips so far."
+    basis: "the author's period and reference time, and our per-sector depths (searches/TTS-0010/data/vet_A_tc.json)"
+    blind: full

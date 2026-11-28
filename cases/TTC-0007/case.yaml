@@ -3,19 +3,20 @@ id: TIC 38699429
 name: TIC 38699429.01
 code_name: Ember
 kind: planet-candidate
-verdict: survives
+verdict: strong
 order: 1
 found: {date: 2026-11-25, run: planet-run-1}
 headline: A possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away.
 summary: |
   Every 11.72 days this faint red dwarf dims by nearly 3% for about an hour and a half. If a planet
   causes it, the planet is about three times as wide as Earth and receives about 70% of the sunlight
-  Earth does. It has passed three rounds of attempts to disprove it using public data.
+  Earth does. It has passed three rounds of attempts to disprove it using public data, and the standard false-positive
+  calculator puts it just under this project's 1.5% line, which makes it a Strong candidate.
 
   It is a **planet candidate**, not a planet. Confirming it needs a measurement of its mass or sharp
   imaging from a large telescope, which this project cannot do.
-status_line: Vetted candidate. Not confirmed, not submitted anywhere.
-publication: {state: drafted, note: "A paper draft exists but is kept outside the public repository. It has not been sent to a journal, preprint server or catalogue."}
+status_line: Strong candidate. Not confirmed. Data archived on Zenodo (28 Nov 2026); not submitted to ExoFOP or a journal.
+publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24621292)", date: 2026-11-28, go_ahead: 2026-11-28, url: "https://doi.org/10.5281/zenodo.24621292", note: "Derek archived the light curve, transit fit, test results and false-positive scores himself, as a dated record. It does not claim the first detection: NASA's full-frame search flagged the signal in 2024. Nothing has been sent to ExoFOP or a journal."}
 facts:
   - {label: Star, value: "M5 red dwarf, 0.166 Sun radii, 0.137 Sun masses", source: paper/data/stellar.json}
   - {label: Distance, value: "57.4 parsecs (about 190 light-years)", source: Gaia DR3 parallax}
@@ -59,7 +60,7 @@ tests:
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists no eclipsing binary star anywhere within 2 arcminutes, so no neighbour can be making the dip."}
   - {test: gaia_rv_scatter, outcome: unmeasured, result: "The star is too faint (Gaia G = 16.8) for Gaia to measure its velocity, so this check could not be made. It counts neither for nor against the candidate."}
   - {test: companion, outcome: caveat, result: "Gaia sees a single, steady star (RUWE 1.09). But the star is 0.34 magnitudes brighter than typical for its colour, so a faint companion closer than about 1 arcsecond is possible. Hosts below 0.09 Sun masses are excluded."}
-  - {test: fpp, outcome: caveat, result: "Updated 27 Nov 2026: averaged over 20 runs on the latest fit, TRICERATOPS gives a 1.4% chance that this is not a planet on this star (range 1.1 to 1.7%), of which 0.5% (0.4 to 0.7%) is a nearby star. Validating needs the first number under 1.5% and the second under 0.1%, so it stays a candidate; it is not a rejection. The earlier figures (7.5% after removing nearby-star scenarios by hand, 17 to 19% as computed) used older inputs and only two runs, and are replaced. (source: paper/data/triceratops_20runs_2026-11-27.json)"}
+  - {test: fpp, outcome: caveat, result: "Updated 27 Nov 2026: averaged over 20 runs on the latest fit, TRICERATOPS gives a 1.4% chance that this is not a planet on this star (range 1.1 to 1.7%), of which 0.5% (0.4 to 0.7%) is a nearby star. The first number is under this project's 1.5% line for a Strong candidate (28 Nov 2026), but only just: the 20 runs spread from 1.1 to 1.7%. The score assumes the dip is real and a typical target. The calculator's authors would also want the second number under 0.1% before treating it as statistically validated, so this is not a validation and it stays a candidate. The earlier figures (7.5% after removing nearby-star scenarios by hand, 17 to 19% as computed) used older inputs and only two runs, and are replaced. (source: paper/data/triceratops_20runs_2026-11-27.json)"}
   - {test: independent, outcome: unmeasured, result: "Looked for the dip in archived images from the 4-metre Blanco telescope in Chile (DECam): 72 exposures on 25 nights from 2012 to 2019, but none falls within 3 hours of a transit (the closest is 7.9 hours away). Recorded as unmeasured, not as a pass. (source: searches/TTS-0023/data/nsc_38699429.csv)"}
   - {test: known, outcome: pass, result: "Second look by position, 26 Nov 2026: SIMBAD lists the star only in Gaia's nearby-stars catalogue, an ADS full-text search finds nothing, and the only catalogued variable within 3 arcminutes is a spotted star 150 arcseconds away. (source: searches/TTS-0023/data/catalogue_check.log)"}
   - {test: aperture, outcome: pass, result: "Our own photometry of 41 sectors: the share of the missing light inside one pixel (0.57) matches a fake dip planted on the target (0.50 ± 0.03), not one planted a pixel away (0.34 ± 0.03). Circles centred on the four stars 41 to 59 arcseconds away hold only the target's spill-over (0.14 to 0.28 units each, where 2.1 would sit on the true source). The faint star 14 arcseconds away is too close for this test; the two-star fit above covers it. Two cut-outs (sectors 13 and 30) were blank and are not counted. (source: searches/TTS-0023/data/apcal_38699429.json)"}
@@ -79,6 +80,7 @@ figures:
   - {src: falsify/figures/falsify_summary.png, caption: "Summary of the independent falsification pass.", alt: "Summary panels of the falsification tests."}
   - {src: figures/38699429_archival.png, caption: "Archival sky photographs: the star's present position was empty in 1983.", alt: "Old survey plates with the star's past and present positions marked."}
 links:
+  - {label: "Data record on Zenodo (DOI 10.5281/zenodo.24621292)", href: "https://doi.org/10.5281/zenodo.24621292"}
   - {label: "Profile of the star", href: star/README.md}
   - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
   - {label: Full report, href: REPORT.md}
@@ -102,4 +104,32 @@ highlight: {rank: 10}
 number: TTC-0007
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-25, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+  - {date: 2026-11-28, verdict: strong, why: "Promoted on Derek's go-ahead: still passes every vetting test, and the mean false-positive score of 20 TRICERATOPS runs with the corrected setup (27 Nov) is 1.44%, under the 1.5% line (range 1.05 to 1.73%). The nearby-star score, 0.53%, is shown but not part of this line."}
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  items:
+  - label: TESS-SPOC full-frame Data Validation report, Sectors 56-69
+    url: https://archive.stsci.edu/hlsps/tess-spoc/s0056-s0069/target/0000/0000/3869/9429/hlsp_tess-spoc_tess_phot_0000000038699429-s0056-s0069_tess_v1_dvr.pdf
+    id: hlsp_tess-spoc_tess_phot_0000000038699429-s0056-s0069_tess_v1_dvr (MAST obsid 380995221)
+    says: NASA's full-frame search found one repeating dip on this star at 11.718 days (detection strength 11.9,
+      16 transits seen) and did not flag it as an eclipsing binary.
+  - label: Gaia Catalogue of Nearby Stars (Gaia Collaboration, Smart et al. 2021)
+    url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
+    id: 2021A&A...649A...6G; doi:10.1051/0004-6361/202039498; arXiv:2012.02061
+    says: Lists the star among the stars within 100 parsecs, at a distance of 57.4 parsecs (VizieR J/A+A/649/A6/table1c,
+      Dist50 0.05744 kpc).
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "The case as archived on Zenodo on 28 Nov 2026 (record version 1.0).", doi: 10.5281/zenodo.24621292}
+  - {version: "2.0", date: 2026-11-28, verdict: strong, pipeline: v1.0, why: "Promoted to Strong candidate on Derek's go-ahead (mean FPP 1.44% over 20 runs). Every number is unchanged from version 1.0, the copy on Zenodo; only the rating changed."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-02
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 sees a single, steady star: no orbit solution and a fit-quality score (RUWE) below 1.4."
+    who: data
+    how: "The star's entry in Gaia DR4. We expect this, since DR3 already looked steady (RUWE 1.09); it is a consistency check, not a test of the planet. A companion star would not rule the candidate out, but would make the dip's size and origin uncertain again. TESS has no visits planned before September 2028, so this is the nearest check."
+    basis: "Gaia DR3 (RUWE 1.09, no orbit solution)"
+    blind: full

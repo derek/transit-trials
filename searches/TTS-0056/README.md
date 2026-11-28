@@ -1,0 +1,59 @@
+# Going back over old decisions (audit follow-up, 27-28 Nov 2026)
+
+**In plain words:** the method audit ([docs/METHOD_AUDIT.md](../../docs/METHOD_AUDIT.md)) pointed out two kinds of old
+decision that nobody had gone back to. First, signals that were thrown out by a check we later found was too strict
+(finding 7). Second, two weak leads from the very first planet run that were set aside and never tested again,
+while the stars we liked got test after test (finding 10). This folder goes back to both. Neither part is finished:
+what is done and what is still waiting is stated below.
+
+## 1. The two leads from planet run 1 (`scripts/leads_deep.py`)
+
+TIC 167088080 (dips every 0.97995 days) and TIC 289623211 (every 2.30312 days) were written down as leads on
+25 Nov and not looked at again. On 27 Nov both were put through today's search and cheap checks
+(`periodic_gates_v6`): both signals are found again and both pass. They then went to the deep tests
+(`deep_tests_v6`).
+
+| Star | Cheap checks | Deep tests | Where it stands |
+| --- | --- | --- | --- |
+| TIC 167088080 | pass (all-data score 27.0, cutoff 14.86) | **fails LEO-Vetter**, the independent vetting package, which flags it as a false alarm: a signal that does not look like a real repeating dip | Unconfirmed signal, with a failed test. Not a candidate |
+| TIC 289623211 | pass (all-data score 38.4; the per-season score, 10.2, is below its cutoff of 12.0) | not finished when this was written (the false-positive calculation, 20 repeats, ran for more than three hours) | Unconfirmed signal. Result to follow |
+
+More on TIC 167088080, from `data/leads_deep.json`: the dip is 0.08% deep and too weak to be located in the
+pixels, so which star dims is not measured; the shape test is not measured either. The new held-out check sees the
+signal again in data that had no say in its timing (S/N 5.2 in the weaker direction), but at half the depth of the
+other half of the data, the edge of what that check accepts. A dip whose depth halves between two halves of the
+data fits LEO-Vetter's verdict. Neither star gets a case page from this: one failed a test, the other is unfinished.
+
+A first pass on a fresh cloud machine lacked the LEO-Vetter and TRICERATOPS packages, so those two tests came
+back "not measured" for want of software. That run is marked superseded in the verdicts table
+(`2026-11-28_run1-leads-deep-2026-11-27_3a67b4`); the numbers above are from the repeat with both installed
+(`..._6864ca`).
+
+## 2. Signals thrown out by checks that were later loosened (`scripts/revet_overstrict.py`)
+
+Two checks were found too strict and have since been replaced: the "no single dip carries too much of the signal" check
+(its old cutoff rejected every signal with exactly three dips, by arithmetic) and the flatness check (measured
+without bridging over the dips). The signals they had already rejected were never looked at again.
+
+`scripts/revet_overstrict.py list` pulls them from the shared verdicts table: **330 signals on 116 stars** whose
+final verdict was one of those two checks under the old gate versions (`data/overstrict_signals.csv`):
+
+| Search sample | Single-dip check | Flatness check |
+| --- | --- | --- |
+| K dwarfs (planet run 3) | 252 | 68 |
+| Sun-like stars, southern zone | 5 | 0 |
+| Faint red dwarfs, northern zone | 3 | 0 |
+| Nearest 500 orange and red dwarfs | 2 | 0 |
+
+`scripts/revet_overstrict.py run` searches each of the 116 stars again and judges every signal with today's
+gates. **It has not produced a result yet.** On the night of 27-28 Nov NASA's archive (archive.stsci.edu) refused
+connections and these stars' light curves are not in our shared cache, so every star came back "not measured".
+Nothing was counted from that attempt. The run picks up where it stops and will be repeated when the archive
+answers; old rows are marked superseded only for signals that then pass.
+
+## What this does not show
+
+- Two leads is not a sample. The audit's point stands: follow-up effort went to favoured stars. A fair measure
+  needs a random draw of rejected signals, which part 2 provides once it runs.
+- A signal that comes back after a check was loosened passes a rule decided after it was first seen, so it starts
+  again as an unconfirmed signal (AGENTS.md, "motivated by" rule).

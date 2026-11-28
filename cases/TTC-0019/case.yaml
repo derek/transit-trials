@@ -52,3 +52,44 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step
   - {who: data, what: "Gaia DR4 (December 2026) should show the star's own small orbit if the third star is real."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  items:
+  - label: Chen et al. 2026, ApJS 286, 68
+    url: https://ui.adsabs.harvard.edu/abs/2026ApJS..286...68C/abstract
+    id: 2026ApJS..286...68C
+    says: A study of flares in TESS eclipsing binaries that uses TIC 350132371 as an example of a flaring binary,
+      giving component masses of 1.29 and 1.46 solar masses.
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 350132371 as an eclipsing binary with a 1.0318-day period from TESS sectors 16-18 and 24.
+  - label: Tu et al. 2021, ApJS 253, 35
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJS..253...35T/abstract
+    id: 2021ApJS..253...35T
+    says: Finds superflares on this star and, using the TESS pipeline values of the time, calls TOI 1425.01 a hot
+      Jupiter candidate.
+  - label: Howard 2022, MNRAS 512, L60
+    url: https://ui.adsabs.harvard.edu/abs/2022MNRAS.512L..60H/abstract
+    id: 2022MNRAS.512L..60H
+    says: Its flare survey of TOI hosts lists TOI 1425.01 with one flare counted (catalogue table).
+  - label: Umetani et al. 2025, PASJ 77, 86
+    url: https://ui.adsabs.harvard.edu/abs/2025PASJ...77...86U/abstract
+    id: 2025PASJ...77...86U
+    says: Includes TOI-1425.01 in a search for planetary rings but could not fit its dip length from the folded
+      light curve.
+  - label: Marcadon 2025, RNAAS 9, 275
+    url: https://ui.adsabs.harvard.edu/abs/2025RNAAS...9..275M/abstract
+    id: 2025RNAAS...9..275M
+    says: Lists TIC 350132371 among variable stars it detected in TESS, with a 1.0318-day period (catalogue table).
+  - label: Canto Martins et al. 2020, ApJS 250, 20 (rotation periods of 1000 TESS candidates)
+    url: https://ui.adsabs.harvard.edu/abs/2020ApJS..250...20C/abstract
+    id: 2020ApJS..250...20C
+    says: Finds a 1.99-day brightness cycle on this star in TESS sectors 16-18, about twice the 1.032-day dip period.
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Lists 9 NASA detections of this star at 1.03 days; all are labelled false positives (not planets).
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
