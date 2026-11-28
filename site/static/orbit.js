@@ -64,7 +64,6 @@
     var m = D.masses, m12 = m[0] + m[1], mAll = m12 + m[2];
     var R1 = D.radii[0], R2 = D.radii[1], L = D.light, U1 = D.limb[0], U2 = D.limb[1];
     var names = D.names || ['larger star of the pair', 'smaller star of the pair', 'third star'];
-    var SZ = D.sizes || [6, 4.5, 9];   // drawn disc sizes in the top view: pair star 1, pair star 2, third star
     var measured = D.measured_years || [y0, y0];
     function yearOf(t) { return y0 + (t - t0) / step * (D.years[1] - D.years[0]); }
     function timeOf(y) { return t0 + (y - y0) / (D.years[1] - D.years[0]) * step; }
@@ -202,8 +201,8 @@
       }
       label(ctx, len < 7 ? (e3[2] > 0 ? 'you are looking from Earth' : 'Earth is straight ahead') : 'to Earth', g.w - 12, g.h - 34, 'right', C.accent, '600');
       var bodies = [
-        { p: px(third), r: SZ[2], c: C.star, name: names[2] },
-        { p: px(s1), r: SZ[0], c: C.s1 }, { p: px(s2), r: SZ[1], c: C.s2 }
+        { p: px(third), r: 9, c: C.star, name: names[2] },
+        { p: px(s1), r: 6, c: C.s1 }, { p: px(s2), r: 4.5, c: C.s2 }
       ].sort(function (a, b) { return a.p[2] - b.p[2]; });
       bodies.forEach(function (b) { disc(ctx, b.p[0], b.p[1], b.r, b.c, C.bg2); });
       var t3 = px(third), pc = px(pairC);
@@ -251,7 +250,12 @@
     function drawCurve(o, ecl) {
       var g = setup(el.lc, 200), ctx = g.ctx, gap = 18, padL = 42, padT = 46, padB = 30;
       var pw = (g.w - padL - gap - 8) / 2, ph = g.h - padT - padB;
-      var titles = ['Deep eclipse: small star in front', 'Shallow eclipse: small star behind'];
+      // name each eclipse by its measured depth: near-twin pairs have two almost equal eclipses, and in some
+      // pairs the eclipse with the small star behind is the deeper one
+      var d0 = ecl[0].depth, d1 = ecl[1].depth, twin = Math.abs(d0 - d1) < 0.15 * Math.max(d0, d1);
+      var titles = twin ? ['One eclipse: small star in front', 'Other eclipse: small star behind']
+        : d0 >= d1 ? ['Deep eclipse: small star in front', 'Shallow eclipse: small star behind']
+        : ['Shallow eclipse: small star in front', 'Deep eclipse: small star behind'];
       ecl.forEach(function (e, n) {
         var x0 = padL + n * (pw + gap);
         function X(h) { return x0 + (h + WIN) / (2 * WIN) * pw; }
@@ -281,6 +285,8 @@
       var d = ecl[0].depth, s = ecl[1].depth, txt;
       if (d < 0.0005 && s < 0.0005) txt = 'No eclipses from Earth: the two stars pass above and below each other.';
       else if (s < 0.0005) txt = 'One eclipse per orbit dims the light by ' + pc(d) + '; the other line-up still misses.';
+      else if (Math.abs(d - s) < 0.15 * Math.max(d, s)) txt = 'Each orbit has two eclipses of almost the same depth (' + pc(d) + ' and ' + pc(s) + ' dimmer).';
+      else if (s > d) txt = 'Each orbit has a deep eclipse (' + pc(s) + ' dimmer, small star behind) and a shallow one (' + pc(d) + ').';
       else txt = 'Each orbit has a deep eclipse (' + pc(d) + ' dimmer) and a shallow one (' + pc(s) + ').';
       txt = yr + ', ' + when + '. ' + txt + ' The pair’s orbit is ' + off + '° away from exactly edge-on.';
       if (txt !== lastRead) { lastRead = txt; el.read.textContent = txt; }
