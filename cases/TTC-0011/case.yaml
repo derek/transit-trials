@@ -25,7 +25,7 @@ summary: |
   sometimes came back on a very faint star 19 arcseconds away. On 27 November we ran a calibrated version over 33
   sectors. Fake dips were put on the target and on that faint star, and the real dip was compared with both sets.
   It looks like the target fakes and nothing like the neighbour fakes (8 times their scatter away). Every other
-  star bright enough was already excluded. It isn't validated: the false-positive chance is about 6%, and a
+  star bright enough was already excluded. It isn't validated: the false-positive chance is about 8% (mean of 20 runs), and a
   companion closer than 2 arcseconds can't be seen from here.
 status_line: Candidate that survives every vetting test. Not validated, not submitted anywhere.
 facts:
@@ -34,7 +34,8 @@ facts:
   - {label: Star, value: "Sun-like, 1.29 solar radii, 1.0 solar masses, 387 parsecs, Gaia G 12.1", source: data/star.json}
   - {label: Size if on the target, value: "2.9 Earth radii (2.7-3.2)", source: data/fit_tess-spoc.json}
   - {label: Mass limit from Gaia speeds, value: "under 63 Jupiter masses", source: data/gaia.json}
-  - {label: TRICERATOPS FPP, value: "0.058-0.066 over three runs", source: data/fpp_adjusted.json}
+  - {label: TRICERATOPS FPP, value: "mean 0.084 over 20 runs (range 0.077 to 0.090); NFPP 0.018 (0.016 to 0.019)", source: data/triceratops_20runs_2026-11-28.json}
+triceratops: {runs: ["data/triceratops_20runs_2026-11-28.json"], adjusted: false, superseded: ["data/tri_s*.json"], note: "Twenty runs on 28 Nov 2026 (UTC) with the corrected setup (deep_tests_v5): the final fit's depth, one exposure length with its own noise level, the background-star scenarios included. Assumes the dip is real and a typical target. The 20-run range (0.077 to 0.090) sits above the three earlier runs (0.058 to 0.066); the inputs differ (the earlier script used a deeper dip, 437 ppm against the fit's 359 ppm, and binned the data), so the two sets are not the same measurement.", superseded_note: "Three single runs from a separate script on 26 Nov 2026 (0.058 to 0.066), before the 20-run method."}
 tests:
   - {test: known, outcome: info, result: "TOI-7900.01 from MIT's faint-star search; no other TOI, NASA detection or variable star at a related period within 10 arcminutes; no papers."}
   - {test: second_pipeline, outcome: pass, result: "TESS-SPOC (25 sectors) and QLP (41 sectors) both show it: 437 ± 48 and 530 ± 51 ppm."}
@@ -45,7 +46,7 @@ tests:
   - {test: faint_neighbour, outcome: pass, result: "With all 33 sectors the only star the pixels did not exclude was the G 20.0 one 19\" away (it would need a 63% eclipse), and the calibrated test now excludes it. DECam's archive has 5 images of it, none during a dip."}
   - {test: companion, outcome: pass, result: "Gaia's speed scatter (3.4 km/s) excludes a companion over 63 Jupiter masses on the target. A companion star of 0.3 solar masses or less hosting the dip makes the shape worse by Δχ² 25 or more; a bigger one still gives a body under 7 Earth radii."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. Fake odd/even, secondary and oversized signals were flagged; a fake V-shaped one this shallow was not."}
-  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.058-0.066 over three runs. Validation needs under 0.015."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.084 as the mean of 20 runs (range 0.077 to 0.090), NFPP 0.018 (0.016 to 0.019). Both lines are missed (0.015 and 0.001), so it stays Vetted; not a rejection. Assumes the dip is real and a typical target. Re-run on 28 Nov 2026 (UTC); three earlier runs (0.058 to 0.066, made with a deeper dip and binned data) are replaced."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 3.4 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 1.61 days, not the 11.244-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -68,4 +69,4 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-27, verdict: survives, why: "A new pixel check ruled out the neighbouring stars, and it passed every vetting test."}
 follow_up:   # worth following up: the specific next step
   - {who: professional, what: "Sharp (high-resolution) imaging to look for a companion star within 2 arcseconds."}
-scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
+scores_updated: 2026-11-28   # date of the newest TRICERATOPS run shown (git date of its file)
