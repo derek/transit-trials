@@ -99,6 +99,12 @@ jobs:
     if: needs.scope.outputs.scope == 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # One maths-library thread per worker: the scorecard already runs one worker per core. On 2 cores
+      # this took the fast tier from 958 s to 847 s locally (28 Nov 2026, one run each, same 6 passes).
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v4
         with:
