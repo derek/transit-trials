@@ -77,7 +77,9 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR (every catalogue within 2 arcseconds,
+    plus 17 binary and variable-star catalogues), VSX and ExoFOP; repeated by the scripted look-up tools/literature.py on
+    28 Nov (literature/literature_lookup.json)
   items:
   - label: Chakraborty et al. 2020, MNRAS 499, 4011 (weirddetector signal list)
     url: https://ui.adsabs.harvard.edu/abs/2020MNRAS.499.4011C/abstract
@@ -106,3 +108,18 @@ literature:
     id: 2021MNRAS.506..150B
     says: Public GALAH DR3 release whose spectrum of this star (9 Jan 2017) gives Teff 5924 K and radial velocity
       29.5 km/s.
+  - label: Osborn et al. 2020, A&A 633, A53 (neural-network classification of TESS signals)
+    url: https://ui.adsabs.harvard.edu/abs/2020A%26A...633A..53O/abstract
+    id: 2020A&A...633A..53O
+    says: Its table of NASA 2-minute detections (sectors 1-3) lists this star's 10.294-day signal, which the network
+      scored as planet-like, not as an eclipsing binary.
+  - label: Bashi & Tokovinin 2024, A&A 692, A247 (triple-star candidates from Gaia)
+    url: https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.247B/abstract
+    id: 2024A&A...692A.247B
+    says: Lists the star (Gaia DR3 5268829762908402560) among 70,610 Gaia sources with an accelerating path, RV scatter
+      3.7 km/s. It is not among the 3,115 the paper flags as likely close binaries, and no third star is proposed.
+  - label: ExoMiner++ catalogue 2025, AJ 170, 287 (machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Lists 54 NASA 2-minute detections of this star, 47 of them at 10.29 days and 3 at 20.59 days; every one is
+      labelled a false positive (not a planet), and its training table labels five of them eclipsing binaries.
