@@ -1,0 +1,88 @@
+# Process notes: Gaia DR4 searches (started 2026-11-26)
+
+Purpose: every gate, threshold and process step, and every change relative to the TESS
+planet runs (discovery-tess-planets/candidate2, candidate3), so it can go into the
+transit-trial guide. Gate names: GA* = Gaia light-curve gates (see scripts/gaia_gates.py).
+
+## Data and access (checked 2026-11-26)
+- DR4 release 2 Dec 2026; data 2014-07-25 to 2020-01-20 (66 months). Light curves are
+  DataLink-only: `epoch_photometry` (one point per field-of-view crossing, G/BP/RP, 7.2 TB)
+  and `epoch_photometry_ccd` (the 9 separate G-band CCD measurements per crossing, 23 TB).
+  Columns from the draft data model (dl/gaia-dr4-prerelease-draft-data-model.pdf).
+- DR4 ships Gaia's own lists: `vari_planetary_transit` (1,007 candidates) and
+  `vari_eclipsing_binary` (2.39 M). Both are novelty gates (GA0b).
+- ESA archive (gea.esac.esa.int) currently answers every URL with a static placeholder
+  page. Bulk files work at cdn.gea.esac.esa.int (S3 listing via gaia.eu-1.cdn77-storage.com);
+  a Gaia/gdr4/ folder exists there but is empty. Heidelberg ARI TAP serves DR3 tables but no
+  epoch photometry.
+- NEW (coordinator, 2026-11-26): use the shared cache /mnt/project-files/shared-data
+  (lccache) for all downloads from now on, incl. DR4 epoch photometry via lc.cached_url;
+  lc.FetchError = "unmeasured". The DR3 test light curves (data/dr3lc/) were fetched before
+  the cache existed, by scripts/fetch_dr3.py (185 bulk files, kept only the 214 DR3
+  candidates + 400 random stars per file).
+
+## Known-answer set
+- The 214 DR3 Gaia transit candidates: 181 match a TOI within 3" (168 known planets),
+  174 match a confirmed transiting planet. Truth periods from TESS (data/dr3_cands_truth.csv).
+  Gaia-1b (DR3 3026325426682637824) and Gaia-2b (DR3 1107980654748582144) are in it.
+
+## Lesson 1 (2026-11-26): Gaia-only periods are usually wrong
+On DR3 sampling (median ~50 points over 34 months), our search put the TESS period at the
+top for 7% of the known hot Jupiters (19% within the top 10 peaks); Gaia DPAC's own published
+DR3 periods matched TESS for 12%. The dips are real (SNR at the true ephemeris often > 10),
+but 2-4 dip points fit many periods. Consequence for the design:
+- the Gaia stage is a DIP-STAR finder that outputs a short list of allowed periods;
+- the period must come from independent data (TESS FFI, ZTF): gate GA8;
+- DR4's doubled baseline and point count is expected to help; measured by injection tests.
+
+## Search (scripts/gaiats.py)
+- Relative G flux; slow trend removed with a +-30 d running median (+-5 d ate ~25% of the
+  depth, because a Gaia visit holds only a handful of points); dips are never clipped;
+  only > 5 sigma brightenings dropped; errors inflated to the robust scatter.
+- Box search over windows that start at real data points (exact maximum, O(N) per trial
+  period); duration tied to the star's density (central duration and half of it);
+  frequency step keeps phase drift over the baseline < duration/3; P = 0.4-20 d.
+- A window must contain >= MIN_EVENTS separate transit events (cycle numbers), so one
+  outlier can never be a detection. Top 10 distinct peaks kept for the GA8 period check.
+
+## Gates (scripts/gaia_gates.py) and self-tests (scripts/test_gaia_gates.py)
+See the docstring of gaia_gates.py for the full table (GA0-GA8). NEW vs TESS runs:
+GA3 Gaia scanning-law periods (6 h spin harmonics, 63 d precession harmonics);
+GA4 per-CCD consistency (DR4 only: a real dip shows in >= 7 of 9 CCDs of the same crossing,
+a cosmic ray or bad column does not); GA5 colour (BP/RP depth must match G);
+GA7 Gaia close-neighbour/blend indicators (RUWE, ipd_frac_multi_peak).
+- Self-test result 2026-11-26: all 23 gates go red on purpose. The fail-closed test caught
+  two real bugs before any data were run: (1) Python min(8, NaN) returns 8, so a missing
+  half-series SNR passed GA1; (2) a missing VSX / neighbour answer passed because
+  `not None` is True. Both fixed (explicit `is False` / both-values checks).
+
+## Hidden-companion checks
+- Predictions for the 6 stars written BEFORE DR4: companion_predictions.md.
+
+## Lesson 2 (2026-11-26): injection tests (scripts/inject.py, data/inject_v1.csv)
+Real DR3 time stamps + per-point errors of 1,666 quiet DR3 stars; DR4-like = DR3 times plus a
+copy shifted by 1,038 d (approximation; the true DR4 scanning law past 2017-05 is not public).
+No-transit trials: max SNR 5.4 (DR3) / 5.7 (DR4-like) over 60 trials each; the real cutoff
+must come from the flipped-light-curve null over the full DR4 sample (expected higher, ~7).
+Sun-like star, depth 1-3%: SNR > 7 in 23-33% (DR4-like) vs 27% (DR3); true period in top 10
+for 30-37% (DR4-like) vs 20-23% (DR3). Depth 0.3%: ~0-10%. M dwarf (density 10 g/cc): true
+in-transit points median 1-2 even in DR4, period top-10 <= 7%.
+CHANGED plan: priority on faint FGK stars with a joint Gaia+TESS period check (PLAN.md).
+
+## Search 2 (wobble) known-answer test (scripts/wobble.py)
+DR3 NSS orbits with possible companion < ~0.08-0.1 Msun (ADQL cut on a0/parallax vs period;
+Heidelberg sync TAP caps results at 100,000 rows, so the cut is done server-side): 871 orbits.
+11 match known RV planets/brown dwarfs at the same period; masses agree within 0-40%
+(e.g. HR 810 b 6.3 vs 6.2 MJ, Gaia-5b 22.5 vs 20.9 MJ, HIP 66074 b 7.3 vs 5.0 MJ).
+M1 here is from an approximate absolute-G table; DR4 FLAME masses will replace it.
+
+## Added 2026-11-26 (coordinator, from the single-transit run)
+- Two more hidden-companion targets: TIC 193980106, TIC 66692069 (companion_predictions.md).
+- NEW gate GA3b: no known asteroid at any in-transit Gaia epoch (scripts/asteroids.py, SkyBoT,
+  observer code 258 = Gaia). Implementation lessons: SkyBoT's text output returns an EMPTY body
+  both for "no asteroids" and for a failed query, so it cannot be trusted; the VOTable output
+  carries QUERY_STATUS=OK even when empty, so that is used. Positive control: asteroid
+  1996 JF7 found at 139" (86.0, +20.0, JD 2457389.5); no in-transit epochs, NaN time or
+  any error = unmeasured (gate cannot pass). Gate self-test now 24/24.
+- PITFALL: TIC's GAIA column can be a DR2 id that does not exist in DR3 (TIC 193980106);
+  lccache.gaia_dr3 then returned NaN silently. Fixed in lccache (2026-11-26): use lc.gaia_for_tic(tic).

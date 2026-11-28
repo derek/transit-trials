@@ -11,7 +11,7 @@ Reads the changed file paths (one per line) on stdin and prints one word:
 It fails towards "full". An empty list, a path it does not recognise, or any file under tools/,
 calibration/, .github/, a requirements file, a test data file, one of the slow tests themselves or a
 search folder named in tools/ or the slow tests means the whole suite runs. Case folders, reports,
-docs and the website cannot change how a signal is found or judged, so they get "quick".
+docs, the nightly ops/ backup and the website cannot change how a signal is found or judged, so they get "quick".
 
 A nightly run of the full suite on main (.github/workflows/ci.yml, schedule) catches anything this
 rule wrongly treats as safe.
@@ -37,7 +37,7 @@ SLOW_TESTS = (SCORECARD_TEST, 'tests/test_toolkit_search.py', 'tests/test_toolki
               'tests/test_toolkit_circumbinary.py')
 
 # Folders and top-level files that the slow tests never read. Everything else counts as code.
-QUICK_DIRS = ('cases/', 'docs/', 'reviews/', 'site/')
+QUICK_DIRS = ('cases/', 'docs/', 'ops/', 'reviews/', 'site/')  # ops/: the nightly backup of project files (tools/backup_state.py)
 QUICK_FILES = ('README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'LICENSE-CC-BY-4.0.txt', 'CHANGELOG.md', '.zenodo.json',
                'tests/test_site.py')
 SEARCH_ID = re.compile(r'searches/(TTS-\d{4})/')

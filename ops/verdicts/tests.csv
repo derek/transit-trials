@@ -1,0 +1,145 @@
+name,group,meaning,threshold_hint
+verdict,verdict,"Overall conclusion for this star or signal after all tests (pass = still a candidate / survives; fail = ruled out). Reason says why.",
+search.screened,search,"Star was in this search's sample and its data were searched. Value = number of signals examined (or best statistic).",
+search.sde,search,"Strength of the best periodic box-search peak (signal detection efficiency).","run1/run2: > 9 (later found too loose; null max ~17, 0.1% FAP ~26)"
+search.seasons,search,"Signal comes from >= 2 observing seasons, none giving > 80% of it.",">= 2 seasons > 15%, max < 80%"
+search.contrast,search,"Best peak stands out from the star's other peaks (peak / median of weakest 3).","> 1.5"
+search.shortlist,search,"Did any signal of this star pass the search-stage cuts (SDE, seasons, contrast) to be shortlisted?",
+search.dip_bump_ratio,search,"Run 3 detection statistic: dip signal / strongest signal in the upside-down light curve.","> null maximum"
+search.bls_snr,search,"EB search: box-search SNR of the best period.","> 15"
+search.bls_sde,search,"EB search: box-search SDE of the best period.","> 7"
+search.ses,search,"Single-transit search: single-event statistic of the dip.","> null max after gates (30.9)"
+novelty.known_object,novelty,"Not already a TOI, CTOI, confirmed planet or catalogued variable/EB at this period (or a harmonic).","period match 0.3%"
+novelty.spoc_tce,novelty,"Not already a NASA SPOC detection (TCE) at this period or event time.","0.3% period / 0.3 d time"
+novelty.literature,novelty,"No prior claim in ADS / SIMBAD / VizieR / VSX.",
+vet.odd_even,vet,"Odd and even transits have the same depth (sigma of difference).","< 3 sigma"
+vet.secondary,vet,"No secondary eclipse at phase 0.5 (sigma).","< 3 sigma"
+vet.oot_chi2,vet,"Out-of-transit folded light curve is flat (chi2 per dof).","< 3"
+vet.rotation_alias,vet,"Period is not the star's rotation period, 2x or 1/2x.","not within 1%"
+vet.single_event,vet,"No single transit gives > 30% of the total signal.","< 0.3"
+vet.season_snr,vet,"Every season detects it (minimum season SNR).","> 2"
+vet.snr,vet,"Total transit signal-to-noise.","> 7"
+vet.depth_positive,vet,"Folded depth is a dip, not a bump.","> 0"
+vet.transit_count,vet,"Number of individual transits observed.",">= 3"
+vet.size,vet,"Implied radius (undiluted) is planet-sized (Earth radii).","run2: < 8 Re; single-transit: < 24 Re"
+vet.duration,vet,"Transit duration fits the star (observed / expected; or shortest allowed period).","0.25-2.0"
+vet.consistency,vet,"Median / mean single-transit depth (real planets give similar dips).","> 0.5"
+vet.eye,vet,"Phase-folded plot looks like a transit or eclipse.",
+vet.full_battery,vet,"Passed all automatic light-curve vetting gates of the run (summary row).",
+single.common_mode,single,"C1: not a busy time on this camera (Poisson p).",">= 0.01"
+single.coverage,single,"C2: data coverage in and around the event.",">= 70% in, >= 60% each side"
+single.edge,single,"C3: away from gaps and sector edges (days).",">= 0.5"
+single.quality_flags,single,"C4: no pointing / desaturation / exclude flags near the event (count).","0"
+single.background,single,"C5: background flat (|z|).","< 4"
+single.centroid,single,"C6: centroid steady (z).","< 5"
+single.symmetry,single,"C7: first and second half of the dip match (z).","not (> 3 sigma and > 30%)"
+single.bump,single,"C8: no opposite-sign bump within 1 d (max bump sigma).","not (2 bins > 4 or 1 bin > 6)"
+single.local_depth,single,"C9: depth re-measured locally (sigma).",">= 5"
+single.quiet_star,single,"C10: star is quiet (scatter / white-noise expectation).","< 2.5"
+single.metrics,single,"C0: metrics could be computed at the event time.",
+single.asteroid,single,"A1: no known asteroid (V <= 19) within 3' at event time (SkyBoT).",
+single.auto_gates,single,"Passed every automatic single-transit gate (summary row).",
+pixel.host,pixel,"Difference imaging / PSF host fit: the dip or eclipse is on this star, not a neighbour.",
+pixel.centroid,pixel,"Difference-image centroid offset from the target (arcsec).",
+holdout.new_sectors,holdout,"Signal recovered in data not used by the search (later sectors / other years).",
+stellar.density_match,stellar,"Transit-derived stellar density agrees with the measured star; not grazing.","< 3 sigma; b < 0.9"
+stellar.luminosity_match,stellar,"EB: luminosity predicted from the eclipse fit matches Gaia.",
+shape.radius_ratio,shape,"Transit shape rules out a large (stellar) radius ratio.",
+fpp.triceratops,fpp,"TRICERATOPS false-positive probability.","< 0.015 to validate"
+etv.screened,etv,"EB was eclipse-timed; value = ranking score.",
+etv.amplitude_vs_null,etv,"Timing wobble size / largest wobble from own-noise injections.","> 5x"
+etv.injection_recovery,etv,"Injected wobbles recovered (size and period).",
+gaia.companion,gaia,"Gaia DR3 independent sign of a companion (RUWE, acceleration, orbit).",
+vet.leo,vet,"LEO-Vetter (Kunimoto et al. 2025) flux-level vetting: no false-alarm (FA) or false-positive (FP) flag. Second opinion only.","no FA/FP flag"
+pixel.faint_neighbour,pixel,"Faint-neighbour limit: catalogued stars bright enough to cause the dip (dmag <= -2.5 log10 depth) that the pixel test does not exclude. Value = number not excluded.","0"
+cbp.eclipse_leftover,cbp,"Circumbinary hunt E3/E9b: dip is not a leftover of the binary's own eclipses (no dip at the same binary phase in other cycles, all-cycle and nearby-cycle folds; not part of a >=4-dip train spaced by whole binary periods).","fold < 3 sigma or < 30% of depth"
+cbp.sap_match,cbp,"Circumbinary hunt E4: dip also present in the raw SAP flux (SAP depth / PDC depth).","0.5-2"
+cbp.periodic,cbp,"Circumbinary hunt E9: dip is not one of >= 4 similar dips on one strict period (chance-corrected); strictly periodic dips are eclipses, not circumbinary transits.",
+cbp.multi_event,cbp,"Circumbinary hunt: quadrature-summed SES of the k (2-5) strongest consistent gated dips >5 d apart. Value = best S_k / its cutoff.","> null maximum of S_k"
+stellar.ellipsoidal,stellar,"No ellipsoidal (tidal egg-shape) brightness variation at half the orbital period; value = 3-sigma upper mass limit of a companion orbiting the target (Jupiter masses). Fails if a > 3-sigma wiggle implies > 13 Mjup.","limit < 13 Mjup"
+gaia.rv_scatter,gaia,"Gaia DR3 epoch-RV scatter rules out a heavy companion orbiting the target at the transit period; value = excluded mass (Jupiter masses, 99%). Supporting test.","<= 120 Mjup"
+ttv.screened,ttv,"Planet's transits were timed (TTV search); value = number of timed transits.",
+ttv.dchi2_vs_null,ttv,"Timing wobble or drift strength (calibrated delta-chi2 vs straight-line ephemeris) / pooled noise-baseline maximum.","> 1 (above the max of own-light-curve fakes of all stars)"
+ttv.amplitude_vs_own_noise,ttv,"Fitted timing wobble / largest wobble fitted to this star's own fake transits.","> 5x"
+ttv.spot_correlation,ttv,"Timing shifts do not track transit depth (|r|); starspot crossings move both.","< 0.5"
+ttv.leave_one_sector_out,ttv,"Timing signal survives dropping any one TESS sector (min calibrated delta-chi2).","> null max"
+ttv.injection_recovery,ttv,"Injected sinusoidal timing wobble recovered by the TTV gates.",
+vet.period_alias,vet,"Shorter periods P/2..P/5 tested: the extra epochs they predict in covered data show no dip. Value = smallest exclusion in sigma.","> 5 sigma"
+search.null_flip,search,"Targeted null: the claimed signal's box-search score beats the best score of the same star's upside-down light curve at any period. Value = real score at P; threshold = flipped max.","> flipped max"
+archival.plates,archival,"Old photographic plates (DSS) checked at the star's TESS-era position for a background star it now covers. Info if the star moved too little.",
+vet.secondary_any,vet,"Strongest dip at any phase 0.2-0.8 (eccentric secondary), in sigma.",< 5 sigma
+vet.vshape,vet,"Transit depth in the outer half of the window divided by the central half (box 1.0, V ~0.33).",> 0.5
+vet.centroid_ffi,vet,"Flux-weighted centroid shift in vs out of transit from FFI light-curve moments, in sigma. Weak: moves on target when neighbours share the aperture.",< 3 sigma
+spoc.centroid,spoc,SPOC DV difference-image centroid offset from the out-of-transit centroid (tce_dicco_msky / err).,< 3 sigma
+spoc.ghost,spoc,SPOC DV halo/core aperture correlation ratio (ghost diagnostic).,<= 4
+spoc.odd_even,spoc,SPOC DV odd/even depth statistic (tce_bin_oedp_stat).,<= 5
+spoc.secondary,spoc,SPOC DV weak-secondary maximum MES (tce_ws_maxmes).,<= 7.1
+novelty.ephem_match,novelty,"Another TOI on a different star within 10 arcmin has the same period (ratio 1,2,1/2 within 0.1%) and epoch (within 2 durations).",no match
+gaia.eb_neighbour,gaia,"A Gaia DR3 vari_eclipsing_binary source 2-120 arcsec away has the same period (ratio 1,2,1/2 within 0.5%) and is bright enough to make the dip. Validated 2026-11-26 (discovery-vetting-tests): 0/1347 planets fail.",no match
+gaia.eb_target,gaia,The target itself is in Gaia DR3 vari_eclipsing_binary at the same period.,no match
+gaia.rv_katz,gaia,"Gaia DR3 RV variability, Katz et al. 2023 cut: rv_chisq_pvalue<0.01 and rv_renormalised_gof>4 and rv_nb_transits>=10 fails.",not variable
+gaia.ruwe,gaia,Gaia DR3 RUWE of the target (unresolved companion indicator).,<= 1.4 (literature) or <= 1.575 (vetting study dev cut)
+gaia.ipd_multi_peak,gaia,Gaia DR3 ipd_frac_multi_peak (percent of windows with more than one peak).,<= 16
+gaia.ipd_harmonic,gaia,Gaia DR3 ipd_gof_harmonic_amplitude.,<= 0.094
+vet.crowding_slope,vet,Slope significance of per-sector depth vs (1-CROWDSAP)/CROWDSAP. Rejected 2026-11-26 (loses 5% of planets).,z <= 3.48
+vet.sector_depth_scatter,vet,chi2/dof of per-sector depths about their mean (2% floor).,<= 19.3
+gaia.rv_epoch_scatter,gaia,"Gaia DR3 epoch radial-velocity scatter, radial_velocity_error*sqrt(2*rv_nb_transits/pi), is larger than a planet allows; fail if > 8.4157 km/s (calibration/vetting_gates_v1.yaml). Unmeasured when the star has no RVS combined-spectrum RV (rv_method_used != 1, roughly G_RVS fainter than 12). Validated 2026-11-26 (discovery-vetting-tests). Not the same as gaia.rv_scatter, which records an excluded companion mass.",<= 8.4157 km/s
+search.comet_ses,search,"Exocomet search: single-event statistic of the best comet-shaped (sharp ingress, exponential egress) dip. Value = SES.",> null max after gates (exocomet_gates_v1: 52.1)
+single.comet_asymmetry,single,"S1: comet-shaped template beats its own time-reverse (dchi2, white-noise units).",>= 9
+single.repeats,single,R1: number of other dips on the same star with the same shape and >= 50% of the SES (a train of dips is an eclipsing binary).,<= 1
+single.flare,single,C8 (exocomet search): largest upward spike within 1 d of the dip (sigma).,< 5
+single.sap_match,single,C7 (exocomet search): dip also in raw SAP flux (crowding-corrected SAP/PDC amplitude).,0.5-2
+single.depth_max,single,P1 (exocomet search): dip depth not larger than any exocomet dip seen so far.,<= 5%
+vet.depth_max,vet,Crumbling-planet search G3: mean transit depth not larger than known crumbling planets (fraction).,<= 0.03
+crumble.variability,crumble,Crumbling-planet search: depth changes between transits/sectors or a trailing tail (class variable/steady). Info only.,
+search.injection_recovery,search,"Planted repeating transit (fake planet) found above the search cutoff and through the cheap gates. Value = SDE of the recovered peak; reason gives planted period/radius and first failed gate.",SDE > cutoff and all cheap gates
+stellar.phase_coherence,stellar,"Periodic brightness wave keeps the same phase and amplitude in every sector (value = std of per-sector phase in degrees at the fitted period). Eclipses and egg-shaped binaries stay locked; starspots drift and change size. Info only, not a gate.",
+pixel.aperture_growth,pixel,"Aperture-size test (own photometry on TESScut images): missing light inside 1 px of the target divided by that inside 2.5 px. A dip planted on the target gives ~0.47, 0.67 px away ~0.39, 1 px ~0.32, 2 px ~0.12. Info until a cutoff is frozen.",
+pixel.neighbour_aperture,pixel,"Missing light (e-/s) in a 1.5 px circle centred on a named neighbour, compared with what that circle would hold if the neighbour were the source (about 3/4 of the whole dip). Value = measured e-/s.",
+archival.ground_survey,archival,"Other telescopes' archived photometry (ZTF, DECam/NSC, ASAS-SN) folded on the schedule: is the dip or eclipse on this star? Unmeasured if no exposure falls inside a dip or the archive is unreachable.",
+imaging.high_res,imaging,"A high-resolution (speckle or adaptive-optics) image on record at ExoFOP: companion seen or not, and the contrast reached. Info only.",
+gaia.variability,gaia,"Gaia DR3 says the star varies on its own (phot_variable_flag = VARIABLE); value = score of the best class in vari_classifier_result (e.g. ECL, RS, SOLAR_LIKE, DSCT). Info only (calibration/gaia_flags_v1.yaml).",
+stellar.gaia_radius,stellar,"Our star radius (transit/star.py) vs Gaia DR3 FLAME radius_flame; value = Gaia radius (solar radii); flagged if more than 3 sigma and 10% apart. Info only (calibration/star_params_v1.yaml).",
+stellar.gaia_teff,stellar,"TIC temperature vs Gaia DR3 temperature (GSP-Spec when its first 13 quality flags are 0, else GSP-Phot); value = Gaia Teff (K); flagged if more than 400 K apart. Info only (calibration/star_params_v1.yaml).",
+stellar.lamost_teff,stellar,"TIC temperature vs LAMOST DR5 (V/164/stellar5) best-S/N spectrum within 3 arcsec; value = LAMOST Teff (K); flagged if more than max(400 K, 3 sigma) apart. Info only (calibration/lamost_v1.yaml).",
+stellar.lamost_logg,stellar,"Surface gravity from our star mass and radius vs LAMOST DR5 logg; value = LAMOST logg (cgs); flagged if more than 0.3 dex and 3 sigma apart (low LAMOST logg = bigger star). Info only (calibration/lamost_v1.yaml).",
+stellar.lamost_rv,stellar,"Largest radial-velocity difference between LAMOST DR5 spectra of the star (km/s); flagged if above max(20 km/s, 3 sigma): a sign of a companion star. Needs 2+ spectra. Info only (calibration/lamost_v1.yaml).",
+vet.spot_echo,vet,"Period is not a starspot echo: not 3-25x or 1/3-1/4x the star's spin period (value = P / spin). Folding a spotted star's light curve at a whole multiple of its spin stacks the spot dimming like a transit.","not within 0.05% (spin power > 0.05)"
+gaia.pm_anomaly,gaia,"Hipparcos-Gaia EDR3 proper-motion anomaly S/N (Kervella et al. 2022, snrPMaH2EG3b); flagged above 3: an unseen companion on a years-long orbit. Hipparcos stars only. Info only (calibration/pma_v1.yaml).",
+cbp.corrected_clock,cbp,"Corrected-clock circumbinary search (tools/transit/circumbinary.py): strongest signal that repeats once the star's swing around its partner is taken out of the clock and that passes every per-signal gate. Value = combined signal-to-noise.","> upside-down null maximum of the same 282 binaries, per class of passage count (circumbinary_gates_v1)"
+kepler.transit,kepler,"Kepler/K2 light curves (tools/transit/kepler.py): the dip at the TESS period seen again years earlier. Value = Kepler depth / TESS depth. Info only (kepler_v1).",
+kepler.secondary,kepler,"Kepler/K2: depth of a second dip half an orbit later (eclipsing-pair sign). Value = depth. Info only (kepler_v1).",
+kepler.odd_even,kepler,"Kepler/K2: odd vs even dip depths. Value = difference in sigma. Info only (kepler_v1).",
+spectrum.double_lined,stellar,"EB: an archival high-resolution spectrum shows two line systems. Value = velocity separation (km/s); with the eclipse fit's phase and orbit shape it gives K1+K2 and the pair's mass. Info only.",
+spectrum.third_lines,stellar,"Triple-star check: a third line system in an archival spectrum, searched with fake third stars planted in the line profile. Pass = found; fail = a planted star of the expected strength is always found and the real one is not; unmeasured = the planted star is not reliably found (e.g. fast rotator).",
+known.ffi_tce,known,NASA TESS-SPOC full-frame detection reports (Data Validation products at MAST) for this star. Value = number of reported signals matching our period at a ratio n/m up to 10; information only.,0 = not reported at this period
+stellar.density_eccentric,stellar,Smallest orbital eccentricity that would bring the transit-fit density and the measured star density together. The density test assumes a circular orbit; information only.,flagged above 0.3
+holdout.split_half,holdout,"Held-out check: period and timing re-fitted on half of the observed dips, depth measured where the other half's dips are predicted, in units of the scatter at transit-free phases; both directions, weaker one reported. Recorded only (deep_tests_v6).","both halves S/N >= 3, depth within x0.5-2"
+null.prereg,search,"Fixed-period noise test for a signal whose ephemeris was public before the data (calibration/prereg_null_v1.yaml). Data after the prediction only; the box S/N at the predicted times must beat every box at the same period at other phases of the real light curve and at all phases of the upside-down copy, and reach 3. Value = S/N at predicted times.","> null max and >= 3"
+gaia_lc.ga0_snr,gaia_lc,"Gaia DR4 light-curve search (Search 1, discovery-gaia-dr4/scripts/gaia_gates.py) GA0: box-search S/N of the dip signal in the Gaia G light curve. The cutoff comes from the upside-down (null) run of the same stars and is re-derived every run. Value = S/N.",> null max (re-derived per run)
+gaia_lc.ga0_events,gaia_lc,"Gaia DR4 light-curve search GA0: number of separate dip events (Gaia visits) that carry the signal. Value = count.",>= 3
+gaia_lc.ga0_points,gaia_lc,"Gaia DR4 light-curve search GA0: number of Gaia snapshots inside the dips. Value = count.",>= 4
+gaia_lc.ga0b_dr4_transit_list,gaia_lc,"Gaia DR4 light-curve search GA0b (novelty): the star is not in Gaia DR4's own planetary-transit candidate list (vari_planetary_transit, 1,007 stars). Unchecked = unmeasured.",not listed
+gaia_lc.ga0b_eb_catalogue,gaia_lc,"Gaia DR4 light-curve search GA0b (novelty): the star is not a catalogued eclipsing binary (Gaia DR4 or DR3 vari_eclipsing_binary). Unchecked = unmeasured.",not listed
+gaia_lc.ga0b_known_planet,gaia_lc,"Gaia DR4 light-curve search GA0b (novelty): no TOI, CTOI or known planet on this star at the signal's period or a simple multiple (1, 2, 1/2, 3, 1/3 within 0.3%). Value = matching period if any.",no match
+gaia_lc.ga0b_spoc_tce,gaia_lc,"Gaia DR4 light-curve search GA0b (novelty): no NASA SPOC detection report (TCE) on this star at the signal's period or a simple multiple (within 0.3%).",no match
+gaia_lc.ga0b_vsx,gaia_lc,"Gaia DR4 light-curve search GA0b (novelty): no known variable star (VSX) within 5 arcsec. Unchecked = unmeasured.",none within 5 arcsec
+gaia_lc.ga1_leave_one_out,gaia_lc,"Gaia DR4 light-curve search GA1: the signal survives dropping any one dip event (lowest leave-one-event-out S/N). Value = that S/N.",> 0.6 x null cutoff
+gaia_lc.ga1_max_event,gaia_lc,"Gaia DR4 light-curve search GA1: no single dip event carries more than half of the signal. Value = largest share (fraction).",< 0.5
+gaia_lc.ga1_halves,gaia_lc,"Gaia DR4 light-curve search GA1: the dip shows in both halves of the 5.5-year time series. Value = weaker half's S/N.",each half S/N > 2
+gaia_lc.ga2_odd_even,gaia_lc,"Gaia DR4 light-curve search GA2: odd and even dips have the same depth (an eclipsing binary at twice the period would not). Value = difference in sigma.",< 3 sigma
+gaia_lc.ga2_secondary,gaia_lc,"Gaia DR4 light-curve search GA2: no second dip half an orbit later. Value = secondary depth in sigma.",< 3 sigma
+gaia_lc.ga3_scan_period,gaia_lc,"Gaia DR4 light-curve search GA3: the period is not one of Gaia's own scanning rhythms (6-hour spin harmonics, 63-day precession harmonics, within 0.5%).",not a scan-law period
+gaia_lc.ga3_oot_chi2,gaia_lc,"Gaia DR4 light-curve search GA3: the light curve outside the dips is flat enough (reduced chi-square). Value = chi2 per degree of freedom.",< 3
+gaia_lc.ga3b_asteroid,gaia_lc,"Gaia DR4 light-curve search GA3b: no known asteroid (V <= 20.5) within 15 arcsec of the star at any in-dip Gaia time (SkyBoT, observer code 258 = Gaia). Service down = unmeasured, never a pass.",no asteroid
+gaia_lc.ga4_ccd_count,gaia_lc,"Gaia DR4 light-curve search GA4: the dip shows in at least 7 of the 9 detector strips (AF CCDs) Gaia crossed during each in-dip visit (epoch_photometry_ccd). Value = count.",>= 7 of 9
+gaia_lc.ga4_ccd_max,gaia_lc,"Gaia DR4 light-curve search GA4: no single detector strip carries more than 40% of the dip (a cosmic ray or bad column would). Value = largest share.",< 0.4
+gaia_lc.ga5_colour,gaia_lc,"Gaia DR4 light-curve search GA5: the dip has the same depth in blue (BP), red (RP) and G light, as a planet's shadow does. Value = largest difference in sigma.",< 3 sigma
+gaia_lc.ga6_radius,gaia_lc,"Gaia DR4 light-curve search GA6: the size implied by the dip depth and the star's radius is planet-like; bigger goes to the eclipsing-binary track. Value = radius in Jupiter radii.",< 2.2 RJ
+gaia_lc.ga6_duration,gaia_lc,"Gaia DR4 light-curve search GA6: dip length is 0.25-2 times what a planet's crossing of this star at this period would take. Value = ratio.",0.25-2
+gaia_lc.ga7_neighbour,gaia_lc,"Gaia DR4 light-curve search GA7: no Gaia source within 3 arcsec bright enough to make the dip itself. Unchecked = unmeasured.",no such neighbour
+gaia_lc.ga7_ruwe,gaia_lc,"Gaia DR4 light-curve search GA7: RUWE of the target in DR4 (a high value hints at an unresolved companion). Value = RUWE.",< 1.4
+gaia_lc.ga7_ipd_multi,gaia_lc,"Gaia DR4 light-curve search GA7: ipd_frac_multi_peak of the target in DR4 (percent of Gaia images showing two peaks). Value = percent.",< 10
+gaia_lc.ga8_independent,gaia_lc,"Gaia DR4 light-curve search GA8: the dip shows in independent data (TESS full-frame or ZTF light curve) at one of the periods Gaia allows. Value = S/N in the independent data. No independent light curve = unmeasured.",seen at a Gaia-allowed period
+gaia.dr4_in_transit,gaia,"N6 (pre-registered, discovery-vetting-tests/prereg/02_new_tests.yaml; frozen before DR4): when Gaia DR4 happened to look during a transit predicted from the TESS ephemeris (carried back with its error), did the target itself dim? Value = Gaia in-transit depth / TESS depth. Fail if < 1/3 at > 3 sigma; pass if >= 2/3 at > 3 sigma; otherwise unmeasured (incl. a timing window wider than the dip). Information only on cases until scored on the settled-TOI answer key (LEDGER Gaia focus B3).","pass >= 2/3 of TESS depth at > 3 sigma; fail < 1/3"
+gaia.dr4_id_match,gaia,"How the star's Gaia DR4 source was found (lc.gaia_dr4_for_tic plan, docs/gaia_dr4_release_day.md): via dr3_neighbourhood probable_match, a position + magnitude match, or none. Value = separation in mas. Info only; an ambiguous match (several DR4 sources) is recorded with outcome unmeasured.",
