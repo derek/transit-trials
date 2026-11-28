@@ -1,0 +1,36 @@
+{
+ "made_by": "cases/TTC-0002/orbit-model/scripts/brightness.py",
+ "G": 9.546209,
+ "parallax": 3.473408,
+ "A_G": 0.08,
+ "R1": 1.5499827994650026,
+ "R2": 1.324273948042434,
+ "rows": [
+  {
+   "T1": 6400,
+   "T2": 6406,
+   "MG_pair": 2.6732141121448585,
+   "MG_observed": 2.16998800112244,
+   "pair_short_by_mag": 0.5032261110224185,
+   "third_light_share_G": 0.37091467311586435
+  },
+  {
+   "T1": 6650,
+   "T2": 6657,
+   "MG_pair": 2.531759803129672,
+   "MG_observed": 2.16998800112244,
+   "pair_short_by_mag": 0.36177180200723225,
+   "third_light_share_G": 0.2833761147762448
+  },
+  {
+   "T1": 6900,
+   "T2": 6907,
+   "MG_pair": 2.3964495524835026,
+   "MG_observed": 2.16998800112244,
+   "pair_short_by_mag": 0.2264615513610626,
+   "third_light_share_G": 0.18826293019858553
+  }
+ ],
+ "ms_star_share_TESS_for_fitted_m3": 0.15436311167369673,
+ "note": "third_light_share_G = fraction of the system light in Gaia G that the pair cannot supply; the eclipse fit itself puts the third light near 0 (fit_l3.json)"
+}

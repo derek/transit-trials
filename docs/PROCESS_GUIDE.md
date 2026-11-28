@@ -249,6 +249,12 @@ From the stellar re-test:
 - When forecasting a Gaia photocentre wobble, include the third star's own light (it shrinks the wobble: 1.16 to 0.98 mas here).
 - Test names: `etv.period_check`, `etv.orbit_fit`, `etv.holdout_forecast`, `etv.injection_recovery`.
 
+**Full three-star model of a timing case** (Metronome, 28 Nov; [notes](../cases/TTC-0002/orbit-model/README.md)):
+- Reuse Carousel's gravity-and-eclipse model (`cases/TTC-0006/orbit-model/scripts/photodyn.py`); import it, don't copy it. Find the outer orbit first with a cheap timing-only fit from a few hundred random orbits (each window timed against one fixed eclipse shape), then fit every eclipse point from the best few. Random starts straight into the full fit mostly stall in worse minima.
+- When Gaia DR3 has a double-lined orbit for the pair, use it as the mass prior (both speeds weigh the pair), with its errors widened because Gaia assumed a constant average speed.
+- Weigh the third star's light three ways and report all three: the eclipse shapes (third light free and held fixed), the system's total brightness against the pair's from the fitted sizes, and Gaia DR3's acceleration solution re-made from Gaia's predicted look times and scan directions (`gaia_scan.py`, GOST file in `docs/gaia_dr4_n6_windows/`). The masses barely depend on it; Gaia's loop size depends on it entirely.
+- A published pulsation frequency can be the orbit's own harmonic: divide it by the orbit frequency before treating it as pulsation (Metronome's 0.50 per day is exactly twice its orbit frequency).
+
 **Pixel test when the target control wobbles** (settle-leads run): inject fakes of the real lost light on the target *and* on the named neighbour at 3-5 other phases (five or more is better) and compare the real dip's score with both sets. The neighbour is excluded only if the real dip sits more than 3 scatters from the neighbour fakes and less than 3 from the target fakes; if the two sets overlap the test has no power (*unmeasured*). Use every sector, not a sub-sample. This is a case script (`searches/TTS-0029/scripts/pixel/`), not a toolkit gate yet; promoting it is a testing-flow PR.
 
 ## Step 8b. Special searches
