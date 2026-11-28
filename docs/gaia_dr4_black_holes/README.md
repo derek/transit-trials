@@ -1,0 +1,108 @@
+# Black hole companions in Gaia DR4: what Gaia BH1, BH2 and BH3 teach, and our frozen search plan
+
+Written 28 Nov 2026, before Gaia DR4 comes out (2 Dec 2026). Nobody in the project has seen DR4 data. The cuts
+were designed on Gaia DR3, where the answers are known, and are frozen in `prereg_bh_v1.yaml`
+(SHA-256 `8628c2bf…88afa`). DR4 is the real test. This is Search 4 of the DR4 plan
+(`discovery-gaia-dr4/PLAN.md` in the project files), and these are candidates only: a heavy dark companion
+found this way is a black hole *candidate*, never a confirmed black hole, until a refereed paper says so.
+
+## In plain words
+
+**How the three known ones were found.** Gaia measures where each star sits on the sky about 70-80 times over
+several years. Most stars drift in a straight line plus a small yearly loop from Earth's own orbit. A star with a
+heavy partner also traces a small ellipse of its own, because both circle their shared centre of mass. Measure
+that ellipse (its size, how long one lap takes, and how far away the star is), and Kepler's law gives the
+partner's mass. If the partner weighs more than any star of that brightness could, and gives off no light,
+it is most likely a black hole.
+
+| | Gaia BH1 | Gaia BH2 | Gaia BH3 |
+|---|---|---|---|
+| Visible star | Sun-like star | red giant | old, metal-poor giant |
+| Distance | 1,560 light-years (477 pc) | 3,800 light-years (1.16 kpc) | 1,930 light-years (590 pc) |
+| One lap | 185.6 days | 1,277 days (3.5 yr) | 11.6 years |
+| Black hole mass | 9.6 Suns | 8.9 Suns | 33 Suns |
+| How found | DR3 orbit list, 2022 | DR3 orbit list, 2023 | Gaia team, checking DR4 before release, 2024 |
+| Confirmed by | ground-based speed measurements | ground-based speeds | ground-based speeds |
+
+**What the professionals checked, and what can fool you:**
+
+1. **Fake orbits are the main trap.** When El-Badry's team picked the six most promising heavy wobbles in DR3,
+   four were bad orbit fits. Shahaf's team picked eight black hole candidates from DR3. Three of the first
+   four checked turned out to be ordinary stars once their speeds were measured. Bad fits tend to look
+   extreme: huge masses and very stretched orbits.
+2. **A pair of stars can hide as one "dark" partner.** Two smaller stars orbiting each other weigh as much as
+   one big star but give much less light. So "the partner is too faint for its mass" has to be tested against
+   a pair, not just one star. For a black-hole mass, even a pair would outshine the visible star, which is
+   what rules it out.
+3. **Speeds must agree with the wobble.** If the star really circles something 10 times the Sun's mass, its
+   speed toward and away from us must swing by tens of km/s, on the same schedule as the wobble. All three
+   known black holes passed this. The impostors failed it.
+4. **Don't throw away the "messy" stars.** Gaia's RUWE number (near 1 for a quiet single star) was 7.6, 9.2
+   and 3.4 for BH1, BH2 and BH3. The usual "RUWE below 1.4" quality cut, which most searches use, would delete
+   all three.
+5. **Long orbits need long data.** BH3's 11.6-year lap was too long for DR3's 34 months, so DR3 had no orbit for
+   it, only hints. It had a large RUWE, a speed that changed by 42 km/s between visits, and an unusual speed of
+   -333 km/s. DR4's 5.5 years are enough.
+6. **Star masses from Gaia's own tables can be off for giants.** DR3 put BH2's giant at 2.6 Suns. The measured
+   value is 1.07. So wherever a star mass matters we use the lowest it could be, which can only make a claim
+   harder to pass.
+
+**What to expect from DR4.** BH1 and BH2 should reappear with better orbits, and BH3 should appear in the
+published orbit list for the first time. Experts expect more. The Gaia team calls BH3 a "teaser" for DR4. Its
+preliminary list (bright stars only) had no other orbit above 20 Sun masses, though, so new ones will probably
+be lighter, fainter or both. Professional teams will search DR4 on day one too. Our chance of being first is
+real but small. What we add is a search written down publicly before the data, with every rejection shown.
+
+## The search (frozen in `prereg_bh_v1.yaml`, code `bh_gates.py`)
+
+Input: every DR4 astrometric orbit with an implied dark mass above 0.3 Suns. Gates (each gives pass, fail or
+*unmeasured*, and an unmeasured gate never lets a star through):
+
+| Gate | Plain question | Rule |
+|---|---|---|
+| GB0 | Is the orbit measured well? | Halbwachs et al. 2022 precision cuts + significance ≥ 10 |
+| GB1 | Must the partner weigh > 3 Suns? | lower 2σ bound of the mass function > 3 Msun (needs no star mass; a glowing partner only makes it heavier) |
+| GB2 | Does it look like a known kind of bad fit? | eccentricity ≤ 0.90; period not within 5% of one year |
+| GB3 | Could a pair of ordinary stars hide that mass? | such a pair would be ≥ 2× the visible star's light |
+| GB4 | Do Gaia's speeds swing as much as the wobble says? | observed swing ≥ 0.5× predicted (epoch speeds) or ≥ 0.3× (summary only) |
+| GB5 | Does our own fit, from scratch, agree? | own fit of DR4 epoch positions from random starting periods; beats 200 time-shuffled copies; survives leaving out each year |
+| GB6 | Is a neighbour star spoiling the positions? | no source within 2" brighter than G+4; ipd_frac_multi_peak ≤ 10 |
+
+No RUWE cut (lesson 4). The upside-down run here is GB5's time-shuffled copies, run the same way on survivors
+and on 300 ordinary binaries. Survivors then get the expensive checks: a single-star fit to Gaia's XP spectrum
+and UV archives (a hidden hot star shows up blue), X-ray archives, the TESS light curve (any eclipse means a
+glowing partner), and the literature. The highest tier this search can give is **Vetted**. Anything further
+needs spectra from a professional team, through `docs/SHARING.md` and only with Derek's go-ahead.
+
+**Recovery test (must come out right on DR4, or the search stops):** BH1, BH2 and BH3 must pass GB0-GB3 and GB6.
+BH2's DR4 period must be within 3σ of the 1,276.7 days measured from the ground (DR3 said 1,352 ± 45). Five known
+impostors must be ruled out or have no DR4 orbit: the three Shahaf candidates ruled out by speeds, and two DR3
+orbits implying 112-121 Sun masses.
+
+## DR3 rehearsal (`known_answers_dr3.csv`)
+
+Data: ARI Heidelberg Gaia DR3 TAP, 28 Nov 2026. 1,902 of DR3's 169,227 astrometric orbits imply a dark mass
+above 0.3 Suns. Results:
+
+- **7 of 7 known answers come out right.** BH1 and BH2 pass every gate DR3 can measure. They reach "Weak candidate",
+  because DR3 has no epoch positions for GB5. All 5 impostors are ruled out, and the 3 that speed measurements
+  rejected also fail GB4 here (observed swing 0.12-0.13× predicted, or fail GB0/GB1 first).
+- **Only BH1 and BH2** of the 1,902 pass GB0-GB2. So on DR3, the cuts find the two real black holes and nothing else.
+- Two draft rules were changed while designing on DR3, before freezing. Both changes are recorded in the YAML:
+  a half-year period cut would have ruled out BH1 (185.6 d), and a four-star light test would have ruled out
+  BH2's bright giant. These are design choices made on the training set. Nothing in DR4 was seen.
+- The fail-closed self-test (`test_bh_gates.py`: every gate goes red on purpose, 41 missing-input cases all
+  *unmeasured*) caught two real bugs before freezing. A missing period error was being treated as zero, and a
+  NaN neighbour flag passed.
+
+The working copies are in the project files: gates and test in `discovery-gaia-dr4/scripts/`, everything else in
+`discovery-gaia-dr4/blackholes/` (rehearsal inputs, scripts and `HASHES.txt`). The copies here are identical
+(same hashes) and are what fixes the date publicly. The test's import path points at the project-files copy.
+
+## Sources
+
+- El-Badry et al. 2023, MNRAS 518, 1057, "A Sun-like star orbiting a black hole" (Gaia BH1), arXiv:2209.06833
+- El-Badry et al. 2023, MNRAS 521, 4323, "A red giant orbiting a black hole" (Gaia BH2), arXiv:2302.07880
+- Gaia Collaboration, Panuzzo et al. 2024, A&A 686, L2, "Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry" (Gaia BH3)
+- Shahaf et al. 2023, MNRAS 518, 2991, "Triage of the Gaia DR3 astrometric orbits. I.", arXiv:2209.00828
+- Halbwachs et al. 2023, A&A 674, A9 (Gaia DR3 astrometric binary processing; the precision cuts, often cited as Halbwachs et al. 2022)
