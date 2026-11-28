@@ -111,6 +111,18 @@ def validate_case(c, path, tests):
         need(re.match(r'https://\S+$', str(s.get('url', ''))), f'source "{s.get("label")}" needs an https url')
         need(s.get('fetched'), f'source "{s.get("label")}" needs the date it was fetched')
         need(s.get('claim'), f'source "{s.get("label")}" needs a claim: what the source itself says, in one sentence')
+    # Literature: earlier work that mentions this star or its signal (docs/PROCESS_GUIDE.md, "Already known?").
+    # Ids or it doesn't count: every item names a paper id or the exact page of a data product.
+    lit = c.get('literature')
+    if lit is not None:
+        need(isinstance(lit, dict) and lit.get('checked') and lit.get('searched'),
+             'literature needs checked (the date of the search) and searched (where we looked, in a few words)')
+        need(isinstance(lit.get('items', []), list), 'literature.items must be a list')
+        for it in lit.get('items', []):
+            need(isinstance(it, dict) and it.get('label'), 'every literature item needs a label')
+            need(re.match(r'https://\S+$', str(it.get('url', ''))), f'literature item "{it.get("label")}" needs an https url')
+            need(it.get('id'), f'literature item "{it.get("label")}" needs an id (ADS bibcode, DOI, arXiv id or product id)')
+            need(it.get('says'), f'literature item "{it.get("label")}" needs says: what the source itself says about this star')
     # Publication: how far the find has gone outside the project. Nothing leaves without Derek's go-ahead.
     pub = c.get('publication', {'state': 'none'})
     need(isinstance(pub, dict) and pub.get('state') in PUB_STATES, f'publication.state must be one of {PUB_STATES}')

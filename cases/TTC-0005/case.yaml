@@ -77,3 +77,39 @@ follow_up:   # worth following up: the specific next step
   - {who: data, what: "Gaia DR4 (2 December 2026) gives the star's positions and velocities over 5.5 years, a third of the third star's orbit."}
   - {who: professional, what: "A spectrum taken a quarter of an orbit away from eclipse, when the pair's lines are far apart, is the best place to look for the third star's own lines."}
   - {who: data, what: "TESS can check each year that the eclipses keep running earlier: about 16 minutes ahead of the average schedule by mid-2027."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  items:
+  - label: Kim, Kreiner & Zakrzewski 2018, ApJS 235, 41 (eccentric eclipsing binaries from eclipse timing)
+    url: https://ui.adsabs.harvard.edu/abs/2018ApJS..235...41K/abstract
+    id: 2018ApJS..235...41K
+    says: Classes the star as type D, a binary whose second eclipse is steadily offset (phase 0.566, period 5.8191
+      days) with no apsidal motion or light-time effect detected.
+  - label: Tang, Chen & Gai 2025, AJ 170, 356 (eccentric eclipsing binaries in TESS)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..356T/abstract
+    id: 2025AJ....170..356T
+    says: Lists TIC 167304040 as an eccentric eclipsing binary with period 5.81912 days, eccentricity 0.122 and
+      periastron angle 149 degrees.
+  - label: Justesen & Albrecht 2021, ApJ 912, 123 (TESS eclipsing binaries, southern sky)
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJ...912..123J/abstract
+    id: 2021ApJ...912..123J
+    says: Lists TIC 167304040 with period 5.8191 days and e cos(omega) = 0.105 from its TESS eclipses.
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 167304040 as an eclipsing binary with a 5.8191-day period and the secondary eclipse at phase
+      0.43.
+  - label: Pojmański 2003, AcA 53, 341 (ASAS Catalog of Variable Stars, 6h-12h)
+    url: https://ui.adsabs.harvard.edu/abs/2003AcA....53..341P/abstract
+    id: 2003AcA....53..341P
+    says: Catalogues ASAS 063202-6750.7 as a detached eclipsing binary with period 5.818921 days and 0.20 mag range.
+  - label: GALAH DR3 spectrum 170115004701185 (Buder et al. 2021, MNRAS 506, 150)
+    url: https://ui.adsabs.harvard.edu/abs/2021MNRAS.506..150B/abstract
+    id: 2021MNRAS.506..150B
+    says: Public GALAH DR3 release containing this star's 15 Jan 2017 spectrum.
+  - label: Shi et al. 2022, ApJS 259, 50 (EA-type eclipsing binaries observed by TESS)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..259...50S/abstract
+    id: 2022ApJS..259...50S
+    says: Includes ASAS J063202-6750.7 (period 5.8191 days) in its catalogue of Algol-type eclipsing binaries observed
+      by TESS.

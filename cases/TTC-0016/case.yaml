@@ -23,7 +23,7 @@ facts:
   - {label: Real source, value: "Gaia DR3 5208246569137992192, G 19.0, 23.3 arcseconds away", source: data/hostfit.csv}
   - {label: Distance of the real source, value: "about 1,500 parsecs", note: "17 times farther than the target", source: REPORT.md}
 tests:
-  - {test: known, outcome: info, result: "NASA's pipeline flagged it once in 2021 (a TCE) but it never became a TOI and appears in no paper. That is why it was examined."}
+  - {test: known, outcome: info, result: "NASA's pipeline flagged it in 2021 (a TCE, 2-minute data) and again in its full-frame search of sectors 56-69, but it never became a TOI and appears in no paper. That is why it was examined."}
   - {test: odd_even, outcome: pass, result: "Passed the light-curve screens: SNR 14, visible in all four seasons."}
   - {test: pixels, outcome: fail, result: "The dip sits 19 arcseconds south-west of the target (8.6σ), in the same direction in 21 sectors. The best-fitting source is the faint neighbour; the target fits worse by Δχ² 192."}
   - {test: injection, outcome: pass, result: "Control: a fake dip placed on the target is correctly found on the target, so the pixel test works."}
@@ -49,3 +49,21 @@ number: TTC-0016
 code_name: Decoy
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: convicted, why: "Found, then ruled out: the pixels showed the dip comes from a faint pair of stars in the background."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  items:
+  - label: NASA SPOC Data Validation report, 2-minute data, Sectors 1-39 (TCE 278139343-01)
+    url: https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018206190142-s0001-s0039-0000000278139343-00493_dvr.pdf
+    id: tess2018206190142-s0001-s0039-0000000278139343-00493_dvr (MAST obsid 62342270)
+    says: NASA's pipeline found one repeating dip at 6.2018 days (detection strength 9.7, 24 transits seen) and
+      did not flag it as an eclipsing binary.
+  - label: TESS-SPOC full-frame Data Validation report, Sectors 56-69
+    url: https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/tess-spoc/s0056-s0069/target/0000/0002/7813/9343/hlsp_tess-spoc_tess_phot_0000000278139343-s0056-s0069_tess_v1_dvr.pdf
+    id: hlsp_tess-spoc_tess_phot_0000000278139343-s0056-s0069_tess_v1_dvr (MAST obsid 381001722)
+    says: NASA's full-frame search found the same dip again at 6.2004 days (detection strength 7.4, 15 transits
+      seen).
+  - label: Gaia Catalogue of Nearby Stars
+    url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
+    id: 2021A&A...649A...6G
+    says: Lists the target red dwarf within 100 pc, at 84.4 pc.

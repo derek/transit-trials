@@ -81,3 +81,30 @@ code_name: Outpost
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  items:
+  - label: Vora 2026, Zenodo preprint
+    url: https://zenodo.org/records/23390317
+    id: doi:10.5281/zenodo.23390317
+    says: Reports a 36.34-day, 3.75-Earth-radius sub-Neptune candidate from four TESS transits, and says it remains
+      a candidate without high-resolution imaging.
+  - label: Vora 2026, arXiv:2610.26056
+    url: https://arxiv.org/abs/2610.26056
+    id: 2026arXiv261026056V; arXiv:2610.26056; doi:10.48550/arXiv.2610.26056
+    says: 'The same paper on arXiv: FPP 0.003 ± 0.004, timing scatter 21.8 minutes, and a possible second signal
+      at 3.78 days.'
+  - label: Vora 2026, data products and analysis code
+    url: https://zenodo.org/records/23390274
+    id: doi:10.5281/zenodo.23390274
+    says: The author's light curves, transit times and fit results for the preprint.
+  - label: Vora 2026, pre-registered test of the 2027 transits
+    url: https://zenodo.org/records/23390325
+    id: doi:10.5281/zenodo.23390325
+    says: Registers in advance the predicted 2027 transit times (TESS Sector 114 on 19 Feb 2027, and a later ground-based
+      window) as a test of the candidate.
+  - label: Gaia Catalogue of Nearby Stars
+    url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
+    id: 2021A&A...649A...6G
+    says: Lists the star within 100 pc, at 66.8 pc.

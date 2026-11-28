@@ -3,7 +3,7 @@
 **Status: survives. The most unusual of the six. Not reported anywhere.**
 
 ## What it is
-A Sun-like but hotter star (about 6,800 K) with a small red-dwarf companion that passes in front of it every **18.32 days**, about 2,400 light-years away. It was found in 2017 by the EBLM project, which measured the orbit from the star's velocity and noted an unexplained slow drift.
+A Sun-like but hotter star (about 6,800 K) with a small red-dwarf companion that passes in front of it every **18.32 days**, about 2,400 light-years away. Its orbit was measured in 2017 by the EBLM project from the star's velocity (Triaud et al. 2017), which also found a slow drift that the paper says is "indicative of an outer third body", without measuring that body.
 
 Our TESS timing shows the eclipses shifting by **up to two hours** (127 minutes peak to peak) over months. You can see it by eye in the raw data (`figures/raw_eclipses.png`). The eclipses also got 30-50% deeper between 2020 and 2026.
 
@@ -20,7 +20,7 @@ Our TESS timing shows the eclipses shifting by **up to two hours** (127 minutes 
 | Hidden fake wobbles at full, half, quarter size | All found, size within 6%, period within 1% |
 | Pure noise | Flat |
 | On the right star? Pixel test, 4 sectors | On target (0.4 ± 0.2"); the EBLM velocity orbit also ties the eclipses to this star |
-| Already known? | Only the 2017 discovery paper, plus catalogue listings; no third-star claim |
+| Already known? | The 2017 orbit paper (Triaud et al. 2017, 2017A&A...608A.129T) saw a velocity drift it calls "indicative of an outer third body", with no orbit or mass; plus catalogue listings. Corrected 28 Nov 2026 (it used to say "no third-star claim") |
 
 ## A problem we found and fixed
 The original timing method used fixed time windows, which clipped eclipses that had moved this far. The method now follows each eclipse. The numbers barely changed.

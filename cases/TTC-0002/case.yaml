@@ -46,3 +46,25 @@ number: TTC-0002
 code_name: Metronome
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  items:
+  - label: Chakraborty et al. 2020, MNRAS 499, 4011 (weirddetector signal list)
+    url: https://ui.adsabs.harvard.edu/abs/2020MNRAS.499.4011C/abstract
+    id: 2020MNRAS.499.4011C
+    says: Lists TIC 55369219 as a likely eclipsing binary with a 1.979-day period and 7.5% dips, among signals it
+      calls previously unreported.
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 55369219 as an eclipsing binary with a period of 1.9796 days, half the true period.
+  - label: Mowlavi et al. 2023, A&A 674, A16 (Gaia DR3 eclipsing-binary candidates)
+    url: https://ui.adsabs.harvard.edu/abs/2023A%26A...674A..16M/abstract
+    id: 2023A&A...674A..16M
+    says: Includes HD 34001 in Gaia's first catalogue of eclipsing-binary candidates.
+  - label: Gaia DR3 non-single-star orbit and acceleration solutions (Gaia Collaboration, Vallenari et al. 2023)
+    url: https://ui.adsabs.harvard.edu/abs/2023A%26A...674A...1G/abstract
+    id: 2023A&A...674A...1G
+    says: Gaia DR3 gives HD 34001 a two-lined spectroscopic orbit of 3.959 days and an acceleration solution for
+      its motion across the sky.

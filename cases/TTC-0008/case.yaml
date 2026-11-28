@@ -80,3 +80,25 @@ follow_up:   # worth following up: the specific next step
   - {who: data, what: "Re-check the pixels when the second half of Sector 110 and the pipeline light curves are released."}
   - {who: professional, what: "Sharp imaging and radial velocities, as the author also suggests."}
 scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  items:
+  - label: Rabtsevich 2026, Zenodo preprint (Research Note draft)
+    url: https://zenodo.org/records/22967456
+    id: doi:10.5281/zenodo.22967456
+    says: Reports a 3.18-day signal (about 500 ppm, 1.4 Earth radii if on the target, FPP 0.03-0.04) and a tentative
+      11.13-day signal, and claims no statistical validation.
+  - label: Rabtsevich 2026, supporting data and code
+    url: https://zenodo.org/records/22967099
+    id: doi:10.5281/zenodo.22967099
+    says: The author's input product list, per-transit measurements and code for the preprint.
+  - label: Magaudda et al. 2022, eROSITA study of nearby M dwarfs
+    url: https://ui.adsabs.harvard.edu/abs/2022A%26A...661A..29M/abstract
+    id: 2022A&A...661A..29M; doi:10.1051/0004-6361/202141617; arXiv:2106.14548
+    says: Lists the star (PM I05234-0119, spectral type K8.1, 35.6 pc) as detected in X-rays by eROSITA, with X-ray
+      power about 1/68,000 of its total light (log Lx/Lbol -4.83).
+  - label: Gaia Catalogue of Nearby Stars
+    url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
+    id: 2021A&A...649A...6G
+    says: Lists the star within 100 pc, at 35.6 pc.

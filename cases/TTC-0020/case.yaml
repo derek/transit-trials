@@ -52,3 +52,34 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step
   - {who: data, what: "Gaia DR4 epoch data (December 2026) and more TESS sectors."}
+literature:
+  checked: '2026-11-28'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  items:
+  - label: Tarrants & Mendes 2023, arXiv:2310.12380 (not refereed)
+    url: https://ui.adsabs.harvard.edu/abs/2023arXiv231012380T/abstract
+    id: 2023arXiv231012380T
+    says: Matches TOI-924 to a Gaia DR3 spectroscopic orbit of 12.12 days at the same period and lists it as a new
+      eclipsing binary.
+  - label: Montalto et al. 2020, MNRAS 498, 1726
+    url: https://ui.adsabs.harvard.edu/abs/2020MNRAS.498.1726M/abstract
+    id: 2020MNRAS.498.1726M
+    says: Lists TOI 924.01 among suspected binaries because of its scatter in radial velocity.
+  - label: Melton et al. 2024, AJ 167, 203 (DTARPS-S 397)
+    url: https://ui.adsabs.harvard.edu/abs/2024AJ....167..203M/abstract
+    id: 2024AJ....167..203M
+    says: Re-detects the signal as its candidate DTARPS-S 397 and quotes the TOI listing (planet candidate, 12.127
+      days, 1.93% deep).
+  - label: Yu et al. 2019, AJ 158, 25
+    url: https://ui.adsabs.harvard.edu/abs/2019AJ....158...25Y/abstract
+    id: 2019AJ....158...25Y
+    says: Its neural-network table lists TIC 382068562 at 12.13 days with a triage score of 0.96 but a planet-vetting
+      score of 0.10.
+  - label: Clark et al. 2022, MNRAS 510, 2041
+    url: https://ui.adsabs.harvard.edu/abs/2022MNRAS.510.2041C/abstract
+    id: 2022MNRAS.510.2041C
+    says: Gives GALAH spectroscopic properties for the star (about 5,525 K, 1.04 solar radii); nothing on the dip.
+  - label: Howard 2022, MNRAS 512, L60
+    url: https://ui.adsabs.harvard.edu/abs/2022MNRAS.512L..60H/abstract
+    id: 2022MNRAS.512L..60H
+    says: Its flare survey of TOI hosts counts no flares on TOI 924.01 (catalogue table).
