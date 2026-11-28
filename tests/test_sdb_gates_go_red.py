@@ -1,7 +1,7 @@
-"""Hot-subdwarf search gates (searches/hot-subdwarfs-2026-11-27/scripts/sdgates.py): go-red and fail-closed.
+"""Hot-subdwarf search gates (searches/TTS-0044/scripts/sdgates.py): go-red and fail-closed.
 Every gate must reject an input built to fail it, and never pass empty or NaN input."""
 import os, sys, json
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'searches', 'hot-subdwarfs-2026-11-27', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'searches', 'TTS-0044', 'scripts'))
 import sdgates as g
 NAN = float('nan')
 

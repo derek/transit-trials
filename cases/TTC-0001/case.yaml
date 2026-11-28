@@ -1,0 +1,52 @@
+schema: 1
+id: TIC 53820968
+name: TIC 53820968
+aka: TYC 6534-2034-1
+kind: eclipsing-binary
+verdict: survives
+order: 4
+found: {date: 2026-11-24, run: eb-search}
+headline: Two Sun-like stars grazing past each other every five days.
+summary: |
+  Two Sun-like stars (about 5,950 K and 5,630 K) orbit each other every 4.99 days, about 1,600
+  light-years away. Their orbit is tilted so they only just graze each other, and each eclipse dims
+  the pair by about 4%. Starspots add a slow 3% ripple.
+
+  It survives every test so far. NASA's own pipeline flagged the same signal on a bright neighbour,
+  and its position test then pointed back at this star.
+status_line: New eclipsing binary. Survives every test. Not reported anywhere yet.
+facts:
+  - {label: Period, value: "4.992027 days", source: searches/TTS-0001/README.md}
+  - {label: Eclipse depth, value: "about 4%", source: REPORT.md}
+  - {label: Distance, value: "495 parsecs (about 1,600 light-years)", source: Gaia DR3}
+  - {label: The two stars, value: "about 5,950 K and 5,630 K", source: REPORT.md}
+tests:
+  - {test: known, outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list. It appears only in an unvetted machine-learning list of about 870,000 candidates, without a period."}
+  - {test: odd_even, outcome: pass, result: "Odd and even eclipses are equal."}
+  - {test: secondary, outcome: info, result: "A real second eclipse is present, as expected for two stars."}
+  - {test: holdout, outcome: pass, result: "Timing from 2020-21 predicts the eclipses of 2019, 2023, 2025 and 2026. All found."}
+  - {test: pixels, outcome: pass, result: "Difference images in 8 sectors put the lost light 0.8 ± 0.1 arcseconds from the target."}
+  - {test: faint_neighbour, outcome: pass, result: "A culprit could be at most 3.5 magnitudes fainter than the target. All 6 Gaia stars that bright within 100 arcseconds are rejected."}
+  - {test: independent, outcome: pass, result: "NASA's pipeline flagged the signal on the neighbour TIC 53820984, 62 arcseconds away, and measured its source 61.7 ± 2.5 arcseconds from that neighbour: on our star."}
+  - {test: luminosity, outcome: pass, result: "Star sizes from the eclipse fit predict 2.5 (1.9 to 2.8) Sun luminosities; Gaia measures 2.9."}
+  - {test: independent, outcome: info, result: "ZTF, a ground-based survey, caught the star in primary eclipse 4 times: on average 0.035 ± 0.015 magnitudes fainter, where 0.05 is expected. That points the right way but is too thin to count as confirmation. (source: searches/TTS-0023/data/ztf_53820968_g.csv)"}
+  - {test: known, outcome: pass, result: "Second look by position, 26 Nov 2026: SIMBAD has no papers on this star and no variable star within 3 arcminutes; the three catalogued variables nearby are spotted stars, not eclipsing ones. (source: searches/TTS-0023/data/catalogue_check.log)"}
+caveats:
+  - "The eclipses are grazing, so the two stars' individual sizes are uncertain. Their combined size is well measured."
+  - "Older ground data (ASAS-3, 2000-09) are too noisy to show a 4% dip, and ZTF has only 4 exposures in eclipse: no contradiction, but no firm independent confirmation yet."
+next_steps:
+  - "A submission to the variable-star index (VSX) is drafted and waits for Derek's decision."
+figures:
+  - {src: figures/ebfit_53820968.png, caption: "Two-star eclipse fit.", alt: "Primary and secondary eclipses with the fitted model."}
+  - {src: figures/TIC53820968_finding_chart.png, caption: "Finding chart.", alt: "Sky image with the star marked."}
+links:
+  - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
+  - {label: Case report, href: REPORT.md}
+  - {label: Search and reproducibility package, href: ../../searches/TTS-0001/}
+  - {label: Re-test report, href: ../../searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md}
+number: TTC-0001
+code_name: Graze
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
+follow_up:   # worth following up: the specific next step
+  - {who: project, what: "A submission to the variable-star index (VSX) is drafted and waits for Derek's decision."}

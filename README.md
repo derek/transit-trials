@@ -1,18 +1,18 @@
 # Transit Trials
 
-**Live site: https://derek.io/transit-trial/**
+**Live site: https://derek.io/transit-trials/**
 
 Transit Trials is a plain-language record of searching public astronomy data for new things, and then testing each find as hard as we can before believing it. So far that has produced one vetted planet candidate, one single-transit candidate, two new eclipsing binary stars and four stars with hidden companions, along with several searches that found nothing new and are reported as such.
 
 Every signal starts as a suspect. Most turn out to be something other than a planet: two stars eclipsing each other, a dimming neighbour, an instrument glitch. A signal that passes every test we can run is called a **candidate**, which is still not a confirmed planet.
 
-The strongest case is **[TIC 38699429.01](cases/TIC38699429/)**, a possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away, found in NASA TESS data in November 2026. Planet search run 2 (3,821 red dwarfs with 10-19 TESS sectors) found no surviving candidate; its one lead, **[TIC 278139343](cases/TIC278139343/)**, turned out to be a background eclipsing binary 23" away. The star cases are described under [Stellar cases](#stellar-cases-eclipsing-binaries-and-hidden-third-stars) below.
+The strongest case is **[TIC 38699429.01](cases/TTC-0007/)**, a possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away, found in NASA TESS data in November 2026. Planet search run 2 (3,821 red dwarfs with 10-19 TESS sectors) found no surviving candidate; its one lead, **[TIC 278139343](cases/TTC-0016/)**, turned out to be a background eclipsing binary 23" away. The star cases are described under [Stellar cases](#stellar-cases-eclipsing-binaries-and-hidden-third-stars) below.
 
 No new telescopes were used. Everything here comes from public archives (mainly MAST, Gaia, ExoFOP and NASA ADS), and the analysis was done with an AI assistant (Claude, by Anthropic).
 
 > **AI agents do the work, and nothing here is confirmed.** Claude agents run the searches, tests and write-ups, with Derek directing. Every find on this page is a candidate or a lead, not a confirmed planet or star system: confirmation needs a refereed paper or a professional team, and none of these finds has one yet.
 
-**Website:** the same material as an illustrated site, with interactive transit demos and a page per case, is at **https://derek.io/transit-trial/**. It is generated from this repo by [`site/`](site/README.md) and published with GitHub Pages.
+**Website:** the same material as an illustrated site, with interactive transit demos and a page per case, is at **https://derek.io/transit-trials/**. It is generated from this repo by [`site/`](site/README.md) and published with GitHub Pages.
 
 > **This repository and the site are both public.** Anything committed here can be read by anyone. Don't commit unpublished material you'd want to keep private, such as a draft paper or a submission before it is sent.
 
@@ -80,7 +80,7 @@ So the realistic routes for an amateur-found candidate are: (1) contact the ExoF
 
 ## Stellar cases: eclipsing binaries and hidden third stars
 
-The same testing approach works for stars. Six star cases were found in November 2026 and re-tested on 26 Nov 2026 with every lesson from the planet work ([re-test report](searches/stellar-retest-2026-11-26/REPORT.md)).
+The same testing approach works for stars. Six star cases were found in November 2026 and re-tested on 26 Nov 2026 with every lesson from the planet work ([re-test report](searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md)).
 
 ### What they are
 
@@ -104,12 +104,12 @@ The same testing approach works for stars. Six star cases were found in November
 
 | Case | What | Status after re-test (26 Nov 2026) |
 | --- | --- | --- |
-| [TIC 53820968](cases/TIC53820968/) | New eclipsing binary, 4.99 d, two Sun-like stars | Survives every test. NASA's own pipeline independently points at it. VSX draft ready |
-| [TIC 64143368](cases/TIC64143368/) | New eclipsing binary, 6.62 d, deep eclipses | Survives. Caveat: possible companion closer than 1" |
-| [TIC 300560295](cases/TIC300560295/) | Third star, ~6-year orbit | Survives, strong. Gaia also sees it |
-| [TIC 167208380](cases/TIC167208380/) (EBLM J0629-67) | Third star tugging a pair by up to 2 hours; orbit tilting | Survives. The most unusual; likely a tight triple |
-| [TIC 55369219](cases/TIC55369219/) (HD 34001) | Third star, 623-day orbit | Survives, strong. Gaia also sees it |
-| [TIC 167304040](cases/TIC167304040/) | Third star, ~16-year orbit (was: slow common timing drift) | Survives. Updated 27 Nov: ASAS eclipse times from 2000-2009 turned the drift into a measured 15.9-year orbit, and a GALAH spectrum weighed the inner pair (third star at least about 1 solar mass). Paper draft in the case folder, not submitted |
+| [TIC 53820968](cases/TTC-0001/) | New eclipsing binary, 4.99 d, two Sun-like stars | Survives every test. NASA's own pipeline independently points at it. VSX draft ready |
+| [TIC 64143368](cases/TTC-0003/) | New eclipsing binary, 6.62 d, deep eclipses | Survives. Caveat: possible companion closer than 1" |
+| [TIC 300560295](cases/TTC-0006/) | Third star, ~6-year orbit | Survives, strong. Gaia also sees it |
+| [TIC 167208380](cases/TTC-0004/) (EBLM J0629-67) | Third star tugging a pair by up to 2 hours; orbit tilting | Survives. The most unusual; likely a tight triple |
+| [TIC 55369219](cases/TTC-0002/) (HD 34001) | Third star, 623-day orbit | Survives, strong. Gaia also sees it |
+| [TIC 167304040](cases/TTC-0005/) | Third star, ~16-year orbit (was: slow common timing drift) | Survives. Updated 27 Nov: ASAS eclipse times from 2000-2009 turned the drift into a measured 15.9-year orbit, and a GALAH spectrum weighed the inner pair (third star at least about 1 solar mass). Paper draft in the case folder, not submitted |
 
 None of the six has been submitted anywhere. Next steps: a check against Gaia DR4 on 2 Dec 2026 (most useful for HD 34001), and full gravity models of the triples.
 
@@ -127,15 +127,14 @@ tools/                     shared code: gates.py, frozen.py, provenance.py, lcca
 tests/                     known-answer stars, go-red, canaries, stability, frozen-cutoff checks (pytest)
 requirements.lock          hash-pinned packages: pip install --require-hashes -r requirements.lock
 site/                      the website generator: build.py, templates, content, tests (see site/README.md)
-searches/                  code and data for searches that produced several cases (see searches/README.md)
-  eb-search-2026-11-24/          eclipsing-binary search + VSX drafts
-  third-body-search-2026-11-24/  eclipse-timing search for third stars
-  stellar-retest-2026-11-26/     re-test of all six star cases: REPORT.md, PROCESS_NOTES.md, scripts, data, figures
-cases/
-  TIC53820968/ TIC64143368/        eclipsing binaries: REPORT.md + figures
-  TIC300560295/ TIC167208380/
-  TIC55369219/ TIC167304040/       hidden-third-star candidates: REPORT.md + figures
-  TIC38699429/             first (planet) case
+searches/                  one folder per search, named after its search number (see searches/README.md)
+  TTS-0001/                eclipsing-binary search + VSX drafts
+  TTS-0002/                eclipse-timing search for third stars; stellar-retest-2026-11-26/ inside it re-tests all six star cases
+cases/                     one folder per case, named after its case number (TTC-NNNN; the star's TIC id is in case.yaml)
+  TTC-0001/ TTC-0003/      eclipsing binaries: REPORT.md + figures
+  TTC-0006/ TTC-0004/
+  TTC-0002/ TTC-0005/      hidden-third-star candidates: REPORT.md + figures
+  TTC-0007/                Ember (TIC 38699429), the first planet case
     REPORT.md              the full write-up, in plain language
     CTOI_TIC38699429_draft.md   values ready for the ExoFOP form, once allowed
     scripts/               the Python used for search, vetting and fitting
@@ -143,13 +142,13 @@ cases/
     figures/               light-curve plots for each candidate examined
     falsify/               independent falsification pass: REPORT.md, scripts, data, figures
     paper/                 round-3 tests, data, figure, PROCESS_NOTES.md, numbers.md (the draft text is kept outside the repo)
-  TIC278139343/            search run 2 (a clean negative) and its one lead, ruled out
+  TTC-0016/                TIC 278139343: search run 2 (a clean negative) and its one lead, ruled out
     REPORT.md              the full write-up, in plain language
     PROCESS_NOTES.md       every gate, threshold and process change since case 1
     scripts/ data/ figures/
 ```
 
-New cases go in `cases/<TIC id>/`. A planet case keeps its own scripts and data; a star case has a REPORT.md and figures and links to the search folder that holds the code. A case is never deleted when it is ruled out: those are the best teaching material.
+New cases go in `cases/TTC-NNNN/` (named after the case number; searches go in `searches/TTS-NNNN/`). A planet case keeps its own scripts and data; a star case has a REPORT.md and figures and links to the search folder that holds the code. A case is never deleted when it is ruled out: those are the best teaching material.
 
 ## Status of TIC 38699429.01
 
@@ -158,8 +157,8 @@ New cases go in `cases/<TIC id>/`. A planet case keeps its own scripts and data;
 | Search | Done (4,028 red dwarfs, Nov 2026) |
 | Vetting | Passed |
 | Falsification, round 1 | Passed every test we could run, plus TRICERATOPS, archival photos and a second-planet search |
-| Falsification, round 2 (independent) | Passed all seven attacks, see [`falsify/REPORT.md`](cases/TIC38699429/falsify/REPORT.md) |
-| Round 3 (tests from a published amateur paper and from professional astronomers' advice) | Passed. LEO-Vetter, own stellar density, companion-host refits, make-every-test-fail injections, rebuilt search null. See [`paper/`](cases/TIC38699429/paper/) |
+| Falsification, round 2 (independent) | Passed all seven attacks, see [`falsify/REPORT.md`](cases/TTC-0007/falsify/REPORT.md) |
+| Round 3 (tests from a published amateur paper and from professional astronomers' advice) | Passed. LEO-Vetter, own stellar density, companion-host refits, make-every-test-fail injections, rebuilt search null. See [`paper/`](cases/TTC-0007/paper/) |
 | Paper | Draft written 26 Nov 2026; kept outside the public repo; not submitted |
 | Gaia DR4 check | Scheduled for 2 Dec 2026, the day Gaia's next data release comes out |
 | Confirmation | Needs new telescope time |
@@ -169,8 +168,8 @@ New cases go in `cases/<TIC id>/`. A planet case keeps its own scripts and data;
 
 Two statements appear in this case, and they answer different questions.
 
-- **Not planet-sized at all** (an eclipsing pair of stars, a brown dwarf, a grazing star): every one of those scenarios fails at least one test at 4.7 sigma or better ([`falsify/REPORT.md`](cases/TIC38699429/falsify/REPORT.md)). This is a statement about the tests, not a calculated probability, so no percentage is attached to it.
-- **1.4% (range 1.1 to 1.7% over 20 runs):** the false-positive probability from the standard calculator, TRICERATOPS, on the latest fit, of which 0.5% (0.4 to 0.7%) is a nearby star. Validating needs the first number under 1.5% and the second under 0.1%, so it stays a candidate (source: [`paper/data/triceratops_20runs_2026-11-27.json`](cases/TIC38699429/paper/data/triceratops_20runs_2026-11-27.json)).
+- **Not planet-sized at all** (an eclipsing pair of stars, a brown dwarf, a grazing star): every one of those scenarios fails at least one test at 4.7 sigma or better ([`falsify/REPORT.md`](cases/TTC-0007/falsify/REPORT.md)). This is a statement about the tests, not a calculated probability, so no percentage is attached to it.
+- **1.4% (range 1.1 to 1.7% over 20 runs):** the false-positive probability from the standard calculator, TRICERATOPS, on the latest fit, of which 0.5% (0.4 to 0.7%) is a nearby star. Validating needs the first number under 1.5% and the second under 0.1%, so it stays a candidate (source: [`paper/data/triceratops_20runs_2026-11-27.json`](cases/TTC-0007/paper/data/triceratops_20runs_2026-11-27.json)).
 
 This number has moved a lot. Earlier runs gave 7.5% (after removing nearby-star scenarios by hand), 11%, 17%, 19% and 34%. They used older inputs, one or two runs each, and a version of the tool that was silently skipping its background-star scenarios; they are replaced, and kept in the record so the history is visible ([method audit, finding 3](docs/METHOD_AUDIT.md)). Two cautions apply to any such number:
 
@@ -217,4 +216,4 @@ Each search's completeness (how much it could have found) is in the [limits tabl
 
 - **Code** (`tools/`, `tests/`, `site/` code, and every script in `cases/` and `searches/`): [MIT](LICENSE).
 - **Text, figures and data** (reports, docs, case pages, plots, result tables): [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Reuse freely with credit to Transit Trials.
-- The archive data these results are built from (TESS, Gaia, ZTF, ASAS-SN and others) keep their own terms; see the [Data page](https://derek.io/transit-trial/sources/) and [`site/content/sources.yaml`](site/content/sources.yaml), and credit those archives too.
+- The archive data these results are built from (TESS, Gaia, ZTF, ASAS-SN and others) keep their own terms; see the [Data page](https://derek.io/transit-trials/sources/) and [`site/content/sources.yaml`](site/content/sources.yaml), and credit those archives too.

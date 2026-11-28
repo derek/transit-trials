@@ -43,4 +43,10 @@ The helper enforces: test names come from [`tools/verdicts/tests.csv`](../tools/
 
 Why files and not a database: the project folder is a network drive that several threads write to at once, and a shared SQLite file can be corrupted that way. Each run writes its own small CSV part files and never edits anyone else's.
 
+**Old folder paths in `source` (28 Nov 2026).** The repository folders were renamed to case and search numbers
+(`cases/TIC38699429/` -> `cases/TTC-0007/`, `searches/eb-search-2026-11-24/` -> `searches/TTS-0001/`). Rows are never
+edited, so their `source` keeps the path that was true when they were written. `vd.source_now(row.source)` gives today's
+path, using `verdicts/renamed_folders.csv` (a copy of [`docs/renamed_folders.csv`](renamed_folders.csv)). Write new
+rows with the new paths. `run_id` and `sample` are names, not paths, and are not renamed.
+
 [`tools/verdicts.py`](../tools/verdicts.py) is a snapshot of the project's copy, with the test vocabulary but no data rows. The data (about 98,000 rows from every search so far) stays in the project folder.

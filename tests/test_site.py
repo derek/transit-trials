@@ -36,13 +36,13 @@ def test_builds_one_page_per_case(built):
     assert built['cases'] == len(CASE_FILES) >= 9
     for f in CASE_FILES:
         c = yaml.safe_load(open(f, encoding='utf-8'))
-        slug = c['id'].lower().replace(' ', '-')
+        slug = c['number'].lower()
         html = read('cases', slug, 'index.html')
         assert c['name'] in html and 'The tests' in html
 
 
 def test_every_case_folder_has_a_case_file():
-    for d in glob.glob(os.path.join(ROOT, 'cases', 'TIC*')):
+    for d in glob.glob(os.path.join(ROOT, 'cases', '*/')):
         assert os.path.exists(os.path.join(d, 'case.yaml')), f'{d} has no case.yaml, so it has no page'
 
 
@@ -53,15 +53,45 @@ def test_every_search_folder_is_listed_in_runs():
 
 def test_unlisted_search_folder_is_rejected(tmp_path):
     # go-red: a search folder that no run claims must stop the build
-    (tmp_path / 'listed-2026-01-01').mkdir()
+    (tmp_path / 'TTS-0001').mkdir()
     (tmp_path / 'README.md').write_text('not a folder')
-    runs = [{'id': 'a', 'source': 'searches/listed-2026-01-01/numbers.md'}]
+    runs = [{'id': 'a', 'source': 'searches/TTS-0001/numbers.md'}]
     site_build.check_search_folders(runs, str(tmp_path))
-    (tmp_path / 'forgotten-2026-01-02').mkdir()
-    with pytest.raises(site_build.SchemaError, match='forgotten-2026-01-02'):
+    (tmp_path / 'TTS-0002').mkdir()
+    with pytest.raises(site_build.SchemaError, match='TTS-0002'):
         site_build.check_search_folders(runs, str(tmp_path))
-    runs[0]['folders'] = ['searches/forgotten-2026-01-02/']
+    runs[0]['folders'] = ['searches/TTS-0002/']
     site_build.check_search_folders(runs, str(tmp_path))
+
+
+def test_search_folder_not_named_after_its_number_is_rejected(tmp_path):
+    # go-red: searches/<name>-<date>/ is the old layout; a folder is named after its TTS number (28 Nov 2026)
+    (tmp_path / 'eb-search-2026-11-24').mkdir()
+    runs = [{'id': 'a', 'source': 'searches/eb-search-2026-11-24/'}]
+    with pytest.raises(site_build.SchemaError, match='named after its search number'):
+        site_build.check_search_folders(runs, str(tmp_path))
+
+
+@pytest.mark.parametrize('breaker', [
+    lambda r: r.pop('number'),
+    lambda r: r.update(number='TT-0001'),
+    lambda r: r.update(number='tts-1'),
+    lambda r: r.update(number='TTS-0002'),               # used by the other run
+    lambda r: r.update(id='other'),                      # id used twice
+])
+def test_run_numbers_are_checked(breaker):
+    # go-red: every run has a unique search number TTS-NNNN and a unique id
+    runs = [{'id': 'one', 'number': 'TTS-0001'}, {'id': 'other', 'number': 'TTS-0002'}]
+    site_build.check_run_numbers(copy.deepcopy(runs))
+    breaker(runs[0])
+    with pytest.raises(site_build.SchemaError):
+        site_build.check_run_numbers(runs)
+
+
+def test_case_folder_must_match_its_number(monkeypatch):
+    # go-red: cases/TTC-0023/ holding number TTC-0099 is refused
+    with pytest.raises(site_build.SchemaError, match='named after its case number'):
+        _load_with(monkeypatch, 'TTC-0024', number='TTC-0099')
 
 
 def _site_cfg():
@@ -120,8 +150,8 @@ def test_every_search_is_on_the_searches_page(built):
     page = read('searches', 'index.html')
     runs = site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'runs.yaml'))
     for r in runs:
-        assert f'href="../searches/{r["id"]}/"' in page
-        detail = read('searches', r['id'], 'index.html')                 # each search has its own page
+        assert f'href="../searches/{r["number"].lower()}/"' in page
+        detail = read('searches', r['number'].lower(), 'index.html')                 # each search has its own page
         assert r['name'] in detail.replace('&#39;', "'") and 'What it could have missed' in detail
     assert 'href="../searches/"' in read('cases', 'index.html')      # in the main navigation
 
@@ -150,7 +180,7 @@ def test_cases_page_leads_with_highlights_of_surviving_cases(built):
     n = 0
     for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')):
         c = yaml.safe_load(open(f, encoding='utf-8'))
-        slug = str(c['id']).lower().replace(' ', '-')
+        slug = c['number'].lower()
         if c.get('highlight'):
             n += 1
             assert c['verdict'] in ('survives', 'strong') and f'id="{slug}"' in page
@@ -172,7 +202,7 @@ def test_cases_page_leads_with_highlights_of_surviving_cases(built):
 ])
 def test_incomplete_highlight_is_rejected(change):
     import yaml
-    path = os.path.join(ROOT, 'cases', 'TIC38699429', 'case.yaml')
+    path = os.path.join(ROOT, 'cases', 'TTC-0007', 'case.yaml')
     c = yaml.safe_load(open(path, encoding='utf-8'))
     site_build.validate_case(c, path, TESTS)             # fine as it stands
     change(c)
@@ -199,7 +229,7 @@ def test_repository_links_point_at_real_files(built):
 
 def test_missing_source_file_is_rejected():
     with pytest.raises(site_build.SchemaError, match='not a file'):
-        site_build.repo_href({'repo': 'https://example.org/r'}, 'TIC278139343', 'data/no_such_file.json')
+        site_build.repo_href({'repo': 'https://example.org/r'}, 'TTC-0016', 'data/no_such_file.json')
 
 
 
@@ -227,13 +257,13 @@ def test_never_calls_a_candidate_a_planet(built):
 
 
 def test_origin_and_publication_are_shown(built):
-    toi = read('cases', 'tic-279475441', 'index.html')
+    toi = read('cases', 'ttc-0017', 'index.html')
     assert 'Origin: NASA candidate' in toi and 'exofop.ipac.caltech.edu' in toi and 'What the source says' in toi
-    own = read('cases', 'tic-278139343', 'index.html')
+    own = read('cases', 'ttc-0016', 'index.html')
     assert 'Origin: Found here' in own and 'Publication: Not submitted' in own
-    ember = read('cases', 'tic-38699429', 'index.html')
+    ember = read('cases', 'ttc-0007', 'index.html')
     assert 'Paper drafted' not in ember and 'Publication: Not submitted' in ember  # drafts are not shown (Derek, 27 Nov)
-    gaia = read('cases', 'tic-93622019', 'index.html')
+    gaia = read('cases', 'ttc-0023', 'index.html')
     assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
     cards = read('cases', 'index.html')
     assert 'data-origin="toi"' in cards and 'data-publication="drafted"' not in cards
@@ -247,7 +277,7 @@ def test_images_have_alt_text(built):
 
 # ---- go-red: the schema check must be able to fail ----
 def good_case():
-    path = os.path.join(ROOT, 'cases', 'TIC278139343', 'case.yaml')
+    path = os.path.join(ROOT, 'cases', 'TTC-0016', 'case.yaml')
     return yaml.safe_load(open(path, encoding='utf-8')), path
 
 
@@ -306,7 +336,7 @@ def breakers():
         c['headline'] = 'TIC 278139343 b is a planet'
 
     def wrong_folder(c):
-        c['id'] = 'TIC 1'
+        c['number'] = 'TTC-0999'          # the folder is named after the case number
 
     def missing_figure(c):
         c['figures'] = [{'src': 'figures/nope.png', 'alt': 'x', 'caption': 'x'}]
@@ -349,7 +379,7 @@ def test_unmeasured_is_not_shown_as_passed(built):
     """A case with an unmeasured test must show it as unmeasured on its page.
     (TIC 38699429: Gaia could not measure its velocity. Until 26 Nov 2026 this used TIC 193980106, whose
     one unmeasured row, SIMBAD unreachable, has since been measured.)"""
-    html = read('cases', 'tic-38699429', 'index.html')
+    html = read('cases', 'ttc-0007', 'index.html')
     assert 'Unmeasured' in html
 
 
@@ -474,7 +504,7 @@ def test_many_runs_headline_is_the_mean_and_replaced_runs_stay_out(tmp_path):
 
 
 def test_case_pages_show_triceratops_scores(built):
-    html = read('cases', 'tic-38699429', 'index.html')
+    html = read('cases', 'ttc-0007', 'index.html')
     panel = html[html.index('id="fpp"'):html.index('</section>', html.index('id="fpp"'))]
     assert 'FPP' in panel and 'NFPP' in panel and 'Giacalone' in panel
     # the headline is the 20-run mean with its range; the runs it replaced are listed as history, not plotted
@@ -484,18 +514,18 @@ def test_case_pages_show_triceratops_scores(built):
     assert 'Earlier runs, now replaced' in panel and '17% to 19%' in panel and 'Earlier run, replaced' in panel
     assert panel.count('class="dot raw" cx') == 40      # 20 runs x (FPP, NFPP); no dot for a replaced run
     assert 'Not in either planet zone' in panel         # NFPP above 0.1%: not validated, not "likely planet"
-    other = read('cases', 'tic-384482338', 'index.html')
+    other = read('cases', 'ttc-0021', 'index.html')
     assert 'records this test as “fail”' in other      # the log's "fail" is explained next to the scores
     cards = read('cases', 'index.html')
     assert re.search(r'FPP</abbr> 1.4%', cards)
     for f in CASE_FILES:                                 # every fpp result shows its numbers
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
-            assert 'id="fpp"' in read('cases', c['id'].lower().replace(' ', '-'), 'index.html'), c['id']
+            assert 'id="fpp"' in read('cases', c['number'].lower(), 'index.html'), c['id']
 
 
 def test_star_section_is_shown_with_sources_and_labels(built):
-    html = read('cases', 'tic-38699429', 'index.html')
+    html = read('cases', 'ttc-0007', 'index.html')
     assert 'id="star"' in html and 'The star' in html
     assert '>estimate<' in html and '>not found<' in html
     assert 'star/data/flare_summary.json' in html
@@ -505,7 +535,7 @@ def test_orbit_player_is_only_on_cases_with_orbit_data(built):
     with_sim = [f for f in CASE_FILES if os.path.exists(os.path.join(os.path.dirname(f), 'orbit-sim.json'))]
     assert with_sim, 'no case has an orbit-sim.json'
     for f in CASE_FILES:
-        slug = yaml.safe_load(open(f, encoding='utf-8'))['id'].lower().replace(' ', '-')
+        slug = yaml.safe_load(open(f, encoding='utf-8'))['number'].lower()
         html = read('cases', slug, 'index.html')
         if f in with_sim:
             assert 'id="orbit-sim"' in html and re.search(r'static/orbit\.js\?v=\w+', html)
@@ -567,7 +597,7 @@ def load_case(folder):
 def test_every_case_page_has_a_labelled_artists_impression(built):
     for f in CASE_FILES:
         c = yaml.safe_load(open(f, encoding='utf-8'))
-        slug = c['id'].lower().replace(' ', '-')
+        slug = c['number'].lower()
         html = read('cases', slug, 'index.html')
         assert '<img src="art.svg"' in html and "Artist's impression, not a photo." not in html, slug
         svg = read('cases', slug, 'art.svg')
@@ -577,7 +607,7 @@ def test_every_case_page_has_a_labelled_artists_impression(built):
 
 
 def test_picture_is_the_same_on_every_build():
-    c, d = load_case('TIC38699429')
+    c, d = load_case('TTC-0007')
     assert site_art.render(copy.deepcopy(c), d)['svg'] == site_art.render(copy.deepcopy(c), d)['svg']
 
 
@@ -598,7 +628,7 @@ def test_picture_follows_the_verdict(built):
 
 def test_ruled_out_case_cannot_be_drawn_as_a_planet():
     # go-red: forcing the planet scene on a ruled-out case must stop the build
-    c, d = load_case('TIC278139343')
+    c, d = load_case('TTC-0016')
     site_art.render(copy.deepcopy(c), d)
     c['art'] = {'scene': 'planet'}
     with pytest.raises(site_art.ArtError, match='ruled-out'):
@@ -613,7 +643,7 @@ def test_ruled_out_case_cannot_be_drawn_as_a_planet():
     {'stars': [], 'source': 'REPORT.md'},
 ], ids=['unknown scene', 'no source', 'bad teff', 'unknown key', 'no stars'])
 def test_broken_art_block_is_rejected(block):
-    c, d = load_case('TIC64143368')
+    c, d = load_case('TTC-0003')
     c['art'] = block
     with pytest.raises(site_art.ArtError):
         site_art.render(c, d)
@@ -624,7 +654,7 @@ def test_star_colour_and_dot_come_from_the_numbers(tmp_path):
     cool, sun, hot = (site_art.star_rgb(t) for t in (3000, 5772, 7500))
     assert cool[2] < sun[2] < hot[2] and cool[0] >= hot[0]
     # the picture must move when the star's numbers do: same case, a different star.json
-    c, d = load_case('TIC235057120')
+    c, d = load_case('TTC-0013')
     base = site_art.render(copy.deepcopy(c), d)
     star = json.load(open(os.path.join(d, 'data', 'star.json'), encoding='utf-8'))
     star['inputs']['Teff'] = '3200+-100'
@@ -641,7 +671,7 @@ def test_star_colour_and_dot_come_from_the_numbers(tmp_path):
 
 
 def test_case_with_no_star_numbers_still_gets_an_honest_picture():
-    c, d = load_case('TIC350132371')      # a triple-star lead with no temperatures in its facts
+    c, d = load_case('TTC-0019')      # a triple-star lead with no temperatures in its facts
     assert 'art' not in c
     r = site_art.render(c, None)
     assert 'have not been measured' in r['caption'] and 'guess' in r['caption']
@@ -651,9 +681,9 @@ def test_case_with_no_star_numbers_still_gets_an_honest_picture():
 def test_star_numbers_in_art_yaml_reach_the_picture(built):
     extra = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'art.yaml'), encoding='utf-8'))
     assert 'TIC 64143368' in extra
-    assert '6,170 K and 5,850 K' in read('cases', 'tic-64143368', 'index.html')
+    assert '6,170 K and 5,850 K' in read('cases', 'ttc-0003', 'index.html')
     for k, v in extra.items():      # every entry names a real file in its case folder
-        assert os.path.exists(os.path.join(ROOT, 'cases', k.replace(' ', ''), v['source'])), k
+        assert os.path.exists(os.path.join(ROOT, 'cases', site_build.case_folders()[k], v['source'])), k
 def test_home_shows_stars_per_day_from_the_search_log(built):
     runs = yaml.safe_load(open(os.path.join(site_build.HERE, 'content', 'runs.yaml')))
     pace = site_build.search_pace(runs)
@@ -743,7 +773,7 @@ def test_bad_sources_file_is_rejected(monkeypatch, change, match):
 
 
 def test_orbit_distance_strip_matches_keplers_law():
-    c, d = load_case('TIC38699429')       # 11.718 days around a 0.137 Sun-mass, 0.166 Sun-radius star
+    c, d = load_case('TTC-0007')       # 11.718 days around a 0.137 Sun-mass, 0.166 Sun-radius star
     star = site_art.star_from_case(c, d)
     p = site_art.planet_from_case(c, star)
     assert p['a_au'] == pytest.approx(0.052, abs=0.002) and p['a_over_r'] == pytest.approx(67.4, rel=0.05)
@@ -754,7 +784,7 @@ def test_orbit_distance_strip_matches_keplers_law():
 
 
 def test_code_names_show_next_to_the_catalogue_id(built):
-    page = read('cases', 'tic-38699429', 'index.html')
+    page = read('cases', 'ttc-0007', 'index.html')
     assert '<span class="codename">Ember</span> <span class="catid">TIC 38699429.01</span>' in page
     assert '<title>Ember (TIC 38699429.01)' in page
     for listing in (('cases', 'index.html'), ('index.html',)):
@@ -767,17 +797,17 @@ def test_duplicate_code_name_is_rejected(monkeypatch):
 
     def twin(path):
         c = real(path)
-        if path.endswith(os.path.join('TIC93622019', 'case.yaml')):
+        if path.endswith(os.path.join('TTC-0023', 'case.yaml')):
             c['code_name'] = 'Ember'
         return c
     monkeypatch.setattr(site_build, 'load_yaml', twin)
     with pytest.raises(site_build.SchemaError, match='already used'):
         site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
 def test_old_desk_test_wording_in_the_verdict_log_is_explained(built):
-    page = read('cases', 'tic-235057120', 'index.html')
+    page = read('cases', 'ttc-0013', 'index.html')
     assert 'Survives every desk test' in page  # the record is left as written
     assert 'old name for a vetting test' in page
-    assert 'old name for a vetting test' not in read('cases', 'tic-38699429', 'index.html')
+    assert 'old name for a vetting test' not in read('cases', 'ttc-0007', 'index.html')
 
 
 # ---- tier ladder (27 Nov 2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out ----
@@ -798,12 +828,12 @@ def _load_with(monkeypatch, folder, **change):
 def test_strong_candidate_needs_fpp_under_the_bar(monkeypatch):
     # go-red: TIC 93622019's three runs give FPP 2.2-6.2%, so calling it strong must stop the build
     with pytest.raises(site_build.SchemaError, match='needs FPP under 1.5%'):
-        _load_with(monkeypatch, 'TIC93622019', verdict='strong')
+        _load_with(monkeypatch, 'TTC-0023', verdict='strong')
 
 
 def test_strong_candidate_under_the_bar_is_accepted(monkeypatch):
     # TIC 38699429.01: mean of 20 runs 1.4% as computed (NFPP is shown but not judged)
-    cases = _load_with(monkeypatch, 'TIC38699429', verdict='strong')
+    cases = _load_with(monkeypatch, 'TTC-0007', verdict='strong')
     assert next(c for c in cases if c['id'] == 'TIC 38699429')['verdict_info']['label'] == 'Strong candidate'
 
 
@@ -814,8 +844,8 @@ def test_no_case_is_strong_before_the_corrected_triceratops_runs():
 
 
 @pytest.mark.parametrize('folder,verdict,match', [
-    ('TIC93622019', 'weak', None),                              # all its tests pass or only note: not weak
-    ('TIC4206066', 'survives', 'cannot show a failed'),         # fails the pixel test: not vetted
+    ('TTC-0023', 'weak', None),                              # all its tests pass or only note: not weak
+    ('TTC-0008', 'survives', 'cannot show a failed'),         # fails the pixel test: not vetted
 ])
 def test_tier_needs_matching_test_results(folder, verdict, match):
     c, d = load_case(folder)
@@ -839,15 +869,16 @@ def test_tiers_page_lists_the_ladder_in_order(built):
     assert '1.5%' in page and 'tiers/' in read('index.html')
     for old in ('>Survives<', '>Lead only<'):
         assert old not in read('cases', 'index.html')
-    assert 'Weak candidate' in read('cases', 'tic-4206066', 'index.html')
-    assert 'Weak candidate' in read('cases', 'tic-25154148', 'index.html')
+    assert 'Weak candidate' in read('cases', 'ttc-0008', 'index.html')
+    assert 'Weak candidate' in read('cases', 'ttc-0009', 'index.html')
 
 
 # ---- case numbers, code names, verdict history, follow-up, score dates, AI note (27 Nov 2026) ----
 @pytest.mark.parametrize('breaker', [
     lambda c: c.pop('number'),
-    lambda c: c.update(number='TT-12'),
-    lambda c: c.update(number='TT-2026-0001'),          # no dates in case numbers
+    lambda c: c.update(number='TTC-12'),
+    lambda c: c.update(number='TTC-2026-0001'),         # no dates in case numbers
+    lambda c: c.update(number='TT-0016'),               # the old prefix (before 28 Nov 2026)
     lambda c: c.pop('code_name'),
     lambda c: c.pop('history'),
     lambda c: c.update(history=[{'date': '2026-11-26', 'verdict': 'lead', 'why': 'x'}]),   # must end on the verdict
@@ -866,8 +897,8 @@ def test_case_ids_history_and_follow_up_are_checked(breaker):
 
 
 def test_duplicate_case_number_is_rejected(monkeypatch):
-    with pytest.raises(site_build.SchemaError, match='number "TT-0007" is already used'):
-        _load_with(monkeypatch, 'TIC93622019', number='TT-0007')
+    with pytest.raises(site_build.SchemaError, match='number "TTC-0007" is already used'):
+        _load_with(monkeypatch, 'TTC-0023', number='TTC-0007')
 
 
 def test_scores_without_a_date_are_rejected(monkeypatch):
@@ -875,7 +906,7 @@ def test_scores_without_a_date_are_rejected(monkeypatch):
 
     def undated(path):
         c = real(path)
-        if path.endswith(os.path.join('TIC93622019', 'case.yaml')):
+        if path.endswith(os.path.join('TTC-0023', 'case.yaml')):
             c.pop('scores_updated')
         return c
     monkeypatch.setattr(site_build, 'load_yaml', undated)
@@ -889,7 +920,7 @@ def test_every_case_has_an_id_and_the_helper_agrees():
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     nums = sorted(yaml.safe_load(open(f, encoding='utf-8'))['number'] for f in CASE_FILES)
-    assert nums == [f'TT-{i:04d}' for i in range(1, len(nums) + 1)]      # no gaps, no repeats
+    assert nums == [f'TTC-{i:04d}' for i in range(1, len(nums) + 1)]      # no gaps, no repeats
 
 
 def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
@@ -909,21 +940,21 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
     nci.main()
     c = yaml.safe_load((new / 'case.yaml').read_text())
     top = max(yaml.safe_load(open(f, encoding='utf-8'))['number'] for f in CASE_FILES[:2])
-    assert c['number'] == f'TT-{int(top[3:]) + 1:04d}'
+    assert c['number'] == f'TTC-{int(top[4:]) + 1:04d}'
     assert re.fullmatch(r'[A-Z][a-z]{2,15}', c['code_name'])
     assert c['history'][-1]['verdict'] == 'convicted'
     assert nci.main(check=True) == 0
 
 
 def test_case_page_shows_number_follow_up_history_and_score_date(built):
-    page = read('cases', 'tic-38699429', 'index.html')
-    assert 'TT-0007' in page and 'Worth following up' in page and 'Verdict history' in page
+    page = read('cases', 'ttc-0007', 'index.html')
+    assert 'TTC-0007' in page and 'Worth following up' in page and 'Verdict history' in page
     assert 'last updated 2026-11-27' in page
     assert 'updated 2026-11-27' in read('cases', 'index.html')
     assert 'AI agents run this work' in read('index.html')
     for f in CASE_FILES:                                     # every page, not only the flagship
         c = yaml.safe_load(open(f, encoding='utf-8'))
-        p = read('cases', c['id'].lower().replace(' ', '-'), 'index.html')
+        p = read('cases', c['number'].lower(), 'index.html')
         assert c['number'] in p and 'Verdict history' in p and 'AI agents run this work' in p, c['id']
         assert ('Worth following up' in p) == (c['verdict'] != 'convicted' or bool(c.get('follow_up'))), c['id']
 
@@ -933,7 +964,7 @@ def test_every_case_has_a_starter_package(built):
     import zipfile
     for f in CASE_FILES:
         c = yaml.safe_load(open(f, encoding='utf-8'))
-        slug = c['id'].lower().replace(' ', '-')
+        slug = c['number'].lower()
         name = f'{c["number"]}-{c["code_name"]}-{c["id"].replace(" ", "")}.zip'
         assert f'href="{name}"' in read('cases', slug, 'index.html'), c['id']
         z = zipfile.ZipFile(os.path.join(site_build.OUT, 'cases', slug, name))

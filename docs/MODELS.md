@@ -11,7 +11,7 @@
 
 ## What we have seen so far
 
-- **Fable 5.2** ran the independent falsification pass on TIC 38699429.01 ([`cases/TIC38699429/falsify/REPORT.md`](../cases/TIC38699429/falsify/REPORT.md)). It found nothing the other runs had missed. It did catch a framing issue: its "under 1%" and TRICERATOPS's "about 7%" false-alarm figures answer different questions (not planet-sized at all, versus a planet around an unseen companion star). That is now explained in the README.
+- **Fable 5.2** ran the independent falsification pass on TIC 38699429.01 ([`cases/TTC-0007/falsify/REPORT.md`](../cases/TTC-0007/falsify/REPORT.md)). It found nothing the other runs had missed. It did catch a framing issue: its "under 1%" and TRICERATOPS's "about 7%" false-alarm figures answer different questions (not planet-sized at all, versus a planet around an unseen companion star). That is now explained in the README.
 - **Fable 5.2** also wrote the method audit ([METHOD_AUDIT.md](METHOD_AUDIT.md)) and the referee-style review of both paper drafts (kept outside the public repo with the drafts) on 27 Nov. The review found two things earlier runs had missed: NASA's full-frame report had already detected TIC 38699429.01 (our pages said it never had), and one sensitivity test of the TIC 300560295 orbit had not moved at all. Both led to rule changes (lessons 8 and 32-34 of the process guide). Commits that day were split between Fable 5.2 (reviews, papers, case follow-ups, website art) and Opus 5.5.
 - Still a handful of runs. They say nothing yet about which model is better at which step; the comparison waits for model ids in the verdicts table.
 

@@ -13,7 +13,7 @@
   {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
   <div class="casesummary prose">{{ c.summary_html }}
-    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.id }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p></div>
+    <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p></div>
   <nav class="casenav" aria-label="On this page">
     <a href="#see"><span>1</span>What we see</a><a href="#maybe"><span>2</span>What it might be</a><a href="#tests"><span>3</span>The tests</a>{% if c.get('star') %}<a href="#star"><span>4</span>The star</a>{% endif %}<a href="#next"><span>{{ 5 if c.get('star') else 4 }}</span>What's next</a><a href="#record"><span>{{ 6 if c.get('star') else 5 }}</span>The record</a>
   </nav>

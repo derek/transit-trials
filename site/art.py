@@ -607,7 +607,7 @@ def validate(c, where='case.yaml'):
 
 def render(c, case_dir=None):
     """Return {'svg', 'caption', 'alt', 'scene'} for one case (the dict loaded from its case.yaml)."""
-    validate(c, f'cases/{c["id"].replace(" ", "")}/case.yaml')
+    validate(c, f'cases/{c.get("number", c["id"])}/case.yaml')
     art = c.get('art') or {}
     scene = art.get('scene') or default_scene(c)
     if scene == 'planet' and c['verdict'] == 'convicted':
@@ -644,11 +644,11 @@ def render(c, case_dir=None):
     return {'svg': cv.svg(title, alt), 'caption': caption, 'alt': alt, 'scene': scene, 'height': cv.h}
 
 
-if __name__ == '__main__':      # python3 site/art.py <TIC number> > out.svg
+if __name__ == '__main__':      # python3 site/art.py <case number, e.g. TTC-0007> > out.svg
     import sys
     import yaml
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    d = os.path.join(root, 'cases', 'TIC' + sys.argv[1].replace('TIC', '').strip())
+    d = os.path.join(root, 'cases', sys.argv[1].strip().upper())
     out = render(yaml.safe_load(open(os.path.join(d, 'case.yaml'), encoding='utf-8')), d)
     sys.stdout.write(out['svg'])
     sys.stderr.write(out['caption'] + '\n')
