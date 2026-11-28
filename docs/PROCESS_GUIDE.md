@@ -240,6 +240,15 @@ From the stellar re-test:
 - A third star of about a solar mass or more must add light. Check third light in the two-star eclipse fit and Gaia's absolute brightness against the pair's; no extra light contradicts the third star (or means a dark one).
 - **Weigh the eclipsing pair from archive spectra before quoting the third star's mass.** The minimum mass depends on the pair's mass: an assumed 2.4-2.8 Suns gave 1.2 Suns, one public GALAH spectrum gave 1.9 Suns for the pair and moved it to 1.0. Look up GALAH, RAVE, TESS-HERMES and the Gaia DR3 two-body tables for every eclipsing-binary case; cross-correlate a high-resolution spectrum with a sharp-lined single star of similar temperature from the same survey. Never trust a survey's single-star velocity, temperature or metallicity for a double-lined star, and check Gaia's double-lined solution (its period can be wrong: 0.756 d against 5.819 d here). Plant fake third stars in the line profile before writing "no third star seen" (code: `cases/TTC-0005/spectrum/`; tests `spectrum.double_lined`, `spectrum.third_lines`).
 
+**Fast third stars: a full orbit model** (Jitter orbit fit, 28 Nov; [notes](../cases/TTC-0004/orbit-model/README.md)):
+- When the timing shifts are larger than light travel can explain (hours, not minutes), the third star is close enough to pull the pair's own orbit. Fit an N-body model (`rebound`, the pair and third star together) to every eclipse time, plus the eclipse depth or impact parameter, which also changes as the pair's orbit turns.
+- Time the second eclipse too once the period check finds it: it gives the pair's eccentricity and orientation, which the main eclipses alone leave free.
+- Give the eclipse-shape scale a physical prior (the star's size from the TIC and Gaia FLAME); without one it ran to its bound. If the data still pull away from the prior, mark the quantities that depend on the pair's tilt as not trusted.
+- Search periods widely (here 70-3,000 d, and short periods) and quote how much worse the next-best answer is.
+- Plant two orbits unlike the best fit and recover them from scratch, not only the best fit: here a 700-day orbit came back, a 1,300-day one only roughly.
+- When forecasting a Gaia photocentre wobble, include the third star's own light (it shrinks the wobble: 1.16 to 0.98 mas here).
+- Test names: `etv.period_check`, `etv.orbit_fit`, `etv.holdout_forecast`, `etv.injection_recovery`.
+
 **Pixel test when the target control wobbles** (settle-leads run): inject fakes of the real lost light on the target *and* on the named neighbour at 3-5 other phases (five or more is better) and compare the real dip's score with both sets. The neighbour is excluded only if the real dip sits more than 3 scatters from the neighbour fakes and less than 3 from the target fakes; if the two sets overlap the test has no power (*unmeasured*). Use every sector, not a sub-sample. This is a case script (`searches/TTS-0029/scripts/pixel/`), not a toolkit gate yet; promoting it is a testing-flow PR.
 
 ## Step 8b. Special searches

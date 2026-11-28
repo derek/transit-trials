@@ -6,45 +6,65 @@ kind: triple-star
 verdict: survives
 order: 7
 found: {date: 2026-11-24, run: etv-search}
-headline: Eclipses that shift by up to two hours, the mark of a tight triple star.
+headline: Eclipses that jump by more than an hour as a third star swings past every 907 days.
 summary: |
   A star hotter than the Sun has a small red-dwarf companion that passes in front of it every 18.32
   days, about 2,400 light-years away. The pair's orbit was measured in 2017 by the EBLM project, which also found a slow drift in the
   star's velocity that it said points to an outer third body, without measuring that body.
 
-  In TESS data the eclipses shift by up to two hours over months, which you can see by eye in the raw
-  data, and they have become 30 to 50% deeper since 2020. Light-travel time alone cannot do this: a
-  nearby third star must be tugging the pair's orbit directly.
-status_line: Third-star candidate, the most unusual of the four. Not reported anywhere.
+  In TESS data the eclipses jump by more than an hour within a few months, and they have become deeper since 2018.
+  On 28 Nov 2026 we measured the third star's orbit for the first time: it circles the pair every 907 days on an
+  oval path, coming in close every two and a half years, and weighs about 0.83 Suns. Each close pass kicks the
+  pair's orbit, which is what makes the eclipses jump. One gravity model of the three stars fits every eclipse
+  TESS has recorded (2018 to 2026) to about a minute, and a version fitted without the 2025 data forecast the
+  2025 eclipses to within 12 minutes. Gaia DR4 (2 December 2026) can check the orbit independently.
+status_line: Third-star candidate with a measured orbit (907 days, about 0.83 Suns).
 facts:
   - {label: Inner pair, value: "eclipses every 18.32 days", source: REPORT.md}
+  - {label: Third star's orbit, value: "907 days (about 2.5 years), oval (eccentricity 0.52)", note: "95% range 905.7 to 907.6 days", source: orbit-model/data/forecast.json}
+  - {label: Third star's mass, value: "about 0.83 Suns (0.76 to 0.88)", note: "by its gravity; assumes the F star weighs 1.45 Suns", source: orbit-model/data/forecast.json}
+  - {label: Distance between pair and third star, value: "about 2.6 times the Earth-Sun distance", source: orbit-model/README.md}
   - {label: Timing swing, value: "127 minutes peak to peak", source: searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json}
-  - {label: Eclipse depth, value: "30 to 50% deeper in 2026 than in 2020", source: REPORT.md}
   - {label: Distance, value: "about 2,400 light-years", source: REPORT.md}
 tests:
   - {test: retime, outcome: pass, result: "Re-timed from scratch (24 sectors, 30 eclipses): the same pattern."}
   - {test: noise_ceiling, outcome: pass, result: "Largest fake wobble from the star's own noise: 5.9 minutes, against 127 real (21 times larger)."}
   - {test: wobble_recovery, outcome: pass, result: "Hidden fake wobbles all found: size within 6%, period within 1%."}
+  - {test: odd_even, outcome: pass, result: "Odd and even eclipses are equally deep (4.8% and 4.6%, 0.8 sigma apart), so the 18.32-day period is not doubled; it is also the period of the 2017 velocity orbit. (source: orbit-model/data/period_check.json)"}
+  - {test: secondary, outcome: info, result: "A shallow second eclipse (about 0.3%) at phase 0.44, not 0.5, as an oval inner orbit gives: the red dwarf passing behind the bright star. 19 of them were timed and used in the orbit fit. (source: orbit-model/data/period_check.json)"}
+  - {test: second_pipeline, outcome: pass, result: "44 main eclipses (2018 to 2026) timed in the 2-minute, full-frame and QLP light curves: the pipelines agree to 0.3 minutes (median). (source: orbit-model/data/fit_data.csv)"}
+  - {test: physics, outcome: pass, result: "A gravity model of three stars fits all 44 main-eclipse times to about a minute (41 within 2.6 minutes) and the 19 second-eclipse times within their errors: fit score 85 for 108 numbers. The third star's orbit: 907 days, eccentricity 0.52, about 0.83 Suns. (source: orbit-model/data/best_fit.json)"}
+  - {test: physics, outcome: pass, result: "Any other outer orbit? Random starts from 70 to 3,000 days: every good fit lands at 906 to 909 days. Fits anywhere else, including half the period (about 431 days), are about 30 times worse or more. (source: orbit-model/data/multistart_summary.csv)"}
+  - {test: holdout, outcome: pass, result: "Predict the future, started from scratch: using only 2018-2023 eclipses and 36 random starting orbits, the fit found the same orbit and forecast the nine 2025 eclipses to within 12 minutes (all inside its own forecast ranges of 6 to 13 minutes), while those eclipses moved by about 100 minutes against a fixed schedule. (source: orbit-model/data/holdout.json)"}
+  - {test: injection, outcome: pass, result: "Planted fake orbits: the best-fit orbit came back from a moved start three times out of three (906.5 to 908.0 days), and a different 700-day orbit was found from scratch (700.6 days). (source: orbit-model/data/injection.csv)"}
+  - {test: injection, outcome: caveat, result: "A planted 1,300-day, rounder orbit was only found approximately (1,338 days, 0.90 against 1.0 Suns) with a clearly poor fit score, so orbits much longer than the gaps between TESS seasons are harder to pin down. Jitter's own fit shows no such sign. (source: orbit-model/data/inj_C_polished.json)"}
+  - {test: physics, outcome: pass, result: "Sensitivity, each refit started away from the best fit: changing either star's mass by its error, dropping the depth data, the second eclipses or the 2018-19 eclipses, or re-timing with a wider window keeps the orbit at 907.0 to 907.2 days and 0.79 to 0.88 Suns. (source: orbit-model/data/sensitivity.csv)"}
+  - {test: independent, outcome: pass, result: "The model, which never saw the 2017 velocity orbit, gives the inner orbit's shape for 2008-2016 as eccentricity 0.13 and angle 134 degrees; Triaud et al. measured 0.12 ± 0.03 and 140 ± 8. (source: orbit-model/data/variants_checks.json)"}
+  - {test: independent, outcome: caveat, result: "Three numbers agree less well: the 2017 orbit period (18.290 ± 0.009 days, 3 errors shorter than the model's 18.316 for those years), Gaia DR3's speed-orbit eccentricity (0.32 ± 0.06 against 0.14), and Gaia DR3's curved sky path, which the model matches in direction and rough size but not within Gaia's errors (curvature 0.62 against 0.98). Gaia DR4 should settle this. (source: orbit-model/README.md)"}
   - {test: pixels, outcome: pass, result: "On target (0.4 ± 0.2 arcseconds). The 2017 velocity orbit also ties the eclipses to this star."}
   - {test: independent, outcome: pass, result: "Gaia DR3 sees the path curving (acceleration solution, RUWE 3.2), and its own 18.33-day orbit matches the eclipses."}
-  - {test: known, outcome: caveat, result: "The 2017 orbit paper (Triaud et al. 2017) found a slow drift in the star's velocity that it calls indicative of an outer third body, but gave no orbit or mass for it. As far as we found (ADS, SIMBAD, 28 Nov 2026), nobody has measured that third star; the eclipse timing here is the first measurement of it, not the first hint."}
-  - {test: physics, outcome: caveat, result: "Light-travel time alone would need a third star of over 70 Suns, which is impossible. The direct pull of a close third star is required, so the simple model does not give its mass."}
+  - {test: known, outcome: caveat, result: "The 2017 orbit paper (Triaud et al. 2017) found a slow drift in the star's velocity that it calls indicative of an outer third body, but gave no orbit or mass for it. As far as we found (ADS, SIMBAD, 28 Nov 2026), nobody has measured that third star; the orbit here is the first measurement of it, not the first hint."}
 caveats:
-  - "The outer orbit's period is not pinned down: TESS watches this star only part of each year."
-  - "An earlier timing method clipped eclipses that had moved this far. It was fixed to follow each eclipse; the numbers barely changed."
+  - "The model times eclipses only; nobody has seen the third star. Its mass depends on the bright star's mass (1.45 Suns from the 2017 paper)."
+  - "The tilt between the two orbits (about 30 degrees in the fit) and when the eclipses will stop are not trusted yet: the depth data and the stars' sizes pull the pair's tilt slightly apart. A full light-curve model is the fix (orbit-model/README.md)."
+  - "Gaia DR4's snapshot dip test cannot be run here: the model says none of Gaia's 2014-2020 snapshots fell inside an eclipse."
 next_steps:
-  - "A full gravity model, and Gaia DR4 (2 December 2026)."
+  - "Gaia DR4 (2 December 2026): the forecasts below."
+  - "A full light-curve model of all three stars, as for Carousel."
 figures:
+  - {src: orbit-model/figures/timing_model.png, caption: "How early or late each eclipse arrived against a fixed 18.32-day schedule, with the three-star model (top), what is left over (middle), and how grazing each eclipse was (bottom). The jumps come just after the third star's close passes.", alt: "Eclipse timing from 2018 to 2026 drifting down in a sawtooth pattern with sharp rises in 2020, 2023 and 2025, and a model line passing through the points."}
   - {src: figures/raw_eclipses.png, caption: "The shift is visible by eye in the raw data.", alt: "Raw eclipses from different years plotted against predicted time, visibly offset."}
   - {src: figures/TIC167208380_etv_retest.png, caption: "Original timing figure with the noise band.", alt: "Eclipse timing variations with the noise ceiling shaded."}
 links:
   - {label: Case report, href: REPORT.md}
+  - {label: Orbit model (methods and every check), href: orbit-model/README.md}
   - {label: Re-test report, href: ../../searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md}
 
-why_it_matters: "Eclipses that shift by up to two hours, the mark of a tight triple star, and the most unusual of the four third-star candidates. Not reported anywhere."
+why_it_matters: "Eclipses that jump by more than an hour within months. We measured why: a third star of about 0.83 Suns swings past the eclipsing pair every 907 days on an oval orbit and kicks it each time. One gravity model fits every eclipse TESS has seen, forecast the 2025 eclipses from earlier data, and makes dated forecasts for Gaia DR4. The 2017 velocity paper hinted at a third body; this is the first measurement of it."
 follow_up:
-  - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release."}
-  - {who: project, what: "A full gravity model of the system."}
+  - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release against forecasts P1 to P3."}
+  - {who: project, what: "A full light-curve model of all three stars, to pin down the tilts and when the eclipses stop."}
+  - {who: amateur, what: "Time an eclipse: the dip is about 5% deep and 7 hours long on a V 12.4 star (far south, declination -67). Predicted times, to within a few minutes, through 2029 are in orbit-model/data/forecast_eclipses_2026_2029.csv; the next big jump should follow the third star's close pass around 9 January 2028."}
 highlight: {rank: 80}
 number: TTC-0004
 code_name: Jitter
@@ -75,6 +95,7 @@ literature:
       detections are all labelled false positives (not planets).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+  - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.2, why: "First orbit of the third star from eclipse timing (907 days, about 0.83 Suns), with hold-out, sensitivity and planted-orbit tests and dated Gaia DR4 forecasts."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28
@@ -83,7 +104,29 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     when: "2 Dec 2026, Gaia DR4"
     claim: "Gaia DR4 again finds the 18.3-day speed orbit of the eclipsing pair (period 18.2 to 18.4 days), and again cannot fit the star's path as a single star: an acceleration or orbit solution, or RUWE above 1.4 (it was 3.17 in DR3)."
     who: data
-    how: "Gaia DR4's orbit table and astrometric solution. A plain single-star fit with RUWE below 1.4 would weaken the case for the third star; a speed orbit far from 18.3 days would mean Gaia measured something else. The outer orbit's period cannot be predicted from our timing jumps, so it is not part of this claim."
+    how: "Gaia DR4's orbit table and astrometric solution. A plain single-star fit with RUWE below 1.4 would weaken the case for the third star; a speed orbit far from 18.3 days would mean Gaia measured something else. When this was written (26 Nov) the outer orbit had not been measured, so it is not part of this claim; it is forecast separately in P2 (28 Nov)."
     basis: "Gaia DR3 5283302527088185344 (RUWE 3.17, parallax 1.38 mas), Gaia DR3's 18.33-day speed orbit and our 18.32-day eclipses (cases/TTC-0004/REPORT.md); numbers in cases/TTC-0004/predictions/gaia_dr4.json"
     blind: full
+    status: pending
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds the star's light centre moving on an orbit of 905 to 908 days (most likely 907) with eccentricity 0.51 to 0.54, a loop 0.85 to 1.1 milliarcseconds in size (half the long axis, most likely 1.0), tilted 110 to 115 degrees to the sky (or its mirror image, 65 to 70), and passing closest to the pair between 31 January and 5 February 2018 (and 8 to 14 August 2015)."
+    who: data
+    how: "Gaia DR4's orbit solution for this star (DR4 covers 2014-2020, about 2.2 turns of this orbit). A clearly different period, eccentricity, loop size or closest-pass date counts against the model. If Gaia gives only a curved path, or a single-star fit, this is recorded as not checkable or against, as in P1. The loop assumes the third star is an ordinary K dwarf giving 3 to 8% of Gaia's light; if it gave none, the loop would be about 1.16."
+    basis: "800 posterior samples of the eclipse-timing gravity fit (cases/TTC-0004/orbit-model/data/forecast.json), widened to include the sensitivity fits (orbit-model/data/variant_forecasts.csv); parallax 1.482 ± 0.016 mas (Gaia DR3 acceleration solution)"
+    blind: full
+    blind_note: "The model saw only TESS eclipse times and depths. Gaia DR3 published a summary of the curved path, not dated positions; it was compared afterwards and matches in direction and rough size only (orbit-model/README.md). Written four days before the release."
+    status: pending
+  - id: P3
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "On top of the 18.3-day swing, the bright star's average speed towards and away from us changes by 9.5 to 10.5 km/s either side of its mean over the 907-day orbit."
+    who: data
+    how: "Gaia DR4's dated velocities (or a two-orbit or orbit-plus-trend speed solution) for this star. A swing under 7 or over 13 km/s, or none, counts against the model; if DR4 publishes no dated velocities and no such solution, this is recorded as not checkable."
+    basis: "the same posterior samples and sensitivity fits (cases/TTC-0004/orbit-model/data/forecast.json, variant_forecasts.csv)"
+    blind: full
+    blind_note: "No dated velocities were used. The 2017 CORALIE velocities are not public in machine-readable form; their published summary was compared afterwards (orbit-model/README.md)."
     status: pending
