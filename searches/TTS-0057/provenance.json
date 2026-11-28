@@ -1,0 +1,30 @@
+{
+ "calibration": {
+  "calibration/deep_tests_v5.yaml": "90efac20916a08e5c87567c272c7cbbd7e3016def1ca328baa729e432d403f6c",
+  "calibration/giant_gates_v1.yaml": "ba818241313d464f0514c6229ca7f74ce3659ec779be4de7f337843f5692a645",
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "98dc7a9bc88ccf21a49e68fe83d85d0f5cbee72d",
+ "inputs": {
+  "searches/TTS-0011/data/answer_key.csv": "ff964292a188d27bf0b35489eaf0419bed1de33ed448a89447e1bd9b64ae04c2",
+  "searches/TTS-0057/data/sample.csv": "af06f8b177c9480d607d26ecf325c6d3069c3ccc03baf2c9f141bf277c8ef937",
+  "searches/TTS-0057/prereg/PREREGISTRATION.md": "a733e32acd1be003b222b73994c8445ee9714f70c34f332f330e513ca33a13d2"
+ },
+ "method_commit": "98dc7a9",
+ "model": "AI assistant (exact id recorded in the shared verdicts table for this run)",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "run": "not started",
+ "sealed_key": "/mnt/project-files/blind-test/TTS-0057/sealed/answer_key.json",
+ "step": "draw and seal (pick_sample.py)",
+ "toi_list_fetched_utc": "2026-11-28T04:12:21Z",
+ "utc": "2026-11-28T08:37:43Z"
+}
