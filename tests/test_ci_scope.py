@@ -82,3 +82,14 @@ def test_slow_tests_exist_and_the_jobs_cover_every_test():
     assert all(f'--ignore={t}' in quick for t in ci_scope.SLOW_TESTS)
     # full = this job plus the scorecard job: only the scorecard is left out here
     assert full == f'tests --ignore={ci_scope.SCORECARD_TEST}'
+
+
+def test_auto_merge_still_runs_when_the_scorecard_job_is_skipped():
+    """28 Nov 2026: site and quick PRs passed but never merged, because a job without a status function is
+    skipped when any job up its chain (here "scorecard") was skipped. Every job after "scope" must use one."""
+    import yaml
+    jobs = yaml.safe_load(open(os.path.join(ROOT, '.github', 'workflows', 'ci.yml')))['jobs']
+    for name in ('tests', 'auto-merge'):
+        cond = jobs[name]['if']
+        assert '!cancelled()' in cond or 'always()' in cond, name
+    assert "needs.tests.result == 'success'" in jobs['auto-merge']['if']
