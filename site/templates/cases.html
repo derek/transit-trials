@@ -56,7 +56,7 @@
 <section class="wrap section">
   <p class="small">A case is a highlight when its file has a <code>highlight</code> entry (just its place in the list), and only if it is vetted. The card's sentence, numbers, pictures and score all come from the case's own file, the same ones its page shows. Nothing here has been submitted anywhere.</p>
   <h2>What the statuses mean</h2>
-  <p>From top to bottom. The <a href="{{ root }}tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
+  <p>From top to bottom. The <a href="{{ root }}learn/tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
   <dl class="deflist">
     {% for key, v in site.verdicts.items() %}
     <div><dt><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></dt><dd>{{ v.text }}</dd></div>

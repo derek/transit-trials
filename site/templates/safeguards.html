@@ -1,0 +1,32 @@
+{% extends "learn_base.html" %}
+{% block title %}Safeguards · Transit Trials{% endblock %}
+{% block desc %}The checks that stop the project fooling itself: frozen cutoffs, known-answer stars, and why no answer never counts as a pass.{% endblock %}
+{% block learn %}
+<section class="wrap pagehead">
+  <h1>Safeguards</h1>
+  <p class="lede">Tests are run by code, and code can be wrong in ways that quietly let things through. These checks are there so that a mistake shows up instead of becoming a discovery.</p>
+</section>
+<section class="wrap section" id="safeguards">
+  <h2>The checks</h2>
+    <p>Tests are run by code, and code can be wrong in ways that quietly let things through. Two real bugs were caught this way: a missing value that passed a check because of how Python compares numbers, and a missing catalogue answer that counted as "no match".</p>
+  <ul class="cards safeguards">
+    {% for s in site.safeguards %}<li class="card"><h3>{{ s.name }}</h3><p>{{ s.text }}</p></li>{% endfor %}
+  </ul>
+  <p class="small">The repository runs these checks with <code>pytest tests</code> before any change is accepted.</p>
+</section>
+<section class="wrap section" id="cutoffs">
+  <h2>The frozen cutoffs</h2>
+  <p>Pass/fail cutoffs live in numbered files that are never edited after use. A change becomes a new version with a written reason, and a test fails if a registered file is altered. The lists below are read straight from the current files in <a href="{{ site.repo }}/tree/main/calibration">calibration/</a>.</p>
+  <p>The current search cutoffs, each set by the strongest signal the upside-down null run produced: a repeating dip must score above <strong>{{ tk.cutoffs.periodic.semi }}</strong> season by season or <strong>{{ tk.cutoffs.periodic.coherent }}</strong> with all data together (<code>{{ tk.cutoffs.periodic.file }}</code>). A single dip must score above <strong>{{ tk.cutoffs.single.short_under_6h }}</strong> if it lasts under 6 hours and <strong>{{ tk.cutoffs.single.long_6h_plus }}</strong> if it lasts longer (<code>{{ tk.cutoffs.single.file }}</code>). These hold for the samples they were measured on; a new search measures its own.</p>
+  <div class="gatesets">
+    {% for g in gates %}
+    <details class="gateset"{% if loop.first %} open{% endif %}>
+      <summary>{{ g.name|capitalize }}, version {{ g.version }} <span class="small">({% if g.gates %}{{ g.gates|length }} gates, {% else %}settings, {% endif %}<code>{{ g.file }}</code>)</span></summary>
+      <ol class="gates">
+        {% for x in g.gates %}<li><code>{{ x.id }}</code> {{ x.label }}</li>{% endfor %}
+      </ol>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

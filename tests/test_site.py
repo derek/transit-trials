@@ -103,9 +103,9 @@ def test_toolkit_numbers_come_from_the_validation_file(built):
     cfg = _site_cfg()
     nums = json.load(open(os.path.join(ROOT, cfg['toolkit']['numbers'])))
     rec = nums['toi_recovery']
-    limits = read('limits', 'index.html')
+    limits = read('learn', 'limits', 'index.html')
     assert f"{rec['found']} of {rec['total']}" in limits
-    process = read('process', 'index.html')
+    process = read('learn', 'pipeline', 'index.html')
     for key in cfg['toolkit']['stages']:
         assert cfg['toolkit']['stages'][key]['title'] in process
 
@@ -142,7 +142,7 @@ def test_file_paths_in_text_become_links(built, tmp_path):
     assert 'missing calibration/nope.yaml.' in out          # no dead links
     assert out.count('<a ') == 3                             # nothing nested inside the existing link or the script
     # the page Derek pointed at: the test table names its files as links
-    page = read('falsification', 'index.html')
+    page = read('learn', 'vetting-tests', 'index.html')
     assert re.search(r'<a class="path" href="[^"]+/blob/main/calibration/vetting_gates_v1\.yaml">', page)
 
 
@@ -385,7 +385,7 @@ def test_unmeasured_is_not_shown_as_passed(built):
 
 def test_matrix_marks_not_applicable_cells(built):
     """Star-pair tests on a planet candidate show "n/a"; tests that apply but were never run stay empty."""
-    html = read('falsification', 'index.html')
+    html = read('learn', 'test-grid', 'index.html')
     assert 'title="Does not apply to this kind of case">n/a<' in html
     for k, t in TESTS.items():
         assert t.get('applies_to'), f'{k} needs applies_to'
@@ -716,11 +716,11 @@ SOURCES = yaml.safe_load(open(os.path.join(ROOT, 'site', 'content', 'sources.yam
 
 
 def test_sources_page_is_built_and_linked(built):
-    html = read('sources', 'index.html')
+    html = read('learn', 'data', 'index.html')
     for s in SOURCES['sources']:
         assert f'id="{s["id"]}"' in html, s['id']
-    assert 'href="../sources/"' in read('falsification', 'index.html')      # nav and the tests table
-    assert 'sources/#tess-pixels' in read('falsification', 'index.html')     # each test names its data
+    assert 'href="../../learn/data/"' in read('learn', 'vetting-tests', 'index.html')      # the tests page links it
+    assert 'learn/data/#tess-pixels' in read('learn', 'vetting-tests', 'index.html')     # each test names its data
 
 
 def test_every_toolkit_host_is_on_the_sources_page():
@@ -862,11 +862,11 @@ def test_tier_needs_matching_test_results(folder, verdict, match):
 
 
 def test_tiers_page_lists_the_ladder_in_order(built):
-    page = read('tiers', 'index.html')
+    page = read('learn', 'tiers', 'index.html')
     names = ['Strong candidate', 'Vetted', 'Weak candidate', 'Unconfirmed signal', 'Ruled out']
     pos = [page.index(n) for n in names]
     assert pos == sorted(pos)
-    assert '1.5%' in page and 'tiers/' in read('index.html')
+    assert '1.5%' in page and 'learn/tiers/' in read('learn', 'index.html')
     for old in ('>Survives<', '>Lead only<'):
         assert old not in read('cases', 'index.html')
     assert 'Weak candidate' in read('cases', 'ttc-0008', 'index.html')
@@ -997,3 +997,32 @@ def test_starter_package_refuses_an_email_address(tmp_path, monkeypatch):
     c = dict(c, tri=None)
     with pytest.raises(site_build.SchemaError, match='email address'):
         site_build.starter_package(c, site)
+
+
+def test_learn_hub_links_every_topic_page(built):
+    """The Learn hub is the one way into the explainer pages: every topic has a card with a reading time, a page,
+    a way back to the hub, and the main menu has exactly Cases, Searches and Learn."""
+    hub = read('learn', 'index.html')
+    for g in site_build.LEARN:
+        for t in g['topics']:
+            if t.get('href'):
+                assert t['href'] in hub
+                continue
+            assert f'href="{t["slug"]}/"' in hub.replace('href="../learn/', 'href="'), t['slug']
+            page = read('learn', t['slug'], 'index.html')
+            assert 'href="../../learn/"' in page and t['group'] in page
+    assert re.search(r'<em>\d+ min read</em>', hub)
+    nav = read('index.html').split('<nav aria-label="Main">')[1].split('</nav>')[0]
+    assert re.findall(r'>([A-Za-z]+)</a>', nav) == ['Cases', 'Searches', 'Learn']
+
+
+def test_old_explainer_addresses_forward(built):
+    """Links to the old pages (README, other sites, old notes) still land on the right page and section."""
+    for old, (to, _, anchors) in site_build.MOVED.items():
+        page = read(old, 'index.html')
+        assert 'location.replace' in page and to in page, old
+        if not to.startswith('http'):
+            assert os.path.exists(os.path.join(site_build.OUT, *to.split('#')[0].split('/'), 'index.html')), to
+        for frag, dest in (anchors or {}).items():
+            assert f'"{frag}": "{dest}"' in page, (old, frag)
+    assert '"#matrix": "learn/test-grid/"' in read('falsification', 'index.html')

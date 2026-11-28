@@ -1,0 +1,36 @@
+{% extends "learn_base.html" %}
+{% block title %}How sharing works · Transit Trials{% endblock %}
+{% block desc %}Who would be told about a strong candidate, how, and why nothing leaves the project without Derek's yes.{% endblock %}
+{% block learn %}
+<section class="wrap pagehead">
+  <h1>How sharing works</h1>
+  <p class="lede">A candidate is only useful to science if someone can point a telescope at it. This is how a find would leave the project, and the rules that hold until then.</p>
+</section>
+<section class="wrap section two">
+  <div class="prose">
+    <h2>The rules</h2>
+    <ul>
+      <li><strong>Only Strong candidates are offered.</strong> A find must pass every vetting test and have a false-alarm score under 1.5% (see <a href="{{ root }}learn/tiers/">the tiers</a>). A Vetted find is shared only if someone asks for it.</li>
+      <li><strong>Derek says yes first, in writing.</strong> AI agents do the analysis but never send anything outside the project on their own.</li>
+      <li><strong>Always as a candidate.</strong> Every message says it is a candidate, not a planet; that the work was done by AI agents from public data; and gives the false-alarm score with its date.</li>
+      <li><strong>With its starter package.</strong> Every case page has a download with the case notes, data, scores, verdict history and links to the code.</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <h3>Shared so far</h3>
+    <ul class="plain">
+      {% for key, p in site.publication.items() %}<li><span class="badge">{{ icon(p.icon) }}{{ p.label }}</span> {{ pubstates[key] }} case{{ 's' if pubstates[key] != 1 }}</li>{% endfor %}
+    </ul>
+    <p class="small">Each case page shows how far it has gone.</p>
+  </div>
+</section>
+<section class="wrap section">
+  <h2>Who would hear about it</h2>
+  <div class="cols3 explain">
+    <div><h3>The follow-up community</h3><p>ExoFOP is the public board that TESS follow-up observers use to choose targets, and TFOP is the group of observers who take sharper images and spectra. Their list for outside candidates currently asks for a published, peer-reviewed paper first, so the realistic step is to ask their team whether they would take a candidate without one.</p></div>
+    <div><h3>A professional astronomer</h3><p>Someone who works on this kind of star can decide whether to observe it or report it themselves, with credit agreed in advance.</p></div>
+    <div><h3>Amateur observers</h3><p>Where a case's next step is marked "Amateur telescope", the package can go to an amateur group that follows up TESS targets.</p></div>
+  </div>
+  <p class="small">Once something is sent, its case page records where, when and the date Derek approved it; the site refuses a "submitted" case without that date. The step-by-step version is <a href="{{ site.repo }}/blob/main/docs/SHARING.md">docs/SHARING.md</a> on GitHub.</p>
+</section>
+{% endblock %}
