@@ -47,10 +47,14 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **Cheap triage gates first** (26 Nov 2026): catalogue cross-match, known TOIs/EBs, crowding, odd/even,
   secondary eclipse before pixel tests, injections or TRICERATOPS.
 - **Log every new or changed process step** in [PROCESS_GUIDE.md](PROCESS_GUIDE.md), in the same pull request.
-- **Long runs go in the cloud at night** (26 Nov 2026, Derek's choice on a decision card): anything
-  expected to take over 10 minutes (full searches, the deep scorecard, long builds) is scheduled for the
-  first hour from 8 PM Pacific, at a random minute, and the helper says when it will run. Derek can always
-  ask for a run now. Hourly search runs are the exception (he asked for them hourly). Ask again after 26 Dec 2026.
+- **Ask when to run long runs** (28 Nov 2026, replaces the 26 Nov "cloud at night" rule): for anything
+  expected to take over 10 minutes (full searches, the deep scorecard, long builds), the helper asks Derek
+  once on a decision card: **Now**, **In 3 hours**, **Tonight** (first hour from 8 PM Pacific, random
+  minute) or **Helper's choice** (recommended). Helper's choice means: now when Derek, a pull request or other
+  work is waiting on the result; otherwise tonight. If Derek has not answered within 30 minutes, helper's
+  choice applies, so nothing stalls. Runs nobody is watching (hourly searches, scheduled tasks) don't ask:
+  they use helper's choice. The helper always says when the run will start and finish. Hourly search runs
+  stay hourly.
 - **Hourly searches** (26 Nov 2026; paused 27 Nov; back on 28 Nov 6:32 AM PT): a new search every hour on a
   fresh target, never repeating an earlier one. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md).
 - **Extra Gaia focus until about 9 Dec 2026** (28 Nov 2026): hourly runs take Gaia DR4 preparation lines
