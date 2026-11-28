@@ -14,12 +14,12 @@
     <li class="card hl hl2" id="{{ c.slug }}">
       {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
       {% if im %}<a class="hl-pics" href="{{ cu }}#see" aria-label="Real pictures of {{ c.code_name }}'s patch of sky">
-        <span class="picbox"><img src="{{ cu }}{{ im.sky.file }}" alt="" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
-        <span class="picbox pix"><img src="{{ cu }}{{ im.tess.file }}" alt="" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
+        <span class="picbox"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
+        <span class="picbox pix"><img src="{{ cu }}{{ im.tess.file }}" alt="The same patch through TESS's camera, in large square pixels" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
         <span class="hl-piccap">Above: a sky photo. Left: the same patch through TESS’s camera; each square is one pixel.</span>
       </a>{% endif %}
       <div class="hl-main">
-        <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ verdict_badge(c) }}</div>
+        <div class="cardtop"><span class="casenum">{{ c.number }}</span><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{{ meta_badges(c) }}</div>
         <h2><a href="{{ cu }}">{{ case_title(c) }}</a></h2>
         <p class="hl-why">{{ c.highlight.why or c.headline }}</p>
         {% if c.card_facts %}<dl class="hl-facts">{% for f in c.card_facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
