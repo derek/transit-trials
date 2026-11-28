@@ -196,6 +196,49 @@ A list of charts; two reusable types are drawn by `site/charts.py`:
 
 Every chart gets a hover/tap tooltip and a "show the data as a table" fallback automatically.
 
+## Adding a search
+
+1. `python3 site/tools/new_case_ids.py --next-search` prints the next search number; put the code and
+   data in `searches/TTS-NNNN/`, with a `provenance.json` from `tools/provenance.py`.
+2. Append one entry to `site/content/runs.yaml` (`tools/transit` `report.run_entry(...)` builds one) and
+   a row to the table in `searches/README.md`. That gives the search its page, `searches/tts-nnnn/`.
+
+### Searches (runs.yaml)
+
+```yaml
+- id: planet-run-4          # lower-case key; cases point at it with found.run
+  number: TTS-0055          # search number; the folder searches/TTS-0055/ and the page are named after it
+  name: Planet run 4        # plain-language title
+  date: 2026-12-01          # YYYY-MM-DD, the day it ran
+  finished_utc: 2026-12-01T14:30:00Z   # optional; else the utc in the folder's provenance.json
+  kind: planets             # planets | stars (eclipsing binaries, third stars, other star systems)
+  sample: 3,000 red dwarfs with 10 or more TESS sectors
+  result: Clean negative. No new signal passed the gates
+  funnel:                   # counts at each stage, in order; start with "Stars searched" for a fresh light-curve search
+    - {label: Stars searched, n: 3000}
+    - {label: "Passed the gates, after vetting", n: 0, note: "quote any text with a comma or colon"}
+  completeness: Recovered 40 of 45 known planets in the same stars (89%).
+  source: searches/TTS-0055/    # the main file or folder, a path in this repo
+  folders: [searches/TTS-0055/second-pass/]   # optional: more folders this search claims
+```
+
+**Typed schema.** Every field above, its type and its allowed values are in
+[`search.schema.json`](search.schema.json) (JSON Schema). The build checks every search against it, then
+checks that each `source` and `folders` path exists, that the search's own folder `searches/TTS-NNNN/` is
+its source or in its folders list, that ids and numbers are unique, and that every folder in `searches/`
+is claimed by some search. Funnel counts are whole numbers; a funnel `label:` or `note:` holding a comma or
+a colon must be quoted, or YAML splits it (this once turned a label into an unknown field).
+The search's kinds are read from the schema (`build.RUN_KINDS`).
+
+**Provenance.** Each `provenance.json` under `searches/` is checked against
+[`provenance.schema.json`](provenance.schema.json): the fields `tools/provenance.py` writes (`utc`,
+`git_sha`, `git_dirty`, `command`, `model`, `python`, `packages`, `inputs`, `calibration`) are required
+and typed, and a run may add its own extra fields. `model` must be the exact model id from
+`docs/MODELS.md` (or `human`); five older records that describe the model in words are kept as written
+and listed in `build.MODEL_ID_EXCEPTIONS`. Every search folder needs a top-level `provenance.json`,
+except the seven early ones in `build.NO_PROVENANCE` (24-26 Nov, before it was the rule).
+`tests/test_site.py` makes each of these checks fail once on purpose.
+
 ## Other content
 
 | File | What it feeds |
