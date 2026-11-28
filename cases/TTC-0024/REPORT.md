@@ -23,7 +23,7 @@ from a neighbouring star that our pixel test does exclude.
 - **Dip length:** 2.2 hours (fit) (source: `searches/TTS-0041/data/deep_info/445886244.json`)
 - **Size if on the star:** about 9.7 Earth radii (0.87 Jupiter radii) with our star size (0.80 solar radii) (radius ratio 0.112 ± 0.009) (source: `searches/TTS-0041/data/deep_info/445886244.json`)
 - **Star:** K-type, 5,100-5,200 K, about 600 parsecs, TESS magnitude 14.0 (source: `searches/TTS-0041/data/sample_known.csv`)
-- **TRICERATOPS FPP:** 0.39, 0.44, 0.55 in three runs (NFPP 0.12-0.37) (source: `searches/TTS-0041/data/deep_info/445886244_triceratops_s1.json`)
+- **TRICERATOPS FPP:** mean 0.58 over 20 runs (range 0.52 to 0.63); NFPP 0.41 (0.33 to 0.47) (source: `searches/TTS-0041/data/deep_info/445886244_triceratops_20runs_2026-11-28.json`)
 - **Search score:** SDE 36 (cutoff 12.0; best upside-down signal 10.1) (source: `searches/TTS-0041/numbers.json`)
 
 ## Tests
@@ -43,7 +43,7 @@ from a neighbouring star that our pixel test does exclude.
 | faint_neighbour | pass | 4 catalogued stars are bright enough to cause the dip if they were eclipsed; the pixels exclude all of them. |
 | aperture | pass | The missing light sits on the target, not a pixel away (score 0.97 ± 0.07; recorded only). |
 | second_vetter | pass | LEO-Vetter raises no false-alarm or false-positive flag. |
-| fpp | fail | TRICERATOPS FPP 0.39, 0.44 and 0.55 (NFPP 0.12-0.37) in three runs, far above the 0.015 validation line. Most of it is an eclipsing binary on the neighbour TIC 445886248, which our pixel test excludes; TRICERATOPS does not use our pixel result. |
+| fpp | fail | TRICERATOPS FPP 0.58 as the mean of 20 runs (range 0.52 to 0.63), NFPP 0.41 (0.33 to 0.47), far above the 0.015 validation line. Most of it is the dip being on the neighbour TIC 445886248 (as a planet there 38%, as an eclipsing pair there 8%), which our pixel test excludes; TRICERATOPS does not use our pixel result. Re-run on 28 Nov 2026 (UTC) with the final fit and the background-star scenarios included; three earlier runs (0.39, 0.44, 0.55) are replaced. |
 | companion | pass | Gaia RUWE 1.01, no orbit, acceleration or eclipse solution. |
 | gaia_rv_scatter | unmeasured | Too faint for a Gaia speed measurement. |
 | gaia_eb_neighbour | pass | No Gaia eclipsing binary within 2 arcminutes. |
