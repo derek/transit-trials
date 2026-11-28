@@ -46,6 +46,10 @@ number: TTC-0007            # case number (Transit Trials Case), 4 digits, never
 code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
+versions:                   # case versions, oldest first (docs/VERSIONING.md); the build checks every rule
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First version of the case."}
+                            # "2.0" when the verdict changes, "1.1" when a headline number changes; pipeline = a version in CHANGELOG.md
+                            # optional doi: when that exact version was archived (Zenodo)
 follow_up:                  # required unless ruled out: the specific next step(s); shown on the case page
   - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
 scores_updated: 2026-11-27  # required when the case has TRICERATOPS scores: date of the newest run shown
