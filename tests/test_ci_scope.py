@@ -28,6 +28,7 @@ def test_website_only_change_runs_website_tests():
     ['docs/PROCESS_GUIDE.md', 'README.md', 'AGENTS.md'],
     ['searches/TTS-0040/REPORT.md', 'searches/TTS-0040/data/peaks.csv'],
     ['reviews/2026-11-27-ffi-detection-recheck.md'],
+    ['ops/hourly/LEDGER.md', 'ops/verdicts/runs/r1/part-0001.csv.gz'],   # the nightly backup
     ['tests/test_gates_go_red.py'],                         # a fast test: it still runs in "quick"
 ])
 def test_results_change_skips_only_the_slow_tests(paths):
