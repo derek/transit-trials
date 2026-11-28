@@ -564,3 +564,10 @@ details.fold { margin-top: 8px; }
 .hl2.casecard[hidden] { display: none; }
 .hl2.casecard h3 a::after { content: none; }
 .hl2 .tally { margin: 12px 0 0; font-size: .9rem; }
+
+/* Case cards, 28 Nov 2026 (Derek): code name and type across the top, pictures without captions */
+.hl2 .hl-head { grid-column: 1 / -1; }
+.hl2 .hl-head h3 { margin: 6px 0 0; }
+.hl2 .hl-pics { grid-template-columns: 1fr; gap: 8px; }
+.hl2 .hl-pics .picbox:first-child { grid-column: auto; }
+@media (max-width: 600px) { .hl2 .hl-pics { grid-template-columns: 1fr 1fr; } }
