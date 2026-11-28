@@ -37,6 +37,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import art as artlib  # noqa: E402
 import charts as chartlib  # noqa: E402
+import interest as interestlib  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
 KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
@@ -155,7 +156,8 @@ def validate_case(c, path, tests):
         need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
     if 'why_it_matters' in c:
         need(isinstance(c['why_it_matters'], str) and c['why_it_matters'].strip(), 'why_it_matters must be one plain sentence')
-    # Highlight: puts the case on the Highlights page, in rank order. Everything the card shows comes from the
+    # Highlight: puts the case in the homepage Highlights (ordered like the Cases page, site/interest.py; the
+    # rank number no longer sets the order, 28 Nov 2026). Everything the card shows comes from the
     # case's own fields (Derek, 27 Nov 2026), so the entry holds nothing but its place in the list.
     hl = c.get('highlight')
     if hl is not None:
@@ -1205,6 +1207,13 @@ def build():
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     check_tri_thresholds(site['triceratops'])
     cases = load_cases(site, tests)
+    try:    # "Most interesting" order for the Cases page, worked out from each case's file (site/interest.py)
+        interest_cfg = load_yaml(os.path.join(HERE, 'content', 'interest.yaml'))
+        ranked = interestlib.rank(cases, interest_cfg)
+    except interestlib.InterestError as e:
+        raise SchemaError(str(e))
+    for c in cases:     # "Recently updated": the newest dated change in the case's file
+        c['updated'] = max([str(h['date']) for h in c['history']] + [str(c.get('scores_updated') or '')])
     sources = load_sources(tests)
 
     if os.path.exists(OUT):
@@ -1275,12 +1284,13 @@ def build():
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
     runs_new = newest_first(runs)
-    highlights = sorted([c for c in cases if c.get('highlight')], key=lambda c: c['highlight']['rank'])
+    # The homepage shows the highlights in the same order as the Cases page, so nothing is ranked twice.
+    highlights = [c for c in ranked if c.get('highlight')]
     pubstates = {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
-        ('cases/index.html', 'cases.html', {'highlights': highlights, 'pubstates': pubstates}),
+        ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates}),
         ('404.html', '404.html', {}),
     ]
     extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},

@@ -173,23 +173,59 @@ def test_searches_are_listed_newest_first(tmp_path):
         site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
 
 
-def test_cases_page_leads_with_highlights_of_surviving_cases(built):
-    full = read('cases', 'index.html')
-    page = full[full.index('id="highlights"'):full.index('id="all"')]     # the highlights section only
+def test_cases_page_is_one_list_ranked_by_interest(built):
+    # Derek, 2026-11-28: the Cases page is ordered by how interesting each case is, with the filters kept.
+    # The separate Highlights block is gone (it repeated the top of the list); old #highlights links still land.
     import yaml
-    n = 0
-    for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')):
-        c = yaml.safe_load(open(f, encoding='utf-8'))
-        slug = c['number'].lower()
-        if c.get('highlight'):
-            n += 1
-            assert c['verdict'] in ('survives', 'strong') and f'id="{slug}"' in page
-        else:
-            assert f'id="{slug}"' not in page
-    assert n >= 1 and full.count('class="card hl hl2 casecard"') == len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
-    assert 'badge v-survives' not in page                  # implied by being in this section
+    full = read('cases', 'index.html')
+    n = len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
+    assert full.count('class="card hl hl2 casecard"') == n and 'id="highlights"' in full
+    places = [int(x) for x in re.findall(r'data-place="(\d+)"', full)]
+    assert places == list(range(1, n + 1))                          # the page opens on "Most interesting"
+    verdicts = re.findall(r'data-verdict="(\w+)" data-origin', full)
+    first_out = verdicts.index('convicted')
+    assert all(v == 'convicted' for v in verdicts[first_out:])       # ruled-out cases come last
+    assert 'data-sort' in full and 'Case number' in full and 'Recently updated' in full
+    assert 'id="order"' in full and 'Every case\'s points' in full    # the order is explained, case by case
     assert 'highlights/' not in read('index.html')         # no page of its own any more
     assert 'url=../cases/#highlights' in read('highlights', 'index.html')   # the old address forwards
+
+
+def _ranked():
+    site = site_build.load_yaml(os.path.join(site_build.HERE, 'content', 'site.yaml'))
+    cases = site_build.load_cases(site, TESTS)
+    cfg = site_build.load_yaml(os.path.join(site_build.HERE, 'content', 'interest.yaml'))
+    return cases, cfg
+
+
+def test_interest_order_follows_the_rules():
+    import interest
+    cases, cfg = _ranked()
+    order = interest.rank(cases, cfg)
+    by = {c['number']: c for c in order}
+    assert order[0]['number'] == 'TTC-0007'                         # Ember: our own temperate planet candidate
+    # every point has a plain reason, and the reasons add up to the total
+    for c in order:
+        assert all(why for _, why in c['interest']['parts'])
+        assert abs(sum(p for p, _ in c['interest']['parts']) - c['interest']['points']) < 0.05
+    # go-red: a vetted case that is ruled out drops below every case still standing
+    c = by['TTC-0012']
+    c['verdict'], c['verdict_info'] = 'convicted', {'label': 'Ruled out'}
+    again = interest.rank(cases, cfg)
+    standing = [x for x in again if x['verdict'] != 'convicted']
+    assert again.index(c) >= len(standing)
+
+
+def test_interest_nudge_needs_a_reason():
+    import interest
+    cases, cfg = _ranked()
+    cfg = copy.deepcopy(cfg)
+    cfg['nudges'] = {'TTC-0013': {'points': 50, 'why': 'test'}}
+    assert interest.rank(cases, cfg)[0]['number'] == 'TTC-0013'      # a nudge moves the case
+    for bad in ({'TTC-0013': {'points': 5}}, {'TTC-0013': {'points': 5, 'why': ' '}}, {'TTC-9999': {'points': 1, 'why': 'x'}}):
+        cfg['nudges'] = bad
+        with pytest.raises(interest.InterestError):
+            interest.rank(cases, cfg)
 
 
 @pytest.mark.parametrize('change', [
