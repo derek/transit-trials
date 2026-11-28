@@ -33,6 +33,12 @@ These are new or changed steps for the guide, following Derek's standing rule to
   - Gaia time of periastron is in days from 2016.0, which is BTJD 389.0.
 - TIC 261746657: Gaia's orbit explains 95% (χ² 56,923 → 2,640). The free fit gives 519.
 
+## Changed: the pixel test on stars with big timing changes and fast-moving stars
+- Mask and stack each eclipse at its own measured time from the timing run, not at a constant period: the eclipses here move by up to 10 minutes.
+- Take the target as the nearest Gaia star to the catalogue position, after proper motion. HD 160861's catalogue position is 1.3″ from its Gaia DR3 position, so a fixed 1″ match flagged the target itself as a "neighbour bright enough to cause the eclipse".
+- Quote the mean offset with an error from the sector-to-sector scatter. For the faint TIC 237290473, the scatter (0.3–7.9″) is well beyond the formal errors.
+- Code: `scripts/pixel3.py` (from TTS-0002's re-test), `scripts/pixel_summary.py`. Verdict rows: run `2026-11-28_etv-ncvz-sband-ebs_efb532`, tests `pixel.host`, `pixel.centroid`, `pixel.faint_neighbour`.
+
 ## Notes
 - **Literature.** The 2024 and 2026 north-pole timing papers (Mitnyan et al. 2024, arXiv 2402.01486; Borkovits et al. 2026, arXiv 2604.04004) are not on VizieR.
   - Their TIC numbers were pulled from the arXiv source files and matched by number. 14 of our 363 stars appear in them.

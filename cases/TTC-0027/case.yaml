@@ -15,7 +15,7 @@ summary: |
   nearer and farther so that the light takes more or less time to reach us. Gaia also sees the
   system's path across the sky curving. The third star would have to be fairly heavy (at least
   about 1.4 Suns), which still needs checking against the light we see.
-status_line: Unconfirmed signal. A third star fits the timing, but it would have to be heavy and its light has not been looked for; no pixel test yet.
+status_line: Unconfirmed signal. A third star fits the timing and the eclipses are on this star, but the third star would have to be heavy and its light has not been looked for.
 facts:
   - {label: Eclipses, value: "every 0.8893 days", source: ../../searches/TTS-0059/data/etv_summary.csv}
   - {label: Timing swing, value: "±10.3 minutes (light-travel orbit, ± 0.1)", source: ../../searches/TTS-0059/data/fits/255921197.json}
@@ -28,7 +28,7 @@ tests:
   - {test: wobble_recovery, outcome: pass, result: "The same wobble planted in the star's own data came back with the right size and period at full, half and quarter size: 9 of 9 tries."}
   - {test: pri_sec, outcome: unmeasured, result: "Only one kind of eclipse is visible, so we can't check that both move together."}
   - {test: faint_neighbour, outcome: pass, result: "Every other Gaia star within 60 arcseconds is at least 4.2 magnitudes fainter: too faint to make these eclipses."}
-  - {test: pixels, outcome: unmeasured, result: "No pixel test was run."}
+  - {test: pixels, outcome: pass, result: "On target in all 15 sectors of TESS images: the lost light sits 0.05 ± 0.21 arcseconds from the star. The nearest other Gaia star, 10 arcseconds away and 6.2 magnitudes fainter, fits far worse and is too faint to make these eclipses."}
   - {test: independent, outcome: pass, result: "Gaia DR3 fits an accelerating path across the sky (Acceleration7 solution, RUWE 4.5): a separate sign of a companion. Gaia gives no orbit."}
   - {test: physics, outcome: unmeasured, result: "A normal star of at least 1.4 Suns would supply a third or more of the system's light. That has not been looked for in the eclipse shape; if it is missing, the light-travel reading is in trouble."}
   - {test: known, outcome: pass, result: "No third star or timing study found (scripted look-up of ADS, SIMBAD, VizieR and VSX, 28 Nov 2026; the 2024 and 2026 north-pole timing papers do not list it)."}
@@ -36,7 +36,7 @@ caveats:
   - "The third star comes out heavy. Unless its light is found, a different cause of the timing change (or a dark companion) would be needed."
   - "A 2025 study lists this star as a possible pulsating star of two kinds (gamma Doradus / delta Scuti hybrid). Pulsations repeat in hours to days and should not make a 2.8-year cycle, but they add scatter to each eclipse time."
 next_steps:
-  - "Fit the eclipses with a third-light term, and run a pixel test."
+  - "Fit the eclipses with a third-light term."
   - "Gaia DR4 (December 2026) should show the 2.8-year orbit in the star's position."
 figures:
   - {src: figures/oc_255921197.png, alt: "Eclipse times minus a constant schedule, in minutes, swinging between about minus 10 and plus 10 minutes from 2019 to 2024.", caption: "Eclipse timing. Top: how early or late each eclipse came (large dots are sector averages). Bottom: eclipse depth."}
@@ -44,7 +44,7 @@ links:
   - {label: Case report, href: REPORT.md}
   - {label: Search report, href: ../../searches/TTS-0059/README.md}
 follow_up:
-  - {who: project, what: "Look for the third star's light in the eclipse fit; pixel test."}
+  - {who: project, what: "Look for the third star's light in the eclipse fit."}
   - {who: data, when: "December 2026", what: "Gaia DR4 should show the 2.8-year orbit in the star's position."}
 literature:
   checked: '2026-11-28'

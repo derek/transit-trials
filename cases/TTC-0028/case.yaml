@@ -3,7 +3,7 @@ id: TIC 233193944
 name: HD 160861
 aka: HIP 86187
 kind: triple-star
-verdict: lead
+verdict: survives
 found: {date: 2026-11-28, run: etv-search-2}
 headline: A bright, nearby star pair whose eclipses drift 5 minutes early and late over years, pointing to a third star on a roughly 6-to-8-year orbit.
 summary: |
@@ -17,7 +17,7 @@ summary: |
   to 8 years. Gaia also sees the star's path across the sky curving strongly. The 1976 study
   already noticed old velocity measurements that did not quite fit, which a third star could
   explain.
-status_line: Unconfirmed signal. A clean, large timing change from a probable third star; its full orbit is longer than the data and no pixel test has been run.
+status_line: Vetted. A clean, large timing change from a probable third star, with the eclipses on this star in the pixels; its full orbit is longer than the data so far.
 facts:
   - {label: Eclipses, value: "every 2.5055 days", source: ../../searches/TTS-0059/data/etv_summary.csv}
   - {label: Timing swing, value: "about ±5 minutes, 2019 to 2024", source: ../../searches/TTS-0059/data/ceiling_result.csv}
@@ -30,7 +30,7 @@ tests:
   - {test: wobble_recovery, outcome: pass, result: "A single wave of the same size (2,265-day period) planted in the star's own data came back at full, half and quarter size: 9 of 9 tries. The full orbit fit prefers a longer period that the data do not cover yet."}
   - {test: pri_sec, outcome: pass, result: "Deeper and shallower eclipses move together (average swing 4.95 minutes, half-difference 0.12 minutes), as a third star causes."}
   - {test: faint_neighbour, outcome: pass, result: "Every other Gaia star within 60 arcseconds is at least 7.4 magnitudes fainter: far too faint to make these eclipses."}
-  - {test: pixels, outcome: unmeasured, result: "No pixel test was run."}
+  - {test: pixels, outcome: pass, result: "On target in all 28 sectors of TESS images: the lost light sits 0.6 ± 0.2 arcseconds from the star. The nearest other Gaia star, 7 arcseconds away and 7.4 magnitudes fainter, fits far worse and is too faint to make these eclipses."}
   - {test: independent, outcome: pass, result: "Gaia DR3 fits a strongly curving path (Acceleration9 solution, RUWE 5.9): a separate sign of a companion with a period of years."}
   - {test: physics, outcome: pass, result: "A third star of about 0.4 to 0.5 Suns would add about 1% of the light of this bright pair: consistent with nobody having seen it."}
   - {test: known, outcome: pass, result: "The 2.5-day partner is known (spectroscopic orbit, 1976). A 0.3-arcsecond companion was reported twice (1984, 1993), but at this distance that is about 30 AU, a century-long orbit, too slow for this wobble. No timing study or measured third star found (ADS, SIMBAD, VizieR, 28 Nov 2026)."}
@@ -47,7 +47,7 @@ links:
   - {label: Search report, href: ../../searches/TTS-0059/README.md}
 follow_up:
   - {who: data, when: "December 2026", what: "Gaia DR4 should show the orbit in the star's position."}
-  - {who: project, what: "Pixel test; add new TESS sectors to close the cycle."}
+  - {who: project, what: "Add new TESS sectors to close the cycle."}
 literature:
   checked: '2026-11-28'
   searched: Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX), the Washington Double Star and SB9 catalogues, plus the 2024 and 2026 north-pole timing papers matched by TIC number (literature/literature_lookup.json)
@@ -68,5 +68,7 @@ number: TTC-0028
 code_name: Beacon
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-28, verdict: lead, why: "First result of the tests: a third star is the likely cause and its timing orbit is measured, but the pixel test has not been run."}
+  - {date: 2026-11-28, verdict: survives, why: "The pixel test puts the eclipses on this star in all 28 sectors, so every vetting test that can be run has now passed."}
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case."}
+  - {version: "2.0", date: 2026-11-28, verdict: survives, pipeline: v1.2, why: "Pixel test run; raised to Vetted."}

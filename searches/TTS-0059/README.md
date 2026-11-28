@@ -1,6 +1,6 @@
 # TTS-0059: hidden third stars, round 2 (eclipse timing of 363 more eclipsing pairs)
 
-**Result: three new probable third stars, each with a measured timing orbit**: TIC 237290473 ("Waltz", 3.6-year orbit), BD+70 1123 (TIC 255921197, "Anchor", 2.8 years) and HD 160861 (TIC 233193944, "Beacon", roughly 6 to 8 years). All three are unconfirmed signals for now, because none has had a pixel test. Nine more pairs show a real timing change that we can't yet pin down. Run on 28 Nov 2026. Nothing was sent outside the project.
+**Result: three new probable third stars, each with a measured timing orbit**: TIC 237290473 ("Waltz", 3.6-year orbit), BD+70 1123 (TIC 255921197, "Anchor", 2.8 years) and HD 160861 (TIC 233193944, "Beacon", roughly 6 to 8 years). A pixel test, run the same day, puts the eclipses on the target star in every sector for all three. Waltz and Beacon have now passed every vetting test we can run and are **Vetted**. Anchor stays an unconfirmed signal until its third star's light is looked for. Nine more pairs show a real timing change that we can't yet pin down. Run on 28 Nov 2026. Nothing was sent outside the project.
 
 ## In plain words
 
@@ -39,7 +39,7 @@ Inside the sample, the published north-pole triple candidates TIC 377307592, 229
 
 ## Results
 
-**Clean third-star orbits (new, as far as we found; unconfirmed signals until a pixel test):**
+**Clean third-star orbits (new, as far as we found). Waltz and Beacon are Vetted; Anchor is an unconfirmed signal:**
 
 | Star | Pair's period | Timing wobble | Third-star orbit | Minimum third-star mass | Gaia | Noise | Case |
 |---|---|---|---|---|---|---|---|
@@ -79,7 +79,7 @@ The minimum mass assumes a pair mass of 1.0–1.3 Suns (TIC 237290473), 2.0–2.
 
 ## Caveats
 
-- **No pixel test was run.** For TIC 237290473 the nearest bright Gaia neighbour is 0.7 magnitudes fainter, at 52″. That is too far and too faint to make 12–27% deep eclipses. For BD+70 1123 and HD 160861 every neighbour within 60″ is 4.2 and 7.4 magnitudes fainter.
+- **The pixel test is our own script, not yet a shared toolkit gate.** It is the round-1 test (`scripts/pixel3.py`, adapted from TTS-0002's re-test). It uses TESScut difference images, fits every Gaia star within 100″ as the source, and places each eclipse at its own measured time. The eclipses are on the target in 25 of 25 sectors (TIC 237290473), 15 of 15 (BD+70 1123) and 28 of 28 (HD 160861). Mean offsets: 1.1 ± 0.5″, 0.05 ± 0.21″ and 0.6 ± 0.2″, against 21″ pixels. Every Gaia neighbour bright enough to cause the eclipses fits worse by Δχ² above 390,000. TIC 237290473's offsets scatter from sector to sector (0.3–7.9″) more than their formal errors allow, so the error quoted comes from that scatter. HD 160861's catalogue position is 1.3″ from its Gaia DR3 position, so the target is taken as the nearest Gaia star. Files: [`data/pixel/`](data/pixel/).
 - **BD+70 1123's third star comes out heavy (at least about 1.4 Suns).** A normal star of that mass would supply a third or more of the system's light. That has not been checked in the eclipse shape, and it could rule the light-travel reading out. Only one eclipse type is visible, so the "both eclipses move together" check can't be made.
 - **HD 160861 is a known single-lined spectroscopic binary.** Its 2.5057-day orbit was measured in 1976 (SB9 980). The double-star catalogue lists a 0.3″ companion seen twice (CHR 62, 1984 and 1993). At 104 pc that is about 30 AU, an orbit of about a century, so it can't be what makes a 6–8-year wobble.
 - **Error bars on single eclipse times are too small.** Fits are rescaled so the best fit has χ²r = 1, but these are still statistical errors only.
@@ -92,7 +92,7 @@ The minimum mass assumes a pair mass of 1.0–1.3 Suns (TIC 237290473), 2.0–2.
 - [`data/null_sample_all.csv`](data/null_sample_all.csv) is the sample null. [`data/ceiling12.csv`](data/ceiling12.csv) has the 12-fake ceilings. [`data/ceiling_result.csv`](data/ceiling_result.csv) has the 5x decisions.
 - [`data/literature/`](data/literature/) holds the scripted literature look-ups.
 - [`figures/`](figures/) has the eclipse-timing diagrams. The top panel shows deeper (blue) and shallower (orange) eclipses, per eclipse and per sector. The bottom panel shows each eclipse's depth scale.
-- Verdicts table: sample `etv-ncvz-sband-ebs`, runs `2026-11-28_etv-ncvz-sband-ebs_1be047` (all rows) and `_3655f5` (corrected tier of the three cases: the first run's verdict rows called them weak candidates, a tier the site keeps for planet candidates; those rows are marked superseded).
+- Verdicts table: sample `etv-ncvz-sband-ebs`, runs `2026-11-28_etv-ncvz-sband-ebs_1be047` (all rows) and `_3655f5` (corrected tier of the three cases: the first run's verdict rows called them weak candidates, a tier the site keeps for planet candidates; those rows are marked superseded) and `_efb532` (pixel tests `pixel.host`, `pixel.centroid`, `pixel.faint_neighbour`, and the tiers after them; the `_3655f5` verdict rows are marked superseded).
 
 New process steps are in [PROCESS_NOTES.md](PROCESS_NOTES.md).
 

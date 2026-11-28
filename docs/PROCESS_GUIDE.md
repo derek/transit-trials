@@ -227,6 +227,7 @@ From the stellar re-test:
 - Before the 12-fake ceiling, run a sample-wide null: one fake per star, the star's own eclipse copied to a quiet phase (at least 3 eclipse half-widths from both real eclipses) at a constant period, timed and scored like the real eclipses. Send only stars above the fakes' 95th percentile to the 12-fake ceiling; the 5x rule there decides. Stars with no quiet room are *unmeasured*.
 - Fit a third-star orbit to every eclipse time, not to sector averages (a 400-day orbit changes by minutes within a sector), with a separate zero point for the shallower eclipses and errors scaled to χ²r = 1.
 - When Gaia DR3 has an orbit, fix its period, eccentricity and periastron time (days from 2016.0 = BTJD 389.0) and fit only size and orientation; report how much of the timing change it explains.
+- Pixel test for a timing case: stack each eclipse at its own measured time, take the target as the nearest Gaia star after proper motion (not a fixed 1″ match: HD 160861 sits 1.3″ from its catalogue position), and quote the mean offset with an error from the sector-to-sector scatter (`searches/TTS-0059/scripts/pixel3.py`).
 - Novelty: match Czavalinga et al. 2023 (J/A+A/670/A75) by Gaia DR3 id, not TIC. The 2024 and 2026 north-pole timing papers (arXiv 2402.01486, 2604.04004) are not on VizieR; take their TIC lists from the arXiv source.
 
 **Slow third stars and heavy companions** (settle-leads run, 27 Nov; TIC 167304040's third star now has a measured 16-year orbit, [notes](../searches/TTS-0029/PROCESS_NOTES.md)):
