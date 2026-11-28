@@ -166,6 +166,19 @@ def size_class(r):
 
 SIZE_WORDS = {'rocky': 'a rocky world a bit bigger than Earth', 'subneptune': 'a small gas-wrapped world, between Earth and Neptune in size',
               'neptune': 'a Neptune-to-Saturn sized world', 'giant': 'a gas giant about the size of Jupiter', 'unknown': 'a world of unknown size'}
+
+
+def size_words(cls, r):
+    """The caption's size phrase. A rocky world is worded from its measured radius, so a body smaller than
+    Earth is never called bigger (TTC-0025, 0.77 Earth radii)."""
+    if cls == 'rocky' and r is not None:
+        if r < 0.9:
+            return 'a rocky world a little smaller than Earth'
+        if r < 1.15:
+            return 'a rocky world about the size of Earth'
+    return SIZE_WORDS[cls]
+
+
 WARM_WORDS = {'cold': 'cold', 'temperate': 'temperate', 'warm': 'warm', 'hot': 'hot', 'scorching': 'scorching', 'unknown': ''}
 
 
@@ -434,7 +447,7 @@ def scene_planet(cv, c, star, p):
         real.append(f'the star\'s {word} colour (about {k})')
     if ratio and star['how']['radius'] == 'measured':
         real.append(f'the dark dot, which is the size {name} would be against its star ({p["radius"]:g} Earth radii against {star["radius"]:.2g} Sun radii)')
-    cap = [f'What {name} might look like if it is a planet: {SIZE_WORDS[cls]}.']
+    cap = [f'What {name} might look like if it is a planet: {size_words(cls, p.get('radius'))}.']
     if real:
         cap.append('Drawn from the measurements: ' + ' and '.join(real) + '.')
     if p.get('teq'):
@@ -453,7 +466,7 @@ def scene_planet(cv, c, star, p):
         cap.append('This is still an unconfirmed signal: the dimming may come from another star, and then there is nothing like this here.')
     elif c['verdict'] == 'weak':
         cap.append('This is a weak candidate: it fails some tests, so the dimming may come from something else, and then there is nothing like this here.')
-    alt = f'Artist\'s impression: a {describe_star(star)[0]} star with a small dark dot crossing it, an imagined view of {SIZE_WORDS[cls]} beside Earth, and its orbit beside the inner Solar System.'
+    alt = f'Artist\'s impression: a {describe_star(star)[0]} star with a small dark dot crossing it, an imagined view of {size_words(cls, p.get('radius'))} beside Earth, and its orbit beside the inner Solar System.'
     return ' '.join(cap), alt
 
 
