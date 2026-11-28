@@ -298,7 +298,7 @@ def test_origin_and_publication_are_shown(built):
     toi = read('cases', 'ttc-0017', 'index.html')
     assert 'Origin: NASA candidate' in toi and 'exofop.ipac.caltech.edu' in toi and 'What the source says' in toi
     own = read('cases', 'ttc-0016', 'index.html')
-    assert 'Origin: Found here' in own and 'Publication: Not submitted' in own
+    assert 'Origin: Our find' in own and 'Publication: Not submitted' in own
     ember = read('cases', 'ttc-0007', 'index.html')
     assert 'Paper drafted' not in ember and 'Publication: Not submitted' in ember  # drafts are not shown (Derek, 27 Nov)
     gaia = read('cases', 'ttc-0023', 'index.html')
