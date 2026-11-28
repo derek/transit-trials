@@ -330,7 +330,7 @@ def test_case_movie_on_stowaway_page(built):
     page = read('cases', 'ttc-0003', 'index.html')
     mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0003', 'movie.json'), encoding='utf-8'))
     assert '<video' in page and 'src="movie.mp4"' in page and 'poster="movie-poster.png"' in page
-    assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page
+    assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page and f'One {mv["event"]}, frame by frame' in page
     for f in ('movie.mp4', 'movie-poster.png'):
         assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
     assert '<video' not in read('cases', 'ttc-0007', 'index.html')
