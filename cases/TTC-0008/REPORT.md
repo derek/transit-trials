@@ -15,3 +15,13 @@ The full comparison and every test are in [`searches/TTS-0010/REPORT.md`](../../
 
 ## Update, 27 Nov 2026
 Still a lead. Sector 110's second half is not released. With the newer pixel fit the 3.18-day dip's pull to the 11" star shrinks from Δχ² 77 to 8.5, but against fake dips the real one still resembles the neighbour set more than the target set, though that star is too faint to cause it. The 11.13-day dip matches the target fakes. Details: [27 Nov report](../../searches/TTS-0029/REPORT.md).
+
+## Update, 28 Nov 2026
+The 3.18-day signal stays a **Weak candidate**. We rechecked it after the author pointed out that NASA lists it as a candidate. NASA's own QLP search found both signals in Sector 98, and on 6 Nov 2026 it listed them as TOI-7930.01 and .02 with the status "planet candidate" (PC). That status means "real and worth following up". It is not a confirmation. The follow-up working group has logged ground-based observations with LCO telescopes (12 Nov and 20 Nov), but the results are not public yet.
+
+We corrected three things in our own record:
+- The pixel test was listed twice, so the page showed 4 failed tests. There are 2: the pixel test and the noise test.
+- The false-positive chance (2.5-3%) is now shown as a caveat, the same way we show it for other cases. Almost all of it is the scenario "a planet around an unseen companion star".
+- The 11.13-day signal is now a Weak candidate, not an Unconfirmed signal. The old label was left over from before the tier ladder.
+
+We also missed the author's pre-registered Sector 110 test (https://zenodo.org/records/23175179, 6 Oct 2026), which fixed the transit times in advance. Our Sector 110 check confirms that prediction for both signals. The author's TESS program #100 had Sector 110 recorded every 2 minutes. That light curve was not yet at MAST on 28 Nov, and it is the best data for settling the pixel question. The author's announcement and the discussion that followed: https://www.reddit.com/r/ClaudeAI/comments/1wzw8zd/i_think_i_found_a_planet_nobody_knew_existed_i/
