@@ -139,3 +139,14 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Eclipse times from TESS's 2027 sectors, compared with the same average schedule. The ranges are 95% ranges from re-fitting the timings; the orbit's length rests on rough 2000-2009 ASAS timings, so a miss would most likely mean the orbit is longer or shorter than fitted."
     basis: "the 16-year orbit fit to TESS and ASAS timings (cases/TTC-0005/predictions/timing_forecast.json)"
     blind: full
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's snapshots of this star taken inside predicted eclipses show it clearly fainter than its other snapshots: about 19% for the 1 snapshot in the deeper eclipse and on average about 14% for the 10 in the shallower one (11% and 7% if the eclipses run at the edge of their timing range). The noise is about 0.19% on the single snapshot and 0.07% on the average."
+    who: data
+    how: "Gaia DR4 brightness snapshots (epoch photometry) at the times the TESS eclipse schedule, carried back to 2014-2020, puts inside an eclipse. The allowed range is wide, plus or minus 94 minutes, because the third star shifts the eclipse times by tens of minutes; only snapshots inside an eclipse for every timing in that range are used. Under the frozen rule (test N6), in-eclipse snapshots that fade by less than a third of the expected depth, measured to better than 3 times the noise, mean the eclipses come from another star and count against our reading; a fade of at least two thirds passes. Gaia sees bluer light than TESS, which can change eclipse depths, so only a fade far below the forecast counts against it. If the in-eclipse snapshots are missing from DR4 (about 1 in 16 predicted looks is absent), the result is not measured."
+    basis: "Gaia DR3 5280249737354083200, the TESS schedule and eclipse shapes from its sectors, the timing swing from searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json, and Gaia's predicted look times (docs/gaia_dr4_n6_windows/n6_windows.csv); numbers in cases/TTC-0005/predictions/gaia_dr4_snapshots.json. The noise is estimated from Gaia DR3's mean brightness error, which the eclipses themselves inflate, so it is if anything too large"
+    blind: partial
+    blind_note: "Gaia DR3 published this star's snapshots up to May 2017, and those are inside DR4 too: 7 of the 11 in-eclipse snapshots are among them. The other 4 (July 2017 to September 2019) are unseen."
+    status: pending
