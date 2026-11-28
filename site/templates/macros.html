@@ -28,7 +28,7 @@
    highlight=True: the Highlights section (no status badge: being there implies Vetted; anchored by the case slug).
    Otherwise: the full list, with its status badge and the data the filters read. #}
 {% macro case_card(c, root, highlight=False, first=false) %}
-    <li class="card hl hl2{% if not highlight %} casecard{% endif %}"{% if highlight %} id="{{ c.slug }}"{% else %} data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-updated="{{ c.updated }}"{% endif %}>
+    <li class="card hl hl2{% if not highlight %} casecard{% endif %}"{% if highlight %} id="{{ c.slug }}"{% else %} data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}"{% endif %}>
       {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
       <div class="hl-head">
         <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{% if not highlight %}{{ verdict_badge(c) }}{% endif %}{{ meta_badges(c) }}</div>

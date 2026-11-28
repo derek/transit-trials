@@ -186,6 +186,8 @@ def test_cases_page_is_one_list_ranked_by_interest(built):
     first_out = verdicts.index('convicted')
     assert all(v == 'convicted' for v in verdicts[first_out:])       # ruled-out cases come last
     assert 'data-sort' in full and 'Case number' in full and 'Recently updated' in full
+    assert 'Search number' in full and full.count('data-search="TTS-') == n      # Derek, 2026-11-28
+    assert 'data-filter="publication"' not in full                  # Derek, 2026-11-28: no "Sent out" filter
     assert 'id="order"' in full and 'Every case\'s points' in full    # the order is explained, case by case
     assert 'highlights/' not in read('index.html')         # no page of its own any more
     assert 'url=../cases/#highlights' in read('highlights', 'index.html')   # the old address forwards

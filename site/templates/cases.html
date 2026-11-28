@@ -16,7 +16,8 @@
       <button type="button" class="chip" aria-pressed="true" data-value="place">Most interesting</button>
       <button type="button" class="chip" aria-pressed="false" data-value="updated">Recently updated</button>
       <button type="button" class="chip" aria-pressed="false" data-value="num">Case number</button>
-      <select class="chipselect" aria-labelledby="fl-s"><option value="place">Most interesting</option><option value="updated">Recently updated</option><option value="num">Case number</option></select>
+      <button type="button" class="chip" aria-pressed="false" data-value="search">Search number</button>
+      <select class="chipselect" aria-labelledby="fl-s"><option value="place">Most interesting</option><option value="updated">Recently updated</option><option value="num">Case number</option><option value="search">Search number</option></select>
     </div>
     <div class="chips" data-filter="verdict">
       <span class="chiplabel" id="fl-v">Status</span>
@@ -38,13 +39,6 @@
       {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ o.label }}</button>{% endif %}{% endfor %}
       <select class="chipselect" aria-labelledby="fl-o"><option value="">Any</option>
       {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<option value="{{ key }}">{{ o.label }}</option>{% endif %}{% endfor %}</select>
-    </div>
-    <div class="chips" data-filter="publication">
-      <span class="chiplabel" id="fl-p">Sent out</span>
-      <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
-      {% for key, p in site.publication.items() %}{% if pubstates[key] %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ p.label }}</button>{% endif %}{% endfor %}
-      <select class="chipselect" aria-labelledby="fl-p"><option value="">Any</option>
-      {% for key, p in site.publication.items() %}{% if pubstates[key] %}<option value="{{ key }}">{{ p.label }}</option>{% endif %}{% endfor %}</select>
     </div>
   </div>
   <p class="small" id="casecount" aria-live="polite">Showing all {{ cases|length }} cases.</p>

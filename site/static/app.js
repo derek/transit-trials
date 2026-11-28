@@ -101,7 +101,8 @@
       var keys = {
         place: function (c) { return [+c.dataset.place]; },
         updated: function (c) { return [-(+c.dataset.updated.replace(/-/g, '')), +c.dataset.place]; },
-        num: function (c) { return [c.dataset.num]; }
+        num: function (c) { return [c.dataset.num]; },
+        search: function (c) { return [c.dataset.search, c.dataset.num]; }
       };
       function order(by) {
         var cards = Array.prototype.slice.call(list.querySelectorAll('.casecard'));
