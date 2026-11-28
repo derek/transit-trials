@@ -1233,8 +1233,8 @@ def build():
         ('process/index.html', 'process.html', {'gates': load_gates(), 'tk': toolkit}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('falsification/index.html', 'falsification.html', {'matrix': matrix, 'used_tests': env_used}),
-        ('highlights/index.html', 'highlights.html', {'highlights': highlights}),
-        ('cases/index.html', 'cases.html', {'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
+        ('highlights/index.html', 'moved.html', {'to': 'cases/#highlights', 'what': 'Highlights'}),   # old address
+        ('cases/index.html', 'cases.html', {'highlights': highlights, 'pubstates': {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}}),
         ('limits/index.html', 'limits.html', {'tk': toolkit}),
         ('tiers/index.html', 'tiers.html', {}),
         ('sources/index.html', 'sources.html', {'src': sources}),
