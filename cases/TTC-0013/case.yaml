@@ -63,12 +63,11 @@ links:
   - {label: Full report, href: REPORT.md}
   - {label: Numbers and sources, href: numbers.md}
 
-highlight:
-  rank: 40
-  why: "A NASA candidate about 1.6 times Earth's size around a nearby orange dwarf star. It survives every vetting test we have, and sharp imaging could take it to the validation line."
-  follow_up:
-    - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
-    - {who: professional, what: "A ground-based light curve during a transit, to confirm the dip is on the target and check the patch 30 to 75 arcseconds east."}
+why_it_matters: "A NASA candidate about 1.6 times Earth's size around a nearby orange dwarf star. It survives every vetting test we have, and sharp imaging could take it to the validation line."
+follow_up:
+  - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
+  - {who: professional, what: "A ground-based light curve during a transit, to confirm the dip is on the target and check the patch 30 to 75 arcseconds east."}
+highlight: {rank: 40}
 number: TTC-0013
 code_name: Pebble
 history:   # verdict history, oldest first; the last entry is the current verdict

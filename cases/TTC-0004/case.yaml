@@ -41,12 +41,11 @@ links:
   - {label: Case report, href: REPORT.md}
   - {label: Re-test report, href: ../../searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md}
 
-highlight:
-  rank: 80
-  why: "Eclipses that shift by up to two hours, the mark of a tight triple star, and the most unusual of the four third-star candidates. Not reported anywhere."
-  follow_up:
-    - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release."}
-    - {who: project, what: "A full gravity model of the system."}
+why_it_matters: "Eclipses that shift by up to two hours, the mark of a tight triple star, and the most unusual of the four third-star candidates. Not reported anywhere."
+follow_up:
+  - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release."}
+  - {who: project, what: "A full gravity model of the system."}
+highlight: {rank: 80}
 number: TTC-0004
 code_name: Jitter
 history:   # verdict history, oldest first; the last entry is the current verdict

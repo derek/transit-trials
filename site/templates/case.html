@@ -10,6 +10,7 @@
   <h1><span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span></h1>
   {% if c.aka is defined %}<p class="aka">Also known as {{ c.aka }}</p>{% endif %}
   <p class="lede">{{ c.headline }}</p>
+  {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
   <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
   <div class="casesummary prose">{{ c.summary_html }}
     <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).</p></div>
@@ -57,7 +58,7 @@
     <h3 class="visually-hidden">Key numbers</h3>
     <dl class="facts">
       {% for f in c.facts %}
-      <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if f.note is defined %}<span class="note">{{ f.note }}</span>{% endif %}
+      <div><dt>{{ f.shown }}</dt><dd>{{ f.value }}{% if f.note is defined %}<span class="note">{{ f.note }}</span>{% endif %}
         <span class="src">Source: {% if f.source_url %}<a href="{{ f.source_url }}">{{ f.source }}</a>{% else %}{{ f.source }}{% endif %}</span></dd></div>
       {% endfor %}
     </dl>

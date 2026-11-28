@@ -38,11 +38,10 @@ links:
   - {label: Case report, href: REPORT.md}
   - {label: Re-test report, href: ../../searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md}
 
-highlight:
-  rank: 70
-  why: "A bright eclipsing pair with a third star on a clean 623-day orbit. Not reported anywhere."
-  follow_up:
-    - {who: data, when: "2 Dec 2026", what: "A 623-day orbit fits well inside Gaia DR4's time span, so the release could show the third star's pull directly."}
+why_it_matters: "A bright eclipsing pair with a third star on a clean 623-day orbit. Not reported anywhere."
+follow_up:
+  - {who: data, when: "2 Dec 2026", what: "A 623-day orbit fits well inside Gaia DR4's time span, so the release could show the third star's pull directly."}
+highlight: {rank: 70}
 number: TTC-0002
 code_name: Metronome
 history:   # verdict history, oldest first; the last entry is the current verdict
