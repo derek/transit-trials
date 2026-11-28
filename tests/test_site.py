@@ -42,6 +42,15 @@ def test_builds_one_page_per_case(built):
         assert c['name'] in html and 'The tests' in html
 
 
+def test_test_summary_has_no_stray_comma(built):
+    # The "N results are listed: ..." line once ended in ", ." when the last
+    # listed outcome was followed by outcomes with no count.
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        html = read('cases', c['number'].lower(), 'index.html')
+        assert not re.search(r',\s*\.</p>', html), c['number']
+
+
 def test_every_case_folder_has_a_case_file():
     for d in glob.glob(os.path.join(ROOT, 'cases', '*/')):
         assert os.path.exists(os.path.join(d, 'case.yaml')), f'{d} has no case.yaml, so it has no page'

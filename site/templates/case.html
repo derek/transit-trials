@@ -161,7 +161,7 @@
 {% endif %}
 
   <p class="small">Each test targets one way the find could be wrong. {{ c.tests|length }} results are listed:
-    {% for o in ['pass', 'caveat', 'fail', 'unmeasured', 'info'] %}{% if c.counts[o] %}{{ c.counts[o] }} {{ outcomes[o].label|lower }}{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}.</p>
+    {% set parts = [] %}{% for o in ['pass', 'caveat', 'fail', 'unmeasured', 'info'] if c.counts[o] %}{% set _ = parts.append(c.counts[o] ~ ' ' ~ outcomes[o].label|lower) %}{% endfor %}{{ parts|join(', ') }}.</p>
   <ol class="trial">
     {% for t in c.tests %}
     <li class="o-{{ t.outcome }}">
