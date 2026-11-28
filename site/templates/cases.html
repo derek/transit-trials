@@ -1,13 +1,23 @@
 {% extends "base.html" %}
-{% from "macros.html" import case_card %}
+{% from "macros.html" import case_card, highlight_card %}
 {% block title %}Cases · Transit Trials{% endblock %}
-{% block desc %}Every find so far, with its tests and their outcome, including the ones that were ruled out.{% endblock %}
+{% block desc %}Every find so far, starting with the ones most worth a closer look, with its tests and their outcome, including the ones that were ruled out.{% endblock %}
 {% block main %}
 <section class="wrap pagehead">
   <h1>Cases</h1>
-  <p class="lede">Every find gets a case file: what was seen, how it was tested, and the result. Ruled-out cases are never deleted.</p>
+  <p class="lede">Every find gets a case file: what was seen, how it was tested, and the result. The highlights come first; every other case follows, and ruled-out cases are never deleted.</p>
 </section>
-<section class="wrap">
+{% if highlights %}
+<section class="wrap" id="highlights" aria-labelledby="hl-head">
+  <h2 id="hl-head">Highlights</h2>
+  <p>The finds most worth a closer look. Each has survived every vetting test this project can run on public data, and each has a specific observation that would settle it. None is confirmed: they are candidates until someone makes that observation.</p>
+  <ul class="hl-list">
+    {% for c in highlights %}{{ highlight_card(c, root) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+<section class="wrap section" id="all" aria-labelledby="all-head">
+  <h2 id="all-head">All cases</h2>
   <div class="filters" role="group" aria-label="Filter cases">
     <div class="chips" data-filter="verdict" data-default="survives">
       <span class="chiplabel" id="fl-v">Status</span>
@@ -44,6 +54,7 @@
   </ul>
 </section>
 <section class="wrap section">
+  <p class="small">A case is a highlight when its file has a <code>highlight</code> entry (just its place in the list), and only if it is vetted. The card's sentence, numbers, pictures and score all come from the case's own file, the same ones its page shows. Nothing here has been submitted anywhere.</p>
   <h2>What the statuses mean</h2>
   <p>From top to bottom. The <a href="{{ root }}tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
   <dl class="deflist">

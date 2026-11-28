@@ -143,8 +143,9 @@ def test_searches_are_listed_newest_first(tmp_path):
         site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
 
 
-def test_highlights_page_lists_only_surviving_cases(built):
-    page = read('highlights', 'index.html')
+def test_cases_page_leads_with_highlights_of_surviving_cases(built):
+    full = read('cases', 'index.html')
+    page = full[full.index('id="highlights"'):full.index('id="all"')]     # the highlights section only
     import yaml
     n = 0
     for f in glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')):
@@ -152,11 +153,13 @@ def test_highlights_page_lists_only_surviving_cases(built):
         slug = str(c['id']).lower().replace(' ', '-')
         if c.get('highlight'):
             n += 1
-            assert c['verdict'] == 'survives' and f'id="{slug}"' in page
+            assert c['verdict'] in ('survives', 'strong') and f'id="{slug}"' in page
         else:
             assert f'id="{slug}"' not in page
-    assert n >= 1 and 'href="../highlights/"' in read('cases', 'index.html')
-    assert 'badge v-survives' not in page                  # implied by being on this page
+    assert n >= 1 and full.count('class="card casecard"') == len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
+    assert 'badge v-survives' not in page                  # implied by being in this section
+    assert 'highlights/' not in read('index.html')         # no page of its own any more
+    assert 'url=../cases/#highlights' in read('highlights', 'index.html')   # the old address forwards
 
 
 @pytest.mark.parametrize('change', [
@@ -180,7 +183,7 @@ def test_incomplete_highlight_is_rejected(change):
 def test_stylesheet_and_scripts_have_a_version_in_their_address(built):
     # Without this a returning visitor's browser pairs a new page with its saved copy of the old stylesheet.
     for page, name in [(read('index.html'), 'style.css'), (read('index.html'), 'app.js'), (read('index.html'), 'demo.js'),
-                       (read('highlights', 'index.html'), 'style.css')]:
+                       (read('cases', 'index.html'), 'style.css')]:
         assert re.search(r'static/' + re.escape(name) + r'\?v=[0-9a-f]{10}"', page), name
 
 
@@ -754,7 +757,7 @@ def test_code_names_show_next_to_the_catalogue_id(built):
     page = read('cases', 'tic-38699429', 'index.html')
     assert '<span class="codename">Ember</span> <span class="catid">TIC 38699429.01</span>' in page
     assert '<title>Ember (TIC 38699429.01)' in page
-    for listing in (('cases', 'index.html'), ('highlights', 'index.html')):
+    for listing in (('cases', 'index.html'), ('index.html',)):
         assert '<span class="codename">Goliath</span>' in read(*listing)
     assert '<span class="codename">Scorch</span> <span class="catid">TOI-7900.01</span>' in read('cases', 'index.html')
 
