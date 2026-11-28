@@ -922,3 +922,17 @@
     - {label: Kept by GB5, n: 14, note: "both misses failed only the dropped-year check (true 3.8 and 6.3 Suns)"}
   completeness: "Not a search. GB5 keeps 23/28 pooled planted orbits (64-92%). Source: searches/TTS-0066/numbers.json"
   source: searches/TTS-0066/README.md
+- id: self-lensing-gaia-dark-companions-s1
+  number: TTS-0067
+  name: Self-lensing flashes from dark partners in Gaia binaries
+  date: 2026-11-28
+  kind: stars
+  sample: "205 stars that Gaia sees wobbling around an unseen partner of 0.4-1.9 Suns (likely white dwarfs) on 10-1000-day orbits tilted close to edge-on, with TESS full-frame light curves"
+  result: "No brightening flash found. The dip finder was turned upside down to look for the short brightening a white dwarf causes when its gravity lenses its partner's light. Fake flashes of the predicted size (0.3%) were found 43 of 205 times (16-27%), and only about one of these stars is expected to be lined up well enough to flash, so this is a clean negative, not a strong limit"
+  funnel:
+    - {label: Stars searched, n: 205, note: "flattened light curves searched both ways up; 0 unmeasured"}
+    - {label: Brightenings found, n: 309, note: "up to 5 per star"}
+    - {label: Passed quality checks, n: 10, note: "most sat at data gaps or sector edges"}
+    - {label: Above the upside-down cutoff, n: 0}
+  completeness: "Fake flashes found: 0.1% 2/205 (0.3-3.5%), 0.3% 43/205 (16-27%), 1% 88/205 (36-50%). Source: searches/TTS-0067/numbers.json"
+  source: searches/TTS-0067/README.md
