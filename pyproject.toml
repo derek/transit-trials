@@ -30,6 +30,7 @@ leo = ["leo-vetter"]   # second-opinion vetter; without it that test is "not mea
 test = ["pytest"]
 
 [project.scripts]
+diplo = "transit.cli:main"
 # TRICERATOPS pins an old pytransit that does not import under numpy 2; run once after installing.
 diplo-setup = "transit.fix_pytransit:main"
 

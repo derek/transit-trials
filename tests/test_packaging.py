@@ -71,3 +71,45 @@ def test_repo_copy_still_stamps_the_commit():
     from transit import record
     v = record.git_version()
     assert v.startswith('transit@') and v != 'transit@nogit'
+
+
+def _repo_lccache():
+    """tools/lccache.py itself (the project folder's working copy may come first on sys.path)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('lccache_repo', os.path.join(ROOT, 'tools', 'lccache.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_light_curve_mirror_url():
+    """archive.stsci.edu outages fall back to MAST's download API for the same file."""
+    lc = _repo_lccache()
+    u = lc.lc_url(402710280, "tess-spoc", 39)
+    m = lc.mirror_url(u)
+    assert m.startswith(lc.MAST_DOWNLOAD + "mast:HLSP/tess-spoc/s0039/")
+    assert m.endswith(u.rsplit("/", 1)[1])
+    two = "https://archive.stsci.edu/missions/tess/tid/s0014/0000/0004/0271/0280/x-s_lc.fits"
+    assert lc.mirror_url(two) == lc.MAST_DOWNLOAD + "mast:TESS/product/x-s_lc.fits"
+    assert lc.mirror_url("https://example.org/a.fits") is None and lc.mirror_url(None) is None
+
+
+def test_light_curve_mirror_only_on_outage(monkeypatch):
+    """A 404 (no file) is an answer and is not retried; an outage on both is still an outage."""
+    lc = _repo_lccache()
+    calls = []
+
+    def fake(url, **k):
+        calls.append(url)
+        raise lc.FetchError(url)
+    monkeypatch.setattr(lc, "_http", fake)
+    u = lc.lc_url(402710280, "tess-spoc", 39)
+    try:
+        lc._http_lc(u)
+        assert False, "an outage on both hosts must raise"
+    except lc.FetchError:
+        pass
+    assert calls == [u, lc.mirror_url(u)]
+    calls.clear()
+    monkeypatch.setattr(lc, "_http", lambda url, **k: calls.append(url))
+    assert lc._http_lc(u) is None and calls == [u]
