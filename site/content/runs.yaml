@@ -894,3 +894,17 @@
     - {label: Come out right on DR3, n: 39, note: "all 32 additions fail GB1; BH1 and BH2 still Weak candidates"}
   completeness: "Not a search. GB5 self-test on fake data: see searches/TTS-0064/data/gb5_selftest.json. Source: searches/TTS-0064/data/known_answers_addendum_dr3.csv"
   source: searches/TTS-0064/README.md
+- id: gaia-dr4-bh-gb5-planted
+  number: TTS-0065
+  name: How often does our own black hole orbit refit catch a planted black hole?
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "12 fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 12 different test stars (G 12-17, periods 100-2000 days)"
+  result: "Code check, not a search. Our own orbit refit (gate GB5) kept 9 of 12 planted black hole orbits (95% range 47-91%). All 3 misses had a true minimum mass near the 3-Sun line (3.3, 5.1 and 9.1 Suns); every planted orbit of 10 Suns or more was kept (3 of 3). No rule changed"
+  funnel:
+    - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 12 stars' look times"}
+    - {label: Planted orbits, n: 12, note: "of 20 planned; the hour allowed 12"}
+    - {label: Kept by GB5, n: 9, note: "misses: 2 dropped-year check, 1 cautious mass below 3 Suns"}
+  completeness: "Not a search. GB5 keeps 9/12 planted orbits (47-91%). Source: searches/TTS-0065/numbers.json"
+  source: searches/TTS-0065/README.md
