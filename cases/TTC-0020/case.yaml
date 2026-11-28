@@ -54,7 +54,7 @@ follow_up:   # worth following up: the specific next step
   - {who: data, what: "Gaia DR4 epoch data (December 2026) and more TESS sectors."}
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: Tarrants & Mendes 2023, arXiv:2310.12380 (not refereed)
     url: https://ui.adsabs.harvard.edu/abs/2023arXiv231012380T/abstract
@@ -83,3 +83,15 @@ literature:
     url: https://ui.adsabs.harvard.edu/abs/2022MNRAS.512L..60H/abstract
     id: 2022MNRAS.512L..60H
     says: Its flare survey of TOI hosts counts no flares on TOI 924.01 (catalogue table).
+  - label: Ziegler et al. 2020, AJ 159, 19 (SOAR TESS speckle survey I)
+    url: https://ui.adsabs.harvard.edu/abs/2020AJ....159...19Z/abstract
+    id: 2020AJ....159...19Z
+    says: A sharp (speckle) image from 2019 found no companion, down to 2.8 magnitudes fainter at 0.15 arcseconds and
+      4.4 at 1 arcsecond.
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Lists 23 NASA detections of this star, 18 of them at 12.13 days; all are labelled false positives (not
+      planets).
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

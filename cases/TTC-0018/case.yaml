@@ -40,6 +40,8 @@ tests:
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 2.78 days, not the 2.840-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 12.5, 14.6; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+next_steps:
+  - "None for this star: the pixels place the dip on the faint neighbour 12 arcseconds away. That neighbour (Gaia DR3 5221291067715631488) would have to be an eclipsing binary dimming by about 10%; we have not looked at it further."
 lesson: "A dip that passes every light-curve test can still be on the wrong star; the pixel test, with its fake-dip control, is what caught it."
 figures:
   - {src: figures/TIC307036187_summary.png, alt: "Three panels: the folded 3-hour dip, no dip half an orbit later, and the pixel fit where a faint star 12 arcseconds away fits better than the target.", caption: "The dip, the place half an orbit later, and which star dims: the red star (target) is not the best source."}
@@ -52,5 +54,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-26, verdict: convicted, why: "Re-tested and ruled out: the pixels showed the dip comes from a faint star 12 arcseconds away."}
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items: []
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: convicted, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

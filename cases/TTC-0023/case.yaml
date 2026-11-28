@@ -89,7 +89,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: Panahi et al. 2022, The detection of transiting exoplanets by Gaia (method behind the Gaia DR3 transit
       list)
@@ -106,3 +106,21 @@ literature:
     id: 2023A&A...674A..13E; doi:10.1051/0004-6361/202244242; arXiv:2206.06416
     says: The Gaia DR3 overview of variable-star processing, which SIMBAD lists as this star's reference; it does
       not discuss the star individually.
+  - label: Kostov et al. 2025, ApJS 279, 50 (TESS Ten Thousand Catalog; unvetted list, Table 2)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..279...50K/abstract
+    id: 2025ApJS..279...50K
+    says: Lists TIC 93622019 among about 900,000 unvetted, unvalidated TESS targets where a neural network saw
+      eclipse-like features; it gives no period or classification.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2027-04-30
+    when: "Spring 2027, TESS Sectors 111 to 114"
+    claim: "The dips keep to their schedule: one every 2.1238877 days, each sector's dips landing on average within 4 minutes of the predicted times, with odd and even dips equally deep and each sector's depth within the 0.85% to 1.03% range of earlier sectors (measured the same way)."
+    who: data
+    how: "Our photometry of Sectors 111 to 114 once they reach MAST, timed and measured with the same script. The schedule's own uncertainty there is under 1 minute. Unequal odd and even dips, or a dip half-way between, would point to two stars."
+    basis: "41 dips in Sectors 64 to 100, timed one by one (cases/TTC-0023/predictions/timing.json). The depths there come from a simpler shape than the 1.08% headline fit, so they run lower"
+    blind: full
+    blind_note: "The schedule is fitted to TESS data from 2019 to early 2026, which we have looked at. Only Sectors 111 to 114 decide it, and nobody here has looked at them."

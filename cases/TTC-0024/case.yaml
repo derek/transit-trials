@@ -80,7 +80,7 @@ follow_up:   # worth following up: the specific next step
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: Panahi et al. 2022, The detection of transiting exoplanets by Gaia (method behind the Gaia DR3 transit
       list)
@@ -97,3 +97,10 @@ literature:
     id: 2023A&A...674A..13E; doi:10.1051/0004-6361/202244242; arXiv:2206.06416
     says: The Gaia DR3 overview of variable-star processing, which SIMBAD lists as this star's reference; it does
       not discuss the star individually.
+  - label: Kostov et al. 2025, ApJS 279, 50 (TESS Ten Thousand Catalog; unvetted list, Table 2)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..279...50K/abstract
+    id: 2025ApJS..279...50K
+    says: Lists TIC 445886244 among about 900,000 unvetted, unvalidated TESS targets where a neural network saw
+      eclipse-like features; it gives no period or classification.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}

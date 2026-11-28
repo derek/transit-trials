@@ -48,7 +48,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: Chakraborty et al. 2020, MNRAS 499, 4011 (weirddetector signal list)
     url: https://ui.adsabs.harvard.edu/abs/2020MNRAS.499.4011C/abstract
@@ -68,3 +68,37 @@ literature:
     id: 2023A&A...674A...1G
     says: Gaia DR3 gives HD 34001 a two-lined spectroscopic orbit of 3.959 days and an acceleration solution for
       its motion across the sky.
+  - label: Gao et al. 2025, ApJS 276, 57 (classification of periodic variable stars from TESS)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..276...57G/abstract
+    id: 2025ApJS..276...57G
+    says: Classifies TIC 55369219 as a detached eclipsing binary (type EA) with a 3.9588-day period, the true period.
+  - label: Kliapets et al. 2025, A&A 703, A240 (gamma Doradus / delta Scuti hybrid pulsators in TESS)
+    url: https://ui.adsabs.harvard.edu/abs/2025A%26A...703A.240K/abstract
+    id: 2025A&A...703A.240K
+    says: Lists the star as a likely pulsating star of the gamma Doradus / delta Scuti hybrid kind (probability 0.85),
+      with signals at 0.50 and 8.59 cycles per day, in 7 TESS sectors.
+  - label: Battley et al. 2022, MNRAS 511, 4285 (YOUNGSTER II, variable-star classification)
+    url: https://ui.adsabs.harvard.edu/abs/2022MNRAS.511.4285B/abstract
+    id: 2022MNRAS.511.4285B
+    says: Lists it as an eclipsing binary (type EA) at 1.976 days, half the true period.
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Its training table labels 21 NASA detections of this star at 1.98 days (half the true period) as eclipsing
+      binaries.
+  - label: Osborn et al. 2020, A&A 633, A53 (neural-network classification of TESS signals)
+    url: https://ui.adsabs.harvard.edu/abs/2020A%26A...633A..53O/abstract
+    id: 2020A&A...633A..53O
+    says: Lists a NASA detection at 11.93 days, which its network scored unlikely to be a planet (0.05).
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-02
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds the star moving on an orbit of 623 days (our 95% range is 622 to 624 days)."
+    who: data
+    how: "Gaia DR4's orbit solution for this star. A period that misses ours by more than three times the combined error bars counts against the third star; if Gaia gives no orbit, this is recorded as not checkable. Gaia DR3 already saw the star's path curving."
+    basis: "a fit to 30 sectors of eclipse timings (cases/TTC-0002/predictions/orbit_period.json)"
+    blind: full

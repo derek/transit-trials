@@ -79,7 +79,7 @@ follow_up:   # worth following up: the specific next step
   - {who: data, what: "TESS can check each year that the eclipses keep running earlier: about 16 minutes ahead of the average schedule by mid-2027."}
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP
+  searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: Kim, Kreiner & Zakrzewski 2018, ApJS 235, 41 (eccentric eclipsing binaries from eclipse timing)
     url: https://ui.adsabs.harvard.edu/abs/2018ApJS..235...41K/abstract
@@ -113,3 +113,29 @@ literature:
     id: 2022ApJS..259...50S
     says: Includes ASAS J063202-6750.7 (period 5.8191 days) in its catalogue of Algol-type eclipsing binaries observed
       by TESS.
+  - label: Shivvers et al. 2014, MNRAS 441, 343 (highly eccentric eclipsing binaries in ASAS)
+    url: https://ui.adsabs.harvard.edu/abs/2014MNRAS.441..343S/abstract
+    id: 2014MNRAS.441..343S
+    says: Lists ASAS J063202-6750.7 (this star) as a highly eccentric detached eclipsing binary with a 5.8191-day period
+      and eccentricity 0.17 ± 0.10.
+  - label: Gao et al. 2025, ApJS 276, 57 (classification of periodic variable stars from TESS)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..276...57G/abstract
+    id: 2025ApJS..276...57G
+    says: Classifies TIC 167304040 as a detached eclipsing binary (type EA) with a 5.8197-day period.
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ machine vetting of NASA 2-minute detections)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Its training table labels 15 NASA detections of this star at 5.82 days as eclipsing binaries.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-27, source: searches/TTS-0029/REPORT.md}
+    check_by: 2027-09-30
+    when: "Mid-2027, TESS"
+    claim: "The eclipses keep arriving earlier than the average schedule: 14 to 18 minutes early by mid-2027, and 24 to 27 minutes by 2030."
+    who: data
+    how: "Eclipse times from TESS's 2027 sectors, compared with the same average schedule. The ranges are 95% ranges from re-fitting the timings; the orbit's length rests on rough 2000-2009 ASAS timings, so a miss would most likely mean the orbit is longer or shorter than fitted."
+    basis: "the 16-year orbit fit to TESS and ASAS timings (cases/TTC-0005/predictions/timing_forecast.json)"
+    blind: full

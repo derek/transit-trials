@@ -4,11 +4,11 @@ name: deep_tests
 version: 7
 status: current
 motivated_by: "TIC 445886244 (TTC-0024): TRICERATOPS put about 40 of its 58 FPP points on the neighbour TIC 445886248, 12 arcsec away, which our pixel test excludes at delta-chi2 133 (searches/TTS-0041/data/deep_info/445886244*.json). Proposed in the referee-fixes thread and by the 2026-11-27 review (reviews/2026-11-27-referee-review-two-papers.md: drop the pixel-excluded neighbours inside the tool instead of afterwards); Derek approved it on 28 Nov 2026."
-changes_from_v5:
+changes_from_v6:
   - "triceratops.drop_pixel_excluded (new): neighbours our pixel test excluded as the dip's source are left out of
      TRICERATOPS's nearby-star scenarios (NTP, NEB, NEBx2P) inside the tool: their required depth is set to 0 after
      calc_depths, so their light still dilutes the target but the tool no longer asks whether the dip is on them.
-     Before, a case report removed those scenarios by hand and renormalised afterwards, or not at all."
+     Before (v6 and earlier), a case report removed those scenarios by hand and renormalised afterwards, or not at all."
   - "A star is left out only if pixel.host PASSED (dip on the target, planted control dip back on the target), it is
      on the pixel test's list of stars bright enough to cause the dip, it fitted worse than the target by more than
      min_dchi2, and it is the same star in both catalogues (Gaia DR3 position taken back to 2000.0 within match_arcsec
@@ -79,13 +79,22 @@ triceratops:
     match_arcsec: 2.0        # Gaia DR3 position moved back to 2000.0 vs the TIC position
     max_dmag: 0.5            # Gaia DR3 G vs the TIC's GAIAmag (Gaia DR2 G)
     raw_runs: 5              # extra runs with every neighbour in, recorded beside the judged score
+holdout:                     # recorded only: is the dip seen again in data that did not set its timing?
+  min_transits_each: 2       # dips needed in each half; fewer in either is unmeasured
+  min_snr: 3                 # seen again: held-out depth at least this many times the transit-free scatter
+  depth_ratio: [0.5, 2.0]    # ... and within this factor of the depth fitted on the other half
+  expect_snr: 5              # "missing" is only called when the dip should have been at least this plain
+  absent_snr: 1              # ... and measures below this
+  max_period_drift: 0.003    # the kept half must give the same period back (same tolerance as the known-object match)
+  null_phases: [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]   # transit-free phases (0.5 left out)
+  min_null_points: 8         # fewer measurable transit-free phases: unmeasured
 eccentricity:
   flag_e_min: 0.3            # information only: flag when the 1-sigma lower bound of the needed eccentricity exceeds this
 ffi_tce:                     # information only: NASA full-frame detection reports, period ratios tried
   max_n_m: 10
   tolerance: 0.003
 kill_tests: [pixel.host, stellar.density_match, shape.radius_ratio, vet.leo]
-record_only_tests: [pixel.aperture_growth]   # run and shown, never part of the verdict
+record_only_tests: [pixel.aperture_growth, holdout.split_half]   # run and shown, never part of the verdict
 rule_out_tests:                 # a warning rules the candidate out; no warning or no data changes nothing
   gaia.eb_neighbour: flag
   gaia.rv_epoch_scatter: flag

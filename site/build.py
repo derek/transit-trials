@@ -40,20 +40,119 @@ import charts as chartlib  # noqa: E402
 import interest as interestlib  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
-KINDS = ('planet-candidate', 'single-transit', 'impostor', 'eclipsing-binary', 'triple-star')
+# The typed schema for case.yaml (site/case.schema.json): every field, its type and its allowed values.
+# The lists below are read from it, so the schema and the build can never disagree.
+CASE_SCHEMA_PATH = os.path.join(HERE, 'case.schema.json')
+with open(CASE_SCHEMA_PATH, encoding='utf-8') as _fh:
+    CASE_SCHEMA = json.load(_fh)
+_ENUM = {k: tuple(v['enum']) for k, v in CASE_SCHEMA['$defs'].items() if 'enum' in v}
+# The typed schema for one search in site/content/runs.yaml (site/search.schema.json), and for the
+# provenance.json next to a search's output (site/provenance.schema.json; tools/provenance.py writes it).
+SEARCH_SCHEMA_PATH = os.path.join(HERE, 'search.schema.json')
+PROVENANCE_SCHEMA_PATH = os.path.join(HERE, 'provenance.schema.json')
+with open(SEARCH_SCHEMA_PATH, encoding='utf-8') as _fh:
+    SEARCH_SCHEMA = json.load(_fh)
+with open(PROVENANCE_SCHEMA_PATH, encoding='utf-8') as _fh:
+    PROVENANCE_SCHEMA = json.load(_fh)
+RUN_KINDS = tuple(SEARCH_SCHEMA['$defs']['run_kind']['enum'])
+# Search folders from before provenance.json was the rule (24-26 Nov 2026); every newer search folder needs one.
+NO_PROVENANCE = ('TTS-0001', 'TTS-0002', 'TTS-0003', 'TTS-0004', 'TTS-0007', 'TTS-0010', 'TTS-0016')
+# docs/MODELS.md: provenance names the exact model id, or "human". These records were written with a
+# description instead and are kept as written (a record is not edited after the fact); no new exceptions.
+MODEL_ID = re.compile(r'(claude-[a-z0-9-]+(\[1m\])?|human)')
+MODEL_ID_EXCEPTIONS = ('searches/TTS-0010/data/prereg/provenance.json', 'searches/TTS-0013/provenance.json',
+                       'searches/TTS-0026/provenance.json', 'searches/TTS-0027/provenance.json',
+                       'searches/TTS-0057/provenance.json')
+KINDS = _ENUM['kind']
 # Tier ladder, top to bottom (docs/PROCESS_GUIDE.md, "Tier ladder"). The keys are the case.yaml values;
 # the names shown on the site are in site/content/site.yaml: strong = Strong candidate, survives = Vetted,
 # weak = Weak candidate, lead = Unconfirmed signal, convicted = Ruled out.
-VERDICTS = ('strong', 'survives', 'weak', 'lead', 'convicted')
+VERDICTS = _ENUM['verdict']
 VETTED = ('strong', 'survives')         # passed every vetting test
-OUTCOMES = ('pass', 'fail', 'caveat', 'unmeasured', 'info')
-ORIGINS = ('own', 'toi', 'catalogue', 'external')            # who first reported the signal
-PUB_STATES = ('none', 'drafted', 'archived', 'submitted', 'published')
-FOLLOW_UP_WHO = ('amateur', 'professional', 'data', 'project')
+OUTCOMES = _ENUM['outcome']
+ORIGINS = _ENUM['origin']            # who first reported the signal
+PUB_STATES = _ENUM['pub_state']
+FOLLOW_UP_WHO = _ENUM['who']
+# Predictions (case.yaml `predictions`): what the follow-up checks should show, with the date it was written down.
+PRED_STATUS = ('pending', 'confirmed', 'missed', 'unmeasured', 'withdrawn')
+PRED_BLIND = ('full', 'partial')
+PRED_RESULT = ('status', 'checked', 'outcome', 'outcome_source')
 
 
 class SchemaError(Exception):
     pass
+
+
+def _load_tool(name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f'tools_{name}', os.path.join(ROOT, 'tools', f'{name}.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+releaselib = _load_tool('release')     # release tags and CHANGELOG.md versions (docs/VERSIONING.md)
+
+_PIPELINES = None
+
+
+def load_pipelines(tags=None, changelog=None):
+    """Method versions (docs/VERSIONING.md): every release tag, every version named in CHANGELOG.md and the
+    next one. {'v1.0': {'released': '2026-11-28' or None}}. Released means a git tag exists (tools/release.py
+    makes them automatically); a clone without tags shows every version as not yet released."""
+    tags = releaselib.released_versions() if tags is None else tags
+    try:
+        changelog = releaselib.changelog_versions() if changelog is None else changelog
+    except ValueError as e:
+        raise SchemaError(str(e))
+    out = {v: {'released': d} for v, d in tags.items()}
+    for v in list(changelog) + [releaselib.next_version(tags, changelog)]:
+        out.setdefault(v, {'released': None})
+    return out
+
+
+def pipelines():
+    global _PIPELINES
+    if _PIPELINES is None:
+        _PIPELINES = load_pipelines()
+    return _PIPELINES
+
+
+def _vkey(v):
+    a, b = str(v).split('.')
+    return int(a), int(b)
+
+
+def validate_versions(c, need):
+    """Case versions (docs/VERSIONING.md): the major number goes up exactly when the verdict changes, and a new
+    verdict or a new score always comes with a new version."""
+    fix = ' (docs/VERSIONING.md; a new case gets its first one from python3 site/tools/new_case_ids.py)'
+    vs = c.get('versions')
+    need(isinstance(vs, list) and vs, 'versions needs at least one entry: {version, date, verdict, pipeline, why}' + fix)
+    known = pipelines()
+    prev = None
+    for v in vs:
+        need(isinstance(v, dict) and v.get('date') and v.get('why'), 'every versions entry needs version, date, verdict, pipeline and why' + fix)
+        num = str(v.get('version', ''))
+        need(isinstance(v.get('version'), str) and re.fullmatch(r'[1-9]\d*\.\d+', num),
+             f'case version "{num}" must be "MAJOR.MINOR" in quotes, such as "1.0"')
+        need(v.get('verdict') in VERDICTS, f'case version {num}: verdict must be a tier key')
+        need(v.get('pipeline') in known, f'case version {num}: pipeline "{v.get("pipeline")}" is not a released, listed or next method version ({", ".join(sorted(known))})')
+        if v.get('doi') is not None:
+            need(re.fullmatch(r'10\.\d{4,}/\S+', str(v['doi'])), f'case version {num}: doi must look like 10.5281/zenodo.NNN')
+        if prev is not None:
+            need(_vkey(num) > _vkey(prev['version']), f'case version {num} must be higher than {prev["version"]} before it')
+            need(str(v['date']) >= str(prev['date']), 'versions must be oldest first')
+            changed = v['verdict'] != prev['verdict']
+            major_up = _vkey(num)[0] > _vkey(prev['version'])[0]
+            need(changed == major_up, f'case version {num}: the major number goes up exactly when the verdict changes '
+                 f'({prev["verdict"]} -> {v["verdict"]}); use {"%d.0" % (_vkey(prev["version"])[0] + 1) if changed else "%d.%d" % (_vkey(prev["version"])[0], _vkey(prev["version"])[1] + 1)}')
+        prev = v
+    last = vs[-1]
+    need(last['verdict'] == c['verdict'], f'the last case version ({last["version"]}) must have the current verdict ({c["verdict"]})')
+    newest = max([str(h['date']) for h in c.get('history') or []] + [str(c.get('scores_updated') or '')])
+    need(str(last['date']) >= newest, f'the verdict history or the scores changed on {newest}, after case version '
+         f'{last["version"]} ({last["date"]}): add a new case version' + fix)
 
 
 def load_yaml(path):
@@ -70,11 +169,82 @@ def mdinline(text):
     return Markup(re.sub(r'^<p>|</p>$', '', h.strip()))
 
 
+def _plain(v):
+    """case.yaml as plain JSON types for the schema check: YAML dates become "YYYY-MM-DD" strings."""
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_plain(x) for x in v]
+    if isinstance(v, datetime.datetime):
+        return v.isoformat()            # a date with a time does not match the YYYY-MM-DD pattern
+    if isinstance(v, datetime.date):
+        return v.isoformat()
+    return v
+
+
+def _hint(err, schema=None):
+    """The x-hint nearest the field that failed (site/case.schema.json or another schema), in plain words."""
+    schema = schema or CASE_SCHEMA
+    node, hint = schema, None
+    for seg in err.absolute_schema_path:
+        if isinstance(node, dict) and '$ref' in node and (seg == '$ref' or seg not in node):
+            node = schema['$defs'][node['$ref'].split('/')[-1]]
+            if isinstance(node, dict) and node.get('x-hint') and not hint:
+                hint = node['x-hint']
+        if seg == '$ref':
+            continue
+        else:
+            try:
+                node = node[seg]
+            except (KeyError, IndexError, TypeError):
+                break
+        if isinstance(node, dict) and node.get('x-hint'):
+            hint = node['x-hint']
+    return hint
+
+
+def schema_problems(c, schema=None):
+    """Every way the case breaks site/case.schema.json (or the given schema, such as SEARCH_SCHEMA),
+    as plain sentences naming the field ("tests[2].outcome")."""
+    import jsonschema
+    schema = schema or CASE_SCHEMA
+    validator = jsonschema.Draft202012Validator(schema)
+    out = []
+    for e in sorted(validator.iter_errors(_plain(c)), key=lambda e: [str(p) for p in e.absolute_path]):
+        where = ''.join(f'[{p}]' if isinstance(p, int) else (f'.{p}' if i else p) for i, p in enumerate(e.absolute_path)) or 'the file'
+        if e.validator == 'additionalProperties':
+            extra = sorted(set(e.instance) - set(e.schema.get('properties', {})))
+            msg = (f'unknown field{"s" if len(extra) > 1 else ""} {", ".join(repr(x) for x in extra)} in {where} '
+                   f'(a typo? allowed: {", ".join(sorted(e.schema.get("properties", {})))})')
+        elif e.validator == 'required':
+            field = e.message.replace(' is a required property', '').strip("'")
+            msg = f'missing required field "{field}"' + ('' if where == 'the file' else f' in {where}')
+        elif e.validator in ('enum', 'const'):
+            allowed = e.schema.get('enum') or [e.schema.get('const')]
+            msg = f'{where}: {e.instance!r} is not allowed; use one of {", ".join(map(str, allowed))}'
+        elif e.validator == 'type':
+            want = e.schema['type'] if isinstance(e.schema['type'], str) else ' or '.join(e.schema['type'])
+            msg = f'{where}: is {type(e.instance).__name__} {e.instance!r}, should be {want}'
+        elif e.validator == 'pattern':
+            msg = f'{where}: {e.instance!r} is not in the right form'
+        elif e.validator in ('minItems', 'minLength'):
+            msg = f'{where}: must not be empty'
+        else:
+            msg = f'{where}: {e.message}'
+        h = _hint(e, schema)
+        out.append(msg + (f' ({h})' if h and h not in msg else ''))
+    return out
+
+
 def validate_case(c, path, tests):
     """Fail closed: a missing or misspelt field stops the build."""
     def need(cond, msg):
         if not cond:
             raise SchemaError(f'{path}: {msg}')
+
+    need(isinstance(c, dict), 'not a mapping')
+    bad = schema_problems(c)
+    need(not bad, 'does not match site/case.schema.json:\n  - ' + '\n  - '.join(bad))
 
     need(isinstance(c, dict), 'not a mapping')
     need(c.get('schema') == 1, 'schema must be 1')
@@ -147,6 +317,7 @@ def validate_case(c, path, tests):
              'every history entry needs date, verdict (a tier key) and why')
     need([str(h['date']) for h in hist] == sorted(str(h['date']) for h in hist), 'history must be oldest first')
     need(hist[-1]['verdict'] == c['verdict'], f'the last history entry must be the current verdict ({c["verdict"]})')
+    validate_versions(c, need)
     # Worth following up: every case not ruled out names its specific next step.
     steps = c.get('follow_up')
     if c['verdict'] != 'convicted':
@@ -154,6 +325,7 @@ def validate_case(c, path, tests):
     for st in steps or []:
         need(isinstance(st, dict) and st.get('what'), 'every follow_up step needs what')
         need(st.get('who') in FOLLOW_UP_WHO, f'follow_up who must be one of {FOLLOW_UP_WHO}')
+    validate_predictions(c.get('predictions'), need)
     if 'why_it_matters' in c:
         need(isinstance(c['why_it_matters'], str) and c['why_it_matters'].strip(), 'why_it_matters must be one plain sentence')
     # Highlight: puts the case in the homepage Highlights (ordered like the Cases page, site/interest.py; the
@@ -186,6 +358,76 @@ def validate_case(c, path, tests):
         need(os.path.exists(p), f'figure not found: {fig["src"]}')
         need(fig.get('alt'), f'figure {fig["src"]} needs alt text')
         need(os.path.getsize(p) < 5_000_000, f'figure over 5 MB: {fig["src"]}')
+
+
+def _date(x):
+    """A YYYY-MM-DD value (YAML may give a date or a string) as a date, or None."""
+    if isinstance(x, datetime.date):
+        return x
+    try:
+        return datetime.date.fromisoformat(str(x))
+    except ValueError:
+        return None
+
+
+def validate_predictions(preds, need, today=None):
+    """Dated forecasts (site/README.md, "Predictions"). The made date is the point: it must be a real date no
+    later than today and before the check date, and a settled prediction must say what was found."""
+    if preds is None:
+        return
+    today = today or datetime.date.today()
+    need(isinstance(preds, list) and preds, 'predictions must be a non-empty list')
+    seen = set()
+    for p in preds:
+        need(isinstance(p, dict), 'every prediction must be a mapping')
+        pid = str(p.get('id', ''))
+        need(re.fullmatch(r'P\d+', pid), 'every prediction needs id: "P1", "P2", ... (never reused)')
+        need(pid not in seen, f'prediction {pid} is listed twice')
+        seen.add(pid)
+        for k in ('claim', 'how', 'basis', 'when'):
+            need(isinstance(p.get(k), str) and p[k].strip(), f'prediction {pid} needs {k}')
+        need(p.get('who') in FOLLOW_UP_WHO, f'prediction {pid}: who must be one of {FOLLOW_UP_WHO}')
+        made, by = _date(p.get('made')), _date(p.get('check_by'))
+        need(made, f'prediction {pid} needs made: the date it was written down (YYYY-MM-DD)')
+        need(by, f'prediction {pid} needs check_by: the date the data to check it should be in hand (YYYY-MM-DD)')
+        need(made <= today, f'prediction {pid}: made ({made}) is in the future')
+        need(by > made, f'prediction {pid}: check_by must come after made (a forecast is about data not yet in hand)')
+        need(p.get('blind') in PRED_BLIND, f'prediction {pid}: blind must be full (nobody has seen the data) or partial')
+        if p['blind'] == 'partial':
+            need(p.get('blind_note'), f'prediction {pid}: a partial blind needs blind_note: what was already looked at')
+        fs = p.get('first_stated')
+        if fs is not None:
+            need(isinstance(fs, dict) and _date(fs.get('date')) and fs.get('source'),
+                 f'prediction {pid}: first_stated needs date and source (the file where it was first written down)')
+            need(_date(fs['date']) <= made, f'prediction {pid}: first_stated is after made')
+        st = p.get('status', 'pending')
+        need(st in PRED_STATUS, f'prediction {pid}: status must be one of {PRED_STATUS}')
+        if st == 'pending':
+            need(not any(p.get(k) for k in PRED_RESULT[1:]), f'prediction {pid} is pending but has a result filled in')
+        else:
+            ch = _date(p.get('checked'))
+            need(ch and made <= ch <= today, f'prediction {pid} ({st}) needs checked: the date it was settled')
+            need(p.get('outcome'), f'prediction {pid} ({st}) needs outcome: one sentence on what was found')
+            need(st == 'withdrawn' or p.get('outcome_source'),
+                 f'prediction {pid} ({st}) needs outcome_source: the file or data the result comes from')
+
+
+PRED_LABEL = {'pending': 'Pending', 'due': 'Pending (due, not checked yet)', 'confirmed': 'Came true',
+              'missed': 'Did not come true', 'unmeasured': 'Could not be checked', 'withdrawn': 'Withdrawn'}
+
+
+def pred_view(p, c, today=None):
+    """One prediction ready for the templates. A pending prediction past its check date shows as due."""
+    today = today or datetime.date.today()
+    v = dict(p)
+    v['status'] = st = p.get('status', 'pending')
+    v['shown'] = 'due' if st == 'pending' and _date(p['check_by']) < today else st
+    v['label'] = PRED_LABEL[v['shown']]
+    v['made'], v['check_by'] = _date(p['made']), _date(p['check_by'])
+    v['made_text'] = f"{v['made'].day} {v['made']:%b %Y}"
+    v['uid'] = f"{c['number']}-{p['id']}".lower()
+    v['case'] = c
+    return v
 
 
 def repo_href(site, case_dir, href):
@@ -288,8 +530,15 @@ def load_cases(site, tests):
         if c['tri'] and not c.get('scores_updated'):
             raise SchemaError(f'{path}: a case with TRICERATOPS scores needs scores_updated: the date of the newest run shown')
         c['follow_steps'] = c.get('follow_up') or []
+        c['preds'] = [pred_view(p, c) for p in c.get('predictions') or []]
         for h in c['history']:
             h['info'] = site['verdicts'][h['verdict']]
+        for v in c['versions']:
+            v['info'] = site['verdicts'][v['verdict']]
+            v['pipeline_info'] = pipelines()[v['pipeline']]
+            v['pipeline_url'] = (f'{site["repo"]}/releases/tag/{v["pipeline"]}' if v['pipeline_info']['released']
+                                 else f'{site["repo"]}/blob/main/CHANGELOG.md')
+        c['case_version'] = c['versions'][-1]
         c['tri_log_fail'] = any(r.get('test') == 'fpp.triceratops' and r.get('outcome') == 'fail'
                                 and not r.get('superseded') for r in c['verdict_rows'])
         check_tri_consistency(c)
@@ -793,11 +1042,15 @@ def starter_package(c, site):
         '## Worth following up', *steps, '',
         '## False-alarm scores (TRICERATOPS)', *(score_lines or ['- None on file.']), '',
         '## Verdict history', *[f'- {h["date"]}: {h["info"]["label"]}. {h["why"]}' for h in c['history']], '',
+        '## Case versions (docs/VERSIONING.md)',
+        *[f'- {v["version"]} ({v["date"]}): {v["info"]["label"]}, scored with method {v["pipeline"]}'
+          f'{"" if v["pipeline_info"]["released"] else " (not yet released)"}. {v["why"]}'
+          f'{" Archived: https://doi.org/" + v["doi"] if v.get("doi") else ""}' for v in c['versions']], '',
         '## What is in this package',
         '- `case/case.yaml`: every fact and test result shown on the case page, each with the file it comes from.',
         '- `case/`: the case notes (REPORT.md where there is one) and the small data files from the case folder.',
         '- `case/charts.json` (when present): the light-curve points plotted on the case page.',
-        '- `scores/`: the raw TRICERATOPS runs.  `history.json`: the verdict history.',
+        '- `scores/`: the raw TRICERATOPS runs.  `history.json`: the verdict history.  `versions.json`: the case versions.',
         *(['- Left out because they are over 1 MB (in the repository): ' + ', '.join(skipped)] if skipped else []),
         '',
         '## Light curves and code',
@@ -819,6 +1072,8 @@ def starter_package(c, site):
             listing.append(name)
         add('README.md', readme.encode('utf-8'))
         add('history.json', json.dumps([{k: str(v) for k, v in h.items() if k != 'info'} for h in c['history']], indent=1).encode())
+        add('versions.json', json.dumps([{k: str(x) for k, x in v.items() if k in ('version', 'date', 'verdict', 'pipeline', 'why', 'doi')}
+                                          for v in c['versions']], indent=1).encode())
         for name, full in sorted(files.items()):
             data = open(full, 'rb').read()
             if EMAIL.search(data.decode('utf-8', 'replace')):
@@ -1024,6 +1279,64 @@ def load_toolkit(site):
     }
 
 
+def check_run_schema(runs):
+    """Every search in runs.yaml matches site/search.schema.json; one line per problem, naming the search and field."""
+    if not isinstance(runs, list):
+        raise SchemaError('site/content/runs.yaml: must be a list of searches')
+    bad = []
+    for i, r in enumerate(runs):
+        who = (r.get('number') or r.get('id') or f'entry {i + 1}') if isinstance(r, dict) else f'entry {i + 1}'
+        bad += [f'{who}: {m}' for m in schema_problems(r, SEARCH_SCHEMA)]
+    if bad:
+        raise SchemaError('site/content/runs.yaml does not match site/search.schema.json:\n  - ' + '\n  - '.join(bad))
+
+
+def check_run_paths(runs, root=None):
+    """A run's source and folders exist, and its own folder searches/TTS-NNNN/ (when there is one) is claimed by it."""
+    root = root or ROOT
+    for r in runs:
+        refs = [r['source']] + list(r.get('folders', []))
+        for ref in refs:
+            if not os.path.exists(os.path.join(root, ref)):
+                raise SchemaError(f'run {r["number"]} ({r["id"]}): {ref} does not exist')
+        own = f'searches/{r["number"]}/'
+        if os.path.isdir(os.path.join(root, own)) and not any(x.rstrip('/') + '/' == own or x.startswith(own) for x in refs):
+            raise SchemaError(f'run {r["number"]} ({r["id"]}): its folder {own} must be its source or in its folders list')
+
+
+def provenance_problems(root=None):
+    """Every provenance.json under searches/ matches site/provenance.schema.json and names an exact model id,
+    and every search folder newer than NO_PROVENANCE has one at its top level. One line per problem."""
+    root = root or ROOT
+    out = []
+    sdir = os.path.join(root, 'searches')
+    if not os.path.isdir(sdir):
+        return out
+    for d in sorted(os.listdir(sdir)):
+        if os.path.isdir(os.path.join(sdir, d)) and re.fullmatch(r'TTS-\d{4}', d) and d not in NO_PROVENANCE \
+                and not os.path.exists(os.path.join(sdir, d, 'provenance.json')):
+            out.append(f'searches/{d}/: no provenance.json (write it with tools/provenance.py)')
+    for path in sorted(glob.glob(os.path.join(sdir, '**', 'provenance.json'), recursive=True)):
+        rel = os.path.relpath(path, root).replace(os.sep, '/')
+        try:
+            rec = json.load(open(path, encoding='utf-8'))
+        except ValueError as e:
+            out.append(f'{rel}: not valid JSON ({e})')
+            continue
+        out += [f'{rel}: {m}' for m in schema_problems(rec, PROVENANCE_SCHEMA)]
+        model = rec.get('model') if isinstance(rec, dict) else None
+        if isinstance(model, str) and rel not in MODEL_ID_EXCEPTIONS and not MODEL_ID.fullmatch(model):
+            out.append(f'{rel}: model {model[:60]!r} is not a model id (use the exact id from docs/MODELS.md, '
+                       'such as claude-opus-5-5, or human)')
+    return out
+
+
+def check_provenance(root=None):
+    bad = provenance_problems(root)
+    if bad:
+        raise SchemaError('provenance files do not match site/provenance.schema.json:\n  - ' + '\n  - '.join(bad))
+
+
 def check_run_numbers(runs):
     """Every run has a unique id (lower-case, the key cases use in found.run) and a unique search number
     TTS-NNNN; the number is the address of its page (searches/tts-0001/)."""
@@ -1201,8 +1514,11 @@ def build():
         if not isinstance(t.get('applies_to'), list) or bad:
             raise SchemaError(f'site/content/tests.yaml: test "{k}" needs applies_to, a list of case kinds from {KINDS}')
     runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
+    check_run_schema(runs)
     check_run_numbers(runs)
+    check_run_paths(runs)
     check_search_folders(runs)
+    check_provenance()
     toolkit = load_toolkit(site)
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     check_tri_thresholds(site['triceratops'])

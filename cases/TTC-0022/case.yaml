@@ -83,7 +83,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
 scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
 literature:
   checked: '2026-11-28'
-  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items:
   - label: Vora 2026, Zenodo preprint
     url: https://zenodo.org/records/23390317
@@ -108,3 +108,15 @@ literature:
     url: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract
     id: 2021A&A...649A...6G
     says: Lists the star within 100 pc, at 66.8 pc.
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2027-04-30
+    when: "19 Feb 2027, TESS Sector 114"
+    claim: "A dip arrives on 19 February 2027 around 11:30 UTC (within about 40 minutes), between 0.16% and 0.25% deep."
+    who: data
+    how: "TESS Sector 114 photometry once it reaches MAST. The time is 17 orbits of 36.33986 days after the author's reference dip; 40 minutes is three times the 13-minute uncertainty from the period's error alone. The depth range is the spread of single dips so far."
+    basis: "the author's period and reference time, and our per-sector depths (searches/TTS-0010/data/vet_A_tc.json)"
+    blind: full

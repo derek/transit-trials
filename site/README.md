@@ -46,6 +46,10 @@ number: TTC-0007            # case number (Transit Trials Case), 4 digits, never
 code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
+versions:                   # case versions, oldest first (docs/VERSIONING.md); the build checks every rule
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First version of the case."}
+                            # "2.0" when the verdict changes, "1.1" when a headline number changes; pipeline = a version in CHANGELOG.md
+                            # optional doi: when that exact version was archived (Zenodo)
 follow_up:                  # required unless ruled out: the specific next step(s); shown on the case page
   - {who: professional, what: "Sharp imaging to look for a companion within 2 arcseconds."}
 scores_updated: 2026-11-27  # required when the case has TRICERATOPS scores: date of the newest run shown
@@ -95,11 +99,47 @@ figures:                    # optional: existing PNGs, paths relative to the cas
   - {src: figures/x.png, alt: "What the picture shows.", caption: "..."}
 links:                      # optional: paths relative to the case folder, or URLs
   - {label: Full report, href: REPORT.md}
+predictions:                # optional: dated forecasts, append-only (Predictions page)
+  - {id: P1, made: 2026-11-28, check_by: 2026-12-02, when: "Gaia DR4", claim: "...", who: data, how: "...", basis: "...", blind: full}
 ```
+
+**Typed schema.** Every field above, its type and its allowed values are written down in
+[`case.schema.json`](case.schema.json) (JSON Schema). The build checks each case against it first, so a
+misspelt or unknown field (`follow_ups:`), a wrong type (`order: ten`, a number where text is expected),
+a date not written `YYYY-MM-DD` or a value outside its list (`outcome: probably`) stops the build with
+one line per problem, naming the field (`tests[2].outcome`). The build's lists of kinds, tiers,
+outcomes, origins, publication states and follow-up roles are read from that file, so the two cannot
+disagree. A new field is added to the schema in the same PR as the code that reads it. Rules that link
+two fields (history order, case versions, what each tier needs) stay in `build.py`.
+Editors that read JSON Schema can check a case as you type: put
+`# yaml-language-server: $schema=../../site/case.schema.json` on the first line of the file.
 
 The build stops with a clear message if a required field is missing, a test or run id is unknown,
 a fact has no source, a figure has no alt text, a ruled-out case shows no failed test, or a
 candidate is given a "b" name. `tests/test_site.py` makes each of those checks fail once on purpose.
+
+### Predictions (optional)
+
+Dated, checkable forecasts: what the follow-up checks should show if our reading of the case is right. They appear
+in the case page's follow-up box as "What we expect to see". Every range comes from the fit's own error bars, never a
+number picked by hand; say in `how` what result would count against it. Put the block at the end of `case.yaml`:
+
+```yaml
+predictions:
+  - id: P1                  # P1, P2, ... within the case; never reused. Shown as TTC-0006-P1
+    made: 2026-11-28        # the date it was written down
+    first_stated: {date: 2026-11-27, source: cases/TTC-0006/REPORT.md}   # optional: an earlier file that already said it
+    check_by: 2026-12-02    # when the data to settle it should be in hand; after that, an open one shows as "due"
+    when: "2 Dec 2026 (Gaia DR4)"   # the same, in words
+    claim: "One sentence that can turn out wrong, with its numbers and what counts as a match."
+    who: data               # amateur | professional | data | project (as in follow_up)
+    how: "What data settles it and what result would count against it."
+    basis: "where the numbers come from (a file path)"
+    blind: full             # full: nobody has seen the deciding data | partial: needs blind_note
+    blind_note: "..."       # what was already looked at (optional with full)
+    status: pending         # pending | confirmed | missed | unmeasured (data missing or can't decide) | withdrawn
+    # when settled, add: checked (date), outcome (one sentence), outcome_source (file); withdrawn needs only checked and outcome
+```
 
 ### The artist's impression (automatic)
 
@@ -155,6 +195,49 @@ A list of charts; two reusable types are drawn by `site/charts.py`:
   difference-image positions.
 
 Every chart gets a hover/tap tooltip and a "show the data as a table" fallback automatically.
+
+## Adding a search
+
+1. `python3 site/tools/new_case_ids.py --next-search` prints the next search number; put the code and
+   data in `searches/TTS-NNNN/`, with a `provenance.json` from `tools/provenance.py`.
+2. Append one entry to `site/content/runs.yaml` (`tools/transit` `report.run_entry(...)` builds one) and
+   a row to the table in `searches/README.md`. That gives the search its page, `searches/tts-nnnn/`.
+
+### Searches (runs.yaml)
+
+```yaml
+- id: planet-run-4          # lower-case key; cases point at it with found.run
+  number: TTS-0055          # search number; the folder searches/TTS-0055/ and the page are named after it
+  name: Planet run 4        # plain-language title
+  date: 2026-12-01          # YYYY-MM-DD, the day it ran
+  finished_utc: 2026-12-01T14:30:00Z   # optional; else the utc in the folder's provenance.json
+  kind: planets             # planets | stars (eclipsing binaries, third stars, other star systems)
+  sample: 3,000 red dwarfs with 10 or more TESS sectors
+  result: Clean negative. No new signal passed the gates
+  funnel:                   # counts at each stage, in order; start with "Stars searched" for a fresh light-curve search
+    - {label: Stars searched, n: 3000}
+    - {label: "Passed the gates, after vetting", n: 0, note: "quote any text with a comma or colon"}
+  completeness: Recovered 40 of 45 known planets in the same stars (89%).
+  source: searches/TTS-0055/    # the main file or folder, a path in this repo
+  folders: [searches/TTS-0055/second-pass/]   # optional: more folders this search claims
+```
+
+**Typed schema.** Every field above, its type and its allowed values are in
+[`search.schema.json`](search.schema.json) (JSON Schema). The build checks every search against it, then
+checks that each `source` and `folders` path exists, that the search's own folder `searches/TTS-NNNN/` is
+its source or in its folders list, that ids and numbers are unique, and that every folder in `searches/`
+is claimed by some search. Funnel counts are whole numbers; a funnel `label:` or `note:` holding a comma or
+a colon must be quoted, or YAML splits it (this once turned a label into an unknown field).
+The search's kinds are read from the schema (`build.RUN_KINDS`).
+
+**Provenance.** Each `provenance.json` under `searches/` is checked against
+[`provenance.schema.json`](provenance.schema.json): the fields `tools/provenance.py` writes (`utc`,
+`git_sha`, `git_dirty`, `command`, `model`, `python`, `packages`, `inputs`, `calibration`) are required
+and typed, and a run may add its own extra fields. `model` must be the exact model id from
+`docs/MODELS.md` (or `human`); five older records that describe the model in words are kept as written
+and listed in `build.MODEL_ID_EXCEPTIONS`. Every search folder needs a top-level `provenance.json`,
+except the seven early ones in `build.NO_PROVENANCE` (24-26 Nov, before it was the rule).
+`tests/test_site.py` makes each of these checks fail once on purpose.
 
 ## Other content
 

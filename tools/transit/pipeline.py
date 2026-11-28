@@ -106,6 +106,68 @@ def mark_duplicates(rows, t):
     return rows
 
 
+def same_signal(V, K, tol=0.003):
+    """True when two measured rows are one signal: the same period (ratio 1) and dips at the same times. The
+    search has two scores (per season, all data together), so one real signal often comes back twice."""
+    if not all(np.isfinite([V['P'], V['t0'], K['P'], K['t0']])) or abs(V['P'] / K['P'] - 1) >= tol:
+        return False
+    dt = ((V['t0'] - K['t0']) / K['P'] + 0.5) % 1 - 0.5
+    return bool(abs(dt * K['P']) < max(V.get('dur_h', 2), K.get('dur_h', 2)) / 24)
+
+
+def candidate_rows(rows):
+    """The rows of ONE star that count as separate signals, for real and upside-down runs alike.
+
+    In plain words: every run has to decide which rows are signals in their own right. Run scripts used to do
+    this themselves and did it differently for real and upside-down data, which makes the null cutoff
+    meaningless (docs/METHOD_AUDIT.md finding 4). This is the one shared rule:
+    - rows that are the same signal seen by both search scores are merged into one. Each score has its own
+      null cutoff, so the signal passes if either row passes; the passing row with the highest score stands
+      for it (else the row with the highest S/N);
+    - a row that re-uses a different, stronger signal's dips (`dup_of` set by mark_duplicates to another
+      period) is a copy and is dropped: it is judged with that signal, never on its own;
+    - rows with no measurement (errors) are dropped.
+    Returns new dicts with 'n_modes' (how many rows were merged) added. Call it on triage_star's output."""
+    rows = [r for r in rows if 'vet' in r]
+    order = sorted(range(len(rows)), key=lambda i: -(rows[i]['vet'].get('snr') or 0))
+    groups = []
+    for i in order:
+        for g in groups:
+            if same_signal(rows[i]['vet'], rows[g[0]]['vet']):
+                g.append(i); break
+        else:
+            groups.append([i])
+    out = []
+    for g in groups:
+        members = [rows[i] for i in g]
+        if any(m.get('dup_of') is not None and not any(abs(m['dup_of'] / k['vet']['P'] - 1) < 0.003 for k in members)
+               for m in members):                     # some row re-uses a different signal's dips: a copy
+            continue
+        ok = [m for m in members if m.get('verdict') == 'PASS']
+        best = max(ok, key=lambda m: m['vet'].get('sde') or 0) if ok else members[0]
+        out.append(dict(best, dup_of=None, n_modes=len(members)))
+    return out
+
+
+def null_cutoffs(inv_rows_by_star, cal):
+    """Per-score search cutoffs from an upside-down run: the frozen cutoff, or the highest score of an
+    upside-down signal that passes every other gate where that is higher. `inv_rows_by_star` is a list of
+    triage_star(..., invert=True) outputs, one per star. Copies and merged rows are handled by candidate_rows,
+    exactly as for the real run. Returns ({score: cutoff}, [the null signals that passed every other gate])."""
+    g0 = next(g for g in cal['gates'] if g['id'] == 'G0_stat')
+    cuts = dict(g0['cut_by']['cuts'])
+    passers = []
+    for rows in inv_rows_by_star:
+        for r in candidate_rows(rows):
+            others = [o for o in r.get('outcomes', []) if o[0] != 'G0_stat']
+            if others and all(o[1] == 'pass' for o in others):
+                passers.append(r)
+                mode = r['vet'].get('search_mode')
+                if mode in cuts and (r['vet'].get('sde') or 0) > cuts[mode]:
+                    cuts[mode] = float(r['vet']['sde'])
+    return cuts, passers
+
+
 def triage_star(rec, cal, invert=False, sde_floor=None, kn=None):
     """Vet every peak above sde_floor and run the periodic gates. Returns a list of dicts."""
     tic = rec['tic']
@@ -322,6 +384,14 @@ def deep_periodic(tic, V, cal_deep, run_triceratops='survivors', L=None, st=None
                             f"{len(notex)} not excluded by the pixels", extra=dict(not_excluded=notex[:10])))
     checks.append(_vt.leo(tic, t, f, np.full(len(t), sd), P, t0, dur, sm, st))
     lap('leo')
+    if 'holdout' in cal_deep:                   # deep_tests_v6 on: is the dip seen again in data that did not set its timing?
+        from . import holdout as _ho
+        try:
+            hc, det['holdout'] = _ho.run(t, f, sd, V, cal_deep['holdout'])
+        except Exception as e:                  # a check that cannot run is not measured, never a pass
+            hc = Check(_ho.TEST, UNMEASURED, None, '', f'not measured: held-out step failed ({type(e).__name__}: {e})'[:300])
+        checks.append(record_only(hc, cal_deep))
+        lap('holdout')
     checks += [rule_out(c, cal_deep, _mass(sm, st)) for c in _gaia_flags(st, P, depth)]   # deep_tests_v4: rule-out only
     checks += _star_params(st, sm)                     # information only (star_params_v1, lamost_v1): no verdict change
     lap('gaia_flags')

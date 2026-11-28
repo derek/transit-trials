@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://derek.io/transit-trials/provenance.schema.json",
+  "title": "Transit Trials run provenance (provenance.json in a search folder)",
+  "description": "The fields tools/provenance.py writes next to every run's output: when it ran, which code (git commit, uncommitted edits or not), which AI model, which input and cutoff files (SHA-256), which packages and the command line. These core fields are required and typed. A run may add its own extra fields (sample, unmeasured counts, list fetch times), so other keys are allowed. site/build.py checks every provenance.json under searches/ against this file.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["utc", "git_sha", "git_dirty", "command", "model", "python", "packages", "inputs", "calibration"],
+  "properties": {
+    "utc": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+            "x-hint": "an ISO date-time with a time zone, such as 2026-11-28T09:30:00Z"},
+    "git_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$", "x-hint": "the full 40-character commit id, or null when git was not available"},
+    "git_dirty": {"type": "boolean"},
+    "command": {"anyOf": [{"type": "array", "items": {"type": "string"}}, {"type": "string", "minLength": 1}],
+                "x-hint": "the command line, as a list of words (tools/provenance.py writes sys.argv)"},
+    "model": {"type": "string", "minLength": 1, "x-hint": "the model id from docs/MODELS.md, such as claude-opus-5-5, or human"},
+    "python": {"type": "string", "minLength": 1},
+    "packages": {"type": "object", "additionalProperties": {"type": "string"}},
+    "inputs": {"$ref": "#/$defs/hashes"},
+    "calibration": {"$ref": "#/$defs/hashes"}
+  },
+  "$defs": {
+    "hashes": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+               "x-hint": "file path -> its SHA-256 (tools/provenance.py fills this in)"}
+  }
+}

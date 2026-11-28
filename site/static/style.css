@@ -575,3 +575,21 @@ details.fold { margin-top: 8px; }
 /* Cases page: how "Most interesting" is worked out */
 .order-rules li { margin-bottom: .5em; }
 .order-table td { vertical-align: top; }
+
+/* Predictions: "What we expect to see" table inside a case's follow-up box */
+.expect { margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.expect h3 { font-size: .98rem; margin: 0 0 .2rem; }
+.expect > p.small { margin: 0 0 .5rem; }
+.ptable { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; }
+.ptable th { text-align: left; vertical-align: top; width: 8.5rem; font: 600 .78rem var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--card2); }
+.ptable td { vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.ptable tr:last-child th, .ptable tr:last-child td { border-bottom: 0; }
+.ptable .p-when { font-weight: 600; color: var(--text); }
+.ptable .p-claim { color: var(--text); }
+.ptable .p-basis { display: block; margin-top: 4px; font-size: .85rem; }
+.badge.ps-pending { background: var(--info-bg); color: var(--info); }
+.badge.ps-due, .badge.ps-unmeasured { background: var(--warn-bg); color: var(--warn); }
+.badge.ps-confirmed { background: var(--good-bg); color: var(--good); }
+.badge.ps-missed { background: var(--bad-bg); color: var(--bad); }
+.badge.ps-withdrawn { background: transparent; color: var(--muted); border-color: var(--line); }
+@media (max-width: 520px) { .ptable th { width: 6rem; padding: 8px; } .ptable td { padding: 8px; } }
