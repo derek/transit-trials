@@ -509,3 +509,9 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .hl-list:has(.hl2) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); }
 .whymatters { max-width: 72ch; color: var(--muted); }
 .whymatters strong { color: var(--text); }
+.hl-fpp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; }
+.infotip { display: inline-block; }
+.infotip > summary { list-style: none; cursor: pointer; color: var(--muted); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.infotip > summary::-webkit-details-marker { display: none; }
+.infotip > summary:hover, .infotip[open] > summary { color: var(--accent); }
+.infotip .tip { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .85rem; color: var(--muted); box-shadow: var(--shadow); }
