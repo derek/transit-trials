@@ -789,7 +789,7 @@ def starter_package(c, site):
         f'- ExoFOP target page: https://exofop.ipac.caltech.edu/tess/target.php?id={c["tic"]}',
         f'- Case folder: {gh}/tree/main/cases/{c["folder"]}',
         f'- Search and vetting code: {gh}/tree/main/tools/transit (toolkit), {gh}/blob/main/docs/PROCESS_GUIDE.md (process)',
-        f'- Case page: https://derek.io/transit-trial/cases/{c["slug"]}/',
+        f'- Case page: https://derek.io/transit-trials/cases/{c["slug"]}/',
         '',
     ])
     buf = io.BytesIO()

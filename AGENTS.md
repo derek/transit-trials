@@ -1,4 +1,4 @@
-# Runbook for AI helpers working in transit-trial
+# Runbook for AI helpers working in transit-trials
 
 Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md); this file is the short list of rules.
 
@@ -8,7 +8,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never call a candidate a planet**, and never call anything "validated" (that needs peer review or a professional team). It is a candidate until confirmed in a refereed paper. No "b" names. Use the tier ladder in [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026): Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out.
 - **Never submit anything outside the project** (ExoFOP, VSX, journals, email) without Derek's explicit go-ahead. The way to share a Strong candidate is [docs/SHARING.md](docs/SHARING.md).
 - **Never write a paper on your own initiative** (Derek, 27 Nov 2026). Draft one only when Derek asks for that paper. The existing drafts were moved out of the public repo on 27 Nov 2026 (Derek's copies are in the project files, `papers-private/`); leave them as they are.
-- **Never put private material on the website or in the repo.** The repo and the site at https://derek.io/transit-trial/ are both public: anything committed is published. Paper drafts and other unpublished material stay out of the repo.
+- **Never put private material on the website or in the repo.** The repo and the site at https://derek.io/transit-trials/ are both public: anything committed is published. Paper drafts and other unpublished material stay out of the repo.
 - **Never commit secrets** (for example `ADS_API_TOKEN`; read it from the environment) or files over 5 MB. Bulk data stays on local disk; write down how to regenerate it.
 - **Never force-push main**, and never rewrite someone else's history.
 - **Never copy a headline number from a summary.** Recompute it from raw output and name the source file.
@@ -55,7 +55,7 @@ git pull --rebase origin main   # several threads commit here
 ## How changes reach main (auto-merge)
 - `main` is protected: nothing lands without a pull request whose **`tests`** check passed (`.github/workflows/ci.yml`: full `pytest tests`, `tools/frozen.py`, website build). Direct pushes to main are refused.
 - When `tests` passes, CI merges the PR itself (merge commit) and redeploys the website. You don't merge by hand.
-- Open the PR with `gh api repos/derek/transit-trial/pulls -f title=... -f head=<branch> -f base=main -f body=...` (`gh pr create` uses GraphQL, which is blocked in Claude sessions).
+- Open the PR with `gh api repos/derek/transit-trials/pulls -f title=... -f head=<branch> -f base=main -f body=...` (`gh pr create` uses GraphQL, which is blocked in Claude sessions).
 - The PR body of a testing-flow PR carries the before/after scorecard table (see above).
 - To keep a PR from merging (it needs Derek's eyes, e.g. anything with a `publication` date or a first public claim), open it as a **draft** (`-F draft=true`) or add the label **`hold`**. Mark it ready / remove the label to let it merge.
 - If CI fails, fix the branch and push again; CI re-runs and merges once green. Never skip or weaken a test to get green.
@@ -66,7 +66,7 @@ git pull --rebase origin main   # several threads commit here
 - One find = `cases/TTC-NNNN/`, named after its case number (REPORT.md in plain language, plus scripts, data, figures or a link to the search folder).
 - Every case gets a **case number** (`number: TTC-0001`, Transit Trials Case, four digits, in the order cases were added, never reused; the folder `cases/TTC-0001/` and the page `cases/ttc-0001/` carry it) and a **code name** (`code_name:`): one short, descriptive word that hints at what it is (Ember: a sub-Neptune round a red dwarf; Trinity: a triple star). Both are shown next to the catalogue id (TIC 38699429), never instead of it. Names must be unique (the build checks) and must not sound like a confirmed planet name. For a new case, `python3 site/tools/new_case_ids.py --next-case` prints the folder name to use; then `python3 site/tools/new_case_ids.py` adds the number, a suggested code name (replace it with a better one if you can) and the first `history:` entry. The build fails on a case without them.
 - Each case also keeps a **verdict history** (`history:`, oldest first, each `{date, verdict, why}`; add an entry whenever the verdict changes), a **worth-following-up** step (`follow_up:`, required unless ruled out) and, if it has TRICERATOPS scores, `scores_updated:` (the date of the newest run shown).
-- The project's display name is **Transit Trials**; the repository, folder names and web address stay `transit-trial`.
+- The project's display name is **Transit Trials**. Since 28 Nov 2026 the repository is `derek/transit-trials` and the site is https://derek.io/transit-trials/. Folder names inside the repo (`tools/`, `cases/`, ...) and the `transit-trial` wording in old records stay as they are.
 - Every case folder also gets a `case.yaml`: it is what puts the case on the website ([site/README.md](site/README.md)). The site build rejects a case with no failed test shown for a ruled-out verdict, a fact without a source, or a "b" name. A case found by someone else (a NASA TOI, a published claim) sets `origin` and lists its `sources`; a case sent outside the project sets `publication`, which needs Derek's go-ahead date.
 - One search = `searches/TTS-NNNN/`, named after its **search number** (Transit Trials Search, four digits, in the order searches were run; `python3 site/tools/new_case_ids.py --next-search` prints the next one). Its run in `site/content/runs.yaml` carries the same `number:`, and its page is `searches/tts-nnnn/`. Folders renamed on 28 Nov 2026 are listed old -> new in `docs/renamed_folders.csv` (`tools/case_ids.renamed(path)`); older notes, verdict-table `source` values and frozen calibration files still quote the old paths. Every search folder also gets an entry in `site/content/runs.yaml` (or is added to an existing run's `folders` list): the site build fails without it. Start its funnel with "Stars searched" so it counts in the homepage's stars-per-day figure.
 - A new outside archive used by `tools/` gets an entry in `site/content/sources.yaml` (the Data page) in the same PR; the build fails on a web host no entry claims.
