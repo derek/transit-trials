@@ -514,7 +514,39 @@ def _deep_search_triage(args):
         return dict(tic=tic, error=repr(e)[:300])
 
 
-def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40):
+def _indexed_job(ij):
+    return ij[0], _deep_search_triage(ij[1])
+
+
+def _map_resumable(jobs, procs, resume_dir=None):
+    """Pool.map over the deep jobs. With resume_dir, each finished job is written to a file named after the job
+    and the code version, and a later run with the same directory picks up where a killed run stopped (cloud
+    machines get reset during a 3-hour run). A job that could not be measured is never stored, so it is tried again."""
+    import hashlib
+    if not resume_dir:
+        with Pool(procs) as p:
+            return p.map(_deep_search_triage, jobs, chunksize=1)
+    os.makedirs(resume_dir, exist_ok=True)
+    key = lambda j: hashlib.sha256(json.dumps(j, sort_keys=True, default=float).encode()).hexdigest()[:24]
+    res, todo = [None] * len(jobs), []
+    for i, j in enumerate(jobs):
+        path = os.path.join(resume_dir, key(j) + '.json')
+        if os.path.exists(path):
+            res[i] = json.load(open(path))
+        else:
+            todo.append((i, j))
+    with Pool(procs) as p:
+        for i, r in p.imap_unordered(_indexed_job, todo, chunksize=1):
+            res[i] = r
+            if 'error' not in r:
+                path = os.path.join(resume_dir, key(jobs[i]) + '.json')
+                with open(path + '.tmp', 'w') as fh:
+                    json.dump(r, fh, default=float)
+                os.replace(path + '.tmp', path)
+    return res
+
+
+def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None):
     """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass)."""
     import csv
     from transit import data
@@ -543,8 +575,7 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40):
         [int(r['tic']) for r in csv.DictReader(open(NULL500))][100:300], n_phys)]
     jobs = ([(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
             + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj)
-    with Pool(procs) as p:
-        res = p.map(_deep_search_triage, jobs, chunksize=1)
+    res = _map_resumable(jobs, procs, resume_dir)
     a, b, c, d = len(tois), len(null), len(inj_jobs), len(long_tois)
     rt, rn, ri = res[:a], res[a:a + b], res[a + b:a + b + c]
     rlt, rli = res[a + b + c:a + b + c + d], res[a + b + c + d:a + b + c + d + len(long_inj)]
@@ -651,12 +682,14 @@ def main(argv=None):
     ap.add_argument('--update-baseline', action='store_true')
     ap.add_argument('--locked', action='store_true',
                     help='also print the locked half of the small-TOI answer key (weekly check; never tune on it)')
+    ap.add_argument('--resume-dir', help='keep each finished deep job here so a killed run can pick up where it stopped '
+                    '(use a fresh directory for each code version)')
     ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
     a = ap.parse_args(argv)
     t0 = time.time()
     cur, info = fast(a.procs)
     if a.deep:
-        dm, dinfo = deep(a.procs)
+        dm, dinfo = deep(a.procs, resume_dir=a.resume_dir)
         cur.update(dm); info['deep'] = dinfo
     base = load_baseline()
     rows = compare(cur, base['metrics'])

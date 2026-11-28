@@ -56,9 +56,21 @@ def run():
     from multiprocessing import Pool
     sig = pd.read_csv(LIST)
     tics = sorted(sig.tic.unique()); t0 = time.time(); res = {}
-    with Pool(4) as p, gzip.open(os.path.join(DATA, 'revet.jsonl.gz'), 'wt') as fh:
-        for r in p.imap_unordered(one, tics, chunksize=1):
-            res[r['tic']] = r; fh.write(json.dumps(r) + '\n'); fh.flush()
+    path = os.path.join(DATA, 'revet.jsonl')              # plain text so a killed run can be picked up again
+    if os.path.exists(path):
+        for line in open(path):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue                                  # a line cut off by a machine reset
+            if 'error' not in r:
+                res[r['tic']] = r
+    with Pool(4) as p, open(path, 'a') as fh:
+        for r in p.imap_unordered(one, [t for t in tics if t not in res], chunksize=1):
+            res[r['tic']] = r; fh.write('\n' + json.dumps(r) + '\n'); fh.flush()
+    with gzip.open(path + '.gz', 'wt') as fh:
+        fh.writelines(json.dumps(res[t]) + '\n' for t in tics)
+    os.remove(path)
     back = []; unmeasured = 0
     for _, s in sig.iterrows():
         r = res[s.tic]
