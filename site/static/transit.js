@@ -21,7 +21,7 @@
   // path across the disc: planet mode assumes a central crossing; the blend pair is near-grazing (V shape)
   var K = A.mode === 'planet' ? Math.min(A.k, 0.5) : 0.85, B = A.mode === 'planet' ? 0 : 1.55;
   var chord = Math.sqrt(Math.max((1 + K) * (1 + K) - B * B, 1e-6));
-  var t = T0, playing = !REDUCED, last = null;
+  var t = T0, playing = !REDUCED, last = null, visible = true, running = false;
 
   function colors() {
     var cs = getComputedStyle(document.documentElement);
@@ -126,18 +126,24 @@
   }
   function draw() { drawSky(); drawCurve(); }
   function frame(ts) {
-    if (!playing) { last = null; return; }
+    if (!playing || !visible) { last = null; running = false; return; }
     if (last !== null) { t += (ts - last) / 1000 * (T1 - T0) / 7; if (t > T1) t = T0; }
     last = ts; draw(); requestAnimationFrame(frame);
   }
+  // Ask for frames only while playing and on screen (scrolled away, the player costs no CPU or battery).
+  function go() { if (playing && visible && !running) { running = true; requestAnimationFrame(frame); } }
   btn.addEventListener('click', function () {
     playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', playing);
-    if (playing) requestAnimationFrame(frame);
+    go();
   });
   colors();
   if (REDUCED) { t = 0; btn.textContent = 'Play'; } else { btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'true'); }
   draw();
-  if (playing) requestAnimationFrame(frame);
+  if ('IntersectionObserver' in window) {
+    visible = false;
+    new IntersectionObserver(function (en) { visible = en[en.length - 1].isIntersecting; go(); }).observe(host);
+  }
+  go();
   window.addEventListener('resize', draw);
   if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { colors(); draw(); });
   new MutationObserver(function () { colors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
