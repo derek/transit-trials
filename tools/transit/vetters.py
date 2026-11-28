@@ -105,6 +105,7 @@ def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, r
     rec = dict(depth=float(depth), P=float(P), n_points=int(len(phase)), flux_err=float(flux_err),
                sectors=[int(x) for x in sectors], n_runs=int(n_runs), parallel=bool(parallel),
                exptime_days=None if exptime is None else float(exptime), nsamples=nsamples, **(inputs or {}))
+    log = io.StringIO()
     try:
         if int(n_runs) < 1:
             raise ValueError('n_runs must be at least 1')
@@ -115,7 +116,6 @@ def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, r
             kw['exptime'] = float(exptime)
         if nsamples is not None:
             kw['nsamples'] = int(nsamples)
-        log = io.StringIO()
         runs = []
         with contextlib.redirect_stdout(log):
             T = tr.target(ID=int(tic), sectors=np.array(sectors), search_radius=10)
@@ -134,7 +134,10 @@ def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, r
         return _triceratops_result(runs, log.getvalue(), validate_below, nfpp_below, lab, rec,
                                    T.probs.sort_values('prob', ascending=False).head(5)[['ID', 'scenario', 'prob']].values.tolist())
     except Exception as ex:
-        return Check('fpp.triceratops', UNMEASURED, None, lab, f'{type(ex).__name__}: {ex}'[:300], extra=dict(inputs=rec))
+        from .outcome import outage_in
+        bad = outage_in(log.getvalue())     # e.g. ESA's Gaia archive answering "Archive down for maintenance"
+        why = f'not measured: an archive the tool needs was down ("{bad}"); ' if bad else ''
+        return Check('fpp.triceratops', UNMEASURED, None, lab, (why + f'{type(ex).__name__}: {ex}')[:300], extra=dict(inputs=rec))
 
 
 def _triceratops_result(runs, log, validate_below, nfpp_below, lab, rec, top):
