@@ -24,8 +24,10 @@ How this project searches public data for new planets and stars, and how it trie
 | Gaia warnings as rule-out tests; Pan-STARRS neighbours | settled TOIs (answer key) | [`searches/TTS-0039/REPORT.md`](../searches/TTS-0039/REPORT.md), [`searches/TTS-0043/REPORT.md`](../searches/TTS-0043/REPORT.md), [DATA_SOURCES.md](DATA_SOURCES.md) |
 | Gaia DR3 transit candidates | Gaia's 214 `vari_planetary_transit` stars | [`searches/TTS-0041/README.md`](../searches/TTS-0041/README.md) |
 | Gaia DR3 low-mass companions | 783 stars with a Gaia wobble companion under 80 Jupiter masses | [`searches/TTS-0042/README.md`](../searches/TTS-0042/README.md) |
+| Gaia DR4 black hole companions (pre-registered 28 Nov) | DR3 rehearsal: 1,902 heavy-wobble orbits, 7 known answers | [`docs/gaia_dr4_black_holes/README.md`](gaia_dr4_black_holes/README.md) |
 | Heartbeat stars | 210 hot stars near the south ecliptic pole | [`searches/TTS-0046/README.md`](../searches/TTS-0046/README.md) |
 | Settle leads | TIC 167304040 (third star), TOI-7900, 7879, 7737, 7673, 7930.02 | [`searches/TTS-0029/PROCESS_NOTES.md`](../searches/TTS-0029/PROCESS_NOTES.md) |
+| Hidden third stars, round 2 | 363 detached TESS eclipsing pairs (north ecliptic pole + southern band) | [`searches/TTS-0059/PROCESS_NOTES.md`](../searches/TTS-0059/PROCESS_NOTES.md) |
 
 The detailed notes stay where they are. This page is the version to follow.
 
@@ -219,6 +221,14 @@ From the stellar re-test:
 - Clip gross outliers first, and check χ²r before using any fit (one fit failed silently at χ²r ~ 10¹⁰).
 - **Before calling a planet-gate reject a "binary"** (close-binary check, 2026-11-26): a smooth wave at half the search period folds into a "dip" plus an equally deep "secondary eclipse", which is also what spotted, fast-spinning stars do. First fit a sine wave at half the period: if it explains the fold and the two low points are equal, there is no eclipse. Then fit its size and timing in every sector (`stellar.phase_coherence`, info only): eclipses and egg-shaped binaries stay locked, spots drift or change size. Check VSX and Gaia DR3 variability tables before calling any variable new. Three red dwarfs flagged as likely pairs in the QLP run turned out to be spotted stars this way.
 
+**Timing a whole sample** (hidden third stars round 2, 28 Nov; [notes](../searches/TTS-0059/PROCESS_NOTES.md)):
+- Check every pair's period before timing (`searches/TTS-0059/scripts/etv2.py` `period_check`). Odd and even main eclipses that differ by more than 5σ and 10% mean the period is twice the catalogue's. An eclipse at half phase as deep as the main one means twins or half the period: halve only if a separate dip shows up at the half period. On Carousel this halved 20.589 d to 10.294 d without being told; in the 363-pair sample it halved 20 periods and doubled 4.
+- Per-sector averages must accept a single eclipse per sector (with its own error); needing two kept only 8 of Carousel's 42 sectors.
+- Before the 12-fake ceiling, run a sample-wide null: one fake per star, the star's own eclipse copied to a quiet phase (at least 3 eclipse half-widths from both real eclipses) at a constant period, timed and scored like the real eclipses. Send only stars above the fakes' 95th percentile to the 12-fake ceiling; the 5x rule there decides. Stars with no quiet room are *unmeasured*.
+- Fit a third-star orbit to every eclipse time, not to sector averages (a 400-day orbit changes by minutes within a sector), with a separate zero point for the shallower eclipses and errors scaled to χ²r = 1.
+- When Gaia DR3 has an orbit, fix its period, eccentricity and periastron time (days from 2016.0 = BTJD 389.0) and fit only size and orientation; report how much of the timing change it explains.
+- Novelty: match Czavalinga et al. 2023 (J/A+A/670/A75) by Gaia DR3 id, not TIC. The 2024 and 2026 north-pole timing papers (arXiv 2402.01486, 2604.04004) are not on VizieR; take their TIC lists from the arXiv source.
+
 **Slow third stars and heavy companions** (settle-leads run, 27 Nov; TIC 167304040's third star now has a measured 16-year orbit, [notes](../searches/TTS-0029/PROCESS_NOTES.md)):
 - When a timing drift is too slow for TESS alone, add older ground-based eclipse times. ASAS-3 (2000-2009, V < 13, Dec < +28°) needs no login. Build an eclipse template from TESS, fit one time shift per ASAS season (depth and zero point free, bootstrap errors), use grades A and B, and add 64-65 s to ASAS times (HJD, UTC) to compare with TESS (BJD, TDB).
 - Three controls before trusting the longer orbit: a hindcast (fit TESS only, score the old points with nothing adjusted), leaving out each old season in turn, and hiding the fitted orbit at the real dates and recovering it.
@@ -288,6 +298,13 @@ From the stellar re-test:
 - Plant fake heartbeats with the Kumar et al. (1995) tidal shape before trusting any gate. The planet gates fail every one: the dip beside the flash trips G1_sec and the wave around it trips G1_oot. Leaving those two out lets pulsating A/F stars into the null and the cutoff rises above every fake (SDE 470 / 1280). A flash-versus-dip "lopsidedness" ratio does not separate them either (6 of 13 fakes below 1).
 - Until a heartbeat-shape matched filter and pulsation pre-whitening exist, record such signals as *not measured*, never pass or fail.
 - When MAST's TIC cone search is down, get TIC ids by matching a Gaia selection (Heidelberg TAP, 1-degree Dec strips) to the TESS-SPOC per-sector target lists (`hlsps/tess-spoc/target_lists/sNNNN.csv`, 3").
+
+**Black hole companions from Gaia wobbles** (Gaia DR4 Search 4, frozen 28 Nov before DR4; [docs/gaia_dr4_black_holes](gaia_dr4_black_holes/README.md)):
+- Learn from the known ones first: Gaia BH1, BH2 and BH3 set the recovery test. They must pass, and published impostors must be ruled out, before any new candidate is believed.
+- **No RUWE cut.** An orbit this big raises RUWE (BH1-3: 3.4-9.2), so the usual RUWE < 1.4 cut deletes every real black hole host.
+- Use the mass function's lower 2σ bound (> 3 Suns). It needs no star mass, and a glowing partner would only make it heavier. Where a star mass is needed, use its lowest value (Gaia's FLAME masses can be badly off for giants: BH2 2.6 vs 1.07 Suns).
+- Bad orbit fits are the main trap: very stretched orbits and implied masses of 100+ Suns. Check that Gaia's own speeds swing as much as the wobble predicts, and refit the positions ourselves from scratch, with time-shuffled copies as the upside-down run.
+- Test a hidden *pair* of ordinary stars, not just one, as the alternative to a dark partner.
 
 ## Step 9. Reporting
 

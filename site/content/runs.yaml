@@ -790,12 +790,25 @@
     - {label: Not ruled out, n: 1, note: "TIC 289623211: false-positive probability 9.5% (range 8.9-10.0% over 20 runs), shape test not measured; an unconfirmed signal"}
   completeness: "Not a search. The re-check of 330 signals rejected by over-strict checks is listed (searches/TTS-0056/data/overstrict_signals.csv) and waits for the archive"
   source: searches/TTS-0056/README.md
+- id: gaia-dr4-search1-tier1-cvz
+  number: TTS-0058
+  name: Star list for the Gaia DR4 dip search, TESS continuous-viewing zones
+  date: 2026-11-28
+  kind: planets
+  sample: "Gaia DR3 Sun-like and orange dwarfs, magnitude G 13.5-16.5, closer than about 1 kiloparsec, within 6 degrees of the north ecliptic pole and 5 degrees of the south ecliptic pole"
+  result: "Preparation, not a search. The list holds 57,165 stars, but only 99 have a ready-made NASA TESS light curve, so the TESS period check on release day must cut its own photometry from TESS images. That is about 1 GB per star, so it should run only on the stars Gaia's own dips put forward"
+  funnel:
+    - {label: Stars listed, n: 57165, note: "31,654 north and 25,511 south; no star searched yet"}
+    - {label: With a NASA full-frame light curve, n: 99, note: "TESS-SPOC target lists sectors 1-86"}
+    - {label: "TESScut sample covered by 36+ sectors", n: 80, note: "of 80 sampled (95% range 95-100%)"}
+  completeness: "Not a search. MIT Quick-Look light-curve coverage could not be measured (MAST's star catalogue did not answer). Source: searches/TTS-0058/numbers.json"
+  source: searches/TTS-0058/README.md
 - id: etv-search-2
   number: TTS-0059
   name: Hidden-third-star search, round 2
   date: 2026-11-28
   kind: stars
-  sample: "363 eclipsing star pairs from the TESS eclipsing-binary catalogue that the project had never timed: 208 near the north ecliptic pole and 156 in a southern band next to round 1"
+  sample: "363 eclipsing star pairs from the TESS eclipsing-binary catalogue that the project had never timed: 207 near the north ecliptic pole and 156 in a southern band next to round 1"
   result: "Three new third-star candidates with measured orbits (TIC 237290473, BD+70 1123 and HD 160861), all unconfirmed signals until a pixel test is run; one triple proposed from Gaia data in 2023 confirmed by eclipse timing; nine more pairs with a real timing change but no measurable orbit yet"
   funnel:
     - {label: Stars searched, n: 363}

@@ -4,7 +4,7 @@
 
 ## In plain words
 
-When two stars eclipse each other, the eclipses keep time like a clock. If a third star circles the pair, the pair is pulled nearer to us and then farther away. The light then arrives a few minutes early, then a few minutes late, over and over. Round 1 ([TTS-0002](../TTS-0002/)) timed 280 pairs in the far south of the sky and found Carousel, Trinity and two more. This round times 363 pairs nobody in the project had timed. 208 sit near the north ecliptic pole, which TESS watches for months every year. 156 are in a southern band next to round 1.
+When two stars eclipse each other, the eclipses keep time like a clock. If a third star circles the pair, the pair is pulled nearer to us and then farther away. The light then arrives a few minutes early, then a few minutes late, over and over. Round 1 ([TTS-0002](../TTS-0002/)) timed 280 pairs in the far south of the sky and found Carousel, Trinity and two more. This round times 363 pairs nobody in the project had timed. 207 sit near the north ecliptic pole, which TESS watches for months every year. 156 are in a southern band next to round 1. One northern pair (TIC 441794509) is listed twice in the catalogue with two slightly different periods; it was timed once, at the 14.82-day period.
 
 ## The sample
 
