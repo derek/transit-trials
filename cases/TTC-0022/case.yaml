@@ -127,3 +127,13 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "TESS Sector 114 photometry once it reaches MAST. The time is 17 orbits of 36.33986 days after the author's reference dip; 40 minutes is three times the 13-minute uncertainty from the period's error alone. The depth range is the spread of single dips so far."
     basis: "the author's period and reference time, and our per-sector depths (searches/TTS-0010/data/vet_A_tc.json)"
     blind: full
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star at the dip's period (36.3399 days) or twice it with a speed swing of 5.4 km/s or more, which is the least a companion star (0.08 Suns) on that orbit would cause. A planet of up to 13 Jupiter masses would swing the speed by at most 0.9 km/s and move the star by at most 44.3 micro-arcseconds, too little for Gaia."
+    who: data
+    how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 1.00."
+    basis: "Gaia DR3 5828441289812582400 and the case's period, depth and star mass (searches/TTS-0010/data/vet_A_tc.json, searches/TTS-0010/data/star.json); numbers in cases/TTC-0022/predictions/gaia_dr4.json"
+    blind: full
+    status: pending

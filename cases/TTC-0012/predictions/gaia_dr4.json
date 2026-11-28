@@ -1,0 +1,29 @@
+{
+ "case": "TTC-0012",
+ "gaia_dr3": "2083119714778755840",
+ "tic": 193980106,
+ "P_days": 131.0,
+ "depth_ppm": 6780,
+ "depth_err_ppm": null,
+ "Mstar": 1.0,
+ "inputs_source": "cases/TTC-0012/data/fit.json (period 118 to 166 days)",
+ "plx_mas": 7.104641277593823,
+ "G": 10.628263,
+ "ruwe_dr3": 0.932372,
+ "nss_dr3": 0,
+ "grvs": null,
+ "rv_nb_transits": 3,
+ "rv_amplitude_robust_dr3": 0.12067318,
+ "dr3_epoch_photometry_public": false,
+ "wobble_13MJ_uas": 44.14077723261955,
+ "K_13MJ_kms": 0.515871390997624,
+ "wobble_0p08_uas": 272.565166103408,
+ "K_0p08_kms": 3.185457533614866,
+ "gaia_depth_range_ppm": [
+  4881.6,
+  8949.6
+ ],
+ "snapshot_noise_ppm": 1204.2185572148783,
+ "snr_one_snapshot": 5.630207207303641,
+ "method": "wobble = a*m2/(M1+m2)*parallax; K edge-on circular; snapshot noise = DR3 phot_g_mean_flux_error/flux*sqrt(n_obs)/3 (about 9 CCD looks per snapshot; inflated by any real variability); Gaia depth range = TESS depth +-2 sigma, widened 10% each way for the G-band vs TESS-band difference"
+}

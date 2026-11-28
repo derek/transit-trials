@@ -60,3 +60,35 @@ literature:
       features; it gives no period or classification.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-26, source: discovery-gaia-dr4/companion_predictions.md (project files)}
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star with a period under about 5 years. RUWE stays modestly high, around 1.5 as in DR3 (1.46), because Gaia sees a close double image in about a third of its scans."
+    who: data
+    how: "Gaia DR4's astrometric solution. An orbit shorter than about 5 years, which our flat eclipse timing should have seen, counts against our reading; RUWE falling to about 1 would mean the double image in DR3 was not real."
+    basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), our eclipse timing (searches/TTS-0002); numbers in cases/TTC-0003/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "If Gaia DR4 gives this star a speed orbit, its period is 6.6201 days (or half, 3.3100 days)."
+    who: data
+    how: "Gaia DR4's orbit table. DR3 already saw the speed jump by 119 km/s across 22 visits. A speed orbit at another period would mean the eclipsing pair is a different star from the one Gaia measured; no speed orbit is not checkable."
+    basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), the TESS period 6.620050 days (searches/TTS-0001/README.md); numbers in cases/TTC-0003/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
+  - id: P3
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's snapshots of this star taken during the deep eclipse show it 0.38 to 0.50 magnitudes fainter than outside eclipse."
+    who: data
+    how: "Gaia DR4 brightness snapshots at the times our eclipse schedule puts inside the deep eclipse (a 6.62-day schedule carried back to 2014-2020). Gaia measures this star apart from its brighter neighbour, as ZTF did. A snapshot list with no eclipse dip means the pair is the neighbour, not this star; no snapshot inside an eclipse is unmeasured."
+    basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), the ZTF deep-eclipse fade at Gaia's position, 0.440 +- 0.007 mag (cases/TTC-0003 independent test), widened for Gaia's broader colour band; numbers in cases/TTC-0003/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
