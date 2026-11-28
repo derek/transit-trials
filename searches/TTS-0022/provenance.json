@@ -1,0 +1,39 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v5.yaml": "357101ed89f9ce942f9fb678148ce1ba6ddd244bf8e2bba28c67e7d4e2fdedd2"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "962afa8171832086668cc50ee59cce0677e53da2",
+ "how": "tic_select.py -> tic_step2.py -> sample.py -> prefetch.py -> srch.py K 4 -> triage.py -> analyse.py run data --record; inject_run.py K 4 10 7 (K=0-3) -> record_inject.py run data/injections.json --record",
+ "inputs": {
+  "searches/TTS-0022/data/sample.csv": "4ed459adb1d144888cd4ed7ec2adf1c2c01c45fa6bdc464190e9bce287823081",
+  "searches/TTS-0022/data/tic_raw.csv": "73d92ac750184fd4470abf74f447b177d25cfd8f2381ee1d707f1b708d40cccc"
+ },
+ "light_curves": "QLP (MIT Quick-Look Pipeline) KSPSAP_FLUX via lccache, quality==0",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "mdwarfs-south-cvz-faint-qlp",
+ "toi_list_fetched_utc": "2026-11-26T02:34:21Z",
+ "unmeasured": "7 coverage look-ups failed; 13 Gaia ids with no TIC match",
+ "utc": "2026-11-26T18:08:27Z",
+ "verdict_runs": [
+  "2026-11-26_mdwarfs-south-cvz-faint-qlp_f43b27",
+  "2026-11-26_mdwarfs-south-cvz-faint-qlp_cc5144",
+  "2026-11-26_mdwarfs-south-cvz-faint-qlp_a61e7d"
+ ]
+}

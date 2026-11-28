@@ -1,6 +1,6 @@
-"""TTV search gates (searches/ttv-search-2026-11-26/scripts/ttvgates.py): go-red and fail-closed."""
+"""TTV search gates (searches/TTS-0012/scripts/ttvgates.py): go-red and fail-closed."""
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'searches', 'ttv-search-2026-11-26', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'searches', 'TTS-0012', 'scripts'))
 import ttvgates as g
 NAN = float('nan')
 CUT = g.load_cutoffs()

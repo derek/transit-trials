@@ -16,8 +16,8 @@ def test_website_only_change_runs_website_tests():
     [],                                                     # nothing known: run everything
     ['site/templates/base.html', 'tools/gates.py'],         # one signal file is enough
     ['calibration/vetting_gates_v1.yaml'],
-    ['cases/TIC1/case.yaml'],
-    ['searches/x-2026-01-01/REPORT.md'],
+    ['cases/TTC-0001/case.yaml'],
+    ['searches/TTS-0001/REPORT.md'],
     ['tests/test_gates.py'],
     ['.github/workflows/ci.yml'],
     ['tools/ci_scope.py'],

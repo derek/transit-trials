@@ -39,7 +39,7 @@ jobs:
           key: lccache-known-answers-${{ github.run_id }}
           restore-keys: lccache-known-answers-
       - name: Run the known answers
-        run: python3 searches/toolkit-validation-2026-11-26/scripts/ci_known_answers.py "$RUNNER_TEMP/ka" >> "$GITHUB_STEP_SUMMARY"
+        run: python3 searches/TTS-0013/scripts/ci_known_answers.py "$RUNNER_TEMP/ka" >> "$GITHUB_STEP_SUMMARY"
       - name: Deep scorecard (never get worse; real light curves)
         if: always()
         run: python3 tools/scorecard.py --deep --markdown --out "$RUNNER_TEMP/ka/scorecard.json" >> "$GITHUB_STEP_SUMMARY"

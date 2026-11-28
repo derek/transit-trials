@@ -1,0 +1,82 @@
+schema: 1
+id: TIC 4206066
+name: TOI-7930.02
+aka: TIC 4206066, StKM 1-561
+kind: planet-candidate
+verdict: weak
+order: 14
+found: {date: 2026-11-26, run: external-zenodo}
+origin: external
+sources:
+  - label: "Rabtsevich 2026, Zenodo preprint (Research Note draft)"
+    url: https://zenodo.org/records/22967456
+    fetched: 2026-11-26
+    claim: "Two transit-like signals on a nearby K dwarf: a 1.4 Earth-radius planet candidate on a 3.18-day orbit, and a tentative 11.13-day signal. No validation claimed."
+  - label: "ExoFOP-TESS: TIC 4206066 (TOI-7930.01 and .02)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=4206066
+    fetched: 2026-11-26
+    claim: "NASA's QLP search lists both signals as planet candidates, alerted 6 Nov 2026, after the preprint."
+publication: {state: none}
+headline: Someone else's small-planet signals on a nearby K dwarf. Both are real and keep time in brand-new TESS data, but the smaller one fails three of our tests.
+summary: |
+  An independent researcher posted two signals on this star in September 2026. In November, NASA listed both as
+  TESS candidates (TOI-7930). Sector 110, imaged this month after both reports, shows both dips at the predicted
+  times. That is a genuine forward test, and both signals pass it.
+
+  The 3.18-day dip (about 1.4 Earth radii if it is on the target) still fails three of our tests. In one sector the
+  pixels pull it toward a faint star 11 arcseconds away, even though that star is too faint to cause it. Its score
+  is a little below what pure noise reaches in our upside-down test. And its false-positive chance (2.5-3%) is above
+  the 1.5% needed for validation. The 11.13-day signal, which the author called tentative, is in fact the stronger one.
+status_line: "Someone else's signals, now also NASA candidates. A weak candidate: a planet is still favoured, but it fails some tests. We have submitted nothing."
+facts:
+  - {label: Period, value: "3.182785 days (TOI-7930.02)", source: searches/TTS-0010/data/vet_B_tc.json}
+  - {label: Dip depth, value: "457 ± 42 ppm in our photometry; 481 ± 35 ppm in QLP (author: about 500)", source: searches/TTS-0010/data/vet_B_tc.json}
+  - {label: Size if on the star, value: "1.45 (1.36-1.57) Earth radii (author: 1.4 ± 0.1)", source: searches/TTS-0010/data/fit_B_tc.json}
+  - {label: New Sector 110 data, value: "410 ± 98 ppm at the predicted times (3 dips)", source: searches/TTS-0010/data/vet_B_tc.json}
+  - {label: TRICERATOPS FPP, value: "0.025, 0.030, 0.027 in three runs (author: 0.03-0.04)", source: searches/TTS-0010/numbers.md}
+  - {label: Star, value: "K dwarf, 0.62 solar radii, 36 parsecs, TESS magnitude 9.7", source: searches/TTS-0010/data/star.json}
+triceratops: {runs: ["searches/TTS-0010/data/tri/tri_B_s*.json"], note: "This is the 3.18-day signal. The 11.13-day signal on the same star (TOI-7930.01) gave FPP 8.0 to 9.6% in its own three runs (searches/TTS-0010/data/tri/tri_C_s*.json)."}
+tests:
+  - {test: known, outcome: info, result: "Posted on Zenodo on 25 Sep 2026; NASA listed both signals as TOI-7930.01 and .02 on 6 Nov 2026 (TOI list fetched 26 Nov). No SPOC detection."}
+  - {test: holdout, outcome: pass, result: "Sector 110 (November 2026, after both reports) shows 410 ± 98 ppm at the predicted times."}
+  - {test: second_pipeline, outcome: pass, result: "Our photometry, QLP, SPOC 30-minute and SPOC 2-minute data all show it at 450-480 ppm."}
+  - {test: odd_even, outcome: caveat, result: "Odd and even dips differ by 2.9 sigma in our photometry, just under the 3 sigma limit (2.1 in QLP, 1.4 and 0.35 in SPOC)."}
+  - {test: secondary, outcome: pass, result: "No dip at half phase (9 ± 42 ppm); the shorter periods P/2 to P/5 are excluded at 10.7 sigma or more."}
+  - {test: density, outcome: pass, result: "The dip's shape implies a star of density 2.35 (0.82-3.12) solar; we measure 2.51 from 2MASS and Gaia. Not grazing."}
+  - {test: pixels, outcome: fail, result: "A G = 18.7 star 11 arcseconds north is preferred over the target by Δχ² 77, all of it from Sector 98. The other three sectors favour the target, and fake dips on the target never produced this."}
+  - {test: pixels, outcome: fail, result: "27 Nov, newer fit (sloping background, measured noise): the pull shrinks to Δχ² 8.5 and is no longer from one sector. But against fake dips it still looks odd: five fakes on the target score +6.3 ± 5.7, five on the 11\" star −18.3 ± 14.6, and the real dip −8.5, nearer the neighbour set. That star is too faint to cause the dip, so this is unexplained, not a culprit. (source: searches/TTS-0029/data/pixel/cal_summary.json)"}
+  - {test: faint_neighbour, outcome: pass, result: "That 11-arcsecond star is too faint: even if it were completely blocked, its dip would be at most about 410 ppm, less than what we see. TRICERATOPS also gives it zero possible depth. No other star close enough is bright enough."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on our photometry, QLP or SPOC; injected fakes are all flagged."}
+  - {test: null_run, outcome: fail, result: "Its search score (18.8) is below the best score that the upside-down light curve reaches at any period from 0.6 to 20 days (21.5)."}
+  - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.025-0.030 over three runs, above the 0.015 validation line (the author also claims no validation)."}
+  - {test: companion, outcome: pass, result: "Gaia RUWE 1.21 (55th percentile of similar stars). Gaia radial velocities rule out a companion above about 8 Jupiter masses on this orbit."}
+  - {test: old_photos, outcome: info, result: "The star moved 5 arcseconds since the 1954 Palomar plates. Nothing clear is at its present position, but the test is weak."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 1.0 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 5.76 days, not the 3.183-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 6.4, 9.2; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+related:
+  - {name: "TOI-7930.01 (11.13 days)", verdict: lead, text: "About 1080 ppm (2.1 Earth radii). Called tentative by the author, but clearly confirmed in Sector 110 (1301 ± 171 ppm, about 7.6 sigma) and on the target in the pixels (27 Nov: next star worse by Δχ² 16.6; real dip matches fake dips on the target and sits 2.5 scatters from fakes on the 11\" star). Its false-positive chance is about 9%, and it narrowly misses the noise test (19.9 vs 21.5)."}
+caveats:
+  - "Sector 110 covers only the first half of the sector so far (still true on 27 Nov 2026; no pipeline light curve yet)."
+  - "The off-target pull comes from one long sector (98) and may be a systematic; it is unexplained, so the pixel test is recorded as failed."
+next_steps:
+  - "Re-check the pixels when Sector 110's second half and pipeline light curves are released."
+  - "High-resolution imaging and radial velocities, as the author also suggests."
+  - "We send nothing to the author or to ExoFOP without Derek's go-ahead."
+figures:
+  - {src: figures/summary.png, alt: "Top row: the dips of TIC 402710280. Bottom row: TIC 4206066's 3.18-day and 11.13-day dips folded on the older sectors and on the new Sector 110 data alone; both dips are visible in Sector 110.", caption: "Our own photometry of both checked stars."}
+links:
+  - {label: Our report (both stars), href: searches/TTS-0010/REPORT.md}
+  - {label: The author's record, href: "https://zenodo.org/records/22967456"}
+  - {label: Numbers and sources, href: searches/TTS-0010/numbers.md}
+  - {label: Short summary, href: REPORT.md}
+number: TTC-0008
+code_name: Duet
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
+  - {date: 2026-11-27, verdict: weak, why: "Moved to the new Weak candidate step: a planet is still favoured, but the pixel and noise tests fail."}
+follow_up:   # worth following up: the specific next step
+  - {who: data, what: "Re-check the pixels when the second half of Sector 110 and the pipeline light curves are released."}
+  - {who: professional, what: "Sharp imaging and radial velocities, as the author also suggests."}
+scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)

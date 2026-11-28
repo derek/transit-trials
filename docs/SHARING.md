@@ -28,7 +28,7 @@ before any step below: these rules change.
 1. **Check the case is ready.** Its page is up to date: tier, false-alarm score with its date, verdict history and the
    "worth following up" step. Re-run the "already known?" check (TOI, CTOI, TCE, full-frame report at MAST) and quote
    the `fetched_utc` date. If someone reported it meanwhile, stop and record that instead.
-2. **Prepare the package.** The starter package on the case page (`TT-NNNN-<CodeName>-TIC<id>.zip`) is what we
+2. **Prepare the package.** The starter package on the case page (`TTC-NNNN-<CodeName>-TIC<id>.zip`) is what we
    share: case notes, data, scores, verdict history and links to the code. Check it opens and holds no private material.
 3. **Write a short note for Derek** in the case's thread. Open with the ask, then: the case number and code name, the
    tier, FPP and NFPP with the date, the one next step that would settle it, who we propose to contact (below) and the

@@ -1,0 +1,54 @@
+schema: 1
+id: TIC 382068562
+name: TOI-924
+aka: TYC 8514-850-1
+kind: triple-star
+verdict: lead
+order: 13
+found: {date: 2026-11-26, run: ttv-search}
+origin: toi
+sources:
+  - label: "ExoFOP-TESS: TIC 382068562 (TOI-924.01)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=382068562
+    fetched: 2026-11-26
+    claim: "A planet-candidate signal: a dip every 12.13 days, about 1.9% deep. ExoFOP notes it is V-shaped and likely an eclipsing binary. The timing drift is our own finding."
+headline: A listed planet candidate that is really two stars, whose eclipse schedule curves as if a third star pulls on it.
+summary: |
+  TOI-924.01 was a planet candidate: a 1.9% dip every 12.1 days. Gaia measured the star swinging back and
+  forth on the same 12.1-day period, fast enough that the companion must be a star, not a planet.
+
+  Our transit-timing search found that the eclipses arrive up to 9 minutes early or late, along a smooth
+  curve over 2020 to 2025. A third star on a long orbit would do that: the pair is sometimes nearer to
+  us, sometimes farther, and light takes longer from the far side. TESS has not yet seen a full cycle, so
+  the third star's orbit can't be measured.
+status_line: An unconfirmed signal, not a finding. The timing curve is real; the third star's orbit is unknown.
+facts:
+  - {label: Eclipses, value: "every 12.127 days", source: ../../searches/TTS-0012/data/targets.csv}
+  - {label: Gaia orbit, value: "12.122 days, 24 km/s", note: "Gaia DR3 two-body orbit, source 4769649280577737728", source: ../../searches/TTS-0012/numbers.md}
+  - {label: Timing swing, value: "about ±9 minutes, 2020 to 2025", source: ../../searches/TTS-0012/data/scores_real.csv}
+  - {label: Signal vs noise cutoff, value: "1,588 vs 430", note: "cutoff = largest of 1,634 fake transits", source: ../../searches/TTS-0012/data/scores_real.csv}
+tests:
+  - {test: null_run, outcome: pass, result: "Signal strength 1,588 against a cutoff of 430, the largest from 1,634 fake transits in 343 stars' own light curves."}
+  - {test: noise_ceiling, outcome: pass, result: "16 times larger than any wobble fitted to this star's own fake eclipses."}
+  - {test: wobble_recovery, outcome: fail, result: "The same wobble hidden in the star's own data came back with the right period in only 1 of 4 tries, so the orbit can't be measured."}
+  - {test: faint_neighbour, outcome: pass, result: "The nearest Gaia star within 60 arcseconds is 9 magnitudes fainter: too faint to make these eclipses."}
+  - {test: pixels, outcome: unmeasured, result: "No pixel-level test was run; Gaia's orbit at the same period already places the eclipses on this star."}
+  - {test: independent, outcome: caveat, result: "Gaia's 12.1-day orbit confirms the star pair, but gives no sign yet of the third star."}
+  - {test: known, outcome: pass, result: "No timing study found (ADS full text and four TESS timing catalogues, 26 Nov 2026). A 2023 Gaia study already classed it as an eclipsing binary."}
+caveats:
+  - "The third-star mass (at least about 0.4 solar masses) comes from one possible orbit and is not a measurement."
+  - "Not a planet: TOI-924.01 is an eclipsing binary."
+next_steps:
+  - "Gaia DR4 epoch data (December 2026) and more TESS sectors."
+lesson: "A Gaia two-body orbit at the same period as the dips is a quick, decisive check that a candidate is a star."
+figures:
+  - {src: figures/oc_TOI924.01.png, alt: "Eclipse times minus a constant schedule, in minutes, curving by about 9 minutes over 2020 to 2025, with fake eclipses below staying flat.", caption: "Top: real eclipses. Bottom: fake eclipses placed in the same light curve (noise baseline)."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search report, href: ../../searches/TTS-0012/REPORT.md}
+number: TTC-0020
+code_name: Mask
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
+follow_up:   # worth following up: the specific next step
+  - {who: data, what: "Gaia DR4 epoch data (December 2026) and more TESS sectors."}

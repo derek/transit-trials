@@ -1,0 +1,54 @@
+schema: 1
+id: TIC 350132371
+name: TOI-1425
+aka: BD+68 1260
+kind: triple-star
+verdict: lead
+order: 14
+found: {date: 2026-11-26, run: ttv-search}
+origin: toi
+sources:
+  - label: "ExoFOP-TESS: TIC 350132371 (TOI-1425.01)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=350132371
+    fetched: 2026-11-26
+    claim: "A dip every 1.03 days, about 0.5% deep, rated ambiguous (APC) by follow-up observers, with significant odd/even differences. The timing drift is our own finding."
+headline: Two stars eclipsing each other daily, with both kinds of eclipse drifting together, as a third star would cause.
+summary: |
+  TOI-1425.01 dims by 0.5% every 1.03 days. Follow-up observers rated it ambiguous, and it is listed as an
+  eclipsing binary (two stars eclipsing each other).
+
+  Our transit-timing search found the eclipses arriving up to 5 minutes early or late in a slow pattern
+  over 2019 to 2025. Odd and even eclipses move together, which is what a third star does by carrying
+  the pair nearer and farther. Gaia also sees the star wobbling on the sky far more than a single star.
+  TESS has not yet seen a full cycle, so the third star's orbit can't be measured.
+status_line: An unconfirmed signal, not a finding. The timing drift is real; the third star's orbit is unknown.
+facts:
+  - {label: Eclipses, value: "every 1.032 days", source: ../../searches/TTS-0012/data/targets.csv}
+  - {label: Timing swing, value: "about ±5 minutes, 2019 to 2025", source: ../../searches/TTS-0012/data/scores_real.csv}
+  - {label: Signal vs noise cutoff, value: "1,992 vs 430", source: ../../searches/TTS-0012/data/scores_real.csv}
+  - {label: Gaia wobble (RUWE), value: "19.3", note: "about 1 for a single star", source: ../../searches/TTS-0012/numbers.md}
+tests:
+  - {test: null_run, outcome: pass, result: "Signal strength 1,992 against a cutoff of 430, the largest from 1,634 fake transits."}
+  - {test: noise_ceiling, outcome: pass, result: "13 times larger than any wobble fitted to this star's own fake eclipses."}
+  - {test: pri_sec, outcome: pass, result: "Odd and even eclipses shift together season by season (e.g. -5.1 and -3.1 minutes; +2.8 and +4.5), as a third star causes."}
+  - {test: wobble_recovery, outcome: fail, result: "The same wobble hidden in the star's own data came back with the right period in only 1 of 4 tries, so the orbit can't be measured."}
+  - {test: faint_neighbour, outcome: pass, result: "The nearest Gaia star within 60 arcseconds is 7.7 magnitudes fainter: too faint to make these eclipses."}
+  - {test: pixels, outcome: unmeasured, result: "No pixel-level test was run."}
+  - {test: independent, outcome: pass, result: "Gaia RUWE 19.3 and a 9.4 km/s spread in radial velocity point to an extra body; Gaia gives no orbit."}
+  - {test: known, outcome: pass, result: "No timing study found (ADS full text and four TESS timing catalogues, 26 Nov 2026)."}
+caveats:
+  - "The third-star mass (at least about 0.3 solar masses) comes from one possible orbit and is not a measurement."
+  - "Not a planet: TOI-1425.01 is an eclipsing binary."
+next_steps:
+  - "Gaia DR4 (December 2026) should show the astrometric orbit if the third star is real."
+figures:
+  - {src: figures/oc_TOI1425.01.png, alt: "Eclipse times minus a constant schedule, in minutes, shifting by about 5 minutes between observing seasons, with fake eclipses below staying flat.", caption: "Top: real eclipses. Bottom: fake eclipses placed in the same light curve (noise baseline)."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search report, href: ../../searches/TTS-0012/REPORT.md}
+number: TTC-0019
+code_name: Sway
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
+follow_up:   # worth following up: the specific next step
+  - {who: data, what: "Gaia DR4 (December 2026) should show the star's own small orbit if the third star is real."}

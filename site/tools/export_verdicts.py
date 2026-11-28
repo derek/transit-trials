@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export each case star's rows from the shared verdicts table to cases/<TIC>/verdicts.json.
+"""Export each case star's rows from the shared verdicts table to cases/TTC-NNNN/verdicts.json.
 
 The verdicts table (docs/verdicts.md) lives outside the repo. This copies the
 rows for stars that have a case folder, read-only, so the website can show the
@@ -24,8 +24,10 @@ def clean(v):
 
 
 meaning = {r['name']: r['meaning'] for _, r in vd.tests().iterrows()}
-for d in sorted(glob.glob(os.path.join(ROOT, 'cases', 'TIC*'))):
-    tic = int(re.sub(r'\D', '', os.path.basename(d)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import case_ids  # noqa: E402
+for tic, folder in sorted(case_ids.cases(ROOT).items(), key=lambda kv: kv[1]):
+    d = os.path.join(ROOT, 'cases', folder)
     t = vd.lookup(tic)
     rows = [{c: clean(r.get(c)) for c in COLS} for _, r in t.iterrows()]
     for r in rows:

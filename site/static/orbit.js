@@ -1,4 +1,4 @@
-/* Orbit player for a three-star case page (cases/<TIC>/orbit-sim.json).
+/* Orbit player for a three-star case page (cases/TTC-NNNN/orbit-sim.json).
    Plain canvas, no libraries. The data file lists, every half year, the fitted
    shape and orientation of two orbits: the eclipsing pair (star 2 around star 1)
    and the outer orbit (third star around the pair's centre of mass). This script
