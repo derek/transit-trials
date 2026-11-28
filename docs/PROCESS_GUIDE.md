@@ -321,6 +321,12 @@ From the stellar re-test:
 - Our own refit (GB5, `bh_gb5.py`, 28 Nov): fit DR4's per-transit along-scan positions from a periodogram plus 20 random starting periods, never from the Gaia team's orbit; the upside-down copies shuffle the single-star residuals among transits (scan geometry kept); go-red self-test: a planted orbit must pass, its time-shuffled copy and a no-orbit star must fail.
 - The mass function is far below the partner's real mass when the visible star is Sun-like, so neutron-star partners (1.3-1.9 Suns) give mass functions of only ~0.3-0.9 Suns: don't expect them on a list cut on the mass function alone (TTS-0064).
 
+**Self-lensing flashes** (brightenings from a white dwarf lensing its partner, 28 Nov, [`searches/TTS-0067/`](../searches/TTS-0067/README.md)):
+- Sample: Gaia DR3 orbits whose wobble is too big for any partner that shines (AMRF above the one-star and close-pair limits, Shahaf et al. 2019) and whose tilt is 80-100 degrees.
+- Search the flipped light curve (2 - flux) with the toolkit's single-dip search; the upside-down run is the same search on the unflipped light curve. Flip before any processing so both runs are detrended and clipped the same way (the single-dip detrend protects dips, so searching with `sign=-1` would treat the two runs differently).
+- Apply the frozen single-dip quality gates to real, upside-down and fake events alike. Expect real eclipses in the upside-down run: on these stars they set the short-event cutoff (181 here), and they are leads in their own right (a dip of several percent means the dark partner is probably a pair of stars).
+- Predicted flashes are often longer than the search's 15-h longest box (median 13.6 h here); quote the expected number of lined-up stars next to the result.
+
 **Gaia snapshots inside a dip** (test N6 prep, 28 Nov; [docs/gaia_dr4_n6_windows](gaia_dr4_n6_windows/README.md)):
 - Gaia's look times come from ESA's forecaster GOST (one CSV upload for all stars; covers all of DR4). Checked against Gaia DR3's real snapshots: 94% of predicted looks are there and times agree to about 20 s, so expect a few predicted looks to be missing in DR4.
 - Measure every case's dip schedule the same way (per-sector dip times, straight line, errors scaled up by the scatter) and carry the catalogue's schedule back too; use the larger error plus the gap between the two.

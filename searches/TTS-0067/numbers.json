@@ -1,0 +1,124 @@
+{
+ "stars_in_sample": 205,
+ "stars_searched": 205,
+ "unmeasured": 0,
+ "cutoffs_from_null": {
+  "short_lt6h": 181.26095486724586,
+  "long_6h_plus": 11.03
+ },
+ "events_real": 309,
+ "events_null": 402,
+ "real_pass_quality_gates": 10,
+ "null_pass_quality_gates": 50,
+ "real_first_fail_counts": {
+  "C2": 214,
+  "C3": 16,
+  "C8": 14,
+  "C4": 14,
+  "C5": 13,
+  "C6": 10,
+  "C7": 9,
+  "C9": 5,
+  "C10": 4
+ },
+ "real_above_cutoff": [],
+ "predicted": {
+  "amp_pct_median": 0.31350175803610014,
+  "amp_pct_10_90": [
+   0.11329998214752478,
+   0.6935978514215825
+  ],
+  "dur_h_median": 13.604189999376844,
+  "dur_h_10_90": [
+   7.891609119371613,
+   24.714391969415587
+  ]
+ },
+ "expected_pulses_in_data_if_all_edge_on": 44.27953251922165,
+ "expected_lensing_stars_seen": 1.3245876288649427,
+ "fakes": {
+  "0.05%": {
+   "found": 0,
+   "planted": 205,
+   "wilson95": [
+    0,
+    0.018
+   ],
+   "found_any_ses5": 14,
+   "found_before_gates": 0,
+   "first_fail": {
+    "not found": 191,
+    "C2": 4,
+    "C8": 1,
+    "C3": 1,
+    "C5": 1,
+    "C9": 1
+   }
+  },
+  "0.1%": {
+   "found": 2,
+   "planted": 205,
+   "wilson95": [
+    0.003,
+    0.035
+   ],
+   "found_any_ses5": 43,
+   "found_before_gates": 4,
+   "first_fail": {
+    "not found": 162,
+    "C2": 6,
+    "C4": 4,
+    "C5": 4,
+    "C9": 3,
+    "C10": 3,
+    "C6": 2,
+    "C8": 1,
+    "C7": 1
+   }
+  },
+  "0.3%": {
+   "found": 43,
+   "planted": 205,
+   "wilson95": [
+    0.16,
+    0.271
+   ],
+   "found_any_ses5": 152,
+   "found_before_gates": 71,
+   "first_fail": {
+    "not found": 53,
+    "C2": 19,
+    "C5": 12,
+    "C4": 10,
+    "C10": 10,
+    "C9": 4,
+    "C8": 3,
+    "C6": 3,
+    "C3": 2,
+    "C7": 1
+   }
+  },
+  "1%": {
+   "found": 88,
+   "planted": 205,
+   "wilson95": [
+    0.363,
+    0.498
+   ],
+   "found_any_ses5": 189,
+   "found_before_gates": 162,
+   "first_fail": {
+    "C4": 22,
+    "C2": 18,
+    "C10": 17,
+    "C8": 17,
+    "not found": 16,
+    "C5": 14,
+    "C3": 4,
+    "C6": 2,
+    "C9": 1,
+    "C7": 1
+   }
+  }
+ }
+}
