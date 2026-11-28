@@ -575,13 +575,13 @@ def test_broken_orbit_data_is_rejected(breaker, why):
         site_build.check_orbit_sim(bad, 'TICx')
 
 
-def test_cases_page_starts_on_our_own_surviving_finds(built):
-    # Derek, 2026-11-27: the Cases page opens on Origin "Found here" and Status "Survives"; visitors can change both.
+def test_full_case_list_starts_on_every_case(built):
+    # Derek, 2026-11-28: with the highlights above it, the full list opens on all cases (it opened on our own
+    # surviving finds from 2026-11-27, which repeated the highlights). Visitors can still filter.
     page = read('cases', 'index.html')
-    assert 'data-filter="verdict" data-default="survives"' in page
-    assert 'data-filter="origin" data-default="own"' in page
-    for value in ('survives', 'own'):           # the default must be a chip that exists, or the script ignores it
-        assert f'data-value="{value}"' in page
+    allcases = page[page.index('id="all"'):]
+    assert 'data-default=' not in allcases
+    assert 'data-filter="verdict"' in allcases and 'data-filter="origin"' in allcases
 
 
 # ---- artist's impressions (site/art.py) ----
