@@ -6,6 +6,21 @@
 (function () {
   'use strict';
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Run tick(ms since last frame) on every frame, but only while el is on screen: an animation
+  // scrolled out of view stops asking for frames, so it costs no CPU or battery, and picks up
+  // where it left off when it scrolls back. Browsers without IntersectionObserver just keep running.
+  function animate(el, tick) {
+    var on = !('IntersectionObserver' in window), id = 0, last = 0;
+    function frame(ts) { var dt = last ? Math.min(ts - last, 100) : 0; last = ts; tick(dt); id = requestAnimationFrame(frame); }
+    function run(v) {
+      if (v === on && (id || !v)) return;
+      on = v;
+      if (v) { last = 0; id = requestAnimationFrame(frame); } else { cancelAnimationFrame(id); id = 0; }
+    }
+    if (on) run(true);
+    else new IntersectionObserver(function (en) { run(en[en.length - 1].isIntersecting); }).observe(el);
+  }
   var EARTH = 0.009168;           // Earth radius in solar radii
   var C = {};
 
@@ -183,15 +198,12 @@
       el.textContent = txt;
     }
     function sync() { recompute(); readout(); draw(); }
-    function frame(ts) {
-      if (st.playing) {
-        if (st.last) st.t = (st.t + (ts - st.last) / (opts.hero ? 9000 : 7000)) % 1;
-        st.last = ts; draw();
-      } else st.last = 0;
-      requestAnimationFrame(frame);
+    function tick(dt) {
+      if (!st.playing) return;
+      st.t = (st.t + dt / (opts.hero ? 9000 : 7000)) % 1; draw();
     }
     recompute();
-    return { st: st, sync: sync, draw: draw, start: function () { sync(); requestAnimationFrame(frame); } };
+    return { st: st, sync: sync, draw: draw, start: function () { sync(); animate(scene, tick); } };
   }
 
   function bind(id, out, fn, label) {
@@ -348,8 +360,7 @@
     a1.go(); a2.go(); a3.go();
     document.querySelectorAll('input[name="b-view"]').forEach(function (r) { r.addEventListener('change', function () { st.view = r.value; sync(); }); });
     document.querySelector('[data-blend="case2"]').addEventListener('click', function () { a1.set(5.5); a2.set(20); a3.set(23); });
-    function frame(ts) { if (st.last) st.t = (st.t + (ts - st.last) / 9000) % 1; st.last = ts; draw(); requestAnimationFrame(frame); }
-    if (REDUCED) { st.t = 0.25; draw(); } else requestAnimationFrame(frame);
+    if (REDUCED) { st.t = 0.25; draw(); } else animate(scene, function (dt) { st.t = (st.t + dt / 9000) % 1; draw(); });
     redraws.push(draw);
   }
 
@@ -374,7 +385,6 @@
     return -depth * (half - a) / ing;
   }
   function num(v, d) { return v.toFixed(d).replace('-', '−'); }
-  function onScreen(cv) { var r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
 
   // ---- lab: the upside-down null run ----
   function initNull() {
@@ -734,14 +744,10 @@
     function setPlay(p) { st.playing = p; play.textContent = p ? 'Pause' : 'Play'; play.setAttribute('aria-pressed', p ? 'true' : 'false'); }
     play.addEventListener('click', function () { if (!st.playing && st.t >= 1) st.t = 0; setPlay(!st.playing); });
     setPlay(st.playing);
-    function frame(ts) {
-      if (st.playing && onScreen(scene)) {
-        if (st.last) st.t = (st.t + (ts - st.last) / 16000) % 1;
-        st.last = ts; draw();
-      } else st.last = 0;
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
+    animate(scene, function (dt) {
+      if (!st.playing) return;
+      st.t = (st.t + dt / 16000) % 1; draw();
+    });
     redraws.push(draw);
   }
 

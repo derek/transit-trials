@@ -1,7 +1,7 @@
-{% extends "base.html" %}
+{% extends "learn_base.html" %}
 {% block title %}How transits work · Transit Trials{% endblock %}
 {% block desc %}An interactive explanation of how a planet crossing its star makes a dip in brightness, and how other things fake it.{% endblock %}
-{% block main %}
+{% block learn %}
 <section class="wrap pagehead">
   <h1>How transits work</h1>
   <p class="lede">A planet is far too faint to see next to its star. But if its orbit is lined up just right, it crosses the star's face once per orbit and blocks a little light. That small, regular dip is a <strong>transit</strong>, and it is how most known planets were found.</p>
@@ -77,7 +77,7 @@
       <div class="labbtns"><button type="button" class="btn" id="f-reseed">New noise</button></div>
     </form>
   </div>
-  <p>Slide the trial period away from 1.000 and the dip smears out and vanishes. A search does exactly this, about 100,000 times per star, keeping the periods where a dip appears. The catch: with enough tries, noise alone sometimes lines up. That is why every detection threshold on this site is set from a <a href="{{ root }}falsification/#null">null run</a>.</p>
+  <p>Slide the trial period away from 1.000 and the dip smears out and vanishes. A search does exactly this, about 100,000 times per star, keeping the periods where a dip appears. The catch: with enough tries, noise alone sometimes lines up. That is why every detection threshold on this site is set from a <a href="{{ root }}learn/false-positives/#null">null run</a>.</p>
 </section>
 
 <section class="wrap section" id="nullrun">
@@ -104,7 +104,7 @@
       <div class="labbtns"><button type="button" class="btn" id="n-reseed">New noise</button></div>
     </form>
   </div>
-  <p>Set the real dip to "none" and press "New noise" a few times: the two scores stay about level. Now raise the depth slowly and watch the blue peak climb past the dashed line. In the real searches the null run is done across the whole sample of stars, and the cutoff is set from it before any candidate is looked at. The details are on the <a href="{{ root }}falsification/#null">falsification page</a>.</p>
+  <p>Set the real dip to "none" and press "New noise" a few times: the two scores stay about level. Now raise the depth slowly and watch the blue peak climb past the dashed line. In the real searches the null run is done across the whole sample of stars, and the cutoff is set from it before any candidate is looked at. The details are on the <a href="{{ root }}learn/false-positives/#null">falsification page</a>.</p>
 </section>
 
 <section class="wrap section" id="blend">
@@ -244,7 +244,7 @@
 
 <section class="wrap section">
   <h2>From dip to candidate</h2>
-  <p>A dip that survives the searches and screens still has to pass <a href="{{ root }}falsification/">the falsification tests</a>. The full list of steps, with every cutoff, is in <a href="{{ root }}process/">the process</a>. Unfamiliar words are in the <a href="{{ root }}glossary/">glossary</a>.</p>
+  <p>A dip that survives the searches and screens still has to pass <a href="{{ root }}learn/vetting-tests/">the vetting tests</a>. Every step a search takes is in <a href="{{ root }}learn/pipeline/">the search pipeline</a>. Unfamiliar words are in the <a href="{{ root }}learn/glossary/">glossary</a>.</p>
 </section>
 {% endblock %}
 {% block scripts %}<script src="{{ root }}{{ asset('demo.js') }}" defer></script>{% endblock %}

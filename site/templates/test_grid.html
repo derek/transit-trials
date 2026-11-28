@@ -1,0 +1,30 @@
+{% extends "learn_base.html" %}
+{% from "macros.html" import verdict_badge %}
+{% block title %}Every case against every test · Transit Trials{% endblock %}
+{% block desc %}The full grid of vetting-test results, case by case.{% endblock %}
+{% block learn %}
+<section class="wrap pagehead">
+  <h1>Every case against every test</h1>
+  <p class="lede">One row per <a href="{{ root }}learn/vetting-tests/">vetting test</a>, one column per case. Scroll sideways to see every case.</p>
+</section>
+<section class="wrap section" id="matrix">
+    <p>"n/a" means the test does not apply to that kind of case (for example, star-pair tests on a planet candidate). A dash means the case was already ruled out by another test, so this one was not needed. An empty cell means the test applies but has not been run yet. Where a case has more than one result for a test, the least favourable is shown.</p>
+  <div class="tablewrap">
+  <table class="data matrix">
+    <thead><tr><th>Test</th>{% for c in cases %}<th><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a></th>{% endfor %}</tr></thead>
+    <tbody>
+    <tr class="verdictrow"><th scope="row">Status</th>{% for c in cases %}<td>{{ verdict_badge(c) }}</td>{% endfor %}</tr>
+    {% for row in matrix %}
+    <tr><th scope="row"><a href="{{ root }}learn/vetting-tests/#{{ row.test.key }}">{{ row.test.name }}</a></th>
+      {% for o in row.cells %}<td>{% if o == 'na' %}<span class="cell na" title="Does not apply to this kind of case">n/a</span>{% elif o == 'not_needed' %}<span class="cell na" title="Not needed: already ruled out by another test">–<span class="visually-hidden">Not needed: already ruled out</span></span>{% elif o == 'not_run' %}<span class="cell" title="Applies, not run yet"><span class="visually-hidden">Not run yet</span></span>{% else %}<span class="cell o-{{ o }}" title="{{ outcomes[o].label }}">{{ icon(outcomes[o].icon) }}<span class="visually-hidden">{{ outcomes[o].label }}</span></span>{% endif %}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <ul class="legend">
+    {% for key, o in outcomes.items() %}<li><span class="cell o-{{ key }}">{{ icon(o.icon) }}</span>{{ o.label }}</li>{% endfor %}
+  </ul>
+</section>
+
+{% endblock %}

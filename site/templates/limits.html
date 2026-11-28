@@ -1,7 +1,7 @@
-{% extends "base.html" %}
+{% extends "learn_base.html" %}
 {% block title %}Limits and known issues · Transit Trials{% endblock %}
 {% block desc %}What this project does not claim, what its searches miss, and the known problems still to fix.{% endblock %}
-{% block main %}
+{% block learn %}
 <section class="wrap pagehead">
   <h1>Limits and known issues</h1>
   <p class="lede">What this project does not claim, what its searches miss, and what is known to be wrong or unfinished.</p>
@@ -29,22 +29,27 @@
     {% for o in tk.open %}<div><dt>{{ o.title }}</dt><dd>{{ o.text }}</dd></div>{% endfor %}
   </dl>
 </section>
-<section class="wrap section">
+<section class="wrap section" id="completeness">
   <h2>How complete each search was</h2>
   <p>A "nothing found" only means something if the search could have found it. Each search is checked against things already known to be there.</p>
+  <details class="fold"><summary>Show the table for all {{ runs|length }} searches</summary>
   <div class="tablewrap"><table class="data">
     <thead><tr><th>Search</th><th>Stars</th><th>Result</th><th>How complete</th></tr></thead>
     <tbody>{% for r in runs %}<tr><th scope="row"><a href="{{ root }}searches/{{ r.slug }}/">{{ r.name }}</a></th><td>{{ r.funnel[0].n|thousands }}</td><td>{{ r.result }}</td><td>{{ r.completeness }}</td></tr>{% endfor %}</tbody>
   </table></div>
+  </details>
 </section>
-<section class="wrap section">
+<section class="wrap section" id="open-questions">
   <h2>Open questions on individual cases</h2>
+  <p>Each case page lists its own open questions too.</p>
+  <details class="fold"><summary>Show the open questions for {{ cases|selectattr('caveats', 'defined')|list|length }} cases</summary>
   {% for c in cases %}{% if c.caveats is defined %}
   <h3><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a></h3>
   <ul class="plain">{% for x in c.caveats %}<li>{{ x }}</li>{% endfor %}</ul>
   {% endif %}{% endfor %}
+  </details>
 </section>
 <section class="wrap section">
-  <p>The working list of fixes is kept in the <a href="{{ root }}guide/#known-issues-to-fix-in-the-shared-toolkit">process guide</a>.</p>
+  <p>The working list of fixes is kept in the <a href="{{ site.repo }}/blob/main/docs/PROCESS_GUIDE.md#known-issues-to-fix-in-the-shared-toolkit">process guide</a> on GitHub.</p>
 </section>
 {% endblock %}

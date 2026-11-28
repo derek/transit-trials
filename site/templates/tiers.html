@@ -1,8 +1,8 @@
-{% extends "base.html" %}
+{% extends "learn_base.html" %}
 {% from "macros.html" import verdict_badge %}
 {% block title %}Tiers · Transit Trials{% endblock %}
 {% block desc %}The five steps a find can sit on, from strong candidate to ruled out, and the 1.5% bar for the top one.{% endblock %}
-{% block main %}
+{% block learn %}
 <section class="wrap pagehead">
   <h1>The tier ladder</h1>
   <p class="lede">Every find sits on one of five steps, from strong candidate at the top to ruled out at the bottom. None of them means "confirmed planet": that takes a peer-reviewed paper or a professional team, and this project has neither.</p>
@@ -35,8 +35,8 @@
   <ul>
     <li>Up: a new test is passed, or a new score clears the bar. Down: a test fails. Every move is recorded, and old results are kept, not edited.</li>
     <li><strong>Vetted</strong> means it passed every vetting test we can run on public data. <strong>Weak candidate</strong> means a planet is still the favoured explanation, but at least one test fails or raises doubts. <strong>Unconfirmed signal</strong> means something is there, but we cannot yet say what.</li>
-    <li>Strong candidates are the ones we offer to the follow-up community, and only with Derek's go-ahead (docs/SHARING.md).</li>
-    <li>The full rules are in the <a href="{{ root }}guide/">process guide</a>, under "Tier ladder".</li>
+    <li>Strong candidates are the ones we offer to the follow-up community, and only with Derek's go-ahead (<a href="{{ root }}learn/sharing/">how sharing works</a>).</li>
+    <li>The full rules are in the <a href="{{ site.repo }}/blob/main/docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026">process guide</a>, under "Tier ladder".</li>
   </ul>
 </section>
 {% endblock %}

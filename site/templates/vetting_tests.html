@@ -1,0 +1,44 @@
+{% extends "learn_base.html" %}
+{% block title %}Vetting tests · Transit Trials{% endblock %}
+{% block desc %}Each vetting test, the question it asks, the false positive it guards against, and what a failure looks like.{% endblock %}
+{% block learn %}
+<section class="wrap pagehead">
+  <h1>Vetting tests</h1>
+  <p class="lede">Finding a dip is the easy part. Tens of thousands of light curves will always contain something that looks like a planet. The work is in what happens next: a deliberate attempt to show that the find is something else.</p>
+</section>
+
+<section class="wrap section two">
+  <div class="prose">
+    <h2>Why trying to disprove a find comes first</h2>
+    <p>Evidence that agrees with an idea is cheap. A dip that repeats on schedule agrees with "planet", but it agrees just as well with a pair of stars in the background, and that is far more common. Piling up agreeable evidence does not tell the two apart.</p>
+    <p>A good test is one the find <em>could fail</em>. Each explanation other than a planet predicts something specific: the missing light should sit on a different star, alternate dips should differ, the shape should imply the wrong star. Every test below is aimed at one such prediction. A find is called a candidate only if it passes all of them, and it stops being one when a test fails.</p>
+    <p>So far these tests have ruled out {{ stats.convicted + stats.side_convicted }} promising signals and cut one claim back to an unconfirmed signal.</p>
+  </div>
+  <div class="callout">
+    <h3>Three rules for the tests</h3>
+    <ul class="plain">
+      <li><strong>A test that has never failed may be unable to.</strong> Every test is fed a fake built to fail it before its "pass" is believed.</li>
+      <li><strong>No answer is not a yes.</strong> An outage, a timeout or missing data is recorded as unmeasured and blocks the candidate.</li>
+      <li><strong>The bar is set before looking.</strong> Cutoffs are frozen in versioned files. Nobody loosens one to save a favourite.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section" id="tests">
+  <h2>The tests</h2>
+  <p>{{ tests|length }} tests. Each card gives the question it asks and what a failure looks like; open "How it works" for the method and the data it uses (described on the <a href="{{ root }}learn/data/">data page</a>). How every case did on every test is in <a href="{{ root }}learn/test-grid/">the test grid</a>.</p>
+  <ul class="testcards">
+    {% for t in tests.values() %}
+    <li class="card" id="{{ t.key }}">
+      <h3>{{ t.name }}{% if t.key not in used_tests %} <span class="note">New: not yet applied to a case here</span>{% endif %}</h3>
+      <p class="tq">{{ t.question }}</p>
+      <dl class="tc-dl">
+        <div><dt>Guards against</dt><dd>{{ t.impostor }}</dd></div>
+        <div><dt>Failure looks like</dt><dd>{{ t.fail_looks_like }}</dd></div>
+      </dl>
+      <details><summary>How it works</summary><p>{{ t.how }}</p><p class="ds-used">Data: {% for d in t.sources %}<a href="{{ root }}learn/data/#{{ d.id }}">{{ d.name }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p></details>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

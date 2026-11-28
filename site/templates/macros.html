@@ -27,12 +27,12 @@
 {# One card for every case (Derek, 28 Nov 2026: the list cards should match the Highlights cards).
    highlight=True: the Highlights section (no status badge: being there implies Vetted; anchored by the case slug).
    Otherwise: the full list, with its status badge and the data the filters read. #}
-{% macro case_card(c, root, highlight=False) %}
+{% macro case_card(c, root, highlight=False, first=false) %}
     <li class="card hl hl2{% if not highlight %} casecard{% endif %}"{% if highlight %} id="{{ c.slug }}"{% else %} data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}"{% endif %}>
       {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
       {% if im %}<a class="hl-pics" href="{{ cu }}#see" aria-label="Real pictures of {{ c.code_name }}'s patch of sky">
-        <span class="picbox"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
-        <span class="picbox pix"><img src="{{ cu }}{{ im.tess.file }}" alt="The same patch through TESS's camera, in large square pixels" loading="lazy"><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
+        <span class="picbox"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
+        <span class="picbox pix"><img src="{{ cu }}{{ im.tess.file }}" alt="The same patch through TESS's camera, in large square pixels"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
         <span class="hl-piccap"><span>↑ Sky photo</span><span>← TESS view</span></span>
       </a>{% endif %}
       <div class="hl-main">
