@@ -58,8 +58,15 @@ CATALOGUES = [
 ]
 
 
+ADS_TOO_BROAD = 100   # a star's name in more papers than this is matching other text ('SAO 249206' -> 14,662 papers)
+
+
 class Unavailable(RuntimeError):
     """A source did not answer (outage, timeout, error page, missing key): the look-up is unmeasured there."""
+
+
+class TooBroad(Unavailable):
+    """A name that matches far too many papers (it is read as ordinary words): its hits are not counted."""
 
 
 def _now():
@@ -118,9 +125,12 @@ def ads_search(term, token=None):
     r = _request('GET', ADS_URL, headers={'Authorization': 'Bearer ' + token},
                  params=dict(q='full:"%s"' % term, fl='bibcode,title,year,author,pub,doctype', rows=ADS_ROWS))
     try:
-        docs = r.json()['response']['docs']
+        resp = r.json()['response']
+        docs, n = resp['docs'], int(resp.get('numFound', len(resp['docs'])))
     except Exception:
         raise Unavailable('ADS: unreadable answer')
+    if n > ADS_TOO_BROAD:
+        raise TooBroad(f'ADS: {n} papers match full:"{term}"; the name is too common a phrase to mean this star')
     return [dict(bibcode=d['bibcode'], title=(d.get('title') or [''])[0], year=d.get('year'),
                  first_author=(d.get('author') or [''])[0], pub=d.get('pub', ''), doctype=d.get('doctype', ''))
             for d in docs]
@@ -317,7 +327,8 @@ def lookup(tic, extra_names=(), catalogues=CATALOGUES, all_catalogue_cone=True, 
                 add(d['bibcode'], 'ADS full:"%s"' % term, title=d.get('title'), year=d.get('year'),
                     first_author=d.get('first_author'), pub=d.get('pub'))
         except Unavailable as e:
-            note('ADS full text', 'full:"%s"' % term, False, error=str(e))
+            # a too-common name is a gap in the search, but not an outage of ADS itself
+            note('ADS full text', 'full:"%s"' % term, False, error=str(e), core=not isinstance(e, TooBroad))
 
     try:
         ra, dec = S['star_position'](tic)
