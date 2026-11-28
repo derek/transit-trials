@@ -19,7 +19,7 @@ with the same frozen cutoffs (docs/TOOLKIT.md, docs/STANDALONE.md):
 5. report    the automatic tier, the signal, every test, plots, results.json, case.yaml, provenance.json.
 
 The automatic tier (rule proposed in the DIPLO plan, 28 Nov 2026), strictest first:
-- Ruled out: a quick test or a deep test that can rule a signal out fails.
+- Ruled out: a quick test (other than the search strength) or a deep test that can rule a signal out fails.
 - Strong candidate: every such test passes and the TRICERATOPS mean FPP over 5 or more runs is under the
   frozen line (validate_below, 1.5%).
 - Vetted: every such test passes; the FPP is not under the line (or was not run).
@@ -34,6 +34,7 @@ import numpy as np
 
 from . import __version__
 from .outcome import Check, PASS, FAIL, UNMEASURED, INFO, jsonable
+from .report import PLAIN
 from .paths import CAL_DIR, cal_path
 
 TIERS = {  # tier -> (words shown, case.yaml key)
@@ -67,14 +68,26 @@ def _cheap_checks(row):
     return out
 
 
+def plain(test):
+    """The plain-language name of a test id (the id itself if it has none)."""
+    return PLAIN.get(test, (test,))[0]
+
+
+def plain_list(tests):
+    n = [plain(t) for t in tests]
+    return n[0] if len(n) == 1 else (', '.join(n[:-1]) + ' and ' + n[-1] if n else '')
+
+
 def tier(cheap, deep, above_cut, deep_cal):
     """(tier key, one-line reason) from the quick and deep Checks. See the module docstring for the rule."""
     from .pipeline import overall
-    fails = [c for c in cheap if c.outcome == FAIL]
+    fails = [c for c in cheap if c.outcome == FAIL and c.test != 'search.sde']
     if fails:
-        return 'ruled_out', 'failed the quick test ' + ', '.join(c.test for c in fails)
+        return 'ruled_out', 'it failed ' + plain_list([c.test for c in fails])
+    if any(c.outcome == FAIL for c in cheap):       # only the search strength: too weak to tell, not ruled out
+        return 'unconfirmed', "the dip is not stronger than what this star's upside-down light curve produces by chance"
     if any(c.outcome == UNMEASURED for c in cheap):
-        return 'unconfirmed', 'quick tests not all measured: ' + ', '.join(c.test for c in cheap if c.outcome == UNMEASURED)
+        return 'unconfirmed', 'some quick tests could not be measured: ' + plain_list([c.test for c in cheap if c.outcome == UNMEASURED])
     if not above_cut:
         return 'unconfirmed', "passes the quick tests, but is not stronger than what this star's upside-down light curve produces"
     if deep is None:
@@ -87,8 +100,8 @@ def tier(cheap, deep, above_cut, deep_cal):
     unm = [c for c in k if c.outcome == UNMEASURED]
     if unm:
         if len(unm) * 2 > len(k):
-            return 'unconfirmed', 'most deep tests could not run: ' + ', '.join(c.test for c in unm)
-        return 'weak', 'nothing failed, but not measured: ' + ', '.join(c.test for c in unm)
+            return 'unconfirmed', 'most deep tests could not be measured: ' + plain_list([c.test for c in unm])
+        return 'weak', 'nothing failed, but these could not be measured: ' + plain_list([c.test for c in unm])
     tri = next((c for c in deep if c.test == 'fpp.triceratops'), None)
     line = deep_cal['triceratops']['validate_below']
     if tri is None or tri.outcome == UNMEASURED or tri.value is None:
@@ -173,7 +186,8 @@ def _fmt_row(c):
     o = {PASS: 'pass', FAIL: 'fail', UNMEASURED: 'not measured', INFO: 'info'}.get(c.outcome, c.outcome)
     v = '' if c.value is None else (f'{c.value:.4g}' if isinstance(c.value, (int, float)) else str(c.value))
     reason = (c.reason or '').replace('|', '/').replace('\n', ' ')
-    return f'| {c.test} | {o} | {v} | {str(c.cut).replace("|", "/")} | {reason} |'
+    what = PLAIN.get(c.test, (c.test, ''))
+    return f'| {what[0]} | {what[1]} | {o} | {v} | {str(c.cut).replace("|", "/")} | {reason} | `{c.test}` |'
 
 
 def _report(folder, tic, sig, others, notes):
@@ -184,12 +198,12 @@ def _report(folder, tic, sig, others, notes):
     else:
         words = TIERS[sig['tier']][0]
         L += [f"# TIC {tic}: {words} (automatic tier)", '',
-              f"**{words}:** {sig['why']}. This is the automatic tier from DIPLO's vetting tests only; it is a candidate's "
-              'standing on these tests, not a planet and not "validated". A person still needs to check the points under '
-              '"What a person should still check".', '']
+              f"**{words}:** {sig['why']}. This tier comes from DIPLO's automatic vetting tests only. Even the best tier means "
+              'a candidate, never a confirmed planet, and nothing here is "validated". A person still needs to check the points '
+              'under "What a person should still check".', '']
         V = sig['vet']
         L += ['## The signal', '', '| Number | Value |', '| --- | --- |',
-              f"| Period | {V['P']:.5f} days |", f"| Dip depth | {V.get('depth_ppm', float('nan')):.0f} ppm ({100 * V.get('depth', 0):.3g}%) |",
+              f"| Period | {V['P']:.5f} days |", f"| Dip depth | {1e6 * V.get('depth', float('nan')):.0f} ppm ({100 * V.get('depth', float('nan')):.3g}%) |",
               f"| Dip length | {V['dur_h']:.2f} hours |", f"| Dips seen | {V.get('ntr', '?')} |",
               f"| Search score (SDE) | {V.get('sde') or float('nan'):.1f} ({V.get('search_mode')}); this star's cutoff {sig['cut']:.1f} |"]
         if sig.get('size_earth'):
@@ -200,13 +214,13 @@ def _report(folder, tic, sig, others, notes):
         L += [''] + [f'![{p}]({p})' for p in sig.get('plots', [])] + ['']
         L += ['## Every test', '', 'Cheapest first. "Not measured" means the data or an archive was missing; it never counts as a pass. '
               '"Info" lines are recorded but cannot change the tier.', '',
-              '| Test | Outcome | Value | Cutoff | Reason |', '| --- | --- | --- | --- | --- |']
+              '| Test | What it checks | Outcome | Value | Cutoff | Note | Id |', '| --- | --- | --- | --- | --- | --- | --- |']
         L += [_fmt_row(c) for c in sig['checks']] + ['']
         L += ['## What a person should still check', '',
               '- Whether anyone has already written about this star (NASA Exoplanet Archive, ADS, ExoFOP).',
               '- Each dip by eye, and whether the dips line up in time with gaps or jumps in the data.',
               '- A sharper image of the star: TESS pixels are 21 arcseconds wide, so a faint neighbour can hide inside one.',
-              '- The false-positive score again over more runs if it sits near the 1.5% line.', '']
+              ] + (['- The false-positive score again over more runs if it sits near the 1.5% line.'] if sig.get('triceratops') else []) + ['']
     if others:
         L += ['## Other signals the search found', '', '| Period (days) | Score (SDE) | Outcome |', '| --- | --- | --- |']
         L += [f"| {o['P']:.4f} | {o['sde']:.1f} | {o['why']} |" for o in others] + ['']
@@ -228,7 +242,7 @@ def _case_yaml(folder, tic, sig, today):
     if sig is None:
         return
     V = sig['vet']
-    nums = [('Period', f"{V['P']:.5f} days", 'results.json'), ('Dip depth', f"{V.get('depth_ppm', 0):.0f} ppm", 'results.json'),
+    nums = [('Period', f"{V['P']:.5f} days", 'results.json'), ('Dip depth', f"{1e6 * V.get('depth', float('nan')):.0f} ppm", 'results.json'),
             ('Dip length', f"{V['dur_h']:.2f} hours", 'results.json')]
     if sig.get('size_earth'):
         nums.append(('Size', f"{sig['size_earth']:.1f} Earth radii", 'results.json'))

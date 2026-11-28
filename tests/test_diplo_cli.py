@@ -56,3 +56,11 @@ def test_command_line_takes_tic_in_either_form(monkeypatch):
     assert seen['tic'] == 402710280 and seen['period'] is None
     with pytest.raises(SystemExit):
         cli.main(['TIC', 'abc'])
+
+
+def test_too_weak_is_unconfirmed_not_ruled_out():
+    """Failing only the search strength means too weak to tell; a real test failure still rules it out."""
+    weak = OK + [Check('search.sde', FAIL, 11.9, '>14.86', '')]
+    assert cli.tier(weak, None, False, DCAL)[0] == 'unconfirmed'
+    assert cli.tier(weak + [Check('vet.odd_even', FAIL, 9.9, '<3', '')], None, False, DCAL)[0] == 'ruled_out'
+    assert 'Odd' in cli.tier(weak + [Check('vet.odd_even', FAIL, 9.9, '<3', '')], None, False, DCAL)[1]
