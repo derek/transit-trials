@@ -27,6 +27,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Gaia DR4 black hole companions (pre-registered 28 Nov) | DR3 rehearsal: 1,902 heavy-wobble orbits, 7 known answers | [`docs/gaia_dr4_black_holes/README.md`](gaia_dr4_black_holes/README.md) |
 | Heartbeat stars | 210 hot stars near the south ecliptic pole | [`searches/TTS-0046/README.md`](../searches/TTS-0046/README.md) |
 | Settle leads | TIC 167304040 (third star), TOI-7900, 7879, 7737, 7673, 7930.02 | [`searches/TTS-0029/PROCESS_NOTES.md`](../searches/TTS-0029/PROCESS_NOTES.md) |
+| Hidden third stars, round 2 | 363 detached TESS eclipsing pairs (north ecliptic pole + southern band) | [`searches/TTS-0060/PROCESS_NOTES.md`](../searches/TTS-0060/PROCESS_NOTES.md) |
 
 The detailed notes stay where they are. This page is the version to follow.
 
@@ -219,6 +220,15 @@ From the stellar re-test:
 - Two-sphere eclipse fit plus Gaia/2MASS star parameters: the predicted brightness must match Gaia's.
 - Clip gross outliers first, and check χ²r before using any fit (one fit failed silently at χ²r ~ 10¹⁰).
 - **Before calling a planet-gate reject a "binary"** (close-binary check, 2026-11-26): a smooth wave at half the search period folds into a "dip" plus an equally deep "secondary eclipse", which is also what spotted, fast-spinning stars do. First fit a sine wave at half the period: if it explains the fold and the two low points are equal, there is no eclipse. Then fit its size and timing in every sector (`stellar.phase_coherence`, info only): eclipses and egg-shaped binaries stay locked, spots drift or change size. Check VSX and Gaia DR3 variability tables before calling any variable new. Three red dwarfs flagged as likely pairs in the QLP run turned out to be spotted stars this way.
+
+**Timing a whole sample** (hidden third stars round 2, 28 Nov; [notes](../searches/TTS-0060/PROCESS_NOTES.md)):
+- Check every pair's period before timing (`searches/TTS-0060/scripts/etv2.py` `period_check`). Odd and even main eclipses that differ by more than 5σ and 10% mean the period is twice the catalogue's. An eclipse at half phase as deep as the main one means twins or half the period: halve only if a separate dip shows up at the half period. On Carousel this halved 20.589 d to 10.294 d without being told; in the 363-pair sample it halved 20 periods and doubled 4.
+- Per-sector averages must accept a single eclipse per sector (with its own error); needing two kept only 8 of Carousel's 42 sectors.
+- Before the 12-fake ceiling, run a sample-wide null: one fake per star, the star's own eclipse copied to a quiet phase (at least 3 eclipse half-widths from both real eclipses) at a constant period, timed and scored like the real eclipses. Send only stars above the fakes' 95th percentile to the 12-fake ceiling; the 5x rule there decides. Stars with no quiet room are *unmeasured*.
+- Fit a third-star orbit to every eclipse time, not to sector averages (a 400-day orbit changes by minutes within a sector), with a separate zero point for the shallower eclipses and errors scaled to χ²r = 1.
+- When Gaia DR3 has an orbit, fix its period, eccentricity and periastron time (days from 2016.0 = BTJD 389.0) and fit only size and orientation; report how much of the timing change it explains.
+- Pixel test for a timing case: stack each eclipse at its own measured time, take the target as the nearest Gaia star after proper motion (not a fixed 1″ match: HD 160861 sits 1.3″ from its catalogue position), and quote the mean offset with an error from the sector-to-sector scatter (`searches/TTS-0060/scripts/pixel3.py`).
+- Novelty: match Czavalinga et al. 2023 (J/A+A/670/A75) by Gaia DR3 id, not TIC. The 2024 and 2026 north-pole timing papers (arXiv 2402.01486, 2604.04004) are not on VizieR; take their TIC lists from the arXiv source.
 
 **Slow third stars and heavy companions** (settle-leads run, 27 Nov; TIC 167304040's third star now has a measured 16-year orbit, [notes](../searches/TTS-0029/PROCESS_NOTES.md)):
 - When a timing drift is too slow for TESS alone, add older ground-based eclipse times. ASAS-3 (2000-2009, V < 13, Dec < +28°) needs no login. Build an eclipse template from TESS, fit one time shift per ASAS season (depth and zero point free, bootstrap errors), use grades A and B, and add 64-65 s to ASAS times (HJD, UTC) to compare with TESS (BJD, TDB).

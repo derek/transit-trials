@@ -1,0 +1,74 @@
+schema: 1
+id: TIC 233193944
+name: HD 160861
+aka: HIP 86187
+kind: triple-star
+verdict: survives
+found: {date: 2026-11-28, run: etv-search-2}
+headline: A bright, nearby star pair whose eclipses drift 5 minutes early and late over years, pointing to a third star on a roughly 6-to-8-year orbit.
+summary: |
+  HD 160861 is a bright star (visible in binoculars) about 340 light-years away. Astronomers
+  have known since 1976 that it has an unseen partner that circles it every 2.5 days. TESS shows
+  the partner also eclipses it.
+
+  From 2019 to 2024 those eclipses drift smoothly from about 5 minutes late to 5 minutes early and
+  back, with both kinds of eclipse moving together. That is the mark of a third star swinging the
+  pair nearer and farther. TESS has not yet watched a full cycle, so the orbit is rough: about 6
+  to 8 years. Gaia also sees the star's path across the sky curving strongly. The 1976 study
+  already noticed old velocity measurements that did not quite fit, which a third star could
+  explain.
+status_line: Vetted. A clean, large timing change from a probable third star, with the eclipses on this star in the pixels; its full orbit is longer than the data so far.
+facts:
+  - {label: Eclipses, value: "every 2.5055 days", source: ../../searches/TTS-0060/data/etv_summary.csv}
+  - {label: Timing swing, value: "about ±5 minutes, 2019 to 2024", source: ../../searches/TTS-0060/data/ceiling_result.csv}
+  - {label: Third star's orbit, value: "roughly 6 to 8 years (fit 3,089 ± 141 days, longer than the 1,897-day data span)", source: ../../searches/TTS-0060/data/fits/233193944.json}
+  - {label: Third star's minimum mass, value: "about 0.4 to 0.5 Suns", note: "for a pair of 2.1 to 2.8 Suns; rough, because the orbit is not complete", source: ../../searches/TTS-0060/README.md}
+  - {label: Distance, value: "about 340 light-years (Gaia parallax 9.61 mas)", source: ../../searches/TTS-0060/data/gaia_shortlist.csv}
+tests:
+  - {test: null_run, outcome: pass, result: "Timing score 304,619 against a sample cutoff of 3,098, the 95th percentile of fake eclipses copied into 270 stars' own data."}
+  - {test: noise_ceiling, outcome: pass, result: "The wobble is 9.5 minutes peak to peak; the largest of 12 fakes in the star's own data reached 0.14. 68 times larger (rule: 5 times)."}
+  - {test: wobble_recovery, outcome: pass, result: "A single wave of the same size (2,265-day period) planted in the star's own data came back at full, half and quarter size: 9 of 9 tries. The full orbit fit prefers a longer period that the data do not cover yet."}
+  - {test: pri_sec, outcome: pass, result: "Deeper and shallower eclipses move together (average swing 4.95 minutes, half-difference 0.12 minutes), as a third star causes."}
+  - {test: faint_neighbour, outcome: pass, result: "Every other Gaia star within 60 arcseconds is at least 7.4 magnitudes fainter: far too faint to make these eclipses."}
+  - {test: pixels, outcome: pass, result: "On target in all 28 sectors of TESS images: the lost light sits 0.6 ± 0.2 arcseconds from the star. The nearest other Gaia star, 7 arcseconds away and 7.4 magnitudes fainter, fits far worse and is too faint to make these eclipses."}
+  - {test: independent, outcome: pass, result: "Gaia DR3 fits a strongly curving path (Acceleration9 solution, RUWE 5.9): a separate sign of a companion with a period of years."}
+  - {test: physics, outcome: pass, result: "A third star of about 0.4 to 0.5 Suns would add about 1% of the light of this bright pair: consistent with nobody having seen it."}
+  - {test: known, outcome: pass, result: "The 2.5-day partner is known (spectroscopic orbit, 1976). A 0.3-arcsecond companion was reported twice (1984, 1993), but at this distance that is about 30 AU, a century-long orbit, too slow for this wobble. No timing study or measured third star found (ADS, SIMBAD, VizieR, 28 Nov 2026)."}
+caveats:
+  - "TESS has seen less than one full cycle, so the period and mass are rough."
+  - "The 1984 and 1993 close companion (CHR 62) may or may not be real; it is not this third star."
+next_steps:
+  - "Gaia DR4 (December 2026) should measure the orbit on the sky, and further TESS sectors should close the cycle."
+  - "Old velocity measurements of this star (1919-1976) could be re-checked for the third star's pull."
+figures:
+  - {src: figures/oc_233193944.png, alt: "Eclipse times minus a constant schedule, in minutes, falling from plus 5 to minus 5 minutes between 2019 and 2022 and rising again by 2024, blue and orange points together.", caption: "Eclipse timing. Top: how early or late each eclipse came (blue deeper, orange shallower; large dots are sector averages). Bottom: eclipse depth."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search report, href: ../../searches/TTS-0060/README.md}
+follow_up:
+  - {who: data, when: "December 2026", what: "Gaia DR4 should show the orbit in the star's position."}
+  - {who: project, what: "Add new TESS sectors to close the cycle."}
+literature:
+  checked: '2026-11-28'
+  searched: Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX), the Washington Double Star and SB9 catalogues, plus the 2024 and 2026 north-pole timing papers matched by TIC number (literature/literature_lookup.json)
+  items:
+  - label: Carquillat 1976, A&AS 23, 277
+    url: https://ui.adsabs.harvard.edu/abs/1976A%26AS...23..277C/abstract
+    id: 1976A&AS...23..277C
+    says: Measures the 2.50574-day spectroscopic orbit of HD 160861 and notes that old 1919-21 velocities lie above the computed curve, perhaps because the velocity swing changes.
+  - label: Prša et al. 2022, ApJS 258, 16 (TESS eclipsing-binary catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: Lists TIC 233193944 as an eclipsing binary with a 2.5055-day period.
+  - label: Washington Double Star Catalog (WDS 17364+6820)
+    url: https://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-source=B/wds/wds&WDS=17364%2B6820
+    id: WDS 17364+6820
+    says: Lists a 0.3-arcsecond companion (CHR 62 Aa,Ab) from two observations in 1984 and 1993, plus two wide companions at 50 and 178 arcseconds.
+number: TTC-0028
+code_name: Beacon
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-11-28, verdict: lead, why: "First result of the tests: a third star is the likely cause and its timing orbit is measured, but the pixel test has not been run."}
+  - {date: 2026-11-28, verdict: survives, why: "The pixel test puts the eclipses on this star in all 28 sectors, so every vetting test that can be run has now passed."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case."}
+  - {version: "2.0", date: 2026-11-28, verdict: survives, pipeline: v1.2, why: "Pixel test run; raised to Vetted."}
