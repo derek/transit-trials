@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure, pred_row %}
+{% from "macros.html" import verdict_badge, outcome_badge, meta_badges, figure, pred_table %}
 {% block title %}{% set c = case %}{{ c.code_name }} ({{ c.name }}), {{ c.number }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
@@ -202,10 +202,7 @@
     <div class="expect" id="predictions">
       <h3>What we expect to see</h3>
       <p class="small">Specific results these checks should give if our reading of the case is right, written down before the data exists.</p>
-      <table class="ptable">
-        <thead><tr><th scope="col">When</th><th scope="col">Expectation</th><th scope="col">How</th><th scope="col">Blind</th></tr></thead>
-        <tbody>{% for p in c.preds %}{{ pred_row(p) }}{% endfor %}</tbody>
-      </table>
+      {% for p in c.preds %}{{ pred_table(p) }}{% endfor %}
     </div>
     {% endif %}
   </div>

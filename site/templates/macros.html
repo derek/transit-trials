@@ -53,11 +53,12 @@
     </li>
 {% endmacro %}
 
-{% macro pred_row(p) -%}
-<tr id="{{ p.uid }}">
-  <td data-h="When" class="p-when">{{ p.when }}{% if p.shown != 'pending' %}<br><span class="badge ps-{{ p.shown }}">{{ p.label }}</span>{% endif %}</td>
-  <td data-h="Expectation" class="p-claim">{{ p.claim | md }}{% if p.status != 'pending' %}<span class="p-result"><b>Result ({{ p.checked }}):</b> {{ p.outcome | md }}{% if p.get('outcome_source') %} Source: {{ p.outcome_source | md }}{% endif %}</span>{% endif %}</td>
-  <td data-h="How">{{ p.how | md }} <span class="p-basis">Numbers from {{ p.basis | md }}.</span></td>
-  <td data-h="Blind">{{ 'Yes' if p.blind == 'full' else 'Partly' }}{% if p.get('blind_note') %}. {{ p.blind_note | md }}{% endif %}</td>
-</tr>
+{% macro pred_table(p) -%}
+<table class="ptable" id="{{ p.uid }}">
+  <tr><th scope="row">When</th><td class="p-when">{{ p.when }}</td></tr>
+  <tr><th scope="row">Expectation</th><td class="p-claim">{{ p.claim | md }}</td></tr>
+  <tr><th scope="row">How</th><td>{{ p.how | md }} <span class="p-basis">Numbers from {{ p.basis | md }}.</span></td></tr>
+  <tr><th scope="row">Blind</th><td>{{ 'Yes' if p.blind == 'full' else 'Partly' }}{% if p.get('blind_note') %}. {{ p.blind_note | md }}{% endif %}</td></tr>
+  <tr><th scope="row">Status</th><td><span class="badge ps-{{ p.shown }}">{{ p.label }}</span>{% if p.status != 'pending' %} {{ p.outcome | md }}{% if p.get('outcome_source') %} <span class="p-basis">Source: {{ p.outcome_source | md }} (checked {{ p.checked }}).</span>{% endif %}{% endif %}</td></tr>
+</table>
 {%- endmacro %}

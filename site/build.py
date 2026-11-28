@@ -245,7 +245,7 @@ def validate_predictions(preds, need, today=None):
                  f'prediction {pid} ({st}) needs outcome_source: the file or data the result comes from')
 
 
-PRED_LABEL = {'pending': 'Waiting for data', 'due': 'Due, not checked yet', 'confirmed': 'Came true',
+PRED_LABEL = {'pending': 'Pending', 'due': 'Pending (due, not checked yet)', 'confirmed': 'Came true',
               'missed': 'Did not come true', 'unmeasured': 'Could not be checked', 'withdrawn': 'Withdrawn'}
 
 
