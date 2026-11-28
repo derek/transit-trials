@@ -17,7 +17,7 @@ import yaml
 from .outcome import Check, PASS, FAIL, UNMEASURED
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAL_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'calibration')
+from .paths import CAL_DIR
 TEST = 'null.prereg'
 
 

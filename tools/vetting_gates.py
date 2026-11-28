@@ -21,7 +21,12 @@ import io, math, os, urllib.parse, urllib.request
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAL_DIR = os.path.join(os.path.dirname(HERE), 'calibration')
+try:                                   # repo calibration/ or the copy shipped in an installed toolkit
+    from transit.paths import CAL_DIR
+except ImportError:                    # loaded by file path without tools/ on sys.path
+    import sys
+    sys.path.insert(0, HERE)
+    from transit.paths import CAL_DIR
 TAP = 'https://gaia.ari.uni-heidelberg.de/tap/sync'
 
 

@@ -500,8 +500,8 @@ def vet(prepped, B, pk):
 
 def load_gates(version):
     import os, yaml
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                        'calibration', f'circumbinary_gates_v{version}.yaml')
+    from .paths import CAL_DIR
+    path = os.path.join(CAL_DIR, f'circumbinary_gates_v{version}.yaml')
     with open(path) as fh:
         cal = yaml.safe_load(fh)
     cal['_path'] = path

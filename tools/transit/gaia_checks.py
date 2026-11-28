@@ -25,7 +25,7 @@ from . import data as _data
 from .outcome import Check, INFO, num, ok
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAL_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'calibration')
+from .paths import CAL_DIR
 
 
 def load(version=1):

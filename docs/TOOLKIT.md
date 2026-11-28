@@ -124,6 +124,14 @@ complete worked example of all six steps.
 **Re-derive the null cutoff for every new sample** (different stars, different noise). The values in
 the calibration files are for the samples named there.
 
+## Installing it elsewhere (DIPLO)
+
+The toolkit can be installed with pip as a stand-alone package (working name DIPLO,
+[STANDALONE.md](STANDALONE.md)): `pip install "git+https://github.com/derek/transit-trials"`. An installed
+copy carries the frozen cutoff files inside it (`transit/_calibration`); every module finds them through
+`transit.paths.CAL_DIR`, which in this repository is `calibration/`. Load cutoffs through it, never through a
+path built from `__file__`. Outside the repository the version stamp is the package version, not a commit.
+
 ## Website files
 
 `report.write_case(..., site=dict(kind=..., run_id=..., date=..., overall=...))` also writes the

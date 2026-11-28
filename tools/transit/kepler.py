@@ -26,7 +26,7 @@ from .outcome import Check, INFO, ok
 from .periodic import detrend
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAL_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'calibration')
+from .paths import CAL_DIR
 TESTS = ('kepler.transit', 'kepler.secondary', 'kepler.odd_even')
 
 
