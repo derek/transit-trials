@@ -850,3 +850,16 @@
     - {label: Passed the gates, n: 0, note: "first failures: odd/even 19, wavy light between dips 14, one dip only 7, second eclipse 5, depth 1"}
   completeness: "40 fake planets of 2-8 Earth radii at 20-300 days: 26 found, 18 passed the gates. Beyond 100 days: 6 of 15 found, 2 passed, so a negative there is weak"
   source: searches/TTS-0061/data/injections.json
+- id: gaia-dr4-inject-gost
+  number: TTS-0062
+  name: Forecast Gaia look times for the Gaia DR4 fake-transit test (partial)
+  date: 2026-11-28
+  kind: planets
+  sample: "200 quiet stars from the Gaia DR3 brightness files used by the first Gaia fake-transit test (Gaia magnitude 9.5-20.8, median 19.0)"
+  result: "Preparation, not a search. ESA's forecast of when Gaia looks at a star matches the real Gaia DR3 data: 97% of real points sit on a forecast look, and 87% of forecast looks (95% range 86-88%) became data. Gaia DR4 should hold about 84 points per star for these stars, a little fewer than the 92 assumed before. The fake-transit test redone with these times did not finish in the time box and is unmeasured"
+  funnel:
+    - {label: Stars listed, n: 200, note: "fake-transit test stars; no star searched for dips"}
+    - {label: With a Gaia forecast, n: 200, note: "GOST answered for every star"}
+    - {label: Forecast looks checked against DR3, n: 10707, note: "9,321 matched a real DR3 point"}
+  completeness: "Not a search. Fake-transit trials with the forecast times unmeasured (stopped at the hourly hard stop), queued. Source: searches/TTS-0062/numbers.json"
+  source: searches/TTS-0062/README.md
