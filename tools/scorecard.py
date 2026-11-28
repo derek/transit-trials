@@ -49,6 +49,9 @@ METRICS = {
     'syn_false_alarms':     ('fast', -1, 'synthetic signals passing every gate that are not a planted planet'),
     'cbp_planets_pass':     ('fast', +1, 'synthetic circumbinary planets (dips up to a day early or late) found AND passing every gate'),
     'cbp_false_alarms':     ('fast', -1, 'synthetic eclipsing binaries: signals passing every gate that are not a planted planet'),
+    'pooled_null_false_alarms': ('fast', -1, 'upside-down signals from six searches on stars the cutoffs were NOT set on (906 stars) that pass every gate'),
+    'small_planets_kept':   ('fast', +1, 'settled small TOI planets (answer key, development half) passing every quality gate'),
+    'small_fps_caught':     ('fast', +1, 'settled small-TOI false positives (answer key, development half) rejected by a quality gate'),
     'deep_toi_found':       ('deep', +1, 'known TOIs the real search finds again (of 24)'),
     'deep_toi_pass':        ('deep', +1, 'known TOIs found AND passing every quality gate'),
     'deep_null_false_alarms': ('deep', -1, 'upside-down real light curves: signals passing every gate'),
@@ -58,7 +61,39 @@ METRICS = {
     'deep_long_toi_pass':   ('deep', +1, 'known 20-200 day TOIs found AND passing every quality gate'),
     'deep_long_inject_found': ('deep', +1, 'fake 20-200 day planets (40, >= 3 dips, S/N 10-25) planted in real light curves, found'),
     'deep_long_inject_pass':  ('deep', +1, 'planted 20-200 day fakes found AND passing every gate'),
+    'deep_phys_inject_found': ('deep', +1, 'realistic fakes (40: limb-darkened, off-centre and grazing crossings, 1-4 Earth radii) planted in real light curves, found'),
+    'deep_phys_inject_pass':  ('deep', +1, 'realistic fakes found AND passing every gate'),
 }
+
+
+# How many trials each count is out of, where that is fixed: used only to print a 95% range next to the count.
+DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'deep_inject_found': 60, 'deep_inject_pass': 60,
+         'deep_long_toi_found': 49, 'deep_long_toi_pass': 49, 'deep_long_inject_found': 40, 'deep_long_inject_pass': 40,
+         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'syn_planets_found': 15, 'syn_planets_pass': 15,
+         'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906}
+
+# Upside-down results of searches run on stars the frozen cutoffs were NOT derived from (the 500-star calibration
+# null and its re-runs are left out on purpose). Frozen list: add a search with a new baseline, never edit old ones.
+POOLED_NULL = ['TTS-0014', 'TTS-0017', 'TTS-0018',
+               'TTS-0019', 'TTS-0022', 'TTS-0021']
+SMALL_KEY = os.path.join(ROOT, 'searches', 'TTS-0055', 'data', 'answer_key_small.jsonl.gz')
+
+
+def wilson(k, n, z=1.96):
+    """95% range for k successes in n trials (Wilson score interval), as (low, high) fractions."""
+    if not n:
+        return (float('nan'), float('nan'))
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def dev_half(tic):
+    """True for the development half of an answer key, False for the locked half. Split by a hash of the TIC
+    number (the same rule as the vetting-test study), so it never depends on what the star turned out to be."""
+    import hashlib
+    return int(hashlib.sha256(str(int(tic)).encode()).hexdigest(), 16) % 2 == 0
 
 
 def current_periodic_cal():
@@ -132,6 +167,32 @@ def long_injections(stars, n, seed=27, pmin=20.0, pmax=200.0, snr=(10.0, 25.0), 
     return out
 
 
+def physical_injections(stars, n, seed=41, min_tr=3):
+    """Realistic fake planets (inject.physical_draw: 1-4 Earth radii, 1-50 days, impact parameter 0-1, limb-darkened)
+    on real stars, each with >= min_tr crossings in the good data. Nothing is tuned to be findable: small and grazing
+    ones are meant to be missed, and the count says how many. Returns [(tic, inject.transit kwargs)]."""
+    from transit import data, inject
+    rng = np.random.default_rng(seed)
+    out, i = [], 0
+    while len(out) < n and i < 5 * len(stars):
+        tic = stars[i % len(stars)]; i += 1
+        try:
+            st = data.star(tic); L = data.load(tic)
+        except Exception:
+            continue
+        R = float(st.get('rad') or np.nan); M = float(st.get('mass') or R)
+        if not (R > 0 and M > 0):
+            continue
+        t = L['t'][data.good(L)]
+        kw, _ = inject.physical_draw(rng, R, M)
+        for _ in range(20):
+            t0 = float(t[0] + rng.uniform(0, kw['P']))
+            n_ = np.round((t - t0) / kw['P'])
+            if len(np.unique(n_[np.abs(t - t0 - n_ * kw['P']) < 0.02])) >= min_tr:
+                out.append((tic, dict(kw, t0=t0))); break
+    return out
+
+
 # ---------------------------------------------------------------- fast tier: replays of frozen real measurements
 def replay_tois(cal):
     rows = _jsonl(os.path.join(TV, 'toi_triage.jsonl.gz'))
@@ -145,6 +206,49 @@ def replay_tois(cal):
 def replay_null(cal):
     rows = _jsonl(os.path.join(TV, 'periodic_null_triage.jsonl.gz'))
     return sum(1 for r in rows if 'vet' in r and gates.evaluate(r['vet'], r['star'], [], [], cal).verdict == 'PASS')
+
+
+def replay_pooled_null(cal):
+    """Upside-down signals of the POOLED_NULL searches judged with the current gates. Each star's rows go through
+    pipeline.candidate_rows, the same rule the real runs use (copies dropped, both scores merged).
+    Returns (false alarms, upside-down signals judged)."""
+    from transit import pipeline
+    fa = n = 0
+    for name in POOLED_NULL:
+        by_star = {}
+        for r in _jsonl(os.path.join(ROOT, 'searches', name, 'data', 'triage_inv.jsonl.gz')):
+            if 'vet' in r:
+                res = gates.evaluate(r['vet'], r['star'], [], [], cal)
+                by_star.setdefault(r['tic'], []).append(dict(r, verdict=res.verdict, outcomes=[list(o) for o in res.outcomes]))
+        for rows in by_star.values():
+            kept = [rows[i] for i in sorted(range(len(rows)), key=lambda i: -(rows[i]['vet'].get('snr') or 0))]
+            for j, r in enumerate(kept):                  # files written before `dup_of` existed: mark copies now
+                r['dup_of'] = pipeline.duplicate_of(r['vet'], [k['vet'] for k in kept[:j]])
+            c = pipeline.candidate_rows(kept)
+            n += len(c); fa += sum(r['verdict'] == 'PASS' for r in c)
+    return fa, n
+
+
+def small_answer_key(cal, locked=False):
+    """Settled small TOIs (planets and false positives) measured once at their TOI period and judged with the
+    current quality gates. Only the development half counts toward the baseline; the locked half is printed on
+    request (--locked) and never used to choose between versions of a gate. A row whose measurement left the TOI
+    period (alias_jump: the fit moved to another signal or a multiple) is unmeasured: neither kept nor caught.
+    Returns None if the measurements have not been made yet, else dict(kept, n_planets, caught, n_fps)."""
+    if not os.path.exists(SMALL_KEY):
+        return None
+    out = dict(kept=0, n_planets=0, caught=0, n_fps=0)
+    for r in _jsonl(SMALL_KEY):
+        if 'V' not in r or dev_half(r['tic']) == locked:
+            continue
+        o = [x for g, x, _, _ in gates.evaluate(r['V'], r['star'], [], [], cal).outcomes if g not in KNOWN_GATES + ('G0_stat',)]
+        if r.get('alias_jump'):
+            o = ['unmeasured']                                                     # a different signal was measured
+        if r['group'] == 'planet':
+            out['n_planets'] += 1; out['kept'] += all(x == 'pass' for x in o)      # unmeasured is not "kept"
+        else:
+            out['n_fps'] += 1; out['caught'] += any(x == 'fail' for x in o)        # unmeasured is not "caught"
+    return out
 
 
 def answer_key():
@@ -374,7 +478,14 @@ def fast(procs=4):
     m.update(s)
     c, crows = circumbinary(procs)
     m.update(c)
-    return m, dict(calibration=f"periodic_gates_v{cal['version']}", synthetic=rows, circumbinary=crows)
+    m['pooled_null_false_alarms'], n_pooled = replay_pooled_null(cal)
+    info = dict(calibration=f"periodic_gates_v{cal['version']}", synthetic=rows, circumbinary=crows,
+                pooled_null_signals=n_pooled, denominators=dict(DENOM))
+    key = small_answer_key(cal)
+    if key:
+        m['small_planets_kept'], m['small_fps_caught'] = key['kept'], key['caught']
+        info['denominators'].update(small_planets_kept=key['n_planets'], small_fps_caught=key['n_fps'])
+    return m, info
 
 
 # ---------------------------------------------------------------- deep tier: real light curves (lccache / MAST)
@@ -384,7 +495,9 @@ def _deep_search_triage(args):
     cal = current_periodic_cal()
     try:
         L = data.load(tic); st = data.star(tic)
-        if inj:
+        if inj and isinstance(inj, dict):             # realistic fake (inject.transit keyword arguments)
+            L = inject.transit(L, **inj)
+        elif inj:
             L = inject.periodic(L, *inj)
         res = periodic.search(L, st, invert=invert)
         prepped = periodic.prep(L, invert=invert, star=st)
@@ -401,7 +514,39 @@ def _deep_search_triage(args):
         return dict(tic=tic, error=repr(e)[:300])
 
 
-def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40):
+def _indexed_job(ij):
+    return ij[0], _deep_search_triage(ij[1])
+
+
+def _map_resumable(jobs, procs, resume_dir=None):
+    """Pool.map over the deep jobs. With resume_dir, each finished job is written to a file named after the job
+    and the code version, and a later run with the same directory picks up where a killed run stopped (cloud
+    machines get reset during a 3-hour run). A job that could not be measured is never stored, so it is tried again."""
+    import hashlib
+    if not resume_dir:
+        with Pool(procs) as p:
+            return p.map(_deep_search_triage, jobs, chunksize=1)
+    os.makedirs(resume_dir, exist_ok=True)
+    key = lambda j: hashlib.sha256(json.dumps(j, sort_keys=True, default=float).encode()).hexdigest()[:24]
+    res, todo = [None] * len(jobs), []
+    for i, j in enumerate(jobs):
+        path = os.path.join(resume_dir, key(j) + '.json')
+        if os.path.exists(path):
+            res[i] = json.load(open(path))
+        else:
+            todo.append((i, j))
+    with Pool(procs) as p:
+        for i, r in p.imap_unordered(_indexed_job, todo, chunksize=1):
+            res[i] = r
+            if 'error' not in r:
+                path = os.path.join(resume_dir, key(jobs[i]) + '.json')
+                with open(path + '.tmp', 'w') as fh:
+                    json.dump(r, fh, default=float)
+                os.replace(path + '.tmp', path)
+    return res
+
+
+def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None):
     """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass)."""
     import csv
     from transit import data
@@ -426,15 +571,18 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40):
         except Exception:
             inj_jobs.append((tic, False, None))
     long_inj = [(tic, False, inj) for tic, inj in long_injections(null[::-1], n_long)]
+    phys_inj = [(tic, False, inj) for tic, inj in physical_injections(
+        [int(r['tic']) for r in csv.DictReader(open(NULL500))][100:300], n_phys)]
     jobs = ([(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
-            + [(t['tic'], False, None) for t in long_tois] + long_inj)
-    with Pool(procs) as p:
-        res = p.map(_deep_search_triage, jobs, chunksize=1)
+            + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj)
+    res = _map_resumable(jobs, procs, resume_dir)
     a, b, c, d = len(tois), len(null), len(inj_jobs), len(long_tois)
     rt, rn, ri = res[:a], res[a:a + b], res[a + b:a + b + c]
-    rlt, rli = res[a + b + c:a + b + c + d], res[a + b + c + d:]
+    rlt, rli = res[a + b + c:a + b + c + d], res[a + b + c + d:a + b + c + d + len(long_inj)]
+    rph = res[a + b + c + d + len(long_inj):]
     m = dict(deep_toi_found=0, deep_toi_pass=0, deep_null_false_alarms=0, deep_inject_found=0, deep_inject_pass=0,
-             deep_long_toi_found=0, deep_long_toi_pass=0, deep_long_inject_found=0, deep_long_inject_pass=0)
+             deep_long_toi_found=0, deep_long_toi_pass=0, deep_long_inject_found=0, deep_long_inject_pass=0,
+             deep_phys_inject_found=0, deep_phys_inject_pass=0)
     unmeasured = 0
     for t, r in zip(tois, rt):
         if 'error' in r:
@@ -462,11 +610,19 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40):
             unmeasured += 1; continue
         hits = [s for s in r['signals'] if _match(s['P'], j[2][0])]
         m['deep_long_inject_found'] += bool(hits); m['deep_long_inject_pass'] += any(s['ok'] for s in hits)
+    if len(phys_inj) < n_phys:
+        unmeasured += n_phys - len(phys_inj)
+    for j, r in zip(phys_inj, rph):
+        if 'error' in r:
+            unmeasured += 1; continue
+        hits = [s for s in r['signals'] if _match(s['P'], j[2]['P'])]
+        m['deep_phys_inject_found'] += bool(hits); m['deep_phys_inject_pass'] += any(s['ok'] for s in hits)
     return m, dict(calibration=f"periodic_gates_v{cal['version']}", n_null=len(null), n_inject=n_inject,
                    n_long_toi=len(long_tois), n_long_inject=len(long_inj),
                    unmeasured=unmeasured, tois=[dict(toi=t['toi'], **r) for t, r in zip(tois, rt)],
                    long_tois=[dict(toi=t['toi'], **r) for t, r in zip(long_tois, rlt)],
-                   long_inject=[dict(truth=j[2], **r) for j, r in zip(long_inj, rli)])
+                   long_inject=[dict(truth=j[2], **r) for j, r in zip(long_inj, rli)],
+                   phys_inject=[dict(truth=j[2], **r) for j, r in zip(phys_inj, rph)])
 
 
 # ---------------------------------------------------------------- comparison
@@ -495,10 +651,22 @@ def dominates(new, old):
     return all(k in new and (new[k] - old[k]) * METRICS[k][1] >= 0 for k in old if k in METRICS)
 
 
-def markdown(rows):
-    s = ['| Metric | What it counts | Before (baseline) | After | |', '| --- | --- | --- | --- | --- |']
+def range_text(k, c, denom=None):
+    """'58-80%' for a count with a known number of trials, 'under 3.0%' for a zero count, '' when unknown."""
+    n = (denom or DENOM).get(k)
+    if c is None or not n:
+        return ''
+    if c == 0:
+        return f'under {300 / n:.1f}%'                 # rule of three
+    lo, hi = wilson(c, n)
+    return f'{100 * lo:.0f}-{100 * hi:.0f}%'
+
+
+def markdown(rows, denom=None):
+    s = ['| Metric | What it counts | Before (baseline) | After | 95% range of "after" | |', '| --- | --- | --- | --- | --- | --- |']
     for k, b, c, st in rows:
-        s.append(f"| `{k}` | {METRICS[k][2]} | {b} | {c} | {st} |")
+        s.append(f"| `{k}` | {METRICS[k][2]} | {b} | {c} | {range_text(k, c, denom)} | {st} |")
+    s.append('\nA difference smaller than the 95% range is within chance: say so in the PR instead of calling it a gain or a loss.')
     return '\n'.join(s)
 
 
@@ -512,18 +680,27 @@ def main(argv=None):
     ap.add_argument('--procs', type=int, default=4)
     ap.add_argument('--markdown', action='store_true')
     ap.add_argument('--update-baseline', action='store_true')
+    ap.add_argument('--locked', action='store_true',
+                    help='also print the locked half of the small-TOI answer key (weekly check; never tune on it)')
+    ap.add_argument('--resume-dir', help='keep each finished deep job here so a killed run can pick up where it stopped '
+                    '(use a fresh directory for each code version)')
     ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
     a = ap.parse_args(argv)
     t0 = time.time()
     cur, info = fast(a.procs)
     if a.deep:
-        dm, dinfo = deep(a.procs)
+        dm, dinfo = deep(a.procs, resume_dir=a.resume_dir)
         cur.update(dm); info['deep'] = dinfo
     base = load_baseline()
     rows = compare(cur, base['metrics'])
     if a.out:
         json.dump(dict(metrics=cur, info=info, seconds=round(time.time() - t0)), open(a.out, 'w'), indent=1, default=str)
-    print(markdown(rows) if a.markdown else '\n'.join(f'{st:10s} {k:26s} {b} -> {c}' for k, b, c, st in rows))
+    print(markdown(rows, info.get('denominators')) if a.markdown else '\n'.join(f'{st:10s} {k:26s} {b} -> {c}' for k, b, c, st in rows))
+    if a.locked:
+        lk = small_answer_key(current_periodic_cal(), locked=True)
+        print('\nLocked half of the small-TOI answer key (reported, never used to choose between gate versions): '
+              + (f"planets kept {lk['kept']} of {lk['n_planets']}, false positives caught {lk['caught']} of {lk['n_fps']}"
+                 if lk else 'not measured yet'))
     worse = [r for r in rows if r[3] == 'WORSE']
     if a.deep and info['deep']['unmeasured']:
         print(f"\nUNMEASURED: {info['deep']['unmeasured']} real-star runs failed (archive down?). The deep scorecard is "
