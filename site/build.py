@@ -46,6 +46,23 @@ CASE_SCHEMA_PATH = os.path.join(HERE, 'case.schema.json')
 with open(CASE_SCHEMA_PATH, encoding='utf-8') as _fh:
     CASE_SCHEMA = json.load(_fh)
 _ENUM = {k: tuple(v['enum']) for k, v in CASE_SCHEMA['$defs'].items() if 'enum' in v}
+# The typed schema for one search in site/content/runs.yaml (site/search.schema.json), and for the
+# provenance.json next to a search's output (site/provenance.schema.json; tools/provenance.py writes it).
+SEARCH_SCHEMA_PATH = os.path.join(HERE, 'search.schema.json')
+PROVENANCE_SCHEMA_PATH = os.path.join(HERE, 'provenance.schema.json')
+with open(SEARCH_SCHEMA_PATH, encoding='utf-8') as _fh:
+    SEARCH_SCHEMA = json.load(_fh)
+with open(PROVENANCE_SCHEMA_PATH, encoding='utf-8') as _fh:
+    PROVENANCE_SCHEMA = json.load(_fh)
+RUN_KINDS = tuple(SEARCH_SCHEMA['$defs']['run_kind']['enum'])
+# Search folders from before provenance.json was the rule (24-26 Nov 2026); every newer search folder needs one.
+NO_PROVENANCE = ('TTS-0001', 'TTS-0002', 'TTS-0003', 'TTS-0004', 'TTS-0007', 'TTS-0010', 'TTS-0016')
+# docs/MODELS.md: provenance names the exact model id, or "human". These records were written with a
+# description instead and are kept as written (a record is not edited after the fact); no new exceptions.
+MODEL_ID = re.compile(r'(claude-[a-z0-9-]+(\[1m\])?|human)')
+MODEL_ID_EXCEPTIONS = ('searches/TTS-0010/data/prereg/provenance.json', 'searches/TTS-0013/provenance.json',
+                       'searches/TTS-0026/provenance.json', 'searches/TTS-0027/provenance.json',
+                       'searches/TTS-0057/provenance.json')
 KINDS = _ENUM['kind']
 # Tier ladder, top to bottom (docs/PROCESS_GUIDE.md, "Tier ladder"). The keys are the case.yaml values;
 # the names shown on the site are in site/content/site.yaml: strong = Strong candidate, survives = Vetted,
@@ -165,12 +182,13 @@ def _plain(v):
     return v
 
 
-def _hint(err):
-    """The x-hint nearest the field that failed (site/case.schema.json), in plain words."""
-    node, hint = CASE_SCHEMA, None
+def _hint(err, schema=None):
+    """The x-hint nearest the field that failed (site/case.schema.json or another schema), in plain words."""
+    schema = schema or CASE_SCHEMA
+    node, hint = schema, None
     for seg in err.absolute_schema_path:
         if isinstance(node, dict) and '$ref' in node and (seg == '$ref' or seg not in node):
-            node = CASE_SCHEMA['$defs'][node['$ref'].split('/')[-1]]
+            node = schema['$defs'][node['$ref'].split('/')[-1]]
             if isinstance(node, dict) and node.get('x-hint') and not hint:
                 hint = node['x-hint']
         if seg == '$ref':
@@ -185,10 +203,12 @@ def _hint(err):
     return hint
 
 
-def schema_problems(c):
-    """Every way the case breaks site/case.schema.json, as plain sentences naming the field ("tests[2].outcome")."""
+def schema_problems(c, schema=None):
+    """Every way the case breaks site/case.schema.json (or the given schema, such as SEARCH_SCHEMA),
+    as plain sentences naming the field ("tests[2].outcome")."""
     import jsonschema
-    validator = jsonschema.Draft202012Validator(CASE_SCHEMA)
+    schema = schema or CASE_SCHEMA
+    validator = jsonschema.Draft202012Validator(schema)
     out = []
     for e in sorted(validator.iter_errors(_plain(c)), key=lambda e: [str(p) for p in e.absolute_path]):
         where = ''.join(f'[{p}]' if isinstance(p, int) else (f'.{p}' if i else p) for i, p in enumerate(e.absolute_path)) or 'the file'
@@ -203,14 +223,15 @@ def schema_problems(c):
             allowed = e.schema.get('enum') or [e.schema.get('const')]
             msg = f'{where}: {e.instance!r} is not allowed; use one of {", ".join(map(str, allowed))}'
         elif e.validator == 'type':
-            msg = f'{where}: is {type(e.instance).__name__} {e.instance!r}, should be {e.schema["type"]}'
+            want = e.schema['type'] if isinstance(e.schema['type'], str) else ' or '.join(e.schema['type'])
+            msg = f'{where}: is {type(e.instance).__name__} {e.instance!r}, should be {want}'
         elif e.validator == 'pattern':
             msg = f'{where}: {e.instance!r} is not in the right form'
         elif e.validator in ('minItems', 'minLength'):
             msg = f'{where}: must not be empty'
         else:
             msg = f'{where}: {e.message}'
-        h = _hint(e)
+        h = _hint(e, schema)
         out.append(msg + (f' ({h})' if h and h not in msg else ''))
     return out
 
@@ -1258,6 +1279,64 @@ def load_toolkit(site):
     }
 
 
+def check_run_schema(runs):
+    """Every search in runs.yaml matches site/search.schema.json; one line per problem, naming the search and field."""
+    if not isinstance(runs, list):
+        raise SchemaError('site/content/runs.yaml: must be a list of searches')
+    bad = []
+    for i, r in enumerate(runs):
+        who = (r.get('number') or r.get('id') or f'entry {i + 1}') if isinstance(r, dict) else f'entry {i + 1}'
+        bad += [f'{who}: {m}' for m in schema_problems(r, SEARCH_SCHEMA)]
+    if bad:
+        raise SchemaError('site/content/runs.yaml does not match site/search.schema.json:\n  - ' + '\n  - '.join(bad))
+
+
+def check_run_paths(runs, root=None):
+    """A run's source and folders exist, and its own folder searches/TTS-NNNN/ (when there is one) is claimed by it."""
+    root = root or ROOT
+    for r in runs:
+        refs = [r['source']] + list(r.get('folders', []))
+        for ref in refs:
+            if not os.path.exists(os.path.join(root, ref)):
+                raise SchemaError(f'run {r["number"]} ({r["id"]}): {ref} does not exist')
+        own = f'searches/{r["number"]}/'
+        if os.path.isdir(os.path.join(root, own)) and not any(x.rstrip('/') + '/' == own or x.startswith(own) for x in refs):
+            raise SchemaError(f'run {r["number"]} ({r["id"]}): its folder {own} must be its source or in its folders list')
+
+
+def provenance_problems(root=None):
+    """Every provenance.json under searches/ matches site/provenance.schema.json and names an exact model id,
+    and every search folder newer than NO_PROVENANCE has one at its top level. One line per problem."""
+    root = root or ROOT
+    out = []
+    sdir = os.path.join(root, 'searches')
+    if not os.path.isdir(sdir):
+        return out
+    for d in sorted(os.listdir(sdir)):
+        if os.path.isdir(os.path.join(sdir, d)) and re.fullmatch(r'TTS-\d{4}', d) and d not in NO_PROVENANCE \
+                and not os.path.exists(os.path.join(sdir, d, 'provenance.json')):
+            out.append(f'searches/{d}/: no provenance.json (write it with tools/provenance.py)')
+    for path in sorted(glob.glob(os.path.join(sdir, '**', 'provenance.json'), recursive=True)):
+        rel = os.path.relpath(path, root).replace(os.sep, '/')
+        try:
+            rec = json.load(open(path, encoding='utf-8'))
+        except ValueError as e:
+            out.append(f'{rel}: not valid JSON ({e})')
+            continue
+        out += [f'{rel}: {m}' for m in schema_problems(rec, PROVENANCE_SCHEMA)]
+        model = rec.get('model') if isinstance(rec, dict) else None
+        if isinstance(model, str) and rel not in MODEL_ID_EXCEPTIONS and not MODEL_ID.fullmatch(model):
+            out.append(f'{rel}: model {model[:60]!r} is not a model id (use the exact id from docs/MODELS.md, '
+                       'such as claude-opus-5-5, or human)')
+    return out
+
+
+def check_provenance(root=None):
+    bad = provenance_problems(root)
+    if bad:
+        raise SchemaError('provenance files do not match site/provenance.schema.json:\n  - ' + '\n  - '.join(bad))
+
+
 def check_run_numbers(runs):
     """Every run has a unique id (lower-case, the key cases use in found.run) and a unique search number
     TTS-NNNN; the number is the address of its page (searches/tts-0001/)."""
@@ -1435,8 +1514,11 @@ def build():
         if not isinstance(t.get('applies_to'), list) or bad:
             raise SchemaError(f'site/content/tests.yaml: test "{k}" needs applies_to, a list of case kinds from {KINDS}')
     runs = load_yaml(os.path.join(HERE, 'content', 'runs.yaml'))
+    check_run_schema(runs)
     check_run_numbers(runs)
+    check_run_paths(runs)
     check_search_folders(runs)
+    check_provenance()
     toolkit = load_toolkit(site)
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     check_tri_thresholds(site['triceratops'])

@@ -1345,3 +1345,106 @@ def test_settled_prediction_is_shown_with_its_result():
     assert v['label'] == 'Did not come true'
     due = site_build.pred_view(PRED, {'number': 'TTC-0001'}, today=datetime.date(2026, 12, 3))
     assert due['shown'] == 'due'          # past its date and unchecked: due, never a pass
+
+
+# ---- Typed schema for searches (site/search.schema.json) and provenance (site/provenance.schema.json) ----
+
+RUNS_PATH = os.path.join(ROOT, 'site', 'content', 'runs.yaml')
+
+
+def _runs():
+    return yaml.safe_load(open(RUNS_PATH, encoding='utf-8'))
+
+
+def test_search_and_provenance_schemas_are_valid_json_schemas():
+    jsonschema = pytest.importorskip('jsonschema')
+    jsonschema.Draft202012Validator.check_schema(site_build.SEARCH_SCHEMA)
+    jsonschema.Draft202012Validator.check_schema(site_build.PROVENANCE_SCHEMA)
+
+
+def test_every_search_matches_the_schema():
+    runs = _runs()
+    site_build.check_run_schema(runs)
+    site_build.check_run_paths(runs)
+
+
+def test_every_provenance_file_matches_the_schema():
+    assert site_build.provenance_problems() == []
+
+
+def test_search_schema_names_the_field_and_the_fix():
+    pytest.importorskip('jsonschema')
+    r = copy.deepcopy(_runs()[0])
+    r['kind'] = 'comets'
+    r['funnel'][0]['n'] = 'many'
+    r['funnel'].append({'label': 'New leads (third stars', 'n': 2, 'not planets)': None})   # an unquoted comma in YAML
+    r['date'] = '24 Nov'
+    r['finished'] = '2026-11-24'
+    with pytest.raises(site_build.SchemaError) as e:
+        site_build.check_run_schema([r])
+    msg = str(e.value)
+    assert "kind: 'comets' is not allowed; use one of planets, stars" in msg
+    assert 'funnel[0].n' in msg and "unknown field 'not planets)'" in msg and 'quote a label' in msg
+    assert 'date' in msg and 'YYYY-MM-DD' in msg and "unknown field 'finished'" in msg
+    r = copy.deepcopy(_runs()[0]); del r['completeness']
+    with pytest.raises(site_build.SchemaError, match='missing required field "completeness"'):
+        site_build.check_run_schema([r])
+
+
+def test_search_paths_must_exist_and_claim_their_own_folder(tmp_path):
+    (tmp_path / 'searches' / 'TTS-0001').mkdir(parents=True)
+    (tmp_path / 'cases' / 'TTC-0001').mkdir(parents=True)
+    r = {'id': 'x', 'number': 'TTS-0001', 'source': 'searches/TTS-0002/'}
+    with pytest.raises(site_build.SchemaError, match='does not exist'):
+        site_build.check_run_paths([r], str(tmp_path))
+    r['source'] = 'cases/TTC-0001/'
+    with pytest.raises(site_build.SchemaError, match='its folder searches/TTS-0001/ must be its source'):
+        site_build.check_run_paths([r], str(tmp_path))
+    r['folders'] = ['searches/TTS-0001/']
+    site_build.check_run_paths([r], str(tmp_path))
+
+
+def test_provenance_check_fails_on_bad_files(tmp_path):
+    import provenance
+    good = provenance.record(model='claude-opus-5-5')
+    d = tmp_path / 'searches' / 'TTS-0099'
+    d.mkdir(parents=True)
+    assert site_build.provenance_problems(str(tmp_path)) == ['searches/TTS-0099/: no provenance.json (write it with tools/provenance.py)']
+    (d / 'provenance.json').write_text(json.dumps(good))
+    assert site_build.provenance_problems(str(tmp_path)) == []
+    bad = dict(good, model='an AI assistant', git_dirty='no', inputs={'a.csv': 'abc'})
+    del bad['utc']
+    (d / 'provenance.json').write_text(json.dumps(bad))
+    msgs = '\n'.join(site_build.provenance_problems(str(tmp_path)))
+    assert 'missing required field "utc"' in msgs and 'git_dirty' in msgs and 'inputs.a.csv' in msgs
+    assert "model 'an AI assistant' is not a model id" in msgs
+    with pytest.raises(site_build.SchemaError):
+        site_build.check_provenance(str(tmp_path))
+
+
+def test_run_kinds_come_from_the_schema():
+    assert site_build.RUN_KINDS == ('planets', 'stars')
+    assert {r['kind'] for r in _runs()} <= set(site_build.RUN_KINDS)
+
+
+def test_toolkit_run_entry_matches_the_search_schema():
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from transit import report
+    e = report.run_entry('planet-run-9', 'Planet run 9', '2026-12-01', 'planets', '100 stars', 'Clean negative.',
+                         [('Stars searched', 100), ('Passed the gates', 0)], 'Not measured.', 'searches/TTS-0099/',
+                         number='TTS-0099')
+    assert site_build.schema_problems(e, site_build.SEARCH_SCHEMA) == []
+
+
+def test_every_search_field_is_documented():
+    readme = open(os.path.join(ROOT, 'site', 'README.md'), encoding='utf-8').read()
+    section = readme.split('### Searches (runs.yaml)')[1].split('\n## ')[0]
+    fields = list(site_build.SEARCH_SCHEMA['properties']) + ['label', 'n', 'note']
+    missing = [k for k in fields if not re.search(rf'(^|\s|`|{{){k}:', section, re.M)]
+    assert missing == [], f'site/README.md "Searches" does not document {missing}'
+
+
+def test_every_search_is_in_the_searches_readme():
+    readme = open(os.path.join(ROOT, 'searches', 'README.md'), encoding='utf-8').read()
+    missing = [r['number'] for r in _runs() if f'[`{r["number"]}/`]' not in readme]
+    assert missing == [], f'searches/README.md has no row for {missing}'
