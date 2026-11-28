@@ -398,7 +398,7 @@ def compare(res, case_items):
     cat_bib = {_vizier_to_bib_hint(t) for t in tables}
     both, page_only, not_checkable = [], [], []
     for it in case_items or []:
-        i = str(it.get('id', ''))
+        i = _first_id(it)
         if i in bibs:
             both.append(i)
         elif _BIB.match(i) and _bib_hint(i) in cat_bib:
@@ -407,9 +407,14 @@ def compare(res, case_items):
             page_only.append(i)
         else:
             not_checkable.append(i)
-    page_bibs = {str(it.get('id', '')) for it in case_items or []}
+    page_bibs = {_first_id(it) for it in case_items or []}
     lookup_only = [it for it in res['items'] if it['id'] not in page_bibs]
     return dict(both=both, page_only=page_only, not_checkable=not_checkable, lookup_only=lookup_only)
+
+
+def _first_id(it):
+    """A page id may list several ('2022A&A...661A..29M; doi:...; arXiv:...'): the first is the bibcode."""
+    return str(it.get('id', '')).split(';')[0].strip()
 
 
 def _bib_hint(bib):

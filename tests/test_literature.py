@@ -40,7 +40,7 @@ def test_carousel_is_found_not_new():
     assert {'2020MNRAS.499.4011C', '2024AJ....167..203M', '2021AJ....162..192Z'} <= ids
     assert any(r['table'].startswith('J/ApJS/258/16') for r in res['catalogue_rows'])
     page = [dict(id='2020MNRAS.499.4011C'), dict(id='2022ApJS..258...16P'), dict(id='2024AJ....167..203M'),
-            dict(id='CTOI 300560295.01'), dict(id='2021MNRAS.506..150B')]
+            dict(id='CTOI 300560295.01'), dict(id='2021MNRAS.506..150B; doi:10.1093/mnras/stab1242')]
     cmp = lit.compare(res, page)
     assert '2022ApJS..258...16P' in cmp['both']                           # found through the paper of its VizieR table
     assert cmp['page_only'] == ['2021MNRAS.506..150B']                    # page cites it; look-up did not find it
