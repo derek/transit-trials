@@ -1448,3 +1448,13 @@ def test_every_search_is_in_the_searches_readme():
     readme = open(os.path.join(ROOT, 'searches', 'README.md'), encoding='utf-8').read()
     missing = [r['number'] for r in _runs() if f'[`{r["number"]}/`]' not in readme]
     assert missing == [], f'searches/README.md has no row for {missing}'
+
+
+def test_every_page_counts_views_once(built):
+    """Derek asked for GoatCounter page counts (28 Nov): every page carries the snippet once, from base.html."""
+    tag = '<script data-goatcounter="https://transit-trials.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+    pages = [p for p in glob.glob(os.path.join(site_build.OUT, '**', '*.html'), recursive=True)
+             if 'http-equiv="refresh"' not in open(p, encoding='utf-8').read()]   # redirect stubs are not page views
+    assert len(pages) > 20
+    for page in pages:
+        assert open(page, encoding='utf-8').read().count(tag) == 1, os.path.relpath(page, site_build.OUT)
