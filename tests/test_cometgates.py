@@ -111,5 +111,5 @@ def test_class():
 def test_known_answer_bd05_4868_passes():
     """BD+05 4868 Ab (Hon et al. 2025), measured by search_D.py: must pass every gate and class 'variable'."""
     import json
-    d = json.load(open(os.path.join(HERE, '..', 'searches', 'exocomets-crumbling-2026-11-26', 'data', 'bd_gates.json')))
+    d = json.load(open(os.path.join(HERE, '..', 'searches', 'TTS-0015', 'data', 'bd_gates.json')))
     assert all(v == 'pass' for v in d['gates'].values()) and d['class'] == 'variable'

@@ -1,0 +1,35 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v5.yaml": "357101ed89f9ce942f9fb678148ce1ba6ddd244bf8e2bba28c67e7d4e2fdedd2"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "8c5035d1323948b8e9791e6149e3e5df7cfcf3a2",
+ "inputs": {
+  "searches/TTS-0027/data/null_changed_stars.csv": "c3edf8c5672d26ffd61de8d0d5ef68e302c43ceef1659f3a952c42c8c1497a9f",
+  "searches/TTS-0013/data/null500.csv": "48236c33b6e43e67ef9420e1fd7703d7f1e6cf45b4b80d255e4b1850457965ad",
+  "searches/TTS-0013/data/toi_recovery.csv": "7b38b4a16184bf2f44c73ddc769a061831d220ab01ee7178438f3ba17d24c4c4"
+ },
+ "model": "exact model id in the shared verdicts table (sample toi2267-starspots-2026-11-26)",
+ "note": "scored code = tools/ at this commit; deep scorecard run on the identical tools diff over 4421bb0 (same tools as main a726448 for everything the scorecard runs)",
+ "null_stars_re_searched": 69,
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "rotators_with_planted_planets": 39,
+ "sample": "toi2267-starspots-2026-11-26",
+ "unmeasured": 0,
+ "utc": "2026-11-27T00:23:48Z"
+}

@@ -16,7 +16,7 @@ most), every timestamp is moved by the star's position at that moment:
 On the corrected clock u the planet's crossings are evenly spaced again AND all the same length, so
 the toolkit's ordinary box search (`periodic._bls`) can stack them. We try a grid of swing sizes and
 keep, at every trial period, the best one. For TOI-1338 b this takes the scatter of the dip times
-from 15 hours to 1.5 hours (searches/circumbinary-method-2026-11-26/).
+from 15 hours to 1.5 hours (searches/TTS-0028/).
 
 What the star's swing can be is limited by physics: A <= Pb^(2/3) Pp^(1/3) / (2 pi) for a star that
 carries the whole swing, half that for equal stars, so the grid is bounded and no free dip-by-dip

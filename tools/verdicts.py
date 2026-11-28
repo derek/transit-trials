@@ -290,6 +290,26 @@ def table(include_superseded: bool = True, refresh: bool = False) -> pd.DataFram
     return df if include_superseded else df[df.superseded == '']
 
 
+RENAMED_CSV = os.path.join(ROOT, 'renamed_folders.csv')
+
+
+def source_now(source: str) -> str:
+    """Where a row's `source` file lives today. On 28 Nov 2026 the repository folders were renamed to
+    case and search numbers (cases/TIC38699429/ -> cases/TTC-0007/, searches/eb-search-2026-11-24/ ->
+    searches/TTS-0001/). Rows are never edited, so their `source` keeps the old path; this maps it
+    using verdicts/renamed_folders.csv (old,new,date). Text that names no renamed folder comes back unchanged."""
+    s = str(source)
+    if not os.path.exists(RENAMED_CSV):
+        return s
+    if _CACHE.get('renamed') is None:
+        import csv
+        with open(RENAMED_CSV, encoding='utf-8') as fh:
+            _CACHE['renamed'] = sorted(((r['old'], r['new']) for r in csv.DictReader(fh)), key=lambda r: -len(r[0]))
+    for old, new in _CACHE['renamed']:
+        s = re.sub(r'(?<![\w.-])' + re.escape(old) + r'(?![\w-])', new, s)
+    return s
+
+
 def lookup(star) -> pd.DataFrame:
     """Every row for one star (all runs, all data kinds), oldest first."""
     sid = star_id(star)

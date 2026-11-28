@@ -24,8 +24,9 @@ path does not exist. So when you add a new archive to the pipeline, add it here 
 
 ## Adding a case
 
-1. Put the case in `cases/TIC<number>/` as usual (AGENTS.md).
-2. Add `cases/TIC<number>/case.yaml` (schema below). That alone gives the case a page, a card on the
+1. Put the case in `cases/TTC-NNNN/`, named after its case number: `python3 site/tools/new_case_ids.py --next-case`
+   prints the next free one (AGENTS.md). Its page is `cases/ttc-nnnn/` on the site.
+2. Add `cases/TTC-NNNN/case.yaml` (schema below). That alone gives the case a page, a card on the
    home page and the case list, a column in the test matrix, and a place in its search's summary.
 3. Optional: add a recipe to `site/tools/make_charts.py` and run it to write `charts.json` (the
    interactive charts), and run `site/tools/export_verdicts.py` to write `verdicts.json` (the machine
@@ -38,10 +39,10 @@ path does not exist. So when you add a new archive to the pipeline, add it here 
 
 ```yaml
 schema: 1
-id: TIC 12345678            # must match the folder name
+id: TIC 12345678            # the star's catalogue name (the folder is named after the case number)
 name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
 aka: HD 12345               # optional
-number: TT-0007             # case number, 4 digits, never reused (site/tools/new_case_ids.py adds the next one)
+number: TTC-0007            # case number (Transit Trials Case), 4 digits, never reused; must match the folder name
 code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
@@ -133,7 +134,7 @@ If a case folder holds `orbit-sim.json`, its page gets an orbit player ("Watch t
 (three shares adding up to 1), `limb`, `names`, `measured_years`, `start_year`, `years`, `columns` and
 `rows`, plus `source` (the fit it came from) and `made_by` (the script that wrote it). The build
 refuses a file with missing keys, uneven years or impossible orbits. For TIC 300560295 it is written
-by `cases/TIC300560295/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
+by `cases/TTC-0006/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
 `measured_years` are labelled as the model's forecast.
 
 ### charts.json

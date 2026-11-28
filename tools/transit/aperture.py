@@ -19,7 +19,7 @@ for pixel-level numbers). The test passes only when the score is clearly above t
 pass; so is a dip too weak in our own photometry, or too few measurable transit-free times. It is blind to sources closer than about two-thirds of a pixel (14");
 the difference-image host fit (pixels.py) covers those.
 
-Started as searches/adversarial-pass-2026-11-26/scripts/apdepth.py + apcal.py. Cutoffs: the `aperture`
+Started as searches/TTS-0023/scripts/apdepth.py + apcal.py. Cutoffs: the `aperture`
 block of calibration/deep_tests_vN.yaml.
 """
 import numpy as np
