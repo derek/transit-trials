@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import case_card, highlight_card %}
+{% from "macros.html" import case_card %}
 {% block title %}Cases · Transit Trials{% endblock %}
 {% block desc %}Every find so far, starting with the ones most worth a closer look, with its tests and their outcome, including the ones that were ruled out.{% endblock %}
 {% block main %}
@@ -12,7 +12,7 @@
   <h2 id="hl-head">Highlights</h2>
   <p>The finds most worth a closer look. Each has survived every vetting test this project can run on public data, and each has a specific observation that would settle it. None is confirmed: they are candidates until someone makes that observation.</p>
   <ul class="hl-list">
-    {% for c in highlights %}{{ highlight_card(c, root) }}{% endfor %}
+    {% for c in highlights %}{{ case_card(c, root, highlight=True) }}{% endfor %}
   </ul>
 </section>
 {% endif %}
@@ -49,7 +49,7 @@
     </div>
   </div>
   <p class="small" id="casecount" aria-live="polite">Showing all {{ cases|length }} cases.</p>
-  <ul class="cards" id="caselist">
+  <ul class="hl-list" id="caselist">
     {% for c in cases %}{{ case_card(c, root) }}{% endfor %}
   </ul>
 </section>
