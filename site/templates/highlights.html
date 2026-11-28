@@ -28,7 +28,7 @@
             <div class="tip">From TRICERATOPS, a published tool that weighs a planet against every kind of star that could make the same dip: 100% minus its false-positive probability{% if h.planet_range %}, averaged over {{ h.vals.fpp|length }} runs (they ranged from {{ h.planet_range }}){% endif %}. It assumes the dip is real and the star typical, so it is not a confirmation: only a mass measurement or sharp imaging can do that. Scored {{ c.scores_updated }}. <a href="{{ cu }}#fpp">Full scores and how they are worked out</a></div>
           </details></div>{% endif %}
       </div>
-      <p class="small hl-more"><a href="{{ cu }}">Full case file {{ icon('arrow') }}</a></p>
+      <p class="small hl-more"><a href="{{ cu }}">Full {{ c.number }} Case File {{ icon('arrow') }}</a></p>
     </li>
     {% endfor %}
   </ul>
