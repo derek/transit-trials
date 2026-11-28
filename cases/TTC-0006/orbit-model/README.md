@@ -22,8 +22,21 @@ Set `T3_WORK` to a scratch folder. Bulk inputs are re-made, not stored.
 | 10 | `sens.py` | limb darkening and prior sensitivity (`data/sens_*.json`) |
 | 11 | `longterm.py`, `figs.py` | depth forecast, 30,000-year integration, figures |
 
+## Extra tests, 28 Nov 2026
+Run with `T3_WORK` holding `windows.npz` (steps 1-3; `getlc_alt.py` is a stand-in for `getlc.py` that fetches the same files through MAST's download service, used because archive.stsci.edu refused connections that day).
+
+| Script | Output |
+|---|---|
+| `holdout_scratch.py 1 24` | predict-the-future test from scratch, seeds 1-24 (`data/holdout_scratch.json`). Replaces the hold-out part of `holdout.py`, which started from the full-data best fit |
+| `sens_moved.py <control|noprior|loose> <seed>` | sensitivity fits started away from the best fit (`data/sensitivity_moved.json`, forecasts from each in `data/sens_moved_forecasts.json`). `data/sens_noprior.json` and `sens_loose.json` did not move from their start and count as not measured |
+| `wide_period.py <periods> a` | outer period held fixed from 2 to 16 years (`data/wide_period_scan.json`) |
+| `gaia_band_share.py` | the bright star's share of Gaia's light and the loop size (`data/gaia_band_share.json`) |
+| `eclipse_forecast.py` | time and depth of every eclipse, Aug 2026 to Feb 2031 (`data/eclipse_forecast_2026-2031.csv`) |
+
+`fitlc.py` limits the cool stars to at least 0.5 Suns and their brightness ratio to at least 0.2. `sens_moved.py` widens these; without the dwarf-star assumption the larger cool star's mass runs to whatever lower limit is set.
+
 ## Assumptions to know about
-- Mass-size and mass-brightness relations for the two cool stars (`scripts/priors.py`), with 8% and 0.3 mag freedom. Removing or doubling the freedom leaves the best fit unchanged (`data/sens_noprior.json`, `sens_loose.json`).
+- Mass-size and mass-brightness relations for the two cool stars (`scripts/priors.py`), with 8% and 0.3 mag freedom. Doubling the freedom moves the masses by less than their errors; removing it leaves periods, tilts, sizes and eclipse forecasts unchanged but the pair's mass split unmeasured and the third star at 1.21 Suns (`data/sensitivity_moved.json`; the earlier `sens_noprior.json` and `sens_loose.json` never left their start).
 - Limb darkening fixed at (0.47, 0.19). Using solar values (0.30, 0.27) moves the third star's mass by 0.015 Suns (`data/sens_ld_sun.json`).
 - Errors per window from the scatter outside eclipse, then scaled by 1.04 so the best fit has reduced chi-square 1.
 - Point masses and Newtonian gravity only. Relativity and tides are far too slow to matter over 8 years.
