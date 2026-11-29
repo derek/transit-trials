@@ -1005,6 +1005,8 @@ def test_every_case_gets_a_short_card(built):
     decoy = listed[listed.rindex('<li', 0, listed.index('>Decoy<')):]
     decoy = decoy[:decoy.index('</li>')]
     assert 'Planet probability' not in decoy and 'False positive' in decoy
+    assert ' hidden>' in decoy.split('\n')[0]            # Derek, 2026-11-29: ruled-out cases hidden from the list...
+    assert 'href="?verdict=convicted"' in full            # ... one link away; their own pages stay
 
 
 def test_card_numbers_keep_their_units():

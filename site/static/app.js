@@ -81,7 +81,9 @@
     function apply() {
       var n = 0, cards = list.querySelectorAll('.casecard');
       cards.forEach(function (c) {
-        var ok = Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
+        // Ruled-out cases are hidden unless asked for with ?verdict=convicted (29 Nov 2026); their pages stay.
+        var ok = (c.dataset.verdict !== 'convicted' || state.verdict === 'convicted') &&
+          Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
         c.hidden = !ok;
         if (ok) n++;
       });
@@ -90,15 +92,18 @@
         g.querySelector('[data-groupcount]').textContent = shown;
         g.querySelector('.grp-empty').hidden = shown > 0;
       });
-      count.hidden = n === cards.length;   // the line shows only while a filter narrows the list
-      count.textContent = 'Showing ' + n + ' of ' + cards.length + ' cases.';
+      var listed = Array.prototype.filter.call(cards, function (c) { return c.dataset.verdict !== 'convicted'; }).length;
+      count.hidden = n === listed && state.verdict !== 'convicted';   // the line shows only while a filter narrows the list
+      count.textContent = 'Showing ' + n + ' of ' + listed + ' cases.';
+      var outLink = document.getElementById('ruledout-link');
+      if (outLink) outLink.hidden = state.verdict === 'convicted';
       var only = Object.keys(hiddenNames).filter(function (k) { return state[k]; });
       if (only.length) {
         count.textContent = 'Showing only ' + only.map(function (k) { return (hiddenNames[k][state[k]] || state[k]).toLowerCase(); }).join(', ') +
-          ': ' + n + ' of ' + cards.length + ' cases. ';
+          ': ' + n + (state.verdict === 'convicted' ? ' cases. ' : ' of ' + listed + ' cases. ');
         var all = document.createElement('button');
         all.type = 'button';
-        all.textContent = 'Show every case';
+        all.textContent = state.verdict === 'convicted' ? 'Back to every case' : 'Show every case';
         all.addEventListener('click', function () { controls.forEach(function (ctl) { if (hiddenNames[ctl.param]) ctl.set(''); }); });
         count.appendChild(all);
       }
