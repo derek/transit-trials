@@ -1,0 +1,131 @@
+{
+ "source": "cases/TTC-0012/data/triage_A1.csv",
+ "stars_searched": 12820,
+ "thresholds": {
+  "12": {
+   "dips": {
+    "events": 12,
+    "stars": 6,
+    "tics": [
+     66692069,
+     92026919,
+     95736649,
+     193980106,
+     262414864,
+     390606756
+    ]
+   },
+   "bumps": {
+    "events": 4,
+    "stars": 4,
+    "tics": [
+     270771392,
+     286858039,
+     288160535,
+     344319320
+    ]
+   }
+  },
+  "15": {
+   "dips": {
+    "events": 3,
+    "stars": 3,
+    "tics": [
+     66692069,
+     92026919,
+     193980106
+    ]
+   },
+   "bumps": {
+    "events": 2,
+    "stars": 2,
+    "tics": [
+     288160535,
+     344319320
+    ]
+   }
+  },
+  "20": {
+   "dips": {
+    "events": 3,
+    "stars": 3,
+    "tics": [
+     66692069,
+     92026919,
+     193980106
+    ]
+   },
+   "bumps": {
+    "events": 2,
+    "stars": 2,
+    "tics": [
+     288160535,
+     344319320
+    ]
+   }
+  },
+  "25": {
+   "dips": {
+    "events": 3,
+    "stars": 3,
+    "tics": [
+     66692069,
+     92026919,
+     193980106
+    ]
+   },
+   "bumps": {
+    "events": 2,
+    "stars": 2,
+    "tics": [
+     288160535,
+     344319320
+    ]
+   }
+  }
+ },
+ "strongest_kept": [
+  {
+   "tic": 66692069,
+   "direction": "dip",
+   "score": 156.41,
+   "depth_ppm": 32502,
+   "hours": 2.0
+  },
+  {
+   "tic": 92026919,
+   "direction": "dip",
+   "score": 116.76,
+   "depth_ppm": 50109,
+   "hours": 2.0
+  },
+  {
+   "tic": 193980106,
+   "direction": "dip",
+   "score": 39.71,
+   "depth_ppm": 6796,
+   "hours": 6.0
+  },
+  {
+   "tic": 344319320,
+   "direction": "bump",
+   "score": 30.93,
+   "depth_ppm": 5648,
+   "hours": 2.0
+  },
+  {
+   "tic": 288160535,
+   "direction": "bump",
+   "score": 27.77,
+   "depth_ppm": 7133,
+   "hours": 2.0
+  },
+  {
+   "tic": 95736649,
+   "direction": "dip",
+   "score": 14.07,
+   "depth_ppm": 2119,
+   "hours": 3.0
+  }
+ ]
+}
