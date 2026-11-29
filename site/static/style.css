@@ -665,14 +665,14 @@ details.fold { margin-top: 8px; }
 .block { padding-top: 52px; }
 .block > h2 { margin-bottom: 6px; }
 .block > .intro { color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
-.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
-.glance > div { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-.glance dd { margin: 0; }
-.glance dd:not(.note) { order: -1; font: 700 1.85rem var(--serif); line-height: 1.1; }
-.glance dt { font-weight: 600; margin-top: 4px; }
-.glance .note { color: var(--muted); margin-top: 4px; font-size: .84rem; }
-@media (max-width: 860px) { .glance { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 380px) { .glance dd:not(.note) { font-size: 1.5rem; } }
+.glance-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+.glance-tiles > div { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.glance-tiles dd { margin: 0; }
+.glance-tiles dd:not(.note) { order: -1; font: 700 1.85rem var(--serif); line-height: 1.1; }
+.glance-tiles dt { font-weight: 600; margin-top: 4px; }
+.glance-tiles .note { color: var(--muted); margin-top: 4px; font-size: .84rem; }
+@media (max-width: 860px) { .glance-tiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 380px) { .glance-tiles dd:not(.note) { font-size: 1.5rem; } }
 
 .question { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
 .question > summary { list-style: none; display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; padding: 16px 18px; cursor: pointer; color: var(--text); }
@@ -741,7 +741,7 @@ details.fold { margin-top: 8px; }
   .js .drawer, .js .casepic .picpanel { display: block !important; }
   .casehero { background: none; }
   .casehero-grid { grid-template-columns: 1fr; }
-  .question, .drawer, .glance > div { break-inside: avoid; }
+  .question, .drawer, .glance-tiles > div { break-inside: avoid; }
 }
 #glance .animlab, #glance .orbitwrap { margin-top: 16px; }
 #glance .animlab h3, #glance .orbitwrap h3 { margin: 0 0 6px; }

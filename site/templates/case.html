@@ -80,7 +80,7 @@
 
 <section class="wrap block" id="glance">
   <h2>At a glance</h2>
-  <dl class="glance">
+  <dl class="glance-tiles">
     {% for g in pv.glance %}<div><dt>{{ g.label }}</dt><dd>{{ g.big }}</dd>{% if g.note %}<dd class="note">{{ g.note }}</dd>{% endif %}</div>{% endfor %}
   </dl>
   {% if c.images %}

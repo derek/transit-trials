@@ -1678,3 +1678,13 @@ def test_case_pointing_at_an_unknown_search_is_rejected(monkeypatch):
     case['run'] = dict(case['run'], number=None)
     with pytest.raises(site_build.SchemaError, match='no search number'):
         site_build.link_case_searches([case], runs)
+
+
+def test_searches_list_is_not_laid_out_as_case_tiles():
+    """The Searches list (.glance table) once picked up the case page's 'At a glance' tile grid because both
+    used the class 'glance': on phones each search became a half-width column (Derek, 29 Nov 2026).
+    The case-page tiles now have their own class, and no bare .glance rule may set a grid."""
+    css = open(os.path.join(ROOT, 'site', 'static', 'style.css')).read()
+    for m in re.finditer(r'(^|[}\s,])\.glance\s*(>\s*\w+\s*)?\{([^}]*)\}', css):
+        assert 'grid' not in m.group(3), 'a bare .glance rule sets a grid; it would reshape the Searches list'
+    assert 'class="glance-tiles"' in open(os.path.join(ROOT, 'site', 'templates', 'case.html')).read()
