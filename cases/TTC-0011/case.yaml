@@ -16,7 +16,7 @@ sources:
     claim: "A planet candidate from MIT's QLP faint-star search, alerted July 2026: a 0.05% dip every 11.24 days, about 3.5 Earth radii. Still undecided, with no follow-up observations listed."
 headline: A NASA candidate about three times Earth's size that passes every vetting test. A new pixel check rules out the one faint neighbour that was still in play.
 summary: |
-  NASA flagged a 0.05% dip every 11.24 days on a Sun-like star 387 parsecs away. Nobody had followed it up.
+  NASA flagged a 0.05% dip every 11.24 days on a Sun-like star 387 parsecs away. We found no follow-up on record.
 
   The dip looks right in every way we can test from the light curve. It is seen by two pipelines over 41 sectors,
   odd and even dips match, there is no second eclipse, and the shape fits this star. Gaia's speed measurements rule
@@ -54,7 +54,7 @@ tests:
   - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 4.7, 7.8; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
 caveats:
   - "The egg-shape test can't help at this period (11 days is too long for measurable stretching)."
-  - "No sectors newer than the discovery search yet, so no held-out test."
+  - "No sectors newer than the original search yet, so no held-out test."
 next_steps:
   - "High-resolution imaging to look for a companion within 2 arcseconds."
   - "Nothing is submitted to ExoFOP without Derek's go-ahead."

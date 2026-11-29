@@ -268,7 +268,7 @@
     "verdict": {"enum": ["strong", "survives", "weak", "lead", "convicted"],
                 "description": "The tier ladder, top to bottom: Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out."},
     "outcome": {"enum": ["pass", "fail", "caveat", "unmeasured", "info"]},
-    "origin": {"enum": ["own", "toi", "catalogue", "external"]},
+    "origin": {"enum": ["own", "known", "toi", "catalogue", "external"]},
     "pub_state": {"enum": ["none", "drafted", "archived", "submitted", "published"]},
     "who": {"enum": ["amateur", "professional", "data", "project"]}
   }

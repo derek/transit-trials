@@ -14,7 +14,7 @@ sources:
     claim: "A planet candidate from MIT's QLP faint-star search, alerted June 2026: a 0.5% dip every 26.66 days. Still undecided, with no follow-up observations listed."
 headline: A NASA candidate that turns out to be a pair of stars. Gaia measured the star swinging back and forth on exactly the dip's 26.7-day period.
 summary: |
-  NASA flagged a 0.8% dip every 26.66 days on a Sun-like star 336 parsecs away. Nobody had followed it up.
+  NASA flagged a 0.8% dip every 26.66 days on a Sun-like star 336 parsecs away. We found no follow-up on record.
 
   The quickest test settled it. Gaia measured this star's speed about 20 times and published an orbit: the star swings
   by ±35 km/s every 26.67 days. That matches the dip's period to 0.05%. A planet would move the star by well under
@@ -29,7 +29,7 @@ facts:
   - {label: Gaia speed scatter, value: "17.2 km/s (planets stay under 8.4)", source: data/vgates.json}
 tests:
   - {test: known, outcome: info, result: "TOI-7761.01 from MIT's faint-star search; no other TOI, NASA detection or variable star at a related period within 10 arcminutes; no papers."}
-  - {test: companion, outcome: fail, result: "Gaia DR3 lists a one-sided spectroscopic orbit with period 26.668 ± 0.013 days, the dip's period, and a ±34.7 km/s swing: the companion weighs at least 0.60 solar masses. Gaia's speed scatter (17.2 km/s) also fails the validated 8.4 km/s cut."}
+  - {test: companion, outcome: fail, result: "Gaia DR3 lists a one-sided spectroscopic orbit with period 26.668 ± 0.013 days, the dip's period, and a ±34.7 km/s swing: the companion weighs at least 0.60 solar masses. Gaia's speed scatter (17.2 km/s) also fails the calibrated 8.4 km/s cut."}
   - {test: density, outcome: fail, result: "The dip only fits as a grazing eclipse; the fitted star density (9.4 g/cc) is ten times our measured 0.95 g/cc."}
   - {test: pixels, outcome: pass, result: "The dip is on the target: every other Gaia star fits worse by Δχ² 94 or more; fake dips on the target and on the bright neighbour 32\" away come back where they were put."}
   - {test: odd_even, outcome: pass, result: "Odd and even dips match within 1.1σ (7,408 vs 7,993 ppm)."}

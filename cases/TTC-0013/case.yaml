@@ -14,10 +14,10 @@ sources:
     claim: "A planet candidate from MIT's QLP faint-star search, alerted October 2025: a 0.06% dip every 13.17 days, about 1.6 Earth radii. Still undecided, with no follow-up observations listed."
 headline: A NASA candidate about 1.6 times Earth's size around a nearby orange dwarf star. It survives every vetting test we have.
 summary: |
-  NASA flagged a 0.06% dip every 13.17 days on an orange (K-type) dwarf star only 116 parsecs away. Nobody had followed it up.
+  NASA flagged a 0.06% dip every 13.17 days on an orange (K-type) dwarf star only 116 parsecs away. We found no follow-up on record.
 
   It passes every test we ran. The dip comes from the target's direction, keeps time and depth in data the
-  discovery search never used, and has exactly the shape expected for this star. Gaia's speed measurements rule out a
+  original search never used, and has exactly the shape expected for this star. Gaia's speed measurements rule out a
   star orbiting the target. On the target, the body is about 1.6 to 1.8 times Earth's size. A small companion star
   hosting the dip would make the shape wrong, and a larger one would still leave a planet-sized body.
 
@@ -35,7 +35,7 @@ triceratops: {runs: ["data/triceratops_20runs_2026-11-28.json"], adjusted: false
 tests:
   - {test: known, outcome: info, result: "TOI-7552.01 from MIT's faint-star search; no other TOI, NASA detection or variable star at a related period within 10 arcminutes; no papers. Our own K-dwarf search had flagged this star at half the period; that period is ruled out (no dip at phase 0.5)."}
   - {test: second_pipeline, outcome: pass, result: "TESS-SPOC (20 sectors) and QLP (26 sectors) both show it: 585 ± 54 and 736 ± 65 ppm."}
-  - {test: holdout, outcome: pass, result: "Sectors newer than the discovery search show 862 ± 197 ppm at the predicted times (1.0σ from the rest)."}
+  - {test: holdout, outcome: pass, result: "Sectors newer than the original search show 862 ± 197 ppm at the predicted times (1.0σ from the rest)."}
   - {test: odd_even, outcome: pass, result: "Odd and even dips match (0.1σ)."}
   - {test: secondary, outcome: pass, result: "No second eclipse: 57 ± 57 ppm at phase 0.5, and nothing beyond noise anywhere from phase 0.1 to 0.9."}
   - {test: density, outcome: pass, result: "The dip's shape gives a star density of 2.6 g/cc (1.3-3.5), matching our 3.4 g/cc for this K dwarf; the path crosses near the middle (b 0.4)."}
