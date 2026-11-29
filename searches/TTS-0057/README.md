@@ -1,7 +1,33 @@
 # TTS-0057: blind test of the vetting pipeline
 
-**Status (28 Nov 2026): set up, not run yet.** The sample is drawn and the answer key is sealed; the run is
-scheduled in the cloud for tonight. No result exists yet, so nothing here says how the pipeline did.
+**Result (29 Nov 2026): the pipeline did not pass its blind test.** It let no false positive through
+(all 20 ruled out), but it also ruled out 14 of the 20 real planets and kept only 2, so it did not keep clearly more
+real planets than false positives (pass mark C1 missed; C2, no false positive at "Strong candidate", met). Full
+numbers, every star and the four alternative ways of counting: [RESULTS.md](RESULTS.md).
+
+## What the result means
+
+- **A "Vetted" from us is worth something; a "Ruled out" is not, yet.** Both signals the pipeline kept were real
+  planets, and none of the 20 false positives got past it. But 14 of the 20 ruled-out real planets show that being
+  ruled out by our cheap checks is weak evidence that a signal is not a planet.
+- **It sorts by throwing out almost everything.** Kept: planets 2 of 20 (10%, 95% range 3-30%), false positives
+  0 of 20 (under 15%). The difference, +10 points, has a 95% range of -8 to +30 points, which includes zero.
+- **One check does most of the damage.** The "light is flat between dips" check (G1_oot) ruled out 8 real planets
+  and 10 false positives: it fires on both about equally, so it is not telling them apart. Next: the
+  secondary-eclipse check (3 planets), the seasons check (3), "one dip carries the signal" (2) and LEO-Vetter (2).
+  Many of the planets here are hot Jupiters (12 of 20 were giant-sized), whose own glow and second eclipse are real
+  and trip these checks, as the giant-gate study (TTS-0054) already found. The 8 smaller planets did no better:
+  none kept, 6 ruled out, 2 not settled.
+- **Past "nothing found" searches may have missed planets.** Most of our searches rely on the same cheap checks.
+  This sample is mostly giant planets around Sun-like stars, not the small planets around red dwarfs those searches
+  look for, so it does not say how many they missed, only that the checks lose real planets far more often than
+  the planted fakes suggested.
+- **No rule may now be tuned on these 40 stars.** They are spent as a blind test; any fix must be checked on fresh stars.
+
+Unchanged by the two corrections and the Gaia question: the result fails C1 every way it is counted
+(RESULTS.md). One more note: TRICERATOPS stopped with an error on two signals (BT-37, BT-40, both real planets,
+both "not settled" for another reason anyway); the Gaia archive was down for maintenance during part of the run,
+but no test result was lost to it.
 
 ## In plain words
 
@@ -41,13 +67,16 @@ Two corrections were made after the draw and before any run; both are reported b
 | `scripts/run_blind.py` | runs the frozen pipeline, one star per process, saving after each star |
 | `scripts/run_tonight.sh` | sets up a fresh cloud machine and starts or resumes the run |
 | `scripts/score.py` | opens the key once all 40 are done and writes `RESULTS.md` |
+| `RESULTS.md`, `data/numbers.json` | the scored result (written by `score.py`) |
 | `data/sample.csv` | the 40 blind signals (no labels) |
 
 Per-star results: `/mnt/project-files/blind-test/TTS-0057/run/stars/` (project folder, not the repo).
 Re-create the draw: `python3 scripts/pick_sample.py --small-key <answer_key_small.jsonl.gz> --verdicts <verdicts.pkl>
 --toi <toi.pkl> --dry-run` (the inputs as of 28 Nov 2026; the TOI list was fetched 2026-11-28T04:12Z).
 
-Expected run time: about 1 to 1.5 days on one process. Measured in the smoke test on two stars outside the
+Actual run (29 Nov, 04:24-16:57 UTC with one machine reset): 8.0 hours of work in total; median 0.2 minutes per star
+(most were ruled out by a cheap check), longest 221 minutes (`data/numbers.json`, `seconds`).
+Expected beforehand: about 1 to 1.5 days on one process. Measured in the smoke test on two stars outside the
 sample (28 Nov): 5-23 minutes of search and deep tests per star, and about 4 minutes per TRICERATOPS run, so
 about 85 minutes for the 20 runs on each signal no kill test ruled out.
 
