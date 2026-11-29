@@ -1,0 +1,49 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "cutoffs": {
+  "coherent": 14.86,
+  "semi": 12.0
+ },
+ "git_dirty": true,
+ "git_sha": "7962028d8413a0ba302c068ff76d54a5b6d25141",
+ "how": "ticmatch.py -> fetch.py list_all.csv -> srch.py K 4 (NUMBA_NUM_THREADS=1) -> triage.py run --floor 12 -> analyse.py run out --record -> toi_recovery.py run out; inject_run.py K 4 15 76 (0.7-4 Re) and RP_RE=4,10 inject_run.py K 4 10 77 -> record_inject.py ... --record",
+ "inputs": {
+  "searches/TTS-0077/data/banyan_members_gagne2018.csv": "e242ff300a9c48ce17dbc61171f12059cc651c1c2534ac1968a31431f22dcf6c",
+  "searches/TTS-0077/data/sample.csv": "6f1d1201612813949edbd563fee161ae69cad8504dc2aa1e71f6c526cc8a0ff3"
+ },
+ "light_curves": "TESS-SPOC FFI light curves via lccache (scripts/mastpatch.py routes downloads through MAST download API; shared-cache cap unchanged)",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "young-moving-groups-s1",
+ "search_code_sha": "7962028 (search, triage, injections)",
+ "star_list": "Gagne et al. 2018 (BANYAN Sigma, ApJ 856, 23) bona fide members, VizieR J/ApJ/856/23/members via vizier.cfa.harvard.edu; TIC v8.2 (IV/39/tic82) by 2MASS id",
+ "toi_list_fetched_utc": "2026-11-29T05:59:14Z",
+ "unmeasured": 53,
+ "utc": "2026-11-29T16:37:55Z",
+ "verdict_runs": {
+  "injected_0.7-4Re": "2026-11-29_young-moving-groups-s1_73a001",
+  "injected_4-10Re": "2026-11-29_young-moving-groups-s1_150110",
+  "inverted": "2026-11-29_young-moving-groups-s1_4f628b",
+  "no_lightcurve": "2026-11-29_young-moving-groups-s1_b0520a",
+  "real": "2026-11-29_young-moving-groups-s1_d03157"
+ }
+}
