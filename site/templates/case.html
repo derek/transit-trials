@@ -142,7 +142,7 @@
       <span class="qcount">{{ q.n }} check{{ 's' if q.n != 1 }}<small>{{ q.bits }}</small></span>
     </summary>
     <ul class="qtests">
-      {% for t in q.tests %}<li><span class="qtname">{{ t.info.name }}</span> {{ outcome_badge(t.outcome) }}</li>{% endfor %}
+      {% for t in q.tests %}<li><span class="qtname">{{ t.info.name }}{% if t.label is defined %}<small>{{ t.label }}</small>{% endif %}</span> {{ outcome_badge(t.outcome) }}</li>{% endfor %}
     </ul>
     <p class="qmore"><a href="#tests" data-open="tests">Read these tests in full</a></p>
   </details>
@@ -221,7 +221,7 @@
       {% for t in c.tests %}
       <li class="o-{{ t.outcome }}">
         <div class="trialhead">
-          <h4>{{ t.info.name }}</h4>
+          <h4>{{ t.info.name }}{% if t.label is defined %}<small>{{ t.label }}</small>{% endif %}</h4>
           {{ outcome_badge(t.outcome) }}
         </div>
         <p class="q">{{ t.info.question }} <span class="impostor">Guards against: {{ t.info.impostor|lower }}.</span></p>

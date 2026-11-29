@@ -23,8 +23,8 @@ facts:
   - {label: Size if a planet, value: "8.5 Earth radii (0.76 of Jupiter)", source: data/fit.json}
   - {label: Period estimate, value: "about 131 days (90% range 118 to 166)", note: "assumes a circular orbit; periods under 60 days are excluded by the data coverage", source: data/fit.json}
 tests:
-  - {test: known, outcome: pass, result: "Not a TOI, CTOI or NASA detection; zero hits in ADS."}
-  - {test: known, outcome: pass, result: "SIMBAD, unreachable during the first run, was reached through its Harvard mirror on 26 Nov 2026: it lists the star only as a high-proper-motion star, with no papers. The nearest known eclipsing binary is 165 arcseconds away and about 2,000 times fainter than the target, far too faint to make a 0.68% dip. (source: searches/TTS-0023/data/catalogue_check.log)"}
+  - {test: known, label: "NASA's lists", outcome: pass, result: "Not a TOI, CTOI or NASA detection; zero hits in ADS."}
+  - {test: known, label: "SIMBAD by position", outcome: pass, result: "SIMBAD, unreachable during the first run, was reached through its Harvard mirror on 26 Nov 2026: it lists the star only as a high-proper-motion star, with no papers. The nearest known eclipsing binary is 165 arcseconds away and about 2,000 times fainter than the target, far too faint to make a 0.68% dip. (source: searches/TTS-0023/data/catalogue_check.log)"}
   - {test: null_run, outcome: pass, result: "Its score (SES 39.7) is above 30.9, the strongest event the same search found in upside-down data of 12,820 stars after all gates. The margin is 28%, which is small: upside-down data only imitates noise that is as likely to go up as down, so this shows the dip is not ordinary scatter. The case rests on the other tests below, not on the score."}
   - {test: asteroid, outcome: pass, result: "No known asteroid within 3 arcminutes at the time of the event."}
   - {test: second_pipeline, outcome: pass, result: "MIT's independent QLP light curve shows the same dip (6,975 ppm)."}
