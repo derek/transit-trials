@@ -1,0 +1,146 @@
+{
+ "54041318": {
+  "source_id": 5444579584143402624,
+  "P_true": 2.097976535852113,
+  "T0_main_btjd": 1546.495442986507,
+  "ephemeris_note": "T0 + n*P, plus c x the Gaia-orbit delay (scripts/orbit.py)",
+  "depth_main": 0.053272436489852026,
+  "depth_second": 0.043088363299829235,
+  "second_phase": 0.5,
+  "dur_h": 2.1544958619421433,
+  "eclipse_time_fraction": 0.08557832690706883,
+  "c": 1.160503802523997,
+  "c_err": 0.03332411214263208,
+  "c_by_eclipse": {
+   "main": {
+    "c": 1.2600700578674047,
+    "c_err": 0.04491269311303639,
+    "n": 67
+   },
+   "second": {
+    "c": 0.9802685976188883,
+    "c_err": 0.04374109780129107,
+    "n": 68
+   }
+  },
+  "predicted_swing_ptp_min": 6.714259917817341,
+  "fitted_swing_ptp_min": 7.791924165761485,
+  "rms_line_min": 2.387490064867681,
+  "rms_gaia_min": 0.9065324512173656,
+  "n_eclipses": 135,
+  "sectors_timed": 7,
+  "gaia_dr3": [
+   {
+    "nss_solution_type": "Orbital",
+    "period": 287.58562002164496,
+    "period_error": 0.7861161,
+    "t_periastron": 141.04981226452873,
+    "eccentricity": 0.2354389113078578,
+    "eccentricity_error": 0.05437455,
+    "semi_amplitude_primary": null,
+    "inclination": null,
+    "significance": 49.885174,
+    "parallax": 3.9836435386460254
+   }
+  ],
+  "used_solution": "Orbital",
+  "sign_known": false,
+  "A_s": 232.56779254980472
+ },
+ "324115214": {
+  "source_id": 5192002208254064768,
+  "P_true": 1.1230756392554186,
+  "T0_main_btjd": 1602.3025932977182,
+  "ephemeris_note": "T0 + n*P, plus c x the Gaia-orbit delay (scripts/orbit.py)",
+  "depth_main": 0.03353493898480786,
+  "depth_second": 0.02941178637585118,
+  "second_phase": 0.5025000000000001,
+  "dur_h": 1.494503545598151,
+  "eclipse_time_fraction": 0.11089365469252685,
+  "c": -0.4529633389703499,
+  "c_err": 0.04313558404136071,
+  "c_by_eclipse": {
+   "main": {
+    "c": -0.39278996292260493,
+    "c_err": 0.048026252289408634,
+    "n": 148
+   },
+   "second": {
+    "c": -0.5052712589435825,
+    "c_err": 0.07013015831352133,
+    "n": 150
+   }
+  },
+  "predicted_swing_ptp_min": 9.588035706330503,
+  "fitted_swing_ptp_min": 4.343028667706402,
+  "rms_line_min": 1.482869668324994,
+  "rms_gaia_min": 1.2772486576245068,
+  "n_eclipses": 298,
+  "sectors_timed": 7,
+  "gaia_dr3": [
+   {
+    "nss_solution_type": "AstroSpectroSB1",
+    "period": 260.80827578305855,
+    "period_error": 0.9832705,
+    "t_periastron": 6.9876763897443785,
+    "eccentricity": 0.6212313294688634,
+    "eccentricity_error": 0.08885304,
+    "semi_amplitude_primary": null,
+    "inclination": null,
+    "significance": 13.125535,
+    "parallax": 1.929456211424116
+   }
+  ],
+  "used_solution": "AstroSpectroSB1",
+  "sign_known": true,
+  "A_s": 349.9967666348182
+ },
+ "399694500": {
+  "source_id": 2559471861814060672,
+  "P_true": 0.9443328605237387,
+  "T0_main_btjd": 1386.4842629521856,
+  "ephemeris_note": "T0 + n*P, plus c x the Gaia-orbit delay (scripts/orbit.py)",
+  "depth_main": 0.0209600529323698,
+  "depth_second": 0.01387367239519377,
+  "second_phase": 0.4975,
+  "dur_h": 0.8049576530879048,
+  "eclipse_time_fraction": 0.07103406778282478,
+  "c": -1.3191771652994693,
+  "c_err": 0.07414325587447697,
+  "c_by_eclipse": {
+   "main": {
+    "c": -1.2496958507681342,
+    "c_err": 0.07833242901343965,
+    "n": 139
+   },
+   "second": {
+    "c": -1.4176688160357913,
+    "c_err": 0.1330194959824375,
+    "n": 137
+   }
+  },
+  "predicted_swing_ptp_min": 7.654177953201165,
+  "fitted_swing_ptp_min": 10.097216775001607,
+  "rms_line_min": 4.720420126168416,
+  "rms_gaia_min": 3.397296345342828,
+  "n_eclipses": 276,
+  "sectors_timed": 6,
+  "gaia_dr3": [
+   {
+    "nss_solution_type": "Orbital",
+    "period": 612.3888389623181,
+    "period_error": 5.634634,
+    "t_periastron": 224.2283422882466,
+    "eccentricity": 0.3777070235638288,
+    "eccentricity_error": 0.042621367,
+    "semi_amplitude_primary": null,
+    "inclination": null,
+    "significance": 60.26059,
+    "parallax": 4.029614760947069
+   }
+  ],
+  "used_solution": "Orbital",
+  "sign_known": false,
+  "A_s": 290.47101111592974
+ }
+}

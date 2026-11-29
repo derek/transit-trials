@@ -1,6 +1,6 @@
 {
  "tic": 233193944,
- "checked_utc": "2026-11-28T11:50:56Z",
+ "checked_utc": "2026-11-29T09:34:09Z",
  "status": "found",
  "names": [
   "TIC 233193944",
@@ -386,9 +386,9 @@
   {
    "source": "VizieR",
    "query": "all catalogues within 2\"",
-   "status": "unmeasured",
-   "n": null,
-   "error": "vizier.cfa.harvard.edu: ChunkedEncodingError",
+   "status": "ok",
+   "n": 165,
+   "error": null,
    "core": false
   },
   {
@@ -568,7 +568,8 @@
    "id": "2005AJ....129.2420M",
    "url": "https://ui.adsabs.harvard.edu/abs/2005AJ....129.2420M/abstract",
    "via": [
-    "SIMBAD"
+    "SIMBAD",
+    "VizieR J/AJ/129/2420"
    ],
    "title": "Statistical Constraints for Astrometric Binaries with Nonlinear Motion",
    "year": "2005",
@@ -623,7 +624,8 @@
    "id": "2007A&A...464..377F",
    "url": "https://ui.adsabs.harvard.edu/abs/2007A%26A...464..377F/abstract",
    "via": [
-    "SIMBAD"
+    "SIMBAD",
+    "VizieR J/A+A/464/377"
    ],
    "title": "Proper-motion binaries in the Hipparcos catalogue. Comparison with radial velocity data",
    "year": "2007",
@@ -840,6 +842,17 @@
    "pub": "Astronomy and Astrophysics"
   },
   {
+   "id": "2016AJ....151...59C",
+   "url": "https://ui.adsabs.harvard.edu/abs/2016AJ....151...59C/abstract",
+   "via": [
+    "VizieR J/AJ/151/59"
+   ],
+   "title": "The Catalog of Earth-Like Exoplanet Survey Targets (CELESTA): A Database of Habitable Zones Around Nearby Stars",
+   "year": "2016",
+   "first_author": "Chandler, Colin Orion",
+   "pub": "The Astronomical Journal"
+  },
+  {
    "id": "2016ApJ...826..171G",
    "url": "https://ui.adsabs.harvard.edu/abs/2016ApJ...826..171G/abstract",
    "via": [
@@ -904,6 +917,17 @@
    "year": "2018",
    "first_author": "Ruiz-Dern, L.",
    "pub": "Astronomy and Astrophysics"
+  },
+  {
+   "id": "2018AJ....155...39O",
+   "url": "https://ui.adsabs.harvard.edu/abs/2018AJ....155...39O/abstract",
+   "via": [
+    "VizieR J/AJ/155/39"
+   ],
+   "title": "Variability Properties of Four Million Sources in the TESS Input Catalog Observed with the Kilodegree Extremely Little Telescope Survey",
+   "year": "2018",
+   "first_author": "Oelkers, Ryan J.",
+   "pub": "The Astronomical Journal"
   },
   {
    "id": "2018SciBu..63.1411Z",
@@ -987,7 +1011,8 @@
    "id": "2021ApJS..254...42B",
    "url": "https://ui.adsabs.harvard.edu/abs/2021ApJS..254...42B/abstract",
    "via": [
-    "SIMBAD"
+    "SIMBAD",
+    "VizieR J/ApJS/254/42"
    ],
    "title": "The Hipparcos-Gaia Catalog of Accelerations: Gaia EDR3 Edition",
    "year": "2021",
@@ -1006,6 +1031,17 @@
    "pub": "Journal of Molecular Structure"
   },
   {
+   "id": "2022A&A...657A...7K",
+   "url": "https://ui.adsabs.harvard.edu/abs/2022A%26A...657A...7K/abstract",
+   "via": [
+    "VizieR J/A+A/657/A7"
+   ],
+   "title": "Stellar and substellar companions from Gaia EDR3. Proper-motion anomaly and resolved common proper-motion pairs",
+   "year": "2022",
+   "first_author": "Kervella, Pierre",
+   "pub": "Astronomy and Astrophysics"
+  },
+  {
    "id": "2022ApJS..258...16P",
    "url": "https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract",
    "via": [
@@ -1021,11 +1057,23 @@
    "id": "2022ApJS..259...50S",
    "url": "https://ui.adsabs.harvard.edu/abs/2022ApJS..259...50S/abstract",
    "via": [
-    "SIMBAD"
+    "SIMBAD",
+    "VizieR J/ApJS/259/50"
    ],
    "title": "New Pulsating Stars Detected in EA-type Eclipsing-binary Systems Based on TESS Data",
    "year": "2022",
    "first_author": "Shi, Xiang-dong",
+   "pub": "The Astrophysical Journal Supplement Series"
+  },
+  {
+   "id": "2023ApJS..266...18Z",
+   "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..266...18Z/abstract",
+   "via": [
+    "VizieR J/ApJS/266/18"
+   ],
+   "title": "Searching for Double-line Spectroscopic Binaries in the LAMOST Medium-resolution Spectroscopic Survey with Deep Learning",
+   "year": "2023",
+   "first_author": "Zheng, Zepeng",
    "pub": "The Astrophysical Journal Supplement Series"
   },
   {
@@ -1038,6 +1086,28 @@
    "year": "2023",
    "first_author": "Fetherolf, Tara",
    "pub": "The Astrophysical Journal Supplement Series"
+  },
+  {
+   "id": "2024A&A...692A.150B",
+   "url": "https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.150B/abstract",
+   "via": [
+    "VizieR J/A+A/692/A150"
+   ],
+   "title": "Exoplanets across galactic stellar populations with PLATO: Estimating exoplanet yields around FGK stars for the thin disk, thick disk, and stellar halo",
+   "year": "2024",
+   "first_author": "Boettner, C.",
+   "pub": "Astronomy and Astrophysics"
+  },
+  {
+   "id": "2024A&A...692A.247B",
+   "url": "https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.247B/abstract",
+   "via": [
+    "VizieR J/A+A/692/A247"
+   ],
+   "title": "Searching for compact hierarchical triple system candidates in astrometric binaries and accelerated solutions",
+   "year": "2024",
+   "first_author": "Bashi, D.",
+   "pub": "Astronomy and Astrophysics"
   },
   {
    "id": "2024Heliy..1027301M",
@@ -1060,6 +1130,39 @@
    "year": "2024",
    "first_author": "Freitas, Florencio Porto",
    "pub": "Nature"
+  },
+  {
+   "id": "2025A&A...703A.240K",
+   "url": "https://ui.adsabs.harvard.edu/abs/2025A%26A...703A.240K/abstract",
+   "via": [
+    "VizieR J/A+A/703/A240"
+   ],
+   "title": "Automated all-sky detection of \u03b3 Doradus/\u03b4 Scuti hybrids in TESS data from positive unlabelled (PU) learning",
+   "year": "2025",
+   "first_author": "Kliapets, Mykyta",
+   "pub": "Astronomy and Astrophysics"
+  },
+  {
+   "id": "2025AJ....170..287V",
+   "url": "https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract",
+   "via": [
+    "VizieR J/AJ/170/287"
+   ],
+   "title": "ExoMiner++: Enhanced Transit Classification and a New Vetting Catalog for 2-minute TESS Data",
+   "year": "2025",
+   "first_author": "Valizadegan, Hamed",
+   "pub": "The Astronomical Journal"
+  },
+  {
+   "id": "2025ApJS..276...57G",
+   "url": "https://ui.adsabs.harvard.edu/abs/2025ApJS..276...57G/abstract",
+   "via": [
+    "VizieR J/ApJS/276/57"
+   ],
+   "title": "Classification of Periodic Variable Stars from TESS",
+   "year": "2025",
+   "first_author": "Gao, Xinyi",
+   "pub": "The Astrophysical Journal Supplement Series"
   },
   {
    "id": "2025NatSR..15.4340C",
@@ -1107,6 +1210,1317 @@
    "n": 1,
    "nearest_arcsec": 0.03,
    "worth_reading": true
+  },
+  {
+   "table": "I/146/ppm1",
+   "all_catalogue": true,
+   "title": "Catalogue PPM-North",
+   "n": 1,
+   "nearest_arcsec": 0.81,
+   "worth_reading": false
+  },
+  {
+   "table": "I/196/main",
+   "all_catalogue": true,
+   "title": "Main Catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "I/196/annex1",
+   "all_catalogue": true,
+   "title": "Double and Multiple System Components",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": true
+  },
+  {
+   "table": "I/197A/tic",
+   "all_catalogue": true,
+   "title": "The catalogue, zones 0/37.5deg",
+   "n": 1,
+   "nearest_arcsec": 1.22,
+   "worth_reading": false
+  },
+  {
+   "table": "I/239/hip_main",
+   "all_catalogue": true,
+   "title": "The Hipparcos Main Catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "I/239/tyc_main",
+   "all_catalogue": true,
+   "title": "The main part of Tycho Catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "I/243/out",
+   "all_catalogue": true,
+   "title": "* output (out of 526,280,881 stars)",
+   "n": 1,
+   "nearest_arcsec": 0.95,
+   "worth_reading": false
+  },
+  {
+   "table": "I/246/act",
+   "all_catalogue": true,
+   "title": "Full ACT catalog, originally split into 48 files, each 30min wide",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "I/250/catalog",
+   "all_catalogue": true,
+   "title": "The TRC catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
+  },
+  {
+   "table": "I/252/out",
+   "all_catalogue": true,
+   "title": "* output (out of 526,280,881 stars)",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "I/254/out",
+   "all_catalogue": true,
+   "title": "output (out of 25,258,765 positions)",
+   "n": 1,
+   "nearest_arcsec": 1.01,
+   "worth_reading": false
+  },
+  {
+   "table": "I/255/out",
+   "all_catalogue": true,
+   "title": "output (out of 25,258,765 positions)",
+   "n": 1,
+   "nearest_arcsec": 0.72,
+   "worth_reading": false
+  },
+  {
+   "table": "I/256/stars",
+   "all_catalogue": true,
+   "title": "Star catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.83,
+   "worth_reading": false
+  },
+  {
+   "table": "I/259/tyc2",
+   "all_catalogue": true,
+   "title": "*The Tycho-2 main catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "I/260/ccdmhipn",
+   "all_catalogue": true,
+   "title": "The Catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "I/261/fonac",
+   "all_catalogue": true,
+   "title": "The FONAC Catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.2,
+   "worth_reading": false
+  },
+  {
+   "table": "I/267/out",
+   "all_catalogue": true,
+   "title": "Output",
+   "n": 1,
+   "nearest_arcsec": 0.86,
+   "worth_reading": false
+  },
+  {
+   "table": "I/274/ccdm",
+   "all_catalogue": true,
+   "title": "The Catalogue of Components of Double and Multiple",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": true
+  },
+  {
+   "table": "I/276/catalog",
+   "all_catalogue": true,
+   "title": "*Main TDSC catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "I/280B/ascc",
+   "all_catalogue": true,
+   "title": "ASCC-2.5 V3: All-sky Compiled Catalogue of 2.5 million stars, 3rd version",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "I/284/out",
+   "all_catalogue": true,
+   "title": "data (around 0+0)",
+   "n": 1,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
+  },
+  {
+   "table": "I/294A/ucac2bss",
+   "all_catalogue": true,
+   "title": "UCAC Bright Star Supplement",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "I/297/out",
+   "all_catalogue": true,
+   "title": "Example of the an output of NOMAD-1",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "I/305/out",
+   "all_catalogue": true,
+   "title": "records of GSC2.3.2 (near 0+0)",
+   "n": 1,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
+  },
+  {
+   "table": "I/306A/stars",
+   "all_catalogue": true,
+   "title": "Stars with FONAK1, AC2000, UCAC2, GSC numbers",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "I/311/hip2",
+   "all_catalogue": true,
+   "title": "The Astrometric Catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "I/312/sample",
+   "all_catalogue": true,
+   "title": "PPMX Sample",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "I/317/sample",
+   "all_catalogue": true,
+   "title": "Example of formatted output",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "I/322A/out",
+   "all_catalogue": true,
+   "title": "UCAC4 output (out of 113780093 stars)",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "I/333/upc",
+   "all_catalogue": true,
+   "title": "URAT Parallax Catalog",
+   "n": 1,
+   "nearest_arcsec": 1.15,
+   "worth_reading": false
+  },
+  {
+   "table": "I/337/tgas",
+   "all_catalogue": true,
+   "title": "TGAS: Subset of GaiaSource comprising those stars in the Hipparcos and Tycho-2 Catalogues for which a full 5-parameter astrometric solution has been possible in Gaia Data Release (TgasSource)",
+   "n": 1,
+   "nearest_arcsec": 1.25,
+   "worth_reading": false
+  },
+  {
+   "table": "I/337/tgasptyc",
+   "all_catalogue": true,
+   "title": "TGAS supplement with BT and VT magnitudes",
+   "n": 1,
+   "nearest_arcsec": 1.25,
+   "worth_reading": false
+  },
+  {
+   "table": "I/340/ucac5",
+   "all_catalogue": true,
+   "title": "UCAC5 catalog (107,758,513 sources)",
+   "n": 1,
+   "nearest_arcsec": 0.41,
+   "worth_reading": false
+  },
+  {
+   "table": "I/342/f3",
+   "all_catalogue": true,
+   "title": "Star data file",
+   "n": 1,
+   "nearest_arcsec": 1.04,
+   "worth_reading": false
+  },
+  {
+   "table": "I/347/gaia2dis",
+   "all_catalogue": true,
+   "title": "Estimating distances from parallaxes (1331909727 sources)",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "I/348/catalog",
+   "all_catalogue": true,
+   "title": "Catalog",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "I/350/tyc2tdsc",
+   "all_catalogue": true,
+   "title": "Tycho-2 merged with the TDSC catalog and TDSC supplement",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "I/352/gedr3dis",
+   "all_catalogue": true,
+   "title": "Estimating distances from parallaxes (1467744818 sources)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "I/355/gaiadr3",
+   "all_catalogue": true,
+   "title": "Gaia DR3 source catalog (1811709771 sources)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "I/355/paramsup",
+   "all_catalogue": true,
+   "title": "Additional parameters from the Apsis processing chain, compared to the main table astrophysical parameters, from modules that produce more than one result for a parameter (473020612 sources) (astrophysical_parameters_supp)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "I/355/xpsummary",
+   "all_catalogue": true,
+   "title": "Auxiliary information about the mean BP/RP spectrum (219197643 sources) (xp_summary)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "I/355/xpsample",
+   "all_catalogue": true,
+   "title": "BP/RP externally calibrated sampled mean spectrum (11822651939 rows) (xp_sampled_mean_spectrum)",
+   "n": 343,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "I/355/xpcont",
+   "all_catalogue": true,
+   "title": "Mean BP and RP spectra based on the continuous representation in basis functions (219197643 rows) (gaia_dr3_xpcont)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "I/357/acc9",
+   "all_catalogue": true,
+   "title": "Non-single-star astrometric models for sources having a non-linear proper motion which is compatible with an acceleration solution, Acceleration model with 9 parameters (nss_acceleration_astro 9)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": true
+  },
+  {
+   "table": "I/363/gaia_rv_dr3",
+   "all_catalogue": true,
+   "title": "the catalog, as in VizieR version",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "II/168/ubvmeans",
+   "all_catalogue": true,
+   "title": "Catalog Data",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "II/246/out",
+   "all_catalogue": true,
+   "title": "2MASS Point Source Catalogue, output (on a total of 470,992,970 sources)",
+   "n": 1,
+   "nearest_arcsec": 0.22,
+   "worth_reading": false
+  },
+  {
+   "table": "II/271A/patch2",
+   "all_catalogue": true,
+   "title": "*Properties of objects detected repeatedly during the Mark IV survey of northern sky (V.2)",
+   "n": 1,
+   "nearest_arcsec": 0.47,
+   "worth_reading": false
+  },
+  {
+   "table": "II/297/irc",
+   "all_catalogue": true,
+   "title": "AKARI/IRC All-Sky Survey Point Source Catalogue (Version 1.0)",
+   "n": 1,
+   "nearest_arcsec": 0.93,
+   "worth_reading": false
+  },
+  {
+   "table": "II/328/allwise",
+   "all_catalogue": true,
+   "title": "*the AllWISE data release (among 747,634,026 sources) (updated version, 16-Feb-2021)",
+   "n": 1,
+   "nearest_arcsec": 0.9,
+   "worth_reading": false
+  },
+  {
+   "table": "II/336/apass9",
+   "all_catalogue": true,
+   "title": "The APASS catalog, output (on a total of 62 million sources)",
+   "n": 1,
+   "nearest_arcsec": 0.7,
+   "worth_reading": false
+  },
+  {
+   "table": "II/346/jsdc_v2",
+   "all_catalogue": true,
+   "title": "Stellar diameters catalogue, version 2",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "II/354/tgasext",
+   "all_catalogue": true,
+   "title": "E(J-Ks), E(B-V), Rv and Av for Gaia DR1 TGAS stars",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "II/361/mdfc-v10",
+   "all_catalogue": true,
+   "title": "Mid-infrared stellar Diameters and Fluxes compilation Catalogue (MDF), version 10",
+   "n": 1,
+   "nearest_arcsec": 0.05,
+   "worth_reading": false
+  },
+  {
+   "table": "II/374/table2",
+   "all_catalogue": true,
+   "title": "Catalogue with RGB magnitudes for Gaia DR3 objects",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "II/389/ps1_dr2",
+   "all_catalogue": true,
+   "title": "Pan-STARRS DR2 catalog, output (on a total of 1,868,236,315 sources)",
+   "n": 2,
+   "nearest_arcsec": 1.88,
+   "worth_reading": false
+  },
+  {
+   "table": "III/190B/web",
+   "all_catalogue": true,
+   "title": "Catalogue WEB (version 2, February 1996)",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "III/213/catalog",
+   "all_catalogue": true,
+   "title": "Catalogue (version 1, decembre 1999)",
+   "n": 1,
+   "nearest_arcsec": 1.0,
+   "worth_reading": false
+  },
+  {
+   "table": "III/231/catalog",
+   "all_catalogue": true,
+   "title": "Main Catalog",
+   "n": 1,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
+  },
+  {
+   "table": "III/244/catalog",
+   "all_catalogue": true,
+   "title": "Catalog of rotational velocities",
+   "n": 1,
+   "nearest_arcsec": 1.0,
+   "worth_reading": false
+  },
+  {
+   "table": "III/249/catalog",
+   "all_catalogue": true,
+   "title": "Stellar radial velocities bibliographic catalogue, 2012 version",
+   "n": 1,
+   "nearest_arcsec": 1.0,
+   "worth_reading": false
+  },
+  {
+   "table": "III/252/table8",
+   "all_catalogue": true,
+   "title": "Main catalogue data",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "III/254/crvad2",
+   "all_catalogue": true,
+   "title": "The catalogue of radial velocities of galactic stars with high precision astrometric data, the 2nd version (CRVAD-2)",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "IV/25/tyc2_hd",
+   "all_catalogue": true,
+   "title": "Catalog",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "IV/30/stars",
+   "all_catalogue": true,
+   "title": "Stars with Cross-identifications",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "IV/39/tic82",
+   "all_catalogue": true,
+   "title": "Transiting Exoplanet Survey Satellite (TESS) Input Catalog - v8.2 (TIC-8.2), outpout (on a total of 1,727,987,580 sources)",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "V/41/catalog",
+   "all_catalogue": true,
+   "title": "The catalogue of parameters",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "V/98/msx",
+   "all_catalogue": true,
+   "title": "MSX Infrared Astrometric Catalog",
+   "n": 1,
+   "nearest_arcsec": 0.4,
+   "worth_reading": false
+  },
+  {
+   "table": "V/130/gcs3",
+   "all_catalogue": true,
+   "title": "Geneva-Copenhagen catalogue III",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "V/136/tycall",
+   "all_catalogue": true,
+   "title": "Photometry and derived parameters for all Tycho 2 stars, including giants",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "V/136/tycdwarf",
+   "all_catalogue": true,
+   "title": "Photometry and derived parameters for dwarfs",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "V/137D/XHIP",
+   "all_catalogue": true,
+   "title": "XHIP catalog: astrometry, spectrography, space motions, exoplanets, photometry, and references",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": true
+  },
+  {
+   "table": "V/139/sdss9",
+   "all_catalogue": true,
+   "title": "* output of the SDSS photometric catalog",
+   "n": 1,
+   "nearest_arcsec": 0.24,
+   "worth_reading": false
+  },
+  {
+   "table": "V/145/sky2kv5",
+   "all_catalogue": true,
+   "title": "The SkyMap 2000 Version 5 Catalog",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "V/154/sdss16",
+   "all_catalogue": true,
+   "title": "* output of the SDSS photometric catalog",
+   "n": 2,
+   "nearest_arcsec": 0.24,
+   "worth_reading": false
+  },
+  {
+   "table": "V/158/morxv2",
+   "all_catalogue": true,
+   "title": "The catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "V/160/shboost",
+   "all_catalogue": true,
+   "title": "Data model of the Gaia DR3 SHBoost catalogue",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "VI/42/out",
+   "all_catalogue": true,
+   "title": "Compute constellation name from position",
+   "n": 1,
+   "nearest_arcsec": 0.2,
+   "worth_reading": false
+  },
+  {
+   "table": "VI/135/table15",
+   "all_catalogue": true,
+   "title": "[Tycho2Fit.dat] Tycho2 catalog fit",
+   "n": 1,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
+  },
+  {
+   "table": "IX/28A/hricat",
+   "all_catalogue": true,
+   "title": "ROSAT Source Catalog of Pointed Observations with the High Resolution Imager (1RXH)",
+   "n": 6,
+   "nearest_arcsec": 0.4,
+   "worth_reading": false
+  },
+  {
+   "table": "IX/31/wgacat",
+   "all_catalogue": true,
+   "title": "The full catalogue",
+   "n": 1,
+   "nearest_arcsec": 1.7,
+   "worth_reading": false
+  },
+  {
+   "table": "B/sb9/main",
+   "all_catalogue": true,
+   "title": "Position, magnitudes and spectral types",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "B/mk/mktypes",
+   "all_catalogue": true,
+   "title": "The catalog of MK Spectral Types",
+   "n": 3,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "B/wds/wds",
+   "all_catalogue": true,
+   "title": "The Washington Double Star Catalog (main part)",
+   "n": 3,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "B/pastel/pastel",
+   "all_catalogue": true,
+   "title": "The catalogue of stellar atmospheric parameters (Version 2020-01-30)",
+   "n": 2,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "B/sbx/systems",
+   "all_catalogue": true,
+   "title": "Position, magnitudes and spectral types (\\originalcolumnnames)",
+   "n": 1,
+   "nearest_arcsec": 1.33,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJ/703/L72/2mass",
+   "all_catalogue": true,
+   "title": "Hipparcos cross-matched to 2MASS",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJ/826/171/table3",
+   "all_catalogue": true,
+   "title": "The combined metallicity catalog of 20811 sources",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJ/833/119/distall",
+   "all_catalogue": true,
+   "title": "Distances and uncertainties of all TGAS sources, no systematics uncertainties included (tgas_dist_all_v01)",
+   "n": 1,
+   "nearest_arcsec": 1.26,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJ/833/119/distallw",
+   "all_catalogue": true,
+   "title": "Distances and uncertainties of all TGAS sources, systematics uncertainties of 0.3mas included (tgas_dist_all_withsys_v01.csv)",
+   "n": 1,
+   "nearest_arcsec": 1.26,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJ/984/58/table1",
+   "all_catalogue": true,
+   "title": "Stellar Parameters Derived from XP Spectra",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJS/235/6/catalog",
+   "all_catalogue": true,
+   "title": "Components table (table 1; comp)",
+   "n": 1,
+   "nearest_arcsec": 0.04,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJS/241/12/table1",
+   "all_catalogue": true,
+   "title": "The solar-like Asteroseismic Target List (ATL)",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJS/247/11/table5",
+   "all_catalogue": true,
+   "title": "Catalog of F-M stars",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJS/247/66/table4",
+   "all_catalogue": true,
+   "title": "Data on primary stars in pairs that have probabilities greater than 10% from the first pass probabilities and have parallax errors less than 10% of the parallax",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/ApJS/254/42/catalog",
+   "all_catalogue": true,
+   "title": "The Hipparcos-Gaia Catalog of Accelerations (HGCA), Gaia EDR3 edition",
+   "n": 1,
+   "nearest_arcsec": 1.36,
+   "worth_reading": true,
+   "bibcode": "2021ApJS..254...42B"
+  },
+  {
+   "table": "J/ApJS/259/50/table1",
+   "all_catalogue": true,
+   "title": "*The catalog of EA-type eclipsing binaries observed by TESS",
+   "n": 1,
+   "nearest_arcsec": 0.05,
+   "worth_reading": true,
+   "bibcode": "2022ApJS..259...50S"
+  },
+  {
+   "table": "J/ApJS/266/18/table5",
+   "all_catalogue": true,
+   "title": "Information on the complete table of 36470 SB2 candidates, identified with the CNN",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": true,
+   "bibcode": "2023ApJS..266...18Z"
+  },
+  {
+   "table": "J/ApJS/276/57/table5",
+   "all_catalogue": true,
+   "title": "TESS periodic variable star catalog",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": true,
+   "bibcode": "2025ApJS..276...57G"
+  },
+  {
+   "table": "J/ApJS/281/52/table1",
+   "all_catalogue": true,
+   "title": "Star parameters of TESS objects",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/352/555/table1",
+   "all_catalogue": true,
+   "title": "Stellar parameters for the stars in the Hipparcos catalog within 100pc from the Sun included in the ranges for the radius, mass, effective temperature and gravity described in Section 4 of the paper.",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/450/681/table2",
+   "all_catalogue": true,
+   "title": "Object list",
+   "n": 1,
+   "nearest_arcsec": 1.1,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/450/735/table2",
+   "all_catalogue": true,
+   "title": "Effective temperatures, angular sd, radii and BC",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/464/377/table2",
+   "all_catalogue": true,
+   "title": "Stars flagged as proper-motion binaries",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": true,
+   "bibcode": "2007A&A...464..377F"
+  },
+  {
+   "table": "J/A+A/530/A138/catalog",
+   "all_catalogue": true,
+   "title": "*Stellar parameters",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/546/A61/tablea1",
+   "all_catalogue": true,
+   "title": "Final-results",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/548/A79/omc-var",
+   "all_catalogue": true,
+   "title": "OMC-VAR catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.65,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/580/A23/catalog",
+   "all_catalogue": true,
+   "title": "Photometric uvby{beta} catalog (08/11/2021 update)",
+   "n": 1,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/604/A108/unidam",
+   "all_catalogue": true,
+   "title": "Parameters for the main catalogue (UniDAM)",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/609/A116/lowetgas",
+   "all_catalogue": true,
+   "title": "Low extinction TGAS HR diagram",
+   "n": 1,
+   "nearest_arcsec": 0.28,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/649/A6/table1r",
+   "all_catalogue": true,
+   "title": "Rejected objects",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/653/A98/aspic1_1",
+   "all_catalogue": true,
+   "title": "All-sky PLATO input catalog (2675539 sources)",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/657/A7/tablea1",
+   "all_catalogue": true,
+   "title": "Proper motion anomaly of Hipparcos stars",
+   "n": 1,
+   "nearest_arcsec": 0.04,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/657/A7/tablea2",
+   "all_catalogue": true,
+   "title": "CPM candidate companions for Hipparcos stars",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": true,
+   "bibcode": "2022A&A...657A...7K"
+  },
+  {
+   "table": "J/A+A/657/A7/tablea3",
+   "all_catalogue": true,
+   "title": "CPM candidate companions for Gaia stars within 100 pc",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": true,
+   "bibcode": "2022A&A...657A...7K"
+  },
+  {
+   "table": "J/A+A/659/A95/sos",
+   "all_catalogue": true,
+   "title": "The SoS I radial velocities",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/666/A142/table5",
+   "all_catalogue": true,
+   "title": "Classification of A-F spectral type stars in the northern TESS viewing zone",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/671/A7/table5",
+   "all_catalogue": true,
+   "title": "Observation log",
+   "n": 2,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/674/A22/catalog",
+   "all_catalogue": true,
+   "title": "Cross-match catalog of 17841723 of Gaia sources",
+   "n": 1,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/684/A29/main",
+   "all_catalogue": true,
+   "title": "Main catalogue",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/684/A29/extend",
+   "all_catalogue": true,
+   "title": "Extended Catalogue",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/687/A250/catalog",
+   "all_catalogue": true,
+   "title": "STONKS MultiMission Xray catalog",
+   "n": 1,
+   "nearest_arcsec": 1.66,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/689/A270/table2",
+   "all_catalogue": true,
+   "title": "The reddening data for our sample",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/691/A242/tessobaf",
+   "all_catalogue": true,
+   "title": "TESS OBAF catalogue",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/691/A242/obaf-eb1",
+   "all_catalogue": true,
+   "title": "TESS_OBAF_EB_catalogue (partial)",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/692/A115/pristine_ca",
+   "all_catalogue": true,
+   "title": "Photometry catalogue that includes both the synthetic CaHKsyn and the Pristine CaHK photometric information (table 1) (219194028 sources)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/692/A150/allskytg",
+   "all_catalogue": true,
+   "title": "Entire sample, classified into thin disk, thick disk candidate, thick disk, halo candidate, and halo",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": true,
+   "bibcode": "2024A&A...692A.150B"
+  },
+  {
+   "table": "J/A+A/692/A150/lopn1tg",
+   "all_catalogue": true,
+   "title": "Special target list for halo stars in the LOPN1 field (Galactic Coordinates: l=81.56250, b=24.62432)",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/692/A247/table4",
+   "all_catalogue": true,
+   "title": "Gaia accelerated sources sorted by {sigma}RV",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": true,
+   "bibcode": "2024A&A...692A.247B"
+  },
+  {
+   "table": "J/A+A/695/A75/catalog",
+   "all_catalogue": true,
+   "title": "General catalog containing atmospheric parameters",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/A+A/703/A240/table3",
+   "all_catalogue": true,
+   "title": "g-mode pulsator candidates",
+   "n": 3,
+   "nearest_arcsec": 1.34,
+   "worth_reading": true,
+   "bibcode": "2025A&A...703A.240K"
+  },
+  {
+   "table": "J/AJ/129/2420/table1",
+   "all_catalogue": true,
+   "title": "A catalog of astrometric binaries with discrepant proper motions in Hipparcos and Tycho-2",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": true,
+   "bibcode": "2005AJ....129.2420M"
+  },
+  {
+   "table": "J/AJ/146/76/table2",
+   "all_catalogue": true,
+   "title": "Astrometry and photometry of known WDS pairs",
+   "n": 11,
+   "nearest_arcsec": 0.06,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/150/141/urhip",
+   "all_catalogue": true,
+   "title": "UrHip catalog",
+   "n": 1,
+   "nearest_arcsec": 1.11,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/151/59/table1",
+   "all_catalogue": true,
+   "title": "The stellar parameter catalog",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/151/59/table2",
+   "all_catalogue": true,
+   "title": "The Catalog of Earth-Like Exoplanet Survey Targets (CELESTA)",
+   "n": 1,
+   "nearest_arcsec": 0.66,
+   "worth_reading": true,
+   "bibcode": "2016AJ....151...59C"
+  },
+  {
+   "table": "J/AJ/154/115/table2",
+   "all_catalogue": true,
+   "title": "An interstellar travel catalog to use photogravitational assists for a full stop",
+   "n": 1,
+   "nearest_arcsec": 0.05,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/154/259/table6",
+   "all_catalogue": true,
+   "title": "Fundamental Parameters of 1600080 Tycho-2 Stars",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/155/39/table5",
+   "all_catalogue": true,
+   "title": "Variability Upper Limits for Non-Variable Sources in the TESS Input Catalog",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": true,
+   "bibcode": "2018AJ....155...39O"
+  },
+  {
+   "table": "J/AJ/156/102/table9",
+   "all_catalogue": true,
+   "title": "Candidate Target List (CTL) provided via the Filtergraph data visualization portal service",
+   "n": 1,
+   "nearest_arcsec": 0.2,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/158/93/table2",
+   "all_catalogue": true,
+   "title": "Results of our regression in Gaia DR2 (Cat. I/345)",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/158/167/table2",
+   "all_catalogue": true,
+   "title": "Unresolved stars",
+   "n": 2,
+   "nearest_arcsec": 0.2,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/159/84/table2",
+   "all_catalogue": true,
+   "title": "Results of our regression for Gaia DR2 (Cat. I/345) (1000 sources among 132,739,322)",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/161/234/table2",
+   "all_catalogue": true,
+   "title": "Best matches found in this study with a Bayesian probability greater than 95% for all cross matches in this study",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/161/234/table3",
+   "all_catalogue": true,
+   "title": "All of the possible matches for the cross match between Gaia and 2MASS",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/161/234/table4",
+   "all_catalogue": true,
+   "title": "All of the possible matches for the cross match between Gaia and AllWISE",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/161/234/table7",
+   "all_catalogue": true,
+   "title": "All of the possible matches for the cross match between Gaia and SDSS DR12",
+   "n": 2,
+   "nearest_arcsec": 0.17,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AJ/170/287/table5",
+   "all_catalogue": true,
+   "title": "Scores of different classification model used in this work on TCEs that are assumed labeled (Model label can be obtained by score>0.5)",
+   "n": 24,
+   "nearest_arcsec": 0.0,
+   "worth_reading": true,
+   "bibcode": "2025AJ....170..287V"
+  },
+  {
+   "table": "J/AJ/170/287/table13",
+   "all_catalogue": true,
+   "title": "Scores and dispositions of TESS+Kepler-Aggregation model for Unknown (UNK) TCEs",
+   "n": 36,
+   "nearest_arcsec": 0.0,
+   "worth_reading": true,
+   "bibcode": "2025AJ....170..287V"
+  },
+  {
+   "table": "J/PASP/120/1128/catalog",
+   "all_catalogue": true,
+   "title": "Catalog of griz magnitudes for Tycho-2 stars with B_T_<13mag and V_T_<12mag",
+   "n": 1,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
+  },
+  {
+   "table": "J/PASP/136/I4203/acc",
+   "all_catalogue": true,
+   "title": "Gravitationally bound wide pairs where one of the components is an unresolved binary with an astrometric orbital or acceleration solution in Gaia DR3, acceleration solutions",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": true
+  },
+  {
+   "table": "J/MNRAS/427/343/table2",
+   "all_catalogue": true,
+   "title": "Fundamental parameters and IR excess for Hipparcos stars",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "J/MNRAS/463/4210/ucac4rpm",
+   "all_catalogue": true,
+   "title": "UCAC4-RPM catalog v1.0",
+   "n": 1,
+   "nearest_arcsec": 0.6,
+   "worth_reading": false
+  },
+  {
+   "table": "J/MNRAS/471/770/table2",
+   "all_catalogue": true,
+   "title": "Hipparcos-Gaia astrometric solution",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "J/MNRAS/478/3809/tgasdist",
+   "all_catalogue": true,
+   "title": "TGAS distance catalog",
+   "n": 1,
+   "nearest_arcsec": 1.43,
+   "worth_reading": false
+  },
+  {
+   "table": "J/MNRAS/486/251/tablea1",
+   "all_catalogue": true,
+   "title": "Matched Gaia detections for TESS CTL objects",
+   "n": 1,
+   "nearest_arcsec": 1.3,
+   "worth_reading": false
+  },
+  {
+   "table": "J/MNRAS/517/2925/tablea3",
+   "all_catalogue": true,
+   "title": "Master table with all (as of April, 2022) ORB6 entries",
+   "n": 1,
+   "nearest_arcsec": 0.05,
+   "worth_reading": false
+  },
+  {
+   "table": "J/MNRAS/522/29/table2",
+   "all_catalogue": true,
+   "title": "Results for all TESS input targets",
+   "n": 1,
+   "nearest_arcsec": 0.0,
+   "worth_reading": false
+  },
+  {
+   "table": "J/MNRAS/529/1802/targets",
+   "all_catalogue": true,
+   "title": "Main Sequence TESS-SPOC FFI targets",
+   "n": 1,
+   "nearest_arcsec": 1.34,
+   "worth_reading": false
+  },
+  {
+   "table": "J/AZh/83/821/osaca",
+   "all_catalogue": true,
+   "title": "The Orion Spiral Arm CAtalogue",
+   "n": 1,
+   "nearest_arcsec": 0.09,
+   "worth_reading": false
+  },
+  {
+   "table": "J/PAZh/38/860/thin",
+   "all_catalogue": true,
+   "title": "Thin disk stars with homogeneous XYZUVW",
+   "n": 1,
+   "nearest_arcsec": 0.1,
+   "worth_reading": false
+  },
+  {
+   "table": "J/BaltA/25/49/ilb_new",
+   "all_catalogue": true,
+   "title": "Identification list",
+   "n": 21,
+   "nearest_arcsec": 0.07,
+   "worth_reading": false
   }
  ],
  "vsx": [
@@ -1115,5 +2529,86 @@
    "sep_arcsec": 0.0
   }
  ],
- "note": "A hit is a pointer to read, not a conclusion; nothing found is not proof that a find is new."
+ "note": "A hit is a pointer to read, not a conclusion; nothing found is not proof that a find is new.",
+ "compare_with_case_page": {
+  "both": [
+   "1976A&AS...23..277C",
+   "2022ApJS..258...16P"
+  ],
+  "page_only": [],
+  "not_checkable": [
+   "WDS 17364+6820"
+  ],
+  "lookup_only": [
+   "1908phae.proj..820F",
+   "1953GCRV..C......0W",
+   "1973ApJS...26..365A",
+   "1978PDAO...15..121B",
+   "1984A&AS...58..601P",
+   "1989AJ.....97.1189G",
+   "1989AJ.....98.1768C",
+   "1993AJ....105.1188H",
+   "1993yCat.3135....0C",
+   "1995A&AS..114..269D",
+   "1995GCTP..C......0V",
+   "1997A&A...323L..49P",
+   "2004A&A...418..989N",
+   "2004A&A...424..727P",
+   "2005AJ....129.2420M",
+   "2005yCat.3244....0G",
+   "2006A&A...450..681T",
+   "2006A&A...450..735M",
+   "2006AstL...32..759G",
+   "2007A&A...464..377F",
+   "2007A&A...474..653V",
+   "2008AN....329...44C",
+   "2008AstL...34..405K",
+   "2009A&A...501..941H",
+   "2010A&A...515A.111S",
+   "2010MNRAS.403.1089P",
+   "2011A&A...530A.138C",
+   "2012A&A...546A..61D",
+   "2012A&A...546A..69M",
+   "2012A&A...548A..79A",
+   "2012MNRAS.427..343M",
+   "2013PhDT.......443G",
+   "2013arXiv1308.3402N",
+   "2014ASPC..485..223B",
+   "2015A&A...574A...6A",
+   "2015A&A...580A..23P",
+   "2015NatCo...6.6744W",
+   "2015SPIE.9550E..0OH",
+   "2016A&A...591A.118S",
+   "2016AJ....151...59C",
+   "2016ApJ...826..171G",
+   "2016Natur.538..477K",
+   "2017AJ....154..115H",
+   "2017EnvMM..58..451V",
+   "2017Natur.547..453V",
+   "2018A&A...609A.116R",
+   "2018AJ....155...39O",
+   "2018SciBu..63.1411Z",
+   "2019A&A...623A..72K",
+   "2019AJ....157..216W",
+   "2019ApJS..241...12S",
+   "2019MNRAS.490.3158C",
+   "2019NatCo..10.5143G",
+   "2020ApJS..247...11R",
+   "2021ApJS..254...42B",
+   "2021JMoSt123530200K",
+   "2022A&A...657A...7K",
+   "2022ApJS..259...50S",
+   "2023ApJS..266...18Z",
+   "2023ApJS..268....4F",
+   "2024A&A...692A.150B",
+   "2024A&A...692A.247B",
+   "2024Heliy..1027301M",
+   "2024Natur.626..401F",
+   "2025A&A...703A.240K",
+   "2025AJ....170..287V",
+   "2025ApJS..276...57G",
+   "2025NatSR..15.4340C",
+   "2026NatCo..17.8809Y"
+  ]
+ }
 }

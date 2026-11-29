@@ -14,7 +14,7 @@
   var PAIR_PACE = 2;              // days of pair motion shown per second
   var FAST = 365.25;              // calendar days per second in fast-forward
   var FAST_PAIR = 2;              // pair orbits per second in fast-forward (the true rate, about 365/P a second, is a blur)
-  var WIN = 4;                    // hours either side of mid-eclipse in the brightness panel
+  var WIN = 4;                    // hours either side of mid-eclipse in the brightness panel (wider for long eclipses, below)
   var C = {};
 
   function readColors() {
@@ -64,6 +64,8 @@
     var y0 = D.years[0], y1 = D.years[D.years.length - 1];
     var m = D.masses, m12 = m[0] + m[1], mAll = m12 + m[2];
     var R1 = D.radii[0], R2 = D.radii[1], L = D.light, U1 = D.limb[0], U2 = D.limb[1];
+    var mid = rows[Math.floor(rows.length / 2)];   // a long eclipse (Trinity's last about 10 hours) gets a wider window
+    WIN = Math.max(4, Math.ceil(1.3 * (R1 + R2) / mid[1] * mid[7] / TAU / HOUR));
     var names = D.names || ['larger star of the pair', 'smaller star of the pair', 'third star'];
     var measured = D.measured_years || [y0, y0];
     function yearOf(t) { return y0 + (t - t0) / step * (D.years[1] - D.years[0]); }
@@ -265,7 +267,12 @@
       label(ctx, 'half a Sun-width', g.w - pad - 8, top2 + h2 - 22, 'right', C.faint);
     }
 
-    var TOP = 10;                                   // brightness panel shows 100% down to 100 - TOP %
+    // brightness panel shows 100% down to 100 - TOP %: 10%, or deeper in 5% steps for a pair whose eclipses
+    // go deeper at any time in the span (Trinity's are about 19%)
+    var TOP = 10;
+    for (var kr = 0; kr < rows.length; kr += 20) {
+      eclipses(orbitsAt(rows[kr][0]).pair).forEach(function (e) { TOP = Math.max(TOP, Math.ceil(e.depth * 100 / 5 + 0.1) * 5); });
+    }
     function drawCurve(o, ecl) {
       var g = setup(el.lc, 200), ctx = g.ctx, gap = 18, padL = 42, padT = 46, padB = 30;
       var pw = (g.w - padL - gap - 8) / 2, ph = g.h - padT - padB;
@@ -280,9 +287,10 @@
         function X(h) { return x0 + (h + WIN) / (2 * WIN) * pw; }
         function Y(fl) { return padT + (1.005 - fl) / (TOP / 100 + 0.005) * ph; }
         ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
-        [1, 0.975, 0.95, 0.925, 0.9].forEach(function (v, k) {
+        [0, 1, 2, 3, 4].forEach(function (k) {
+          var v = 1 - k * TOP / 400;
           ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x0 + pw, Y(v)); ctx.stroke();
-          if (!n && k % 2 === 0) label(ctx, (v * 100) + '%', x0 - 6, Y(v), 'right', C.faint);
+          if (!n && k % 2 === 0) label(ctx, +(v * 100).toFixed(1) + '%', x0 - 6, Y(v), 'right', C.faint);
         });
         [-WIN, 0, WIN].forEach(function (h) { label(ctx, (h > 0 ? '+' : '') + h + ' h', X(h), g.h - 14, h < 0 ? 'left' : h > 0 ? 'right' : 'center', C.faint); });
         ctx.beginPath();

@@ -1,0 +1,24 @@
+{
+ "P1": 2.505551472313119,
+ "a1_Rsun": 9.615183185525265,
+ "R1": 1.6333312693252033,
+ "R2": 0.43878523955676607,
+ "i1_deg": 82.2749517235966,
+ "m1": 1.46,
+ "m2": 0.44,
+ "m3": 0.3688712227545391,
+ "i2_deg": 90.0,
+ "P2": 3144.9314466872333,
+ "e2": 0.7149253634057186,
+ "w2": -0.43479196961646577,
+ "Tp2": 3249.773033018747,
+ "a12sini_AU": 0.8974608584866909,
+ "a2_AU": 5.520076796347372,
+ "light": [
+  0.99278,
+  0.00522,
+  0.002
+ ],
+ "l3": 0.002,
+ "note": "Inputs: data/fit_full.json (outer orbit, best fit), data/shape.json (pair), data/gaia_forecast.json (Waltz: tilt and light share). Pair masses as in make_sim.py. P1, P2, Tp2 in days (BJD-2457000). Written by make_sim.py."
+}

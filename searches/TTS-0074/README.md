@@ -1,0 +1,110 @@
+# TTS-0074: the third-star sweep (eclipse timing of 1,569 more eclipsing pairs)
+
+**Result: seven new probable third stars, each with a measured timing orbit and the eclipses on the target star in a pixel test, plus one triple proposed from Gaia data in 2024 now given its first timing orbit.** Five pairs already published as triples or for period changes were found again blind. All eight stay **Unconfirmed signals** for now: a full case-level check (the third star's light and the pair's own mass) has not been done yet. Run 29 Nov 2026, from 04:38 UTC. Nothing was sent outside the project.
+
+## In plain words
+
+When two stars eclipse each other, the eclipses keep time like a clock. If a third star circles the pair, the pair is pulled nearer to us and then farther away, so its eclipses arrive a few minutes early, then a few minutes late, over and over. Rounds 1 and 2 ([TTS-0002](../TTS-0002/), [TTS-0060](../TTS-0060/)) timed 643 pairs near the two poles of the sky, where TESS looks every year, and found Carousel, Trinity, Metronome, Jitter, Waltz, Beacon and Anchor. This sweep times the rest of the TESS eclipsing-pair catalogue: pairs all over the sky that TESS has seen in at least three sectors spread over three or more years.
+
+Each orbit below is written down before Gaia's next data release (DR4, 2 Dec 2026), which will include five and a half years of Gaia position measurements. If a third star is real, Gaia should see the pair's position wobble with the same period. That is a test made in advance.
+
+## The sample
+
+- TESS eclipsing-binary catalogue (Prša et al. 2022, VizieR J/ApJS/258/16, Harvard mirror, fetched 29 Nov 2026): 4,584 rows, 3,072 detached (morphology below 0.6).
+- Left out: the 643 pairs already timed in rounds 1 and 2 (list from their `targets.csv`). 2,423 pairs remained, 2,426 catalogue rows.
+- Kept: at least 3 TESS sectors in the TESScut footprint with at least 40 sectors (about 3 years) between the first and last: **2,295 pairs** ([`data/targets.csv`](data/targets.csv), footprint in [`data/footprint.json`](data/footprint.json)).
+- None of the 2,295 had an `etv.screened` row in the shared verdicts table.
+- Light curves: SPOC 2-minute sectors only, from the shared cache (`lccache`, `spoc2min`), sector list from the TESScut footprint ([`scripts/fetch3.py`](scripts/fetch3.py)). 10,343 sectors, 7.5 GB on local disk; rerun `fetch3.py` to download them again.
+- **1,696 pairs have 3 or more 2-minute sectors.** The others were seen only in full-frame images; they are left for a later slice (full-frame timing is in the process guide's to-do list).
+
+## What was done, step by step
+
+The code is round 2's, unchanged except for paths ([`scripts/`](scripts/)).
+
+| Step | What | Pairs |
+|---|---|---|
+| 0 | Known answers, before the sample: Carousel (TIC 300560295) and EBLM J0543-57 (TIC 350480660, a triple known from star speeds), timed with the same code ([`data/known.json`](data/known.json)) | Carousel: the period check halved 20.589 d to 10.294 d by itself, wobble ±19.7 min over 2,342 d (published outer orbit 2,127 d). EBLM J0543-57: ±9.5 min over 3,125 d. Both as in round 2 |
+| 1 | Period check before timing (odd/even and half-phase eclipses) | 1,692 checked: 1,414 kept, 235 halved, 9 doubled, 34 unmeasured |
+| 2 | Time every eclipse with a template fit; deeper and shallower eclipses separately | **1,569 timed.** 600 skipped (fewer than 3 two-minute sectors or under 300 days), 23 skipped (period under 0.2 d), 100 unmeasured (timing or period check failed), 3 errors (unmeasured) |
+| 3 | Per-sector averages; score = how much a wave improves on a straight line | 1,569 |
+| 4 | Sample null: copy each pair's own eclipse into a quiet part of its own light curve at a perfectly constant period, and time the copies the same way | 861 measured; 708 had no quiet room for a copy (unmeasured) |
+| 5 | Shortlist: score above the null's 95th percentile (410) | 178 |
+| 6 | Noise ceiling: 12 copies per pair at 12 quiet phases. The real timing change must be at least 5 times the largest copy's | 169 measured, **80 pass** ([`data/ceiling_result.csv`](data/ceiling_result.csv)) |
+| 7 | Orbit fit (light travel time) to every eclipse time, shallower eclipse with its own zero point, errors scaled to χ²r = 1 ([`data/fits/`](data/fits/)) | 80 |
+| 8 | Sort ([`data/sort80.csv`](data/sort80.csv)): at least 7 sectors (the orbit has 7 numbers); deeper and shallower eclipses move together (half-difference under half the average: a third star, not a turning orbit); period pinned to 10% and no longer than 1.5 times the data; minimum third-star mass under 5 Suns | 39 → 36 → 20 → **18** |
+| 9 | Injections: plant the measured wobble at full, half and quarter size, 3 phases each; size within 30% and period within 20% ([`data/inject/`](data/inject/)) | 9 recovered at every size; 3 at 7-8 of 9 |
+| 10 | Literature (`tools/literature.py`: SIMBAD, ADS full text, VizieR, VSX; logs in [`data/literature/`](data/literature/)), Czavalinga et al. 2023 by Gaia DR3 id, Gaia DR3 (Heidelberg mirror: RUWE, accelerations, orbits; [`data/gaia18_*.csv`](data/)) | 18 |
+| 11 | Pixel test (TESScut difference images, each eclipse at its own measured time, every Gaia star within 100″ tried as the source; [`scripts/pixel3.py`](scripts/pixel3.py)) | 7 new pairs: the target is the best source in all 7; 1 unmeasured |
+
+The null in step 4 has a lower 95th percentile than round 2's (410 against 3,098) because most of these pairs have 5 to 9 sectors instead of 15 to 40, so their scores are smaller too. The deciding rule is step 6, which compares each pair only with copies in its own data.
+
+## Results
+
+### New probable third stars (Unconfirmed signals)
+
+| Star | Pair's period | Sectors | Timing wobble | Third-star orbit | Min. third-star mass* | Gaia DR3 | Noise | Pixel test |
+|---|---|---|---|---|---|---|---|---|
+| TIC 470124714 (TYC 4612-481-1, ~460 light-years) | 5.5194 d | 13 | ±6.8 ± 0.8 min | 765 ± 7 d (2.1 yr), e 0.18 | 1.1 Suns | Acceleration7, RUWE 3.1 | 101x | on target, 0.39 ± 0.12″ |
+| HD 22220 (HIP 17333, TIC 418292424, ~600 ly) | 3.3638 d | 9 | ±7.7 ± 0.1 min | 1,350 ± 4 d (3.7 yr), e 0.51 | 0.8 Suns | RUWE 3.7 | 41x | on target, 0.48 ± 0.27″ |
+| BD+81 47 (TIC 396486931, ~810 ly) | 1.0238 d | 9 | ±4.7 ± 0.3 min | 581 ± 5 d (1.6 yr), e 0.48 | 0.8 Suns | RUWE 20.6 | 19x | best source is the target; offset 2.8 ± 0.6″ (a close unresolved companion would do this) |
+| V919 Cep (BD+64 1740, TIC 434437489, ~2,800 ly) | 1.8520 d | 7 | ±5.5 ± 0.2 min | 682 ± 11 d (1.9 yr), e 0.23 | 0.9 Suns | RUWE 1.9 | 94x | on target, 0.31 ± 0.15″ |
+| HD 210055 (HIP 109494, TIC 270204401, ~870 ly) | 2.2382 d | 8 | ±3.0 min | 1,342 ± 11 d (3.7 yr), e 0.74 | 0.3 Suns | RUWE 4.3 | 32x | on target, 0.71 ± 0.52″ |
+| HD 228426 (TIC 312230566, ~650 ly) | 1.9507 d | 8 | ±1.4 ± 0.2 min | 517 ± 5 d (1.4 yr), e 0.12 | 0.2 Suns | RUWE 6.8 | 6x | on target, 0.66 ± 0.42″ |
+| NLTT 51361 (TIC 427240420, red dwarfs, ~160 ly) | 1.3884 d | 10 | ±1.4 ± 0.1 min | 230 ± 0.2 d (0.6 yr), e 0.77 | 0.4 Suns | RUWE 4.8 | 22x | best source is the target; free-fit offset 5.0 ± 0.4″ (a fast-moving star, 0.19″ a year) |
+
+\*For a pair of 2 Suns in total; nobody has weighed these pairs. Wobble and orbit from [`data/fits/`](data/fits/); noise ratio from [`data/ceiling_result.csv`](data/ceiling_result.csv); Gaia from [`data/gaia18_gaia_source.csv`](data/gaia18_gaia_source.csv) and [`data/gaia18_nss_acceleration_astro.csv`](data/gaia18_nss_acceleration_astro.csv); pixel numbers from [`data/pixel/`](data/pixel/). Every one recovered its planted wobble at every size except HD 210055 and HD 228426 (8 of 9 each).
+
+Things to know before reading too much into the table:
+
+- **TIC 470124714's orbit fits the shape but not the detail** (scaled χ²r 158): something else moves its eclipses too, or the orbit is more complicated. Its third star should be at least about a Sun, so it should add light; that is unchecked.
+- **V919 Cep is a known eccentric pair** (Kim et al. 2018, eclipse-timing catalogue of eccentric pairs). A turning orbit moves its two eclipses in opposite directions; here they move together (half-difference 0.2 min against an average 5.0 min), which a third star does. Both effects may be present.
+- **BD+81 47's RUWE of 20.6** means Gaia's single-star fit is very poor. That fits a third star, but also any close companion.
+- **HD 228426's wobble is small** (±1.4 min, 6 times the noise): the weakest of the seven.
+- **NLTT 51361 is a nearby red-dwarf pair.** A 230-day third star at 160 light-years should give one of the largest Gaia wobbles in this list.
+
+### Already proposed elsewhere
+
+- **TIC 366972961** is listed as a compact triple candidate from Gaia DR3 data (2024, A&A 692, A247). Our timing alone gives a 1,455 ± 11-day orbit, ±5.3 min (Acceleration9 in Gaia DR3). That is a first timing orbit for a proposed triple, not a new find. Its pixel test didn't run (the cut-out download stopped before it): unmeasured.
+
+### Published triples and period-change pairs found again blind (a check of the method)
+
+- **CD-62 1257 (TIC 387107961):** Gaia DR3 orbit 450.8 ± 7.0 days (Czavalinga et al. 2023; spectroscopy in 2024, A&A 690, A153). Our timing alone: 465 ± 2 days.
+- **KIC 5513861 (TIC 120251815), KIC 10583181 (TIC 164557531), KIC 9451096 (TIC 164784457):** Kepler triples published from Kepler eclipse timing (Borkovits et al. 2016 and others).
+- **Z Dra (TIC 155894704):** a long-studied pair with cyclic period changes.
+- TIC 137975907 (KIC 3241619) was in a published Kepler timing search (Gies et al. 2012); its orbit is not well recovered here (quarter-size wobble 1 of 3).
+
+### Real timing changes without a usable orbit
+
+Of the 80 pairs that beat their own noise, 62 were set aside at step 8 (41 with too few sectors, 3 whose eclipses move in opposite directions, 16 without a pinned-down orbit, 2 with an implausibly heavy third star), and 4 of the 18 recovered too little in the injections (TIC 219435542, GT Cas, V654 Cas, TIC 417765877). These are real changes in eclipse timing, but this data can't say what causes them. They are listed in [`data/sort80.csv`](data/sort80.csv) for the next TESS years.
+
+**Clean negative for the rest.** That doesn't rule out third stars in them: wobbles of a minute or two, or slower than the 4-8 years of data, are mostly out of reach with 5 to 9 sectors.
+
+## What Gaia DR4 should show (written 29 Nov 2026, before the release)
+
+If each third star is real, Gaia DR4's per-scan positions should show the pair moving on an orbit with the period below. The size of that motion is at least the pair's orbit size times the parallax, for a dark third star. A bright third star shrinks it, and any tilt makes it larger than the minimum. A missing orbit at a clearly larger predicted size counts against the third star.
+
+| Star | Period Gaia should see | Photocentre wobble, if the third star is dark | Gaia DR3 hint |
+|---|---|---|---|
+| TIC 470124714 | 765 ± 7 d | at least ~5.8 mas | Acceleration7 |
+| HD 22220 | 1,350 ± 4 d | at least ~5.0 mas | RUWE 3.7 |
+| BD+81 47 | 581 ± 5 d | at least ~2.3 mas | RUWE 20.6 |
+| NLTT 51361 | 230 ± 0.2 d | at least ~3.6 mas | RUWE 4.8 |
+| HD 210055 | 1,342 ± 11 d | at least ~1.3 mas | RUWE 4.3 |
+| TIC 366972961 | 1,455 ± 11 d | at least ~1.3 mas | Acceleration9 |
+| HD 228426 | 517 ± 5 d | at least ~0.9 mas | RUWE 6.8 |
+| V919 Cep | 682 ± 11 d | at least ~0.8 mas | RUWE 1.9 |
+
+The wobble is a12 sin i (from the timing amplitude) times the Gaia DR3 parallax; numbers in [`data/new8.csv`](data/new8.csv).
+
+## Caveats
+
+- **Tier.** All eight are Unconfirmed signals. Round 2 promoted Waltz and Beacon to Vetted only after case-level checks; these haven't had them yet. Still to do for each: the third star's light in the eclipse fit and in Gaia's brightness, and the pair's mass from archive spectra (process guide step 8).
+- **Literature.** The look-up ran on 29 Nov 2026. Two VizieR all-catalogue look-ups failed (unmeasured, noted in the logs). "Nothing found" isn't proof a find is new.
+- **The sorting rules in step 8 are new for this sweep.** They were set before the 80 orbit fits were read, except that "7 sectors" follows from a 7-number orbit. They are logged in [`PROCESS_NOTES.md`](PROCESS_NOTES.md).
+- **Two-minute data only.** 599 pairs with only full-frame images, and the full-frame sectors of the rest, are not used.
+
+## Files
+
+- [`scripts/`](scripts/): round 2's code with this sweep's paths (`/root/work3/`), plus `footprint.py`, `fetch3.py`, `known.py`, `fit_pool.py`.
+- [`data/etv_summary.csv`](data/etv_summary.csv): one row per pair. [`data/etv_with_null.csv`](data/etv_with_null.csv): with the null score. [`data/null_sample_all.csv`](data/null_sample_all.csv), [`data/ceiling12.csv`](data/ceiling12.csv), [`data/ceiling_result.csv`](data/ceiling_result.csv), [`data/sort80.csv`](data/sort80.csv).
+- Verdicts table: sample `etv-sweep-2026-11-29`; the run id is in [`provenance.json`](provenance.json).

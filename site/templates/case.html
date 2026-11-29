@@ -22,6 +22,7 @@
         <div><dt>Case</dt><dd>{{ c.number }}</dd></div>
         <div><dt>Catalogue id</dt><dd><span class="catid">{{ c.name }}</span>{% if c.aka is defined %}<small>also {{ c.aka }}</small>{% endif %}</dd></div>
         <div><dt>Status</dt><dd class="st v-{{ c.verdict }}">{{ c.verdict_info.label }}{% if c.publication.state == 'archived' and c.publication.url is defined %}<small><a href="{{ c.publication.url }}" rel="noopener">{{ c.publication_info.label }} {{ icon('ext') }}</a></small>{% elif c.publication.state != 'none' %}<small>{{ c.publication_info.label }}</small>{% endif %}</dd></div>
+        <div class="searchcell"><dt>{{ c.found_label }}</dt><dd><a class="searchid" href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a><small>{{ c.run.name }}{% if c.also_runs %}, <a href="#story">+{{ c.also_runs|length }} more</a>{% endif %}</small></dd></div>
         <div><dt>Updated</dt><dd><time datetime="{{ pv.updated }}">{{ pv.updated_text }}</time></dd></div>
       </dl>
       {% if c.code_name_why is defined %}<p class="codewhy">Why “{{ c.code_name }}”? {{ c.code_name_why }}</p>{% endif %}
@@ -79,7 +80,7 @@
 
 <section class="wrap block" id="glance">
   <h2>At a glance</h2>
-  <dl class="glance">
+  <dl class="glance-tiles">
     {% for g in pv.glance %}<div><dt>{{ g.label }}</dt><dd>{{ g.big }}</dd>{% if g.note %}<dd class="note">{{ g.note }}</dd>{% endif %}</div>{% endfor %}
   </dl>
   {% if c.images %}
@@ -208,8 +209,8 @@
     {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
     <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
     <div class="casesummary prose">{{ c.summary_html }}
-      <p class="small">Found {{ c.found.date }} in the <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.name|lower }}</a> ({{ c.run.sample }}).
-      {% set cv = c.case_version %}<span class="caseversion">Case version {{ cv.version }} ({{ cv.date }}), scored with method <a href="{{ cv.pipeline_url }}">{{ cv.pipeline }}</a>{% if not cv.pipeline_info.released %} (not yet released){% endif %}{% if cv.get("doi") %}, <a href="https://doi.org/{{ cv.doi }}">archived</a>{% endif %}. <a href="#versions">All versions</a>.</span></p></div>
+      <p class="small">{{ 'Found' if c.origin == 'own' else 'First tested' }} {{ c.found.date }} in search <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a>, the {{ c.run.name|lower }} ({{ c.run.sample }}).{% if c.also_runs %} Also tested in {% for r in c.also_runs %}<a href="{{ root }}searches/{{ r.slug }}/">{{ r.number }}</a> ({{ r.name|lower }}){{ ', ' if not loop.last and loop.revindex > 2 else (' and ' if not loop.last else '') }}{% endfor %}.{% endif %}
+      {% set cv = c.case_version %} <span class="caseversion">Case version {{ cv.version }} ({{ cv.date }}), scored with method <a href="{{ cv.pipeline_url }}">{{ cv.pipeline }}</a>{% if not cv.pipeline_info.released %} (not yet released){% endif %}{% if cv.get("doi") %}, <a href="https://doi.org/{{ cv.doi }}">archived</a>{% endif %}. <a href="#versions">All versions</a>.</span></p></div>
     {% if c.lesson is defined %}<div class="callout"><h3>Lesson for the process</h3><p>{{ c.lesson }}</p></div>{% endif %}
   </section>
 

@@ -91,6 +91,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   scheduled review does this and logs each change in the ledger's "Ledger review log". The third-star sweep
   (eclipse timing on every TESS eclipsing pair with a multi-year baseline) was added 29 Nov at the top of
   Thread work.
+- **A fresh-star scorecard against overfitting** (29 Nov 2026, Derek: "Do it", after asking whether the system can
+  overfit). Once a month a new set of 220 stars nothing has used (40 settled planets, 40 settled false positives,
+  100 upside-down stars, 40 realistic fakes) is drawn with rules and seed fixed first, scored on main, and compared
+  with the fixed scorecard; a clear gap raises an overfitting warning to Derek. Fresh sets never enter the ratchet,
+  no pull request is scored on them, and only totals are public while a set is active. The fixed baseline stays as it
+  is. Rules: [FRESH_SCORECARD.md](FRESH_SCORECARD.md); first set FS-01 in
+  [searches/TTS-0069](../searches/TTS-0069/README.md).
 
 ## Website and README
 
