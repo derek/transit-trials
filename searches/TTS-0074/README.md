@@ -1,6 +1,6 @@
 # TTS-0074: the third-star sweep (eclipse timing of 1,569 more eclipsing pairs)
 
-**Result: seven new probable third stars, each with a measured timing orbit and the eclipses on the target star in a pixel test, plus one triple proposed from Gaia data in 2024 now given its first timing orbit.** Five pairs already published as triples or for period changes were found again blind. All eight stay **Unconfirmed signals** for now: a full case-level check (the third star's light and the pair's own mass) has not been done yet. Run 29 Nov 2026, from 04:38 UTC. Nothing was sent outside the project.
+**Result: five new probable third stars, each with a measured timing orbit and the eclipses on the target star in a pixel test, plus first timing orbits for three triples already proposed or published.** (Corrected 29 Nov 2026: this run first listed seven new ones; HD 22220 and NLTT 51361 turned out to be published triples, see [Already proposed elsewhere](#already-proposed-elsewhere).) Five pairs already published as triples or for period changes were found again blind. All eight stay **Unconfirmed signals** for now: a full case-level check (the third star's light and the pair's own mass) has not been done yet. Run 29 Nov 2026, from 04:38 UTC. Nothing was sent outside the project.
 
 ## In plain words
 
@@ -45,12 +45,10 @@ The null in step 4 has a lower 95th percentile than round 2's (410 against 3,098
 | Star | Pair's period | Sectors | Timing wobble | Third-star orbit | Min. third-star mass* | Gaia DR3 | Noise | Pixel test |
 |---|---|---|---|---|---|---|---|---|
 | TIC 470124714 (TYC 4612-481-1, ~460 light-years) | 5.5194 d | 13 | ±6.8 ± 0.8 min | 765 ± 7 d (2.1 yr), e 0.18 | 1.1 Suns | Acceleration7, RUWE 3.1 | 101x | on target, 0.39 ± 0.12″ |
-| HD 22220 (HIP 17333, TIC 418292424, ~600 ly) | 3.3638 d | 9 | ±7.7 ± 0.1 min | 1,350 ± 4 d (3.7 yr), e 0.51 | 0.8 Suns | RUWE 3.7 | 41x | on target, 0.48 ± 0.27″ |
 | BD+81 47 (TIC 396486931, ~810 ly) | 1.0238 d | 9 | ±4.7 ± 0.3 min | 581 ± 5 d (1.6 yr), e 0.48 | 0.8 Suns | RUWE 20.6 | 19x | best source is the target; offset 2.8 ± 0.6″ (a close unresolved companion would do this) |
 | V919 Cep (BD+64 1740, TIC 434437489, ~2,800 ly) | 1.8520 d | 7 | ±5.5 ± 0.2 min | 682 ± 11 d (1.9 yr), e 0.23 | 0.9 Suns | RUWE 1.9 | 94x | on target, 0.31 ± 0.15″ |
 | HD 210055 (HIP 109494, TIC 270204401, ~870 ly) | 2.2382 d | 8 | ±3.0 min | 1,342 ± 11 d (3.7 yr), e 0.74 | 0.3 Suns | RUWE 4.3 | 32x | on target, 0.71 ± 0.52″ |
 | HD 228426 (TIC 312230566, ~650 ly) | 1.9507 d | 8 | ±1.4 ± 0.2 min | 517 ± 5 d (1.4 yr), e 0.12 | 0.2 Suns | RUWE 6.8 | 6x | on target, 0.66 ± 0.42″ |
-| NLTT 51361 (TIC 427240420, red dwarfs, ~160 ly) | 1.3884 d | 10 | ±1.4 ± 0.1 min | 230 ± 0.2 d (0.6 yr), e 0.77 | 0.4 Suns | RUWE 4.8 | 22x | best source is the target; free-fit offset 5.0 ± 0.4″ (a fast-moving star, 0.19″ a year) |
 
 \*For a pair of 2 Suns in total; nobody has weighed these pairs. Wobble and orbit from [`data/fits/`](data/fits/); noise ratio from [`data/ceiling_result.csv`](data/ceiling_result.csv); Gaia from [`data/gaia18_gaia_source.csv`](data/gaia18_gaia_source.csv) and [`data/gaia18_nss_acceleration_astro.csv`](data/gaia18_nss_acceleration_astro.csv); pixel numbers from [`data/pixel/`](data/pixel/). Every one recovered its planted wobble at every size except HD 210055 and HD 228426 (8 of 9 each).
 
@@ -59,12 +57,14 @@ Things to know before reading too much into the table:
 - **TIC 470124714's orbit fits the shape but not the detail** (scaled χ²r 158): something else moves its eclipses too, or the orbit is more complicated. Its third star should be at least about a Sun, so it should add light; that is unchecked.
 - **V919 Cep is a known eccentric pair** (Kim et al. 2018, eclipse-timing catalogue of eccentric pairs). A turning orbit moves its two eclipses in opposite directions; here they move together (half-difference 0.2 min against an average 5.0 min), which a third star does. Both effects may be present.
 - **BD+81 47's RUWE of 20.6** means Gaia's single-star fit is very poor. That fits a third star, but also any close companion.
-- **HD 228426's wobble is small** (±1.4 min, 6 times the noise): the weakest of the seven.
-- **NLTT 51361 is a nearby red-dwarf pair.** A 230-day third star at 160 light-years should give one of the largest Gaia wobbles in this list.
+- **HD 228426's wobble is small** (±1.4 min, 6 times the noise): the weakest of the five.
 
 ### Already proposed elsewhere
 
 - **TIC 366972961** is listed as a compact triple candidate from Gaia DR3 data (2024, A&A 692, A247). Our timing alone gives a 1,455 ± 11-day orbit, ±5.3 min (Acceleration9 in Gaia DR3). That is a first timing orbit for a proposed triple, not a new find. Its pixel test didn't run (the cut-out download stopped before it): unmeasured.
+
+- **HD 22220 (V* CU Cam, TIC 418292424)** was published as a spectroscopic triple: the third star's speed and the pair's centre-of-mass speed change over a long period (Oblak, Kurpinska-Winiarska & Carquillat 2007, IAU Symp. 240, 125, [2007IAUS..240..125O](https://ui.adsabs.harvard.edu/abs/2007IAUS..240..125O/abstract)). Our timing gives ±7.7 ± 0.1 min on a 1,350 ± 4-day orbit (e 0.51, 9 sectors, 41 times the noise, pixel test on target): a first timing orbit for a known triple, not a new find. The first look-up missed the paper because it searched SIMBAD's name "V* CU Cam" verbatim, which no paper uses; fixed in `tools/literature.py` on 29 Nov 2026 (re-run log [`data/literature/418292424.rerun-2026-11-29.log`](data/literature/418292424.rerun-2026-11-29.log)).
+- **NLTT 51361 (LP 107-25, TIC 427240420)**, a nearby red-dwarf pair about 160 light-years away, was published as an eclipsing pair (1.388 d) in a triple-lined system, with light from a distant third star (Irwin et al. 2018, AJ 156, 140, [2018AJ....156..140I](https://ui.adsabs.harvard.edu/abs/2018AJ....156..140I/abstract)). The first look-up found this paper, but it was not read before the run was written up. Our timing gives ±1.4 ± 0.1 min on a 230 ± 0.2-day orbit (e 0.77, 10 sectors, 22 times the noise; best pixel source is the target, free-fit offset 5.0 ± 0.4″ for a fast-moving star). Whether that is the published third star or another one is not known: unmeasured.
 
 ### Published triples and period-change pairs found again blind (a check of the method)
 
@@ -99,7 +99,7 @@ The wobble is a12 sin i (from the timing amplitude) times the Gaia DR3 parallax;
 ## Caveats
 
 - **Tier.** All eight are Unconfirmed signals. Round 2 promoted Waltz and Beacon to Vetted only after case-level checks; these haven't had them yet. Still to do for each: the third star's light in the eclipse fit and in Gaia's brightness, and the pair's mass from archive spectra (process guide step 8).
-- **Literature.** The look-up ran on 29 Nov 2026. Two VizieR all-catalogue look-ups failed (unmeasured, noted in the logs). "Nothing found" isn't proof a find is new.
+- **Literature.** The look-up ran on 29 Nov 2026 and was re-run for the stars with variable-star names (CU Cam, V919 Cep, GT Cas, V654 Cas) after the name fix; only CU Cam gained a relevant paper. Two VizieR all-catalogue look-ups failed (unmeasured, noted in the logs). "Nothing found" isn't proof a find is new.
 - **The sorting rules in step 8 are new for this sweep.** They were set before the 80 orbit fits were read, except that "7 sectors" follows from a 7-number orbit. They are logged in [`PROCESS_NOTES.md`](PROCESS_NOTES.md).
 - **Two-minute data only.** 599 pairs with only full-frame images, and the full-frame sectors of the rest, are not used.
 

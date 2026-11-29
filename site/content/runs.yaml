@@ -1016,15 +1016,15 @@
   date: 2026-11-29
   kind: stars
   sample: "2,295 eclipsing star pairs from the TESS eclipsing-binary catalogue outside the 643 already timed near the poles, each seen by TESS in at least 3 sectors over 3 or more years; 1,696 have 3 or more sectors of 2-minute data"
-  result: "Seven new probable third stars with measured timing orbits of 230 to 1,350 days, the eclipses on the target in a pixel test (TIC 470124714, HD 22220, BD+81 47, V919 Cep, HD 210055, HD 228426, NLTT 51361); all are unconfirmed signals until case-level checks, with dated Gaia DR4 forecasts. One triple proposed from Gaia data in 2024 got its first timing orbit, and five published triples or period-change pairs were found again blind"
+  result: "Five new probable third stars with measured timing orbits of 517 to 1,342 days, the eclipses on the target in a pixel test (TIC 470124714, BD+81 47, V919 Cep, HD 210055, HD 228426); all are unconfirmed signals until case-level checks, with dated Gaia DR4 forecasts. Two stars first listed as new are already published triples (HD 22220 = CU Cam, Oblak et al. 2007; NLTT 51361 = LP 107-25, Irwin et al. 2018; corrected 29 Nov 2026), so ours are first timing orbits only. One triple proposed from Gaia data in 2024 got its first timing orbit, and five published triples or period-change pairs were found again blind"
   funnel:
     - {label: Stars searched, n: 2295, note: "599 had fewer than 3 two-minute sectors"}
     - {label: Eclipsing pairs timed, n: 1569, note: "103 unmeasured"}
     - {label: Above the sample's null cutoff, n: 178}
     - {label: Wobble 5x larger than the star's own fakes, n: 80}
     - {label: Orbit pinned down and third-star-like, n: 18}
-    - {label: "Not already published or proposed, orbit recovered in planted tests", n: 7, note: "6 published or proposed; 4 orbits not recovered; 1 Kepler pair already in a timing search"}
-    - {label: Eclipses on the target in the pixel test, n: 7}
+    - {label: "Not already published or proposed, orbit recovered in planted tests", n: 5, note: "8 published or proposed (2 found after the run: HD 22220, NLTT 51361); 4 orbits not recovered; 1 Kepler pair already in a timing search"}
+    - {label: Eclipses on the target in the pixel test, n: 5}
   completeness: "Each shortlisted pair's noise ceiling comes from 12 fake eclipses in its own data; planted wobbles came back at full, half and quarter size in 9 of the 18 sorted pairs. With 5 to 9 sectors, wobbles of a minute or two, or slower than the 4-8 years of data, are mostly out of reach. Source: searches/TTS-0074/data/ceiling_result.csv"
   source: searches/TTS-0074/README.md
   folders: [searches/TTS-0074/]

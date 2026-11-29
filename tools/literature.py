@@ -260,6 +260,14 @@ def ads_for_vizier(table, token=None):
 
 
 SKIP_NAME = re.compile(r'^(Gaia DR1|Gaia DR2) ')     # superseded Gaia numbers: DR3 carries the same star
+# SIMBAD's object-type prefixes ('V* CU Cam', '** CHR 62', 'NAME ...') never appear in papers: searched verbatim
+# they match nothing ('V* CU Cam' 0 papers, 'CU Cam' 5, including the 2007 paper that reports it as a triple).
+SIMBAD_PREFIX = re.compile(r'^(V\*|\*\*|\*|EM\*|NAME|Cl\*|Cl) +')
+
+
+def paper_name(n):
+    """The star's name as papers write it: SIMBAD's type prefix removed ('V* CU Cam' -> 'CU Cam')."""
+    return SIMBAD_PREFIX.sub('', n).strip()
 
 
 def ads_terms(tic, names):
@@ -268,6 +276,9 @@ def ads_terms(tic, names):
     terms = [str(int(tic))]
     for n in names:
         if n.upper().startswith('TIC ') or SKIP_NAME.match(n):
+            continue
+        n = paper_name(n)
+        if not n:
             continue
         terms.append(n)
         m = re.match(r'^Gaia DR3 (\d+)$', n)
