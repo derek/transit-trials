@@ -52,7 +52,7 @@ lost, restore the ledger from that copy (docs/RECOVERY.md).
 - **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). The
   "never get worse" scorecard is merged (PR #31), so such a change is now a testing-flow PR with the deep
   scorecard (AGENTS.md), which does not fit in an hour. Log any weakness you find under "Findings for the
-  regression-gate baseline scorecard" in `LEDGER.md` instead.
+  regression-gate baseline scorecard" in `LEDGER.md` instead, and list it in the final report (section 3b).
 - Clone derek/transit-trials (shallow) and follow its `AGENTS.md` and `docs/PROCESS_GUIDE.md`.
   Use the shared toolkit in `tools/` (and the transit-search toolkit there once merged).
 - Before testing any star, check the verdicts table (`import verdicts as vd`,
@@ -82,6 +82,28 @@ lost, restore the ledger from that copy (docs/RECOVERY.md).
   merges it automatically when tests pass. Open it as a **draft** instead if it makes a
   first public claim of a new candidate or sets a `publication` date: those wait for Derek.
 - Append a one-line result to "Done" in `LEDGER.md`: target, stars searched, outcome, PR.
+
+## 3b. Suggested test improvements (Derek, 29 Nov 2026)
+Every hunt's final report (the search README and the closing thread message) ends with a short
+**Suggested test improvements** list, or the word **none**. "None" is a normal answer: most runs should give it.
+- **Only list what this run measured.** Each item says: the weakness (which gate or step, in plain words); the
+  evidence, as counts from this run's own output with the file it came from (fake planets planted and lost,
+  known planets or TOIs wrongly ruled out, upside-down signals that got through, with a 95% range when the
+  count is from fewer than about 200 trials); and how sure you are (**clear**: the loss is well outside the
+  range and has an identified cause; **likely**; or **hunch**: a pattern on a handful of stars).
+- **Say both sides.** If loosening a gate would keep more real signals, say how many upside-down signals or
+  known false positives the same change would also let through on this run. A suggestion with no number for
+  the cost is a hunch.
+- **Not a suggestion:** a change that would only rescue this run's own signal (that is the `motivated_by`
+  trap, AGENTS.md); an outage, timeout or missing data (those are *unmeasured*, not a test weakness); a
+  weakness the ledger's findings list already has (add your numbers to that line instead of a new one); and
+  anything read off the active fresh scorecard set ([docs/FRESH_SCORECARD.md](../../docs/FRESH_SCORECARD.md)).
+- Copy each item to "Findings for the regression-gate baseline scorecard" in `LEDGER.md` as before.
+- **A hunt never changes a test itself** (section 2). The coordinator reads these lists and starts a fix thread
+  only for a weakness that shows up in two or more independent runs, or one whose cost to real planets is
+  clear on its own (known planets or several planted fakes lost, outside the 95% range). Everything else stays in
+  the ledger. A fix is a testing-flow PR: new calibration file, deep scorecard, nothing worse, and the
+  `motivated_by` row when a particular star prompted it.
 
 ## 4. Tell Derek only when it matters
 - Clean negative or partial run: no message beyond the topic intro (section 1b); the ledger and PR are the record.
