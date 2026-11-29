@@ -1,0 +1,43 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "85ff577c9e9867b33d60cc9fe40a4f839f038740",
+ "inputs": {
+  "searches/TTS-0075/data/catalogue_fetched.json": "340bb806b1a35e5f06567ab3cb29d4951287abcf601b1bea44d7c185dcc7a6ee",
+  "searches/TTS-0075/data/catalogues.csv": "3268cd36f5495d77b03bf287dc91ff29ff4b681f761501463a43fd926a3028f3",
+  "searches/TTS-0075/data/cutoffs.json": "19cd0d7192a90f1352aececfe226c75c7c7a6f0bb8891c54e1a2af2b48e72b65",
+  "searches/TTS-0075/data/inject.jsonl": "cc5ef8980e765e8790eba39c9960853c0e8efc90ce00407e4d2b61494d203485",
+  "searches/TTS-0075/data/inject_summary.json": "60e79af2e59b2e3eaca4646c3b6942e885fa6c51c7ec84897571f7134d78524e",
+  "searches/TTS-0075/data/kostov2022.tsv": "5b14e43d1f67233aec9e9d4a6d74d1547222b908d45d14c41c59b33ab5559896",
+  "searches/TTS-0075/data/not_yet_searched.csv": "2f65e889aa7b868b5b4aa653fbcaac7819633a05dbe4c53428f5383c56f722ef",
+  "searches/TTS-0075/data/search_null.jsonl.gz": "28ad40452b2f00cf21eb0d70ba866badd20330e40815769cd46b638576b1a8d3",
+  "searches/TTS-0075/data/search_real.jsonl.gz": "1da9e8b48103c2506cbffdfd528046d0acd1fef99054df9d65a41c24a6e603f9",
+  "searches/TTS-0075/data/signals.csv": "40ee615267407f7d217bee553719a72c64224c376dea76648266e70476bde60d",
+  "searches/TTS-0075/data/targets.csv": "d3bdb19da757a89d236d80a6fc1706cf5bdbd0d9aa531bda6717c73a166cc7e1",
+  "searches/TTS-0075/data/triage.jsonl.gz": "12a498108b4830fdef147eeafe0e2f91226340cedf2f003b347a5eee225e8ba5"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s02_search.py real|null; s03_catalogues.py; s04_triage.py; s05_inject.py 60; s06_analyse.py; s07_verdicts.py",
+ "sample": "doubly-eclipsing-south-cvz-s1",
+ "source_list": "searches/TTS-0002/cvz_targets.csv",
+ "unmeasured": 17,
+ "utc": "2026-11-29T13:18:44Z"
+}
