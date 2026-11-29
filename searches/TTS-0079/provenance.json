@@ -1,0 +1,42 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "8c0010c5515abfa1ae0834d4e284cf22efffb6bf",
+ "inputs": {
+  "searches/TTS-0079/data/catalogue_fetched.json": "340bb806b1a35e5f06567ab3cb29d4951287abcf601b1bea44d7c185dcc7a6ee",
+  "searches/TTS-0079/data/catalogues.csv": "8a574c395b7f1cda3846000cb1c102a8b00700f2cecbb6f613f44379457b83ea",
+  "searches/TTS-0079/data/cutoffs.json": "dfca32729bfd0fe61517df9d465906d4ce5d6cbaa02f6b7daf7ea98d035781e2",
+  "searches/TTS-0079/data/inject.jsonl": "bac1e4e0396d1ad3270c7107f5e53e815aa0462715c46f90ab226301f90c9cb7",
+  "searches/TTS-0079/data/inject_summary.json": "51522308290ca988b9e2d24aef01052c8600e27257d608730176cb9c95eb964f",
+  "searches/TTS-0079/data/not_yet_searched.csv": "ec93f1f5460ebc4a6a56ff0561e319e1dc7a0f14d083cf51e8f0af1437dcb06d",
+  "searches/TTS-0079/data/search_null.jsonl.gz": "ba7c9b716d666953003f2bf834330375186ccebf3df7f3718ae0bf9d1836a4c9",
+  "searches/TTS-0079/data/search_real.jsonl.gz": "115d8e3f6289f808f914567d54cb6d65edd8b8f51f880be76e57330297cf0b8b",
+  "searches/TTS-0079/data/signals.csv": "346050a13293dd4f5ed27000b73a00f2fe55ba7e4aeb4dcc4ef5207b4ff5f95e",
+  "searches/TTS-0079/data/targets.csv": "32794c143c6cfd8ca0d2de29a24d8139afdbfc7a0b7572761389aafa02bd74b2",
+  "searches/TTS-0079/data/triage.jsonl.gz": "19fc5158eb192dff1341bb850bb119d3459edc18fd9c22029d599c5cfa630165"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s02_search.py real|null 2 (stopped at 100 stars in both); s03_catalogues.py; s05_inject.py 45 (NPROC=2, early); s04_triage.py; s06_analyse.py; s07_verdicts.py",
+ "sample": "doubly-eclipsing-south-cvz-s2",
+ "source_list": "searches/TTS-0075/data/not_yet_searched.csv",
+ "unmeasured": 6,
+ "utc": "2026-11-29T19:26:50Z"
+}

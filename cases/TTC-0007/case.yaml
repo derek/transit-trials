@@ -17,7 +17,7 @@ summary: |
   It is a **planet candidate**, not a planet. Confirming it needs a measurement of its mass or sharp
   imaging from a large telescope, which this project cannot do.
 status_line: Strong candidate. Not confirmed. Data archived on Zenodo (28 Nov 2026); not submitted to ExoFOP or a journal.
-publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24621292)", date: 2026-11-28, go_ahead: 2026-11-28, url: "https://doi.org/10.5281/zenodo.24621292", note: "Derek archived the light curve, transit fit, test results and false-positive scores himself, as a dated record. It does not claim the first detection: NASA's full-frame search flagged the signal in 2024. Nothing has been sent to ExoFOP or a journal."}
+publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24621292)", date: 2026-11-28, go_ahead: 2026-11-28, url: "https://doi.org/10.5281/zenodo.24621292", note: "The light curve, transit fit, test results and false-positive scores are archived there as a dated record. It does not claim the first detection: NASA's full-frame search flagged the signal in 2024. Nothing has been sent to ExoFOP or a journal."}
 facts:
   - {label: Star, value: "M5 red dwarf, 0.166 Sun radii, 0.137 Sun masses", source: paper/data/stellar.json}
   - {label: Distance, value: "57.4 parsecs (about 190 light-years)", source: Gaia DR3 parallax}
@@ -95,7 +95,7 @@ related:
   - {name: TIC 167088080, verdict: lead, text: "0.98-day, 930 ppm signal, possibly Earth-sized. Kept as a weak lead: the pixel test only weakly favours the target."}
   - {name: TIC 289623211, verdict: lead, text: "2.30-day, 450 ppm signal. Kept as a weak lead; the most likely of the three to be a statistical fluke."}
 
-why_it_matters: "A possible sub-Neptune in the habitable zone of a small red dwarf, found by this project and not on any list. Its 2.9% dip is deep enough for a ground-based telescope to check."
+why_it_matters: "A new planet candidate we identified: a possible sub-Neptune in the habitable zone of a small red dwarf. NASA's automatic search logged the dip in 2024, but nobody listed it as a candidate. Its 2.9% dip is deep enough for a ground-based telescope to check."
 follow_up:
   - {who: amateur, when: "25 Dec 2026 (Chile), 5 Jan 2027 (South Africa)", what: "Watch one transit from the ground. The dip lasts 1.4 hours and suits a 0.6 to 1 m telescope; a well-equipped 0.35 to 0.4 m amateur telescope at a dark southern site may also catch it. It would show the dip is on this star."}
   - {who: data, when: "2 Dec 2026", what: "Check the Gaia DR4 release for signs of a companion star."}
@@ -105,7 +105,7 @@ highlight: {rank: 10}
 number: TTC-0007
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-25, verdict: survives, why: "First tested here: passed every vetting test we could run."}
-  - {date: 2026-11-28, verdict: strong, why: "Promoted on Derek's go-ahead: still passes every vetting test, and the mean false-positive score of 20 TRICERATOPS runs with the corrected setup (27 Nov) is 1.44%, under the 1.5% line (range 1.05 to 1.73%). The nearby-star score, 0.53%, is shown but not part of this line."}
+  - {date: 2026-11-28, verdict: strong, why: "Promoted after the project lead's review: still passes every vetting test, and the mean false-positive score of 20 TRICERATOPS runs with the corrected setup (27 Nov) is 1.44%, under the 1.5% line (range 1.05 to 1.73%). The nearby-star score, 0.53%, is shown but not part of this line."}
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
 literature:
   checked: '2026-11-28'
@@ -123,7 +123,7 @@ literature:
       Dist50 0.05744 kpc).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "The case as archived on Zenodo on 28 Nov 2026 (record version 1.0).", doi: 10.5281/zenodo.24621292}
-  - {version: "2.0", date: 2026-11-28, verdict: strong, pipeline: v1.0, why: "Promoted to Strong candidate on Derek's go-ahead (mean FPP 1.44% over 20 runs). Every number is unchanged from version 1.0, the copy on Zenodo; only the rating changed."}
+  - {version: "2.0", date: 2026-11-28, verdict: strong, pipeline: v1.0, why: "Promoted to Strong candidate after the project lead's review (mean FPP 1.44% over 20 runs). Every number is unchanged from version 1.0, the copy on Zenodo; only the rating changed."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28

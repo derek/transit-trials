@@ -101,10 +101,11 @@
 {% if c.orbit_sim %}
 <div class="orbitwrap" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
   <h3>Watch the orbits</h3>
-  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
+  {% if c.orbit_sim.get("pair_only") %}<p class="small">This plays the orbit of the eclipsing pair. The top view shows the pair from above or at an angle, the strips below it show the pair as Earth sees it, and the curves show how much the light dims at each eclipse. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; the orbit is drawn the same every year.</p>
+  {% else %}<p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>{% endif %}
   <div class="lab orbitlab">
     <div class="labview">
-      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
+      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="{% if c.orbit_sim.get('pair_only') %}The two stars on their orbit{% else %}The three stars on their orbits{% endif %}. Drag, or use the arrow keys, to turn the view."></canvas>
       <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
       <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
       <p class="readout" id="orbit-readout" data-orbit="readout"></p>
@@ -120,7 +121,7 @@
         <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
       </fieldset>
       <ul class="legend orbitkey">
-        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
+        {% if not c.orbit_sim.get("pair_only") %}<li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>{% endif %}
         <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
         <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
       </ul>
@@ -209,7 +210,7 @@
     {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
     <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
     <div class="casesummary prose">{{ c.summary_html }}
-      <p class="small">{{ 'Found' if c.origin == 'own' else 'First tested' }} {{ c.found.date }} in search <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a>, the {{ c.run.name|lower }} ({{ c.run.sample }}).{% if c.also_runs %} Also tested in {% for r in c.also_runs %}<a href="{{ root }}searches/{{ r.slug }}/">{{ r.number }}</a> ({{ r.name|lower }}){{ ', ' if not loop.last and loop.revindex > 2 else (' and ' if not loop.last else '') }}{% endfor %}.{% endif %}
+      <p class="small">{{ {'own': 'Found', 'known': 'First measured'}.get(c.origin, 'First tested') }} {{ c.found.date }} in search <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a>, the {{ c.run.name|lower }} ({{ c.run.sample }}).{% if c.also_runs %} Also tested in {% for r in c.also_runs %}<a href="{{ root }}searches/{{ r.slug }}/">{{ r.number }}</a> ({{ r.name|lower }}){{ ', ' if not loop.last and loop.revindex > 2 else (' and ' if not loop.last else '') }}{% endfor %}.{% endif %}
       {% set cv = c.case_version %} <span class="caseversion">Case version {{ cv.version }} ({{ cv.date }}), scored with method <a href="{{ cv.pipeline_url }}">{{ cv.pipeline }}</a>{% if not cv.pipeline_info.released %} (not yet released){% endif %}{% if cv.get("doi") %}, <a href="https://doi.org/{{ cv.doi }}">archived</a>{% endif %}. <a href="#versions">All versions</a>.</span></p></div>
     {% if c.lesson is defined %}<div class="callout"><h3>Lesson for the process</h3><p>{{ c.lesson }}</p></div>{% endif %}
   </section>
@@ -398,7 +399,7 @@
 {% if c.verdict_rows %}
   <section class="drawer" id="log" aria-label="Raw test log">
     <div class="drawer-head"><h3>Raw test log</h3><a class="drawer-close" href="#deeper">Close</a></div>
-  <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited.{% if c.old_test_name %} Older rows say "desk test": that is the old name for a vetting test.{% endif %}</p>
+  <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited. Each row's note says what was known on its date, so an older note can quote a score or word that the case has since moved past; the summary above is current.{% if c.old_test_name %} Older rows say "desk test": that is the old name for a vetting test.{% endif %}</p>
   <div class="tablewrap"><table class="data log">
     <thead><tr><th>Test</th><th>Outcome</th><th>Value</th><th>Cutoff</th><th>Signal</th><th>Note</th><th>Date</th></tr></thead>
     <tbody>

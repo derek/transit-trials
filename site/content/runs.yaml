@@ -8,7 +8,7 @@
   date: 2026-11-24
   kind: stars
   sample: 2,255 stars in two TESS sectors around RA 105°, Dec −30°
-  result: Two new eclipsing binaries
+  result: Two eclipsing binaries not in any catalogue
   funnel:
     - {label: Stars searched, n: 2255}
     - {label: New eclipsing binaries, n: 2}
@@ -843,7 +843,7 @@
   date: 2026-11-28
   kind: stars
   sample: "363 eclipsing star pairs from the TESS eclipsing-binary catalogue that the project had never timed: 207 near the north ecliptic pole and 156 in a southern band next to round 1"
-  result: "Three new third-star candidates with measured orbits (TIC 237290473, BD+70 1123 and HD 160861), all with the eclipses on the target in a pixel test; two (TIC 237290473 and HD 160861) are vetted and BD+70 1123 stays an unconfirmed signal until its heavy third star's light is looked for; one triple proposed from Gaia data in 2023 confirmed by eclipse timing; nine more pairs with a real timing change but no measurable orbit yet"
+  result: "First timing orbits for three probable third stars (TIC 237290473, BD+70 1123 and HD 160861; HD 160861 was already a suspected triple), all with the eclipses on the target in a pixel test; two (TIC 237290473 and HD 160861) are vetted and BD+70 1123 stays an unconfirmed signal until its heavy third star's light is looked for; one triple proposed from Gaia data in 2023 confirmed by eclipse timing; nine more pairs with a real timing change but no measurable orbit yet"
   funnel:
     - {label: Stars searched, n: 363}
     - {label: Eclipsing pairs timed, n: 334}
@@ -1012,19 +1012,19 @@
   source: searches/TTS-0073/README.md
 - id: third-star-sweep-2026-11-29
   number: TTS-0074
-  name: The third-star sweep (eclipse timing, all-sky)
+  name: Third-star sweep (eclipse timing, all-sky)
   date: 2026-11-29
   kind: stars
   sample: "2,295 eclipsing star pairs from the TESS eclipsing-binary catalogue outside the 643 already timed near the poles, each seen by TESS in at least 3 sectors over 3 or more years; 1,696 have 3 or more sectors of 2-minute data"
-  result: "Seven new probable third stars with measured timing orbits of 230 to 1,350 days, the eclipses on the target in a pixel test (TIC 470124714, HD 22220, BD+81 47, V919 Cep, HD 210055, HD 228426, NLTT 51361); all are unconfirmed signals until case-level checks, with dated Gaia DR4 forecasts. One triple proposed from Gaia data in 2024 got its first timing orbit, and five published triples or period-change pairs were found again blind"
+  result: "Five new probable third stars with measured timing orbits of 517 to 1,342 days and the eclipses on the target in a pixel test (TIC 470124714, now Vetted as TTC-0032 Chorus; BD+81 47, V919 Cep, HD 210055 and HD 228426 still unconfirmed signals), with dated Gaia DR4 forecasts. Three triples found by others got their first timing orbits: HD 22220 (Oblak et al. 2007, TTC-0033) and NLTT 51361 (Irwin et al. 2018, 322 days, TTC-0034), both first listed here as new by mistake and corrected the same day, and one proposed from Gaia data in 2024. Five published triples or period-change pairs were found again blind"
   funnel:
     - {label: Stars searched, n: 2295, note: "599 had fewer than 3 two-minute sectors"}
     - {label: Eclipsing pairs timed, n: 1569, note: "103 unmeasured"}
     - {label: Above the sample's null cutoff, n: 178}
     - {label: Wobble 5x larger than the star's own fakes, n: 80}
     - {label: Orbit pinned down and third-star-like, n: 18}
-    - {label: "Not already published or proposed, orbit recovered in planted tests", n: 7, note: "6 published or proposed; 4 orbits not recovered; 1 Kepler pair already in a timing search"}
-    - {label: Eclipses on the target in the pixel test, n: 7}
+    - {label: "Not already published or proposed, orbit recovered in planted tests", n: 5, note: "8 published or proposed (2 found only on 29 Nov case follow-up); 4 orbits not recovered; 1 Kepler pair already in a timing search"}
+    - {label: Eclipses on the target in the pixel test, n: 5}
   completeness: "Each shortlisted pair's noise ceiling comes from 12 fake eclipses in its own data; planted wobbles came back at full, half and quarter size in 9 of the 18 sorted pairs. With 5 to 9 sectors, wobbles of a minute or two, or slower than the 4-8 years of data, are mostly out of reach. Source: searches/TTS-0074/data/ceiling_result.csv"
   source: searches/TTS-0074/README.md
   folders: [searches/TTS-0074/]
@@ -1043,3 +1043,62 @@
     - {label: New second eclipse periods, n: 0}
   completeness: "Planted box-shaped second pairs found above the all-data cutoff: 0.3% deep 9/20 (26-66%), 1% 9/20 (26-66%), 3% 8/20 (22-61%); search stage only. Source: searches/TTS-0075/numbers.json"
   source: searches/TTS-0075/README.md
+- id: subgiants-south-cvz-s1
+  number: TTS-0076
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (64 nearest the pole)
+  date: 2026-11-29
+  kind: planets
+  sample: "64 bright subgiants (stars a little heavier than the Sun that have swollen to about twice its size) within 3.5 degrees of the south ecliptic pole, which TESS watches most of the year; a planet takes from about 6 hours to more than a day to cross such a star. None had been searched for repeating dips before"
+  result: "Clean negative. 13 new signals stood out from the noise and every one failed a cheap check: most are tiny ripples from the stars' own flicker and spots, three fail the odd/even check. The search found 33 of 40 fake planets, but the gates kept only 13, mostly losing them to the flatness check"
+  funnel:
+    - {label: Stars searched, n: 64, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 18, note: "frozen cutoffs 12.0 / 14.86 stand: no upside-down signal passed the other gates"}
+    - {label: New signals, n: 13, note: "5 match a NASA TCE or known object"}
+    - {label: Passed every cheap vetting test, n: 0}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 33/40 (68-91%), also passed every cheap gate 13/40 (20-48%); 14 of the 20 lost failed the flatness check. Source: searches/TTS-0076/data/injections.json"
+  source: searches/TTS-0076/README.md
+- id: young-moving-groups-s1
+  number: TTS-0077
+  name: Planets around young stars in nearby moving groups (slice 1)
+  date: 2026-11-29
+  kind: planets
+  sample: "294 young stars, about 5 to 150 million years old, that belong to 17 nearby moving groups and young clusters (beta Pic, Tuc-Hor, AB Dor, TW Hya and others, from the BANYAN Sigma member list), searched for orbits of half a day to 400 days"
+  result: "Clean negative, but the search is weak on these spotty young stars. 172 new signals stood out from the noise and all failed a cheap check, mostly because of the stars' own spots and flicker. The search also missed both known young planets in the sample (DS Tuc A b and HIP 94235 b), so a search tuned for young stars is needed before slice 2"
+  funnel:
+    - {label: Stars searched, n: 294, note: "real and upside-down; 53 more members have no TESS-SPOC light curve and are not measured; 15 already searched in TTS-0070 were skipped"}
+    - {label: Signals that stood out, n: 220, note: "on 126 stars, above the frozen cutoffs (12.0 per season, 14.86 all data); the upside-down run did not raise them"}
+    - {label: Not already known, n: 172, note: "48 match a NASA pipeline detection on the same star"}
+    - {label: Passed the cheap gates, n: 0, note: "first failures: odd/even 70, wavy light between dips 51, second eclipse 31, too weak 19, depth not consistent 1"}
+  completeness: "Realistic fake planets at 0.5-50 days: 0.7-4 Earth radii 7/60 found (95% range 6-22%), 4 passed the gates (3-16%); 4-10 Earth radii 13/40 found (20-48%), 4 passed (4-23%). Known planets: 0 of 2 found. Source: searches/TTS-0077/data/numbers.json, injections.json, injections_4-10Re.json, toi_recovery.csv"
+  source: searches/TTS-0077/README.md
+  folders: [searches/TTS-0077/]
+- id: af-dwarfs-north-cvz-s1
+  number: TTS-0078
+  name: Planets around A and F stars, northern continuous-viewing zone (48 brightest)
+  date: 2026-11-29
+  kind: planets
+  sample: "The 48 brightest hot, fast-spinning A and F type stars (6,500-10,000 K, T mag 4.3-8.0) within 8° of the north ecliptic pole, which TESS watched for about 39 sectors each; the first repeating-dip planet search on this kind of star here"
+  result: "Clean negative. 68 new signals cleared the cutoff; 67 failed cheap checks (mostly light wavy between dips from the stars' own pulsations, or an eclipse-like second dip). The one survivor, a 0.002% dip every 0.71 days on TIC 229762720, was ruled out by the deep tests: its shape fits a V or a large body and it does not match the star's density"
+  funnel:
+    - {label: Stars searched, n: 48, note: "real and upside-down; 0 not measured"}
+    - {label: Signals above the cutoff, n: 114, note: "upside-down copy set no higher cutoff than the frozen one"}
+    - {label: New signals, n: 68, note: "46 more match a known NASA TESS signal"}
+    - {label: Passed every cheap test, n: 1}
+    - {label: Survived the deep tests, n: 0}
+  completeness: "Low. Of 24 realistic fake planets (1-6 Earth radii, 0.5-50 days) planted in these light curves, 11 were found (46%, 95% range 28-65%) and 2 passed the cheap checks (8%, 2-26%); 7 of the 9 rejected were lost to the light-wavy-between-dips check, which the stars' pulsations trip. Source: searches/TTS-0078/data/injections.json"
+  source: searches/TTS-0078/README.md
+- id: doubly-eclipsing-south-cvz-s2
+  number: TTS-0079
+  name: Doubly eclipsing systems, southern continuous-viewing zone (slice 2, 100 pairs)
+  date: 2026-11-29
+  kind: stars
+  sample: "100 more eclipsing pairs of the TESS eclipsing-binary catalogue near the south ecliptic pole (T mag 10.1-11.3), searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)"
+  result: "Clean negative. Two signals cleared the cutoff from the upside-down copy of the search, and both are explained: one is the known NASA TESS candidate TOI-1229.01 on a star whose catalogue eclipse period is wrong, the other is left-over shape from the pair's own eclipses that is just as strong upside down. 6 of the 100 pairs could not be measured"
+  funnel:
+    - {label: Stars searched, n: 100, note: "real and upside-down; 6 not measured (too little left after removing the pair's own eclipses)"}
+    - {label: Second periods vetted, n: 71, note: "on 39 stars; not a whole-number ratio of the pair's period, above the frozen floor"}
+    - {label: Passed every vetting test, n: 23, note: "upside-down copy: 18"}
+    - {label: Above the upside-down cutoff, n: 2, note: "both explained: a known TESS candidate (1) and the pair's own eclipse shape, seen upside down too (1)"}
+    - {label: New second eclipse periods, n: 0}
+  completeness: "Planted box-shaped second pairs found above the all-data cutoff: 0.3% deep 5/15 (15-58%), 1% 8/15 (30-75%), 3% 6/15 (20-64%); search stage only. Source: searches/TTS-0079/numbers.json"
+  source: searches/TTS-0079/README.md

@@ -176,6 +176,14 @@ def size_words(cls, r):
             return 'a rocky world a little smaller than Earth'
         if r < 1.15:
             return 'a rocky world about the size of Earth'
+    if cls == 'giant' and r is not None:     # Saturn is 9.4 and Jupiter 11.2 Earth radii (TTC-0012 at 8.5, TTC-0015 at 18)
+        if r < 9.5:
+            return 'a gas giant about the size of Saturn'
+        if r < 13.5:
+            return 'a gas giant about the size of Jupiter'
+        if r < 15:
+            return 'a gas giant a little bigger than Jupiter'
+        return 'a gas giant much bigger than Jupiter, larger than almost any known planet'
     return SIZE_WORDS[cls]
 
 
@@ -539,12 +547,16 @@ def scene_triple(cv, c, stars, period):
     else:
         to_scale, _ = draw_pair(cv, a, b, 420, 300, 600, sep, rmax=105)
         t = dict(third or fill_star({'teff': 4300.0}, {'teff': 'guess'}))
-        cv.star(1010, 150, 30 if not third else max(18, min(60, 34 * t['radius'])), t['teff'], ghost=True)
+        seen = bool(third) and not third.get('unseen')    # a third star given in art: without 'unseen' has had its light detected (e.g. lines in a spectrum)
+        cv.star(1010, 150, 30 if not third else max(18, min(60, 34 * t['radius'])), t['teff'], ghost=not seen)
         cv.label(1010, 228, 'Third star', 'middle')
-        cv.label(1010, 256, 'not seen directly', 'middle', 20)
+        cv.label(1010, 256, 'seen in spectra' if seen else 'not seen directly', 'middle', 20)
         cv.label(420, 500, 'The eclipsing pair', 'middle')
-        third_txt = ('The third star is drawn faint and outlined because it has not been seen: it shows itself only by shifting the pair\'s eclipse times'
-                     + (', and it is still an unconfirmed signal.' if lead else '.') + ' Its colour, size and distance are a guess.')
+        if seen:
+            third_txt = 'The third star\'s own light has been seen, in the system\'s spectrum; its colour follows a typical temperature for its mass.'
+        else:
+            third_txt = ('The third star is drawn faint and outlined because it has not been seen: it shows itself only by shifting the pair\'s eclipse times'
+                         + (', and it is still an unconfirmed signal.' if lead else '.') + ' Its colour, size and distance are a guess.')
     cap = [f'{c["name"]}: an eclipsing pair of stars' + (f' (one orbit every {period:.7g} days)' if period else '') + ' with a third star farther out.']
     note = colour_note([s for s in stars if not s.get('unseen')])
     if note:

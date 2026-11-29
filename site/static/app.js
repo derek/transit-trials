@@ -62,37 +62,95 @@
     window.addEventListener('resize', function () { cache = null; });
   });
 
-  // case filters
+  // case filters and order. Each choice is kept in the address (?sort=updated&verdict=survives), so a reload or a
+  // shared link shows the same view. Choices left on their default stay out of the address. replaceState keeps
+  // clicks out of the back button's history; back and forward still restore the view kept in each address.
   var list = document.getElementById('caselist');
   if (list) {
     var state = {};
     var count = document.getElementById('casecount');
+    var controls = [];   // {param, def, values, set(value)}
+    // Possible planets and star systems sit side by side (29 Nov 2026); each group keeps its own count, and says so
+    // when the filters leave it empty. The Type and Status filters are no longer shown (simpler page), but an old
+    // ?kind= or ?verdict= link still narrows the list, with a way back to every case.
+    var hiddenNames = {};   // {param: {value: label}} for the filters kept only for old links
+    document.querySelectorAll('.chips[data-filter][hidden]').forEach(function (g) {
+      var names = hiddenNames[g.dataset.filter] = {};
+      g.querySelectorAll('.chip').forEach(function (b) { names[b.dataset.value] = b.textContent; });
+    });
     function apply() {
       var n = 0, cards = list.querySelectorAll('.casecard');
       cards.forEach(function (c) {
-        var ok = Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
+        // Ruled-out cases are hidden unless asked for with ?verdict=convicted (29 Nov 2026); their pages stay.
+        var ok = (c.dataset.verdict !== 'convicted' || state.verdict === 'convicted') &&
+          Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
         c.hidden = !ok;
         if (ok) n++;
       });
-      count.textContent = n === cards.length ? 'Showing all ' + n + ' cases.' : 'Showing ' + n + ' of ' + cards.length + ' cases.';
+      list.querySelectorAll('.casegroup').forEach(function (g) {
+        var shown = g.querySelectorAll('.casecard:not([hidden])').length;
+        g.querySelector('[data-groupcount]').textContent = shown;
+        g.querySelector('.grp-empty').hidden = shown > 0;
+      });
+      var listed = Array.prototype.filter.call(cards, function (c) { return c.dataset.verdict !== 'convicted'; }).length;
+      count.hidden = n === listed && state.verdict !== 'convicted';   // the line shows only while a filter narrows the list
+      count.textContent = 'Showing ' + n + ' of ' + listed + ' cases.';
+      var outLink = document.getElementById('ruledout-link');
+      if (outLink) outLink.hidden = state.verdict === 'convicted';
+      var only = Object.keys(hiddenNames).filter(function (k) { return state[k]; });
+      if (only.length) {
+        count.textContent = 'Showing only ' + only.map(function (k) { return (hiddenNames[k][state[k]] || state[k]).toLowerCase(); }).join(', ') +
+          ': ' + n + (state.verdict === 'convicted' ? ' cases. ' : ' of ' + listed + ' cases. ');
+        var all = document.createElement('button');
+        all.type = 'button';
+        all.textContent = state.verdict === 'convicted' ? 'Back to every case' : 'Show every case';
+        all.addEventListener('click', function () { controls.forEach(function (ctl) { if (hiddenNames[ctl.param]) ctl.set(''); }); });
+        count.appendChild(all);
+      }
+    }
+    function valuesOf(group) {
+      return Array.prototype.map.call(group.querySelectorAll('.chip'), function (c) { return c.dataset.value; });
+    }
+    // In the address, "All" is spelled "all" (only needed when a group's default is not "All").
+    function toParam(v) { return v === '' ? 'all' : v; }
+    function fromParam(v) { return v === 'all' ? '' : v; }
+    function writeURL() {
+      var q = new URLSearchParams(location.search);
+      controls.forEach(function (ctl) {
+        if (ctl.value === ctl.def) q.delete(ctl.param); else q.set(ctl.param, toParam(ctl.value));
+      });
+      var s = q.toString();
+      var url = location.pathname + (s ? '?' + s : '') + location.hash;
+      if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
+    }
+    function readURL() {
+      var q = new URLSearchParams(location.search);
+      controls.forEach(function (ctl) {
+        var v = q.has(ctl.param) ? fromParam(q.get(ctl.param)) : ctl.def;
+        if (ctl.values.indexOf(v) < 0) v = ctl.def;   // an unknown value (old link, typo) falls back to the default
+        ctl.set(v, true);
+      });
+      apply();
     }
     // Each filter is a row of buttons on wide screens and a drop-down on phones; the two stay in step.
     document.querySelectorAll('.chips[data-filter]').forEach(function (group) {
       var select = group.querySelector('select');
-      function choose(value) {
+      var values = valuesOf(group);
+      var d = group.dataset.default || '';
+      var ctl = { param: group.dataset.filter, def: values.indexOf(d) >= 0 ? d : '', values: values, value: '' };
+      ctl.set = function (value, quiet) {
+        ctl.value = value;
         state[group.dataset.filter] = value;
         group.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.value === value ? 'true' : 'false'); });
         if (select) { select.value = value; select.classList.toggle('on', !!value); }
-        apply();
-      }
+        if (!quiet) { apply(); writeURL(); }
+      };
+      controls.push(ctl);
       group.addEventListener('click', function (ev) {
         var b = ev.target.closest('.chip');
-        if (b) choose(b.dataset.value);
+        if (b) ctl.set(b.dataset.value);
       });
-      if (select) select.addEventListener('change', function () { choose(select.value); });
-      // Start on the group's default (e.g. our own finds that survive); "All" is one click away.
-      var d = group.dataset.default;
-      if (d && group.querySelector('.chip[data-value="' + d + '"]')) choose(d);
+      if (select) select.addEventListener('change', function () { ctl.set(select.value); });
     });
     // Order: most interesting (the page's own order, worked out at build time), newest change, newest case, or search.
     var sorter = document.querySelector('.chips[data-sort]');
@@ -104,20 +162,29 @@
         num: function (c) { return [-(+c.dataset.num.replace(/\D/g, ''))]; },   // newest case first
         search: function (c) { return [c.dataset.search, c.dataset.num]; }
       };
-      function order(by) {
+      var sortValues = valuesOf(sorter).filter(function (v) { return keys[v]; });
+      var sortCtl = { param: 'sort', def: sortValues[0], values: sortValues, value: sortValues[0] };
+      sortCtl.set = function (by, quiet) {
+        sortCtl.value = by;
         var cards = Array.prototype.slice.call(list.querySelectorAll('.casecard'));
         cards.sort(function (a, b) {
           var x = keys[by](a), y = keys[by](b);
           for (var i = 0; i < x.length; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; }
           return 0;
         });
-        cards.forEach(function (c) { list.appendChild(c); });
+        cards.forEach(function (c) { c.parentNode.appendChild(c); });   // each card stays in its own group
         sorter.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.value === by ? 'true' : 'false'); });
         if (sel) sel.value = by;
-      }
-      sorter.addEventListener('click', function (ev) { var b = ev.target.closest('.chip'); if (b) order(b.dataset.value); });
-      if (sel) sel.addEventListener('change', function () { order(sel.value); });
+        if (!quiet) writeURL();
+      };
+      controls.unshift(sortCtl);   // sort= comes first in the address
+      sorter.addEventListener('click', function (ev) { var b = ev.target.closest('.chip'); if (b) sortCtl.set(b.dataset.value); });
+      if (sel) sel.addEventListener('change', function () { sortCtl.set(sel.value); });
     }
+    readURL();
+    writeURL();   // tidy the address: drop unknown values and spelled-out defaults
+    // Back/forward between addresses on this page (e.g. a #link, or links that differ only in ?...) re-reads the address.
+    window.addEventListener('popstate', readURL);
   }
 })();
 

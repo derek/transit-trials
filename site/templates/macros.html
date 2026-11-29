@@ -53,6 +53,23 @@
     </li>
 {% endmacro %}
 
+{# The Cases page's short card (29 Nov 2026: planets and star systems side by side). It carries the same data the
+   filters and sort read as case_card; one sky photo, the name and the start of the card's sentence. No status badge
+   (29 Nov 2026: simpler cards; status stays a filter and is on each case page). #}
+{% macro case_row(c, root, group, first=false, top=100) %}
+    {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
+    <li class="card caserow casecard" data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}"{% if c.verdict == 'convicted' %} hidden{% endif %}>
+      {% if im %}<span class="picbox row-pic" title="Sky photo"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="7"/>{% endif %}</svg></span>{% else %}<span class="picbox row-pic" aria-hidden="true"></span>{% endif %}
+      <div class="row-main">
+        <h3><a href="{{ cu }}"><span class="codename">{{ c.code_name }}</span></a></h3>
+        <span class="catid row-id">{{ c.name }}</span>
+        <p class="row-why">{{ c.get('why_it_matters') or c.headline }}</p>
+        {% set pts = c.interest.points %}<div class="interest" aria-label="Interest score {{ pts|round|int }}"><span class="ibar" style="--w: {{ [3, (100 * pts / top)|round(1)]|max }}%"></span><span class="num">{{ pts|round|int }}</span>
+          <details class="infotip"><summary aria-label="What the interest score means"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="tip"><strong>Interest score</strong><br>Points from the case's own file: who found it, how solid it is and what kind of find it is. The longest bar sorts first. It is not the chance that a find is real. <a href="#order">How it is worked out</a></div></details></div>
+      </div>
+    </li>
+{% endmacro %}
+
 {% macro pred_table(p) -%}
 <table class="ptable" id="{{ p.uid }}">
   <tr><th scope="row">When</th><td class="p-when">{{ p.when }}</td></tr>

@@ -284,7 +284,7 @@ def validate_case(c, path, tests):
     need(origin in ORIGINS, f'origin must be one of {ORIGINS}')
     sources = c.get('sources', [])
     need(isinstance(sources, list), 'sources must be a list')
-    need(origin == 'own' or sources, f'origin "{origin}" needs at least one entry in sources (the paper, preprint or catalogue page)')
+    need(origin in ('own', 'known') or sources, f'origin "{origin}" needs at least one entry in sources (the paper, preprint or catalogue page)')
     for s in sources:
         need(isinstance(s, dict) and s.get('label'), 'every source needs a label')
         need(re.match(r'https://\S+$', str(s.get('url', ''))), f'source "{s.get("label")}" needs an https url')
@@ -463,7 +463,7 @@ def link_case_searches(cases, runs):
                 raise SchemaError(f'{c["id"]}: case.yaml points to searches/{n}, which has no run in site/content/runs.yaml')
             if n != c['run']['number']:
                 also.append(by_number[n])
-        c['found_label'] = 'Found by' if c['origin'] == 'own' else 'Tested by'
+        c['found_label'] = {'own': 'Found by', 'known': 'Measured by'}.get(c['origin'], 'Tested by')
         c['also_runs'] = sorted(also, key=lambda r: r['number'])
 
 
@@ -486,6 +486,59 @@ def case_folders(root=None):
     for p in glob.glob(os.path.join(root or ROOT, 'cases', '*', 'case.yaml')):
         out[str(load_yaml(p).get('id'))] = os.path.basename(os.path.dirname(p))
     return out
+
+
+def case_groups(site, ranked):
+    """The Cases page's side-by-side groups (site.yaml case_groups), each with its cases in page order.
+    Every case kind must sit in exactly one group, so no case can drop off the page."""
+    groups = site.get('case_groups') or []
+    seen = [k for g in groups for k in g.get('kinds', [])]
+    for k in site['kinds']:
+        if seen.count(k) != 1:
+            raise SchemaError(f'site/content/site.yaml: case kind "{k}" must be in exactly one of case_groups '
+                              f'(it is in {seen.count(k)}), or its cases would be missing from the Cases page or shown twice')
+    for k in seen:
+        if k not in site['kinds']:
+            raise SchemaError(f'site/content/site.yaml: case_groups lists "{k}", which is not a case kind')
+    return [dict(g, cases=[c for c in ranked if c['kind'] in g['kinds']]) for g in groups]
+
+
+# ICRS (J2000) -> Galactic rotation (Hipparcos, ESA 1997 vol. 1 sec. 1.5.3), so the Milky Way's disc is flat on the map.
+_ICRS_TO_GAL = ((-0.0548755604, -0.8734370902, -0.4838350155),
+                (+0.4941094279, -0.4448296300, +0.7469822445),
+                (-0.8676661490, -0.1980763734, +0.4559837762))
+LY_PER_PC = 3.261564
+
+
+def case_map(groups):
+    """The 3D map at the bottom of the Cases page (29 Nov 2026): every case shown in the groups above, placed
+    around the Sun from its Gaia DR3 position and parallax (site/content/case-map.json, written by
+    site/tools/make_case_map.py). x points toward the centre of the Milky Way, y along the direction the Sun
+    moves round it, z out of the disc (north). Distances in light-years. Ruled-out cases are left off, as in the
+    list; a case with no row is left off and counted in 'missing'."""
+    p = os.path.join(HERE, 'content', 'case-map.json')
+    rows = {}
+    if os.path.exists(p):
+        with open(p) as f:
+            rows = json.load(f).get('cases', {})
+    stars, missing = [], []
+    for g in groups:
+        for c in g['cases']:
+            if c['verdict'] == 'convicted':
+                continue                        # hidden from the list since 29 Nov 2026 (PR #236), so off the map too
+            r = rows.get(c['folder'])
+            if not r:
+                missing.append(c['number'])
+                continue
+            if not (r.get('parallax_mas') or 0) > 0:
+                raise SchemaError(f'site/content/case-map.json: {c["folder"]} needs a positive parallax_mas')
+            d_ly = 1000.0 / r['parallax_mas'] * LY_PER_PC
+            ra, dec = math.radians(r['ra']), math.radians(r['dec'])
+            v = (math.cos(dec) * math.cos(ra), math.cos(dec) * math.sin(ra), math.sin(dec))
+            x, y, z = (sum(m * a for m, a in zip(row, v)) * d_ly for row in _ICRS_TO_GAL)
+            stars.append({'n': c['number'], 'name': c['code_name'], 'id': c['id'], 'href': f'cases/{c["slug"]}/',
+                          'g': g['id'], 'kind': c['kind_label'], 'ly': round(d_ly), 'xyz': [round(x, 1), round(y, 1), round(z, 1)]})
+    return {'stars': stars, 'missing': missing}
 
 
 def load_cases(site, tests):
@@ -985,6 +1038,8 @@ def check_orbit_sim(data, folder):
         bad('"sizes" must be three drawn disc sizes between 0 and 20')
     if 'caveat' in data and not (isinstance(data['caveat'], str) and data['caveat'].strip()):
         bad('"caveat" must be a line of text')
+    if data.get('pair_only') and (data['masses'][2] != 0 or data['light'][2] != 0):
+        bad('a pair-only file must give the undrawn third star no mass and no light')
     data['pair_period'] = rows[len(rows) // 2][7]
     return data
 
@@ -1108,6 +1163,51 @@ def load_case_images(folder):
     m['target'] = next((s for s in stars if s['role'] == 'target'), None)
     m['culprit'] = next((s for s in stars if s['role'] == 'culprit'), None)
     return m
+
+
+MEDIA_REASONS = {
+    'no_movie': {
+        'too-shallow': 'the fade in the star\'s TESS pixel is under 2% or under 5 times the frame noise, too small to see '
+                       '(the limit site/tools/make_case_movie.py refuses below)',
+        'no-tess-pixels': 'TESS took no full-frame images of the star',
+    },
+    'no_orbit_player': {
+        'no-orbit-data': 'nothing about the stars\' orbit is known well enough to draw, even as a pair',
+        'pending': 'the player is not made yet; the note says what is missing',
+    },
+}
+MULTI_STAR_KINDS = ('triple-star', 'eclipsing-binary')    # Derek, 29 Nov 2026: every star system gets an animation
+
+
+def check_case_media(cases, media):
+    """Every case page gets a TESS image movie, and every multi-star case an orbit player, unless
+    site/content/case-media.yaml says why not (Derek, 29 Nov 2026; docs/PROCESS_GUIDE.md, case media)."""
+    media = media or {}
+    where = 'site/content/case-media.yaml'
+    by_folder = {c['folder']: c for c in cases}
+    for section, reasons in MEDIA_REASONS.items():
+        for folder, entry in (media.get(section) or {}).items():
+            if folder not in by_folder:
+                raise SchemaError(f'{where}: {section} lists {folder}, which is not a case folder')
+            if not isinstance(entry, dict) or entry.get('reason') not in reasons:
+                raise SchemaError(f'{where}: {section}.{folder} needs a reason, one of {sorted(reasons)}')
+            if not str(entry.get('note') or '').strip():
+                raise SchemaError(f'{where}: {section}.{folder} needs a note saying what was checked')
+    no_movie, no_orbit = media.get('no_movie') or {}, media.get('no_orbit_player') or {}
+    for folder, c in sorted(by_folder.items()):
+        if c.get('movie') and folder in no_movie:
+            raise SchemaError(f'{where}: {folder} has a TESS movie now; remove it from no_movie')
+        if not c.get('movie') and folder not in no_movie:
+            raise SchemaError(f'{c["id"]} ({folder}) has no TESS image movie: make one with site/tools/make_case_movie.py, '
+                              f'or list it under no_movie in {where} with the reason')
+        multi = c['kind'] in MULTI_STAR_KINDS
+        if c.get('orbit_sim') and folder in no_orbit:
+            raise SchemaError(f'{where}: {folder} has an orbit player now; remove it from no_orbit_player')
+        if not multi and folder in no_orbit:
+            raise SchemaError(f'{where}: {folder} is not a multi-star case; it needs no entry in no_orbit_player')
+        if multi and not c.get('orbit_sim') and folder not in no_orbit:
+            raise SchemaError(f'{c["id"]} ({folder}) is a multi-star case with no orbit player: make cases/{folder}/orbit-sim.json '
+                              f'(site/tools/make_orbit_sim.py), or list it under no_orbit_player in {where} with the reason')
 
 
 def load_case_movie(folder):
@@ -1639,10 +1739,96 @@ def load_sources(tests, root=None):
 
 # The Learn section: a hub page (learn/) and one short page per topic, in reading order. A topic with `href`
 # lives outside the site. `read` overrides the measured reading time. Old addresses forward (MOVED below).
+SPOT_ANSWERS = ('planet', 'impostor')
+SPOT_KEYS = {'key', 'answer', 'hint', 'label', 'text', 'test', 'clue'}
+
+
+def _pct(v):
+    """A change in brightness in percent, written plainly: 2.2%, 0.41%, 0.056%."""
+    if v is None:
+        return 'not measured'
+    a = abs(v)
+    return f'{v:.1f}%' if a >= 1 else (f'{v:.2f}%' if a >= 0.1 else f'{v:.3f}%')
+
+
+def load_spot_game(tests, root=None):
+    """The "Spot the planet" game (Learn): light curves from site/content/spot-game.json (made by
+    site/tools/make_spot_game.py), words from spot-game.yaml. Numbers in the words are {placeholders}
+    filled from the JSON, so the text always quotes what was measured."""
+    root = root or HERE
+    with open(os.path.join(root, 'content', 'spot-game.json'), encoding='utf-8') as fh:
+        doc = json.load(fh)
+    words = load_yaml(os.path.join(root, 'content', 'spot-game.yaml'))
+    where = 'site/content/spot-game.yaml'
+    by_key = {r['key']: r for r in doc['rounds']}
+    if [w.get('key') for w in words['rounds']] != [r['key'] for r in doc['rounds']]:
+        raise SchemaError(f'{where}: rounds must match spot-game.json one for one, in the same order')
+    rounds = []
+    for i, w in enumerate(words['rounds']):
+        r = by_key[w['key']]
+        bad = set(w) - SPOT_KEYS
+        if bad:
+            raise SchemaError(f'{where}: round {w["key"]} has unknown keys {sorted(bad)}')
+        if not str(w.get('hint') or '').strip():
+            raise SchemaError(f'{where}: round {w["key"]} needs a hint')
+        if w.get('answer') not in SPOT_ANSWERS:
+            raise SchemaError(f'{where}: round {w["key"]} answer must be one of {SPOT_ANSWERS}')
+        if w['test'] not in tests:
+            raise SchemaError(f'{where}: round {w["key"]} test "{w["test"]}" is not a key in tests.yaml')
+        if w.get('clue') not in (None, 'oddeven', 'orbit'):
+            raise SchemaError(f'{where}: round {w["key"]} clue must be oddeven or orbit')
+        # The answer must agree with the source: a planted fake or a NASA known/confirmed planet is a planet;
+        # a NASA false positive or false alarm is an impostor.
+        truth = 'planet' if r['kind'] == 'planted' or r.get('disposition') in ('KP', 'CP') else (
+            'impostor' if r.get('disposition') in ('FP', 'FA') else None)
+        if truth != w['answer']:
+            raise SchemaError(f'{where}: round {w["key"]} says {w["answer"]} but its source says {truth or "undecided"}')
+        st = r['stats']
+        size = st.get('size_re')
+        vals = {'depth': _pct(st['depth_pct']), 'odd': _pct(st['odd_pct']), 'even': _pct(st['even_pct']),
+                'half': _pct(st['half_pct']), 'half_err': _pct(st['half_err']),
+                'oe_sigma': f'{st["oe_sigma"]:.1f}' if st.get('oe_sigma') is not None else 'not measured',
+                'size': (f'{size:.0f}' if size and size >= 10 else f'{size:.1f}') if size else 'not measured',
+                'star': f'{r["star_radius_rsun"]:.2f}' if r.get('star_radius_rsun') else 'not measured',
+                'orbits': str(r['n_orbits']), 'period': f'{r["P"]:.3g}', 'toi': r.get('toi', ''), 'tic': str(r['tic'])}
+        if r['kind'] == 'planted':
+            vals.update(planted_size=f'{r["planted"]["rp_re"]:.1f}', planted_period=f'{r["planted"]["P"]:.3g}')
+        try:
+            text = w['text'].format_map(vals)
+            label = w['label'].format_map(vals)
+        except (KeyError, ValueError) as e:
+            raise SchemaError(f'{where}: round {w["key"]} uses an unknown number {e}')
+        cid = f'spot-{i + 1}'
+        z = r['zoom']
+        charts = {'zoom': chartlib.render({
+            'type': 'xy', 'title': 'The dip, all orbits stacked',
+            'caption': f'{r["n_orbits"]} orbits of {r["P"]:.3g} days folded on top of each other and averaged in {z["bin_min"]}-minute bins.',
+            'xlabel': 'Hours from the middle of the dip', 'ylabel': 'Change in brightness (%)', 'zero': True,
+            'series': [{'name': 'Stacked orbits', 'x': z['x'], 'y': z['y'], 'e': z['e']}]}, cid + '-zoom')}
+        oe = r['oddeven']
+        charts['oddeven'] = chartlib.render({
+            'type': 'xy', 'title': 'Odd orbits against even orbits',
+            'caption': 'The same dip, with orbits 1, 3, 5 ... stacked separately from orbits 2, 4, 6 ...',
+            'xlabel': 'Hours from the middle of the dip', 'ylabel': 'Change in brightness (%)', 'zero': True,
+            'series': [{'name': 'Odd orbits', **oe['odd']}, {'name': 'Even orbits', **oe['even']}]}, cid + '-oe')
+        o = r['orbit']
+        charts['orbit'] = chartlib.render({
+            'type': 'xy', 'title': 'The whole orbit', 'zero': True,
+            'caption': 'One full orbit, folded. 0 is the dip; 0.5 is halfway round, where a second star would be hidden behind the first.',
+            'xlabel': 'Fraction of the orbit', 'ylabel': 'Change in brightness (%)',
+            'marks': [{'x': 0.5, 'label': 'halfway'}],
+            'series': [{'name': 'Stacked orbits', 'x': o['x'], 'y': o['y'], 'e': o['e']}]}, cid + '-orbit')
+        rounds.append({**w, 'n': i + 1, 'label': label, 'text': text, 'data': r, 'charts': charts,
+                       'test_name': tests[w['test']].get('name') or w['test']})
+    return {'rounds': rounds, 'intro': words['intro'], 'outro': words['outro'], 'doc': doc}
+
+
 LEARN = [
     {'title': 'The basics', 'topics': [
         {'slug': 'transits', 'template': 'transits.html', 'title': 'How transits work',
          'blurb': 'Interactive demos: make a dip, stack many orbits, flip the data upside down, and fake a planet with two stars.'},
+        {'slug': 'spot-the-planet', 'template': 'spot_game.html', 'title': 'Spot the planet',
+         'blurb': 'A game with ten real TESS light curves. Planet or impostor? Guess, then see what the tests found.'},
         {'slug': 'tiers', 'template': 'tiers.html', 'title': 'The five tiers',
          'blurb': 'What Strong candidate, Vetted and Ruled out mean, and the 1.5% bar for the top step.'},
         {'slug': 'glossary', 'template': 'glossary.html', 'title': 'Glossary',
@@ -1707,6 +1893,7 @@ def build():
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     check_tri_thresholds(site['triceratops'])
     cases = load_cases(site, tests)
+    check_case_media(cases, load_yaml(os.path.join(HERE, 'content', 'case-media.yaml')))
     try:    # "Most interesting" order for the Cases page, worked out from each case's file (site/interest.py)
         interest_cfg = load_yaml(os.path.join(HERE, 'content', 'interest.yaml'))
         ranked = interestlib.rank(cases, interest_cfg)
@@ -1761,6 +1948,7 @@ def build():
         'runs': len(runs),
         'cases': len(cases),
         'survive': sum(1 for c in cases if c['verdict'] in VETTED),
+        'survive_ours': sum(1 for c in cases if c['verdict'] in VETTED and c['origin'] in ('own', 'known')),
         'strong': sum(1 for c in cases if c['verdict'] == 'strong'),
         'weak': sum(1 for c in cases if c['verdict'] == 'weak'),
         'lead': sum(1 for c in cases if c['verdict'] == 'lead'),
@@ -1768,6 +1956,9 @@ def build():
         'tests_run': sum(len(c['tests']) for c in cases),
         'side_convicted': sum(1 for c in cases for r in c.get('related', []) if r['verdict'] == 'convicted'),
     }
+
+    # The footer's "Site updated" date: the newest dated change in any case file (a stale hand-kept date misled readers).
+    site['updated'] = max([str(site.get('updated') or '')] + [c['updated'] for c in cases])
 
     env = Environment(loader=FileSystemLoader(os.path.join(HERE, 'templates')), autoescape=True,
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
@@ -1791,12 +1982,14 @@ def build():
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
-        ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates}),
+        ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates,
+                                            'groups': case_groups(site, ranked),
+                                            'case_map': case_map(case_groups(site, ranked))}),
         ('404.html', '404.html', {}),
     ]
     extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},
              'vetting-tests': {'used_tests': env_used}, 'test-grid': {'matrix': matrix}, 'data': {'src': sources},
-             'sharing': {'pubstates': pubstates}}
+             'sharing': {'pubstates': pubstates}, 'spot-the-planet': {'game': load_spot_game(tests)}}
     learn = copy.deepcopy(LEARN)
     topics = [t for g in learn for t in g['topics'] if not t.get('href')]
     for i, t in enumerate(topics):

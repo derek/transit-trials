@@ -1,6 +1,6 @@
 {% extends "learn_base.html" %}
 {% block title %}How sharing works · Transit Trials{% endblock %}
-{% block desc %}Who would be told about a strong candidate, how, and why nothing leaves the project without Derek's yes.{% endblock %}
+{% block desc %}Who would be told about a strong candidate, how, and why nothing leaves the project without the project lead's approval.{% endblock %}
 {% block learn %}
 <section class="wrap pagehead">
   <h1>How sharing works</h1>
@@ -11,7 +11,7 @@
     <h2>The rules</h2>
     <ul>
       <li><strong>Only Strong candidates are offered.</strong> A find must pass every vetting test and have a false-alarm score under 1.5% (see <a href="{{ root }}learn/tiers/">the tiers</a>). A Vetted find is shared only if someone asks for it.</li>
-      <li><strong>Derek says yes first, in writing.</strong> AI agents do the analysis but never send anything outside the project on their own.</li>
+      <li><strong>The project lead approves first, in writing.</strong> AI agents do the analysis but never send anything outside the project on their own.</li>
       <li><strong>Always as a candidate.</strong> Every message says it is a candidate, not a planet; that the work was done by AI agents from public data; and gives the false-alarm score with its date.</li>
       <li><strong>With its starter package.</strong> Every case page has a download with the case notes, data, scores, verdict history and links to the code.</li>
     </ul>
@@ -31,6 +31,6 @@
     <div><h3>A professional astronomer</h3><p>Someone who works on this kind of star can decide whether to observe it or report it themselves, with credit agreed in advance.</p></div>
     <div><h3>Amateur observers</h3><p>Where a case's next step is marked "Amateur telescope", the package can go to an amateur group that follows up TESS targets.</p></div>
   </div>
-  <p class="small">Once something is sent, its case page records where, when and the date Derek approved it; the site refuses a "submitted" case without that date. The step-by-step version is <a href="{{ site.repo }}/blob/main/docs/SHARING.md">docs/SHARING.md</a> on GitHub.</p>
+  <p class="small">Once something is sent, its case page records where, when and the date it was approved; the site refuses a "submitted" case without that date. The step-by-step version is <a href="{{ site.repo }}/blob/main/docs/SHARING.md">docs/SHARING.md</a> on GitHub.</p>
 </section>
 {% endblock %}

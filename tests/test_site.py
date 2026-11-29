@@ -183,18 +183,27 @@ def test_searches_are_listed_newest_first(tmp_path):
         site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
 
 
-def test_cases_page_is_one_list_ranked_by_interest(built):
+def test_cases_page_is_ranked_by_interest_in_two_groups(built):
     # Derek, 2026-11-28: the Cases page is ordered by how interesting each case is, with the filters kept.
     # The separate Highlights block is gone (it repeated the top of the list); old #highlights links still land.
+    # Derek, 2026-11-29: possible planets and star systems side by side, each in that same order.
     import yaml
     full = read('cases', 'index.html')
     n = len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
-    assert full.count('class="card hl hl2 casecard"') == n and 'id="highlights"' in full
-    places = [int(x) for x in re.findall(r'data-place="(\d+)"', full)]
-    assert places == list(range(1, n + 1))                          # the page opens on "Most interesting"
-    verdicts = re.findall(r'data-verdict="(\w+)" data-origin', full)
-    first_out = verdicts.index('convicted')
-    assert all(v == 'convicted' for v in verdicts[first_out:])       # ruled-out cases come last
+    assert full.count('class="card caserow casecard"') == n and 'id="highlights"' in full
+    assert 'id="planets"' in full and 'id="star-systems"' in full
+    places = []
+    for part in full.split('class="casegroup ')[1:]:
+        p = [int(x) for x in re.findall(r'data-place="(\d+)"', part)]
+        assert p == sorted(p)                                        # each group opens on "Most interesting"
+        verdicts = re.findall(r'data-verdict="(\w+)" data-origin', part)
+        if 'convicted' in verdicts:
+            assert all(v == 'convicted' for v in verdicts[verdicts.index('convicted'):])   # ruled-out cases come last
+        places += p
+    assert sorted(places) == list(range(1, n + 1))                  # every case once, in one of the two groups
+    planets = full[full.index('id="planets"'):full.index('id="star-systems"')]
+    assert 'data-kind="triple-star"' not in planets and 'data-kind="planet-candidate"' in planets
+    assert 'data-filter="kind" hidden' in full                       # old ?kind= links keep working
     assert 'data-sort' in full and '>Newest<' in full and 'Recently updated' in full
     assert 'Search number' in full and full.count('data-search="TTS-') == n      # Derek, 2026-11-28
     assert 'data-filter="publication"' not in full                  # Derek, 2026-11-28: no "Sent out" filter
@@ -326,14 +335,14 @@ def test_images_have_alt_text(built):
 
 
 def test_case_movie_on_stowaway_page(built):
-    """Derek, 28 Nov 2026: the TESS image movie goes on Stowaway's page only, for now."""
+    """Derek, 28 Nov 2026: TESS image movies (first on Stowaway); since 29 Nov every case gets one or says why not."""
     page = read('cases', 'ttc-0003', 'index.html')
     mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0003', 'movie.json'), encoding='utf-8'))
     assert '<video' in page and 'src="movie.mp4"' in page and 'poster="movie-poster.png"' in page
     assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page and f'One {mv["event"]}, frame by frame' in page
     for f in ('movie.mp4', 'movie-poster.png'):
         assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
-    assert '<video' not in read('cases', 'ttc-0007', 'index.html')
+    assert '<video' not in read('cases', 'ttc-0007', 'index.html')    # Ember: too shallow (site/content/case-media.yaml)
 
 
 def test_case_movie_missing_file_fails(tmp_path, monkeypatch):
@@ -343,6 +352,51 @@ def test_case_movie_missing_file_fails(tmp_path, monkeypatch):
     monkeypatch.setattr(site_build, 'HERE', str(tmp_path))
     with pytest.raises(site_build.SchemaError, match='movie.mp4 listed in movie.json but missing'):
         site_build.load_case_movie('TTC-9999')
+
+
+# ---- case media (Derek, 29 Nov 2026): every case gets a TESS movie, every triple an orbit player, or says why not ----
+def media_cases():
+    return [{'folder': 'TTC-9001', 'id': 'TIC 1', 'kind': 'triple-star', 'movie': {'file': 'movie.mp4'}, 'orbit_sim': {'rows': []}},
+            {'folder': 'TTC-9002', 'id': 'TIC 2', 'kind': 'planet-candidate', 'movie': None, 'orbit_sim': None}]
+
+
+def media_ok():
+    return {'no_movie': {'TTC-9002': {'reason': 'too-shallow', 'note': '0.05% dip'}}}
+
+
+def test_case_media_passes_when_complete():
+    site_build.check_case_media(media_cases(), media_ok())
+
+
+@pytest.mark.parametrize('breaker, why', [
+    (lambda cs, m: m['no_movie'].pop('TTC-9002'), 'has no TESS image movie'),
+    (lambda cs, m: cs[0].__setitem__('orbit_sim', None), 'multi-star case with no orbit player'),
+    (lambda cs, m: m['no_movie'].__setitem__('TTC-9001', {'reason': 'too-shallow', 'note': 'x'}), 'remove it from no_movie'),
+    (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9001': {'reason': 'pending', 'note': 'x'}}), 'remove it from no_orbit_player'),
+    (lambda cs, m: cs[1].__setitem__('kind', 'eclipsing-binary'), 'multi-star case with no orbit player'),
+    (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9002': {'reason': 'no-orbit-data', 'note': 'x'}}), 'not a multi-star case'),
+    (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('reason', 'too hard'), 'needs a reason'),
+    (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('note', ' '), 'needs a note'),
+    (lambda cs, m: m['no_movie'].__setitem__('TTC-0000', {'reason': 'too-shallow', 'note': 'x'}), 'not a case folder'),
+])
+def test_case_media_gaps_fail_the_build(breaker, why):
+    cs, m = media_cases(), media_ok()
+    breaker(cs, m)
+    with pytest.raises(site_build.SchemaError, match=why):
+        site_build.check_case_media(cs, m)
+
+
+def test_every_star_system_has_an_orbit_player(built):
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        if c['kind'] in site_build.MULTI_STAR_KINDS:
+            assert os.path.exists(os.path.join(os.path.dirname(f), 'orbit-sim.json')), f
+
+
+def test_new_triples_have_movie_and_orbit_player(built):
+    for slug in ('ttc-0032', 'ttc-0033', 'ttc-0034'):
+        page = read('cases', slug, 'index.html')
+        assert '<video' in page and 'id="orbit-sim"' in page, slug
 
 
 # ---- go-red: the schema check must be able to fail ----
@@ -675,8 +729,8 @@ def test_case_pages_show_triceratops_scores(built):
     assert 'Not in either planet zone' in panel         # NFPP above 0.1%: not validated, not "likely planet"
     other = read('cases', 'ttc-0021', 'index.html')
     assert 'records this test as “fail”' in other      # the log's "fail" is explained next to the scores
-    cards = read('cases', 'index.html')
-    assert re.search(r'Planet probability</span> <strong>98.6%</strong>', cards)   # 100% - FPP 1.4%, same card as Highlights
+    cards = read('index.html')                           # the homepage Highlights keep the full card (Cases page: short cards)
+    assert re.search(r'Planet probability</span> <strong>98.6%</strong>', cards)   # 100% - FPP 1.4%
     for f in CASE_FILES:                                 # every fpp result shows its numbers
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
@@ -699,7 +753,12 @@ def test_orbit_player_is_only_on_cases_with_orbit_data(built):
         if f in with_sim:
             assert 'id="orbit-sim"' in html and re.search(r'static/orbit\.js\?v=\w+', html)
             assert os.path.exists(os.path.join(site_build.OUT, 'cases', slug, 'orbit-sim.json'))
-            assert "forecast or back-cast, not measurements" in html
+            sim = json.load(open(os.path.join(os.path.dirname(f), 'orbit-sim.json'), encoding='utf-8'))
+            if sim.get('pair_only'):
+                key = html[html.index('orbitkey'):]
+                assert 'This plays the orbit of the eclipsing pair' in html and 'star-target' not in key[:key.index('</ul>')]
+            else:
+                assert "forecast or back-cast, not measurements" in html
         else:
             assert 'id="orbit-sim"' not in html and 'orbit.js' not in html
 
@@ -725,6 +784,7 @@ def test_orbit_data_matches_the_fit_it_names():
     (lambda d: d.__setitem__('source', 'cases/nowhere/best_fit.json'), 'not in the repository'),
     (lambda d: d.__setitem__('sizes', [6, 0, 9]), 'drawn disc sizes'),
     (lambda d: d.__setitem__('caveat', ''), 'line of text'),
+    (lambda d: d.update(pair_only=True, masses=d['masses'][:2] + [0.5]), 'pair-only file must give'),
 ])
 def test_broken_orbit_data_is_rejected(breaker, why):
     f = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')))[0]
@@ -736,13 +796,30 @@ def test_broken_orbit_data_is_rejected(breaker, why):
         site_build.check_orbit_sim(bad, 'TICx')
 
 
+def test_case_groups_hold_every_kind_once():
+    # go-red: a kind in no group (its cases would vanish from the Cases page) or in two stops the build
+    site = {'kinds': {'a': {}, 'b': {}}, 'case_groups': [{'id': 'x', 'kinds': ['a']}]}
+    with pytest.raises(site_build.SchemaError, match='exactly one'):
+        site_build.case_groups(site, [])
+    site['case_groups'].append({'id': 'y', 'kinds': ['a', 'b']})
+    with pytest.raises(site_build.SchemaError, match='exactly one'):
+        site_build.case_groups(site, [])
+    site['case_groups'][1]['kinds'] = ['b', 'c']
+    with pytest.raises(site_build.SchemaError, match='not a case kind'):
+        site_build.case_groups(site, [])
+    site['case_groups'][1]['kinds'] = ['b']
+    out = site_build.case_groups(site, [{'kind': 'b', 'id': 1}, {'kind': 'a', 'id': 2}])
+    assert [[c['id'] for c in g['cases']] for g in out] == [[2], [1]]
+
+
 def test_full_case_list_starts_on_every_case(built):
     # Derek, 2026-11-28: with the highlights above it, the full list opens on all cases (it opened on our own
     # surviving finds from 2026-11-27, which repeated the highlights). Visitors can still filter.
     page = read('cases', 'index.html')
     allcases = page[page.index('id="all"'):]
     assert 'data-default=' not in allcases
-    assert 'data-filter="verdict"' in allcases and 'data-filter="origin"' in allcases
+    assert 'data-filter="verdict" hidden' in allcases and 'data-filter="origin"' in allcases
+    assert 'data-filter="origin" hidden' not in allcases       # Derek, 2026-11-29: Status row hidden, old links still work
 
 
 # ---- artist's impressions (site/art.py) ----
@@ -808,6 +885,18 @@ def test_broken_art_block_is_rejected(block):
     c['art'] = block
     with pytest.raises(site_art.ArtError):
         site_art.render(c, d)
+
+
+def test_third_star_seen_in_spectra_is_not_called_unseen():
+    # A known triple whose third star's lines were seen in a spectrum must not be captioned "not seen".
+    c, d = load_case('TTC-0003')
+    stars = [{'teff': 6000, 'mass': 1.1, 'radius': 1.1}, {'teff': 5000, 'mass': 0.8, 'radius': 0.8}]
+    c['art'] = {'scene': 'triple', 'stars': stars + [{'teff': 4500, 'mass': 0.7, 'radius': 0.7}], 'source': 'REPORT.md'}
+    seen = site_art.render(copy.deepcopy(c), d)
+    assert 'seen in spectra' in seen['svg'] and 'has not been seen' not in seen['caption']
+    c['art']['stars'][2]['unseen'] = True
+    unseen = site_art.render(copy.deepcopy(c), d)
+    assert 'not seen directly' in unseen['svg'] and 'has not been seen' in unseen['caption']
 
 
 def test_star_colour_and_dot_come_from_the_numbers(tmp_path):
@@ -903,16 +992,25 @@ def test_home_lists_only_the_highlights(built):
     assert 'href="cases/"' in home                      # full list still one click away
 
 
-def test_every_case_gets_the_same_card(built):
-    # Derek, 2026-11-28: the full list uses the Highlights card: pictures, plain numbers, link to the case file.
+def test_every_case_gets_a_short_card(built):
+    # Derek, 2026-11-28: one card style for every case in the list. Derek, 2026-11-29 (option C): the Cases page
+    # shows planets and star systems side by side as short cards: sky photo, name, the card's sentence.
     full = read('cases', 'index.html')
     listed = full[full.index('id="all"'):]
     n = len(glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml')))
-    assert listed.count('class="hl-pics"') == n and listed.count(' case file <') == n
-    assert listed.count('class="badge v-') >= n           # the list still shows each case's status
-    decoy = listed[listed.index('Decoy'):]
+    assert listed.count('class="picbox row-pic" title="Sky photo"') == n and listed.count('class="row-why"') == n
+    cards = listed[:listed.index('id="order"')]
+    assert 'class="badge v-' not in cards                  # Derek, 2026-11-29: no status labels on the cards
+    assert 'data-verdict="strong"' in cards               # ... but old ?verdict= links still work
+    decoy = listed[listed.rindex('<li', 0, listed.index('>Decoy<')):]
     decoy = decoy[:decoy.index('</li>')]
-    assert 'Planet probability' not in decoy and 'failed' in decoy   # ruled out: no planet score, the failed tests show
+    assert 'Planet probability' not in decoy and 'data-kind="impostor"' in decoy
+    assert ' hidden>' in decoy.split('\n')[0]            # Derek, 2026-11-29: ruled-out cases hidden from the list...
+    assert 'href="?verdict=convicted"' in full            # ... one link away; their own pages stay
+    # Derek, 2026-11-29: each card shows its interest score as a full-width bar with the number and an (i)
+    assert cards.count('class="interest"') == n and cards.count('class="ibar" style="--w: 100.0%"') >= 1
+    assert cards.count('aria-label="What the interest score means"') == n
+    assert 'class="kind k-' not in cards                  # Derek, 2026-11-29: no type titles on the cards
 
 
 def test_card_numbers_keep_their_units():
@@ -1001,7 +1099,8 @@ def test_code_names_show_next_to_the_catalogue_id(built):
     assert '<title>Ember (TIC 38699429.01)' in page
     for listing in (('cases', 'index.html'), ('index.html',)):
         assert '<span class="codename">Goliath</span>' in read(*listing)
-    assert '<span class="codename">Scorch</span> <span class="catid">TOI-7900.01</span>' in read('cases', 'index.html')
+    assert re.search(r'<span class="codename">Scorch</span></a></h3>\s*<span class="catid row-id">TOI-7900.01</span>',
+                     read('cases', 'index.html'))                    # 29 Nov 2026: the id sits top right of the short card
 
 
 def test_every_case_explains_its_code_name(built):
@@ -1186,7 +1285,7 @@ def test_case_page_shows_number_follow_up_history_and_score_date(built):
     page = read('cases', 'ttc-0007', 'index.html')
     assert 'TTC-0007' in page and 'Worth following up' in page and 'Verdict history' in page
     assert 'last updated 2026-11-27' in page
-    assert 'Scored 2026-11-27' in read('cases', 'index.html')
+    assert 'Scored 2026-11-27' in read('index.html')          # on the full Highlights card
     assert 'AI agents run this work' in read('index.html')
     for f in CASE_FILES:                                     # every page, not only the flagship
         c = yaml.safe_load(open(f, encoding='utf-8'))
@@ -1546,6 +1645,45 @@ def test_art_never_calls_a_sub_earth_bigger_than_earth():
     assert 'size of Earth' in art.size_words('rocky', 1.0)
     assert 'bigger than Earth' in art.size_words('rocky', 1.5)
     assert art.size_words('giant', 11) == art.SIZE_WORDS['giant']
+    # Derek, 29 Nov 2026 wording audit: 8.5 Earth radii (Solo) is Saturn-sized, 18 (Blaze) far bigger than Jupiter
+    assert 'Saturn' in art.size_words('giant', 8.5)
+    assert 'bigger than Jupiter' in art.size_words('giant', 13.9)
+    assert 'much bigger than Jupiter' in art.size_words('giant', 18)
+
+
+def test_known_star_cases_are_not_labelled_our_find(built):
+    """Derek, 29 Nov 2026: a known star where we measured something first is not 'Our find'."""
+    for slug in ('ttc-0002', 'ttc-0006', 'ttc-0028', 'ttc-0032'):
+        page = read('cases', slug, 'index.html')
+        assert 'Origin: Known star, our measurement' in page and 'Origin: Our find' not in page, slug
+        assert 'Measured by' in page, slug
+
+
+def test_site_never_claims_a_discovery(built):
+    """Derek, 29 Nov 2026: never 'discovered' or 'discovery' in our own words (no follow-up observations).
+    Literature entries and sources quote other people's titles, so they are skipped; folder names are not words."""
+    word = re.compile(r'\bdiscover(?:ed|y|ies|s)?\b(?!-)', re.I)
+
+    def strings(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k not in ('literature', 'sources'):
+                    yield from strings(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from strings(v)
+        elif isinstance(o, str):
+            yield o
+    files = sorted(glob.glob(os.path.join(ROOT, 'cases', 'TTC-*', 'case.yaml')))
+    files += sorted(glob.glob(os.path.join(ROOT, 'site', 'content', '*.yaml')))
+    for f in files:
+        with open(f, encoding='utf-8') as fh:
+            for s in strings(yaml.safe_load(fh)):
+                assert not word.search(s), (f, s[:120])
+    for f in glob.glob(os.path.join(ROOT, 'site', 'templates', '*.html')):
+        assert not word.search(open(f, encoding='utf-8').read()), f
+    home = read('index.html')
+    assert 'Hidden planets' not in home and 'not on any list' not in home
 
 
 # ---- case page layout (Derek, 29 Nov 2026): plain summary first, everything else in "Dig deeper" drawers
@@ -1688,3 +1826,157 @@ def test_searches_list_is_not_laid_out_as_case_tiles():
     for m in re.finditer(r'(^|[}\s,])\.glance\s*(>\s*\w+\s*)?\{([^}]*)\}', css):
         assert 'grid' not in m.group(3), 'a bare .glance rule sets a grid; it would reshape the Searches list'
     assert 'class="glance-tiles"' in open(os.path.join(ROOT, 'site', 'templates', 'case.html')).read()
+
+
+def test_case_filters_live_in_the_address(built):
+    # Derek, 2026-11-29: the Cases page's order and filters are kept in the address (?sort=...&verdict=...) so a
+    # reload or a shared link shows the same view; replaceState, so clicks don't fill the back button's history.
+    js = read('static', 'app.js')
+    assert 'URLSearchParams(location.search)' in js and 'history.replaceState' in js
+    assert 'history.pushState' not in js
+    page = read('cases', 'index.html')
+    allcases = page[page.index('id="all"'):]
+    # every filter and order value must survive a trip through the address unchanged
+    import re as _re
+    for v in _re.findall(r'class="chip"[^>]*data-value="([^"]*)"', allcases):
+        assert _re.fullmatch(r'[a-z0-9-]*', v), v
+        assert v != 'all', 'the value "all" is reserved for the address'
+
+
+# ---- the site does not name Derek, credits included (29 Nov 2026)
+
+def _visible_text(path):
+    """What a reader can see on a built file: page text plus tooltips and alt text; scripts and styles left out.
+    Web addresses are dropped, so github.com/derek/... and derek.io links are not mentions."""
+    from html.parser import HTMLParser
+    raw = open(path, encoding='utf-8', errors='ignore').read()
+    if not path.endswith('.html'):
+        return re.sub(r'https?://\S+', ' ', raw)
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.parts, self.skip = [], 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ('script', 'style'):
+                self.skip += 1
+            self.parts += [v for k, v in attrs if v and k in ('title', 'alt', 'aria-label', 'content', 'placeholder')]
+
+        def handle_endtag(self, tag):
+            if tag in ('script', 'style'):
+                self.skip -= 1
+
+        def handle_data(self, d):
+            if not self.skip:
+                self.parts.append(d)
+    p = P()
+    p.feed(raw)
+    return re.sub(r'https?://\S+', ' ', re.sub(r'\s+', ' ', ' '.join(p.parts)))
+
+
+def _derek_mentions(out):
+    found = []
+    for path in glob.glob(os.path.join(out, '**', '*'), recursive=True):
+        if not path.endswith(('.html', '.js', '.json', '.txt', '.xml', '.svg', '.css')):
+            continue
+        text = _visible_text(path)
+        for m in re.finditer(r'.{0,60}\bderek\b.{0,60}', text, re.I):
+            found.append((os.path.relpath(path, out), m.group(0)))
+    return found
+
+
+def test_site_does_not_name_derek(built):
+    """Derek, 29 Nov 2026: the site does not name Derek, not even as a credit. Links to github.com/derek and
+    derek.io are addresses, not mentions. Rules about approvals say "the project lead"."""
+    assert _derek_mentions(site_build.OUT) == []
+    page = read('learn', 'index.html')
+    assert 'only after the project lead approves' in page
+
+
+def test_derek_mention_is_caught(tmp_path):
+    (tmp_path / 'index.html').write_text('<p>Made here.</p><a href="https://github.com/derek/x">code</a>'
+                                         '<p>Nothing is sent without Derek\'s go-ahead.</p>', encoding='utf-8')
+    (tmp_path / 'a.js').write_text('// (Derek, 29 Nov)', encoding='utf-8')
+    found = _derek_mentions(str(tmp_path))
+    assert sorted(f for f, _ in found) == ['a.js', 'index.html']
+    assert all('github' not in s.lower() for _, s in found)
+    assert any("go-ahead" in s for _, s in found)
+
+
+# ---- Spot the planet game (Derek, 29 Nov 2026: a guessing game in the Learn section) ----
+
+SPOT = os.path.join(ROOT, 'site', 'content', 'spot-game.yaml')
+
+
+def test_spot_game_page(built):
+    page = read('learn', 'spot-the-planet', 'index.html')
+    hub = read('learn', 'index.html')
+    assert 'learn/spot-the-planet/' in hub or 'spot-the-planet/' in hub
+    words = yaml.safe_load(open(SPOT, encoding='utf-8'))
+    n = len(words['rounds'])
+    assert page.count('class="card spotround"') == n
+    assert page.count('<summary>Show a hint</summary>') == n
+    assert page.count('data-answer="planet"') + page.count('data-answer="impostor"') == n
+    assert '{' not in re.sub(r'<(script|style|svg)\b.*?</\1>', '', page.split('<main', 1)[1], flags=re.S)  # every number filled in
+    # the guess comes before the answer: no chart title or caption names the answer
+    for r in re.findall(r'<svg class="chart".*?</svg>', page, re.S):
+        assert not re.search(r'planet|binary|impostor|fake|neighbour', r, re.I)
+    for bad in ('validated', 'discovered'):
+        assert bad not in page.lower()
+
+
+def spot_with(monkeypatch, change):
+    real = site_build.load_yaml
+
+    def patched(path):
+        d = real(path)
+        if os.path.abspath(path) == SPOT:
+            change(d)
+        return d
+    monkeypatch.setattr(site_build, 'load_yaml', patched)
+    return lambda: site_build.load_spot_game(TESTS)
+
+
+@pytest.mark.parametrize('change, message', [
+    (lambda d: d['rounds'][0].__setitem__('answer', 'impostor'), 'but its source says planet'),   # HAT-P-11 b is a known planet
+    (lambda d: d['rounds'][1].__setitem__('answer', 'planet'), 'but its source says impostor'),
+    (lambda d: d['rounds'][4].__setitem__('answer', 'impostor'), 'but its source says planet'),   # planted fakes count as planets
+    (lambda d: d['rounds'][0].__setitem__('text', 'It is {deepness} deep'), 'unknown number'),
+    (lambda d: d['rounds'][0].__setitem__('test', 'vibes'), 'not a key in tests.yaml'),
+    (lambda d: d['rounds'].pop(), 'one for one'),
+    (lambda d: d['rounds'][0].__setitem__('mood', 'x'), 'unknown keys'),
+    (lambda d: d['rounds'][0].pop('hint'), 'needs a hint'),
+])
+def test_spot_game_file_is_checked(monkeypatch, change, message):
+    load = spot_with(monkeypatch, change)
+    with pytest.raises(site_build.SchemaError, match=message):
+        load()
+
+
+def test_cases_page_map_places_every_case_around_the_sun(built):
+    # 29 Nov 2026: a 3D map at the bottom of the Cases page shows where each case is, with the Sun at the centre.
+    # Every case on the page needs a Gaia row in site/content/case-map.json (site/tools/make_case_map.py).
+    full = read('cases', 'index.html')
+    m = re.search(r'<script type="application/json" id="starmap-data">(.*?)</script>', full, re.S)
+    assert m and 'starmap.js' in full
+    data = json.loads(m.group(1))
+    assert data['missing'] == []
+    listed = len(re.findall(r'<li class="card caserow casecard"[^>]*data-verdict="(?!convicted)', full))
+    assert len(data['stars']) == listed                              # the same cases the list shows (ruled out hidden)
+    for s in data['stars']:
+        assert s['g'] in ('planets', 'star-systems')
+        r = sum(v * v for v in s['xyz']) ** 0.5
+        assert abs(r - s['ly']) <= 1 + 0.001 * s['ly']             # placed at its own distance from the Sun
+    ember = next(s for s in data['stars'] if s['name'] == 'Ember')
+    assert 180 <= ember['ly'] <= 200                                  # 57.4 parsecs on its page = about 190 light-years
+
+
+def test_cases_page_map_rejects_a_bad_parallax(monkeypatch, tmp_path):
+    p = tmp_path / 'case-map.json'
+    p.write_text(json.dumps({'cases': {'TTC-0007': {'ra': 1.0, 'dec': 2.0, 'parallax_mas': -0.5}}}))
+    real = os.path.join
+    monkeypatch.setattr(site_build.os.path, 'join', lambda *a: str(p) if a[-1] == 'case-map.json' else real(*a))
+    case = {'verdict': 'survives', 'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
+    with pytest.raises(site_build.SchemaError):
+        site_build.case_map([{'id': 'planets', 'cases': [case]}])

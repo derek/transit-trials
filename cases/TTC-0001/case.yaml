@@ -14,7 +14,7 @@ summary: |
 
   It survives every test so far. NASA's own pipeline flagged the same signal on a bright neighbour,
   and its position test then pointed back at this star.
-status_line: New eclipsing binary. Survives every test. Not reported anywhere yet.
+status_line: New eclipsing binary. Survives every test. Not in any eclipsing-binary catalogue; it appears only, without a period, in an unvetted machine-made list.
 facts:
   - {label: Period, value: "4.992027 days", source: searches/TTS-0001/README.md}
   - {label: Eclipse depth, value: "about 4%", source: REPORT.md}
@@ -35,7 +35,7 @@ caveats:
   - "The eclipses are grazing, so the two stars' individual sizes are uncertain. Their combined size is well measured."
   - "Older ground data (ASAS-3, 2000-09) are too noisy to show a 4% dip, and ZTF has only 4 exposures in eclipse: no contradiction, but no firm independent confirmation yet."
 next_steps:
-  - "A submission to the variable-star index (VSX) is drafted and waits for Derek's decision."
+  - "A submission to the variable-star index (VSX) is drafted and waiting for approval."
 figures:
   - {src: figures/ebfit_53820968.png, caption: "Two-star eclipse fit.", alt: "Primary and secondary eclipses with the fitted model."}
   - {src: figures/TIC53820968_finding_chart.png, caption: "Finding chart.", alt: "Sky image with the star marked."}
@@ -50,7 +50,7 @@ code_name_why: "Its two stars only just graze each other as they pass, so each e
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 follow_up:   # worth following up: the specific next step
-  - {who: project, what: "A submission to the variable-star index (VSX) is drafted and waits for Derek's decision."}
+  - {who: project, what: "A submission to the variable-star index (VSX) is drafted and waiting for approval."}
 literature:
   checked: '2026-11-28'
   searched: ADS full text on the TIC number and the star's other names, SIMBAD, VizieR and ExoFOP; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)

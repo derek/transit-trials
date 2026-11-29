@@ -135,6 +135,7 @@
       pace: host.querySelectorAll('[data-orbit="pace"]')
     };
     el.year.min = y0; el.year.max = y1; el.year.step = 0.05;
+    if (D.pair_only) { S.earth = false; el.view.textContent = 'View from Earth'; }   // edge-on from Earth is a line
 
     // sky extent of the pair's orbit over the whole span, so the close-up never rescales
     var ext = { x0: 0, x1: 0, y: 0 };
@@ -165,6 +166,7 @@
     }
 
     function drawWide(o) {
+      if (D.pair_only) return drawPair(o);
       var g = setup(el.wide, 300), ctx = g.ctx, cx = g.w / 2, cy = g.h / 2;
       var reach = o.outer.a * (1 + o.outer.e) * m12 / mAll + 0.3;
       var sc = Math.min(g.w, g.h * 1.1) / 2 / reach * 0.95;
@@ -214,6 +216,36 @@
       label(ctx, String(Math.floor(yearOf(S.t))), 12, 18, 'left', C.text, '700');
       label(ctx, S.earth ? 'As seen from Earth, drag to turn' : 'Angled view, drag to turn', g.w - 12, 18, 'right', C.faint);
       label(ctx, 'Pair’s orbit drawn ' + PAIR_ZOOM + '× larger' + (g.w < 420 ? '' : '; stars not to scale'), 12, g.h - 14, 'left', C.faint);
+    }
+
+    // A pair with no third star drawn (pair_only): the two stars round their balance point, orbit to scale.
+    function drawPair(o) {
+      var g = setup(el.wide, 300), ctx = g.ctx, cx = g.w / 2, cy = g.h / 2;
+      var reach = o.pair.a * (1 + o.pair.e) * 1.08;
+      var sc = Math.min(g.w, g.h * 1.1) / 2 / reach * 0.95;
+      function px(p) { var v = view(p); return [cx + v[0] * sc, cy - v[1] * sc, v[2]]; }
+      function scaled(p, s) { return [p[0] * s, p[1] * s, p[2] * s]; }
+      function ring(f, colour) {
+        ctx.beginPath();
+        for (var j = 0; j <= 120; j++) { var q = px(scaled(place(o.pair, TAU * j / 120), f)); if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+        ctx.lineWidth = 1.2; ctx.strokeStyle = colour; ctx.stroke();
+      }
+      ring(m[0] / m12, C.s2); ring(-m[1] / m12, C.s1);
+      var rel = place(o.pair, S.Mpair), s1 = scaled(rel, -m[1] / m12), s2 = scaled(rel, m[0] / m12);
+      var c0 = px([0, 0, 0]);
+      ctx.strokeStyle = C.faint; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(c0[0] - 4, c0[1]); ctx.lineTo(c0[0] + 4, c0[1]); ctx.moveTo(c0[0], c0[1] - 4); ctx.lineTo(c0[0], c0[1] + 4); ctx.stroke();
+      var bodies = [{ p: px(s1), r: Math.max(R1 * sc, 3), c: C.s1 }, { p: px(s2), r: Math.max(R2 * sc, 2.5), c: C.s2 }]
+        .sort(function (a, b) { return a.p[2] - b.p[2]; });
+      bodies.forEach(function (b) { disc(ctx, b.p[0], b.p[1], b.r, b.c, C.bg2); });
+      var e3 = view([0, 0, 1]);
+      label(ctx, S.earth ? 'you are looking from Earth' : 'to Earth', g.w - 12, g.h - 34, 'right', C.accent, '600');
+      var gx = g.w - 40, gy = g.h - 62, ex = e3[0] * 30, ey = -e3[1] * 30, len = Math.sqrt(ex * ex + ey * ey);
+      ctx.strokeStyle = C.accent; ctx.fillStyle = C.accent; ctx.lineWidth = 1.8;
+      if (len < 7) { ctx.beginPath(); ctx.arc(gx, gy, 7, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(gx, gy, 2.2, 0, TAU); ctx.fill(); }
+      else { ctx.beginPath(); ctx.moveTo(gx - ex / 2, gy - ey / 2); ctx.lineTo(gx + ex / 2, gy + ey / 2); ctx.stroke(); }
+      label(ctx, S.earth ? 'As seen from Earth, drag to turn' : 'Angled view, drag to turn', g.w - 12, 18, 'right', C.faint);
+      label(ctx, 'The pair, to scale', 12, 18, 'left', C.text, '700');
     }
 
     function drawSky(o, ecl) {
@@ -311,7 +343,12 @@
       function pc(d) { return (d * 100).toFixed(d < 0.01 ? 2 : 1) + '%'; }
       var d = ecl[0].depth, s = ecl[1].depth, txt;
       if (d < 0.0005 && s < 0.0005) txt = 'No eclipses from Earth: the two stars pass above and below each other.';
-      else if (s < 0.0005) txt = 'One eclipse per orbit dims the light by ' + pc(d) + '; the other line-up still misses.';
+      else if (s < 0.0005) {
+        var at = ecl[1].at, hidden = Math.sqrt(at[0] * at[0] + at[1] * at[1]) < R1 + R2;   // the stars do overlap there
+        txt = 'One eclipse per orbit dims the light by ' + pc(d) + (hidden
+          ? '; at the other the small star goes behind, but it gives too little light for that to show.'
+          : '; the other line-up still misses.');
+      }
       else if (Math.abs(d - s) < 0.15 * Math.max(d, s)) txt = 'Each orbit has two eclipses of almost the same depth (' + pc(d) + ' and ' + pc(s) + ' dimmer).';
       else if (s > d) txt = 'Each orbit has a deep eclipse (' + pc(s) + ' dimmer, small star behind) and a shallow one (' + pc(d) + ').';
       else txt = 'Each orbit has a deep eclipse (' + pc(d) + ' dimmer) and a shallow one (' + pc(s) + ').';

@@ -1,0 +1,79 @@
+{% extends "learn_base.html" %}
+{% block title %}Spot the planet · Transit Trials{% endblock %}
+{% block desc %}A game with real TESS light curves: some are planets, some are impostors, some are fakes planted on purpose. Guess, then see what the vetting tests found.{% endblock %}
+{% block learn %}
+{% set g = game %}
+<section class="wrap pagehead">
+  <h1>Spot the planet</h1>
+  <p class="lede">{{ g.intro | md }}</p>
+</section>
+
+<section class="wrap section spot" id="game" aria-label="The game">
+  <div class="spotbar" hidden>
+    <p class="spotprog" aria-live="polite"><span data-spot="round">Round 1 of {{ g.rounds|length }}</span> · <span data-spot="score">0 right so far</span></p>
+    <ol class="spotdots" aria-hidden="true">{% for r in g.rounds %}<li></li>{% endfor %}</ol>
+  </div>
+  {% for r in g.rounds %}
+  <article class="card spotround" id="round-{{ r.n }}" data-answer="{{ r.answer }}" aria-labelledby="round-{{ r.n }}-h">
+    <header class="spothead">
+      <h2 id="round-{{ r.n }}-h">Round {{ r.n }}</h2>
+      <p class="small">{% if r.data.star_radius_rsun %}A star {{ r.data.star_radius_rsun }} times the Sun's width.{% else %}A star of unmeasured size.{% endif %} TESS watched it through {{ r.data.n_orbits }} orbits of {{ '%.3g' % r.data.P }} days.</p>
+    </header>
+    <figure class="viz spotviz">
+      <figcaption><h3>{{ r.charts.zoom.title }}</h3><p>{{ r.charts.zoom.caption }}</p></figcaption>
+      <div class="plot">{{ r.charts.zoom.svg|safe }}</div>
+    </figure>
+    <div class="spotclues">
+      <p class="small"><strong>Want help?</strong> A hint, and two of the checks the vetting tests make.</p>
+      <details class="spotclue spothint">
+        <summary>Show a hint</summary>
+        <p class="spothinttext">{{ r.hint }}</p>
+      </details>
+      <details class="spotclue" data-clue="oddeven">
+        <summary>Compare odd and even orbits</summary>
+        <figure class="viz spotviz"><figcaption><p>{{ r.charts.oddeven.caption }} Two stars of different brightness give alternating deep and shallow dips.</p></figcaption>
+          <div class="plot">{{ r.charts.oddeven.svg|safe }}</div>{{ r.charts.oddeven.legend|safe }}</figure>
+      </details>
+      <details class="spotclue" data-clue="orbit">
+        <summary>See the whole orbit</summary>
+        <figure class="viz spotviz"><figcaption><p>{{ r.charts.orbit.caption }}</p></figcaption>
+          <div class="plot">{{ r.charts.orbit.svg|safe }}</div></figure>
+      </details>
+    </div>
+    <div class="spotguess" role="group" aria-label="Your guess" hidden>
+      <p><strong>Your guess:</strong></p>
+      <button type="button" class="btn spotbtn" data-guess="planet">A planet</button>
+      <button type="button" class="btn spotbtn" data-guess="impostor">An impostor</button>
+    </div>
+    <details class="spotreveal answer-{{ r.answer }}">
+      <summary>Show the answer</summary>
+      <div class="spotanswer" tabindex="-1">
+        <p class="spotverdict" data-spot="verdict"></p>
+        <h3>{{ r.label }}</h3>
+        <p>{{ r.text | md }}</p>
+        <p class="small">{% if r.data.kind == 'planted' %}Read about it:{% elif r.answer == 'planet' %}A test it passes:{% else %}The test that catches it:{% endif %} <a href="{{ root }}learn/vetting-tests/#{{ r.test }}">{{ r.test_name }}</a>.
+        {% if r.data.kind == 'planted' %}Star: TIC {{ r.data.tic }}, from the quiet stars the project's scorecard plants fakes in. The dip was added by computer.{% else %}Star: TIC {{ r.data.tic }}, TOI {{ r.data.toi }}. Answer from NASA's TESS team's list of signals (TOI list on ExoFOP, disposition {{ r.data.disposition }}).{% endif %}</p>
+      </div>
+      <button type="button" class="btn primary spotnext" hidden>{% if loop.last %}See your score{% else %}Next round{% endif %}</button>
+    </details>
+  </article>
+  {% endfor %}
+  <article class="card spotend" id="spot-end" hidden tabindex="-1" aria-labelledby="spot-end-h">
+    <h2 id="spot-end-h">Your score</h2>
+    <p class="spotfinal" data-spot="final"></p>
+    <p>{{ g.outro | md }}</p>
+    <p><button type="button" class="btn primary" data-spot="again">Play again</button>
+       <a class="btn" href="{{ root }}learn/false-positives/">Common false positives</a>
+       <a class="btn" href="{{ root }}learn/vetting-tests/">All the vetting tests</a></p>
+  </article>
+</section>
+
+<section class="wrap section" id="about-game">
+  <h2>Where these light curves come from</h2>
+  <div class="prose">
+    <p>Every round is real TESS data from NASA's public archive, read the same way the project's toolkit reads it, then cleaned, folded and averaged like the charts on the case pages. The answers for real stars come from NASA's TESS team's list of signals (the TOI list on ExoFOP, fetched {{ g.doc.toi_list_fetched_utc[:10] }}): "known" or "confirmed planet" means other astronomers have confirmed it in published work; "false positive" or "false alarm" means follow-up ruled it out.</p>
+    <p>The planted rounds are a quiet star's real light curve with a fake planet added by computer, the same way the project tests that its search can find planets at all. Numbers in the answers are measured from the plotted data by <a href="{{ site.repo }}/blob/main/site/tools/make_spot_game.py">site/tools/make_spot_game.py</a>; the data file is <a href="{{ site.repo }}/blob/main/site/content/spot-game.json">site/content/spot-game.json</a>.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}{{ asset('spot.js') }}" defer></script>{% endblock %}
