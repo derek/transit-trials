@@ -571,7 +571,7 @@ details.fold { margin-top: 8px; }
 .hl2.casecard h3 a::after { content: none; }
 .hl2 .tally { margin: 12px 0 0; font-size: .9rem; }
 
-/* Case cards, 28 Nov 2026 (Derek): code name and type across the top, pictures without captions */
+/* Case cards, 28 Nov 2026: code name and type across the top, pictures without captions */
 .hl2 .hl-head { grid-column: 1 / -1; }
 .hl2 .hl-head h3 { margin: 6px 0 0; }
 .hl2 .hl-pics { grid-template-columns: 1fr; gap: 8px; }
@@ -601,7 +601,7 @@ details.fold { margin-top: 8px; }
 .badge.ps-withdrawn { background: transparent; color: var(--muted); border-color: var(--line); }
 @media (max-width: 520px) { .ptable th { width: 6rem; padding: 8px; } .ptable td { padding: 8px; } }
 
-/* case page, plain-language layout (Derek, 29 Nov 2026): what it is and how sure we are, at a glance,
+/* case page, plain-language layout (29 Nov 2026): what it is and how sure we are, at a glance,
    could it be something else, what happens next, and everything else in "Dig deeper" drawers on the same page. */
 .casebar { position: fixed; top: 0; left: 0; right: 0; z-index: 12; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); transform: translateY(-100%); visibility: hidden; transition: transform .2s, visibility .2s; }
 .casebar.show { transform: none; visibility: visible; }

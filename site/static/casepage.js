@@ -28,7 +28,7 @@
   }
 
   // The movie's own buttons stay hidden until the pointer is over it, it has keyboard focus, or it is tapped
-  // (Derek, 29 Nov 2026). Without JavaScript they always show.
+  // (29 Nov 2026). Without JavaScript they always show.
   document.querySelectorAll('.casemovie video').forEach(function (v) {
     var hold = false;
     v.controls = false;
