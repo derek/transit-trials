@@ -514,8 +514,8 @@ def case_map(groups):
     """The 3D map at the bottom of the Cases page (29 Nov 2026): every case shown in the groups above, placed
     around the Sun from its Gaia DR3 position and parallax (site/content/case-map.json, written by
     site/tools/make_case_map.py). x points toward the centre of the Milky Way, y along the direction the Sun
-    moves round it, z out of the disc (north). Distances in light-years. A case with no row is left off and
-    counted in 'missing'."""
+    moves round it, z out of the disc (north). Distances in light-years. Ruled-out cases are left off, as in the
+    list; a case with no row is left off and counted in 'missing'."""
     p = os.path.join(HERE, 'content', 'case-map.json')
     rows = {}
     if os.path.exists(p):
@@ -524,6 +524,8 @@ def case_map(groups):
     stars, missing = [], []
     for g in groups:
         for c in g['cases']:
+            if c['verdict'] == 'convicted':
+                continue                        # hidden from the list since 29 Nov 2026 (PR #236), so off the map too
             r = rows.get(c['folder'])
             if not r:
                 missing.append(c['number'])

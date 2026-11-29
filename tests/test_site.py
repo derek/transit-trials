@@ -1961,7 +1961,8 @@ def test_cases_page_map_places_every_case_around_the_sun(built):
     assert m and 'starmap.js' in full
     data = json.loads(m.group(1))
     assert data['missing'] == []
-    assert len(data['stars']) == full.count('class="card caserow casecard"')   # the same cases as the list
+    listed = len(re.findall(r'<li class="card caserow casecard"[^>]*data-verdict="(?!convicted)', full))
+    assert len(data['stars']) == listed                              # the same cases the list shows (ruled out hidden)
     for s in data['stars']:
         assert s['g'] in ('planets', 'star-systems')
         r = sum(v * v for v in s['xyz']) ** 0.5
@@ -1975,6 +1976,6 @@ def test_cases_page_map_rejects_a_bad_parallax(monkeypatch, tmp_path):
     p.write_text(json.dumps({'cases': {'TTC-0007': {'ra': 1.0, 'dec': 2.0, 'parallax_mas': -0.5}}}))
     real = os.path.join
     monkeypatch.setattr(site_build.os.path, 'join', lambda *a: str(p) if a[-1] == 'case-map.json' else real(*a))
-    case = {'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
+    case = {'verdict': 'survives', 'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
     with pytest.raises(site_build.SchemaError):
         site_build.case_map([{'id': 'planets', 'cases': [case]}])
