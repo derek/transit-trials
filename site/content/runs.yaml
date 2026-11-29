@@ -1057,3 +1057,18 @@
     - {label: Passed every cheap vetting test, n: 0}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 33/40 (68-91%), also passed every cheap gate 13/40 (20-48%); 14 of the 20 lost failed the flatness check. Source: searches/TTS-0076/data/injections.json"
   source: searches/TTS-0076/README.md
+- id: young-moving-groups-s1
+  number: TTS-0077
+  name: Planets around young stars in nearby moving groups (slice 1)
+  date: 2026-11-29
+  kind: planets
+  sample: "294 young stars, about 5 to 150 million years old, that belong to 17 nearby moving groups and young clusters (beta Pic, Tuc-Hor, AB Dor, TW Hya and others, from the BANYAN Sigma member list), searched for orbits of half a day to 400 days"
+  result: "Clean negative, but the search is weak on these spotty young stars. 172 new signals stood out from the noise and all failed a cheap check, mostly because of the stars' own spots and flicker. The search also missed both known young planets in the sample (DS Tuc A b and HIP 94235 b), so a search tuned for young stars is needed before slice 2"
+  funnel:
+    - {label: Stars searched, n: 294, note: "real and upside-down; 53 more members have no TESS-SPOC light curve and are not measured; 15 already searched in TTS-0070 were skipped"}
+    - {label: Signals that stood out, n: 220, note: "on 126 stars, above the frozen cutoffs (12.0 per season, 14.86 all data); the upside-down run did not raise them"}
+    - {label: Not already known, n: 172, note: "48 match a NASA pipeline detection on the same star"}
+    - {label: Passed the cheap gates, n: 0, note: "first failures: odd/even 70, wavy light between dips 51, second eclipse 31, too weak 19, depth not consistent 1"}
+  completeness: "Realistic fake planets at 0.5-50 days: 0.7-4 Earth radii 7/60 found (95% range 6-22%), 4 passed the gates (3-16%); 4-10 Earth radii 13/40 found (20-48%), 4 passed (4-23%). Known planets: 0 of 2 found. Source: searches/TTS-0077/data/numbers.json, injections.json, injections_4-10Re.json, toi_recovery.csv"
+  source: searches/TTS-0077/README.md
+  folders: [searches/TTS-0077/]
