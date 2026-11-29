@@ -19,7 +19,9 @@
           var on = p.dataset.pic === b.dataset.pic;
           p.classList.toggle('on', on);
           var v = p.querySelector('video');
-          if (v && !on) v.pause();
+          if (!v) return;
+          if (on) { var go = v.play(); if (go && go.catch) go.catch(function () {}); }  // starts when picked (muted, so browsers allow it)
+          else v.pause();
         });
       });
     });
