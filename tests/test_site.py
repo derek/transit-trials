@@ -1892,6 +1892,7 @@ def test_spot_game_page(built):
     words = yaml.safe_load(open(SPOT, encoding='utf-8'))
     n = len(words['rounds'])
     assert page.count('class="card spotround"') == n
+    assert page.count('<summary>Show a hint</summary>') == n
     assert page.count('data-answer="planet"') + page.count('data-answer="impostor"') == n
     assert '{' not in re.sub(r'<(script|style|svg)\b.*?</\1>', '', page.split('<main', 1)[1], flags=re.S)  # every number filled in
     # the guess comes before the answer: no chart title or caption names the answer
@@ -1921,6 +1922,7 @@ def spot_with(monkeypatch, change):
     (lambda d: d['rounds'][0].__setitem__('test', 'vibes'), 'not a key in tests.yaml'),
     (lambda d: d['rounds'].pop(), 'one for one'),
     (lambda d: d['rounds'][0].__setitem__('mood', 'x'), 'unknown keys'),
+    (lambda d: d['rounds'][0].pop('hint'), 'needs a hint'),
 ])
 def test_spot_game_file_is_checked(monkeypatch, change, message):
     load = spot_with(monkeypatch, change)

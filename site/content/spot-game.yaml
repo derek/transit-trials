@@ -5,6 +5,7 @@
 #   key     the round's key in spot-game.json
 #   answer  planet | impostor. The build checks it against the source: a planted fake or a NASA known or
 #           confirmed planet (KP, CP) is a planet; a NASA false positive or false alarm (FP, FA) is an impostor.
+#   hint    one plain line on what to look at, shown only if the visitor asks; must not give the answer
 #   label   the answer's heading
 #   text    the plain explanation (Markdown). Numbers are {placeholders} filled from the JSON, never typed:
 #           {depth} {odd} {even} {half} {half_err} {oe_sigma} {size} (Earth widths) {star} (Sun widths)
@@ -28,6 +29,7 @@ outro: >-
 rounds:
   - key: hatp11
     answer: planet
+    hint: "Look at the shape of the dip's floor, then compare odd and even orbits."
     label: "A known planet: HAT-P-11 b"
     text: >-
       This is HAT-P-11 b, a planet about the size of Neptune, confirmed by other astronomers. The dip is
@@ -38,6 +40,7 @@ rounds:
 
   - key: neb589
     answer: impostor
+    hint: "This star is almost six times the Sun's width, so the object would be big. Then look very closely at the halfway mark of the whole orbit."
     label: The dip belongs to a fainter star nearby
     text: >-
       The dip looks like a planet's: a neat {depth}, and odd and even orbits match. The only hint is a faint
@@ -50,6 +53,7 @@ rounds:
 
   - key: eb184
     answer: impostor
+    hint: "Work out how big the object must be, then look halfway round the whole orbit."
     label: Two stars eclipsing each other
     text: >-
       The dip is {depth} deep. Around a star {star} times the Sun's width that needs an object about {size}
@@ -62,6 +66,7 @@ rounds:
 
   - key: toi270
     answer: planet
+    hint: "The star is small, so a deep dip does not need a big object. Does anything else look wrong?"
     label: "A known planet: TOI-270 c"
     text: >-
       This is TOI-270 c, a small planet round a red dwarf, confirmed by other astronomers. The star is only
@@ -71,6 +76,7 @@ rounds:
 
   - key: plant1
     answer: planet
+    hint: "Check both clues. Do you see anything that a planet would not do?"
     label: A planted fake planet
     text: >-
       This one was made by computer. We took a quiet red dwarf's real TESS light curve and added a planet
@@ -81,6 +87,7 @@ rounds:
 
   - key: eb463
     answer: impostor
+    hint: "Look halfway round the whole orbit."
     label: Two similar stars, taking turns
     text: >-
       Look halfway round the orbit: a second dip almost as deep as the first, {half} against {depth}. Two stars
@@ -91,6 +98,7 @@ rounds:
 
   - key: sv522
     answer: impostor
+    hint: "Does the brightness ever stay level between dips?"
     label: Not a dip at all, the star itself
     text: >-
       The star brightens and dims smoothly, all the way round, every {period} days. There is no flat stretch
@@ -102,6 +110,7 @@ rounds:
 
   - key: pimen
     answer: planet
+    hint: "The dip is tiny. Is it the same depth in odd and even orbits?"
     label: "A known planet: pi Mensae c"
     text: >-
       This is pi Mensae c, a planet about twice Earth's width round a bright star much like the Sun,
@@ -112,6 +121,7 @@ rounds:
 
   - key: eb1142
     answer: impostor
+    hint: "Compare odd and even orbits, and look at the shape of the bottom of the dip."
     label: Two stars, close together
     text: >-
       Odd and even orbits differ: {odd} against {even}. The dip also comes to a point instead of a flat floor,
@@ -122,6 +132,7 @@ rounds:
 
   - key: plant2
     answer: planet
+    hint: "It is noisy. Is the dip there in both odd and even orbits?"
     label: A planted fake planet, a small one
     text: >-
       Made by computer again: a planet {planted_size} times Earth's width on a {planted_period}-day orbit,

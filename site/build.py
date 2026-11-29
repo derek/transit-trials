@@ -1700,7 +1700,7 @@ def load_sources(tests, root=None):
 # The Learn section: a hub page (learn/) and one short page per topic, in reading order. A topic with `href`
 # lives outside the site. `read` overrides the measured reading time. Old addresses forward (MOVED below).
 SPOT_ANSWERS = ('planet', 'impostor')
-SPOT_KEYS = {'key', 'answer', 'label', 'text', 'test', 'clue'}
+SPOT_KEYS = {'key', 'answer', 'hint', 'label', 'text', 'test', 'clue'}
 
 
 def _pct(v):
@@ -1729,6 +1729,8 @@ def load_spot_game(tests, root=None):
         bad = set(w) - SPOT_KEYS
         if bad:
             raise SchemaError(f'{where}: round {w["key"]} has unknown keys {sorted(bad)}')
+        if not str(w.get('hint') or '').strip():
+            raise SchemaError(f'{where}: round {w["key"]} needs a hint')
         if w.get('answer') not in SPOT_ANSWERS:
             raise SchemaError(f'{where}: round {w["key"]} answer must be one of {SPOT_ANSWERS}')
         if w['test'] not in tests:

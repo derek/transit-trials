@@ -24,7 +24,11 @@
       <div class="plot">{{ r.charts.zoom.svg|safe }}</div>
     </figure>
     <div class="spotclues">
-      <p class="small"><strong>Want a closer look?</strong> These are two of the checks the vetting tests make.</p>
+      <p class="small"><strong>Want help?</strong> A hint, and two of the checks the vetting tests make.</p>
+      <details class="spotclue spothint">
+        <summary>Show a hint</summary>
+        <p class="spothinttext">{{ r.hint }}</p>
+      </details>
       <details class="spotclue" data-clue="oddeven">
         <summary>Compare odd and even orbits</summary>
         <figure class="viz spotviz"><figcaption><p>{{ r.charts.oddeven.caption }} Two stars of different brightness give alternating deep and shallow dips.</p></figcaption>
