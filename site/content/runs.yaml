@@ -1158,3 +1158,18 @@
     - {label: Passed every cheap test, n: 0}
   completeness: "Low. Of 24 realistic fake planets (1-6 Earth radii, 0.5-50 days) planted in these light curves, 11 were found (46%, 95% range 28-65%) and 5 passed the cheap checks (21%, 9-40%); 5 of the 6 rejected were lost to the light-wavy-between-dips check, which the stars' pulsations trip. Source: searches/TTS-0082/data/injections.json"
   source: searches/TTS-0082/README.md
+- id: doubly-eclipsing-south-cvz-s3
+  number: TTS-0083
+  name: Doubly eclipsing systems, southern continuous-viewing zone (slice 3, last 100 pairs)
+  date: 2026-11-29
+  kind: stars
+  sample: "The last 100 eclipsing pairs of the TESS eclipsing-binary catalogue near the south ecliptic pole (T mag 11.3-15.2), searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)"
+  result: "Clean negative. Two signals cleared the cutoff from the upside-down copy of the search, and both were already known: the known planet TOI-1232.01 on a star whose catalogue eclipses look like a neighbour's light, and a second period NASA's own pipeline already detects many times. 7 of the 100 pairs could not be measured"
+  funnel:
+    - {label: Stars searched, n: 100, note: "real and upside-down; 7 not measured (too little left after removing the pair's own eclipses)"}
+    - {label: Second periods vetted, n: 89, note: "on 43 stars; not a whole-number ratio of the pair's period, above the frozen floor"}
+    - {label: Passed every vetting test, n: 20, note: "upside-down copy: 14"}
+    - {label: Above the upside-down cutoff, n: 2, note: "both already known: a known planet (1) and a period NASA's pipeline already detects (1)"}
+    - {label: New second eclipse periods, n: 0}
+  completeness: "Planted box-shaped second pairs found above the all-data cutoff: 0.3% deep 11/15 (48-89%), 1% 14/15 (70-99%), 3% 12/15 (55-93%); search stage only. Source: searches/TTS-0083/numbers.json"
+  source: searches/TTS-0083/README.md
