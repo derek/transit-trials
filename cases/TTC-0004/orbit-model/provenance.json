@@ -1,0 +1,54 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "extra_packages": {
+  "rebound": "5.2.3"
+ },
+ "git_dirty": true,
+ "git_sha": "b006130dac08bf323366dcecb0650041c9db54f7",
+ "inputs": {
+  "cases/TTC-0004/orbit-model/data/best_fit.json": "b6ece7bc4e56977680589e3ff004f5c36069261aaa596ec6a9584b4437839d5d",
+  "cases/TTC-0004/orbit-model/data/eclipse_times_all.csv": "c4c1b83a5ac4a41f53fd90fc4cd718dee1e8f2105697964a2ed36c10877be197",
+  "cases/TTC-0004/orbit-model/data/eclipse_times_all_win1.6.csv": "aba6a646b1ff3f4e3db459f0a1f1053fc6a997b375af7aa511fc3155f6af9500",
+  "cases/TTC-0004/orbit-model/data/eclipse_times_sec_all.csv": "9d2c6e7c81a13f6f24d6e322d56e6d867359db39f824109dc92ca0f922601e17",
+  "cases/TTC-0004/orbit-model/data/fit_data.csv": "d43161bc460026175ef921506c5227f4aca07c80a2e131d97d204f9c07ea1d5e",
+  "cases/TTC-0004/orbit-model/data/fit_data_sec.csv": "a2e99b6e28e047f5b78c4c263de6a2c6a9451951024aad3dc4ca31c649054cbc",
+  "cases/TTC-0004/orbit-model/data/forecast.json": "ab62c1a3b1611480e4e8551813c35e98639d673e6f6df02d73bd5acec59dc21a",
+  "cases/TTC-0004/orbit-model/data/forecast_eclipses_2026_2029.csv": "8516dd58a9eb64ea99bf4660acae922857410d91acc5b2ecb0384d1dc4a209c7",
+  "cases/TTC-0004/orbit-model/data/forecast_gaia_looks.csv": "9bf2a7fd0a538d403a163bd1f81a90eb3605b0a6a4bd2ce2ba798461dfc512c9",
+  "cases/TTC-0004/orbit-model/data/holdout.json": "e21cb2e7e5eba45f654feceabe22e94d8c81bc6552f10c446bcd957aa1a9e657",
+  "cases/TTC-0004/orbit-model/data/inj_C_polished.json": "237cd7ae9668fd82450a1df8da5a2c6644a7fc33a42832bdd225d05477eed00a",
+  "cases/TTC-0004/orbit-model/data/injection.csv": "d3f2a8dee7bb8383953353f07b1d4bea9fb961299a5db96b8bfe517b37061653",
+  "cases/TTC-0004/orbit-model/data/longterm.json": "dee906aa38dec44efeb42bd066c3ac1280cc2c992302270f1b72c567e06e99a9",
+  "cases/TTC-0004/orbit-model/data/multistart_summary.csv": "92608f703bd372d1834d63849a02b6e95fcc4a0c72411f173d88454d70df96f3",
+  "cases/TTC-0004/orbit-model/data/period_check.json": "7b2fc37d00425f4dd7235b0dc4b330220cc788d3e2a35d52c581bd5b3cf8efda",
+  "cases/TTC-0004/orbit-model/data/posterior_samples_thinned.csv": "4dc76532fe687d12075851067046fce49d8dc72e4bbe952036fd5534a70a4cdb",
+  "cases/TTC-0004/orbit-model/data/sensitivity.csv": "1c872f1ebae1a8b0572759d87330f6e063ce64630721ab1faa46673aeba36cd3",
+  "cases/TTC-0004/orbit-model/data/shape.json": "7cc76d805926e5da9350e1f27b6f01a42415aad0f8534605ae3ed23ce93b35e7",
+  "cases/TTC-0004/orbit-model/data/shape_sec.json": "24a434c54e877dca42fab7ee1b7062f8e4466224e4b14e800a95d9188fe8c9a0",
+  "cases/TTC-0004/orbit-model/data/variant_forecasts.csv": "e91e677341c95caad4cfd7d07e642a0de5deb5e7776cc3b7c24cf309091568c4",
+  "cases/TTC-0004/orbit-model/data/variants_checks.json": "52e6112c0089909d300100a6a530d0cb73925cc2efc6efd1072fbefd67d52d72"
+ },
+ "model": "claude-opus-5-5",
+ "note": "archive.stsci.edu reset connections on 2026-11-28; light curves fetched through the MAST download API (scripts/getlc.py)",
+ "packages": {
+  "astropy": "8.0.3",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "jitter-orbit-model",
+ "unmeasured": [
+  "full-frame-only sectors 27, 30, 31, 37, 90, 95 (no pipeline light curve; not timed)",
+  "WASP (no public data at this position)",
+  "ASAS-3 (eclipse too shallow)"
+ ],
+ "utc": "2026-11-28T21:17:12Z",
+ "verdicts_run_id": "2026-11-28_jitter-orbit-model_21cf60"
+}

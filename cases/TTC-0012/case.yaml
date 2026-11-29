@@ -23,8 +23,8 @@ facts:
   - {label: Size if a planet, value: "8.5 Earth radii (0.76 of Jupiter)", source: data/fit.json}
   - {label: Period estimate, value: "about 131 days (90% range 118 to 166)", note: "assumes a circular orbit; periods under 60 days are excluded by the data coverage", source: data/fit.json}
 tests:
-  - {test: known, outcome: pass, result: "Not a TOI, CTOI or NASA detection; zero hits in ADS."}
-  - {test: known, outcome: pass, result: "SIMBAD, unreachable during the first run, was reached through its Harvard mirror on 26 Nov 2026: it lists the star only as a high-proper-motion star, with no papers. The nearest known eclipsing binary is 165 arcseconds away and about 2,000 times fainter than the target, far too faint to make a 0.68% dip. (source: searches/TTS-0023/data/catalogue_check.log)"}
+  - {test: known, label: "NASA's lists", outcome: pass, result: "Not a TOI, CTOI or NASA detection; zero hits in ADS."}
+  - {test: known, label: "SIMBAD by position", outcome: pass, result: "SIMBAD, unreachable during the first run, was reached through its Harvard mirror on 26 Nov 2026: it lists the star only as a high-proper-motion star, with no papers. The nearest known eclipsing binary is 165 arcseconds away and about 2,000 times fainter than the target, far too faint to make a 0.68% dip. (source: searches/TTS-0023/data/catalogue_check.log)"}
   - {test: null_run, outcome: pass, result: "Its score (SES 39.7) is above 30.9, the strongest event the same search found in upside-down data of 12,820 stars after all gates. The margin is 28%, which is small: upside-down data only imitates noise that is as likely to go up as down, so this shows the dip is not ordinary scatter. The case rests on the other tests below, not on the score."}
   - {test: asteroid, outcome: pass, result: "No known asteroid within 3 arcminutes at the time of the event."}
   - {test: second_pipeline, outcome: pass, result: "MIT's independent QLP light curve shows the same dip (6,975 ppm)."}
@@ -65,6 +65,7 @@ follow_up:
 highlight: {rank: 20}
 number: TTC-0012
 code_name: Solo
+code_name_why: "The star dimmed once, and only once so far."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 literature:
@@ -73,3 +74,15 @@ literature:
   items: []
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-26, source: discovery-gaia-dr4/companion_predictions.md (project files)}
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star with a period of 118 to 166 days, and its dated speeds stay flat to about 1 km/s. A planet of the dip's size (up to 13 Jupiter masses) would move the star by under 0.05 milliarcseconds and swing its speed by under 0.6 km/s, too little to see; a brown dwarf of 50 Jupiter masses would swing it by about 2 km/s, and a small star by more than 3 km/s."
+    who: data
+    how: "Gaia DR4's orbit table and dated speeds. An orbit or a speed swing above 2 km/s at 118 to 166 days means a brown dwarf or a star, not a planet, and counts against it. Gaia DR3 had only 3 speed measurements (spread 0.12 km/s), too few to say. No orbit is what a planet predicts but does not prove one."
+    basis: "Gaia DR3 2083119714778755840 and the case's period, depth and star mass (cases/TTC-0012/data/fit.json (period 118 to 166 days)); numbers in cases/TTC-0012/predictions/gaia_dr4.json"
+    blind: full
+    status: pending

@@ -1,0 +1,402 @@
+made: '2026-11-28'
+toi_list_fetched_utc: '2026-11-28T09:47:41.022243+00:00'
+cases:
+- case: TTC-0001
+  tic: 53820968
+  signals:
+  - name: primary
+    P: 4.992027
+    T0: 2202.2618
+    t14_h: 5.0
+    depth: 0.04
+    start_source: searches/TTS-0001/README.md
+  - name: secondary
+    P: 4.992027
+    T0: 2204.7578135000003
+    t14_h: 5.0
+    depth: 0.03
+    start_source: searches/TTS-0001/README.md (phase 0.500)
+- case: TTC-0002
+  tic: 55369219
+  etv_allow_min: 9.838
+  etv_source: searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json (2 x A_min)
+  signals:
+  - name: primary
+    P: 3.95911
+    T0: 1387.82913
+    t14_h: 4.2
+    depth: 0.074
+    start_source: searches/TTS-0002/stellar-retest-2026-11-26/data/eclipse_times_TIC55369219_pri.csv
+  - name: secondary
+    P: 3.95911
+    T0: 1389.80914
+    t14_h: 4.2
+    depth: 0.07
+    start_source: searches/TTS-0002/stellar-retest-2026-11-26/data/eclipse_times_TIC55369219_sec.csv
+- case: TTC-0003
+  tic: 64143368
+  lc_file: searches/TTS-0001/data/tesscut_photometry_TIC64143368.csv
+  signals:
+  - name: primary
+    P: 6.62005
+    T0: 2203.9768
+    t14_h: 6.0
+    depth: 0.2
+    start_source: searches/TTS-0001/README.md
+  - name: secondary
+    P: 6.62005
+    T0: 2207.45100224
+    t14_h: 6.0
+    depth: 0.15
+    start_source: searches/TTS-0001/README.md (phase 0.5248)
+- case: TTC-0004
+  tic: 167208380
+  etv_allow_min: 125.952
+  etv_source: searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json (2 x A_min)
+  signals:
+  - name: primary
+    P: 18.3183
+    T0: 2065.49
+    t14_h: 5.5
+    depth: 0.043
+    start_source: SPOC TCE 167208380-01 (s1-s39)
+  - name: secondary
+    P: 18.3167
+    T0: 2073.53
+    t14_h: 5.5
+    depth: 0.0024
+    start_source: SPOC TCE 167208380-02 (s1-s36)
+- case: TTC-0005
+  tic: 167304040
+  etv_allow_min: 76.864
+  etv_source: searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json (2 x A_min)
+  signals:
+  - name: primary
+    P: 5.81912
+    T0: 1543.38
+    t14_h: 8.3
+    depth: 0.19
+    start_source: SPOC TCE 167304040-01 (s1-s13)
+  - name: secondary
+    P: 5.81911
+    T0: 1545.9
+    t14_h: 9.6
+    depth: 0.18
+    start_source: SPOC TCE 167304040-02 (s1-s13)
+- case: TTC-0006
+  tic: 300560295
+  etv_allow_min: 37.274
+  etv_source: searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json (2 x A_min)
+  depth_model: cases/TTC-0006/orbit-model/data/depth_forecast.csv
+  signals:
+  - name: primary
+    P: 10.2945
+    T0: 1325.6175
+    t14_h: 2.37
+    depth: 0.023
+    start_source: cases/TTC-0006/orbit-model/data/primary_eclipse_times.csv
+  - name: secondary
+    P: 10.2945
+    T0: 1333.964
+    t14_h: 1.9
+    depth: 0.0018
+    start_source: cases/TTC-0006/orbit-model/data/timing_model_curve.csv
+- case: TTC-0007
+  tic: 38699429
+  signals:
+  - name: transit
+    P: 11.718161193
+    T0: 1329.5278406
+    t14_h: 1.431
+    depth: 0.0289
+    start_source: cases/TTC-0007/paper/data/tfit.json
+    alt:
+      kind: case fit
+      id: tfit.json posterior
+      P: 11.718161193
+      sig_P: 6.420000000062487e-06
+      T0: 1329.5278406
+      sig_T0: 0.0009745000000975779
+      source: cases/TTC-0007/paper/data/tfit.json (16th-84th percentile half-width)
+- case: TTC-0008
+  tic: 4206066
+  signals:
+  - name: TOI-7930.01
+    P: 11.132726740209366
+    T0: 4034.2645470001735
+    t14_h: 1.5207333741960032
+    depth: 0.00091028314059448
+    alt:
+      kind: TOI
+      id: TOI-7930.01
+      P: 11.132726740209366
+      sig_P: 1.25815824998e-05
+      T0: 4034.2645470001735
+      sig_T0: 0.0018128640414263
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7930.01 (ExoFOP TOI list)
+  - name: TOI-7930.02
+    P: 3.1827878402870677
+    T0: 4040.1139690000564
+    t14_h: 1.7752359056936204
+    depth: 0.00046153451946409044
+    alt:
+      kind: TOI
+      id: TOI-7930.02
+      P: 3.1827878402870677
+      sig_P: 3.9835278639e-06
+      T0: 4040.1139690000564
+      sig_T0: 0.0018248806912287
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7930.02 (ExoFOP TOI list)
+- case: TTC-0009
+  tic: 25154148
+  signals:
+  - name: transit
+    P: 27.483925441287084
+    T0: 3854.316887999885
+    t14_h: 12.5957778664176
+    depth: 0.0005341073875949696
+    alt:
+      kind: TOI
+      id: TOI-7673.01
+      P: 27.483925441287084
+      sig_P: 0.0002389738379594
+      T0: 3854.316887999885
+      sig_T0: 0.0164169967663196
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7673.01 (ExoFOP TOI list)
+- case: TTC-0010
+  tic: 45636452
+  signals:
+  - name: transit
+    P: 26.65561501678556
+    T0: 3725.3878899998963
+    t14_h: 1.7793829218162185
+    depth: 0.005008335600372797
+    alt:
+      kind: TOI
+      id: TOI-7761.01
+      P: 26.65561501678556
+      sig_P: 2.17317977708e-05
+      T0: 3725.3878899998963
+      sig_T0: 0.0010844360196896
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7761.01 (ExoFOP TOI list)
+- case: TTC-0011
+  tic: 177037840
+  signals:
+  - name: transit
+    P: 11.243233986241624
+    T0: 4028.3297009998932
+    t14_h: 3.3894085472912323
+    depth: 0.000537901909098361
+    alt:
+      kind: TOI
+      id: TOI-7900.01
+      P: 11.243233986241624
+      sig_P: 3.96862710492e-05
+      T0: 4028.3297009998932
+      sig_T0: 0.0053403077018636
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7900.01 (ExoFOP TOI list)
+- case: TTC-0012
+  tic: 193980106
+  signals: []
+  not_periodic: single dip; period only estimated (about 131 days, 90% range 118 to 166, cases/TTC-0012/data/fit.json), so no schedule can be carried back
+- case: TTC-0013
+  tic: 235057120
+  signals:
+  - name: transit
+    P: 13.174281238060736
+    T0: 3699.2852799999528
+    t14_h: 3.066378468729047
+    depth: 0.0006127315778826327
+    alt:
+      kind: TOI
+      id: TOI-7552.01
+      P: 13.174281238060736
+      sig_P: 4.47737773161e-05
+      T0: 3699.2852799999528
+      sig_T0: 0.0056638953191659
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7552.01 (ExoFOP TOI list)
+- case: TTC-0014
+  tic: 237926599
+  signals:
+  - name: transit
+    P: 11.182743344116105
+    T0: 3974.7406199998222
+    t14_h: 2.517374659014304
+    depth: 0.001594544992856735
+    alt:
+      kind: TOI
+      id: TOI-7879.01
+      P: 11.182743344116105
+      sig_P: 2.81898356469e-05
+      T0: 3974.7406199998222
+      sig_T0: 0.0039080841638277
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7879.01 (ExoFOP TOI list)
+- case: TTC-0015
+  tic: 238334463
+  signals:
+  - name: transit
+    P: 6.168225285165661
+    T0: 3739.393724999856
+    t14_h: 6.465367808295683
+    depth: 0.002138685832607296
+    alt:
+      kind: TOI
+      id: TOI-7737.01
+      P: 6.168225285165661
+      sig_P: 3.67881058986e-05
+      T0: 3739.393724999856
+      sig_T0: 0.0072249150215927
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7737.01 (ExoFOP TOI list)
+- case: TTC-0016
+  tic: 278139343
+  signals:
+  - name: transit
+    P: 6.20161044619168
+    T0: 1325.5195920103613
+    t14_h: 1.9
+    depth: 0.0015
+    start_source: cases/TTC-0016/data/fit_278139343.json
+    alt:
+      kind: case fit
+      id: fit_278139343.json
+      P: 6.20161044619168
+      sig_P: 3.423427723698782e-05
+      T0: 1325.5195920103613
+      sig_T0: 0.00781582058264545
+      source: cases/TTC-0016/data/fit_278139343.json
+- case: TTC-0017
+  tic: 279475441
+  signals:
+  - name: transit
+    P: 2.681220771021437
+    T0: 3931.895775000099
+    t14_h: 1.4489347335557663
+    depth: 0.0006029054640725958
+    alt:
+      kind: TOI
+      id: TOI-7871.01
+      P: 2.681220771021437
+      sig_P: 2.5115499976e-06
+      T0: 3931.895775000099
+      sig_T0: 0.0016464956198387
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7871.01 (ExoFOP TOI list)
+- case: TTC-0018
+  tic: 307036187
+  signals:
+  - name: transit
+    P: 2.840458807904285
+    T0: 3770.9140519998036
+    t14_h: 2.747475692401673
+    depth: 0.0012706921956301567
+    alt:
+      kind: TOI
+      id: TOI-7555.01
+      P: 2.840458807904285
+      sig_P: 6.1786067741e-06
+      T0: 3770.9140519998036
+      sig_T0: 0.0027342715903977
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7555.01 (ExoFOP TOI list)
+- case: TTC-0019
+  tic: 350132371
+  etv_allow_min: 10.0
+  etv_source: 'cases/TTC-0019/case.yaml facts: timing swing about +-5 minutes (x2)'
+  signals:
+  - name: primary
+    P: 1.0318262987269038
+    T0: 1739.1324229999445
+    t14_h: 1.089278232169826
+    depth: 0.005232586663431535
+    alt:
+      kind: TOI
+      id: TOI-1425.01
+      P: 1.0318262987269038
+      sig_P: 4.814018e-07
+      T0: 1739.1324229999445
+      sig_T0: 4.0484418e-05
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-1425.01 (ExoFOP TOI list)
+- case: TTC-0020
+  tic: 382068562
+  etv_allow_min: 18.0
+  etv_source: 'cases/TTC-0020/case.yaml facts: timing swing about +-9 minutes (x2)'
+  signals:
+  - name: primary
+    P: 12.1272702009343
+    T0: 2045.8799379998818
+    t14_h: 2.03681125901954
+    depth: 0.0191724644880773
+    alt:
+      kind: TOI
+      id: TOI-924.01
+      P: 12.1272702009343
+      sig_P: 2.69737e-06
+      T0: 2045.8799379998818
+      sig_T0: 0.00013736871
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-924.01 (ExoFOP TOI list)
+- case: TTC-0021
+  tic: 384482338
+  signals:
+  - name: transit
+    P: 3.672716136771796
+    T0: 3772.107987999916
+    t14_h: 5.400336782408387
+    depth: 0.0029866498195217344
+    alt:
+      kind: TOI
+      id: TOI-7766.01
+      P: 3.672716136771796
+      sig_P: 1.33840395031e-05
+      T0: 3772.107987999916
+      sig_T0: 0.0038644950209969
+      source: ExoFOP TOI list fetched 2026-11-28T09:47:41.022243+00:00
+    start_source: TOI-7766.01 (ExoFOP TOI list)
+- case: TTC-0022
+  tic: 402710280
+  signals:
+  - name: transit
+    P: 36.33986
+    T0: 3838.2008000002243
+    t14_h: 5.27
+    depth: 0.0019
+    start_source: searches/TTS-0010/data/vet_A_tc.json
+- case: TTC-0023
+  tic: 93622019
+  signals:
+  - name: transit
+    P: 2.1238901237958707
+    T0: 1573.7027274554603
+    t14_h: 2.93
+    depth: 0.0108
+    start_source: searches/TTS-0041/data/deep_info/93622019.json (fit)
+- case: TTC-0024
+  tic: 445886244
+  signals:
+  - name: transit
+    P: 1.474215137673908
+    T0: 1956.4179121407788
+    t14_h: 2.2
+    depth: 0.0138
+    start_source: searches/TTS-0041/data/deep_info/445886244.json
+  sources:
+  - tesscut
+  sources_note: no SPOC or QLP light curve (searches/TTS-0041/README.md); own 3x3-pixel cutout photometry as in s05_tesscut.py
+- case: TTC-0025
+  tic: 289623211
+  signals:
+  - name: transit
+    P: 2.3031237039015533
+    T0: 1683.6308988326887
+    t14_h: 0.957
+    depth: 0.00052
+    start_source: searches/TTS-0056/data/leads_deep.json

@@ -28,7 +28,7 @@ summary: |
   star's density, there is no second eclipse and no Gaia sign of a companion, and LEO-Vetter raises no flag. Our own
   photometry is too noisy for the shape test, though, and TRICERATOPS gives it a high false-positive chance, mostly
   from a neighbouring star that our pixel test does exclude.
-status_line: Lead from Gaia's own candidate list. Not a TESS candidate, not confirmed, not submitted anywhere.
+status_line: Unconfirmed signal from Gaia's own candidate list. Not a TESS candidate, not confirmed, not submitted anywhere.
 facts:
   - {label: Period, value: "1.47422 days (Gaia: 1.47421)", source: searches/TTS-0041/data/deep_info/445886244.json}
   - {label: Dip depth, value: "13,780 ± 340 ppm (1.4%) in our cutout photometry, 4 sectors, 43 dips", note: "no correction for light from neighbours", source: searches/TTS-0041/data/deep_info/445886244.json}
@@ -72,6 +72,7 @@ links:
   - {label: Deep-test details, href: searches/TTS-0041/data/deep_info/445886244.json}
 number: TTC-0024
 code_name: Sprint
+code_name_why: "It races round its star, with a dip every 1.47 days."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-27, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step
@@ -104,3 +105,25 @@ literature:
       eclipse-like features; it gives no period or classification.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star at the dip's period (1.47422 days) or twice it with a speed swing of 15.7 km/s or more, which is the least a companion star (0.08 Suns) on that orbit would cause. A planet of up to 13 Jupiter masses would swing the speed by at most 2.6 km/s and move the star by at most 0.6 micro-arcseconds, too little for Gaia."
+    who: data
+    how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 1.01."
+    basis: "Gaia DR3 1218568950151657216 and the case's period, depth and star mass (searches/TTS-0041/data/deep_info/445886244.json (star mass for a 5,100-5,200 K dwarf)); numbers in cases/TTC-0024/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's own snapshots of this star that fall inside a predicted dip show it 1.18% to 1.59% fainter than in snapshots outside the dips. Each snapshot is good to about 0.22%, so one snapshot in a dip is a 6-sigma drop."
+    who: data
+    how: "Gaia DR4 brightness snapshots (epoch photometry) at the times the TESS schedule, carried back to 2014-2020, puts inside a dip; the list of which snapshots those are is made separately before release (discovery-gaia-dr4/n6_windows.csv in the project files). Gaia sees this star separately from neighbours more than about 1 arcsecond away, so in-dip snapshots that are not fainter mean the dip comes from a neighbour. If no snapshot lands inside a dip, or the carried-back schedule is too uncertain, the result is unmeasured, not a pass. Our TESS depth is not corrected for neighbours' light, so a deeper dip in Gaia does not count against it; only a shallower one does."
+    basis: "Gaia DR3 1218568950151657216 and the case's period, depth and star mass (searches/TTS-0041/data/deep_info/445886244.json (star mass for a 5,100-5,200 K dwarf)); numbers in cases/TTC-0024/predictions/gaia_dr4.json. The range is the TESS depth plus or minus two error bars, widened by 10% each way because Gaia sees bluer light than TESS; the snapshot noise is estimated from Gaia DR3's mean brightness error"
+    blind: partial
+    blind_note: "Gaia DR3 published this star's 2014-2017 snapshots (its own transit search flagged it), and those are inside DR4 too. The 2017-2020 snapshots are unseen."
+    status: pending

@@ -1,0 +1,86 @@
+# Search 4: dark heavy companions (black hole candidates) in Gaia DR4. Pre-registration v1.
+# Written 2026-11-28, before Gaia DR4 exists (release 2 Dec 2026). Nobody in the project has seen DR4 data.
+# Cuts were designed on Gaia DR3 (the training set: BH1, BH2 and the published impostors below) and are
+# frozen here. DR4 is the test set. Any later change = a new file prereg_bh_v2.yaml with motivated_by,
+# reported next to the v1 result, never an edit of this file (hash in HASHES.txt).
+# Code: discovery-gaia-dr4/scripts/bh_gates.py (V1 must equal `thresholds`; test_bh_gates.py checks it).
+
+question: >
+  Which Gaia DR4 stars wobble so much that the unseen thing pulling them must weigh more than
+  3 Suns, while giving off no light? (Anything that heavy and dark is most likely a black hole.)
+
+sample:
+  input: DR4 nss_two_body_orbit, every solution type that has Thiele-Innes elements (Orbital, AstroSpectroSB1
+    and DR4's new types, if any, listed when the data model is final), joined to DR4 gaia_source and
+    astrophysical_parameters.
+  prefilter: fM = (a0/parallax)^3 / (P/yr)^2 > 0.3 Msun, done server-side (as in the DR3 rehearsal).
+  parallax: the orbit solution's own parallax (not gaia_source's), zero-point corrected if DR4 gives a recipe.
+  long-period channel: DR4 acceleration-only solutions with a dark-mass bound are listed for information
+    only (no tier above Unconfirmed signal), because an acceleration does not give a period.
+
+thresholds:
+  sig_min: 10.0          # GB0 significance a0/sigma_a0 (BH1 13.6 in DR3)
+  fM_bh: 3.0             # GB1 lower 2-sigma mass-function bound, Msun (heavier than any neutron star)
+  fM_gap: 1.0            # 1-3 Msun = "mass gap / neutron star" list, information only
+  e_max: 0.90            # GB2
+  yr_tol: 0.05           # GB2: period not within 5% of 1 yr
+  light_factor: 2.0      # GB3
+  n_split: 2             # GB3: hidden mass split into a close pair of equal stars
+  rv_ptp_ratio: 0.5      # GB4 with epoch RVs
+  rv_amp_ratio: 0.3      # GB4 with summary RV statistics only
+  rv_min_transits: 6     # GB4 summary path
+  refit_nsig: 3.0        # GB5
+  n_shuffle: 200         # GB5 time-shuffled copies
+  nb_radius_arcsec: 2.0  # GB6
+  nb_dG: 4.0             # GB6
+  ipd_max: 10.0          # GB6
+
+gates:
+  GB0: "Halbwachs et al. 2022 precision cuts: parallax/sigma > 20000/P[d]; a0/sigma_a0 > 158/sqrt(P[d]); sigma_e < 0.079 ln(P[d]) - 0.244; plus significance >= 10"
+  GB1: "lower 2-sigma bound of fM > 3 Msun (Monte Carlo over Thiele-Innes, parallax and period errors, 4000 draws). Needs no star mass; a glowing companion would make the true mass larger, not smaller"
+  GB2: "eccentricity <= 0.90 and period not within 5% of 365.25 d. Half a year is allowed (BH1 = 185.6 d)"
+  GB3: "a close pair of equal main-sequence stars holding the minimum companion mass (from fM with the star's lowest mass: FLAME lower bound, or 0.6 Msun for giants, because DR3 FLAME gave BH2's giant 2.6 Msun vs 1.07 measured) would be at least 2x the star's luminosity (L = M^4 below 2 Msun, 1.4 M^3.5 above)"
+  GB4: "speed swing: with DR4 epoch RVs, observed peak-to-peak >= 0.5 x the swing the wobble orbit predicts at those same times (systemic speed free); with summary statistics only, rv_amplitude_robust >= 0.3 x 2K with >= 6 RV transits; no RVs = unmeasured"
+  GB5: "our own orbit fit of DR4 epoch astrometry, started from scratch at 20 random periods (never from DPAC's answer): period within 3 sigma of DPAC's; fM lower bound > 3 Msun; fit improvement beats all 200 copies with time stamps shuffled; fM lower bound > 3 Msun with each calendar year left out in turn"
+  GB6: "no Gaia source within 2 arcsec brighter than G+4; ipd_frac_multi_peak <= 10"
+  no_RUWE_cut: "RUWE is NOT used: BH1 7.6, BH2 9.2, BH3 3.4 in DR3; a RUWE < 1.4 cut deletes all three"
+  expensive_after_gates: [single-star SED fit to the DR4 XP spectrum (a hidden hot star shows as a blue/UV excess),
+    GALEX/Swift UV archive, X-ray archives (eROSITA DR1, ROSAT; expected non-detection for a quiet black hole),
+    TESS light curve (any eclipse = a glowing companion), SIMBAD/VSX/ADS literature, DR4 vari tables]
+
+null_run:
+  what: GB5's time-shuffle null is run identically on every survivor AND on a control sample of 300 DR4 orbits with
+    fM 0.3-1 Msun (ordinary binaries, random draw, seed 20261202). Same code, same settings, same clipping.
+  report: the number of control orbits whose shuffled copies would pass GB5, with a Wilson 95% range.
+
+recovery_test:   # all must come out as stated, or the search stops and the result is reported as it is
+  must_pass_GB0_to_GB3_and_GB6:
+    - {name: Gaia BH1, dr3_id: 4373465352415301632, expect: "DR4 orbit P 185.6 +- 3 d; fM lower bound > 3 Msun"}
+    - {name: Gaia BH2, dr3_id: 5870569352746779008, expect: "DR4 orbit P within 3 sigma of 1276.7 d (DR3 said 1352 +- 45 d); fM lower bound > 3 Msun"}
+    - {name: Gaia BH3, dr3_id: 4318465066420528000, expect: "DR4 orbit (none in DR3: period 11.6 yr longer than DR3's 34 months); fM about 31 Msun; P 4000-4500 d"}
+  must_be_ruled_out_or_absent:   # absent = DR4 publishes no orbit for it
+    - {dr3_id: 6281177228434199296, why: "Shahaf+2023 class-III BH candidate; RVs ruled it out. DR3 rehearsal: fails GB0 and GB4"}
+    - {dr3_id: 3509370326763016704, why: "Shahaf+2023 BH candidate; RVs ruled it out. DR3 rehearsal: fails GB1 (2.07 Msun bound) and GB4"}
+    - {dr3_id: 6802561484797464832, why: "Shahaf+2023 BH candidate; RVs ruled it out. DR3 rehearsal: fails GB0, GB1, GB3"}
+    - {dr3_id: 3640889032890567040, why: "DR3 orbit implying fM 121 Msun at G 9.2 with no RV swing; fails GB0, GB2, GB4"}
+    - {dr3_id: 4467000291193143808, why: "DR3 orbit implying fM 112 Msun, significance 6.4; fails GB0"}
+  pre_release_additions: "El-Badry+2023 (BH1 paper, appendix E) four spurious candidates and published neutron-star candidates are added in prereg_bh_v1_addendum.yaml BEFORE 2 Dec 12:00 UTC if found (ledger A6); after that time nothing is added"
+  if_a_known_fails: "stop, report which gate, do not loosen; a v2 file needs motivated_by and Derek's look"
+
+dr3_rehearsal_result: "7 of 7 known answers come out right (BH1, BH2 not ruled out; 5 impostors ruled out). Of 1,902 DR3 orbits with fM > 0.3 Msun, only BH1 and BH2 pass GB0-GB2. See dr3_rehearsal/"
+
+tiers:   # project ladder; never "black hole confirmed", never "validated"
+  Ruled out: any gate fails
+  Unconfirmed signal: GB1 passes but any of GB0, GB2, GB3, GB6 unmeasured
+  Weak candidate: GB0-GB3 and GB6 pass; GB4 or GB5 unmeasured
+  Vetted: all of GB0-GB6 pass and no expensive check fails
+  beyond: needs spectra from a professional team (docs/SHARING.md, Derek's go-ahead). TRICERATOPS/FPP does not apply (no transit).
+
+novelty: "label, not a gate: every survivor is checked against SIMBAD, VSX, ADS, the published Gaia BH/NS candidate lists, and any black-hole list DPAC ships with DR4. Report overlap both ways: what we found that they list, and what they list that we did not."
+
+recording: "verdicts rows via vd.Run(sample='gaia-dr4-bh', threshold_version='prereg_bh_v1'), test names bh.GB0 ... bh.GB6 registered in tests.csv first (ledger A6). Rehearsal rows: sample='gaia-dr3-bh-rehearsal'."
+
+design_history_on_DR3:   # changes made while designing on DR3, before freezing (all before any DR4 data)
+  - "GB3 first used four equal stars and a 10x light factor; it ruled out Gaia BH2 (a giant, 25-44 Lsun), so it was changed to a pair and 2x. Hiding the mass in four or more stars is left to the SED and UV checks."
+  - "GB2 first also excluded periods near half a year; that ruled out Gaia BH1 (185.6 d), so it was dropped."
+  - "No RUWE cut, because all three known black holes have RUWE 3.4-9.2."

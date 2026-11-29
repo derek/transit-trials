@@ -1,0 +1,89 @@
+# Hourly search runbook
+
+Derek asked (2026-11-26) for a new search every hour, each on a fresh target. A scheduled
+task ("Hourly discovery search", docs/SCHEDULE.md) starts a fresh session every hour and points
+it at this file.
+
+**This file (`ops/hourly/RUNBOOK.md` in derek/transit-trials, main branch) is the one true copy
+since 28 Nov 2026.** `/mnt/project-files/hourly-searches/RUNBOOK.md` is only a pointer here. To
+change how hourly runs behave, change this file in a pull request (a results PR: CI runs the quick
+tests), not the scheduled task and not the pointer.
+
+**Working files stay in the project folder:** the ledger `/mnt/project-files/hourly-searches/LEDGER.md`
+(several runs and threads claim lines in it, so it must be one shared, instantly-updated file) and
+the lock file `RUNNING` there. A nightly backup copies the ledger to `ops/hourly/LEDGER.md` in the
+repo; **never edit that repo copy**, it is overwritten each night. If the project folder is ever
+lost, restore the ledger from that copy (docs/RECOVERY.md).
+
+## 0. Only one run at a time
+- Look at `/mnt/project-files/hourly-searches/RUNNING`. If it exists and its start time is
+  less than 100 minutes old, another run is still working: **stop now, quietly** (no message,
+  no PR). This keeps runs from piling up and costing double.
+- Otherwise write `RUNNING` with the current UTC time and your session id, re-read it ~10 s
+  later (network folder; last write wins), and continue only if it still holds your id.
+- Delete `RUNNING` when you finish, also when you stop early or fail.
+
+## 1. Pick a fresh target
+- Read `/mnt/project-files/hourly-searches/LEDGER.md`, project memory, `searches/README.md` and `site/content/runs.yaml`
+  in derek/transit-trials. Never repeat a search already listed there (same method on the
+  same kind of star in the same region/sample).
+- Until 2026-12-09: first take the first unclaimed [hourly] line under "Gaia focus" in `LEDGER.md`
+  (section A only before 2026-12-02 12:00 UTC, section B only after). Otherwise:
+- Lines under "Thread work" and "Waiting" in `LEDGER.md` are not for hourly runs (big jobs for a
+  dedicated thread; ideas blocked on data or a fix). A nightly review keeps the Queue balanced.
+- Take the first idea under "Queue" in `LEDGER.md` that is not claimed. If the queue is
+  empty, invent a new one that is genuinely different and add it.
+- An idea too big for ~40 minutes: do one slice (one sky region, one magnitude range,
+  first N stars by brightness) and put the rest back in the queue as new lines.
+- Move the line to "Done" with `CLAIMED <UTC time>` before you start the work.
+
+## 2. Work cheaply (Derek's standing rule: triage gates first)
+- **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). The
+  "never get worse" scorecard is merged (PR #31), so such a change is now a testing-flow PR with the deep
+  scorecard (AGENTS.md), which does not fit in an hour. Log any weakness you find under "Findings for the
+  regression-gate baseline scorecard" in `LEDGER.md` instead.
+- Clone derek/transit-trials (shallow) and follow its `AGENTS.md` and `docs/PROCESS_GUIDE.md`.
+  Use the shared toolkit in `tools/` (and the transit-search toolkit there once merged).
+- Before testing any star, check the verdicts table (`import verdicts as vd`,
+  `/mnt/project-files/shared-data/verdicts/`); skip stars already settled for that test.
+  Get all data through the cache (`/mnt/project-files/shared-data/`, `import lccache`).
+- Order: cheapest gates first (catalogue cross-match, known TOIs/EBs, crowding, odd-even,
+  secondary eclipse), expensive steps (pixel tests, injections, TRICERATOPS) only for what
+  survives. Set cutoffs from an upside-down (null) run on the same sample.
+- Time box: aim to finish in 40 minutes, hard stop at 55. If you run out of time, record
+  what was done as a partial run and queue the remainder.
+- Append one verdicts row per star and test (`vd.Run(...)`), including `unmeasured` ones.
+
+## 3. Record
+- Commit to a new branch in derek/transit-trials: the search folder
+  `searches/TTS-NNNN/` (plain-language README, provenance.json; the next number from
+  `python3 site/tools/new_case_ids.py --next-search`), a `runs.yaml` entry with the same `number:`,
+  and `cases/TTC-NNNN/` (`--next-case`) with `case.yaml` for anything that survives (layout since PR #125, 28 Nov 2026). Run `pytest tests` and
+  `python3 tools/frozen.py` first. Don't touch `ops/` in your PR (the nightly backup owns it), except
+  this runbook when you are deliberately changing it.
+- If you added or changed a process step, add it to `docs/PROCESS_GUIDE.md` in the same PR
+  (Derek's standing rule: log every new or changed step).
+- Start the run's `runs.yaml` funnel with "Stars searched" (it feeds the homepage's stars-per-day figure), and
+  if the run used an archive new to `tools/`, add it to `site/content/sources.yaml` (the build fails otherwise).
+- Before writing that NASA never detected a signal, also check NASA's full-frame (TESS-SPOC FFI) detection
+  report for the star at MAST; the toolkit reads only the TCE lists (see AGENTS.md).
+- Open the PR with `gh api repos/derek/transit-trials/pulls ...` (not `gh pr create`). CI
+  merges it automatically when tests pass. Open it as a **draft** instead if it makes a
+  first public claim of a new candidate or sets a `publication` date: those wait for Derek.
+- Append a one-line result to "Done" in `LEDGER.md`: target, stars searched, outcome, PR.
+
+## 4. Tell Derek only when it matters
+- Clean negative or partial run: no message; the ledger and PR are the record.
+- A candidate that survives every gate, or anything that needs Derek's decision: one short
+  plain-language message (he is not an astronomer), with the PR link.
+- Never submit anything outside the project (ExoFOP, VSX, journals, email) without his go-ahead.
+- If the same failure (outage, CI red) hits 3 runs in a row, tell Derek once and say what
+  it's waiting on.
+- GitHub Actions minutes are a budget (it ran out on 2026-11-27; Derek raised it). If CI refuses to start
+  with a billing or spending-limit message, don't push again to retry: leave the PR open, note it in the
+  ledger line, and tell Derek once.
+
+## Gates in use (updated 2026-11-27)
+Use the toolkit's current periodic gates (`periodic_gates_v6`, with the starspot-echo gate G1_echo, PR #73)
+and skip any signal row with a non-empty `dup_of` field (from pipeline.triage_star) as a candidate: it reuses
+a stronger signal's dips. A giant-sized dip that fails only the size gate G3 is a lead, never a pass.

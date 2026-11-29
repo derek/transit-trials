@@ -1,0 +1,104 @@
+{
+ "source": "searches/TTS-0065/data/planted.jsonl.gz",
+ "n_orbits": 12,
+ "rows": [
+  {
+   "label": "GB5 pass, all planted orbits",
+   "k": 9,
+   "n": 12,
+   "pct_lo": 46.8,
+   "pct_hi": 91.1
+  },
+  {
+   "label": "ok_period (single condition)",
+   "k": 12,
+   "n": 12,
+   "pct_lo": 75.7,
+   "pct_hi": 100
+  },
+  {
+   "label": "ok_fM (single condition)",
+   "k": 11,
+   "n": 12,
+   "pct_lo": 64.6,
+   "pct_hi": 98.5
+  },
+  {
+   "label": "ok_shuffle (single condition)",
+   "k": 12,
+   "n": 12,
+   "pct_lo": 75.7,
+   "pct_hi": 100
+  },
+  {
+   "label": "ok_jackknife (single condition)",
+   "k": 9,
+   "n": 12,
+   "pct_lo": 46.8,
+   "pct_hi": 91.1
+  },
+  {
+   "label": "GB5 pass, true fM >= 10 Msun",
+   "k": 3,
+   "n": 3,
+   "pct_lo": 43.8,
+   "pct_hi": 100
+  },
+  {
+   "label": "GB5 pass, true fM < 10 Msun",
+   "k": 6,
+   "n": 9,
+   "pct_lo": 35.4,
+   "pct_hi": 87.9
+  },
+  {
+   "label": "GB5 pass, G < 15",
+   "k": 3,
+   "n": 5,
+   "pct_lo": 23.1,
+   "pct_hi": 88.2
+  },
+  {
+   "label": "GB5 pass, G >= 15",
+   "k": 6,
+   "n": 7,
+   "pct_lo": 48.7,
+   "pct_hi": 97.4
+  },
+  {
+   "label": "GB5 pass, P < 500 d",
+   "k": 4,
+   "n": 7,
+   "pct_lo": 25.0,
+   "pct_hi": 84.2
+  },
+  {
+   "label": "GB5 pass, P >= 500 d",
+   "k": 5,
+   "n": 5,
+   "pct_lo": 56.6,
+   "pct_hi": 100
+  },
+  {
+   "label": "GB5 pass, a0/sigma >= 10",
+   "k": 7,
+   "n": 9,
+   "pct_lo": 45.3,
+   "pct_hi": 93.7
+  },
+  {
+   "label": "GB5 pass, a0/sigma < 10",
+   "k": 2,
+   "n": 3,
+   "pct_lo": 20.8,
+   "pct_hi": 93.9
+  }
+ ],
+ "first_fail_counts": {
+  "ok_jackknife": 2,
+  "ok_fM": 1
+ },
+ "fM_lo_over_true_median": 0.8455065283020946,
+ "jk_over_true_median": 0.7619266438852768,
+ "secs_median": 145.75
+}

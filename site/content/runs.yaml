@@ -100,8 +100,9 @@
     - {label: Passed the per-signal checks, n: 148}
     - {label: Stars above the noise-only cutoff, n: 5, note: "the known planet TOI-1338 b, two stars already on NASA's or the community's lists, and two more: one no stronger than its own star's upside-down data, one a weak lead that looks like eclipse leftovers"}
     - {label: Candidates, n: 0}
-  completeness: Modest. TOI-1338 b scores 30.3 against a cutoff of 19.38, and 3 of 9 Kepler circumbinary planets are found in Kepler data. Of 265 fake planets planted in the real light curves, 23 were recovered (9%); for dips of 0.2% or deeper with five or more crossings, 18 of 62 (29%). The main loss is a single strong event on a star hiding everything else there.
+  completeness: Modest. TOI-1338 b scores 30.3 against a cutoff of 19.38, and 3 of 9 Kepler circumbinary planets are found in Kepler data. Of 265 fake planets planted in the real light curves, 23 were recovered (9%); for dips of 0.2% or deeper with five or more crossings, 18 of 62 (29%). The main loss is a single strong event on a star hiding everything else there. Two fixes for that were tested on 28 Nov and did not help (11 of 265 against 23), so the search is unchanged.
   source: searches/TTS-0028/numbers.md
+  folders: [searches/TTS-0028/capped-experiment-2026-11-28/]   # 2026-11-28: two attempted upgrades (mask-and-repeat, capped score) tested on the same 282 binaries; neither helped (11 of 265 fake planets against 23), so the search is unchanged
 - id: single-transit
   number: TTS-0007
   name: Single-transit run
@@ -781,11 +782,157 @@
   date: 2026-11-28
   kind: planets
   sample: "The two weak leads of planet run 1 (TIC 167088080 and TIC 289623211), and 330 signals on 116 stars that were rejected by two cheap checks later found too strict"
-  result: "Not finished. One old lead, TIC 167088080, passes today's cheap checks but fails the independent LEO-Vetter false-alarm test, so it is not a candidate. The other lead, TIC 289623211, is not ruled out by the tests run so far but has no false-positive probability yet, so it stays an unconfirmed signal. The re-check of the 330 rejected signals has no result yet: NASA's archive was refusing connections that night"
+  result: "Half done. Of the two old leads, TIC 167088080 passes today's cheap checks but fails the independent LEO-Vetter false-alarm test, so it is not a candidate. TIC 289623211 passes every test that could be measured, with a false-positive probability of 9.5% (strong candidates need under 1.5%): not ruled out and not strong, so it stays an unconfirmed signal. The re-check of the 330 rejected signals has no result yet: a NASA download address was refusing connections"
   funnel:
     - {label: Old leads re-tested, n: 2}
     - {label: Passed today's cheap checks, n: 2}
     - {label: Ruled out by a deep test, n: 1, note: "TIC 167088080: fails LEO-Vetter"}
-    - {label: Not ruled out so far, n: 1, note: "TIC 289623211: passes the pixel, LEO-Vetter and held-out checks; false-positive probability not measured yet, so still an unconfirmed signal"}
+    - {label: Not ruled out, n: 1, note: "TIC 289623211: false-positive probability 9.5% (range 8.9-10.0% over 20 runs), shape test not measured; an unconfirmed signal"}
   completeness: "Not a search. The re-check of 330 signals rejected by over-strict checks is listed (searches/TTS-0056/data/overstrict_signals.csv) and waits for the archive"
   source: searches/TTS-0056/README.md
+- id: gaia-dr4-search1-tier1-cvz
+  number: TTS-0058
+  name: Star list for the Gaia DR4 dip search, TESS continuous-viewing zones
+  date: 2026-11-28
+  kind: planets
+  status: prepared
+  sample: "Gaia DR3 Sun-like and orange dwarfs, magnitude G 13.5-16.5, closer than about 1 kiloparsec, within 6 degrees of the north ecliptic pole and 5 degrees of the south ecliptic pole"
+  result: "Preparation, not a search. The list holds 57,165 stars, but only 99 have a ready-made NASA TESS light curve, so the TESS period check on release day must cut its own photometry from TESS images. That is about 1 GB per star, so it should run only on the stars Gaia's own dips put forward"
+  funnel:
+    - {label: Stars listed, n: 57165, note: "31,654 north and 25,511 south; no star searched yet"}
+    - {label: With a NASA full-frame light curve, n: 99, note: "TESS-SPOC target lists sectors 1-86"}
+    - {label: "TESScut sample covered by 36+ sectors", n: 80, note: "of 80 sampled (95% range 95-100%)"}
+  completeness: "Not a search. MIT Quick-Look light-curve coverage could not be measured (MAST's star catalogue did not answer). Source: searches/TTS-0058/numbers.json"
+  source: searches/TTS-0058/README.md
+- id: gaia-dr4-search1-tier1-cvz-tic-qlp-2026-11-28
+  number: TTS-0059
+  name: TIC ids and Quick-Look coverage for the Gaia DR4 dip-search star list
+  date: 2026-11-28
+  kind: planets
+  status: prepared
+  sample: "The 57,165 Sun-like and orange dwarfs of TTS-0058 (Gaia DR3 G 13.5-16.5, closer than about 1 kiloparsec, both TESS continuous-viewing zones)"
+  result: "Preparation, not a search. 56,325 of the 57,165 stars now have a TESS Input Catalog id. The MIT Quick-Look pipeline has light curves for most of the brightest stars (G 13.5-14.0: 75-84% in a typical sector) but under 1% of stars fainter than G 14.5, so ready-made TESS light curves cover only about the brightest 14% of the list. Three TIC ids in TTS-0058 were a neighbouring star's and are corrected here"
+  funnel:
+    - {label: Stars listed, n: 57165, note: "the TTS-0058 list; no star searched"}
+    - {label: TIC id found, n: 56325, note: "808 south stars unmeasured (MAST cones did not answer in time)"}
+    - {label: In a Quick-Look list in at least one sampled sector, n: 8868, note: "14 of the sectors that see the CVZs sampled"}
+  completeness: "Not a search. Quick-Look coverage measured on 14 sampled sectors, so per-star sector counts are lower limits. Source: searches/TTS-0059/numbers.json"
+  source: searches/TTS-0059/README.md
+- id: etv-search-2
+  number: TTS-0060
+  name: Hidden-third-star search, round 2
+  date: 2026-11-28
+  kind: stars
+  sample: "363 eclipsing star pairs from the TESS eclipsing-binary catalogue that the project had never timed: 207 near the north ecliptic pole and 156 in a southern band next to round 1"
+  result: "Three new third-star candidates with measured orbits (TIC 237290473, BD+70 1123 and HD 160861), all with the eclipses on the target in a pixel test; two (TIC 237290473 and HD 160861) are vetted and BD+70 1123 stays an unconfirmed signal until its heavy third star's light is looked for; one triple proposed from Gaia data in 2023 confirmed by eclipse timing; nine more pairs with a real timing change but no measurable orbit yet"
+  funnel:
+    - {label: Stars searched, n: 363}
+    - {label: Eclipsing pairs timed, n: 334}
+    - {label: Above the sample's null cutoff, n: 43}
+    - {label: Wobble 5x larger than the star's own fakes, n: 18}
+    - {label: Third-star-like and not already published, n: 12}
+    - {label: Orbit measurable (planted wobble recovered at quarter size), n: 6}
+    - {label: New probable third stars, n: 3}
+    - {label: Eclipses on the target in the pixel test, n: 3}
+    - {label: Vetted, n: 2}
+  completeness: "Each shortlisted pair's noise ceiling comes from 12 fake eclipses in its own data; the planted-wobble test recovered orbits down to 1-2.6 minutes in the six best pairs. Wobbles under about 1-3 minutes or slower than about 5 years are mostly out of reach. Source: searches/TTS-0060/data/ceiling_result.csv"
+  source: searches/TTS-0060/README.md
+  folders: [searches/TTS-0060/]
+- id: longperiod-north-cvz-s1
+  number: TTS-0061
+  name: Long-period planets, Sun-like and orange dwarfs, northern continuous-viewing zone
+  date: 2026-11-28
+  kind: planets
+  sample: 243 Sun-like and orange (G and K) dwarfs within 5° of the north ecliptic pole, T mag < 11, a median 38 TESS sectors each, searched for orbits up to 400 days
+  result: "Clean negative. 46 new signals stood out and each failed a cheap check; most long ones sit near one year or fail the odd/even check, an instrument pattern. NASA's 177-day candidate TOI-2091.01 shows its first two dips but none at four later predicted times"
+  funnel:
+    - {label: Stars searched, n: 243, note: "real and upside-down; none unmeasured"}
+    - {label: Signals that stood out, n: 68, note: "on 41 stars"}
+    - {label: Not already known, n: 46, note: "22 match NASA's own pipeline list"}
+    - {label: Passed the gates, n: 0, note: "first failures: odd/even 19, wavy light between dips 14, one dip only 7, second eclipse 5, depth 1"}
+  completeness: "40 fake planets of 2-8 Earth radii at 20-300 days: 26 found, 18 passed the gates. Beyond 100 days: 6 of 15 found, 2 passed, so a negative there is weak"
+  source: searches/TTS-0061/data/injections.json
+- id: gaia-dr4-inject-gost
+  number: TTS-0062
+  name: Forecast Gaia look times for the Gaia DR4 fake-transit test (partial)
+  date: 2026-11-28
+  kind: planets
+  status: prepared
+  sample: "200 quiet stars from the Gaia DR3 brightness files used by the first Gaia fake-transit test (Gaia magnitude 9.5-20.8, median 19.0)"
+  result: "Preparation, not a search. ESA's forecast of when Gaia looks at a star matches the real Gaia DR3 data: 97% of real points sit on a forecast look, and 87% of forecast looks (95% range 86-88%) became data. Gaia DR4 should hold about 84 points per star for these stars, a little fewer than the 92 assumed before. The fake-transit test redone with these times did not finish in the time box and is unmeasured"
+  funnel:
+    - {label: Stars listed, n: 200, note: "fake-transit test stars; no star searched for dips"}
+    - {label: With a Gaia forecast, n: 200, note: "GOST answered for every star"}
+    - {label: Forecast looks checked against DR3, n: 10707, note: "9,321 matched a real DR3 point"}
+  completeness: "Not a search. Fake-transit trials with the forecast times unmeasured (stopped at the hourly hard stop), queued. Source: searches/TTS-0062/numbers.json"
+  source: searches/TTS-0062/README.md
+- id: gaia-dr4-inject-gost-trials
+  number: TTS-0063
+  name: How often would Gaia DR4 catch a planet's dip? Fake-transit test with forecast look times
+  date: 2026-11-28
+  kind: planets
+  status: prepared
+  sample: "Fake dips planted in noisy copies of 200 quiet Gaia DR3 test stars (from TTS-0062), half the trials on stars brighter than Gaia magnitude 17"
+  result: "Preparation, not a search. With ESA's forecast of Gaia DR4's look times, a 1% deep dip on a star brighter than magnitude 17 is found with its true period in 24 of 50 trials (95% range 35-61%), against 15 of 50 (19-44%) with DR3's look times; on fainter stars dips of 1% or less are almost never found. The old stand-in for DR4's look times gives the same answers within the ranges"
+  funnel:
+    - {label: Stars listed, n: 200, note: "fake-transit test stars; no real star searched for dips"}
+    - {label: Fake-transit trials, n: 1200, note: "100 per depth (0, 0.3, 1, 3%) for each of 3 look-time versions"}
+    - {label: Upside-down trials above cutoff, n: 0, note: "300 no-dip trials, strongest SNR 5.5-6.0; none above 7"}
+  completeness: "Not a search. 3% deep dips found with true period: 35/100 (DR4 forecast), 18/100 (DR3). Source: searches/TTS-0063/numbers.json"
+  source: searches/TTS-0063/README.md
+- id: gaia-dr4-bh-prep-addendum
+  number: TTS-0064
+  name: Getting the Gaia DR4 black hole search ready (impostor lists and our own orbit fit)
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "39 known answers from Gaia DR3 (black holes BH1 and BH2, 21 neutron-star candidates, 16 stars whose black-hole-like orbits turned out wrong), plus fake Gaia DR4 position data for the orbit-fit self-test"
+  result: "Preparation, not a search. 32 more known answers added to the frozen black hole plan before Gaia DR4; on DR3 numbers all 32 come out right (39 of 39 with the plan's first 7). None of the 21 neutron-star candidates lands on the plan's 1-3 Sun 'mass gap' list, contrary to what the plan expected; that list is information only, so nothing changes. Our own orbit fit of DR4's individual positions (gate GB5) is written and self-tested on fake data"
+  funnel:
+    - {label: Stars listed, n: 39, note: "DR3 known answers; no star searched for a new signal"}
+    - {label: Added before DR4, n: 32, note: "1 bad orbit (BH1 paper), 10 bad orbits and 21 neutron-star candidates (El-Badry+2024)"}
+    - {label: Come out right on DR3, n: 39, note: "all 32 additions fail GB1; BH1 and BH2 still Weak candidates"}
+  completeness: "Not a search. GB5 self-test on fake data: see searches/TTS-0064/data/gb5_selftest.json. Source: searches/TTS-0064/data/known_answers_addendum_dr3.csv"
+  source: searches/TTS-0064/README.md
+- id: gaia-dr4-bh-gb5-planted
+  number: TTS-0065
+  name: How often does our own black hole orbit refit catch a planted black hole?
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "12 fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 12 different test stars (G 12-17, periods 100-2000 days)"
+  result: "Code check, not a search. Our own orbit refit (gate GB5) kept 9 of 12 planted black hole orbits (95% range 47-91%). All 3 misses had a true minimum mass near the 3-Sun line (3.3, 5.1 and 9.1 Suns); every planted orbit of 10 Suns or more was kept (3 of 3). No rule changed"
+  funnel:
+    - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 12 stars' look times"}
+    - {label: Planted orbits, n: 12, note: "of 20 planned; the hour allowed 12"}
+    - {label: Kept by GB5, n: 9, note: "misses: 2 dropped-year check, 1 cautious mass below 3 Suns"}
+  completeness: "Not a search. GB5 keeps 9/12 planted orbits (47-91%). Source: searches/TTS-0065/numbers.json"
+  source: searches/TTS-0065/README.md
+- id: gaia-dr4-bh-gb5-planted-2
+  number: TTS-0066
+  name: More planted black holes for our own black hole orbit refit
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "16 more fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 16 new test stars (G 12-17, periods 100-2000 days), pooled with TTS-0065's 12"
+  result: "Code check, not a search. Our own orbit refit (gate GB5) kept 14 of 16 new planted orbits; with TTS-0065, 23 of 28 (95% range 64-92%). Every orbit of 10 Suns or more was kept (10 of 10); BH1/BH2-like orbits of 5-10 Suns 8 of 11 (43-90%). No rule changed"
+  funnel:
+    - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 16 stars' look times"}
+    - {label: Planted orbits, n: 16, note: "28 pooled with TTS-0065"}
+    - {label: Kept by GB5, n: 14, note: "both misses failed only the dropped-year check (true 3.8 and 6.3 Suns)"}
+  completeness: "Not a search. GB5 keeps 23/28 pooled planted orbits (64-92%). Source: searches/TTS-0066/numbers.json"
+  source: searches/TTS-0066/README.md
+- id: self-lensing-gaia-dark-companions-s1
+  number: TTS-0067
+  name: Self-lensing flashes from dark partners in Gaia binaries
+  date: 2026-11-28
+  kind: stars
+  sample: "205 stars that Gaia sees wobbling around an unseen partner of 0.4-1.9 Suns (likely white dwarfs) on 10-1000-day orbits tilted close to edge-on, with TESS full-frame light curves"
+  result: "No brightening flash found. The dip finder was turned upside down to look for the short brightening a white dwarf causes when its gravity lenses its partner's light. Fake flashes of the predicted size (0.3%) were found 43 of 205 times (16-27%), and only about one of these stars is expected to be lined up well enough to flash, so this is a clean negative, not a strong limit"
+  funnel:
+    - {label: Stars searched, n: 205, note: "flattened light curves searched both ways up; 0 unmeasured"}
+    - {label: Brightenings found, n: 309, note: "up to 5 per star"}
+    - {label: Passed quality checks, n: 10, note: "most sat at data gaps or sector edges"}
+    - {label: Above the upside-down cutoff, n: 0}
+  completeness: "Fake flashes found: 0.1% 2/205 (0.3-3.5%), 0.3% 43/205 (16-27%), 1% 88/205 (36-50%). Source: searches/TTS-0067/numbers.json"
+  source: searches/TTS-0067/README.md

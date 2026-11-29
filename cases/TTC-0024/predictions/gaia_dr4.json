@@ -1,0 +1,29 @@
+{
+ "case": "TTC-0024",
+ "gaia_dr3": "1218568950151657216",
+ "tic": 445886244,
+ "P_days": 1.47422,
+ "depth_ppm": 13780,
+ "depth_err_ppm": 340,
+ "Mstar": 0.85,
+ "inputs_source": "searches/TTS-0041/data/deep_info/445886244.json (star mass for a 5,100-5,200 K dwarf)",
+ "plx_mas": 1.639978244762403,
+ "G": 14.569056,
+ "ruwe_dr3": 1.0082114,
+ "nss_dr3": 0,
+ "grvs": 13.703611,
+ "rv_nb_transits": 27,
+ "rv_amplitude_robust_dr3": null,
+ "dr3_epoch_photometry_public": true,
+ "wobble_13MJ_uas": 0.5694099334775709,
+ "K_13MJ_kms": 2.561766673750323,
+ "wobble_0p08_uas": 3.4907666994502033,
+ "K_0p08_kms": 15.704906554534476,
+ "gaia_depth_range_ppm": [
+  11790.0,
+  15906.000000000002
+ ],
+ "snapshot_noise_ppm": 2240.5886762043315,
+ "snr_one_snapshot": 6.150169438213892,
+ "method": "wobble = a*m2/(M1+m2)*parallax; K edge-on circular; snapshot noise = DR3 phot_g_mean_flux_error/flux*sqrt(n_obs)/3 (about 9 CCD looks per snapshot; inflated by any real variability); Gaia depth range = TESS depth +-2 sigma, widened 10% each way for the G-band vs TESS-band difference"
+}

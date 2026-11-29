@@ -22,8 +22,8 @@ summary: |
   anything orbiting it weighs less than about 30 Jupiter masses: not a star, though a brown dwarf is still possible. On the target, the body is about 14 Earth
   radii, a little larger than Jupiter.
 
-  After removing the scenarios our tests exclude, TRICERATOPS gives a 6-9% chance it is something else. What is left
-  is mainly "a planet around an unseen companion star". Two or three spectra would measure its mass and settle
+  TRICERATOPS gives a 22% chance it is something else (mean of 20 runs). Most of that (17 points) is the dip being
+  on a neighbouring star, which our pixel test excludes; without that part about 5% is left, mainly "a planet around an unseen companion star". Two or three spectra would measure its mass and settle
   planet against brown dwarf.
 status_line: Candidate. Survives every vetting test. Not confirmed, not submitted anywhere.
 facts:
@@ -32,7 +32,8 @@ facts:
   - {label: Star, value: "Sun-like star starting to swell: 2.34 solar radii, about 1.6 solar masses, 874 parsecs, Gaia G 12.9", source: data/star.json}
   - {label: Size if on the target, value: "13.9 Earth radii (13.5-14.2), about 1.2 Jupiters", source: data/fit_qlp.json}
   - {label: Mass limit (no tidal stretching), value: "under about 30 Jupiter masses", source: data/ellip_qlp_inj0.json}
-  - {label: TRICERATOPS FPP, value: "0.20-0.27 raw; 0.06-0.09 after removing scenarios our tests exclude", source: data/fpp_adjusted.json}
+  - {label: TRICERATOPS FPP, value: "mean 0.223 over 20 runs (range 0.214 to 0.231); NFPP 0.17 (0.16 to 0.18)", source: data/triceratops_20runs_2026-11-28.json}
+triceratops: {runs: ["data/triceratops_20runs_2026-11-28.json"], adjusted: false, superseded: ["data/tri_s*.json"], note: "Twenty runs on 28 Nov 2026 (UTC) with the corrected setup (deep_tests_v5): the final fit's depth, one exposure length with its own noise level, the background-star scenarios included. Assumes the dip is real and a typical target. About 17 points of the 22% are the dip being on a neighbouring star, which our pixel test excludes; the tool does not use that result.", superseded_note: "Three single runs from a separate script on 26 Nov 2026 (0.20 to 0.27; 0.06 to 0.09 after hand-removing excluded scenarios), before the 20-run method."}
 tests:
   - {test: known, outcome: info, result: "TOI-7766.01 from MIT's faint-star search; no other TOI, NASA detection or variable star at a related period within 10 arcminutes; no papers."}
   - {test: odd_even, outcome: pass, result: "Odd and even dips match: 3,426 vs 3,407 ppm."}
@@ -43,7 +44,7 @@ tests:
   - {test: companion, outcome: pass, result: "RUWE 1.05 is ordinary (57th percentile). A companion star of 0.1-1.2 solar masses hosting the dip makes the shape fit worse by Δχ² 228 or more: the host must be a large, low-density star like the target."}
   - {test: ellipsoidal, outcome: caveat, result: "No tidal stretching: 47 ± 40 ppm, so anything orbiting the target is under about 30 Jupiter masses. That rules out a star (a small one would give thousands of ppm) but not a brown dwarf. A fake 300 ppm signal came back at 341."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. Fake odd/even, secondary, V-shaped and oversized signals were all flagged."}
-  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.20-0.27 over three runs; 0.06-0.09 after removing scenarios the pixels and the egg-shape test exclude. Validation needs under 0.015."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.223 as the mean of 20 runs (range 0.214 to 0.231), NFPP 0.17 (0.16 to 0.18). Without the nearby-star part (FPP minus NFPP, which our pixel test excludes) about 0.055 (0.048 to 0.063) is left; that subtraction is ours and does not count for the tier. Both lines are missed (0.015 and 0.001), so it stays Vetted; not a rejection. Assumes the dip is real and a typical target. Re-run on 28 Nov 2026 (UTC); three earlier runs (0.20 to 0.27) are replaced."}
   - {test: gaia_rv_scatter, outcome: unmeasured, result: "Not measured: the star is too faint for Gaia to have published a speed scatter (rv_method_used is not 1). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -72,12 +73,35 @@ follow_up:
 highlight: {rank: 50}
 number: TTC-0021
 code_name: Dusk
+code_name_why: "Its Sun-like star is getting on in years and has started to swell, as stars do late in life."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: survives, why: "First tested here: passed every vetting test we could run."}
-scores_updated: 2026-11-26   # date of the newest TRICERATOPS run shown (git date of its file)
+scores_updated: 2026-11-28   # date of the newest TRICERATOPS run shown (git date of its file)
 literature:
   checked: '2026-11-28'
   searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
   items: []
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+  - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "Re-scored with 20 TRICERATOPS runs (mean FPP 0.223); verdict unchanged."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star at the dip's period (3.6727 days) or twice it with a speed swing of 7.8 km/s or more, which is the least a companion star (0.08 Suns) on that orbit would cause. A planet of up to 13 Jupiter masses would swing the speed by at most 1.2 km/s and move the star by at most 0.5 micro-arcseconds, too little for Gaia."
+    who: data
+    how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 1.05."
+    basis: "Gaia DR3 5303882880811853312 and the case's period, depth and star mass (cases/TTC-0021/data/basic.json, data/star.json); numbers in cases/TTC-0021/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's own snapshots of this star that fall inside a predicted dip show it 0.27% to 0.43% fainter than in snapshots outside the dips. Each snapshot is good to about 0.10%, so one snapshot in a dip is a 3-sigma drop."
+    who: data
+    how: "Gaia DR4 brightness snapshots (epoch photometry) at the times the TESS schedule, carried back to 2014-2020, puts inside a dip; the list of which snapshots those are is made separately before release (discovery-gaia-dr4/n6_windows.csv in the project files). Gaia sees this star separately from neighbours more than about 1 arcsecond away, so in-dip snapshots that are not fainter mean the dip comes from a neighbour. If no snapshot lands inside a dip, or the carried-back schedule is too uncertain, the result is unmeasured, not a pass."
+    basis: "Gaia DR3 5303882880811853312 and the case's period, depth and star mass (cases/TTC-0021/data/basic.json, data/star.json); numbers in cases/TTC-0021/predictions/gaia_dr4.json. The range is the TESS depth plus or minus two error bars, widened by 10% each way because Gaia sees bluer light than TESS; the snapshot noise is estimated from Gaia DR3's mean brightness error"
+    blind: full
+    status: pending

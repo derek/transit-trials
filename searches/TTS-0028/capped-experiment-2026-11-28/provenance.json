@@ -1,0 +1,39 @@
+{
+ "calibration": {
+  "calibration/circumbinary_gates_v1.yaml": "c710ac2f2dca077a10c4345fe4eba8e9d4760a535e9d773d024f37b3fc6f6c61"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "cb38e3992d69248c6496290fa5f2f936c62d464d",
+ "inputs": {
+  "searches/TTS-0028/capped-experiment-2026-11-28/capped_search.patch": "c23019ecb193267e17353cde156ef8539f4b911156cd4c3521731919dcf33cee",
+  "searches/TTS-0028/capped-experiment-2026-11-28/data/injected_vetted.jsonl.gz": "9a4afb360bfa07207bedc188cbedbea07433bd0d4710726c4f4ec74d5c36af4e",
+  "searches/TTS-0028/capped-experiment-2026-11-28/data/inverted_vetted.jsonl.gz": "9ef5e3466a60f0bf4316d362a32d556cf54d79eb7bb673da569092deb8c158a7",
+  "searches/TTS-0028/capped-experiment-2026-11-28/data/known_answers.json": "31cd29a832739413e6870f8019c92582a67e06959878e0156482549be1ae39ce",
+  "searches/TTS-0028/capped-experiment-2026-11-28/data/numbers.json": "71bd22cce67d396a9929a5c92f2955bc7813e3cd9c0888d1708f1640f53aed0b",
+  "searches/TTS-0028/capped-experiment-2026-11-28/data/real_vetted.jsonl.gz": "d8c84cdcae4d22dc949206dd17cb82c83d27eb4f3e297aa6eb69a275e6438ac4"
+ },
+ "model": "claude-fable-5-2",
+ "note": "the upside-down and real passes ran before vet reported snr_cap; the stored signals were re-measured (run_sample.py revet). Run on 2026-11-28 from the folder then named searches/circumbinary-capped-2026-11-27.",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "result": "negative: capped score recovers 11 of 265 planted planets against 23 for the merged search; not adopted",
+ "sample": "circumbinary-cvz-ebs-capped-experiment",
+ "settings": "capped_search.patch applied; CBP_CLIP=4 (search clip), statistic snr_cap; per-signal gates of circumbinary_gates_v1 without its cutoff",
+ "stars": 282,
+ "unmeasured": 12,
+ "utc": "2026-11-28T13:39:40Z"
+}

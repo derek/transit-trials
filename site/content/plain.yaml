@@ -1,0 +1,488 @@
+# Plain-language lines for the case pages (Derek, 29 Nov 2026: written for someone who is not a scientist).
+# Keyed by case number. Everything here is a short re-telling of the case's own results in case.yaml;
+# no new numbers. The build checks that every case has an entry and that each part matches the case:
+#   glance:  2 to 4 big numbers ["big", "label", "note (optional)"], shown under "At a glance"; quote each part
+#   answers: one sentence per question the case's tests answer (real, here, what, new). An answer may be
+#            {lead: word, text: ...} to replace the automatic one-word answer; the tick, warning or cross
+#            beside it always comes from the test outcomes and cannot be overridden.
+#   change_mind: what result would change our reading (every case not ruled out)
+#   settled:     what ruled it out (ruled-out cases only)
+#   next:    one short line per follow_up step, in the same order as case.yaml follow_up
+#   finish:  optional; the last step on the timeline (default per kind in site.yaml)
+
+TTC-0001:   # Graze
+  glance:
+    - ["5.0 days", "the two stars circle each other"]
+    - ["4%", "of the light lost at each eclipse", "they only just graze each other"]
+    - ["1,600", "light-years away"]
+  answers:
+    real: The eclipses arrived on schedule in years the timing was not fitted to.
+    here: The lost light sits on this star; every neighbour bright enough is ruled out.
+    what: Both eclipses, the star sizes and the total brightness all fit two Sun-like stars grazing each other.
+    new: Nobody has listed it as an eclipsing pair; it appears only, without a period, in an unchecked machine-made list.
+  change_mind: If Gaia's new data shows a third star, or an orbit at a different period, the simple two-star picture would need rethinking.
+  next:
+    - A submission to the variable-star catalogue is drafted and waits for Derek's decision.
+  finish: A listing in the variable-star catalogue would put the pair on the record.
+
+TTC-0002:   # Metronome
+  glance:
+    - ["4.0 days", "two stars circle each other"]
+    - ["623 days", "a third star circles the pair"]
+    - ["6 minutes", "how early or late the eclipses run"]
+    - ["940", "light-years away"]
+  answers:
+    real: Timed again from scratch, the pattern is 47 times bigger than the star's own flicker could fake, and a model fitted to older years predicted 2025-26 to within seconds.
+    here: The eclipses sit on this star.
+    what: A full three-star model fits every eclipse. One puzzle is open, because the third star looks dimmer than a normal star of its weight.
+    new: Fourteen papers mention the star, but none reports a third star.
+  change_mind: If Gaia's new data shows no 623-day loop in the star's position, the third-star model is wrong.
+  next:
+    - Gaia's new data should show the 623-day orbit directly, and how bright the third star is.
+    - A few spectra over a year would show the pair swinging back and forth.
+    - Timing an eclipse in 2027 tests the model's timetable.
+  finish: Seeing the orbit in Gaia's data or in spectra would confirm the third star.
+
+TTC-0003:   # Stowaway
+  glance:
+    - ["6.6 days", "the two stars circle each other"]
+    - ["Half a magnitude", "how much it fades at each eclipse", "a deep eclipse, seen almost edge-on"]
+    - ["1,470", "light-years away"]
+  answers:
+    real: The eclipses arrive on schedule in data the timing never saw, and appear in ground-based data from 2000 to 2009.
+    here: It first showed up in a brighter neighbour's light, but the pixels and a sharper ground survey put it on this star.
+    what: Gaia sees a double image now and then, so a very close companion may exist, and either star of that close pair could be the eclipsing one.
+    new: Nobody has listed it as an eclipsing pair; it appears only, without a period, in an unchecked machine-made list.
+  change_mind: If Gaia's new data gives this star an orbit at a different period, the eclipses would belong to something else.
+  next:
+    - A submission to the variable-star catalogue is drafted and waits for Derek's decision.
+  finish: A listing in the variable-star catalogue would put the pair on the record.
+
+TTC-0004:   # Jitter
+  glance:
+    - ["18.3 days", "a small star passes in front of a bright one"]
+    - ["907 days", "a third star circles the pair"]
+    - ["Over 2 hours", "the eclipses jump early and late", "peak to peak"]
+    - ["2,400", "light-years away"]
+  answers:
+    real: Timed with three separate pipelines, the jumps are 21 times bigger than noise could fake, and a model fitted without 2025 forecast that year's eclipses to within 12 minutes. Much longer orbits would be harder to pin down.
+    here: The eclipses sit on this star, and a 2017 velocity study ties them to it too.
+    what: One three-star model fits every eclipse and matches the 2017 orbit it never saw. A few Gaia numbers agree less well.
+    new: A 2017 study saw a hint of a third body but did not measure it. As far as we found, nobody has measured its orbit until now.
+  change_mind: If Gaia's new data shows no 907-day loop in the star's position, the third-star model is wrong.
+  next:
+    - Check Gaia's new data against our three written-down forecasts.
+    - A full model of all three stars' light, to learn when the eclipses will stop.
+    - Time an eclipse from the ground; predicted times through 2029 are in the case folder.
+  finish: Seeing the 907-day orbit in Gaia's data would confirm the third star.
+
+TTC-0005:   # Trinity
+  glance:
+    - ["5.8 days", "two stars eclipse each other"]
+    - ["16 years", "a third star circles the pair"]
+    - ["26 minutes", "how early or late the eclipses run"]
+    - ["2,100", "light-years away"]
+  answers:
+    real: Timed in three pipelines, the drift is far bigger than noise, and 26 years of timing show it repeating on a 16-year cycle.
+    here: The eclipses sit on this star.
+    what: A third star on a 16-year orbit fits about a hundred times better than anything else. Its own light has not been seen yet.
+    new: Nineteen papers mention the star; one looked for a third body in older data and did not find it.
+  change_mind: If the eclipses stop running earlier each year, as the orbit predicts, the 16-year orbit is wrong.
+  next:
+    - Gaia's new data covers a third of the third star's orbit.
+    - A well-timed spectrum is the best chance to see the third star's own light.
+    - TESS can check each year that the eclipses keep running earlier.
+  finish: Seeing the third star directly, in Gaia's data or a spectrum, would confirm it.
+
+TTC-0006:   # Carousel
+  glance:
+    - ["10.3 days", "two small stars circle each other"]
+    - ["5.8 years", "the pair circles a Sun-like star"]
+    - ["2×", "deeper eclipses than in 2018", "the third star's pull is turning them on"]
+    - ["800", "light-years away"]
+  answers:
+    real: All 169 eclipses, timed two different ways, agree. Their drift is about 20 times bigger than anything the star's own flicker could fake.
+    here: The eclipses sit on this star in the TESS images.
+    what: One three-star model fits every eclipse and predicted older Gaia measurements it never saw. How the weight splits between the two small stars still rests on one assumption.
+    new: Nobody has reported the third star.
+  change_mind: If Gaia's new data shows no 5.8-year loop in the star's position, or a loop of the wrong size, the third-star model is wrong.
+  next:
+    - Gaia's new data should show the star tracing a small loop every 5.8 years.
+    - A few spectra over a year would show the bright star swinging back and forth.
+    - Time an eclipse; the model says they keep deepening, to about 5.7% by 2030.
+  finish: Seeing that swing would confirm the third star.
+
+TTC-0007:   # Ember
+  glance:
+    - ["3×", "wider than Earth", "about the size of a small Neptune"]
+    - ["11.7 days", "for one orbit", "its \"year\""]
+    - ["70%", "of the sunlight Earth gets", "in the zone where water could be liquid"]
+    - ["190", "light-years away"]
+  answers:
+    real: The dip came back on schedule in newer data the search never saw, and in every season, far above the noise.
+    here: The missing light sits on Ember itself, not on any of its neighbours.
+    what: The dip has the shape a planet makes, and the standard calculator puts the chance of something else at about 1.4%. A faint star hiding right next to Ember cannot be ruled out yet.
+    new: NASA's software flagged the same dip in 2024, but nobody followed it up. It is not on any list of planet candidates.
+  change_mind: If a ground telescope sees the dip on a neighbouring star, or much deeper in red light than in blue, that would point to two stars eclipsing rather than a planet.
+  next:
+    - Watch one transit from Chile (or South Africa on 5 January) to show the dip is on this star.
+    - "Gaia's new data release: does the star still look single?"
+    - Sharp images from a big telescope, to look for a hidden companion star.
+    - Weigh it with a large telescope. Only that turns a candidate into a planet.
+
+TTC-0008:   # Duet
+  glance:
+    - ["1.4×", "wider than Earth", "if it is on this star"]
+    - ["3.2 days", "for one orbit"]
+    - ["120", "light-years away"]
+  answers:
+    real:
+      lead: Partly
+      text: The dips arrived on time in brand-new data, as their finder predicted. But the signal is weaker than the strongest that pure noise produces in our strict blind-search test.
+    here:
+      lead: Unclear
+      text: The pixels lean slightly toward a faint star 11 arcseconds away, even though that star is too faint to make the whole dip.
+    what: The shape fits a small planet, but the standard calculator gives about a 3% chance of something else, mostly a planet around an unseen companion star.
+    new: An independent researcher posted it in September 2026, and NASA listed it as a planet candidate (TOI-7930) in November.
+  change_mind: If NASA's sharper 2-minute data puts the dip on the faint neighbour instead of this star, it is not a planet here.
+  next:
+    - Re-check the pixels with NASA's sharper 2-minute data when it is released.
+    - Sharp imaging and speed measurements from a large telescope.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0009:   # Marathon
+  glance:
+    - ["13×", "wider than Earth", "about Jupiter's size, if it is on this star"]
+    - ["27.5 days", "for one orbit"]
+    - ["14 hours", "each dip lasts", "long enough to need a big star"]
+    - ["2,000", "light-years away"]
+  answers:
+    real:
+      lead: Mostly
+      text: The dip keeps its depth in newer data the search never used. One check could not be run on this kind of light curve.
+    here:
+      lead: Unclear
+      text: The pixel test cannot tell which star dims here. The dip's long length points to the big target star rather than its small neighbour.
+    what: The long dip needs a large star like the target, and Gaia rules out a companion star. A faint signal halfway round the orbit is unexplained.
+    new: NASA listed it as a candidate (TOI-7673.01), but nobody had followed it up.
+  change_mind: If a ground telescope sees the 14-hour dip on the neighbour 14 arcseconds away, it is not a planet on this star.
+  next:
+    - A ground-based light curve through one 14-hour dip, or a sharp image, to show which star dims.
+    - Spectra to weigh whatever is orbiting.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0010:   # Swing
+  glance:
+    - ["26.7 days", "between dips"]
+    - ["35 km/s", "how hard the star is tugged", "a planet would manage less than 1"]
+    - ["0.6 Suns", "at least: the weight of the hidden companion"]
+    - ["1,100", "light-years away"]
+  answers:
+    real:
+      lead: Most likely
+      text: NASA's search and our own tools both see it every 26.7 days. The season-by-season check could not be run on this kind of data.
+    here: The dip sits on this star, not on a neighbour.
+    what: Gaia measured the star being pulled back and forth at 35 km/s on the dip's own 26.7-day rhythm. Only a companion star at least 0.6 times the Sun's weight can do that; a planet would move it by less than 1 km/s.
+    new: NASA listed it as a planet candidate (TOI-7761.01), but nobody had checked it.
+  settled: Gaia's measurements of the star's speed. They swing back and forth every 26.7 days, exactly in step with the dip, so a second star is tugging on it.
+
+TTC-0011:   # Scorch
+  glance:
+    - ["2.9×", "wider than Earth", "if it is on this star"]
+    - ["11.2 days", "for one orbit"]
+    - ["1,300", "light-years away"]
+  answers:
+    real: Two separate pipelines see it over 41 sectors, in every season.
+    here: A calibrated pixel test puts the dip on the target and rules out the last faint neighbour that was still in play.
+    what: Every light-curve check fits a planet, but the standard calculator gives about an 8% chance of something else, above the 1.5% a Strong candidate needs.
+    new: NASA listed it as a candidate (TOI-7900.01), but nobody had followed it up.
+  change_mind: If a sharp image finds a companion star within 2 arcseconds, the dip could belong to it instead.
+  next:
+    - A sharp image from a large telescope, to look for a companion star within 2 arcseconds.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0012:   # Solo
+  glance:
+    - ["Once", "the star dimmed", "on 22 September 2024, for 8.8 hours"]
+    - ["8.5×", "wider than Earth", "about Saturn's size"]
+    - ["About 131 days", "its estimated orbit", "from the dip's shape"]
+    - ["460", "light-years away"]
+  answers:
+    real: Another pipeline sees the same dip, no asteroid was passing, and it is stronger than anything in upside-down data, though not by much.
+    here: The dip sits on this star; no neighbour bright enough is nearby.
+    what: The dip has a planet's shape, but with one dip a small star or a brown dwarf cannot be ruled out.
+    new: Nobody has reported it.
+  change_mind: If TESS sees no second dip when it returns in 2027, or one at an orbit that doesn't fit, the single-dip planet reading weakens.
+  next:
+    - TESS returns to this star in 2027. A second dip would pin down the orbit.
+    - Check Gaia's new data for signs of a companion.
+    - Speed measurements from a large telescope would settle its weight.
+  finish: A second dip and a measured mass would turn the candidate into a confirmed planet.
+
+TTC-0013:   # Pebble
+  glance:
+    - ["1.6×", "wider than Earth", "if it is on this star"]
+    - ["13.2 days", "for one orbit"]
+    - ["380", "light-years away"]
+  answers:
+    real: Two pipelines see it, in every season, and it keeps time in newer data the search never used.
+    here: The dip comes from the target's direction. One patch of sky to the east is not fully cleared.
+    what: Everything fits a small planet, but the standard calculator gives about an 8% chance of something else, mostly an unseen companion star.
+    new: NASA listed it as a candidate (TOI-7552.01), but nobody had followed it up.
+  change_mind: If a sharp image finds a companion within 2 arcseconds, or a ground telescope sees the dip off the target, it would stop looking like a planet on this star.
+  next:
+    - A sharp image to look for a companion star within 2 arcseconds.
+    - One ground-based light curve during a dip, to show it is on the target.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0014:   # Shadow
+  glance:
+    - ["4.6×", "wider than Earth", "if it is on this star"]
+    - ["11.2 days", "for one orbit"]
+    - ["1,700", "light-years away"]
+  answers:
+    real: Two pipelines see it, in every season.
+    here:
+      lead: Unclear
+      text: A faint star only 8 arcseconds away, closer than half a TESS pixel, could be the one dimming, and nothing yet rules it out.
+    what:
+      lead: Unclear
+      text: The two light curves disagree about the dip's shape, and the standard calculator gives about a 55-60% chance it is something else.
+    new: NASA listed it as a candidate (TOI-7879.01), but nobody had followed it up.
+  change_mind: One ground-based light curve during a dip would show whether the target or the 8-arcsecond neighbour dims.
+  next:
+    - One ground-based light curve during a dip, to tell the target from the faint neighbour.
+    - If the dip stays on the target, sharp images and spectra.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0015:   # Blaze
+  glance:
+    - ["18×", "wider than Earth", "at the very top of planet sizes, if it is on this star"]
+    - ["6.2 days", "for one orbit"]
+    - ["5,100", "light-years away"]
+  answers:
+    real:
+      lead: Most likely
+      text: The dip is clear in NASA's light curves, but the season-by-season check could not be run on this kind of data.
+    here: The dip is on the target; every neighbour bright enough is ruled out.
+    what:
+      lead: Unclear
+      text: At 18 times Earth's width it would be at the very top of planet sizes, and a small star grazing it fits too. The standard calculator gives a 24-67% chance of something else.
+    new: NASA listed it as a candidate (TOI-7737.01), but nobody had followed it up.
+  change_mind: If two or three spectra show the star swinging by tens of km/s, a small star is passing in front, not a planet.
+  next:
+    - Two or three spectra would show whether a planet or a small star is passing in front.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0016:   # Decoy
+  glance:
+    - ["6.2 days", "between dips"]
+    - ["160×", "fainter", "the background star the dip really comes from"]
+    - ["About 5,000", "light-years away", "the real source"]
+  answers:
+    real: The dip is real, seen in all four seasons, and nothing like it appears in upside-down data.
+    here: The missing light sits on a faint star 23 arcseconds away, not on the target.
+    what: The dip's shape does not fit the target star, and NASA's own 2021 check pointed at the same faint star.
+    new: NASA's software flagged it twice, but it never became a candidate.
+  settled: The pixels. In 21 sectors the missing light sits on a faint star 23 arcseconds away, most likely two small stars eclipsing each other far behind the target.
+
+TTC-0017:   # Coinflip
+  glance:
+    - ["7-8×", "wider than Earth", "if it is on this star"]
+    - ["2.7 days", "for one orbit"]
+    - ["2,600", "light-years away"]
+  answers:
+    real: Two pipelines see it, it repeats perfectly for six years, and it showed up on time in the newest data.
+    here: The dip comes from the target's direction, but a star hidden within a few arcseconds of it could not be seen.
+    what:
+      lead: Unclear
+      text: On this star it would be a planet skimming the very edge, but a hidden pair of small stars fits just as well. The standard calculator gives about an 84% chance of something else.
+    new: NASA listed it as a candidate (TOI-7871.01), but nobody had followed it up.
+  change_mind: One sharp image would settle it; a companion within 2 arcseconds would point to a hidden pair of stars.
+  next:
+    - A sharp image to look for a companion within 2 arcseconds.
+    - One or two spectra, to look for a second star's light.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0018:   # Stray
+  glance:
+    - ["2.8 days", "between dips"]
+    - ["12 arcseconds", "away", "the faint star the dip comes from"]
+    - ["About 10%", "how much that faint star would have to fade", "an ordinary eclipsing pair"]
+  answers:
+    real: Two observing seasons both show it clearly.
+    here: A faint star 12 arcseconds away fits the missing light best, across many sectors, not one bad one.
+    what: On its own the dip looks like a planet's, which is why the pixel test matters.
+    new: NASA listed it as a candidate (TOI-7555.01), but nobody had followed it up.
+  settled: The pixels. A faint star 12 arcseconds away fits the missing light better than the target, and a fake dip placed on the target comes back on the target, so the test can tell them apart.
+
+TTC-0019:   # Sway
+  glance:
+    - ["1.0 day", "two stars eclipse each other"]
+    - ["5 minutes", "how early or late the eclipses run"]
+    - ["Not yet", "a full cycle seen", "so the third star's orbit is unknown"]
+  answers:
+    real:
+      lead: Partly
+      text: The drift is real, 13 times bigger than noise. But the same drift hidden in fake data came back right only 1 time in 4, so its orbit can't be measured yet.
+    here: No neighbour is bright enough to make these eclipses. The pixel test was not run.
+    what:
+      lead: Possibly
+      text: Gaia sees the star wobbling far more than a single star, which points to an extra body.
+    new: It is listed as an eclipsing pair (TOI-1425.01). Nobody has reported a third star.
+  change_mind: If Gaia's new data fits the star as a single, steady pair, there may be no third star.
+  next:
+    - Gaia's new data should show the star's own small orbit if the third star is real.
+  finish: Measuring the third star's orbit would confirm it.
+
+TTC-0020:   # Mask
+  glance:
+    - ["12.1 days", "two stars eclipse each other"]
+    - ["9 minutes", "how early or late the eclipses run"]
+    - ["Not yet", "a full cycle seen", "so the third star's orbit is unknown"]
+  answers:
+    real:
+      lead: Partly
+      text: The drift is real, 16 times bigger than noise. But the same drift hidden in fake data came back right only 1 time in 4, so its orbit can't be measured yet.
+    here: Gaia's orbit at the same period places the eclipses on this star. The pixel test was not run.
+    what: Gaia confirms the pair of stars but shows no sign of a third yet.
+    new: Once listed as a planet candidate (TOI-924.01), it was later classed as an eclipsing pair. Nobody has reported a third star.
+  change_mind: If Gaia's new data and more TESS years show the drift not curving back, the third-star reading weakens.
+  next:
+    - Gaia's new data and more TESS sectors.
+  finish: Measuring the third star's orbit would confirm it.
+
+TTC-0021:   # Dusk
+  glance:
+    - ["14×", "wider than Earth", "a little bigger than Jupiter, if it is on this star"]
+    - ["3.7 days", "for one orbit"]
+    - ["2,900", "light-years away"]
+  answers:
+    real: Our own measurements of the raw images show it, in every season from 2019 to 2025.
+    here: The dip is on the target; every neighbour bright enough is ruled out.
+    what: The shape fits this large star and no smaller one, and whatever orbits weighs less than 30 Jupiters. A brown dwarf is still possible; the standard calculator gives about 22%.
+    new: NASA listed it as a candidate (TOI-7766.01), but nobody had followed it up.
+  change_mind: If two or three spectra show the star swinging by more than about 1 km/s, it is a brown dwarf, not a planet.
+  next:
+    - Two or three spectra would weigh it and settle planet against brown dwarf.
+    - A sharp image to look for a companion within 2 arcseconds.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0022:   # Outpost
+  glance:
+    - ["3.7×", "wider than Earth"]
+    - ["36.3 days", "for one orbit"]
+    - ["220", "light-years away"]
+  answers:
+    real: Our own measurements and NASA's newer light curves both show the dips. No newer data has covered a predicted dip yet; the next chance is February 2027.
+    here: The dip is on the target. A faint star 2 to 4 arcseconds away is too close for TESS to separate, but would have to lose three quarters of its light at every dip.
+    what: The shape and the standard calculator (about a 0.2% chance of something else) both fit a planet. Only one of the four dips is an odd one, so the odd-against-even check is weak.
+    new: An independent researcher reported it in October 2026. It is not on NASA's lists.
+  change_mind: If the dip predicted for 19 February 2027 doesn't come, or a sharp image finds a star within 1 arcsecond, the case weakens.
+  next:
+    - A sharp image to rule out a star within about 1 arcsecond.
+    - Watch for the dip TESS should catch on 19 February 2027.
+
+TTC-0023:   # Goliath
+  glance:
+    - ["13-16×", "wider than Earth", "Jupiter-sized, if it is on this star"]
+    - ["2.1 days", "for one orbit"]
+    - ["1,900", "light-years away"]
+  answers:
+    real: The dip is very strong, far above anything upside-down data produces, and seen in both seasons.
+    here: The dip is on the target; every neighbour bright enough is ruled out. One finer check could not tell.
+    what: The shape and Gaia both fit a giant planet, and the standard calculator gives about 2.5%, just above the 1.5% line. Only speed measurements can tell a giant planet from a small star.
+    new: Gaia flagged the star in 2022 at the wrong period. Nobody has published it as a planet candidate.
+  change_mind: If speed measurements show the star swinging by kilometres per second, it is a small star, not a planet.
+  next:
+    - Speed measurements from a large telescope would tell a giant planet from a small star.
+    - A 1% dip every 2.1 days is within reach of a well-equipped amateur telescope.
+    - Re-run the false-alarm score when new TESS data arrives.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0024:   # Sprint
+  glance:
+    - ["10×", "wider than Earth", "about Jupiter's size, if it is on this star"]
+    - ["1.5 days", "for one orbit"]
+    - ["2,000", "light-years away"]
+  answers:
+    real: The dip is strong and seen in all three seasons, at exactly the period Gaia gave.
+    here: The pixels put the dip on the target.
+    what:
+      lead: Unclear
+      text: The standard calculator gives about a 58% chance of something else, mostly the dip being on a neighbour, and the light curve is too noisy for the shape test.
+    new: Gaia flagged the star in 2022. Nobody has published it as a planet candidate.
+  change_mind: Cleaner measurements of the star could show a shape only a small star makes, which would rule it out.
+  next:
+    - Make cleaner measurements from the TESS images, then run the shape test.
+    - Speed measurements would settle planet against star, but the star is faint.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0025:   # Whisper
+  glance:
+    - ["0.8×", "Earth's width", "a little smaller than Earth, if it is on this star"]
+    - ["2.3 days", "for one orbit"]
+    - ["135", "light-years away"]
+  answers:
+    real:
+      lead: Mostly
+      text: It shows in every season and on time in each half of the data, but it rests on one search score; the season-by-season score falls short.
+    here: The dip comes from this star; every neighbour bright enough is ruled out. One finer check was too weak to tell.
+    what: The dip's length fits the star, but it is too shallow for the shape test, and the standard calculator gives about a 9.5% chance of something else.
+    new: Nobody has reported it.
+  change_mind: If the new held-out check, once scored on known planets and false alarms, doesn't hold up, it stays a weak signal.
+  next:
+    - Score the new held-out check on known planets and false alarms, then judge this signal again.
+    - A sharp image to look for a companion star within about 1 arcsecond.
+  finish: A measured mass would turn the candidate into a confirmed planet.
+
+TTC-0026:   # Waltz
+  glance:
+    - ["20 hours", "two stars eclipse each other"]
+    - ["3.6 years", "a third star circles the pair"]
+    - ["8 minutes", "how early or late the eclipses run"]
+    - ["1,270", "light-years away"]
+  answers:
+    real: The drift is 22 times bigger than noise, and both kinds of eclipse move together, as a third star causes.
+    here: The eclipses sit on this star; the two neighbours bright enough are ruled out.
+    what: Gaia sees the star's path curving, a separate sign of a companion. The third star's light has not been checked yet.
+    new: Nobody has reported a third star.
+  change_mind: If Gaia's new data shows no 3.6-year orbit in the star's position, the third-star reading is wrong.
+  next:
+    - Gaia's new data should show the 3.6-year orbit in the star's position.
+    - Check the eclipse shapes for the third star's light.
+  finish: Seeing the orbit in Gaia's data would confirm the third star.
+
+TTC-0027:   # Anchor
+  glance:
+    - ["21 hours", "a companion passes in front of the star"]
+    - ["2.8 years", "a third star circles the pair"]
+    - ["10 minutes", "how early or late the eclipses run"]
+    - ["950", "light-years away"]
+  answers:
+    real: The drift is 34 times bigger than noise. Only one kind of eclipse is visible, so one check couldn't be run.
+    here: The eclipses sit on this star; every neighbour is far too faint.
+    what: Gaia sees the star's path curving. But the third star would be heavy enough to add a third of the light, and that hasn't been looked for yet.
+    new: Nobody has reported a third star.
+  change_mind: If the eclipse shapes show no extra light from a heavy third star, the light-travel reading is in trouble.
+  next:
+    - Look for the third star's light in the eclipse shapes.
+    - Gaia's new data should show the 2.8-year orbit in the star's position.
+  finish: Seeing the orbit in Gaia's data would confirm the third star.
+
+TTC-0028:   # Beacon
+  glance:
+    - ["2.5 days", "an unseen partner circles the star"]
+    - ["6-8 years", "a third star's rough orbit"]
+    - ["5 minutes", "how early or late the eclipses run"]
+    - ["340", "light-years away"]
+  answers:
+    real: The drift is 68 times bigger than noise, and both kinds of eclipse move together.
+    here: The eclipses sit on this star; every neighbour is far too faint.
+    what: Gaia sees the star's path curving strongly, and a third star this light would hide in the glare of a bright pair.
+    new: The 2.5-day partner has been known since 1976; nobody has reported the third star.
+  change_mind: If Gaia's new data shows no curved path or orbit of years, the third-star reading is wrong.
+  next:
+    - Gaia's new data should show the orbit in the star's position.
+    - Add new TESS sectors to see a full cycle.
+  finish: A full cycle and Gaia's orbit would confirm the third star.

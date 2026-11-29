@@ -30,7 +30,7 @@ arcseconds away would need 43-88% eclipses to cause it, which is unlikely but no
 | Star | Sun-like, 1.29 solar radii, 1.0 solar masses, 387 parsecs, Gaia G 12.1 | [data/star.json](data/star.json) |
 | Size if on the target | 2.9 Earth radii (2.7-3.2) | [data/fit_tess-spoc.json](data/fit_tess-spoc.json) |
 | Mass limit from Gaia speeds | under 63 Jupiter masses | [data/gaia.json](data/gaia.json) |
-| TRICERATOPS FPP | 0.058-0.066 over three runs | [data/fpp_adjusted.json](data/fpp_adjusted.json) |
+| TRICERATOPS FPP | mean 0.084 over 20 runs (range 0.077 to 0.090); NFPP 0.018 | [data/triceratops_20runs_2026-11-28.json](data/triceratops_20runs_2026-11-28.json) |
 
 ## The tests
 
@@ -47,7 +47,7 @@ The last column asks: would an eclipsing pair of stars (blended in, or bound to 
 | faint_neighbour | caveat | Stars not excluded by the pixels would need 43-88% eclipses; brighter neighbours 50-105" away are excluded. | no for the stars it covers; unresolved stars are not covered |
 | companion | pass | Gaia's speed scatter (3.4 km/s) excludes a companion over 63 Jupiter masses on the target. A companion star of 0.3 solar masses or less hosting the dip makes the shape worse by Δχ² 25 or more; a bigger one still gives a body under 7 Earth radii. | no for the host masses tested; an unseen star outside that range would |
 | second_vetter | pass | LEO-Vetter raises no flag. Fake odd/even, secondary and oversized signals were flagged; a fake V-shaped one this shallow was not. | yes: most blends pass light-curve vetters |
-| fpp | caveat | TRICERATOPS FPP 0.058-0.066 over three runs. Validation needs under 0.015, and the pixel test it leans on is unmeasured here. | n/a: it weighs every scenario |
+| fpp | caveat | TRICERATOPS FPP 0.084 as the mean of 20 runs on 28 Nov 2026 (range 0.077 to 0.090), NFPP 0.018; replaces three runs of 0.058-0.066 made with a deeper dip and binned data. Assumes the dip is real and a typical target. Validation lines: 0.015 and 0.001, and the pixel test it leans on is unmeasured here. | n/a: it weighs every scenario |
 
 ## Caveats
 

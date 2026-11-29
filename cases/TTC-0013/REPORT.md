@@ -13,7 +13,7 @@ discovery search never used, and has exactly the shape expected for this star. G
 star orbiting the target. On the target, the body is about 1.6 to 1.8 times Earth's size. A small companion star
 hosting the dip would make the shape wrong, and a larger one would still leave a planet-sized body.
 
-TRICERATOPS gives a 7-9% chance it is something else, mostly because it can't rule out an unseen companion
+TRICERATOPS gives about an 8% chance it is something else (mean of 20 runs on 28 Nov 2026, range 7.1-8.3%), mostly because it can't rule out an unseen companion
 star. Validation needs under 1.5%. A sharp telescope image and one ground-based light curve could get it there.
 
 ![summary figure](figures/TIC235057120_summary.png)
@@ -29,7 +29,7 @@ star. Validation needs under 1.5%. A sharp telescope image and one ground-based 
 | Star | K-type dwarf, 0.70 solar radii, 0.81 solar masses, 116 parsecs, Gaia G 11.7 | [data/star.json](data/star.json) |
 | Size if on the target | 1.64 Earth radii (1.57-1.75); 1.82 from the QLP light curve | [data/fit_tess-spoc.json](data/fit_tess-spoc.json) |
 | Mass limit from Gaia speeds | under 43 Jupiter masses | [data/gaia.json](data/gaia.json) |
-| TRICERATOPS FPP | 0.070-0.085 over three runs | [data/fpp_adjusted.json](data/fpp_adjusted.json) |
+| TRICERATOPS FPP | mean 0.079 over 20 runs (range 0.071 to 0.083); NFPP 0.0098 | [data/triceratops_20runs_2026-11-28.json](data/triceratops_20runs_2026-11-28.json) |
 
 ## The tests
 
@@ -47,7 +47,7 @@ The last column asks: would an eclipsing pair of stars (blended in, or bound to 
 | faint_neighbour | caveat | The bright neighbour 44" away is excluded by its own light curve (−42 ± 134 ppm where 1,784 would be needed). A G 15.9 star 60" away is not excluded: it would need a 2.6% eclipse. | no for the stars it covers; unresolved stars are not covered |
 | companion | pass | Gaia's speed scatter (2.2 km/s) excludes a companion over 43 Jupiter masses on the target. A companion star of 0.5 solar masses or less hosting the dip makes the shape fit worse by Δχ² 21 or more; a bigger one still gives a body under 3 Earth radii. | no for the host masses tested; an unseen star outside that range would |
 | second_vetter | pass | LEO-Vetter raises no flag on either pipeline. The held-out sectors alone are flagged as too few transits to judge (11 transits, signal-to-noise 9). | yes: most blends pass light-curve vetters |
-| fpp | caveat | TRICERATOPS FPP 0.070-0.085 over three runs (nearby-star part about 0.01). Validation needs under 0.015. | n/a: it weighs every scenario |
+| fpp | caveat | TRICERATOPS FPP 0.079 as the mean of 20 runs (range 0.071 to 0.083), NFPP 0.0098; replaces three runs of 0.070-0.085. Assumes the dip is real and a typical target. Validation lines: 0.015 and 0.001. | n/a: it weighs every scenario |
 
 ## Caveats
 

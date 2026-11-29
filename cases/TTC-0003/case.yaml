@@ -24,9 +24,9 @@ tests:
   - {test: known, outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list; only in the unvetted machine-learning list, without a period."}
   - {test: odd_even, outcome: pass, result: "Passes odd/even, and a real second eclipse is present."}
   - {test: holdout, outcome: pass, result: "Out-of-sample eclipses arrive on schedule."}
-  - {test: independent, outcome: pass, result: "Ground-based ASAS-3 data (2000-09) show the 0.5 magnitude eclipses on the same schedule."}
+  - {test: independent, label: "Ground data, 2000-09 (ASAS)", outcome: pass, result: "Ground-based ASAS-3 data (2000-09) show the 0.5 magnitude eclipses on the same schedule."}
   - {test: pixels, outcome: pass, result: "In a joint fit over 7 sectors the target loses the light and the bright neighbour loses none. A free-position centroid sat about 4 arcseconds south, toward a very bright star 35 arcseconds away. ZTF images, sharp enough to separate all three stars, now show the eclipses on this star, so that offset was a modelling imperfection."}
-  - {test: independent, outcome: pass, result: "ZTF (a ground-based survey with about 2-arcsecond sharpness) sees the star at Gaia's position fade by 0.44 magnitudes in primary eclipse (188 red-filter exposures, 0.440 ± 0.007) and 0.36 to 0.41 in the secondary, on our schedule. (source: searches/TTS-0023/data/ztf_64143368_r.csv)"}
+  - {test: independent, label: "Sharper ground survey (ZTF)", outcome: pass, result: "ZTF (a ground-based survey with about 2-arcsecond sharpness) sees the star at Gaia's position fade by 0.44 magnitudes in primary eclipse (188 red-filter exposures, 0.440 ± 0.007) and 0.36 to 0.41 in the secondary, on our schedule. (source: searches/TTS-0023/data/ztf_64143368_r.csv)"}
   - {test: faint_neighbour, outcome: pass, result: "A culprit could be at most 0.9 magnitudes fainter. Only 2 Gaia stars within 100 arcseconds are that bright, and both are rejected."}
   - {test: luminosity, outcome: pass, result: "Predicted 3.2 Sun luminosities against 3.3 measured."}
   - {test: companion, outcome: caveat, result: "Gaia saw a double image in 34% of its scans (RUWE 1.46). A companion closer than about 1 arcsecond may exist, and either star of that close pair could be the eclipsing one."}
@@ -45,6 +45,7 @@ links:
   - {label: Re-test report, href: ../../searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md}
 number: TTC-0003
 code_name: Stowaway
+code_name_why: "Its eclipses first showed up hidden in a brighter neighbour's light, 22 arcseconds away."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 follow_up:   # worth following up: the specific next step
@@ -60,3 +61,35 @@ literature:
       features; it gives no period or classification.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    first_stated: {date: 2026-11-26, source: discovery-gaia-dr4/companion_predictions.md (project files)}
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star with a period under about 5 years. RUWE stays modestly high, around 1.5 as in DR3 (1.46), because Gaia sees a close double image in about a third of its scans."
+    who: data
+    how: "Gaia DR4's astrometric solution. An orbit shorter than about 5 years, which our flat eclipse timing should have seen, counts against our reading; RUWE falling to about 1 would mean the double image in DR3 was not real."
+    basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), our eclipse timing (searches/TTS-0002); numbers in cases/TTC-0003/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "If Gaia DR4 gives this star a speed orbit, its period is 6.6201 days (or half, 3.3100 days)."
+    who: data
+    how: "Gaia DR4's orbit table. DR3 already saw the speed jump by 119 km/s across 22 visits. A speed orbit at another period would mean the eclipsing pair is a different star from the one Gaia measured; no speed orbit is not checkable."
+    basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), the TESS period 6.620050 days (searches/TTS-0001/README.md); numbers in cases/TTC-0003/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
+  - id: P3
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's snapshots of this star taken during the deep eclipse show it 0.38 to 0.50 magnitudes fainter than outside eclipse."
+    who: data
+    how: "Gaia DR4 brightness snapshots at the times our eclipse schedule puts inside the deep eclipse (a 6.62-day schedule carried back to 2014-2020). Gaia measures this star apart from its brighter neighbour, as ZTF did. A snapshot list with no eclipse dip means the pair is the neighbour, not this star; no snapshot inside an eclipse is unmeasured."
+    basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), the ZTF deep-eclipse fade at Gaia's position, 0.440 +- 0.007 mag (cases/TTC-0003 independent test), widened for Gaia's broader colour band; numbers in cases/TTC-0003/predictions/gaia_dr4.json"
+    blind: full
+    status: pending

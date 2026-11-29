@@ -3,8 +3,8 @@
 **In plain words:** the method audit ([docs/METHOD_AUDIT.md](../../docs/METHOD_AUDIT.md)) pointed out two kinds of old
 decision that nobody had gone back to. First, signals that were thrown out by a check we later found was too strict
 (finding 7). Second, two weak leads from the very first planet run that were set aside and never tested again,
-while the stars we liked got test after test (finding 10). This folder goes back to both. Neither part is finished:
-what is done and what is still waiting is stated below.
+while the stars we liked got test after test (finding 10). This folder goes back to both. The first part is done; the second is still
+waiting, as stated below.
 
 ## 1. The two leads from planet run 1 (`scripts/leads_deep.py`)
 
@@ -16,20 +16,29 @@ TIC 167088080 (dips every 0.97995 days) and TIC 289623211 (every 2.30312 days) w
 | Star | Cheap checks | Deep tests | Where it stands |
 | --- | --- | --- | --- |
 | TIC 167088080 | pass (all-data score 27.0, cutoff 14.86) | **fails LEO-Vetter**, the independent vetting package, which flags it as a false alarm: a signal that does not look like a real repeating dip | Unconfirmed signal, with a failed test. Not a candidate |
-| TIC 289623211 | pass (all-data score 38.4; the per-season score, 10.2, is below its cutoff of 12.0) | passes the tests that could be measured: the pixels put the dip on the target, LEO-Vetter raises no flag, the density fits, and the held-out check sees it again at the same depth (S/N 7.5). The shape test is not measured (dip too shallow). **The false-positive calculation is not measured yet**: its first pass was lost to an operator error and it is being repeated | Unconfirmed signal. No false-positive probability, so no tier above that |
+| TIC 289623211 | pass (all-data score 38.4; the per-season score, 10.2, is below its cutoff of 12.0) | passes every test that could be measured: the pixels put the dip on the target, LEO-Vetter raises no flag, the density fits, the held-out check sees it again at the same depth (S/N 7.5). The shape test is not measured (dip too shallow). **False-positive probability 9.5%** (mean of 20 runs, range 8.9 to 10.0%; nearby-star part 0.04%), against the 1.5% a strong candidate needs | Unconfirmed signal. Not ruled out, and not strong |
 
 More on TIC 167088080, from `data/leads_deep.json`: the dip is 0.08% deep and too weak to be located in the
 pixels, so which star dims is not measured; the shape test is not measured either. The new held-out check sees the
 signal again in data that had no say in its timing (S/N 5.2 in the weaker direction), but at half the depth of the
 other half of the data, the edge of what that check accepts. A dip whose depth halves between two halves of the
-data fits LEO-Vetter's verdict. Neither star gets a case page from this: one failed a test, the other is unfinished.
+data fits LEO-Vetter's verdict. Neither star gets a case page from this run: one failed a test, the other is not strong. (Later on 28 Nov Derek chose to give TIC 289623211 a case page as an unconfirmed signal: `cases/TTC-0025/`.)
 
 More on TIC 289623211: 341 dips of 0.05% every 2.30312 days, seen over 37 sectors. All seven neighbours bright
-enough to cause the dip are excluded by the pixels. That is a good start and no more than that. The first run of the
-false-positive calculation took over three hours and its result was lost when a working file was deleted while it
-ran (my mistake, not a property of the star); the verdicts table records it as "not measured". A signal this shallow
-on a star observed this long is also exactly where a faint leftover instrument pattern could hide, which the
-false-positive calculation does not test. It stays an unconfirmed signal.
+enough to cause the dip are excluded by the pixels, and the chance that the dip belongs to a known nearby star is
+0.04%. The false-positive probability of 9.5% is the calculation's estimate that something other than a planet on
+this star makes the dip. Nearly all of it is one case: a planet circling an unseen companion star bound to the
+target (about 9%). The breakdown gives 79% to a planet on the target and 12% to a planet on the target that also
+has an unseen companion, which still counts as a planet. It
+assumes the dip is real and a typical target. Two cautions specific to this star: the per-season search score is
+below its cutoff, so the detection rests on the all-data score alone; and a dip this shallow on a star watched this
+long is where a faint leftover instrument pattern could hide, which the false-positive calculation does not test.
+The held-out check speaks against that (both halves of the data show the same depth), but it is a new check that
+has not been scored yet. So it stays an unconfirmed signal, and whether it gets a case page is Derek's call.
+
+The first run of this star's false-positive calculation (3.4 hours) was lost when a working file was deleted while
+it ran. That pass is marked superseded in the verdicts table (`2026-11-28_run1-leads-deep-2026-11-27_024009`);
+the result above is from the repeat (`..._951cb8`).
 
 A first pass on a fresh cloud machine lacked the LEO-Vetter and TRICERATOPS packages, so those two tests came
 back "not measured" for want of software. That run is marked superseded in the verdicts table

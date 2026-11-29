@@ -48,6 +48,7 @@ links:
   - {label: Search report, href: ../../searches/TTS-0012/REPORT.md}
 number: TTC-0019
 code_name: Sway
+code_name_why: "Its eclipses sway early and late together, the way a third star would make them."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step
@@ -93,3 +94,14 @@ literature:
     says: Lists 9 NASA detections of this star at 1.03 days; all are labelled false positives (not planets).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 again cannot fit this star's path as a single star: it gives an orbit or acceleration solution, or RUWE stays far above 1.4 (it was 19.3 in DR3). If the timing drift is a third star, the eclipsing pair circles it 0.6 AU or more from the centre, so the light centre can move by up to about 4 milliarcseconds."
+    who: data
+    how: "Gaia DR4's astrometric solution. A clean single-star fit with RUWE near 1 would mean DR3's large value was an artefact, and counts against the third star. An orbit solution's period should be at least about 6 years, the span of the timing drift so far; a much shorter one counts against."
+    basis: "Gaia DR3 2223379435271205248 (RUWE 19.31, parallax 7.05 mas), the timing drift of about +-5 minutes in 2019-2025 (searches/TTS-0012/data/scores_real.csv, cases/TTC-0019/REPORT.md); numbers in cases/TTC-0019/predictions/gaia_dr4.json"
+    blind: full
+    status: pending

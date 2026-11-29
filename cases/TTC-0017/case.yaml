@@ -67,6 +67,7 @@ links:
   - {label: Process notes, href: PROCESS_NOTES.md}
 number: TTC-0017
 code_name: Coinflip
+code_name_why: "A planet if the dip is on its star, a hidden pair of stars if not, and TESS's pixels can't yet tell which."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step
@@ -79,3 +80,14 @@ literature:
   items: []
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star at the dip's period (2.68122 days) or twice it with a speed swing of 9.2 km/s or more, which is the least a companion star (0.08 Suns) on that orbit would cause. A planet of up to 13 Jupiter masses would swing the speed by at most 1.5 km/s and move the star by at most 0.5 micro-arcseconds, too little for Gaia."
+    who: data
+    how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 1.75, already above the usual 1.4 limit, so a wider companion or a close neighbour may be there; that alone does not count against the dip."
+    basis: "Gaia DR3 5480434967561783936 and the case's period, depth and star mass (cases/TTC-0017/data/heldout.json, data/star.json); numbers in cases/TTC-0017/predictions/gaia_dr4.json"
+    blind: full
+    status: pending

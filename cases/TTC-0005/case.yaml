@@ -2,6 +2,7 @@ schema: 1
 id: TIC 167304040
 name: TIC 167304040
 code_name: Trinity
+code_name_why: "Three stars: an eclipsing pair that circles a third star every 16 years."
 aka: ASAS J063202-6750.7
 kind: triple-star
 verdict: survives
@@ -24,7 +25,7 @@ summary: |
   is there: the eclipses are shallower than two stars alone would make, and Gaia measures the system brighter
   than the pair should be. The two estimates differ in size (30% and about 70% of the pair's light). The third
   star's own lines were not found in the spectrum; that search could only have found a slowly spinning star.
-status_line: Triple-star candidate with a measured 16-year orbit. The third star is not reported anywhere. A paper draft is in the case folder. Not submitted anywhere.
+status_line: Triple-star candidate with a measured 16-year orbit. The third star is not reported anywhere. A paper draft exists outside the public repository. Not submitted anywhere.
 publication: {state: drafted, note: "A paper draft exists but is kept outside the public repository. It has not been sent to a journal, preprint server or catalogue, and there is no plan to send it."}
 facts:
   - {label: Inner pair, value: "eclipses every 5.819 days", source: REPORT.md}
@@ -38,16 +39,16 @@ facts:
 tests:
   - {test: retime, outcome: pass, result: "Re-timed from scratch (20 sectors, 140 eclipses) on 26 Nov; on 27 Nov timed again per sector in three pipelines (2-minute, TESS-SPOC, QLP), which agree to 0.1 minutes and add 2018 and 2020-21."}
   - {test: noise_ceiling, outcome: pass, result: "Largest fake wobble from the star's own noise: 1.4 minutes, against 26.5 real."}
-  - {test: independent, outcome: pass, result: "ASAS photometry from 2000 to 2009 (999 points) shows the eclipses clearly. Their times fall where the best TESS-only orbit says they should (fit score 13 for 8 points, with nothing adjusted); every other orbit length TESS allowed misses them by a wide margin."}
+  - {test: independent, label: "Eclipse times, 2000-09 (ASAS)", outcome: pass, result: "ASAS photometry from 2000 to 2009 (999 points) shows the eclipses clearly. Their times fall where the best TESS-only orbit says they should (fit score 13 for 8 points, with nothing adjusted); every other orbit length TESS allowed misses them by a wide margin."}
   - {test: wobble_recovery, outcome: pass, result: "With the 26-year baseline, ten fake 16-year wobbles hidden at the real observing dates all came back at 15.5 to 16.3 years and 25.7 to 27.4 minutes. Leaving out any one ASAS season gives 14.9 to 16.2 years. (On TESS alone, 26 Nov, this test failed: 9 to 27 years.)"}
   - {test: physics, outcome: pass, result: "A third star on a 16-year orbit fits 48 timing points with a score of 26. A steadily changing period (no third star) scores 2,635 at best."}
   - {test: luminosity, outcome: pass, result: "A third star of about one Sun or more must add light. The eclipse shapes want 30% extra light (none at all is worse by Δχ² 216), and Gaia's brightness is about 70% more than the two eclipsing stars should give (47 to 94%). Both find extra light, independently of the timing, but they disagree on the amount."}
-  - {test: independent, outcome: pass, result: "A public GALAH spectrum (15 Jan 2017) shows two sets of lines 43.6 ± 0.9 km/s apart in all four colour bands: the two eclipsing stars. With the eclipse geometry that gives a combined velocity swing of 148 km/s; Gaia's own measurement is 146. The pair weighs about 1.9 Suns."}
-  - {test: independent, outcome: unmeasured, result: "No third set of lines in that spectrum. Fake third stars planted in it are found if they spin slowly and carry 15% of the line strength, but never if they spin fast, so only a slow spinner is ruled out."}
+  - {test: independent, label: "Spectrum: the two stars", outcome: pass, result: "A public GALAH spectrum (15 Jan 2017) shows two sets of lines 43.6 ± 0.9 km/s apart in all four colour bands: the two eclipsing stars. With the eclipse geometry that gives a combined velocity swing of 148 km/s; Gaia's own measurement is 146. The pair weighs about 1.9 Suns."}
+  - {test: independent, label: "Spectrum: the third star", outcome: unmeasured, result: "No third set of lines in that spectrum. Fake third stars planted in it are found if they spin slowly and carry 15% of the line strength, but never if they spin fast, so only a slow spinner is ruled out."}
   - {test: pri_sec, outcome: pass, result: "Both kinds of eclipse shift together, in TESS (within about 1 minute) and in ASAS (within the 10-minute errors). A turning orbit would move them in opposite directions."}
   - {test: pixels, outcome: pass, result: "On target (0.9 ± 0.1 arcseconds)."}
   - {test: faint_neighbour, outcome: pass, result: "No Gaia star within 100 arcseconds is bright enough."}
-  - {test: independent, outcome: caveat, result: "Gaia DR3 shows no sign of the third star in the star's path (RUWE 1.12, no acceleration solution). If the third star is about as bright per unit mass as the pair, the centre of light barely moves, so this neither supports nor contradicts it. Gaia's own 0.756-day orbit does not match the eclipses."}
+  - {test: independent, label: "Gaia's path", outcome: caveat, result: "Gaia DR3 shows no sign of the third star in the star's path (RUWE 1.12, no acceleration solution). If the third star is about as bright per unit mass as the pair, the centre of light barely moves, so this neither supports nor contradicts it. Gaia's own 0.756-day orbit does not match the eclipses."}
   - {test: known, outcome: pass, result: "19 papers on SIMBAD (list fetched 27 Nov 2026). Kim et al. 2018 found no third body in the ASAS-era data alone; Tang et al. 2025 measured the orbit shape. None claims a third star."}
 caveats:
   - "The third star's mass is a minimum, and it rests on the pair's mass from a single spectrum taken close to an eclipse. Gaia's velocity swings agree, but Gaia's solution has the wrong period (0.756 days)."
@@ -139,3 +140,14 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Eclipse times from TESS's 2027 sectors, compared with the same average schedule. The ranges are 95% ranges from re-fitting the timings; the orbit's length rests on rough 2000-2009 ASAS timings, so a miss would most likely mean the orbit is longer or shorter than fitted."
     basis: "the 16-year orbit fit to TESS and ASAS timings (cases/TTC-0005/predictions/timing_forecast.json)"
     blind: full
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's snapshots of this star taken inside predicted eclipses show it clearly fainter than its other snapshots: about 19% for the 1 snapshot in the deeper eclipse and on average about 14% for the 10 in the shallower one (11% and 7% if the eclipses run at the edge of their timing range). The noise is about 0.19% on the single snapshot and 0.07% on the average."
+    who: data
+    how: "Gaia DR4 brightness snapshots (epoch photometry) at the times the TESS eclipse schedule, carried back to 2014-2020, puts inside an eclipse. The allowed range is wide, plus or minus 94 minutes, because the third star shifts the eclipse times by tens of minutes; only snapshots inside an eclipse for every timing in that range are used. Under the frozen rule (test N6), in-eclipse snapshots that fade by less than a third of the expected depth, measured to better than 3 times the noise, mean the eclipses come from another star and count against our reading; a fade of at least two thirds passes. Gaia sees bluer light than TESS, which can change eclipse depths, so only a fade far below the forecast counts against it. If the in-eclipse snapshots are missing from DR4 (about 1 in 16 predicted looks is absent), the result is not measured."
+    basis: "Gaia DR3 5280249737354083200, the TESS schedule and eclipse shapes from its sectors, the timing swing from searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json, and Gaia's predicted look times (docs/gaia_dr4_n6_windows/n6_windows.csv); numbers in cases/TTC-0005/predictions/gaia_dr4_snapshots.json. The noise is estimated from Gaia DR3's mean brightness error, which the eclipses themselves inflate, so it is if anything too large"
+    blind: partial
+    blind_note: "Gaia DR3 published this star's snapshots up to May 2017, and those are inside DR4 too: 7 of the 11 in-eclipse snapshots are among them. The other 4 (July 2017 to September 2019) are unseen."
+    status: pending

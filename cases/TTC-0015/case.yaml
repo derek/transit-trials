@@ -58,6 +58,7 @@ links:
   - {label: Numbers and sources, href: numbers.md}
 number: TTC-0015
 code_name: Blaze
+code_name_why: "Its star is hot and has swollen to 3.3 times the Sun's size."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step
@@ -69,3 +70,24 @@ literature:
   items: []
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds no orbit for this star at the dip's period (6.1682 days) or twice it with a speed swing of 5.1 km/s or more, which is the least a companion star (0.08 Suns) on that orbit would cause. A planet of up to 13 Jupiter masses would swing the speed by at most 0.8 km/s and move the star by at most 0.3 micro-arcseconds, too little for Gaia."
+    who: data
+    how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 0.92."
+    basis: "Gaia DR3 5514505018980256896 and the case's period, depth and star mass (cases/TTC-0015/data/basic.json, data/star.json); numbers in cases/TTC-0015/predictions/gaia_dr4.json"
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's own snapshots of this star that fall inside a predicted dip show it 0.19% to 0.33% fainter than in snapshots outside the dips. Each snapshot is good to about 0.11%, so one snapshot in a dip is a 2-sigma drop."
+    who: data
+    how: "Gaia DR4 brightness snapshots (epoch photometry) at the times the TESS schedule, carried back to 2014-2020, puts inside a dip; the list of which snapshots those are is made separately before release (discovery-gaia-dr4/n6_windows.csv in the project files). Gaia sees this star separately from neighbours more than about 1 arcsecond away, so in-dip snapshots that are not fainter mean the dip comes from a neighbour. If no snapshot lands inside a dip, or the carried-back schedule is too uncertain, the result is unmeasured, not a pass."
+    basis: "Gaia DR3 5514505018980256896 and the case's period, depth and star mass (cases/TTC-0015/data/basic.json, data/star.json); numbers in cases/TTC-0015/predictions/gaia_dr4.json. The range is the TESS depth plus or minus two error bars, widened by 10% each way because Gaia sees bluer light than TESS; the snapshot noise is estimated from Gaia DR3's mean brightness error"
+    blind: full
+    status: pending

@@ -48,6 +48,7 @@ links:
   - {label: Search report, href: ../../searches/TTS-0012/REPORT.md}
 number: TTC-0020
 code_name: Mask
+code_name_why: "It was listed as a planet candidate, a mask over what Gaia shows is a pair of stars."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step
@@ -95,3 +96,14 @@ literature:
       planets).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 again finds the 12.12-day speed orbit (period 12.10 to 12.14 days) with a speed swing close to DR3's 24 km/s (20 to 28 km/s)."
+    who: data
+    how: "Gaia DR4's orbit table. A clearly different period or size would mean the pair Gaia measures is not the one making the eclipses. This checks the pair, not the third star: the third star moves the light centre by at most about 4 milliarcseconds (1.1 AU x 3.98 mas), and its period is unknown, so Gaia may or may not see it."
+    basis: "Gaia DR3 4769649280577737728 (RUWE 1.34, parallax 3.98 mas), Gaia DR3's two-body orbit 12.122 days, 24 km/s (searches/TTS-0012/numbers.md) and TESS 12.127 days; numbers in cases/TTC-0020/predictions/gaia_dr4.json"
+    blind: full
+    status: pending

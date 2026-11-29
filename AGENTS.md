@@ -15,6 +15,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never hand-edit or delete** files in the shared cache or the verdicts table. Superseded results are marked with `vd.supersede()`, not edited.
 
 ## Always
+- Run the literature look-up on every new case before its PR: `python3 tools/literature.py <TIC> --case cases/TTC-NNNN --out cases/TTC-NNNN/literature` (needs `ADS_API_TOKEN`). Read every hit, write the relevant ones into case.yaml `literature:` with their ids and a `says:` line, and record what was searched and when. The site build fails on a case without a `literature:` block or without `literature/literature_lookup.json` for its star (Derek, 28 Nov 2026). "Nothing found" is unmeasured, never proof a find is new.
 - Get data through `lccache` ([docs/data-cache.md](docs/data-cache.md)); check the cache before downloading.
 - Write one verdicts row per star and test ([docs/verdicts.md](docs/verdicts.md)), and include your model id in `code_version` ([docs/MODELS.md](docs/MODELS.md)).
 - Run TRICERATOPS on every survivor: any candidate that the star, fit, pixel and LEO-Vetter tests did not rule out (step 7 of [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md)). `tools/transit` `deep_periodic` does this by default; it skips only candidates already ruled out. Report FPP and NFPP together.
@@ -34,6 +35,15 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - When a gate is replaced because it was too strict, mark the rows that failed only that gate with `vd.supersede()` and queue those signals for vetting again.
 - Open every report and reply with the result, in the first sentence: it may be read aloud.
 - Explain results in plain language: Derek is not an astronomer. Keep the tone science-focused, as on the site: "ruled out", not courtroom words.
+
+## Standing decisions, schedule and recovery
+Derek's standing choices, with dates and reasons, are in [docs/DECISIONS.md](docs/DECISIONS.md); read it before starting work. The short version:
+- **Zenodo:** flag Derek whenever a case or result looks worth a Zenodo record; **Derek uploads himself**. No ExoFOP. No outreach to astronomers without his go-ahead.
+- **Words:** say "vetting tests"; keep courtroom words out of new text. Use each case's code name (`code_name` in case.yaml) next to its catalogue id.
+- **Runs:** cheapest gates first; log every new or changed step in docs/PROCESS_GUIDE.md in the same PR; runs over 10 minutes go in the cloud from 8 PM Pacific unless Derek asks for now.
+- **Website:** case pages open with the real sky and TESS pictures, then plain-language cards built from case.yaml; visual changes stay website-only PRs; show Derek samples before rolling out a new look.
+- **Be careful (28 Nov 2026):** before saying a fix "is in PR N", check PR N is still open and contains the commit (if it merged, open a new PR). Before asking for review, read the whole built page, including text the build writes itself (captions, cards), and check it for contradictions.
+- Every scheduled job is listed in [docs/SCHEDULE.md](docs/SCHEDULE.md): add, change or remove its row when you create, change or finish one. What lives outside the repo and how to rebuild it (verdicts table, shared cache, ledger, Zenodo bundles): [docs/RECOVERY.md](docs/RECOVERY.md).
 
 ## Before you open a PR: classify it (the "never get worse" rule)
 Validation scores may only stay the same or improve. The scorecard (`tools/scorecard.py`, baseline in `tests/scorecard_baseline.json`) counts known TOIs kept, planted fake planets found, false alarms on upside-down light curves and the settled-TOI answer key.
@@ -72,5 +82,6 @@ git pull --rebase origin main   # several threads commit here
 - Every case folder also gets a `case.yaml`: it is what puts the case on the website ([site/README.md](site/README.md)). The site build rejects a case with no failed test shown for a ruled-out verdict, a fact without a source, or a "b" name. A case found by someone else (a NASA TOI, a published claim) sets `origin` and lists its `sources`; a case sent outside the project sets `publication`, which needs Derek's go-ahead date.
 - One search = `searches/TTS-NNNN/`, named after its **search number** (Transit Trials Search, four digits, in the order searches were run; `python3 site/tools/new_case_ids.py --next-search` prints the next one). Its run in `site/content/runs.yaml` carries the same `number:`, and its page is `searches/tts-nnnn/`. Folders renamed on 28 Nov 2026 are listed old -> new in `docs/renamed_folders.csv` (`tools/case_ids.renamed(path)`); older notes, verdict-table `source` values and frozen calibration files still quote the old paths. Every search folder also gets an entry in `site/content/runs.yaml` (or is added to an existing run's `folders` list): the site build fails without it. Start its funnel with "Stars searched" so it counts in the homepage's stars-per-day figure. The entry is checked against `site/search.schema.json` and the folder's `provenance.json` against `site/provenance.schema.json` (exact model id); add a row to `searches/README.md` too ([site/README.md](site/README.md#adding-a-search)).
 - A new outside archive used by `tools/` gets an entry in `site/content/sources.yaml` (the Data page) in the same PR; the build fails on a web host no entry claims.
+- Working files that many runs edit at once (hourly ledger, Gaia DR4 plan, verdicts table) stay in the project folder; `tools/backup_state.py` copies them nightly into `ops/` ([ops/README.md](ops/README.md)). Don't edit `ops/` copies by hand. The hourly runbook's one true copy is `ops/hourly/RUNBOOK.md`.
 - Shared code = `tools/` (one module per job, not one-off scripts). Cutoffs = `calibration/`. Tests = `tests/`.
 - Transit searches use the shared toolkit `tools/transit` ([docs/TOOLKIT.md](docs/TOOLKIT.md)); fix or extend it there, with a test, instead of copying code into a search folder. Its report step writes `case.yaml` for the website too.
