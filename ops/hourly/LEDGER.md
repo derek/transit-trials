@@ -33,29 +33,42 @@ tools/ or calibration/, so it needs the deep scorecard before its PR (AGENTS.md)
    from the fit error bars, and, for planet candidates, the expected in-transit dimming (A2).
    Goes into each case.yaml `predictions` (schema in site/README.md); a results PR. Must merge
    before 2 Dec 12:00 UTC to count as blind.
-2. CLAIMED 2026-11-28T15:01Z by coordinator thread (Derek asked for 7 AM start). [hourly] In-transit snapshot table for the pre-registered test N6
-   (discovery-vetting-tests/prereg/02_new_tests.yaml, thresholds already frozen): for every
-   periodic case, get Gaia's predicted look times for 2014-07 to 2020-01 from the public
-   scanning-law forecaster (GOST; check that it covers the whole DR4 span) and the TESS
-   ephemeris carried back with its error; list which snapshots should land in a dip and how
-   deep. A window wider than the dip = "unmeasured", not a pass. Then on release day N6 is a
-   look-up. Ember's row goes to the planet thread for its 2 Dec check. Output:
-   discovery-gaia-dr4/n6_windows.csv.
-3. CLAIMED 2026-11-28T15:01Z by coordinator thread (Derek asked for 7 AM start). [hourly] Release-day plumbing, from the PLAN's release-day checklist: add the GA0-GA8 gate
-   names and N6 to shared-data/verdicts/tests.csv (none are there yet); check how DR4 source ids
-   map to DR3 (DR4 ships a dr3_neighbourhood table) and write down how lc.gaia_for_tic should
-   find a DR4 id (code change itself = [testing-flow], with a test, like the DR2/DR3 trap);
-   list which mirrors are expected to carry DR4 on day 1 (ESA archive still shows a placeholder;
-   ARI Heidelberg, CDS VizieR, cdn.gea.esac.esa.int) and the order to try them.
+2. DONE 2026-11-28 (PR #173; see Done). In-transit snapshot table for test N6: docs/gaia_dr4_n6_windows/ + discovery-gaia-dr4/n6_windows.csv, n6_summary.csv.
+3. DONE 2026-11-28 (see Done): release-day plumbing (Gaia test names now in shared-data/verdicts/tests.csv, so A6b can append).
 4. CLAIMED 2026-11-28T15:03Z by hourly run (see Done). [hourly] Pre-build Search 1's tier-1 target list (FGK dwarfs G 13.5-16.5 within ~1 kpc with
    TESS full-frame light curves) from DR3 + TIC, and warm the TESS side of the cache for its
    brightest slice, so the GA8 TESS period check is not the release-day bottleneck. Local disk
    only (project storage is near its 10 GB cap).
-5. [hourly] Realistic DR4 look times for the injection test: the PLAN's fake-transit test used
+4b. DONE for the CVZs 2026-11-28 (TTS-0059, see Done); left: 808 south-CVZ TIC ids (7 cones) and tier 1 for more sky. [hourly] Rest of A4 (from TTS-0058): QLP coverage + TIC ids for the two CVZ tier-1 lists (searches/TTS-0058/scripts/qlpcheck.py, when MAST's TIC service answers), and tier 1 for more sky (all-sky is ~10 M stars: needs a long Heidelberg job, few-degree cones at 30-80 s each).
+5. DONE 2026-11-28 (TTS-0062 + A5b TTS-0063, see Done): GOST look times fetched and checked; fake-transit rerun is A5b. (A4b remainder skipped by that run: its scripts were only on unmerged PR #166.) [hourly] Realistic DR4 look times for the injection test: the PLAN's fake-transit test used
    DR3 times plus a shifted copy because the later scanning law was not public. Redo
    discovery-gaia-dr4/scripts/inject.py with GOST look times for ~200 stars and record the
    expected recovery rates (quote Wilson 95% ranges). This sets what a "normal" day-1 recovery
    of known planets should look like.
+5b. DONE 2026-11-28 (TTS-0063, PR #172, see Done). [hourly] Rest of A5: run searches/TTS-0062/scripts/s03_inject.py with the GOST times already in
+   searches/TTS-0062/data/ (no new GOST calls needed). 2,400 trials did not finish in 50 min on 4 cores
+   (~5 s per DR4-length trial): change p.map to imap with progress + incremental writes, and run one mode or
+   ~100 trials per depth per run (Wilson ranges then ~+-10%). Also report the G < 17 templates separately
+   (pool median G 19, tier 1 is G 13.5-16.5).
+
+6. DONE 2026-11-28 (TTS-0064, see Done); remainder is 6b. [hourly] Black hole search (Search 4) prep, must finish before 2 Dec 12:00 UTC, all additions frozen in
+   discovery-gaia-dr4/blackholes/prereg_bh_v1_addendum.yaml (hash it; after the deadline nothing is added):
+   (a) add the impostor lists to the recovery test: the 4 spurious candidates in El-Badry+2023 (BH1 paper,
+   arXiv:2209.06833, appendix E; ids not read yet) and the published Gaia DR3 neutron-star candidates
+   (El-Badry+2024), which should land in the 1-3 Msun "mass gap" list, not the black hole list;
+   (b) register test names bh.GB0 ... bh.GB6 in shared-data/verdicts/tests.csv (after A3's edit lands; append
+   only), then write the DR3 rehearsal rows (sample='gaia-dr3-bh-rehearsal', from
+   blackholes/dr3_rehearsal/known_answers_dr3.csv); (c) write and self-test the GB5 refit code for DR4
+   epoch_astrometry (along-scan positions; format from the draft data model in discovery-gaia-dr4/dl/), with a
+   fake-orbit injection that it must recover and a time-shuffled copy it must reject.
+
+6b. CLAIMED 2026-11-28T21:06Z by hourly run (see Done). [hourly] Before 2 Dec 12:00 UTC if possible (code checks only, the frozen gates stay as they are): GB5 planted-orbit recovery RATE
+   (TTS-0064 tested one orbit only: it passed, but with the worst-year bound 3.6 vs the 3-Sun cut). Plant ~40 BH-like orbits
+   (P 100-2000 d, fM 3-30 Msun, G 12-17 noise) on GOST look times from searches/TTS-0062/data/, run
+   discovery-gaia-dr4/scripts/bh_gb5.py refit (n_shuffle 200, ~2.5 min/star on 4 cores: 40 stars do not fit one hour, do ~15),
+   quote Wilson 95% ranges. Also 300 fM 0.3-1 control orbits are the prereg's null run (release day, on DR4 data).
+
+6c. CLAIMED 2026-11-28T22:04Z by hourly run (see Done). [hourly] Before 2 Dec 12:00 UTC if possible: 28 more GB5 planted orbits with searches/TTS-0065/scripts/s01_plant.py (change the seed or skip the first 12 draws; ~2.4 min each, ~15 per run) to tighten TTS-0065's 9/12 (47-91%); report BH1/BH2-like fM 5-10 separately (all 3 misses were fM < 10).
 
 ### B. Right after release (2-9 Dec), in this order
 1. [hourly, day 1] Novelty check of all our cases against Gaia's own new lists
@@ -83,32 +96,62 @@ tools/ or calibration/, so it needs the deep scorecard before its PR (AGENTS.md)
    eclipsing binaries?), now on DR4's larger orbit list (nss_two_body_orbit, nss_multiple_orbits).
 8. [hourly] Moved here: self-lensing flashes from white dwarfs in Gaia orbital binaries, on DR4's
    orbit list.
+   Merged in 2026-11-29: self-lensing slice 2 from TTS-0067 (923 edge-on 'dark partner' stars with no TESS-SPOC
+   light curve: QLP adapter or TESScut; box lengths of 15-30 h only via a toolkit PR). DR4's list supersedes
+   DR3's, so do these together on DR4 orbits rather than twice.
 9. [hourly] Moved here: transits of Gaia low-mass companions for the 271 hosts with no TESS-SPOC
    light curve (QLP adapter in searches/mdwarf-north-cvz-qlp-2026-11-26/scripts/qlp.py or TESScut;
    sample = searches/gaia-lowmass-companions-2026-11-27/data/coverage.csv rows with
    measured=False), redone with DR4 orbits so the search window is the predicted transit time.
 10. [hourly] Settle queue stars where Gaia's period disagrees with TESS (TIC 306247349: TESS
    0.286168 d vs Gaia DR3 0.239391 d; TIC 155486257) using their DR4 snapshots.
+   Merged in 2026-11-29 from the queue: also do the non-Gaia checks in the same run. Eclipsing binary TIC 306247349 (hot-subdwarf candidate Gaia DR3 5347227965647133184, G 13.1): TESS P 0.286168 d, two unequal ~12-15 min eclipses (~8%/6% if on the star), no reflection glow; Gaia DR3 EB lists 0.239391 d. sdB + white dwarf or a blend? Gaia epoch photometry at the TESS period, ZTF, eclipse model, literature (searches/hot-subdwarfs-tesscut-s2-2026-11-27) || Possible eclipsing binary TIC 155486257 (1.190643 d, eclipses 1.31% + 0.71%, Gaia RUWE 7.8; from the hot-subdwarf FFI run): which star in the aperture (Gaia neighbours, centroids), VSX/ZTF/ASAS-SN check
+11. [thread, day 1-3] Black hole companions (Search 4, frozen plan discovery-gaia-dr4/blackholes/prereg_bh_v1.yaml;
+   plain write-up docs/gaia_dr4_black_holes/ in the repo). Same download as Search 2. First the recovery test:
+   BH1, BH2, BH3 must pass and the listed impostors fail; if not, stop and report, never loosen. Then gates
+   GB0-GB6 on every DR4 orbit with fM > 0.3 Msun, GB5 refit + 300-orbit shuffle control, expensive checks on
+   survivors, novelty vs DPAC's own DR4 lists. Any Vetted survivor: flag Derek (and as Zenodo-worthy); outside
+   follow-up only via docs/SHARING.md with his go-ahead. Learned from BH1-3 (Derek asked 2026-11-28).
+12. [thread] (moved here 2026-11-29 from the queue, needs DR4) Nearby-star census part 2 (after Gaia DR4, 2 Dec; Derek asked 2026-11-28): DR4 astrometric wobble/companion check on the 20 pc list built by part 1 (thread "Hunt planets around the nearest stars"; list in its searches/TTS folder)
 
 ## Queue (take the first unclaimed line; one line = one hourly run)
-- Nearby-star census (Derek asked 2026-11-28): part 1 = transit search of every star within 20 pc that TESS observed (mostly M dwarfs; handle saturated bright stars; skip Alpha Cen A/B), full vetting + injections, check verdicts table for overlap with earlier M-dwarf runs; part 2 (after Gaia DR4, 2 Dec) = DR4 astrometric wobble/companion check on the same list. Any find would be among the closest known planets: flag Derek + Zenodo-worthiness
-- Self-lensing binaries (Derek asked 2026-11-28): flip the dip finder to search for short periodic BRIGHTENINGS (white dwarf lensing its partner), e.g. Gaia DR3 astrometric binaries with dark companions on 10-1000 d orbits that have TESS data; inject fake brightening pulses as the check; known KOI-3278/Kawahara+2018 systems as recovery tests
-- WAITING (Derek 2026-11-28: do not start until Kepler/K2 are a real shared-cache + toolkit source, integration starts ~1 Dec) Exomoons (Derek asked 2026-11-28): transit-timing and duration variations (TTV/TDV) of known long-period giant planets with many TESS transits, looking for the moon-induced pattern; inject fake moon TTV/TDV signals as the check; recover Kepler-1625b/1708b claims as known tests; any candidate needs the full adversarial pass. DOUBLES AS A TEST OF TRANSIT TRIALS (Derek 2026-11-28): first time the known planets' transits and compare our times/periods/depths/durations with published values, and recover known timing signals (e.g. TOI-216 TTVs, WASP-12b orbital decay); report agreement rates on the site
-- Eclipsing binary TIC 306247349 (hot-subdwarf candidate Gaia DR3 5347227965647133184, G 13.1): TESS P 0.286168 d, two unequal ~12-15 min eclipses (~8%/6% if on the star), no reflection glow; Gaia DR3 EB lists 0.239391 d. sdB + white dwarf or a blend? Gaia epoch photometry at the TESS period, ZTF, eclipse model, literature (searches/hot-subdwarfs-tesscut-s2-2026-11-27)
-- Hot-subdwarf candidates G 14.5-16 with no 2-min data, QLP/TESScut full-frame (needs a fresh Culpan+2022 hotsd pull; Harvard VizieR mirror)
-- Possible eclipsing binary TIC 155486257 (1.190643 d, eclipses 1.31% + 0.71%, Gaia RUWE 7.8; from the hot-subdwarf FFI run): which star in the aperture (Gaia neighbours, centroids), VSX/ZTF/ASAS-SN check
-- Eight strong smooth waves on hot-subdwarf candidates not in VSX (also TIC 220490049 0.0697 d from TESScut slice 3b, TIC 54514785 0.0983 d and 235160288 0.0683 d from the TESScut slice 2, TIC 93734046 0.2536 d and 455370684 0.8441 d from slice 3a) or sdB variability papers (TIC 363747758 0.1191 d, 1879470400 0.0875 d, 447994235 0.1020 d, 36028008 0.1058 d, 159655742 0.0576 d, 30989907 0.0739 d; searches/hot-subdwarfs-ffi-s1-2026-11-27): reflection-effect binary, pulsator or neighbour light? Amplitude, shape, neighbours, ZTF
-- Possible eclipsing binary TIC 141975903 (2.835 d, 1.8% deep, secondary eclipse; from PR #68): VSX/Gaia/TCE check, odd/even, which star it is on
-- Re-search planet run 1's 348 NEP M dwarfs (20+ sectors) with the shared toolkit and v4 cutoffs, with injections (run 1 used the old SDE 9 pipeline); better after the flatness-gate fix
-- Ultra-short-period planets (0.2-1 d), K/M dwarfs 14-40 pc: rows 501-10261 of searches/usp-kmdwarfs-2026-11-26/data/tic_raw.csv (sorted by distance), ~500 stars per run; better after G1_oot + G1_rot are fixed for USPs (see findings), then re-triage data/failed_only_flatness.csv of slice 1
-- Doubly eclipsing systems (two eclipse periods in one TESS light curve), southern CVZ
-- Planets in young nearby moving groups (stars < 200 Myr), with rotation removed
-- Long-duration transits of subgiants (Tmag < 10)
+Rebalanced 2026-11-29 00:30Z (Derek asked: right priorities, no theme overweighted). Rules used: runnable
+before blocked (blocked lines moved to "Waiting" below, which hourly runs skip); themes alternate so
+back-to-back runs do not all hit one kind of star; themes that already came back negative several times
+(hot subdwarfs x7, white dwarfs, exocomets, craters, circumbinary, self-lensing slice 1) go to the bottom
+or wait for a better method; planet hunts on star types never searched move up (planet searches gave both
+Strong candidates). Duplicates merged into Gaia section B (TIC 306247349 and 155486257 -> B10, self-lensing
+slice 2 -> B8). Change log: "Ledger review log" at the end of this file.
 - Single transits around K dwarfs (extend the single-transit method beyond its first sample)
+- Doubly eclipsing systems (two eclipse periods in one TESS light curve), southern CVZ
+- Long-duration transits of subgiants (Tmag < 10)
+- Planets in young nearby moving groups (stars < 200 Myr), with rotation removed
 - Planets around A and F stars (fast rotators) with the same gates
-- NOT AN HOURLY RUN (testing-flow PR with the deep scorecard; the regression gate it waited for is merged, PR #31, so a dedicated thread can take it): flatness gate G1_oot fix (it rejects strong short-period planets in 30-60-sector light curves), as a draft v5 gates PR for Derek's go-ahead, plus periodic.prep zero-scatter clipping (TIC 176873028). Hand to the gate job if it is still running.
+- (moved down 2026-11-29: already a catalogued TESS eclipsing binary, searches/TTS-0001/data/tessebs_tic.txt line 1309, so only "which star" is left) Possible eclipsing binary TIC 141975903 (2.835 d, 1.8% deep, secondary eclipse; from PR #68): VSX/Gaia/TCE check, odd/even, which star it is on
+- (low value, moved down 2026-11-29: classifying known-type variables, not a new kind of find) Eight strong smooth waves on hot-subdwarf candidates not in VSX (also TIC 220490049 0.0697 d from TESScut slice 3b, TIC 54514785 0.0983 d and 235160288 0.0683 d from the TESScut slice 2, TIC 93734046 0.2536 d and 455370684 0.8441 d from slice 3a) or sdB variability papers (TIC 363747758 0.1191 d, 1879470400 0.0875 d, 447994235 0.1020 d, 36028008 0.1058 d, 159655742 0.0576 d, 30989907 0.0739 d; searches/hot-subdwarfs-ffi-s1-2026-11-27): reflection-effect binary, pulsator or neighbour light? Amplitude, shape, neighbours, ZTF
+- (moved down 2026-11-29: hot subdwarfs have come back negative 7 times) Hot-subdwarf candidates G 14.5-16 with no 2-min data, QLP/TESScut full-frame (needs a fresh Culpan+2022 hotsd pull; Harvard VizieR mirror)
 - Uncatalogued spotted red dwarfs TIC 233580770 (0.3716 d) and TIC 353873238 (0.4808 d): VizieR/ZTF/ASAS-SN check when CDS is reachable; VSX batch only with Derek's go-ahead (low value)
-- Heartbeat stars, second try (needs toolkit work first): Kumar-shape matched filter instead of a box + pulsation pre-whitening + spin measured with the flashes cut out; re-run the 210-star south-CVZ hot-star sample of searches/heartbeat-stars-2026-11-27 with its 24 fakes (seed 23) as the check
+
+## Thread work (NOT for hourly runs; a dedicated thread takes these, top first; long runs ask Derek on a card when due)
+- CLAIMED 2026-11-29T04:38Z by thread "Rebalance the search ledger priorities" (started Sat 28 Nov 8:38 PM PT) (Derek: helper's choice). Third-star sweep (Derek agreed 2026-11-28): eclipse-timing drift in every known TESS eclipsing pair with a
+  multi-year baseline, outside the 643 already timed (TTS-0002 south CVZ ecl. lat < -72; TTS-0060 north CVZ
+  > +72 and south band -72..-60). Sample: Prsa+2022 detached EBs (morph < 0.6) plus any later TESS EB list,
+  with >= 3 years between first and last sector; slice by sky band, most sectors first. Cheap gates first
+  (odd/even and the true period, spot-driven timing wobble, wrong catalogue period, sample null + own fakes),
+  then light-travel-time orbit fit on survivors, pixel test, literature check (Czavalinga+2023 by Gaia DR3 id,
+  Mitnyan+2024, Borkovits+2026, VSX/SIMBAD). Orbit fits written down before 2 Dec 12:00 UTC count as blind
+  Gaia DR4 tests; after release cross-check every survivor against DR4 wobble (B5). Methods: TTS-0060
+  PROCESS_NOTES (1 eclipse/sector binning, fit every eclipse time). Theme note: triples are our best-yielding
+  theme (7 cases), so this is worth doing, but keep planet hunts flowing in the hourly queue alongside it.
+- (testing-flow PR with the deep scorecard; the regression gate it waited for is merged, PR #31, so a dedicated thread can take it): flatness gate G1_oot fix (it rejects strong short-period planets in 30-60-sector light curves), as a draft v5 gates PR for Derek's go-ahead, plus periodic.prep zero-scatter clipping (TIC 176873028). Hand to the gate job if it is still running. Unblocks the two planet lines under Waiting (NEP M-dwarf re-search, USP slices).
+
+- CLAIMED 2026-11-29T06:20Z by thread "Refresh the scorecard with untouched stars": search number TTS-0069 (fresh-star scorecard, set FS-01). Not an hourly line; listed here only so no other run takes the number.
+
+## Waiting (hourly runs skip this section; move a line up to Queue when its blocker clears)
+- WAITING for Kepler/K2 (DIPLO first, then Kepler integration; Derek 2026-11-28: do not start until Kepler/K2 are a real shared-cache + toolkit source, integration starts ~1 Dec) Exomoons (Derek asked 2026-11-28): transit-timing and duration variations (TTV/TDV) of known long-period giant planets with many TESS transits, looking for the moon-induced pattern; inject fake moon TTV/TDV signals as the check; recover Kepler-1625b/1708b claims as known tests; any candidate needs the full adversarial pass. DOUBLES AS A TEST OF TRANSIT TRIALS (Derek 2026-11-28): first time the known planets' transits and compare our times/periods/depths/durations with published values, and recover known timing signals (e.g. TOI-216 TTVs, WASP-12b orbital decay); report agreement rates on the site
+- WAITING for the G1_oot fix (Thread work): Re-search planet run 1's 348 NEP M dwarfs (20+ sectors) with the shared toolkit and v4 cutoffs, with injections (run 1 used the old SDE 9 pipeline); better after the flatness-gate fix
+- WAITING for the G1_oot + G1_rot fix (Thread work): Ultra-short-period planets (0.2-1 d), K/M dwarfs 14-40 pc: rows 501-10261 of searches/usp-kmdwarfs-2026-11-26/data/tic_raw.csv (sorted by distance), ~500 stars per run; better after G1_oot + G1_rot are fixed for USPs (see findings), then re-triage data/failed_only_flatness.csv of slice 1
+- WAITING for toolkit work (heartbeat-shaped search): Heartbeat stars, second try (needs toolkit work first): Kumar-shape matched filter instead of a box + pulsation pre-whitening + spin measured with the flashes cut out; re-run the 210-star south-CVZ hot-star sample of searches/heartbeat-stars-2026-11-27 with its 24 fakes (seed 23) as the check
 
 ## Done (newest last: `CLAIMED <UTC>` then one-line result and PR)
 - CLAIMED 2026-11-26T10:03Z: Sun-like (G) dwarfs, southern CVZ, Tmag < 11, slice 1 = 129 stars nearest the pole. Clean negative: 105 signals above cutoff, 46 SPOC TCEs, 59 new, 0 pass cheap gates; v4 cutoffs held vs own null; TOI-707.01/.02 not recovered (weak completeness). PR #23.
@@ -158,6 +201,25 @@ tools/ or calibration/, so it needs the deep scorecard before its PR (AGENTS.md)
 
 - CLAIMED 2026-11-28T14:08Z: Gaia focus A1 (blind Gaia DR4 expectations on case pages). Done: 25 dated predictions on 17 cases (no orbit at the dip period for 12 planet candidates, with the speed swing a 0.08-Sun companion would cause; in-dip Gaia dimming for Blaze, Dusk, Goliath, Sprint; speed orbits / non-single paths for Graze, Stowaway, Jitter, Sway, Mask; Stowaway eclipse fade). Trinity skipped: its third star's light can cancel the wobble, so no Gaia result could count against it. Other candidates' dips are below one Gaia snapshot's noise (0.10-0.22%). Method + scripts: docs/gaia_dr4_expectations/. Results PR #157 (auto-merges when CI is green); must merge before 2 Dec 12:00 UTC to count as blind.
 
+- CLAIMED 2026-11-28T15:03Z: Gaia focus A4 (Search 1 tier-1 target list), slice = both TESS CVZs (north 6 deg, south 5 deg), searches/TTS-0058, PR #163. 57,165 FGK dwarfs (Gaia DR3 G 13.5-16.5, plx>=1 mas at 5 sigma, BP-RP 0.45-1.8, loose dwarf cut); only 99 (0.17%) on TESS-SPOC FFI target lists (s1-86; s87+ not published); TESScut covers 80/80 sampled stars with 36-45 sectors (median 42, 18 at 200 s) = ~1 GB/star at 15x15, so pre-warming TESScut for tier 1 is impossible (~60 TB): run GA0-GA7 first, cut out (5x5, 200-s first) only survivors. QLP coverage + TIC ids UNMEASURED (MAST TIC cone hung 170 s; MAST resets downloads). Lists also in discovery-gaia-dr4/search1_tier1/.
+
+- CLAIMED 2026-11-28T15:01Z: Gaia focus A3 (release-day plumbing). Done: 27 test names in verdicts/tests.csv (gaia_lc.ga0_snr..ga7_ipd_multi, gaia_lc.ga8_independent, gaia.dr4_in_transit = N6, gaia.dr4_id_match), shared + repo copy (repo had drifted 4 rows; synced); gaia_gates.GATE_TESTS maps gates to names. DR4 ids only via gaiadr4.dr3_neighbourhood (probable_match), never the DR3 number; lc.gaia_dr4_for_tic spec + go-red tests in repo docs/gaia_dr4_release_day.md (code = testing-flow, not written yet). Mirror order + discovery-gaia-dr4/scripts/mirror_probe.py (run first on 2 Dec; 28 Nov 15:08Z nothing live). PR #160.
+
+- CLAIMED 2026-11-28T16:05Z: Gaia focus A4b (TIC ids + QLP coverage for the TTS-0058 CVZ tier-1 lists), searches/TTS-0059. TIC v8.2 ids for 56,325 of 57,165 stars (392/399 MAST 0.5-deg cones; 808 south stars UNMEASURED, rerun scripts/ticcones.py; 32 no match; 1,023 have TIC DR2 id != DR3 id). QLP per-sector target lists (hlsps/qlp/target_lists/, read in 8 MB ranges; MAST resets whole files) for 14 sampled sectors: per sector 75-84% of G 13.5-14.0, 6-15% of G 14.0-14.5, <1% fainter; so ready-made LCs only for ~brightest 14%. Corrected 3 TTS-0058 SPOC TIC ids that were a neighbour's (mutual-nearest without magnitude check). Copies in discovery-gaia-dr4/search1_tier1/*_tic_qlp.csv.gz. Full pytest cut at 53% (no failures) by time box; site tests 224 pass. PR #166 (merged 17:04Z, CI full suite green).
+- CLAIMED 2026-11-28T17:04Z: Gaia focus A5 (GOST look times for the DR4 fake-transit test), searches/TTS-0062 (verdict rows' source says TTS-0061: renumbered after another run took it). PARTIAL: GOST answered for 200/200 pool stars; vs real DR3, 97.1% of DR3 points sit on a forecast look and 87.1% of forecast looks became data (95% 86.4-87.7%; per star 61-97%); expected DR4 points/star median 84 vs 92 in inject_v1's shifted copy. Fake-transit rerun (2,400 trials, 3 time models) killed at the hard stop with no output (~5 s/trial): queued as A5b. Verdict rows unmeasured (run _612f20). Note added to discovery-gaia-dr4/PROCESS_NOTES.md (lesson 3). PR #169.
+- CLAIMED 2026-11-28T19:05Z: Gaia focus A5b (DR4 fake-transit test with GOST look times), searches/TTS-0063. DONE: 1,200 trials (100/depth x 3 modes, half on G<17 templates), null max SNR 5.5/6.0/5.8. Found with true period, G<17: 1% 15/50 DR3 vs 24/50 GOST (35-61%), 3% 14/50 vs 26/50; G>=17 at <=1% 0-1/50; shift stand-in = GOST within ranges. Verdict run _13cd0a. Note in discovery-gaia-dr4/PROCESS_NOTES.md (lesson 3b). PR #172.
+- CLAIMED 2026-11-28T15:01Z, DONE 2026-11-28 ~20:30Z. Gaia focus A2, N6 snapshot windows (PR #173, docs/gaia_dr4_n6_windows/; copies in discovery-gaia-dr4/n6_windows.csv, n6_summary.csv): GOST look times for 25 case stars (covers all DR4; checked on 8 stars vs DR3 epoch photometry: 94% of predicted looks present, times within ~20 s), timings measured uniformly from TESS and compared with TOI/case fits. Snapshots surely in a dip and deep enough for N6: Ember (1 look, 2018-03-11 09:57 UTC, ~3.9 sigma), Goliath (7, ~15 sigma), Sprint (8, ~8 sigma), plus Graze, Metronome, Stowaway, Trinity; Jitter's window is wider than its eclipse (unmeasured); the other candidates are too shallow or have no sure in-dip look (N6 unmeasured). For release day: use only looks DR4 actually has.
+
+- CLAIMED 2026-11-28T20:04Z: Gaia focus A6 (black hole Search 4 prep), searches/TTS-0064. DONE: prereg_bh_v1_addendum.yaml (hashed in blackholes/HASHES.txt) adds 32 known answers: 1 spurious orbit (El-Badry+2023 app. E, 3664684869697065984; other 3 already in v1), 10 RV-ruled-out orbits + 21 NS candidates (El-Badry+2024b, arXiv:2405.00089). DR3 rehearsal 32/32 right (all fail GB1), 39/39 in all. v1 expected the NS candidates on the 1-3 Msun gap list: 0/21 are (fM 0.07-0.92 << M2), noted, no rule change (v2 + Derek if wanted). bh.GB0-GB6 in tests.csv (shared + tools/verdicts); DR3 rehearsal rows run 2026-11-28_gaia-dr3-bh-rehearsal_c241da (39 stars, 312 rows). GB5 code discovery-gaia-dr4/scripts/bh_gb5.py + test_bh_gb5.py: self-test 3/3 (planted BH1-like orbit passes, shuffled copy + no-orbit star fail; noise alone gave a 9.8-d e=0.98 fM_lo 3.3 fake, caught by shuffles/jackknife/GB2). Recovery rate queued as A6b. PR #175 (auto-merges when CI is green).
+- CLAIMED 2026-11-28T21:06Z: Gaia focus A6b (GB5 planted-orbit recovery rate), searches/TTS-0065. DONE (12 of 20 planned orbits, time box): GB5 kept 9/12 planted BH-like orbits (Wilson 95% 47-91%) on GOST look times, P 100-2000 d, true fM 3-30, G 12-17 (approx. per-look error 0.06-0.38 mas). Period 12/12, shuffle test 12/12, fM_lo>3 11/12, jackknife 9/12; misses at true fM 3.3, 5.1, 9.1 (median fM_lo/true 0.85, jackknife/true 0.76), fM>=10: 3/3. ~2.4 min/orbit on 4 cores. Verdict run _604400. No rule changed. Remainder queued as A6c. Full pytest cut at 89% by timeout (no failures), site tests 231 pass. PR #178.
+- CLAIMED 2026-11-28T21:06Z: Nearby-star census part 1 (transit search, all TESS-observed stars within 20 pc), dedicated thread "Hunt planets around the nearest stars" (not an hourly run). IN PROGRESS. Part 2 stays queued.
+
+- CLAIMED 2026-11-28T22:04Z: Gaia focus A6c (more GB5 planted orbits), searches/TTS-0066. DONE: 16 new orbits (new seed, TTS-0065's look-time stars excluded), 14/16 kept; pooled with TTS-0065 23/28 (Wilson 95% 64-92%). True fM>=10: 10/10 (72-100%); fM 5-10 (BH1/BH2-like) 8/11 (43-90%); fM<5 5/7. All 5 pooled misses fM<10; first fails: jackknife 4, fM_lo 1. Median fM_lo/true 0.89, jackknife/true 0.79. ~2 min/orbit on 4 cores. Verdict run _d09204. No rule changed. Quick-scope pytest 769 pass, site 231 pass. PR #181. Remaining (optional): ~12 more orbits to reach ~40; G 17-19 untested.
+
+- CLAIMED 2026-11-28T23:05Z: Self-lensing binaries slice 1, searches/TTS-0067. Clean negative: 1,128 Gaia DR3 orbits (10-1000 d, tilt 80-100 deg, wobble too big for a luminous partner, approx. AMRF) -> 205 with TESS-SPOC FFI LCs, all searched (0 unmeasured). Flipped-LC single-event search, unflipped = null, frozen single-dip quality gates (v2 C0,C2-C10) on real/null/fakes. Null cutoffs <6 h 181.3 (real 9% eclipse TIC 79317673), >=6 h 11.03 (floor); 0 real above (best gated 13.3, 2 h). Fakes 0.1% 2/205 (0.3-3.5%), 0.3% 43/205 (16-27%), 1% 88/205 (36-50%); predicted flashes median 0.31%, 13.6 h; ~1.3 stars lined up so ~0.3 detections expected. Deep dips on 38 sample stars queued (likely triples). Verdict runs _5771d4 (real), _aaf3c2 (inverted). ESA Gaia TAP returned a web page (archive moved?); Heidelberg TAP worked for small IN queries but a full NSS join timed out at 280 s. Quick pytest 538 pass, site 235 pass. PR #185 (merged 23:39Z).
+
+- CLAIMED 2026-11-29T06:50Z: Eclipses on Gaia 'dark partner' binaries (queue line 1, from TTS-0067 deep_dips.csv). IN PROGRESS. Original line: Eclipses on Gaia 'dark partner' binaries (moved up: cheap, runnable now, may find triples before DR4) (from TTS-0067 data/deep_dips.csv): TIC 406343246 (13% dips, Gaia P 506 d), 79317673 (9.5%, 294 d), 212773679 (4%, repeating, 460 d), 307438724 (6.5%, 198 d), 158273850 (2.6%, 214 d) and others: real eclipses mean the unseen partner is probably a close star pair (triple) or a blend. VSX/Gaia EB/TOI check (timed out in TTS-0067), eclipse period vs Gaia period, odd/even; triples are DR4 B5 material || Note 2026-11-29 review: 4 of the 38 (TIC 98853990, 331947033, 373844472, 394452884) are already in the TESS eclipsing-binary catalogue (searches/TTS-0001/data/tessebs_tic.txt), so they may also be in the third-star sweep's sample (Thread work): check the sweep's star list first and do each star once
+
 ## Findings for the regression-gate baseline scorecard
 - 2026-11-27, hot subdwarfs slice 2a (searches/hot-subdwarfs-s2a-2026-11-27, verdict runs 2026-11-27_hot-subdwarfs-culpan22-known-g145-155-2min_50db82 / _16adf8): same big-smooth-wave weakness as slice 1 but milder: own null max 215.05 = flipped 0.21-d wave of PG 1203+574 (SPOC TCEs 0.2078 d), next 205.8 KIC 12021724; frozen v1 cutoff 1354.10 (set by slice 1) cuts completeness from 45/200 to 10/200. Fixing the wave detrend would let one cutoff serve all slices.
 - 2026-11-27, Gaia DR3 low-mass companions (searches/gaia-lowmass-companions-2026-11-27, data/run/inject.jsonl.gz; verdict runs 2026-11-27_gaia-dr3-lowmass-companions_f80d2e / _3ca411): single_transit_gates_v2 keep only 20 of 40 planted brown-dwarf-size dips (all 40 found); Jupiter-size (1 RJ) 4/13, Saturn-size 16/27. First fails: C2 coverage 5, C10 quiet-star 4 (deep dips), SES 3 (2-4% dips of 4-6 h judged by the 30.93 short-dip cut), C3 2, C4 2, K0 2. periodic_gates_v6 G3_size (< 8 Re) and G2_ntr (>= 3) reject any transiting brown dwarf by design; a companion search needs its own size/count rules. pipeline.triage_star ran ~8 jobs/min here (FUSE waits on the shared folder).
@@ -172,3 +234,16 @@ tools/ or calibration/, so it needs the deep scorecard before its PR (AGENTS.md)
 - 2026-11-27, Gaia DR3 transit candidates (searches/gaia-transit-candidates-2026-11-27, verdict runs 2026-11-27_gaia-dr3-transit-candidates_188033/_f8cff2): G3_size (Rp<8 Re) makes the periodic gates blind to giant planets; two clean giant-sized dips (TIC 93622019, 445886244) fail only G3. A giant-planet gate set would need its own calibration version + scorecard. QLP sector 91+ files carry DET_FLUX not KSPSAP_FLUX (adapter KeyError). TRICERATOPS env: pip install triceratops leo-vetter, then pytransit needs numpy.int import removed (orbits_py.py) and scipy trapz->trapezoid (models/ptmodel.py, swiftmodel.py).
 - 2026-11-27, heartbeat search (extra search B, searches/heartbeat-stars-2026-11-27, verdict runs 2026-11-27_heartbeat-af-south-cvz_1c48d2/_3d8cd3/_45c679): vet.refine moved 1-40 d search peaks to 0.56-0.57 d harmonics (3 of 4 signals in figures/passing_heartbeat_set.png); G1_rot fails 4 of 13 found fake heartbeats on their own flashes (same self-spin issue PR #73 fixed for transits, but vet.rotation masks a box, not the heartbeat's wider dip+flash).
 - [DONE in slice 3b, searches/hot-subdwarfs-tesscut-s3b-2026-11-27/scripts/s04_lit.py; per-star SIMBAD look-up still not added] 2026-11-27, hot-subdwarf TESScut slice 3a (searches/hot-subdwarfs-tesscut-s3a-2026-11-27): the hot-subdwarf known-system step (scripts/s04_lit.py, copied slice to slice) misses published HW Vir binaries: it reads Sahoo+2020 (J/MNRAS/499/5508) tables 1-2 only (TIC 33743252 is in table 4) and not the 2025 HW Vir catalogue J/A+A/693/A268. Add both (and a per-star SIMBAD bibcode look-up) before the next slice; not a gate change.
+
+## Ledger review log (newest last; nightly review appends here)
+- 2026-11-29 00:30Z (thread "Rebalance the search ledger priorities"): added the third-star sweep (Thread work, top). Moved
+  blocked lines (exomoons on Kepler; NEP M-dwarf re-search and USP slices on the G1_oot fix; heartbeat on toolkit work)
+  from Queue to Waiting, and the 20 pc census part 2 (needs DR4) to Gaia B12. Merged duplicates: TIC 306247349 and
+  TIC 155486257 into B10 (same stars, same release-day check), self-lensing slice 2 into B8 (DR4 orbits supersede DR3).
+  Moved the G1_oot fix to Thread work. Queue now leads with the runnable dark-partner eclipse check, then alternates
+  planet hunts on never-searched star types (K-dwarf single transits, subgiants, young stars, A/F stars) with star-pair
+  work; hot-subdwarf lines (7 negatives so far) and low-value variable-star checks moved to the bottom. Theme count
+  after: Gaia DR4 13 lines (expected: Derek's Gaia focus to ~9 Dec), triples/star pairs 5, planets 6 runnable + 2 waiting,
+  hot subdwarfs 2 (was 4), self-lensing 1 (was 3). Gaia A1-A6c are done; A4b's remainder is the only open A line, so
+  hourly runs reach this Queue from the next run until 2 Dec 12:00 UTC.
+- 2026-11-29 05:50Z (nightly review): no hourly run has claimed a line since the last review (the hourly search task was paused 2026-11-28 23:37Z; Derek replaced it 2026-11-29 05:47Z with a search every 3 hours, at :47 past 00, 03, 06 ... UTC, so the Queue now lasts three times as long). Queue: swapped doubly eclipsing systems above subgiant transits so star-pair and planet lines alternate; moved TIC 141975903 below the A/F-star planet line (it is already in the TESS eclipsing-binary catalogue, TTS-0001 tessebs_tic.txt, so it is low value). Dark-partner line: noted that 4 of its 38 stars are catalogued TESS eclipsing binaries that the third-star sweep may also cover (do each once). Nothing blocked in Queue; Waiting blockers (Kepler/K2, G1_oot fix, heartbeat toolkit work) not cleared; third-star sweep has its thread. Theme count: Gaia DR4 13 open (A4b + B1-B12), Queue star pairs 3, planets 4, hot subdwarfs 2, spotted red dwarfs 1; Waiting planets 2, exomoons 1, heartbeat 1; Thread work 2 (sweep claimed, G1_oot fix open).

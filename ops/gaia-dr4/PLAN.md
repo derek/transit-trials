@@ -67,6 +67,19 @@ result.
 Predictions for the 4 triple candidates and 2 new eclipsing binaries are written down in
 companion_predictions.md before DR4 exists, so DR4 can confirm or refute them.
 
+## Search 4: black hole companions (added 2026-11-28, Derek; frozen before DR4)
+Heavy, dark partners of ordinary stars, found from the same astrometric orbits as Search 2 but at the other end
+of the mass range (dark mass > 3 Msun instead of < 80 MJ). Learned from Gaia BH1, BH2 and BH3 first. Frozen plan:
+blackholes/prereg_bh_v1.yaml (hash in blackholes/HASHES.txt), gates scripts/bh_gates.py (self-test
+scripts/test_bh_gates.py), plain-language write-up and public copy in the repo at docs/gaia_dr4_black_holes/.
+Gates GB0-GB6: orbit precision, lower-bound mass function > 3 Msun, artefact checks (e <= 0.9, not 1 yr),
+light budget against a hidden pair of stars, Gaia speeds match the wobble, our own from-scratch refit of DR4
+epoch astrometry with a time-shuffled null, no blending neighbour. NO RUWE cut (BH1-3 have RUWE 3.4-9.2).
+Recovery test: BH1, BH2, BH3 must pass; 5 known impostors must fail. DR3 rehearsal: 7/7 right, and only
+BH1 + BH2 of 1,902 heavy DR3 orbits pass. Shares Search 2's download (one query, two mass ranges); the
+1-3 Msun "mass gap / neutron star" list is information only. TESS ellipsoidal (egg-shaped star, no eclipse)
+is a separate, noisier route and is NOT part of this search.
+
 ## Process rules carried over
 Cheap gates first; every gate made to fail once on purpose; empty input or timeout is never
 a pass ("unmeasured"); null/noise baselines recomputed per run; TESS/VSX/literature
@@ -80,3 +93,10 @@ the end (pull first).
   injections: 'injected'. Outages (incl. SkyBoT, DataLink) = 'unmeasured'.
 - Bulk DR4 light curves on local session disk only (project storage is capped); results and
   small inputs to discovery-gaia-dr4/. Other downloads through lccache.
+- (added 2026-11-28, Gaia focus A3) FIRST run `python3 scripts/mirror_probe.py`: writes mirror_status.json
+  with which servers carry DR4 and the order to use (source tables: ARI, ESA, AIP, VizieR; light curves:
+  ESA DataLink, ESA CDN bulk, AIP). Test names for GA0-GA8 and N6 are in verdicts/tests.csv (group
+  gaia_lc; gaia_gates.GATE_TESTS maps gate labels to them; missing-input gate = 'unmeasured' row).
+  Find DR4 ids via gaiadr4.dr3_neighbourhood (probable_match), NEVER by reusing the DR3 number; see
+  docs/gaia_dr4_release_day.md in the repo. Until lc.gaia_dr4_for_tic exists, do that look-up by hand
+  in the search script, following that doc's steps.
