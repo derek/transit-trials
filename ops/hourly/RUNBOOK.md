@@ -41,6 +41,13 @@ lost, restore the ledger from that copy (docs/RECOVERY.md).
   first N stars by brightness) and put the rest back in the queue as new lines.
 - Move the line to "Done" with `CLAIMED <UTC time>` before you start the work.
 
+## 1b. Describe the topic first (Derek, 29 Nov 2026)
+- Right after claiming the line, post one short plain-language message in the run's thread describing the
+  topic: what kind of object or signal the hunt looks for, why it is interesting, and how the search works
+  (what the cheap tests and the upside-down check do). Derek is not an astronomer; no jargon without a
+  one-line explanation. This intro is the one message every run sends, even a run that ends as a clean
+  negative; after it, section 4 below decides whether to write again.
+
 ## 2. Work cheaply (Derek's standing rule: triage gates first)
 - **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). The
   "never get worse" scorecard is merged (PR #31), so such a change is now a testing-flow PR with the deep
@@ -77,7 +84,7 @@ lost, restore the ledger from that copy (docs/RECOVERY.md).
 - Append a one-line result to "Done" in `LEDGER.md`: target, stars searched, outcome, PR.
 
 ## 4. Tell Derek only when it matters
-- Clean negative or partial run: no message; the ledger and PR are the record.
+- Clean negative or partial run: no message beyond the topic intro (section 1b); the ledger and PR are the record.
 - A candidate that survives every gate, or anything that needs Derek's decision: one short
   plain-language message (he is not an astronomer), with the PR link.
 - Never submit anything outside the project (ExoFOP, VSX, journals, email) without his go-ahead.

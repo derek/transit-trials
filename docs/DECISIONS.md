@@ -60,6 +60,9 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   the queue): a new search on a fresh target, never repeating an earlier one, about 8 a day. A run is skipped if
   the previous one is still going (lock file). Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
   folder and file names keep the word "hourly".
+- **Every hunt thread opens by describing its topic** (29 Nov 2026, Derek: "have the threads describe their topic at
+  the beginning"): one short plain-language message on what is hunted, why it is interesting and how the search
+  works, before the work starts ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 1b).
 - **Extra Gaia focus until about 9 Dec 2026** (28 Nov 2026): hourly runs take Gaia DR4 preparation lines
   first (the "Gaia focus" section of the ledger).
 - **Never get worse** (26 Nov 2026): validation scores may only stay the same or improve (scorecard, AGENTS.md).

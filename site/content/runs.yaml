@@ -1173,3 +1173,30 @@
     - {label: New second eclipse periods, n: 0}
   completeness: "Planted box-shaped second pairs found above the all-data cutoff: 0.3% deep 11/15 (48-89%), 1% 14/15 (70-99%), 3% 12/15 (55-93%); search stage only. Source: searches/TTS-0083/numbers.json"
   source: searches/TTS-0083/README.md
+- id: single-transit-k-dwarfs-s3
+  number: TTS-0084
+  name: Single transits around K dwarfs (slice 3, next 400 brightest)
+  date: 2026-11-29
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff from the upside-down
+    copy of the search; the strongest real dip that passed the tests scored 7.9 against a cutoff of 11.0. The search
+    is weak for small planets: about a third of fake 6-Earth-radius transits and none of the 2-Earth-radius ones were
+    recovered'
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 2553
+    note: score above 7; upside-down copy 2,345 bumps
+  - label: Passed every vetting test
+    n: 4
+    note: 'upside-down copy: 9'
+  - label: Above the upside-down cutoff
+    n: 0
+    note: cutoffs 30.93 under 6 h, 11.03 for 6 h and longer
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 1/100 (0.2-5.4%), 4 Re 18/100 (12-27%),
+    6 Re 34/100 (26-44%). Source: searches/TTS-0084/numbers.json'
+  source: searches/TTS-0084/README.md
