@@ -1,0 +1,16 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0019). Written 29 Nov 2026.
+stars:   # star 1: TIC 8 (5,811-5,995 K, 1.1 Suns); star 2 is a guess: nothing about it is measured
+  - {mass: 1.10, radius: 1.30}
+  - {mass: 0.25, radius: 0.27}
+inner:
+  period: 1.031826          # TOI-1425.01, searches/TTS-0012/data/targets.csv
+  t_deep: 1739.132423       # BTJD, TOI epoch (same file)
+  depths: [0.00523, 0.0]    # TOI depth 5,233 ppm (same file); no second eclipse reported
+limb: [0.36, 0.22]          # typical TESS-band values for a 5,800 K dwarf (not fitted)
+names: [Sun-like star, small companion]
+measured_years: [2019, 2025]
+start_year: 2022
+caveat: >
+  Only the pair is drawn: the third star's orbit can't be measured yet (TESS has not seen a full cycle). The
+  companion is a guess, a small red dwarf on a nearly grazing orbit that reproduces the 0.5% eclipse; nothing
+  about it has been measured, and a deeper eclipse diluted by other light would fit as well.

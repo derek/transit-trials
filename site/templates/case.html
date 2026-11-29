@@ -101,10 +101,11 @@
 {% if c.orbit_sim %}
 <div class="orbitwrap" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
   <h3>Watch the orbits</h3>
-  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
+  {% if c.orbit_sim.get("pair_only") %}<p class="small">This plays the orbit of the eclipsing pair. The top view shows the pair from above or at an angle, the strips below it show the pair as Earth sees it, and the curves show how much the light dims at each eclipse. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; the orbit is drawn the same every year.</p>
+  {% else %}<p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>{% endif %}
   <div class="lab orbitlab">
     <div class="labview">
-      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
+      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="{% if c.orbit_sim.get('pair_only') %}The two stars on their orbit{% else %}The three stars on their orbits{% endif %}. Drag, or use the arrow keys, to turn the view."></canvas>
       <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
       <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
       <p class="readout" id="orbit-readout" data-orbit="readout"></p>
@@ -120,7 +121,7 @@
         <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
       </fieldset>
       <ul class="legend orbitkey">
-        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
+        {% if not c.orbit_sim.get("pair_only") %}<li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>{% endif %}
         <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
         <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
       </ul>

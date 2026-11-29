@@ -1,0 +1,28 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0031). Written 29 Nov 2026.
+stars:   # two small orange stars (case.yaml; TIC 8 4,259 K); masses and sizes typical, not measured
+  - {mass: 0.7, radius: 0.68}
+  - {mass: 0.65, radius: 0.62}
+outer:
+  gaia:   # Gaia DR3 612-day orbit, scaled to the eclipse timing (factor c, searches/TTS-0073/data/survivors.json)
+    file: searches/TTS-0073/data/gaia_orbits.csv
+    source_id: "2559471861814060672"
+    orbit_code: searches/TTS-0073/scripts/orbit.py
+    scale_file: searches/TTS-0073/data/survivors.json
+    scale_key: "399694500"
+outer_tilt_deg: gaia        # Gaia's own tilt for the orbit (Thiele-Innes); edge-on if it has none
+inner:
+  period: 0.9443328605237387   # searches/TTS-0073/data/survivors.json P_true
+  t_deep: 1386.4842629521856   # BTJD, main-eclipse time of the timing fit (searches/TTS-0073/data/survivors.json)
+  depths: [0.021, 0.0139]   # survivors.json depth_main, depth_second
+  second_phase: 0.5
+third_light: 0.0
+limb: [0.45, 0.2]           # typical TESS-band values (not fitted)
+names: ['orange star', 'second orange star', 'third body']
+measured_years: [2018, 2025]
+start_year: 2021
+caveat: >
+  The third body's path is Gaia's 612-day orbit, resized to match how far the eclipses run early and late; it
+  weighs about {m3:.1f} Suns at the tilt Gaia measured. Gaia's data suggest it gives little light, so it is drawn
+  giving none: it could be a dim star, a white dwarf or a close pair of faint stars. Which of the two objects in
+  Gaia's orbit is the eclipsing pair is not settled. The two stars' masses and sizes are typical values, not
+  measurements; the pair's tilt is set so the drawn eclipses are as deep as TESS measured.

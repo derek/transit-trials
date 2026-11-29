@@ -1,0 +1,18 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0020). Written 29 Nov 2026.
+# Star 1: TIC 8 (5,682 K, 0.99 Suns' width, 1.01 Suns). Star 2: from Gaia DR3's 12.122-day orbit (24 km/s,
+# searches/TTS-0012/numbers.md): mass function 0.017 Suns gives 0.31 Suns for an edge-on orbit; size typical.
+stars:
+  - {mass: 1.01, radius: 0.99}
+  - {mass: 0.31, radius: 0.31}
+inner:
+  period: 12.12727          # TOI-924.01, searches/TTS-0012/data/targets.csv
+  t_deep: 2045.879938       # BTJD, TOI epoch (same file)
+  depths: [0.01917, 0.0]    # TOI depth 19,172 ppm (same file); no second eclipse reported
+limb: [0.37, 0.22]          # typical TESS-band values for a 5,700 K dwarf (not fitted)
+names: [Sun-like star, red dwarf]
+measured_years: [2020, 2025]
+start_year: 2022
+caveat: >
+  Only the pair is drawn: the third star's orbit can't be measured yet. The red dwarf's mass comes from Gaia's
+  12.1-day orbit for an edge-on view (about 0.31 Suns); its size is typical for that mass, and the pair's tilt is
+  set so the drawn eclipse is as deep as TESS measured (a grazing one).

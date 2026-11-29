@@ -1,0 +1,18 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0001). Written 29 Nov 2026.
+stars:   # masses: typical for the two temperatures in REPORT.md (about 5,950 K and 5,630 K); not measured
+  - {mass: 1.05}
+  - {mass: 0.95}
+inner:
+  period: 4.992027          # searches/TTS-0001/README.md
+  t_deep: 4353.82189        # BTJD, eclipse measured in the TESS movie (site/content/case-images/TTC-0001/movie.json)
+  shape: searches/TTS-0002/stellar-retest-2026-11-26/data/ebfit_53820968.json   # sizes, tilt, brightness ratio
+  second_phase: 0.5
+limb: [0.36, 0.22]          # typical TESS-band values for a 5,800 K dwarf (not fitted)
+names: [hotter star, cooler star]
+measured_years: [2019, 2026]
+start_year: 2024
+caveat: >
+  Sizes, tilt and the two stars' brightness come from our fit to the eclipse shape; their masses are typical
+  for their temperatures, not measured. The fit's extra light (neighbouring stars in TESS's big pixels) is left
+  out, so the drawn eclipses are as deep as this pair's own, deeper than in the blended TESS light curve.
+  No third star is known, so only the pair is drawn.

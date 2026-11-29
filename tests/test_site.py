@@ -373,7 +373,8 @@ def test_case_media_passes_when_complete():
     (lambda cs, m: cs[0].__setitem__('orbit_sim', None), 'multi-star case with no orbit player'),
     (lambda cs, m: m['no_movie'].__setitem__('TTC-9001', {'reason': 'too-shallow', 'note': 'x'}), 'remove it from no_movie'),
     (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9001': {'reason': 'pending', 'note': 'x'}}), 'remove it from no_orbit_player'),
-    (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9002': {'reason': 'no-orbit-fit', 'note': 'x'}}), 'not a multi-star case'),
+    (lambda cs, m: cs[1].__setitem__('kind', 'eclipsing-binary'), 'multi-star case with no orbit player'),
+    (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9002': {'reason': 'no-orbit-data', 'note': 'x'}}), 'not a multi-star case'),
     (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('reason', 'too hard'), 'needs a reason'),
     (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('note', ' '), 'needs a note'),
     (lambda cs, m: m['no_movie'].__setitem__('TTC-0000', {'reason': 'too-shallow', 'note': 'x'}), 'not a case folder'),
@@ -383,6 +384,13 @@ def test_case_media_gaps_fail_the_build(breaker, why):
     breaker(cs, m)
     with pytest.raises(site_build.SchemaError, match=why):
         site_build.check_case_media(cs, m)
+
+
+def test_every_star_system_has_an_orbit_player(built):
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        if c['kind'] in site_build.MULTI_STAR_KINDS:
+            assert os.path.exists(os.path.join(os.path.dirname(f), 'orbit-sim.json')), f
 
 
 def test_new_triples_have_movie_and_orbit_player(built):
@@ -745,7 +753,12 @@ def test_orbit_player_is_only_on_cases_with_orbit_data(built):
         if f in with_sim:
             assert 'id="orbit-sim"' in html and re.search(r'static/orbit\.js\?v=\w+', html)
             assert os.path.exists(os.path.join(site_build.OUT, 'cases', slug, 'orbit-sim.json'))
-            assert "forecast or back-cast, not measurements" in html
+            sim = json.load(open(os.path.join(os.path.dirname(f), 'orbit-sim.json'), encoding='utf-8'))
+            if sim.get('pair_only'):
+                key = html[html.index('orbitkey'):]
+                assert 'This plays the orbit of the eclipsing pair' in html and 'star-target' not in key[:key.index('</ul>')]
+            else:
+                assert "forecast or back-cast, not measurements" in html
         else:
             assert 'id="orbit-sim"' not in html and 'orbit.js' not in html
 
@@ -771,6 +784,7 @@ def test_orbit_data_matches_the_fit_it_names():
     (lambda d: d.__setitem__('source', 'cases/nowhere/best_fit.json'), 'not in the repository'),
     (lambda d: d.__setitem__('sizes', [6, 0, 9]), 'drawn disc sizes'),
     (lambda d: d.__setitem__('caveat', ''), 'line of text'),
+    (lambda d: d.update(pair_only=True, masses=d['masses'][:2] + [0.5]), 'pair-only file must give'),
 ])
 def test_broken_orbit_data_is_rejected(breaker, why):
     f = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')))[0]

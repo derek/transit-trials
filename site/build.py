@@ -1000,6 +1000,8 @@ def check_orbit_sim(data, folder):
         bad('"sizes" must be three drawn disc sizes between 0 and 20')
     if 'caveat' in data and not (isinstance(data['caveat'], str) and data['caveat'].strip()):
         bad('"caveat" must be a line of text')
+    if data.get('pair_only') and (data['masses'][2] != 0 or data['light'][2] != 0):
+        bad('a pair-only file must give the undrawn third star no mass and no light')
     data['pair_period'] = rows[len(rows) // 2][7]
     return data
 
@@ -1132,11 +1134,11 @@ MEDIA_REASONS = {
         'no-tess-pixels': 'TESS took no full-frame images of the star',
     },
     'no_orbit_player': {
-        'no-orbit-fit': 'nobody has fitted the third star\'s orbit yet, so there is nothing to play',
-        'pending': 'an orbit is fitted but the player is not made yet; the note says what is missing',
+        'no-orbit-data': 'nothing about the stars\' orbit is known well enough to draw, even as a pair',
+        'pending': 'the player is not made yet; the note says what is missing',
     },
 }
-MULTI_STAR_KINDS = ('triple-star',)
+MULTI_STAR_KINDS = ('triple-star', 'eclipsing-binary')    # Derek, 29 Nov 2026: every star system gets an animation
 
 
 def check_case_media(cases, media):
