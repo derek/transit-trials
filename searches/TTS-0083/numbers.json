@@ -1,0 +1,174 @@
+{
+ "stars_in_sample": 100,
+ "stars_measured": 93,
+ "stars_unmeasured": 7,
+ "null_measured": 93,
+ "null_cutoffs": {
+  "semi": 23.322012693263158,
+  "coherent": 72.0573233788341
+ },
+ "null_passers": 14,
+ "null_passer_stars": 11,
+ "real_signal_rows": 89,
+ "real_signal_stars": 43,
+ "real_pass_gates": 20,
+ "real_above_cutoff": 2,
+ "real_above": [
+  {
+   "tic": 364395234,
+   "P": 14.254347256023934,
+   "mode": "coherent",
+   "sde": 222.31879038399387,
+   "snr": 103.32701606668265,
+   "depth_ppm": 6493.2283601149575,
+   "dur_h": 4.04157101916777,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  },
+  {
+   "tic": 278956474,
+   "P": 2.8372185924583007,
+   "mode": "coherent",
+   "sde": 245.72717225696277,
+   "snr": 161.3098359221857,
+   "depth_ppm": 15688.052415358641,
+   "dur_h": 2.3794920451669705,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  }
+ ],
+ "strongest_below": [
+  {
+   "tic": 141124793,
+   "P": 0.5250916836129483,
+   "mode": "coherent",
+   "sde": 67.55307500510972,
+   "snr": 17.56970751373632,
+   "depth_ppm": 201.2065294380626,
+   "dur_h": 2.835150704638009,
+   "gates_pass": true,
+   "above_cut": false,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  },
+  {
+   "tic": 287328866,
+   "P": 0.4808442502835062,
+   "mode": "coherent",
+   "sde": 66.90217699989233,
+   "snr": 22.471675843656207,
+   "depth_ppm": 912.2630449767271,
+   "dur_h": 0.8174139289279794,
+   "gates_pass": true,
+   "above_cut": false,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  },
+  {
+   "tic": 308307606,
+   "P": 9.884932806864665,
+   "mode": "coherent",
+   "sde": 49.883386523873774,
+   "snr": 26.4656678652541,
+   "depth_ppm": 8633.11208665085,
+   "dur_h": 1.294722488470676,
+   "gates_pass": true,
+   "above_cut": false,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  }
+ ],
+ "unmeasured": [
+  {
+   "tic": 358457398,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 33834253,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 287351976,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 33862174,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 391902612,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 300324638,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 150361911,
+   "why": "unavailable: too little data after detrending"
+  }
+ ],
+ "injections": {
+  "0.003": {
+   "n": 15,
+   "errors": 0,
+   "floor": 15,
+   "floor_w": [
+    80,
+    100
+   ],
+   "above_coherent": 11,
+   "coh_w": [
+    48,
+    89
+   ],
+   "above_semi": 14,
+   "semi_w": [
+    70,
+    99
+   ]
+  },
+  "0.01": {
+   "n": 15,
+   "errors": 0,
+   "floor": 15,
+   "floor_w": [
+    80,
+    100
+   ],
+   "above_coherent": 14,
+   "coh_w": [
+    70,
+    99
+   ],
+   "above_semi": 15,
+   "semi_w": [
+    80,
+    100
+   ]
+  },
+  "0.03": {
+   "n": 15,
+   "errors": 0,
+   "floor": 13,
+   "floor_w": [
+    62,
+    96
+   ],
+   "above_coherent": 12,
+   "coh_w": [
+    55,
+    93
+   ],
+   "above_semi": 13,
+   "semi_w": [
+    62,
+    96
+   ]
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "a09903f7fe6708f43b342a04c594ee22e980a872",
+ "inputs": {
+  "searches/TTS-0083/data/catalogue_fetched.json": "d1713db713267af44006250a30c517aa774c5306f3f1ce3b6e8056bdc7fcca61",
+  "searches/TTS-0083/data/catalogues.csv": "1a26900fe3d3de7cf6bf0011ee7add4b291a2d9225fa20442bcfeac8a3758c3b",
+  "searches/TTS-0083/data/cutoffs.json": "01de7d1eb097e6c2da52d012363ddbb147fc9c109a05b5e7f08c0c86df67fb8f",
+  "searches/TTS-0083/data/inject.jsonl": "c2f286cb62831adf00581291d3a1e78c5cf3c631c2ead5c01804e9240ef93514",
+  "searches/TTS-0083/data/inject_summary.json": "cf24944bf15512932243b05bbee4afa3f864cd95079ec31c5318fb1bfa5690f0",
+  "searches/TTS-0083/data/search_null.jsonl.gz": "376c0cb3bea660ebea07d4484f06a32a2741e438d19391c1355ad99865c21f8c",
+  "searches/TTS-0083/data/search_real.jsonl.gz": "d54dfd318247a20e20e06456e30635f4bae95cadd9403ffbcc2b3e6750c45768",
+  "searches/TTS-0083/data/signals.csv": "6dcb180fc501f86c6db533f29eb677bb74232dff858bd82c10166154efaaac1f",
+  "searches/TTS-0083/data/targets.csv": "ec93f1f5460ebc4a6a56ff0561e319e1dc7a0f14d083cf51e8f0af1437dcb06d",
+  "searches/TTS-0083/data/triage.jsonl.gz": "89d11b98a43442821425774080b67c2b23afe6c75c3f544de613d6dff6ef0003"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s02_search.py real|null 2; s03_catalogues.py; s05_inject.py 45 (NPROC=1, early, first 48 real stars); s04_triage.py (two parts, merged); s06_analyse.py; s07_verdicts.py; s08_numbers.py",
+ "sample": "doubly-eclipsing-south-cvz-s3",
+ "source_list": "searches/TTS-0079/data/not_yet_searched.csv",
+ "unmeasured": 7,
+ "utc": "2026-11-29T22:33:18Z"
+}
