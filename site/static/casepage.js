@@ -27,6 +27,20 @@
     });
   }
 
+  // The movie's own buttons stay hidden until the pointer is over it, it has keyboard focus, or it is tapped
+  // (Derek, 29 Nov 2026). Without JavaScript they always show.
+  document.querySelectorAll('.casemovie video').forEach(function (v) {
+    var hold = false;
+    v.controls = false;
+    function show(on) { v.controls = on || hold; }
+    v.addEventListener('mouseenter', function () { show(true); });
+    v.addEventListener('mouseleave', function () { show(false); });
+    v.addEventListener('focus', function () { hold = true; show(true); });
+    v.addEventListener('blur', function () { hold = false; show(false); });
+    v.addEventListener('touchstart', function () { hold = true; show(true); }, { passive: true });
+    v.tabIndex = 0;
+  });
+
   // ---- drawers
   var drawers = Array.prototype.slice.call(document.querySelectorAll('.drawer'));
   var tiles = document.querySelectorAll('.deeptiles a[data-open]');
