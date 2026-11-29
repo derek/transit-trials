@@ -70,6 +70,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   "Make the toolkit a stand-alone download"). Derek asked to hold off on the Kepler/K2 integration until
   DIPLO is finished; the 1 Dec scheduled task was cancelled, and Kepler will build on DIPLO's single copy
   of the data cache. Exomoons stay waiting on Kepler.
+- **DIPLO replaces the in-repo toolkit only when the results are identical** (28 Nov 2026, Derek: "when
+  we're super duper confident it is exactly the same results"). At step 5 the code moves to derek/diplo and
+  Transit Trials installs DIPLO instead of keeping tools/transit, only once: the deep scorecard on DIPLO
+  matches the in-repo toolkit star for star (not just the totals); every existing case re-run on both gets
+  the same verdict; and the exact DIPLO version is pinned. Each later DIPLO upgrade is a testing-flow change
+  (deep scorecard first, nothing worse). Frozen cutoff files ship inside DIPLO unchanged and stay under
+  tools/frozen.py; the scorecard, verdicts table, cases, searches and site stay in Transit Trials.
 
 ## Website and README
 
