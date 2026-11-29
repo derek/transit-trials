@@ -1093,7 +1093,8 @@ def test_code_names_show_next_to_the_catalogue_id(built):
     assert '<title>Ember (TIC 38699429.01)' in page
     for listing in (('cases', 'index.html'), ('index.html',)):
         assert '<span class="codename">Goliath</span>' in read(*listing)
-    assert '<span class="codename">Scorch</span> <span class="catid">TOI-7900.01</span>' in read('cases', 'index.html')
+    assert re.search(r'<span class="codename">Scorch</span></a></h3>\s*<span class="catid row-id">TOI-7900.01</span>',
+                     read('cases', 'index.html'))                    # 29 Nov 2026: the id sits top right of the short card
 
 
 def test_every_case_explains_its_code_name(built):

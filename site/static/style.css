@@ -819,3 +819,22 @@ details.fold { margin-top: 8px; }
 #casecount button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .filters .chips[hidden] { display: none; }   /* the Type filter: kept only so old ?kind= links work */
 .spothinttext { margin: 0; padding: 10px 14px 12px; }
+/* Order and Origin explained in an (i) next to their label (29 Nov 2026) */
+.filters .chips { position: relative; }
+.filters .chiplabel { display: inline-flex; align-items: center; gap: 2px; }
+.filters .infotip .tip { right: auto; width: min(460px, calc(100vw - 32px)); max-width: none; }
+.tipdefs { margin: 0; display: grid; gap: 8px; }
+.tipdefs dt { font-weight: 600; color: var(--text); }
+.tipdefs dd { margin: 0; }
+@media (max-width: 720px) {
+  .filters .chiplabel { display: flex; }
+  .filters .chips[data-filter="origin"] .infotip .tip { left: auto; right: 0; }
+}
+/* Short cards: the catalogue id sits top right (29 Nov 2026) */
+.caserow { position: relative; }
+.caserow .row-id { position: absolute; top: 14px; right: 16px; font-size: .82rem; color: var(--faint); }
+.caserow .row-main > :first-child { padding-right: 140px; }
+@media (max-width: 600px) {
+  .caserow .row-id { position: static; display: block; font-size: .78rem; }
+  .caserow .row-main > :first-child { padding-right: 0; }
+}
