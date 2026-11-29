@@ -33,6 +33,7 @@ Rules:
 - Star look-ups (TIC, Gaia, sector lists, cones, ...) are kept in a few packed SQLite files per kind in `shared-data/packs/<kind>/`, not one file per star: the project folder allows only 50,000 files. Each pack file is written whole and never edited, so several threads can write at once without locking (the network mount has none); `lc.compact_packs()` merges them, and writers do it automatically. `tools/pack_lookups.py` copied the old one-file-per-star look-ups in and checks they read back byte-identical; until those old files are deleted they are still read as a fallback.
 - Outages raise `lc.FetchError` and are never cached. Record the star as unmeasured.
 - Never hand-edit or delete cache files. Writes over a cap stop with `CacheFullError`; report it, don't raise the cap.
+- Merging the index and pack files (tidying) is done by whichever writer notices it is due; since 29 Nov 2026 that writer first claims a lease file (`index/compact.lease`, `packs/<kind>/compact.lease`) so only one process tidies at a time, and two or more merged copies left by a race are merged by the next writer. Before this, eight processes tidied in the same second and left eight identical 103 MB copies of the index, which filled the shared folder past its cap. `compact_index()` run by hand still works without a lease and loses nothing.
 - Novelty claims quote the `fetched_utc` of the list used.
 - SkyBoT (asteroids): use VOTable output; the text output is empty both for "none" and for errors.
 - Needs `pyarrow` for the TCE table.

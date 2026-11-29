@@ -84,6 +84,7 @@ All light curves, TESScut image cutouts and star look-ups come through the share
 - Check the cache first; it downloads only on a miss.
 - Bulk data (light curves, cutouts, Gaia epoch photometry) stays on each machine's local disk. It never goes in the shared project folder or in this repo: project storage is capped at 10 GB.
 - Never hand-edit or delete cache files.
+- If the shared folder fills (`CacheFullError` on tiny look-up writes), check `index/parts/` for several same-size `-merged-` copies before anything else: that was the cause on 29 Nov 2026 (eight copies, 0.8 GB). `lc.compact_index()` merges them with every row kept; since that date only one process tidies at a time (lease file), so this should not recur.
 - An archive error raises `lc.FetchError`. Record that star as *unmeasured*.
 - Any claim that something is new must quote the `fetched_utc` date of the TOI, CTOI, TCE or VSX list it was checked against, and the date of the literature look-up (lesson 35).
 - If `archive.stsci.edu` resets every connection while `mast.stsci.edu` answers (28 Nov 2026, from about 10 UTC), the same light-curve files come through MAST's download service, `https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/<path after /hlsps/>`; [TTS-0061](../searches/TTS-0061/README.md) `scripts/srch.py` swaps `lc.lc_url` for that in the run script. Stars that hit the outage are *unmeasured*: drop their rows and search them again from scratch, real and upside-down alike.
