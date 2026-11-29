@@ -68,6 +68,8 @@
         "type": "object", "additionalProperties": false, "required": ["test", "outcome", "result"],
         "properties": {
           "test": {"$ref": "#/$defs/text", "description": "A key in site/content/tests.yaml (checked by build.py)."},
+          "label": {"type": "string", "minLength": 2, "maxLength": 40,
+                    "description": "A few plain words telling this run apart from others of the same test on the case; required when a test appears more than once."},
           "outcome": {"$ref": "#/$defs/outcome"},
           "result": {"$ref": "#/$defs/text", "description": "One sentence saying what was measured."}
         }

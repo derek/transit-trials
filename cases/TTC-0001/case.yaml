@@ -21,16 +21,16 @@ facts:
   - {label: Distance, value: "495 parsecs (about 1,600 light-years)", source: Gaia DR3}
   - {label: The two stars, value: "about 5,950 K and 5,630 K", source: REPORT.md}
 tests:
-  - {test: known, outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list. It appears only in an unvetted machine-learning list of about 900,000 candidates (Kostov et al. 2025), without a period."}
+  - {test: known, label: "Catalogue search", outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list. It appears only in an unvetted machine-learning list of about 900,000 candidates (Kostov et al. 2025), without a period."}
   - {test: odd_even, outcome: pass, result: "Odd and even eclipses are equal."}
   - {test: secondary, outcome: info, result: "A real second eclipse is present, as expected for two stars."}
   - {test: holdout, outcome: pass, result: "Timing from 2020-21 predicts the eclipses of 2019, 2023, 2025 and 2026. All found."}
   - {test: pixels, outcome: pass, result: "Difference images in 8 sectors put the lost light 0.8 ± 0.1 arcseconds from the target."}
   - {test: faint_neighbour, outcome: pass, result: "A culprit could be at most 3.5 magnitudes fainter than the target. All 6 Gaia stars that bright within 100 arcseconds are rejected."}
-  - {test: independent, outcome: pass, result: "NASA's pipeline flagged the signal on the neighbour TIC 53820984, 62 arcseconds away, and measured its source 61.7 ± 2.5 arcseconds from that neighbour: on our star."}
+  - {test: independent, label: "NASA's pipeline", outcome: pass, result: "NASA's pipeline flagged the signal on the neighbour TIC 53820984, 62 arcseconds away, and measured its source 61.7 ± 2.5 arcseconds from that neighbour: on our star."}
   - {test: luminosity, outcome: pass, result: "Star sizes from the eclipse fit predict 2.5 (1.9 to 2.8) Sun luminosities; Gaia measures 2.9."}
-  - {test: independent, outcome: info, result: "ZTF, a ground-based survey, caught the star in primary eclipse 4 times: on average 0.035 ± 0.015 magnitudes fainter, where 0.05 is expected. That points the right way but is too thin to count as confirmation. (source: searches/TTS-0023/data/ztf_53820968_g.csv)"}
-  - {test: known, outcome: pass, result: "Second look by position, 26 Nov 2026: SIMBAD has no papers on this star and no variable star within 3 arcminutes; the three catalogued variables nearby are spotted stars, not eclipsing ones. (source: searches/TTS-0023/data/catalogue_check.log)"}
+  - {test: independent, label: "Ground survey (ZTF)", outcome: info, result: "ZTF, a ground-based survey, caught the star in primary eclipse 4 times: on average 0.035 ± 0.015 magnitudes fainter, where 0.05 is expected. That points the right way but is too thin to count as confirmation. (source: searches/TTS-0023/data/ztf_53820968_g.csv)"}
+  - {test: known, label: "Second look by position", outcome: pass, result: "Second look by position, 26 Nov 2026: SIMBAD has no papers on this star and no variable star within 3 arcminutes; the three catalogued variables nearby are spotted stars, not eclipsing ones. (source: searches/TTS-0023/data/catalogue_check.log)"}
 caveats:
   - "The eclipses are grazing, so the two stars' individual sizes are uncertain. Their combined size is well measured."
   - "Older ground data (ASAS-3, 2000-09) are too noisy to show a 4% dip, and ZTF has only 4 exposures in eclipse: no contradiction, but no firm independent confirmation yet."

@@ -1,0 +1,101 @@
+{
+ "source": [
+  "searches/TTS-0060/data/ceiling12.csv",
+  "searches/TTS-0060/data/ceiling_result.csv",
+  "searches/TTS-0060/data/null_sample_all.csv"
+ ],
+ "stars": 43,
+ "fakes": 507,
+ "leave_one_out": {
+  "2": {
+   "false_alarms": 4,
+   "trials": 507,
+   "rate": 0.0079,
+   "range95": [
+    0.0031,
+    0.0201
+   ],
+   "stars_with_one": 4,
+   "stars": [
+    198382308,
+    230017324,
+    230386284,
+    258389327
+   ]
+  },
+  "3": {
+   "false_alarms": 0,
+   "trials": 507,
+   "rate": 0.0,
+   "range95": [
+    0.0,
+    0.0075
+   ],
+   "stars_with_one": 0,
+   "stars": []
+  },
+  "4": {
+   "false_alarms": 0,
+   "trials": 507,
+   "rate": 0.0,
+   "range95": [
+    0.0,
+    0.0075
+   ],
+   "stars_with_one": 0,
+   "stars": []
+  },
+  "5": {
+   "false_alarms": 0,
+   "trials": 507,
+   "rate": 0.0,
+   "range95": [
+    0.0,
+    0.0075
+   ],
+   "stars_with_one": 0,
+   "stars": []
+  }
+ },
+ "sample_null": {
+  "stars": 270,
+  "ptp_median_min": 1.566,
+  "ptp_95_min": 89.206,
+  "ptp_max_min": 1705.21
+ },
+ "claimed": {
+  "TIC 237290473 (Waltz)": {
+   "real_ptp_min": 17.31,
+   "largest_of_own_fakes_min": 0.771,
+   "ratio": 22.4,
+   "stars_whose_fake_reaches_a_fifth": 105,
+   "of": 270,
+   "range95": [
+    0.3327,
+    0.4482
+   ]
+  },
+  "TIC 255921197 (Anchor)": {
+   "real_ptp_min": 19.22,
+   "largest_of_own_fakes_min": 0.573,
+   "ratio": 33.6,
+   "stars_whose_fake_reaches_a_fifth": 101,
+   "of": 270,
+   "range95": [
+    0.3185,
+    0.4332
+   ]
+  },
+  "TIC 233193944 (Beacon)": {
+   "real_ptp_min": 9.53,
+   "largest_of_own_fakes_min": 0.139,
+   "ratio": 68.4,
+   "stars_whose_fake_reaches_a_fifth": 126,
+   "of": 270,
+   "range95": [
+    0.408,
+    0.5262
+   ]
+  }
+ }
+}

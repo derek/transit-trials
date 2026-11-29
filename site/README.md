@@ -28,6 +28,11 @@ path does not exist. So when you add a new archive to the pipeline, add it here 
    prints the next free one (AGENTS.md). Its page is `cases/ttc-nnnn/` on the site.
 2. Add `cases/TTC-NNNN/case.yaml` (schema below). That alone gives the case a page, a card on the
    home page and the case list, a column in the test matrix, and a place in its search's summary.
+   Then add its plain-language entry to `site/content/plain.yaml` (29 Nov 2026 page layout): `glance`
+   (2-4 tiles of `["big number", "label", "optional note"]`), `answers` (one plain sentence for each of
+   `real`, `here`, `what`, `new` that has tests; `{lead, text}` replaces the automatic Yes/Mostly/No),
+   `change_mind` (or `settled` for a ruled-out case) and `next` (one plain line per `follow_up` step, in
+   order). The build refuses a case without one. The file's header explains each field.
 3. Optional: add a recipe to `site/tools/make_charts.py` and run it to write `charts.json` (the
    interactive charts), and run `site/tools/export_verdicts.py` to write `verdicts.json` (the machine
    test log). Both need the shared cache / verdicts table, so they are run by hand and their output is
@@ -57,12 +62,11 @@ scores_updated: 2026-11-27  # required when the case has TRICERATOPS scores: dat
 origin: own                 # optional: own (default) | toi (a NASA candidate) | catalogue (flagged in a survey catalogue such as Gaia DR3) | external (someone else's claim)
 sources:                    # required unless origin is own: where the claim comes from
   - {label: "Author 2026, preprint", url: "https://...", fetched: 2026-12-01, claim: "What the source itself says, in one sentence."}
-literature:                 # optional: earlier work that mentions this star or its signal, shown as "Earlier work on this star"
+literature:                 # required (Derek, 28 Nov 2026), with literature/literature_lookup.json from tools/literature.py: earlier work that mentions this star or its signal, shown as "Earlier work on this star"
   checked: 2026-11-28       # date of the search
   searched: "ADS full text on the TIC number and aliases, SIMBAD"   # where we looked
   items:                    # may be empty (we looked and found nothing); every item needs a resolvable id
     - {label: "Author et al. 2020, AJ 160, 1", url: "https://ui.adsabs.harvard.edu/abs/2020AJ....160....1A", id: 2020AJ....160....1A, says: "What the source itself says about this star, in one sentence."}
-                            # with no literature block the page says no search has been recorded yet
 publication: {state: none}  # optional: none (default) | drafted | archived | submitted | published
                             # drafted: add href (path to the draft) and a note
                             # submitted: needs where, date and go_ahead (the date Derek approved sending it)
@@ -85,6 +89,7 @@ facts:                      # every fact names the file its number comes from
   - {label: Period, value: "11.7 days", note: "optional", source: paper/data/tfit.json}
 tests:                      # test = a key in site/content/tests.yaml
   - {test: pixels, outcome: pass, result: "One sentence saying what was measured."}
+  - {test: physics, label: "Any other orbit?", outcome: pass, result: "..."}   # label: a few words, needed when a test appears more than once
   # outcome: pass | fail | caveat | unmeasured | info
 star:                       # optional: a profile of the host star, shown as "The star"
   intro: "One plain sentence."   # optional

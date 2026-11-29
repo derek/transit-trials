@@ -53,10 +53,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   minute) or **Helper's choice** (recommended). Helper's choice means: now when Derek, a pull request or other
   work is waiting on the result; otherwise tonight. If Derek has not answered within 30 minutes, helper's
   choice applies, so nothing stalls. Runs nobody is watching (hourly searches, scheduled tasks) don't ask:
-  they use helper's choice. The helper always says when the run will start and finish. Hourly search runs
-  stay hourly.
-- **Hourly searches** (26 Nov 2026; paused 27 Nov; back on 28 Nov 6:32 AM PT): a new search every hour on a
-  fresh target, never repeating an earlier one. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md).
+  they use helper's choice. The helper always says when the run will start and finish. Regular search
+  runs keep their own schedule (every 3 hours).
+- **Regular searches, every 3 hours** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
+  every 3 hours 28 Nov 9:47 PM PT, because runs take 20-40 minutes and hourly mostly added overlap and noise in
+  the queue): a new search on a fresh target, never repeating an earlier one, about 8 a day. A run is skipped if
+  the previous one is still going (lock file). Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
+  folder and file names keep the word "hourly".
 - **Extra Gaia focus until about 9 Dec 2026** (28 Nov 2026): hourly runs take Gaia DR4 preparation lines
   first (the "Gaia focus" section of the ledger).
 - **Never get worse** (26 Nov 2026): validation scores may only stay the same or improve (scorecard, AGENTS.md).
