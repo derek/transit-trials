@@ -13,6 +13,7 @@
   var PAIR_ZOOM = 6;              // the pair's orbit is drawn this many times larger in the wide view
   var PAIR_PACE = 2;              // days of pair motion shown per second
   var FAST = 365.25;              // calendar days per second in fast-forward
+  var FAST_PAIR = 2;              // pair orbits per second in fast-forward (the true rate, about 365/P a second, is a blur)
   var WIN = 4;                    // hours either side of mid-eclipse in the brightness panel
   var C = {};
 
@@ -324,7 +325,7 @@
       var dt = Math.min((now - S.last) / 1000, 0.1); S.last = now;
       if (S.visible) {
         var o = orbitsAt(S.t);
-        S.Mpair += TAU * PAIR_PACE * dt / o.pair.P;
+        S.Mpair += S.fast ? TAU * FAST_PAIR * dt : TAU * PAIR_PACE * dt / o.pair.P;   // the speed setting drives every panel
         S.t += (S.fast ? FAST : PAIR_PACE) * dt;
         if (S.t >= tEnd) { S.t = t0; S.eclT = null; }
         draw();

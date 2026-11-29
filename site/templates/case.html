@@ -123,7 +123,7 @@
         <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
         <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
       </ul>
-      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the middle panel mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
+      <p class="small">The speed setting runs every panel. In fast forward the pair would really go round about {{ (365.25 / c.orbit_sim.pair_period)|round|int }} times a second, too fast to see, so it is drawn going round twice a second; Slow plays two days a second, so the pair goes round once every {{ '%.1f'|format(c.orbit_sim.pair_period / 2) }} seconds (its orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days). The dashed circles in the middle panel mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
       {% if c.orbit_sim.get("caveat") %}<p class="small">{{ c.orbit_sim.caveat }}</p>{% endif %}
     </form>
   </div>
