@@ -1072,3 +1072,18 @@
   completeness: "Realistic fake planets at 0.5-50 days: 0.7-4 Earth radii 7/60 found (95% range 6-22%), 4 passed the gates (3-16%); 4-10 Earth radii 13/40 found (20-48%), 4 passed (4-23%). Known planets: 0 of 2 found. Source: searches/TTS-0077/data/numbers.json, injections.json, injections_4-10Re.json, toi_recovery.csv"
   source: searches/TTS-0077/README.md
   folders: [searches/TTS-0077/]
+- id: af-dwarfs-north-cvz-s1
+  number: TTS-0078
+  name: Planets around A and F stars, northern continuous-viewing zone (48 brightest)
+  date: 2026-11-29
+  kind: planets
+  sample: "The 48 brightest hot, fast-spinning A and F type stars (6,500-10,000 K, T mag 4.3-8.0) within 8° of the north ecliptic pole, which TESS watched for about 39 sectors each; the first repeating-dip planet search on this kind of star here"
+  result: "Clean negative. 68 new signals cleared the cutoff; 67 failed cheap checks (mostly light wavy between dips from the stars' own pulsations, or an eclipse-like second dip). The one survivor, a 0.002% dip every 0.71 days on TIC 229762720, was ruled out by the deep tests: its shape fits a V or a large body and it does not match the star's density"
+  funnel:
+    - {label: Stars searched, n: 48, note: "real and upside-down; 0 not measured"}
+    - {label: Signals above the cutoff, n: 114, note: "upside-down copy set no higher cutoff than the frozen one"}
+    - {label: New signals, n: 68, note: "46 more match a known NASA TESS signal"}
+    - {label: Passed every cheap test, n: 1}
+    - {label: Survived the deep tests, n: 0}
+  completeness: "Low. Of 24 realistic fake planets (1-6 Earth radii, 0.5-50 days) planted in these light curves, 11 were found (46%, 95% range 28-65%) and 2 passed the cheap checks (8%, 2-26%); 7 of the 9 rejected were lost to the light-wavy-between-dips check, which the stars' pulsations trip. Source: searches/TTS-0078/data/injections.json"
+  source: searches/TTS-0078/README.md
