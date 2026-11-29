@@ -187,3 +187,12 @@ def test_shape_check_needs_evidence_both_ways():
     assert fit.shape_check(sh(0.0, 17), CAL).outcome == UNMEASURED    # cannot tell (TIC 38699429)
     assert fit.shape_check(sh(-0.2, 1.4), CAL).outcome == UNMEASURED
     assert fit.shape_check(sh(math.nan, 1), CAL).outcome == UNMEASURED
+
+
+def test_fit_gives_the_same_answer_every_run():
+    """Go-red: before 29 Nov 2026 the sampler drew from numpy's global random state, so the same star got a
+    different density, impact parameter and size on every run (TIC 278139343: rho 1.46, 1.33, 1.31)."""
+    t, f, s, sd, P, t0 = _transit_lc('planet', 1)
+    np.random.seed(1); a = fit.fit_periodic(t, f, s, sd, P, t0, 0.11, steps=60, walkers=20)
+    np.random.seed(2); b = fit.fit_periodic(t, f, s, sd, P, t0, 0.11, steps=60, walkers=20)
+    assert (a['rho'], a['b'], a['k'], a['t0']) == (b['rho'], b['b'], b['k'], b['t0'])
