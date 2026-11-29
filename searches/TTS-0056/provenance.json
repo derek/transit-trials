@@ -4,13 +4,24 @@
   "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
  },
  "command": [
-  "scripts/leads_deep.py"
+  "scripts/leads_deep.py",
+  "scripts/revet_overstrict.py run",
+  "scripts/revet_overstrict.py record",
+  "scripts/timing_false_alarm.py",
+  "scripts/single_dip_asymmetry.py"
  ],
  "git_dirty": true,
- "git_sha": "824c4dc80162307cbd1f4c57fc85337ff00ae73c",
+ "git_sha": "7f7670b73c5b1d50f1b743dc0a36a1f772e63bb1",
  "inputs": {
+  "cases/TTC-0012/data/triage_A1.csv": "d84eb7565106fb52965c0f5f7362bff042d879bc69607091fdbdc01448d72941",
   "searches/TTS-0056/data/leads_deep.json": "42e077ddb343ffdf34688859a686bb1d2a767c175dd7ad32a0a2145ffe7d08de",
-  "searches/TTS-0056/data/overstrict_signals.csv": "3421adbcf285682211ad88c7bfd515a65347d0ba508fb1ac62a4ee7c4696a7b1"
+  "searches/TTS-0056/data/overstrict_signals.csv": "3421adbcf285682211ad88c7bfd515a65347d0ba508fb1ac62a4ee7c4696a7b1",
+  "searches/TTS-0056/data/revet.jsonl.gz": "712b19f29183919c42d952e3a5cfa64c7a88e5840b75ede4645503e0689a5404",
+  "searches/TTS-0056/data/revet_summary.json": "32834e77d3b5321890377a6b60e219003b548da74203d3aed3cd58e8e7a7bb0a",
+  "searches/TTS-0056/data/single_dip_asymmetry.json": "e243130c46b6c0a292e053b77fe2f93f8bfa72a2cc786b3dfbf417d993a512df",
+  "searches/TTS-0056/data/timing_false_alarm.json": "d3fcd913782f1e78463b66b8ec3e706810b2f4d466bbfac7c3217d57b5bfd7c8",
+  "searches/TTS-0060/data/ceiling12.csv": "e39d80524d30db3742254a9b64195afd79cf402d91569a93b9a75a4746f8db1a",
+  "searches/TTS-0060/data/null_sample_all.csv": "9eb545b9deaa7522c9c16c5273ad52a0f4b67ce44f78d31457224fa50671a863"
  },
  "model": "claude-fable-5-2",
  "packages": {
@@ -28,11 +39,12 @@
   "wotan": "2.1.1"
  },
  "python": "3.13.18",
- "sample": "run1-leads-deep-2026-11-27",
- "unmeasured": "revet_overstrict.py run: 116 of 116 stars unmeasured (archive.stsci.edu reset connections on 2026-11-28), not counted",
- "utc": "2026-11-28T14:10:47Z",
- "verdict_runs": [
-  "2026-11-28_run1-leads-deep-2026-11-27_6864ca",
-  "2026-11-28_run1-leads-deep-2026-11-27_951cb8"
- ]
+ "scripts": [
+  "scripts/leads_deep.py",
+  "scripts/revet_overstrict.py",
+  "scripts/timing_false_alarm.py",
+  "scripts/single_dip_asymmetry.py"
+ ],
+ "unmeasured": 0,
+ "utc": "2026-11-29T05:15:17Z"
 }

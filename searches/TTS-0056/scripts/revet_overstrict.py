@@ -8,7 +8,9 @@ What is done: each star is searched again with the shared toolkit and every peak
 current gates (pipeline.triage_star, periodic_gates_v6), then pipeline.candidate_rows picks the signals. A signal
 "comes back" if a candidate row matches the old period at a ratio n/m <= 3.
    python3 scripts/revet_overstrict.py list     -> data/overstrict_signals.csv   (from the verdicts table)
-   python3 scripts/revet_overstrict.py run      -> data/revet.jsonl.gz, data/revet_summary.json"""
+   python3 scripts/revet_overstrict.py run      -> data/revet.jsonl.gz, data/revet_summary.json
+   python3 scripts/revet_overstrict.py record   -> one screened row per star and one verdict row per signal judged
+                                                   today, in the shared verdicts table (needs TT_MODEL)"""
 import sys, os, json, gzip, time, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools')); sys.path.insert(0, '/mnt/project-files/shared-data')
@@ -89,5 +91,21 @@ def run():
     print(json.dumps({k: v for k, v in summ.items() if k != 'passing'})); print('passing now:', summ['passing'])
 
 
+def record_rows():
+    from transit import record
+    rec = record.Recorder(sample='audit-revet-overstrict-2026-11-28', threshold_version='periodic_gates_v6',
+                          model=os.environ['TT_MODEL'], source='searches/TTS-0056/data/revet.jsonl.gz')
+    n = 0
+    for line in gzip.open(os.path.join(DATA, 'revet.jsonl.gz'), 'rt'):
+        r = json.loads(line)
+        if 'error' in r:
+            rec.unmeasured(r['tic'], 'verdict', r['error']); continue
+        sde = [x['sde'] for x in r['signals'] if x.get('sde') is not None]
+        rec.screened(r['tic'], len(r['signals']), max(sde) if sde else None)
+        for x in r['signals']:
+            rec.verdict(r['tic'], f"P={x['P']:.5f}d", 'pass' if x['verdict'] == 'PASS' else 'fail', x['verdict']); n += 1
+    print(n, 'verdict rows;', rec.flush())
+
+
 if __name__ == '__main__':
-    {'list': make_list, 'run': run}[sys.argv[1]]()
+    {'list': make_list, 'run': run, 'record': record_rows}[sys.argv[1]]()

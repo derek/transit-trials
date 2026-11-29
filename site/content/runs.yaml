@@ -782,13 +782,16 @@
   date: 2026-11-28
   kind: planets
   sample: "The two weak leads of planet run 1 (TIC 167088080 and TIC 289623211), and 330 signals on 116 stars that were rejected by two cheap checks later found too strict"
-  result: "Half done. Of the two old leads, TIC 167088080 passes today's cheap checks but fails the independent LEO-Vetter false-alarm test, so it is not a candidate. TIC 289623211 passes every test that could be measured, with a false-positive probability of 9.5% (strong candidates need under 1.5%): not ruled out and not strong, so it stays an unconfirmed signal. The re-check of the 330 rejected signals has no result yet: a NASA download address was refusing connections"
+  result: "Of the two old leads, TIC 167088080 fails the independent LEO-Vetter false-alarm test, so it is not a candidate. TIC 289623211 passes every test that could be measured, with a false-positive probability of 9.5% (strong candidates need under 1.5%); it stays an unconfirmed signal (case TTC-0025, listed under planet run 1, the search that first flagged it). Of the 330 signals once rejected by two over-strict checks, 47 are found again and none passes today's checks, so no candidate was lost to them"
   funnel:
     - {label: Old leads re-tested, n: 2}
     - {label: Passed today's cheap checks, n: 2}
     - {label: Ruled out by a deep test, n: 1, note: "TIC 167088080: fails LEO-Vetter"}
     - {label: Not ruled out, n: 1, note: "TIC 289623211: false-positive probability 9.5% (range 8.9-10.0% over 20 runs), shape test not measured; an unconfirmed signal"}
-  completeness: "Not a search. The re-check of 330 signals rejected by over-strict checks is listed (searches/TTS-0056/data/overstrict_signals.csv) and waits for the archive"
+    - {label: Old over-strict rejections re-checked, n: 330, note: "on 116 stars"}
+    - {label: Found again by today's search, n: 47}
+    - {label: Pass today's checks, n: 0}
+  completeness: "Not a search. Every one of the 330 listed signals (116 stars) was searched and judged again; none came back not measured"
   source: searches/TTS-0056/README.md
 - id: gaia-dr4-search1-tier1-cvz
   number: TTS-0058
