@@ -61,6 +61,13 @@ def test_ads_terms_use_bare_number_and_aliases_not_old_gaia():
     assert 'Gaia DR2 5268829762908402560' not in t and 'TIC 300560295' not in t
 
 
+def test_ads_terms_drop_simbad_type_prefixes():
+    # HD 22220 is SIMBAD's 'V* CU Cam'; searched verbatim it matched no paper and a published triple was missed
+    t = lit.ads_terms(418292424, ['V* CU Cam', '** CHR 62', 'NAME Some Star', 'HD 22220', 'Cl* NGC 1 X 2'])
+    assert 'CU Cam' in t and 'CHR 62' in t and 'Some Star' in t and 'HD 22220' in t and 'NGC 1 X 2' in t
+    assert not any(x.startswith(('V*', '*', 'NAME', 'Cl*')) for x in t)
+
+
 def test_outage_is_unmeasured_never_nothing_found():
     down = dict(simbad_names=_down, simbad_refs=_down, ads_search=_down, vizier_cone=_down, vsx_at=_down,
                 star_position=lambda t: (1.0, 2.0))

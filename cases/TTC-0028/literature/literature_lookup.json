@@ -1,6 +1,6 @@
 {
  "tic": 233193944,
- "checked_utc": "2026-11-29T09:34:09Z",
+ "checked_utc": "2026-11-29T16:15:08Z",
  "status": "found",
  "names": [
   "TIC 233193944",
@@ -233,10 +233,10 @@
   },
   {
    "source": "ADS full text",
-   "query": "full:\"** CHR 62\"",
-   "status": "unmeasured",
-   "n": null,
-   "error": "api.adsabs.harvard.edu: HTTP 400",
+   "query": "full:\"CHR 62\"",
+   "status": "ok",
+   "n": 5,
+   "error": null,
    "core": true
   },
   {
@@ -541,6 +541,17 @@
    "year": "1997",
    "first_author": "Perryman, M. A. C.",
    "pub": "Astronomy and Astrophysics"
+  },
+  {
+   "id": "1999A&AS..140..287B",
+   "url": "https://ui.adsabs.harvard.edu/abs/1999A%26AS..140..287B/abstract",
+   "via": [
+    "ADS full:\"CHR 62\""
+   ],
+   "title": "Binary star speckle measurements during 1992-1997 from the SAO 6-m and 1-m telescopes in Zelenchuk",
+   "year": "1999",
+   "first_author": "Balega, I. I.",
+   "pub": "Astronomy and Astrophysics Supplement Series"
   },
   {
    "id": "2004A&A...418..989N",
@@ -908,6 +919,17 @@
    "pub": "Nature"
   },
   {
+   "id": "2017arXiv171205289L",
+   "url": "https://ui.adsabs.harvard.edu/abs/2017arXiv171205289L/abstract",
+   "via": [
+    "ADS full:\"CHR 62\""
+   ],
+   "title": "A Data Driven Approach for Resting-state EEG signal Classification of Schizophrenia with Control Participants using Random Matrix Theory",
+   "year": "2017",
+   "first_author": "Liu, Haichun",
+   "pub": "arXiv e-prints"
+  },
+  {
    "id": "2018A&A...609A.116R",
    "url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...609A.116R/abstract",
    "via": [
@@ -973,6 +995,17 @@
    "year": "2019",
    "first_author": "Schofield, Mathew",
    "pub": "The Astrophysical Journal Supplement Series"
+  },
+  {
+   "id": "2019EPoll.250..934H",
+   "url": "https://ui.adsabs.harvard.edu/abs/2019EPoll.250..934H/abstract",
+   "via": [
+    "ADS full:\"CHR 62\""
+   ],
+   "title": "Impacts of hazardous metals and PAHs in fine and coarse particles with long-range transports in Taipei City",
+   "year": "2019",
+   "first_author": "Hsu, Chin-Yu",
+   "pub": "Environmental Pollution"
   },
   {
    "id": "2019MNRAS.490.3158C",
@@ -1132,6 +1165,17 @@
    "pub": "Nature"
   },
   {
+   "id": "2024ScTEn.95777583Z",
+   "url": "https://ui.adsabs.harvard.edu/abs/2024ScTEn.95777583Z/abstract",
+   "via": [
+    "ADS full:\"CHR 62\""
+   ],
+   "title": "Random forest insights in prioritizing factors and risk areas of soil polycyclic aromatic hydrocarbons in an urban agglomeration area",
+   "year": "2024",
+   "first_author": "Zhang, Yan",
+   "pub": "Science of the Total Environment"
+  },
+  {
    "id": "2025A&A...703A.240K",
    "url": "https://ui.adsabs.harvard.edu/abs/2025A%26A...703A.240K/abstract",
    "via": [
@@ -1185,6 +1229,17 @@
    "year": "2026",
    "first_author": "Yoshikawa, Yoko",
    "pub": "Nature Communications"
+  },
+  {
+   "id": "2026arXiv260404593K",
+   "url": "https://ui.adsabs.harvard.edu/abs/2026arXiv260404593K/abstract",
+   "via": [
+    "ADS full:\"CHR 62\""
+   ],
+   "title": "Ruling Out to Rule In: Contrastive Hypothesis Retrieval for Medical Question Answering",
+   "year": "2026",
+   "first_author": "Kim, Byeolhee",
+   "pub": "arXiv e-prints"
   }
  ],
  "catalogue_rows": [
@@ -2533,7 +2588,12 @@
  "compare_with_case_page": {
   "both": [
    "1976A&AS...23..277C",
-   "2022ApJS..258...16P"
+   "2022ApJS..258...16P",
+   "2024A&A...692A.247B",
+   "2006A&A...450..681T",
+   "2007A&A...464..377F",
+   "2022A&A...657A...7K",
+   "2021ApJS..254...42B"
   ],
   "page_only": [],
   "not_checkable": [
@@ -2552,14 +2612,13 @@
    "1995A&AS..114..269D",
    "1995GCTP..C......0V",
    "1997A&A...323L..49P",
+   "1999A&AS..140..287B",
    "2004A&A...418..989N",
    "2004A&A...424..727P",
    "2005AJ....129.2420M",
    "2005yCat.3244....0G",
-   "2006A&A...450..681T",
    "2006A&A...450..735M",
    "2006AstL...32..759G",
-   "2007A&A...464..377F",
    "2007A&A...474..653V",
    "2008AN....329...44C",
    "2008AstL...34..405K",
@@ -2585,30 +2644,31 @@
    "2017AJ....154..115H",
    "2017EnvMM..58..451V",
    "2017Natur.547..453V",
+   "2017arXiv171205289L",
    "2018A&A...609A.116R",
    "2018AJ....155...39O",
    "2018SciBu..63.1411Z",
    "2019A&A...623A..72K",
    "2019AJ....157..216W",
    "2019ApJS..241...12S",
+   "2019EPoll.250..934H",
    "2019MNRAS.490.3158C",
    "2019NatCo..10.5143G",
    "2020ApJS..247...11R",
-   "2021ApJS..254...42B",
    "2021JMoSt123530200K",
-   "2022A&A...657A...7K",
    "2022ApJS..259...50S",
    "2023ApJS..266...18Z",
    "2023ApJS..268....4F",
    "2024A&A...692A.150B",
-   "2024A&A...692A.247B",
    "2024Heliy..1027301M",
    "2024Natur.626..401F",
+   "2024ScTEn.95777583Z",
    "2025A&A...703A.240K",
    "2025AJ....170..287V",
    "2025ApJS..276...57G",
    "2025NatSR..15.4340C",
-   "2026NatCo..17.8809Y"
+   "2026NatCo..17.8809Y",
+   "2026arXiv260404593K"
   ]
  }
 }
