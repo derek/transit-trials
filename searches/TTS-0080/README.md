@@ -1,4 +1,4 @@
-# TTS-0079: checking a known quadruple star (TIC 454140642)
+# TTS-0080: checking a known quadruple star (TIC 454140642)
 
 **Result: the published orbits pass a hold-out test.** Started from Kostov et al. (2021)'s orbits and run forward with
 gravity, they predict the 9 clean eclipses TESS recorded from November 2025 to January 2026, almost five years after the

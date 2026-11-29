@@ -11,7 +11,7 @@ coming within 1.26 times the Earth-Sun distance. All three orbits lie within hal
 colleagues worked this out in 2021 from TESS, older sky surveys (WASP, ASAS-SN), eclipse timing from the ground and
 spectra that show all four stars' lines. This is their find, not ours.
 
-## What we checked (29 Nov 2026, [TTS-0079](../../searches/TTS-0079/README.md))
+## What we checked (29 Nov 2026, [TTS-0080](../../searches/TTS-0080/README.md))
 
 1. **The eclipses, timed again.** We timed all 28 dips in TESS sectors 5 (2018), 32 (2020) and 98 (Nov 2025 - Jan 2026).
    Of the 15 clean 2018-2020 eclipses that the paper also timed, 12 agree to within a minute; three of pair B's
@@ -54,7 +54,7 @@ paper's numbers), so the two stars now pass a little closer in front of each oth
 ## Files
 
 - `scripts/tess_eclipses.py`, `scripts/nbody.py`, `scripts/compare.py`, `scripts/centroid.py`, `scripts/figures.py`,
-  `scripts/make_quad_sim.py` (in that order; method in [TTS-0079](../../searches/TTS-0079/README.md)).
+  `scripts/make_quad_sim.py` (in that order; method in [TTS-0080](../../searches/TTS-0080/README.md)).
 - `data/kostov2021_table6.json` (published numbers, copied by hand), `data/kostov2021_eclipse_times.csv` (the paper's
   Tables 4-5), `data/tess_eclipses.csv`, `data/compare.json`, `data/model_eclipses.csv`, `data/centroid.json`.
 - `quad-sim.json`: data for the orbit player on the case page (a picture of the published model).
