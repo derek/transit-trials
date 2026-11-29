@@ -537,3 +537,54 @@ TTC-0031:   # Cinder
     - Gaia's new data should show the orbit again and the eclipses in its own brightness measurements.
     - Read the star's public infrared spectra for speed changes.
   finish: Gaia's new data and spectra would confirm the three-body system and weigh it.
+
+TTC-0032:   # Chorus
+  glance:
+    - ["5.5 days", "two Sun-like stars eclipse each other"]
+    - ["2.1 years", "a third star circles the pair"]
+    - ["7 minutes", "how early or late the eclipses run"]
+    - ["464", "light-years away"]
+  answers:
+    real: The drift is 101 times bigger than the star's own noise can fake, both kinds of eclipse move together, and an orbit fitted to the early eclipses predicted the later ones.
+    here: The eclipses sit on this star; no neighbour is bright enough to fake them.
+    what: A third star of at least about a Sun circles the pair every 764 days, and Gaia already sees the system's path curving.
+    new: Nobody has reported a third star.
+  change_mind: If Gaia's new data shows no 2.1-year orbit in the star's position, the third-star reading is wrong.
+  next:
+    - Gaia's new data should show the 2.1-year orbit in the star's position.
+    - Spectra to weigh the pair and look for the third star's own light.
+  finish: Seeing the orbit in Gaia's data would confirm the third star.
+
+TTC-0033:   # Glare
+  glance:
+    - ["3.4 days", "a bright white star and a fainter one eclipse each other"]
+    - ["3.7 years", "the third star's orbit, timed by us"]
+    - ["8 minutes", "how early or late the eclipses run"]
+    - ["602", "light-years away"]
+  answers:
+    real: The drift is 41 times bigger than the star's own noise can fake, both kinds of eclipse move together, and an orbit fitted to the early eclipses predicted the later ones.
+    here: The eclipses sit on this star; no neighbour is bright enough to fake them.
+    what: A third star of about a Sun circles the pair every 3.7 years on an oval orbit, hidden in the bright star's glare.
+    new: {lead: Partly, text: "Astronomers found the third star in 2007 from its spectrum; its 3.7-year orbit is the new part."}
+  change_mind: If Gaia's new data shows no 3.7-year orbit, or a very different one, our timing orbit is wrong.
+  next:
+    - Gaia's new data should show the 3.7-year orbit in the star's position.
+    - Read the 2007 paper in full and check its third-star speeds against our orbit.
+  finish: Seeing the orbit in Gaia's data would confirm the timing orbit.
+
+TTC-0034:   # Huddle
+  glance:
+    - ["33 hours", "two red dwarfs eclipse each other"]
+    - ["322 days", "the third star's orbit, timed by us"]
+    - ["1.7 minutes", "how early or late the eclipses run"]
+    - ["156", "light-years away"]
+  answers:
+    real: The drift is 22 times bigger than the star's own noise can fake, an orbit fitted to the early eclipses predicted the later ones, and the third star's own speeds from 2013 and 2016 fit the same orbit.
+    here: The eclipses sit on this star; no neighbour is bright enough to fake them.
+    what: A small third star, about a fifth of the Sun, circles the pair every 322 days at roughly the Earth's distance from the Sun.
+    new: {lead: Partly, text: "Astronomers found the third star in 2018 from its spectrum and thought it far away; its 322-day orbit is the new part."}
+  change_mind: If Gaia's new data shows no 322-day orbit, or a period near 230 days, our timing orbit is wrong.
+  next:
+    - Gaia's new data should show the 322-day orbit in the star's position.
+    - Spectra at a few points of the orbit would weigh the third star directly.
+  finish: Seeing the orbit in Gaia's data would confirm the timing orbit.
