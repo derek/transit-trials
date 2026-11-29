@@ -1,7 +1,7 @@
 {
  "note": "Best-so-far validation scores (tools/scorecard.py). Only ever moves up: write it with python3 tools/scorecard.py --update-baseline, never by hand.",
- "updated": "2026-11-28",
- "calibration": "periodic_gates_v6",
+ "updated": "2026-11-29",
+ "calibration": "periodic_gates_v7",
  "metrics": {
   "toi_signals_pass": 10,
   "null_false_alarms": 0,
@@ -17,15 +17,18 @@
   "deep_inject_pass": 51,
   "cbp_planets_pass": 5,
   "cbp_false_alarms": 0,
-  "deep_long_toi_found": 41,
-  "deep_long_toi_pass": 21,
+  "deep_long_toi_found": 42,
+  "deep_long_toi_pass": 22,
   "deep_long_inject_found": 29,
   "deep_long_inject_pass": 14,
   "pooled_null_false_alarms": 0,
   "small_planets_kept": 52,
   "small_fps_caught": 38,
   "deep_phys_inject_found": 22,
-  "deep_phys_inject_pass": 15
+  "deep_phys_inject_pass": 15,
+  "deep_young_found": 11,
+  "deep_young_pass": 4,
+  "deep_must_pass": 2
  },
  "deep_sample": {
   "n_null": 100,
