@@ -31,7 +31,9 @@ def patch(root=None):
             s = re.sub(r'^(from numpy import\s*)\(([^)]*)\)', drop_int, s, flags=re.M)
             s = re.sub(r'^(from numpy import\s*)((?:[^\n\\]|\\\n)*)$', lambda m: drop_int(m) if re.search(r'\bint\b', m.group(2)) else m.group(0), s, flags=re.M)
             s = s.replace('from scipy.integrate import trapz', 'from scipy.integrate import trapezoid as trapz')
-            s = re.sub(r'^(from numpy import[^\n]*?)\btrapz\b(?! as)', r'\1trapezoid as trapz', s, flags=re.M)   # numpy 2 renamed it
+            s = re.sub(r'^(from numpy import[^\n]*?)(?<!as )\btrapz\b(?! as)', r'\1trapezoid as trapz', s, flags=re.M)   # numpy 2 renamed it
+            while 'trapezoid as trapezoid as' in s:       # undo a double edit by older diplo-setup runs
+                s = s.replace('trapezoid as trapezoid as', 'trapezoid as')
             if s != o:
                 open(p, 'w').write(s); n += 1
     return n, root
@@ -39,16 +41,22 @@ def patch(root=None):
 
 def triceratops_ok():
     """True if TRICERATOPS imports; its test is 'not measured' otherwise, never a pass."""
+    import contextlib, io
     try:
-        import triceratops.triceratops  # noqa: F401
+        with contextlib.redirect_stdout(io.StringIO()):      # astroquery prints the Gaia archive's status page
+            import triceratops.triceratops  # noqa: F401
         return True
     except Exception:
         return False
 
 
 def main(argv=None):
+    from .progress import hide_library_notices
+    hide_library_notices()
     n, root = patch()
     print(f'patched {n} files in {root}')
+    print('checking that TRICERATOPS imports (the first time can take a few minutes: '
+          'Python compiles its parts and builds a font list)...', flush=True)
     ok = triceratops_ok()
     print('TRICERATOPS imports: ' + ('yes' if ok else 'NO (its false-positive test will be "not measured")'))
     return 0 if ok else 1

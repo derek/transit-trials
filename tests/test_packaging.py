@@ -125,3 +125,18 @@ def test_cache_outside_the_project_goes_to_the_home_folder(monkeypatch, tmp_path
     assert lc.ROOT == str(tmp_path / '.cache' / 'diplo' / 'shared')
     monkeypatch.setenv('LCCACHE_ROOT', '/somewhere')
     assert _repo_lccache().ROOT == '/somewhere'
+
+
+def test_diplo_setup_patch_is_safe_to_run_again(tmp_path):
+    """Running diplo-setup twice must not edit the same line twice (it once wrote
+    `trapezoid as trapezoid as trapz`, which stopped TRICERATOPS importing); it also repairs that."""
+    from transit.fix_pytransit import patch
+    f = tmp_path / 'ldmodel.py'
+    f.write_text('from numpy import linspace, trapz, sqrt, int\n')
+    patch(str(tmp_path))
+    once = f.read_text()
+    assert once == 'from numpy import linspace, trapezoid as trapz, sqrt\n'
+    assert patch(str(tmp_path))[0] == 0 and f.read_text() == once
+    f.write_text('from numpy import linspace, trapezoid as trapezoid as trapz, sqrt\n')
+    patch(str(tmp_path))
+    assert f.read_text() == once
