@@ -778,14 +778,19 @@
   source: searches/TTS-0057/README.md
 - id: fresh-scorecard-fs01
   number: TTS-0069
-  name: Fresh-star scorecard, set 1 (drawn; results to follow)
+  name: Fresh-star scorecard, set 1 (start score)
   date: 2026-11-29
   kind: planets
   sample: "220 stars that nothing in the project had used: 40 settled NASA planets and 40 settled false positives (under 8 Earth radii, 0.5-30 days), 100 stars to search upside down and 40 stars that each get one realistic fake planet, drawn at random with a seed fixed by rules written down first"
-  result: "Not scored yet. This is a check for overfitting: the fixed scorecard uses the same stars every time, so once a month the method is scored on fresh stars too and compared. The rules, the seed and the draw were fixed before any star was tested"
+  result: "No sign of overfitting at the start score: on fresh stars the method kept 25 of 39 settled planets (64%, against 67% on the fixed scorecard), let 1 upside-down signal through in 100 stars (0 on the fixed ones) and found 13 of 40 realistic fake planets (against 22 of 40), all within chance by the rule set beforehand. The fake-planet gap is the closest to a warning and will be checked again at the end score on 1 Jan 2027"
   funnel:
     - {label: Stars drawn, n: 220, note: "40 planets from 85 eligible, 40 false positives from 119, 100 upside-down stars and 40 fake hosts; 50,872 already-used stars left out"}
+    - {label: Stars searched, n: 219, note: "1 planet unmeasured: no TESS-SPOC light curve in the archive"}
+    - {label: Settled planets found and passing, n: 25, note: "of 39 (95% range 48-77%); fixed scorecard 16 of 24"}
+    - {label: Realistic fakes found, n: 13, note: "of 40 (20-48%); fixed scorecard 22 of 40 (40-69%)"}
+    - {label: Upside-down false alarms, n: 1, note: "in 100 stars (0.2-5.4%); fixed scorecard 0 in 100"}
   completeness: "Not a search. Rules and comparisons are pre-registered in searches/TTS-0069/prereg/PREREGISTRATION.md; how the monthly sets work: docs/FRESH_SCORECARD.md"
+  finished_utc: 2026-11-29T07:21:28Z
   source: searches/TTS-0069/README.md
 - id: audit-rechecks
   number: TTS-0056
