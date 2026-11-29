@@ -75,6 +75,7 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 | [`TTS-0066/`](TTS-0066/) | Gaia DR4 black hole search: 16 more planted orbits for our own refit (GB5) | 2026-11-28 | Code check: 14/16 kept; pooled with TTS-0065 23/28 (95% 64-92%); 10/10 at 10+ Suns, 8/11 at 5-10 Suns | none (new) |
 | [`TTS-0067/`](TTS-0067/) | Self-lensing flashes (brightenings) from dark partners in 205 edge-on Gaia DR3 orbital binaries | 2026-11-28 | Clean negative: 0 flashes above the upside-down cutoff; fake 0.3% flashes found 43/205 (16-27%); ~0.3 detections expected | none (new) |
 | [`TTS-0069/`](TTS-0069/) | Fresh-star scorecard, set FS-01: 220 stars nothing had used, to check for overfitting (drawn; not scored yet) | 2026-11-29 | Not scored yet. Rules and seed fixed and pushed before the draw | none (new) |
+| [`TTS-0070/`](TTS-0070/) | Planets around the nearest stars: every star within 20 parsecs with a TESS light curve (2,037 stars) | 2026-11-29 | Clean negative. Two new signals passed the cheap checks and both were ruled out as false alarms by LEO-Vetter; 34 of 46 known planets and candidates re-found | `nearby-20pc-census` |
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.
