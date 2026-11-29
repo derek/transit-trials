@@ -1007,6 +1007,9 @@ def test_every_case_gets_a_short_card(built):
     assert 'Planet probability' not in decoy and 'False positive' in decoy
     assert ' hidden>' in decoy.split('\n')[0]            # Derek, 2026-11-29: ruled-out cases hidden from the list...
     assert 'href="?verdict=convicted"' in full            # ... one link away; their own pages stay
+    # Derek, 2026-11-29: each card shows its interest score as a full-width bar with the number and an (i)
+    assert cards.count('class="interest"') == n and cards.count('class="ibar" style="--w: 100.0%"') >= 1
+    assert cards.count('aria-label="What the interest score means"') == n
 
 
 def test_card_numbers_keep_their_units():
