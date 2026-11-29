@@ -1,0 +1,152 @@
+{
+ "stars_in_sample": 400,
+ "stars_searched": 400,
+ "stars_unmeasured": 0,
+ "unmeasured_reasons": [],
+ "events_ses_gt7": {
+  "real": 3849,
+  "null": 3410
+ },
+ "pass_all_gates_but_ses": {
+  "null": 7,
+  "real": 4
+ },
+ "null_max_after_gates": {
+  "short_lt6h": {
+   "ses": 23.04,
+   "tic": 277317887,
+   "t": 1745.419,
+   "dur_h": 2.0
+  },
+  "long_6h_plus": {
+   "ses": 14.14,
+   "tic": 149390282,
+   "t": 2318.021,
+   "dur_h": 11.0
+  }
+ },
+ "frozen_v2_cutoffs": {
+  "short_lt6h": 30.93,
+  "long_6h_plus": 11.03
+ },
+ "cutoffs_used": {
+  "short_lt6h": 30.93,
+  "long_6h_plus": 14.14
+ },
+ "real_above_cutoff": [],
+ "best_real_passing_gates": {
+  "tic": 243332185,
+  "t": 3550.87932671752,
+  "dur_h": 3.0,
+  "depth": 0.0018662308196181014,
+  "ses": 11.18317609604911,
+  "rp_re": 3.963137298087094
+ },
+ "real_passing_gates_below_cut": 4,
+ "first_fail_counts": {
+  "real": {
+   "C1": 1044,
+   "K1": 330,
+   "C4": 261,
+   "K0": 365,
+   "C2": 873,
+   "C9": 353,
+   "C8": 268,
+   "C5": 144,
+   "C3": 50,
+   "C10": 89,
+   "C6": 66,
+   "C7": 2
+  },
+  "null": {
+   "C1": 924,
+   "C2": 772,
+   "K0": 226,
+   "K1": 261,
+   "C9": 324,
+   "C8": 224,
+   "C3": 61,
+   "C4": 239,
+   "C5": 161,
+   "C6": 65,
+   "C10": 88,
+   "C7": 57,
+   "A1": 1
+  }
+ },
+ "injections": {
+  "2_Re": {
+   "n": 100,
+   "found": 47,
+   "pass_gates": 23,
+   "recovered": 0,
+   "recovered_95": [
+    0,
+    0.037
+   ],
+   "median_depth_ppm": 591,
+   "median_dur_h": 6.1,
+   "first_fail": {
+    "C10": 5,
+    "C4": 4,
+    "C2": 4,
+    "C3": 3
+   }
+  },
+  "3_Re": {
+   "n": 100,
+   "found": 74,
+   "pass_gates": 38,
+   "recovered": 8,
+   "recovered_95": [
+    0.041,
+    0.15
+   ],
+   "median_depth_ppm": 1330,
+   "median_dur_h": 5.7,
+   "first_fail": {
+    "C10": 13,
+    "C8": 5,
+    "C4": 4,
+    "C3": 4
+   }
+  },
+  "4_Re": {
+   "n": 100,
+   "found": 91,
+   "pass_gates": 35,
+   "recovered": 19,
+   "recovered_95": [
+    0.125,
+    0.278
+   ],
+   "median_depth_ppm": 2364,
+   "median_dur_h": 5.8,
+   "first_fail": {
+    "C8": 17,
+    "C10": 14,
+    "C4": 7,
+    "C5": 7
+   }
+  },
+  "6_Re": {
+   "n": 100,
+   "found": 97,
+   "pass_gates": 31,
+   "recovered": 26,
+   "recovered_95": [
+    0.184,
+    0.354
+   ],
+   "median_depth_ppm": 5319,
+   "median_dur_h": 6.3,
+   "first_fail": {
+    "C10": 16,
+    "C4": 15,
+    "C5": 10,
+    "C2": 9
+   }
+  }
+ },
+ "n_injections": 400
+}

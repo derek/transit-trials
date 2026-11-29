@@ -449,6 +449,24 @@ def pred_view(p, c, today=None):
     return v
 
 
+def link_case_searches(cases, runs):
+    """Header field "Found by" / "Tested by": the search (TTS-NNNN) named in found.run, plus every other
+    search the case file points to (a searches/TTS-NNNN path in a link, fact or test), as "also tested in"."""
+    by_number = {r['number']: r for r in runs}
+    for c in cases:
+        if not c['run'].get('number'):
+            raise SchemaError(f'{c["id"]}: found.run "{c["found"]["run"]}" has no search number (TTS-NNNN) in runs.yaml')
+        text = open(os.path.join(ROOT, 'cases', c['folder'], 'case.yaml'), encoding='utf-8').read()
+        also = []
+        for n in dict.fromkeys(re.findall(r'searches/(TTS-\d{4})\b', text)):
+            if n not in by_number:
+                raise SchemaError(f'{c["id"]}: case.yaml points to searches/{n}, which has no run in site/content/runs.yaml')
+            if n != c['run']['number']:
+                also.append(by_number[n])
+        c['found_label'] = 'Found by' if c['origin'] == 'own' else 'Tested by'
+        c['also_runs'] = sorted(also, key=lambda r: r['number'])
+
+
 def repo_href(site, case_dir, href):
     if re.match(r'https?://', href):
         return href
@@ -1716,6 +1734,7 @@ def build():
         if c['found']['run'] not in run_ids:
             raise SchemaError(f'{c["id"]}: found.run "{c["found"]["run"]}" is not in site/content/runs.yaml')
         c['run'] = next(r for r in runs if r['id'] == c['found']['run'])
+    link_case_searches(cases, runs)
 
     used = [k for k in tests if any(t['test'] == k for c in cases for t in c['tests'])]
     env_used = set(used)

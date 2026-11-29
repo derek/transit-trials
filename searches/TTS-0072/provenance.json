@@ -1,0 +1,35 @@
+{
+ "calibration": {
+  "calibration/single_transit_gates_v2.yaml": "99e152674b6ec395284ba888b51ac51c56eaa03e63f0d714179f4520600941c4"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "1c54ff54af98c225caf2535a08fa39a4a115008e",
+ "inputs": {
+  "searches/TTS-0072/data/events.csv": "7a49a5793499733012dfa9cfc7f5f462c8c5b1f2ffb1d934058690e7231c5f91",
+  "searches/TTS-0072/data/inject.jsonl": "aec3f144a456fee5d80f50e781619b24c02823205f06e4e39c4304b481b2dbc3",
+  "searches/TTS-0072/data/sample.csv": "e686ff8838b54cc1c61e4e37dd9626f045b2ea5eb11e45b4d371b032e0996b77",
+  "searches/TTS-0072/data/search.jsonl.gz": "49e79e9520ff758ee7892d67bf8bce5ca801d4465b4f5296355164859850705c"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_sample.py; s02_search.py; s03_gates.py; s04_inject.py; s05_analyse.py; s06_verdicts.py",
+ "sample": "single-transit-k-dwarfs-s1",
+ "source_list": "/mnt/project-files/discovery-tess-planets/candidate3/data/targets3.csv",
+ "unmeasured": 0,
+ "utc": "2026-11-29T10:02:19Z"
+}

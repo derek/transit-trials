@@ -1,0 +1,111 @@
+{
+ "set": "FS-01",
+ "label": "start",
+ "utc": "2026-11-29T07:21:28Z",
+ "method_commit": "afd266920635b452e978e566cb7362c78bf9f44d",
+ "calibration": "periodic_gates_v6",
+ "baseline_updated": "2026-11-28",
+ "metrics": {
+  "fresh_planets_found": 33,
+  "fresh_planets_pass": 25,
+  "fresh_fps_found": 36,
+  "fresh_fps_pass": 17,
+  "fresh_null_false_alarms": 1,
+  "fresh_fakes_found": 13,
+  "fresh_fakes_pass": 11
+ },
+ "counts": {
+  "trials": {
+   "planet": 40,
+   "false_positive": 40,
+   "upside_down": 100,
+   "fake_host": 40
+  },
+  "unmeasured": {
+   "planet": 1,
+   "false_positive": 0,
+   "upside_down": 0,
+   "fake_host": 0
+  },
+  "measured": {
+   "planet": 39,
+   "false_positive": 40,
+   "upside_down": 100,
+   "fake_host": 40
+  },
+  "fakes_not_planted": 0
+ },
+ "comparisons": [
+  {
+   "line": "fresh_planets_pass",
+   "baseline_line": "deep_toi_pass",
+   "fresh": 25,
+   "fresh_n": 39,
+   "fresh_range": [
+    0.484,
+    0.773
+   ],
+   "fixed": 16,
+   "fixed_n": 24,
+   "fixed_range": [
+    0.467,
+    0.82
+   ],
+   "warning": false
+  },
+  {
+   "line": "fresh_null_false_alarms",
+   "baseline_line": "deep_null_false_alarms",
+   "fresh": 1,
+   "fresh_n": 100,
+   "fresh_range": [
+    0.002,
+    0.054
+   ],
+   "fixed": 0,
+   "fixed_n": 100,
+   "fixed_range": [
+    0.0,
+    0.037
+   ],
+   "warning": false
+  },
+  {
+   "line": "fresh_fakes_found",
+   "baseline_line": "deep_phys_inject_found",
+   "fresh": 13,
+   "fresh_n": 40,
+   "fresh_range": [
+    0.201,
+    0.48
+   ],
+   "fixed": 22,
+   "fixed_n": 40,
+   "fixed_range": [
+    0.398,
+    0.693
+   ],
+   "warning": false
+  },
+  {
+   "line": "fresh_fakes_pass",
+   "baseline_line": "deep_phys_inject_pass",
+   "fresh": 11,
+   "fresh_n": 40,
+   "fresh_range": [
+    0.161,
+    0.428
+   ],
+   "fixed": 15,
+   "fixed_n": 40,
+   "fixed_range": [
+    0.242,
+    0.53
+   ],
+   "warning": false
+  }
+ ],
+ "warnings": [],
+ "seconds": 3562,
+ "model": "claude-opus-5-5"
+}

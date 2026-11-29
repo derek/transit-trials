@@ -1,0 +1,149 @@
+{
+ "test": "fpp.triceratops",
+ "outcome": "info",
+ "value": 0.28134890602595747,
+ "cut": "FPP < 0.015 and NFPP < 0.001 validate (failing does not rule out); neighbours the pixel test excluded are left out",
+ "reason": "mean of 10 runs: FPP 0.281 (range 0.219 to 0.326), NFPP 0 (range 0 to 0); 2 neighbour(s) the pixel test excluded left out; not validated (needs < 0.015 and NFPP < 0.001); not a rejection",
+ "extra": {
+  "NFPP": 0.0,
+  "top": [
+   [
+    445886244,
+    "TP",
+    0.49527927034724284
+   ],
+   [
+    445886244,
+    "PTP",
+    0.22073734742284423
+   ],
+   [
+    445886244,
+    "STP",
+    0.15629996917373673
+   ],
+   [
+    445886244,
+    "SEB",
+    0.10631725701215017
+   ],
+   [
+    445886244,
+    "PEB",
+    0.01914363688005032
+   ]
+  ],
+  "runs": [
+   [
+    0.2936093953398652,
+    0.0
+   ],
+   [
+    0.24404758969727314,
+    0.0
+   ],
+   [
+    0.2824753731165389,
+    0.0
+   ],
+   [
+    0.32626382603567505,
+    0.0
+   ],
+   [
+    0.21947783504101148,
+    0.0
+   ],
+   [
+    0.2843141063022975,
+    0.0
+   ],
+   [
+    0.2857817388305961,
+    0.0
+   ],
+   [
+    0.3013358252265662,
+    0.0
+   ],
+   [
+    0.2934896076341881,
+    0.0
+   ],
+   [
+    0.28269376303556326,
+    0.0
+   ]
+  ],
+  "FPP_sd": 0.029749847478375533,
+  "NFPP_sd": 0.0,
+  "FPP_range": [
+   0.21947783504101148,
+   0.32626382603567505
+  ],
+  "NFPP_range": [
+   0.0,
+   0.0
+  ],
+  "inputs": {
+   "depth": 0.012881129107824626,
+   "P": 1.474215698780732,
+   "n_points": 880,
+   "flux_err": 0.00449352559155027,
+   "sectors": [
+    25,
+    51,
+    78
+   ],
+   "n_runs": 10,
+   "parallel": true,
+   "exptime_days": 0.006944444444444444,
+   "nsamples": null,
+   "source": "final fit (depth = k^2)",
+   "t0": 1956.420356011721,
+   "exposure_seconds": 600,
+   "points_by_exposure_seconds": {
+    "200": 234,
+    "600": 880
+   },
+   "flux_err_source": "scatter outside transit, this cadence",
+   "depth_vetting_record": 0.014178845262041273
+  },
+  "pixel_exclusion": {
+   "applied": true,
+   "min_dchi2": 25.0,
+   "match_arcsec": 2.0,
+   "max_dmag": 0.5,
+   "dropped": [
+    {
+     "tic": "445886247",
+     "gaia": 1218568945855131648,
+     "match_arcsec": 0.0,
+     "G": 17.833044,
+     "tic_G": 17.8556,
+     "sep": 12.152371254656572,
+     "dchi2_vs_target": 133.03208105877786,
+     "tdepth": 0.2431231279942576
+    },
+    {
+     "tic": "445886248",
+     "gaia": 1218557199121134720,
+     "match_arcsec": 0.0,
+     "G": 15.723371,
+     "tic_G": 15.7371,
+     "sep": 27.896304038225058,
+     "dchi2_vs_target": 327.01167037267203,
+     "tdepth": 0.05844649040551687
+    }
+   ],
+   "kept": [],
+   "reason": "2 dropped",
+   "raw_runs": []
+  }
+ },
+ "tic": 445886244,
+ "seconds": 3431.0,
+ "run_utc": "2026-11-28T08:49Z",
+ "settings": "calibration/deep_tests_v7.yaml triceratops block (raw_runs 0 in this dry run)",
+ "compare": "searches/TTS-0041/data/deep_info/445886244_triceratops_20runs_2026-11-28.json"
+}
