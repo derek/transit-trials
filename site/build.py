@@ -488,6 +488,21 @@ def case_folders(root=None):
     return out
 
 
+def case_groups(site, ranked):
+    """The Cases page's side-by-side groups (site.yaml case_groups), each with its cases in page order.
+    Every case kind must sit in exactly one group, so no case can drop off the page."""
+    groups = site.get('case_groups') or []
+    seen = [k for g in groups for k in g.get('kinds', [])]
+    for k in site['kinds']:
+        if seen.count(k) != 1:
+            raise SchemaError(f'site/content/site.yaml: case kind "{k}" must be in exactly one of case_groups '
+                              f'(it is in {seen.count(k)}), or its cases would be missing from the Cases page or shown twice')
+    for k in seen:
+        if k not in site['kinds']:
+            raise SchemaError(f'site/content/site.yaml: case_groups lists "{k}", which is not a case kind')
+    return [dict(g, cases=[c for c in ranked if c['kind'] in g['kinds']]) for g in groups]
+
+
 def load_cases(site, tests):
     cases = []
     art_extra = load_yaml(os.path.join(HERE, 'content', 'art.yaml')) or {}
@@ -1841,7 +1856,8 @@ def build():
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
-        ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates}),
+        ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates,
+                                            'groups': case_groups(site, ranked)}),
         ('404.html', '404.html', {}),
     ]
     extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},
