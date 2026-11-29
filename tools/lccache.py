@@ -39,7 +39,9 @@ from datetime import datetime, timezone
 import numpy as np
 import requests
 
-ROOT = os.environ.get("LCCACHE_ROOT", "/mnt/project-files/shared-data")
+_PROJECT_ROOT = "/mnt/project-files/shared-data"     # Transit Trials' shared folder; outside it, a home-folder cache
+ROOT = os.environ.get("LCCACHE_ROOT") or (_PROJECT_ROOT if os.path.isdir(_PROJECT_ROOT)
+                                          else os.path.expanduser("~/.cache/diplo/shared"))
 # Bulk data (light-curve bundles, TESScut cubes, raw TCE files) lives on THIS machine's local
 # disk, never in the project folder (project storage is limited to 10 GB for everything).
 BULK = os.environ.get("LCCACHE_BULK", os.path.expanduser("~/.cache/lccache"))

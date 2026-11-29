@@ -113,3 +113,15 @@ def test_light_curve_mirror_only_on_outage(monkeypatch):
     calls.clear()
     monkeypatch.setattr(lc, "_http", lambda url, **k: calls.append(url))
     assert lc._http_lc(u) is None and calls == [u]
+
+
+def test_cache_outside_the_project_goes_to_the_home_folder(monkeypatch, tmp_path):
+    """Installed elsewhere (no project folder, no LCCACHE_ROOT), the cache lives under ~/.cache/diplo."""
+    monkeypatch.delenv('LCCACHE_ROOT', raising=False)
+    monkeypatch.setenv('HOME', str(tmp_path))
+    real = os.path.isdir
+    monkeypatch.setattr(os.path, 'isdir', lambda p: False if p == '/mnt/project-files/shared-data' else real(p))
+    lc = _repo_lccache()
+    assert lc.ROOT == str(tmp_path / '.cache' / 'diplo' / 'shared')
+    monkeypatch.setenv('LCCACHE_ROOT', '/somewhere')
+    assert _repo_lccache().ROOT == '/somewhere'
