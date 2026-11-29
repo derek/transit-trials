@@ -847,3 +847,7 @@ details.fold { margin-top: 8px; }
 .caserow .interest .infotip > summary svg { display: block; }
 .caserow .interest .infotip .tip { left: auto; right: 0; width: min(300px, calc(100vw - 48px)); max-width: none; font: 400 .82rem/1.45 var(--sans); }
 .caserow .interest .infotip .tip strong { color: var(--text); }
+/* digits have no descenders, so their ink sits above the line box's middle: move them onto the bar's centre line */
+.caserow .interest .num { position: relative; top: .16em; font-variant-numeric: tabular-nums; }
+/* an open tip sits above the next card's (i) */
+.caserow .interest .infotip[open] { z-index: 6; }
