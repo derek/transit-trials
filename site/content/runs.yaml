@@ -955,3 +955,18 @@
     - {label: Above the upside-down cutoff, n: 0}
   completeness: "Fake flashes found: 0.1% 2/205 (0.3-3.5%), 0.3% 43/205 (16-27%), 1% 88/205 (36-50%). Source: searches/TTS-0067/numbers.json"
   source: searches/TTS-0067/README.md
+- id: nearby-20pc-census
+  number: TTS-0070
+  name: Planets around the nearest stars, everything within 20 parsecs
+  date: 2026-11-29
+  kind: planets
+  sample: "Every star within 20 parsecs (65 light years) with a NASA TESS light curve: 2,037 stars, most of them red dwarfs (Alpha Centauri A and B left out), searched for orbits of half a day to 400 days"
+  result: "Clean negative. 438 new signals stood out from the noise; two passed every cheap check (an Earth-sized one every 3.52 days on TIC 355815567, a slightly larger one every 26.0 days on TIC 258822427), and both were then ruled out as false alarms because their dips disagree with each other. The search re-found 34 of the 46 known TESS planets and candidates around these stars"
+  funnel:
+    - {label: Stars searched, n: 2037, note: "real and upside-down; 277 more stars within 20 pc have no TESS-SPOC light curve and are not measured"}
+    - {label: Signals that stood out, n: 607, note: "on 457 stars, above this sample's own noise cutoff (16.57 all-data, 12.0 per season)"}
+    - {label: Not already known, n: 438, note: "169 match a TOI, CTOI, NASA pipeline detection or confirmed planet"}
+    - {label: Passed the cheap gates, n: 2, note: "first failures of the rest: odd/even 251, wavy light between dips 62, second eclipse 59, too weak 23, one dip 16, depth not consistent 16, other 9"}
+    - {label: Survived the deep tests, n: 0, note: "both ruled out by LEO-Vetter as false alarms; the 3.52-day dip is also missing from the held-back half of the data"}
+  completeness: "80 realistic fake planets of 0.7-4 Earth radii at 0.5-50 days: 36 found (95% range 35-56%), 23 passed the gates (20-39%); Earth-sized fakes 4 of 27 found, orbits beyond 10 days 6 of 29. Known planets: 34 of 46 found"
+  source: searches/TTS-0070/README.md
