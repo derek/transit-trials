@@ -261,7 +261,7 @@ From the stellar re-test:
 - Build the eclipse template from 2-minute data only; time 30-minute frames against it smeared by the exposure.
 - Re-make Gaia DR3's acceleration solution from each sampled orbit at Gaia's predicted look times and scan angles (GOST), for an ordinary third star (light from a main-sequence table) and a dark one, and keep the draws that match DR3's rotation-free numbers (size of the acceleration and jerk, the angle between them, the Hipparcos-Gaia speed difference when published) within 15% (30% as a check). A light case that never matches is ruled out; a timing orbit that never matches is a tension to report, with a scan over fixed outer periods showing which period each data set prefers.
 - Hold-out: refit from scratch without the last 1.5 years and score the forecast of the held-out eclipses (fraction inside the forecast's 95% range).
-- Test names as for Jitter: `etv.period_check`, `etv.orbit_fit`, `etv.holdout_forecast`, plus `etv.gaia_dr3_backcheck`.
+- Test names: `etv.period_check`, `etv.ltte_fit`, `etv.holdout_forecast`, `etv.gaia_dr3_backcheck`.
 
 **Pixel test when the target control wobbles** (settle-leads run): inject fakes of the real lost light on the target *and* on the named neighbour at 3-5 other phases (five or more is better) and compare the real dip's score with both sets. The neighbour is excluded only if the real dip sits more than 3 scatters from the neighbour fakes and less than 3 from the target fakes; if the two sets overlap the test has no power (*unmeasured*). Use every sector, not a sub-sample. This is a case script (`searches/TTS-0029/scripts/pixel/`), not a toolkit gate yet; promoting it is a testing-flow PR.
 
