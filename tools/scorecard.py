@@ -36,7 +36,7 @@ TOI_RECOVERY = os.path.join(TV, 'toi_recovery.csv')
 NULL500 = os.path.join(TV, 'null500.csv')
 LONG_TOIS = os.path.join(ROOT, 'searches', 'TTS-0053', 'data', 'long_tois.csv')
 # Known planets the toolkit had trouble with (added 29 Nov 2026): 16 confirmed planets around young (11-400 Myr), spotted
-# stars, and pi Men c, a confirmed planet the flatness gate ruled out in long light curves. Frozen list: add rows with a
+# stars, and pi Men c and TOI-1718 b, confirmed planets the flatness gate (v6) ruled out in long light curves. Frozen list: add rows with a
 # new baseline, never remove one.
 HARD_KNOWN = os.path.join(ROOT, 'tests', 'data', 'hard_known_planets.csv')
 PERIOD_TOL = 0.003
@@ -69,14 +69,14 @@ METRICS = {
     'deep_phys_inject_pass':  ('deep', +1, 'realistic fakes found AND passing every gate'),
     'deep_young_found':     ('deep', +1, 'confirmed planets around young, spotted stars (16, tests/data/hard_known_planets.csv) the real search finds'),
     'deep_young_pass':      ('deep', +1, 'confirmed young-star planets found AND passing every quality gate'),
-    'deep_must_pass':       ('deep', +1, 'confirmed planets that must be found and pass every quality gate (pi Men c)'),
+    'deep_must_pass':       ('deep', +1, 'confirmed planets that must be found and pass every quality gate (pi Men c, TOI-1718 b)'),
 }
 
 
 # How many trials each count is out of, where that is fixed: used only to print a 95% range next to the count.
 DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'deep_inject_found': 60, 'deep_inject_pass': 60,
          'deep_long_toi_found': 49, 'deep_long_toi_pass': 49, 'deep_long_inject_found': 40, 'deep_long_inject_pass': 40,
-         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 1, 'syn_planets_found': 15, 'syn_planets_pass': 15,
+         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2, 'syn_planets_found': 15, 'syn_planets_pass': 15,
          'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906}
 
 # Upside-down results of searches run on stars the frozen cutoffs were NOT derived from (the 500-star calibration
