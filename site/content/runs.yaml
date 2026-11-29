@@ -970,3 +970,16 @@
     - {label: Survived the deep tests, n: 0, note: "both ruled out by LEO-Vetter as false alarms; the 3.52-day dip is also missing from the held-back half of the data"}
   completeness: "80 realistic fake planets of 0.7-4 Earth radii at 0.5-50 days: 36 found (95% range 35-56%), 23 passed the gates (20-39%); Earth-sized fakes 4 of 27 found, orbits beyond 10 days 6 of 29. Known planets: 34 of 46 found"
   source: searches/TTS-0070/README.md
+- id: gaia-dark-partner-eclipses-s1
+  number: TTS-0071
+  name: Eclipses on Gaia dark-partner binaries
+  date: 2026-11-29
+  kind: stars
+  sample: "38 stars that Gaia sees wobbling around a seemingly dark partner, where TTS-0067 had noticed deep dips in the TESS light curve"
+  result: "26 of 38 stars show repeating eclipses. 12 were already known (catalogued eclipsing binaries, NASA detections, or light from a bright eclipsing neighbour); 14 are in none of the catalogues checked and are leads for possible triple stars (a close eclipsing pair plus a third star on Gaia's long orbit). Not yet checked: which star in the pixels dims, and the literature"
+  funnel:
+    - {label: Stars searched, n: 38, note: "right way up and upside down; 0 unmeasured"}
+    - {label: Repeating eclipses, n: 26, note: "upside-down run: 1 star, a known variable"}
+    - {label: Not already known, n: 14, note: "VSX, Gaia DR3 EB list, TESS EB catalogue, TOI/CTOI/TCE, NASA full-frame reports"}
+  completeness: "Not measured: a follow-up of dips already seen, no fake eclipses planted. Source: searches/TTS-0071/numbers.json"
+  source: searches/TTS-0071/README.md
