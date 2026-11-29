@@ -94,6 +94,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   are built, so they are built once (Derek chose this on 29 Nov). The in-repo toolkit is not reviewed either, so
   nothing is lost; both stay described as unreviewed. 1.0 needs every check in DIPLO's docs/STANDALONE.md "Before
   1.0" list plus that review.
+- **DIPLO version numbers** (29 Nov 2026, Derek: "Yes"): release candidates 0.1.0-rcN until DIPLO matches the
+  toolkit; then 0.1.0, the first non-RC release and the one Transit Trials switches to (Derek merges it after
+  testing); then 0.2, 0.3, ... as new commands land; 1.0 only after professional review. The "every case re-run
+  on both" check runs on GitHub (Derek: not his Mac): the workflow `DIPLO case re-runs`
+  (`.github/workflows/diplo-cases.yml`, started by hand with the exact DIPLO version) runs each periodic case in
+  `tests/data/diplo_case_reruns.csv` through both on the same light curves and compares them test by test
+  (`tools/diplo_compare.py`; a missing run is not measured, never the same).
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
