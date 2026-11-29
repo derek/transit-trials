@@ -28,6 +28,11 @@ path does not exist. So when you add a new archive to the pipeline, add it here 
    prints the next free one (AGENTS.md). Its page is `cases/ttc-nnnn/` on the site.
 2. Add `cases/TTC-NNNN/case.yaml` (schema below). That alone gives the case a page, a card on the
    home page and the case list, a column in the test matrix, and a place in its search's summary.
+   Then add its plain-language entry to `site/content/plain.yaml` (29 Nov 2026 page layout): `glance`
+   (2-4 tiles of `["big number", "label", "optional note"]`), `answers` (one plain sentence for each of
+   `real`, `here`, `what`, `new` that has tests; `{lead, text}` replaces the automatic Yes/Mostly/No),
+   `change_mind` (or `settled` for a ruled-out case) and `next` (one plain line per `follow_up` step, in
+   order). The build refuses a case without one. The file's header explains each field.
 3. Optional: add a recipe to `site/tools/make_charts.py` and run it to write `charts.json` (the
    interactive charts), and run `site/tools/export_verdicts.py` to write `verdicts.json` (the machine
    test log). Both need the shared cache / verdicts table, so they are run by hand and their output is
