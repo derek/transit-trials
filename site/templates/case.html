@@ -88,6 +88,47 @@
     <figcaption>{{ c.art_img.caption }}</figcaption>
   </figure>
   {% endif %}
+{% if c.anim %}{% set a = c.anim %}
+  <div class="animlab" id="transit-anim" data-anim='{{ a|tojson }}'>
+    <h3>{% if a.mode == 'blend' %}What made the dip{% else %}The dip, replayed{% endif %}</h3>
+    <canvas data-t="sky" width="900" height="300" role="img" aria-label="{% if a.mode == 'blend' %}The target star next to a much fainter pair of stars that eclipse each other{% else %}A dark disc the measured size crossing the star{% endif %}"></canvas>
+    <canvas data-t="curve" width="900" height="240" role="img" aria-labelledby="transit-readout"></canvas>
+    <div class="animctl"><button type="button" class="btn primary" data-t="play" aria-pressed="false">Play</button><p class="readout" id="transit-readout" data-t="readout"></p></div>
+    <p class="small">{% if a.mode == 'blend' %}The dots are the real measurements, every orbit stacked. The pair is drawn magnified: it is {{ a.ratio }} times fainter than the target (from {{ a.band }}), so an eclipse of about {{ (a.pair_depth * 100)|round|int }}% in the pair shows up as a dip of only {{ '%.2f'|format(a.depth * 100) }}% in the combined light. The blue line is a simple model of a grazing eclipse scaled to the measured depth and length, not a fit.{% else %}The dots are the real measurements, every orbit stacked. The dark disc is drawn {{ '%.2f'|format(a.k) }} times the star's width, the size the measured dip implies, crossing the middle of the star in {{ a.dur }} hours. The blue line is a simple model scaled to the measured depth and length, not the fit; real transits may cross off-centre.{% endif %} {% if a.period %}In the sky this repeats every {{ a.period|round(3) }} days.{% endif %}</p>
+  </div>
+{% endif %}
+{% if c.orbit_sim %}
+<div class="orbitwrap" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
+  <h3>Watch the orbits</h3>
+  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
+  <div class="lab orbitlab">
+    <div class="labview">
+      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
+      <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
+      <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
+      <p class="readout" id="orbit-readout" data-orbit="readout"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
+        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
+      <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
+      <input id="orbit-year" data-orbit="year" type="range" min="1990" max="2060" step="0.05" value="{{ c.orbit_sim.start_year }}">
+      <fieldset>
+        <legend>Speed</legend>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="fast" checked> Fast forward: one year a second</label>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
+      </fieldset>
+      <ul class="legend orbitkey">
+        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
+        <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
+        <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
+      </ul>
+      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the magnified strip mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
+      {% if c.orbit_sim.get("caveat") %}<p class="small">{{ c.orbit_sim.caveat }}</p>{% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}
 </section>
 
 <section class="wrap block" id="else">
@@ -149,7 +190,7 @@
 
 {% set drawers = [('story', 'The whole story', 'The case in a few paragraphs'),
                   ('tests', 'Every test, in full', c.tests|length ~ ' results, with numbers and sources'),
-                  ('measurements', 'The measurements', 'Every number with its source' ~ (', charts of the real data' if c.charts else '') ~ (', the orbits played' if c.orbit_sim else (', the dip replayed' if c.anim else ''))),
+                  ('measurements', 'The measurements', 'Every number with its source' ~ (', and charts of the real data' if c.charts else '')),
                   ('odds', 'False-alarm odds', (c.tri.n_runs ~ ' runs of the standard calculator') if c.tri else '') if c.tri else None,
                   ('star', 'The star', (c.star.rows|length) ~ ' facts about the host star') if c.get('star') else None,
                   ('sources', 'Earlier work and sources', ((c.get('literature') or {}).get('items') or [])|length ~ ' papers and reports, and where it came from'),
@@ -205,47 +246,6 @@
       <p class="small">Drawn from {{ c.chart_source }}. Hover or tap a point for its value. These are re-binned public data for illustration; the numbers above come from the full analysis.</p>
       <div class="vizgrid">{% for ch in c.charts %}{{ figure(ch) }}{% endfor %}</div>
     </div>
-{% endif %}
-{% if c.anim %}{% set a = c.anim %}
-  <div class="animlab" id="transit-anim" data-anim='{{ a|tojson }}'>
-    <h4>{% if a.mode == 'blend' %}What made the dip{% else %}The dip, replayed{% endif %}</h4>
-    <canvas data-t="sky" width="900" height="300" role="img" aria-label="{% if a.mode == 'blend' %}The target star next to a much fainter pair of stars that eclipse each other{% else %}A dark disc the measured size crossing the star{% endif %}"></canvas>
-    <canvas data-t="curve" width="900" height="240" role="img" aria-labelledby="transit-readout"></canvas>
-    <div class="animctl"><button type="button" class="btn primary" data-t="play" aria-pressed="false">Play</button><p class="readout" id="transit-readout" data-t="readout"></p></div>
-    <p class="small">{% if a.mode == 'blend' %}The dots are the real measurements, every orbit stacked. The pair is drawn magnified: it is {{ a.ratio }} times fainter than the target (from {{ a.band }}), so an eclipse of about {{ (a.pair_depth * 100)|round|int }}% in the pair shows up as a dip of only {{ '%.2f'|format(a.depth * 100) }}% in the combined light. The blue line is a simple model of a grazing eclipse scaled to the measured depth and length, not a fit.{% else %}The dots are the real measurements, every orbit stacked. The dark disc is drawn {{ '%.2f'|format(a.k) }} times the star's width, the size the measured dip implies, crossing the middle of the star in {{ a.dur }} hours. The blue line is a simple model scaled to the measured depth and length, not the fit; real transits may cross off-centre.{% endif %} {% if a.period %}In the sky this repeats every {{ a.period|round(3) }} days.{% endif %}</p>
-  </div>
-{% endif %}
-{% if c.orbit_sim %}
-<div class="orbitwrap" id="orbit-sim" data-src="orbit-sim.json" data-start="{{ c.orbit_sim.start_year }}">
-  <h4>Watch the orbits</h4>
-  <p class="small">This plays the fitted orbits of the three stars. The top view shows the whole system, the strips below it show the eclipsing pair as Earth sees it, and the curves show how much the light dims at each eclipse in that year. It is a picture of the model, drawn from <a href="{{ c.orbit_sim.url }}">orbit-sim.json</a>; years outside {{ c.orbit_sim.measured_years[0] }} to {{ c.orbit_sim.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
-  <div class="lab orbitlab">
-    <div class="labview">
-      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The three stars on their orbits. Drag, or use the arrow keys, to turn the view."></canvas>
-      <canvas data-orbit="sky" width="640" height="230" role="img" aria-label="The eclipsing pair as seen from Earth, to scale"></canvas>
-      <canvas data-orbit="curve" width="640" height="210" role="img" aria-labelledby="orbit-readout"></canvas>
-      <p class="readout" id="orbit-readout" data-orbit="readout"></p>
-    </div>
-    <form class="labctl" onsubmit="return false">
-      <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
-        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
-      <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
-      <input id="orbit-year" data-orbit="year" type="range" min="1990" max="2060" step="0.05" value="{{ c.orbit_sim.start_year }}">
-      <fieldset>
-        <legend>Speed</legend>
-        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="fast" checked> Fast forward: one year a second</label>
-        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="real"> Slow: two days a second, to follow the pair</label>
-      </fieldset>
-      <ul class="legend orbitkey">
-        <li><span class="swatch star-target" aria-hidden="true"></span>The {{ c.orbit_sim.names[2] }} ({{ '%.2f'|format(c.orbit_sim.masses[2]) }} Suns, {{ (c.orbit_sim.light[2] * 100)|round|int }}% of the light)</li>
-        <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
-        <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
-      </ul>
-      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the magnified strip mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
-      {% if c.orbit_sim.get("caveat") %}<p class="small">{{ c.orbit_sim.caveat }}</p>{% endif %}
-    </form>
-  </div>
-</div>
 {% endif %}
 {% if c.figures is defined %}
     <h4>Figures from the original analysis</h4>

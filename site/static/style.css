@@ -639,7 +639,7 @@ details.fold { margin-top: 8px; }
 .ladder.out li.goal span { opacity: .45; }
 .ladder-text { font-size: .95rem; color: var(--muted); margin: 12px 0 0; max-width: 50ch; }
 .casepic { margin: 0; background: #060914; border-radius: 16px; overflow: hidden; position: relative; }
-.casepic .picswitch { position: absolute; top: 12px; left: 12px; z-index: 2; display: flex; flex-wrap: wrap; background: rgba(0,0,0,.6); border-radius: 999px; padding: 3px; }
+.casepic .picswitch { display: flex; flex-wrap: wrap; gap: 2px; width: fit-content; margin: 12px 12px 10px; background: rgba(255,255,255,.08); border-radius: 999px; padding: 3px; }
 .casepic .picswitch[hidden] { display: none; }
 .picswitch button { font: 500 .82rem var(--sans); color: #d5ddee; padding: 6px 12px; min-height: 32px; border-radius: 999px; background: none; border: 0; cursor: pointer; }
 .picswitch button[aria-pressed="true"] { background: #fff; color: #111; font-weight: 600; }
@@ -647,7 +647,9 @@ details.fold { margin-top: 8px; }
 .casepic figcaption { color: #c9d2e6; font-size: .84rem; padding: 10px 14px 12px; }
 .casepic figcaption strong { color: #fff; }
 .casepic .key-bad { color: #ff8a8a; }
-.casepic .casemovie { margin: 0; }
+.casepic .casemovie { margin: 0; padding: 0 12px; }
+.casepic .casemovie video { border-radius: 10px; }
+.casepic .casemovie figcaption { padding-left: 2px; padding-right: 2px; }
 .js .casepic .picpanel:not(.on) { display: none; }
 .casepic.art { background: var(--card); border: 1px solid var(--line); }
 .casepic.art img { display: block; width: 100%; height: auto; background: #060914; }
@@ -735,3 +737,5 @@ details.fold { margin-top: 8px; }
   .casehero-grid { grid-template-columns: 1fr; }
   .question, .drawer, .glance > div { break-inside: avoid; }
 }
+#glance .animlab, #glance .orbitwrap { margin-top: 16px; }
+#glance .animlab h3, #glance .orbitwrap h3 { margin: 0 0 6px; }
