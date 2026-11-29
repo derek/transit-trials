@@ -1,0 +1,20 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0033). Masses and sizes come from the
+# case.yaml art block. Written 29 Nov 2026.
+outer: {file: searches/TTS-0074/data/final_fit.json, key: "418292424"}   # 1,348-day light-travel-time fit
+outer_tilt_deg: 90          # not measured: edge-on gives the third star its minimum mass
+inner:
+  period: 3.363788928       # searches/TTS-0074/data/sort80.csv p_P (straight-line fit to the eclipse times)
+  t_deep: 3645.7668         # BTJD, deep eclipse measured in the TESS movie (site/content/case-images/TTC-0033/movie.json)
+  depths: [0.1687, 0.0306]  # sort80.csv pc_d0, sec_depth
+  second_phase: 0.5         # TESS EB catalogue (Prsa et al. 2022) Phis-pf 0.5, searches/TTS-0074/data/targets.csv
+third_light: {file: searches/TTS-0074/data/light_check.json}   # best three-star model's share (TESS-like RP band)
+limb: [0.22, 0.26]          # typical TESS-band values for a 10,000 K star (not fitted)
+names: [bright white star, smaller star of the pair, third star]
+measured_years: [2019, 2024]
+start_year: 2020
+caveat: >
+  The third star has not been seen in the light; Oblak and colleagues saw its lines in spectra, and its path here
+  comes from our eclipse times. Its tilt is not known, so it is drawn edge-on, where it weighs least (about
+  {m3:.1f} Suns, giving about {l3:.0f}% of the light). The stars' sizes and masses are estimates from brightness and
+  colour; nobody has weighed the pair. The pair's tilt is set so the drawn eclipses are as deep as TESS measured.
+  The two orbits are drawn as fixed ellipses, so the eclipses look the same every year.

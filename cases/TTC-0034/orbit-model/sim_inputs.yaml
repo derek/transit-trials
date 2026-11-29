@@ -1,0 +1,22 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0034). Masses and sizes come from the
+# case.yaml art block (pair masses from Irwin et al. 2018). Written 29 Nov 2026.
+outer: {file: searches/TTS-0074/data/final_fit.json, key: "427240420"}   # 322-day light-travel-time fit
+outer_tilt_deg: 90          # not measured: edge-on gives the minimum mass, 0.185 Suns, close to the 0.19 from Irwin's speeds
+inner:
+  period: 1.388416847       # searches/TTS-0074/data/sort80.csv p_P (straight-line fit to the eclipse times)
+  t_deep: 3620.7278         # BTJD, deep eclipse measured in the TESS movie (site/content/case-images/TTC-0034/movie.json)
+  depths: [0.1638, 0.0688]  # sort80.csv pc_d0, sec_depth
+  second_phase: 0.5         # TESS EB catalogue (Prsa et al. 2022) Phis-pf 0.499, searches/TTS-0074/data/targets.csv
+# A 0.19-Sun red dwarf beside 0.43 and 0.15: about 14% of the light from rough mass-brightness relations for red
+# dwarfs (Mann et al. 2019, Ks band); inside the 13-66% range of searches/TTS-0074/data/light_check.json
+third_light: 0.14
+limb: [0.25, 0.35]          # typical TESS-band values for a 3,400 K red dwarf (not fitted)
+names: [larger red dwarf, smaller red dwarf, third red dwarf]
+measured_years: [2019, 2024]
+start_year: 2020
+caveat: >
+  Irwin and colleagues saw all three stars' lines in their spectra; the third star's path here comes from our
+  eclipse times. Its tilt is not known, so it is drawn edge-on (about {m3:.3f} Suns, close to the 0.19 Suns its
+  measured speeds give). Its share of the light (about {l3:.0f}%) and the stars' sizes are estimates for red dwarfs
+  of these masses; the pair's tilt is set so the drawn eclipses are as deep as TESS measured. The two orbits are
+  drawn as fixed ellipses, so the eclipses look the same every year.
