@@ -1,6 +1,6 @@
 {
  "tic": 445886244,
- "exported_utc": "2026-11-28T03:05Z",
+ "exported_utc": "2026-11-29T13:45Z",
  "source": "shared verdicts table (docs/verdicts.md), exported by site/tools/export_verdicts.py",
  "rows": [
   {
@@ -2404,6 +2404,36 @@
    "meaning": "Transit duration fits the star (observed / expected; or shortest allowed period)."
   },
   {
+   "signal_id": "",
+   "data_kind": "real",
+   "test": "novelty.literature",
+   "value": "",
+   "threshold": "",
+   "outcome": "info",
+   "reason": "3 earlier sources linked on the case page: 2022A&A...663A.101P; doi:10.1051/0004-6361/202243497; arXiv:2205.10197; VizieR I/358/vpltrans (Gaia DR3 vari_planetary_transit), source_id 1218568950151657216; 2023A&A...674A..13E; doi:10.1051/0004-6361/202244242; arXiv:2206.06416",
+   "sample": "case-literature-2026-11-28",
+   "threshold_version": "none",
+   "run_id": "2026-11-28_case-literature-2026-11-28_3a6037",
+   "date": "2026-11-28",
+   "superseded": "",
+   "meaning": "No prior claim in ADS / SIMBAD / VizieR / VSX."
+  },
+  {
+   "signal_id": "",
+   "data_kind": "real",
+   "test": "novelty.literature",
+   "value": 1.0,
+   "threshold": "information only",
+   "outcome": "info",
+   "reason": "scripted look-up 2026-11-28T09:24:42Z: found; 1 papers, 0 already on the page, 1 not on it (read; relevant ones added 28 Nov); not answered: all catalogues within 2\"",
+   "sample": "literature-lookup-all-cases",
+   "threshold_version": "",
+   "run_id": "2026-11-28_literature-lookup-all-cases_2d3a1c",
+   "date": "2026-11-28",
+   "superseded": "",
+   "meaning": "No prior claim in ADS / SIMBAD / VizieR / VSX."
+  },
+  {
    "signal_id": "P=1.47422d",
    "data_kind": "real",
    "test": "fpp.triceratops",
@@ -2415,6 +2445,21 @@
    "threshold_version": "deep_tests_v5 (information only)",
    "run_id": "2026-11-28_review-fixes-triceratops-20runs_7f62c4",
    "date": "2026-11-28",
+   "superseded": "replaced by the deep_tests_v7 score (pixel-excluded neighbours left out), run 2026-11-29 triceratops-v7-pixel-exclusion",
+   "meaning": "TRICERATOPS false-positive probability."
+  },
+  {
+   "signal_id": "",
+   "data_kind": "real",
+   "test": "fpp.triceratops",
+   "value": 0.29939,
+   "threshold": "FPP < 0.015 and NFPP < 0.001 validate",
+   "outcome": "info",
+   "reason": "mean of 20 runs: FPP 0.299 (0.225-0.367), NFPP 0; 2 neighbours the pixel test excluded left out (TIC 445886247, 445886248); assumes the dip is real and a typical target",
+   "sample": "triceratops-v7-pixel-exclusion",
+   "threshold_version": "deep_tests_v7 (information only)",
+   "run_id": "2026-11-29_triceratops-v7-pixel-exclusion_4f45a1",
+   "date": "2026-11-29",
    "superseded": "",
    "meaning": "TRICERATOPS false-positive probability."
   }
