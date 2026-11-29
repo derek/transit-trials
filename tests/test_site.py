@@ -1643,3 +1643,38 @@ def test_repeated_test_needs_a_label(monkeypatch):
 def test_repeated_tests_show_their_labels(built):
     page = read('cases', 'ttc-0006', 'index.html')
     assert 'Physically possible?<small>Predicts the future</small>' in page
+
+
+def _runs_with_slugs():
+    runs = copy.deepcopy(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'runs.yaml')))   # load_yaml is cached
+    site_build.check_run_numbers(runs)     # adds each run's page slug
+    return runs
+
+
+def test_case_header_links_the_search_that_found_it(built):
+    # Derek, 29 Nov 2026: every case page names and links its search number (TTS-NNNN) in the header
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        run = next(r for r in _runs_with_slugs() if r['id'] == c['found']['run'])
+        page = read('cases', c['number'].lower(), 'index.html')
+        head = page.split('class="idtable"', 1)[1].split('</dl>', 1)[0]
+        assert f'searches/{run["number"].lower()}/">{run["number"]}</a>' in head, c['number']
+    ember = read('cases', 'ttc-0007', 'index.html')
+    assert '<dt>Found by</dt>' in ember and 'TTS-0003' in ember and 'searches/tts-0023/">TTS-0023</a>' in ember
+    scorch = read('cases', 'ttc-0011', 'index.html')   # a NASA candidate: we tested it, we did not find it
+    assert '<dt>Tested by</dt>' in scorch and '<dt>Found by</dt>' not in scorch
+
+
+def test_case_pointing_at_an_unknown_search_is_rejected(monkeypatch):
+    # go-red: a case.yaml path to a search number with no run in runs.yaml stops the build
+    runs = _runs_with_slugs()
+    case = {'id': 'TIC 1', 'folder': 'TTC-0007', 'origin': 'own',
+            'run': next(r for r in runs if r['number'] == 'TTS-0003'), 'found': {'run': 'planet-run-1'}}
+    real_open = open
+    monkeypatch.setattr('builtins.open', lambda p, *a, **k: __import__('io').StringIO('see searches/TTS-9999/x')
+                        if str(p).endswith('case.yaml') else real_open(p, *a, **k))
+    with pytest.raises(site_build.SchemaError, match='TTS-9999'):
+        site_build.link_case_searches([case], runs)
+    case['run'] = dict(case['run'], number=None)
+    with pytest.raises(site_build.SchemaError, match='no search number'):
+        site_build.link_case_searches([case], runs)

@@ -81,6 +81,9 @@ verdict: survives           # the tier ladder, top to bottom (docs/PROCESS_GUIDE
                             # | weak (Weak candidate: needs a failed or caveat test) | lead (Unconfirmed signal) | convicted (Ruled out)
 order: 10                   # optional sort position
 found: {date: 2026-12-01, run: planet-run-4}   # run = an id in site/content/runs.yaml
+# The page header shows that run's search number (TTS-NNNN) and links its page: "Found by" for our own finds,
+# "Tested by" when someone else reported the signal first. Any other searches/TTS-NNNN path in this file
+# (links, facts, tests) is listed as "also tested in"; a path to a search number with no run stops the build.
 headline: One plain sentence.
 summary: |
   A paragraph or two in plain language (Markdown allowed).
