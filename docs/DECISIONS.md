@@ -66,6 +66,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   "Make the toolkit a stand-alone download"). Derek asked to hold off on the Kepler/K2 integration until
   DIPLO is finished; the 1 Dec scheduled task was cancelled, and Kepler will build on DIPLO's single copy
   of the data cache. Exomoons stay waiting on Kepler.
+- **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
+  overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
+  alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
+  that came back negative several times move down unless the method changed; duplicates are merged. A nightly
+  scheduled review does this and logs each change in the ledger's "Ledger review log". The third-star sweep
+  (eclipse timing on every TESS eclipsing pair with a multi-year baseline) was added 29 Nov at the top of
+  Thread work.
 
 ## Website and README
 

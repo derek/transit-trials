@@ -42,8 +42,8 @@ tests:
   - {test: odd_even, outcome: pass, result: "Odd and even dips match within 1.1σ."}
   - {test: secondary, outcome: pass, result: "No second eclipse: 85 ± 121 ppm at phase 0.5 (TESS-SPOC)."}
   - {test: density, outcome: caveat, result: "TESS-SPOC: star density 2.9 g/cc (0.4-7.7), consistent with our 0.93, path b 0.73. QLP prefers a grazing path (b 1.06), which would allow a much larger body. The two disagree."}
-  - {test: pixels, outcome: caveat, result: "The target fits best over 11 sectors, but a G 17.3 star 8\" away is only slightly worse (Δχ² 8.2, under the cutoff of 9 needed to exclude it; two G 21 stars are also not excluded, but they are far too faint). Fake dips on the target and on a neighbour 47\" away come back where they were put."}
-  - {test: pixels, outcome: caveat, result: "27 Nov, all 24 usable sectors and a calibrated test. Score = how much better the target fits than the 8\" star. Real dip: +6.0. Five fake dips on the target: +6.3 ± 8.0. Five on the 8\" star: −15.0 ± 7.6. The real dip looks like the target fakes and sits 2.8 scatters from the neighbour fakes: leaning to the target, short of the 3 needed to exclude. (source: searches/TTS-0029/data/pixel/cal_summary.json)"}
+  - {test: pixels, label: "First pixel fit", outcome: caveat, result: "The target fits best over 11 sectors, but a G 17.3 star 8\" away is only slightly worse (Δχ² 8.2, under the cutoff of 9 needed to exclude it; two G 21 stars are also not excluded, but they are far too faint). Fake dips on the target and on a neighbour 47\" away come back where they were put."}
+  - {test: pixels, label: "Calibrated pixel test", outcome: caveat, result: "27 Nov, all 24 usable sectors and a calibrated test. Score = how much better the target fits than the 8\" star. Real dip: +6.0. Five fake dips on the target: +6.3 ± 8.0. Five on the 8\" star: −15.0 ± 7.6. The real dip looks like the target fakes and sits 2.8 scatters from the neighbour fakes: leaning to the target, short of the 3 needed to exclude. (source: searches/TTS-0029/data/pixel/cal_summary.json)"}
   - {test: independent, outcome: unmeasured, result: "DECam's archive (NOIRLab Source Catalog DR2) has 27 images of the 8\" star from 2014 to 2018. None was taken during a dip (the closest is 2.2 hours from mid-dip), so it can't say whether that star dims. (source: searches/TTS-0029/data/nsc/7879_nsc_fold.json)"}
   - {test: faint_neighbour, outcome: fail, result: "The G 17.3 star 8\" away is bright enough: a 9.8% eclipse would do it, and neither the pixels nor its own light curve can rule that out."}
   - {test: companion, outcome: info, result: "RUWE 1.31 (79th percentile of similar stars). A companion star of 0.4-1.0 solar masses hosting the dip fits as well as the target, with a body of 7-13 Earth radii; 0.3 or less is disfavoured."}
@@ -67,6 +67,7 @@ links:
   - {label: Numbers and sources, href: numbers.md}
 number: TTC-0014
 code_name: Shadow
+code_name_why: "A faint star hiding in the target's glare, only 8 arcseconds away, could be the one that dims."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-26, verdict: lead, why: "First tested here: something is there, but the tests could not settle what."}
 follow_up:   # worth following up: the specific next step

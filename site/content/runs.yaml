@@ -795,6 +795,7 @@
   name: Star list for the Gaia DR4 dip search, TESS continuous-viewing zones
   date: 2026-11-28
   kind: planets
+  status: prepared
   sample: "Gaia DR3 Sun-like and orange dwarfs, magnitude G 13.5-16.5, closer than about 1 kiloparsec, within 6 degrees of the north ecliptic pole and 5 degrees of the south ecliptic pole"
   result: "Preparation, not a search. The list holds 57,165 stars, but only 99 have a ready-made NASA TESS light curve, so the TESS period check on release day must cut its own photometry from TESS images. That is about 1 GB per star, so it should run only on the stars Gaia's own dips put forward"
   funnel:
@@ -808,6 +809,7 @@
   name: TIC ids and Quick-Look coverage for the Gaia DR4 dip-search star list
   date: 2026-11-28
   kind: planets
+  status: prepared
   sample: "The 57,165 Sun-like and orange dwarfs of TTS-0058 (Gaia DR3 G 13.5-16.5, closer than about 1 kiloparsec, both TESS continuous-viewing zones)"
   result: "Preparation, not a search. 56,325 of the 57,165 stars now have a TESS Input Catalog id. The MIT Quick-Look pipeline has light curves for most of the brightest stars (G 13.5-14.0: 75-84% in a typical sector) but under 1% of stars fainter than G 14.5, so ready-made TESS light curves cover only about the brightest 14% of the list. Three TIC ids in TTS-0058 were a neighbouring star's and are corrected here"
   funnel:
@@ -855,6 +857,7 @@
   name: Forecast Gaia look times for the Gaia DR4 fake-transit test (partial)
   date: 2026-11-28
   kind: planets
+  status: prepared
   sample: "200 quiet stars from the Gaia DR3 brightness files used by the first Gaia fake-transit test (Gaia magnitude 9.5-20.8, median 19.0)"
   result: "Preparation, not a search. ESA's forecast of when Gaia looks at a star matches the real Gaia DR3 data: 97% of real points sit on a forecast look, and 87% of forecast looks (95% range 86-88%) became data. Gaia DR4 should hold about 84 points per star for these stars, a little fewer than the 92 assumed before. The fake-transit test redone with these times did not finish in the time box and is unmeasured"
   funnel:
@@ -863,3 +866,73 @@
     - {label: Forecast looks checked against DR3, n: 10707, note: "9,321 matched a real DR3 point"}
   completeness: "Not a search. Fake-transit trials with the forecast times unmeasured (stopped at the hourly hard stop), queued. Source: searches/TTS-0062/numbers.json"
   source: searches/TTS-0062/README.md
+- id: gaia-dr4-inject-gost-trials
+  number: TTS-0063
+  name: How often would Gaia DR4 catch a planet's dip? Fake-transit test with forecast look times
+  date: 2026-11-28
+  kind: planets
+  status: prepared
+  sample: "Fake dips planted in noisy copies of 200 quiet Gaia DR3 test stars (from TTS-0062), half the trials on stars brighter than Gaia magnitude 17"
+  result: "Preparation, not a search. With ESA's forecast of Gaia DR4's look times, a 1% deep dip on a star brighter than magnitude 17 is found with its true period in 24 of 50 trials (95% range 35-61%), against 15 of 50 (19-44%) with DR3's look times; on fainter stars dips of 1% or less are almost never found. The old stand-in for DR4's look times gives the same answers within the ranges"
+  funnel:
+    - {label: Stars listed, n: 200, note: "fake-transit test stars; no real star searched for dips"}
+    - {label: Fake-transit trials, n: 1200, note: "100 per depth (0, 0.3, 1, 3%) for each of 3 look-time versions"}
+    - {label: Upside-down trials above cutoff, n: 0, note: "300 no-dip trials, strongest SNR 5.5-6.0; none above 7"}
+  completeness: "Not a search. 3% deep dips found with true period: 35/100 (DR4 forecast), 18/100 (DR3). Source: searches/TTS-0063/numbers.json"
+  source: searches/TTS-0063/README.md
+- id: gaia-dr4-bh-prep-addendum
+  number: TTS-0064
+  name: Getting the Gaia DR4 black hole search ready (impostor lists and our own orbit fit)
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "39 known answers from Gaia DR3 (black holes BH1 and BH2, 21 neutron-star candidates, 16 stars whose black-hole-like orbits turned out wrong), plus fake Gaia DR4 position data for the orbit-fit self-test"
+  result: "Preparation, not a search. 32 more known answers added to the frozen black hole plan before Gaia DR4; on DR3 numbers all 32 come out right (39 of 39 with the plan's first 7). None of the 21 neutron-star candidates lands on the plan's 1-3 Sun 'mass gap' list, contrary to what the plan expected; that list is information only, so nothing changes. Our own orbit fit of DR4's individual positions (gate GB5) is written and self-tested on fake data"
+  funnel:
+    - {label: Stars listed, n: 39, note: "DR3 known answers; no star searched for a new signal"}
+    - {label: Added before DR4, n: 32, note: "1 bad orbit (BH1 paper), 10 bad orbits and 21 neutron-star candidates (El-Badry+2024)"}
+    - {label: Come out right on DR3, n: 39, note: "all 32 additions fail GB1; BH1 and BH2 still Weak candidates"}
+  completeness: "Not a search. GB5 self-test on fake data: see searches/TTS-0064/data/gb5_selftest.json. Source: searches/TTS-0064/data/known_answers_addendum_dr3.csv"
+  source: searches/TTS-0064/README.md
+- id: gaia-dr4-bh-gb5-planted
+  number: TTS-0065
+  name: How often does our own black hole orbit refit catch a planted black hole?
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "12 fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 12 different test stars (G 12-17, periods 100-2000 days)"
+  result: "Code check, not a search. Our own orbit refit (gate GB5) kept 9 of 12 planted black hole orbits (95% range 47-91%). All 3 misses had a true minimum mass near the 3-Sun line (3.3, 5.1 and 9.1 Suns); every planted orbit of 10 Suns or more was kept (3 of 3). No rule changed"
+  funnel:
+    - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 12 stars' look times"}
+    - {label: Planted orbits, n: 12, note: "of 20 planned; the hour allowed 12"}
+    - {label: Kept by GB5, n: 9, note: "misses: 2 dropped-year check, 1 cautious mass below 3 Suns"}
+  completeness: "Not a search. GB5 keeps 9/12 planted orbits (47-91%). Source: searches/TTS-0065/numbers.json"
+  source: searches/TTS-0065/README.md
+- id: gaia-dr4-bh-gb5-planted-2
+  number: TTS-0066
+  name: More planted black holes for our own black hole orbit refit
+  date: 2026-11-28
+  kind: stars
+  status: prepared
+  sample: "16 more fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 16 new test stars (G 12-17, periods 100-2000 days), pooled with TTS-0065's 12"
+  result: "Code check, not a search. Our own orbit refit (gate GB5) kept 14 of 16 new planted orbits; with TTS-0065, 23 of 28 (95% range 64-92%). Every orbit of 10 Suns or more was kept (10 of 10); BH1/BH2-like orbits of 5-10 Suns 8 of 11 (43-90%). No rule changed"
+  funnel:
+    - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 16 stars' look times"}
+    - {label: Planted orbits, n: 16, note: "28 pooled with TTS-0065"}
+    - {label: Kept by GB5, n: 14, note: "both misses failed only the dropped-year check (true 3.8 and 6.3 Suns)"}
+  completeness: "Not a search. GB5 keeps 23/28 pooled planted orbits (64-92%). Source: searches/TTS-0066/numbers.json"
+  source: searches/TTS-0066/README.md
+- id: self-lensing-gaia-dark-companions-s1
+  number: TTS-0067
+  name: Self-lensing flashes from dark partners in Gaia binaries
+  date: 2026-11-28
+  kind: stars
+  sample: "205 stars that Gaia sees wobbling around an unseen partner of 0.4-1.9 Suns (likely white dwarfs) on 10-1000-day orbits tilted close to edge-on, with TESS full-frame light curves"
+  result: "No brightening flash found. The dip finder was turned upside down to look for the short brightening a white dwarf causes when its gravity lenses its partner's light. Fake flashes of the predicted size (0.3%) were found 43 of 205 times (16-27%), and only about one of these stars is expected to be lined up well enough to flash, so this is a clean negative, not a strong limit"
+  funnel:
+    - {label: Stars searched, n: 205, note: "flattened light curves searched both ways up; 0 unmeasured"}
+    - {label: Brightenings found, n: 309, note: "up to 5 per star"}
+    - {label: Passed quality checks, n: 10, note: "most sat at data gaps or sector edges"}
+    - {label: Above the upside-down cutoff, n: 0}
+  completeness: "Fake flashes found: 0.1% 2/205 (0.3-3.5%), 0.3% 43/205 (16-27%), 1% 88/205 (36-50%). Source: searches/TTS-0067/numbers.json"
+  source: searches/TTS-0067/README.md

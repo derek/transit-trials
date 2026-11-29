@@ -24,9 +24,9 @@ tests:
   - {test: known, outcome: pass, result: "Not in VSX, SIMBAD, VizieR, ADS or the TOI list; only in the unvetted machine-learning list, without a period."}
   - {test: odd_even, outcome: pass, result: "Passes odd/even, and a real second eclipse is present."}
   - {test: holdout, outcome: pass, result: "Out-of-sample eclipses arrive on schedule."}
-  - {test: independent, outcome: pass, result: "Ground-based ASAS-3 data (2000-09) show the 0.5 magnitude eclipses on the same schedule."}
+  - {test: independent, label: "Ground data, 2000-09 (ASAS)", outcome: pass, result: "Ground-based ASAS-3 data (2000-09) show the 0.5 magnitude eclipses on the same schedule."}
   - {test: pixels, outcome: pass, result: "In a joint fit over 7 sectors the target loses the light and the bright neighbour loses none. A free-position centroid sat about 4 arcseconds south, toward a very bright star 35 arcseconds away. ZTF images, sharp enough to separate all three stars, now show the eclipses on this star, so that offset was a modelling imperfection."}
-  - {test: independent, outcome: pass, result: "ZTF (a ground-based survey with about 2-arcsecond sharpness) sees the star at Gaia's position fade by 0.44 magnitudes in primary eclipse (188 red-filter exposures, 0.440 ± 0.007) and 0.36 to 0.41 in the secondary, on our schedule. (source: searches/TTS-0023/data/ztf_64143368_r.csv)"}
+  - {test: independent, label: "Sharper ground survey (ZTF)", outcome: pass, result: "ZTF (a ground-based survey with about 2-arcsecond sharpness) sees the star at Gaia's position fade by 0.44 magnitudes in primary eclipse (188 red-filter exposures, 0.440 ± 0.007) and 0.36 to 0.41 in the secondary, on our schedule. (source: searches/TTS-0023/data/ztf_64143368_r.csv)"}
   - {test: faint_neighbour, outcome: pass, result: "A culprit could be at most 0.9 magnitudes fainter. Only 2 Gaia stars within 100 arcseconds are that bright, and both are rejected."}
   - {test: luminosity, outcome: pass, result: "Predicted 3.2 Sun luminosities against 3.3 measured."}
   - {test: companion, outcome: caveat, result: "Gaia saw a double image in 34% of its scans (RUWE 1.46). A companion closer than about 1 arcsecond may exist, and either star of that close pair could be the eclipsing one."}
@@ -45,6 +45,7 @@ links:
   - {label: Re-test report, href: ../../searches/TTS-0002/stellar-retest-2026-11-26/REPORT.md}
 number: TTC-0003
 code_name: Stowaway
+code_name_why: "Its eclipses first showed up hidden in a brighter neighbour's light, 22 arcseconds away."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-24, verdict: survives, why: "First tested here: passed every vetting test we could run."}
 follow_up:   # worth following up: the specific next step

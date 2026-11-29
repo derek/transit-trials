@@ -276,8 +276,8 @@ class Canvas:
             self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 2.4:.1f}" fill="url(#{gl})" opacity=".45"/>')
             self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#05070f" opacity=".55"/>')
             self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{g})" opacity=".22"/>')
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 5:.1f}" fill="none" stroke="#e6ecfa" stroke-opacity=".8" '
-                     f'stroke-width="2" stroke-dasharray="7 7"/>')
+            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 5:.1f}" fill="none" stroke="#e6ecfa" stroke-opacity=".7" '
+                     f'stroke-width="2"/>')
             return
         self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 2.6:.1f}" fill="url(#{gl})"/>')
         self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{g})"/>')
@@ -516,7 +516,7 @@ def scene_pair(cv, c, stars, period):
     else:
         cap.append('The stars\' colours and sizes have not been measured, so they are drawn as ordinary Sun-like stars.')
     if any(s.get('unseen') for s in (a, b)):
-        cap.append('The dashed star has not been seen directly: its pull on the other star gives it away.')
+        cap.append('The faint, outlined star has not been seen directly: its pull on the other star gives it away.')
     cap.append('Surfaces and viewpoint are imagined.')
     if c['verdict'] == 'convicted':
         cap.insert(0, 'What the signal turned out to be: two stars, not a planet.')
@@ -543,7 +543,7 @@ def scene_triple(cv, c, stars, period):
         cv.label(1010, 228, 'Third star', 'middle')
         cv.label(1010, 256, 'not seen directly', 'middle', 20)
         cv.label(420, 500, 'The eclipsing pair', 'middle')
-        third_txt = ('The third star is drawn dashed because it has not been seen: it shows itself only by shifting the pair\'s eclipse times'
+        third_txt = ('The third star is drawn faint and outlined because it has not been seen: it shows itself only by shifting the pair\'s eclipse times'
                      + (', and it is still an unconfirmed signal.' if lead else '.') + ' Its colour, size and distance are a guess.')
     cap = [f'{c["name"]}: an eclipsing pair of stars' + (f' (one orbit every {period:.7g} days)' if period else '') + ' with a third star farther out.']
     note = colour_note([s for s in stars if not s.get('unseen')])

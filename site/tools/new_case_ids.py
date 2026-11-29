@@ -103,6 +103,12 @@ def main(check=False):
                 fh.write(text + '\n' + '\n'.join(add) + '\n')
     if not todo:
         print('Every case has a number, a code name, a verdict history and a case version.')
+    for f, c in cases.items():     # the literature look-up is required too (Derek, 28 Nov 2026; the build checks)
+        d = os.path.dirname(f)
+        if not os.path.exists(os.path.join(d, 'literature', 'literature_lookup.json')):
+            rel = os.path.relpath(d, ROOT)
+            print(f'{rel}: run the literature look-up: python3 tools/literature.py {(str(c.get("id") or "TIC ?").split() or ["?"])[-1]} '
+                  f'--case {rel} --out {rel}/literature, read its hits, then fill in literature: in case.yaml')
     return 1 if (check and todo) else 0
 
 

@@ -13,6 +13,7 @@
   var PAIR_ZOOM = 6;              // the pair's orbit is drawn this many times larger in the wide view
   var PAIR_PACE = 2;              // days of pair motion shown per second
   var FAST = 365.25;              // calendar days per second in fast-forward
+  var FAST_PAIR = 2;              // pair orbits per second in fast-forward (the true rate, about 365/P a second, is a blur)
   var WIN = 4;                    // hours either side of mid-eclipse in the brightness panel
   var C = {};
 
@@ -123,7 +124,7 @@
 
     // ---- state ----
     var S = { t: timeOf(Math.min(Math.max(+host.dataset.start || 2000, y0), y1)), Mpair: 0, playing: false, fast: true,
-              yaw: -1.2, pitch: 1.146, earth: false, last: 0, visible: true, ecl: null, eclT: null, drag: null };
+              yaw: -1.2, pitch: 1.146, earth: true, last: 0, visible: true, ecl: null, eclT: null, drag: null };
     var el = {
       wide: host.querySelector('[data-orbit="wide"]'), sky: host.querySelector('[data-orbit="sky"]'),
       lc: host.querySelector('[data-orbit="curve"]'), read: host.querySelector('[data-orbit="readout"]'),
@@ -209,13 +210,31 @@
       label(ctx, names[2], t3[0], t3[1] - 19, 'center', C.text, '600');
       label(ctx, 'the eclipsing pair', pc[0], pc[1] + (pc[1] > t3[1] ? 1 : -1) * (PAIR_ZOOM * 0.09 * sc + 14), 'center', C.text, '600');
       label(ctx, String(Math.floor(yearOf(S.t))), 12, 18, 'left', C.text, '700');
-      label(ctx, S.earth ? 'As seen from Earth' : 'Angled view, drag to turn', g.w - 12, 18, 'right', C.faint);
+      label(ctx, S.earth ? 'As seen from Earth, drag to turn' : 'Angled view, drag to turn', g.w - 12, 18, 'right', C.faint);
       label(ctx, 'Pair’s orbit drawn ' + PAIR_ZOOM + '× larger' + (g.w < 420 ? '' : '; stars not to scale'), 12, g.h - 14, 'left', C.faint);
     }
 
     function drawSky(o, ecl) {
       var g = setup(el.sky, 210), ctx = g.ctx, pad = 14, band = 46;
       var p = place(o.pair, S.Mpair);
+      // A close pair of big stars (Metronome) is already easy to see to scale: one panel, no magnified strip.
+      var fitW = (g.w - 2 * pad) / (ext.x1 - ext.x0 + 2 * R1), fitH = (g.h - 34) / (2 * ext.y + 2 * R1);
+      if (R2 * Math.min(fitW, fitH) >= 6) {
+        var k1 = Math.min(fitW, fitH), ox = g.w / 2 - (ext.x0 + ext.x1) / 2 * k1, oy = 22 + (g.h - 22) / 2;
+        ctx.beginPath();
+        for (var j = 0; j <= 240; j++) { var q = place(o.pair, TAU * j / 240); if (j) ctx.lineTo(ox + q[0] * k1, oy - q[1] * k1); else ctx.moveTo(ox + q[0] * k1, oy - q[1] * k1); }
+        ctx.lineWidth = 1; ctx.strokeStyle = C.faint; ctx.stroke();
+        ecl.forEach(function (e) {
+          ctx.beginPath(); ctx.arc(ox + e.at[0] * k1, oy - e.at[1] * k1, R2 * k1, 0, TAU);
+          ctx.setLineDash([3, 3]); ctx.lineWidth = 1.3; ctx.strokeStyle = C.text; ctx.stroke(); ctx.setLineDash([]);
+        });
+        var a1 = function () { disc(ctx, ox, oy, R1 * k1, C.s1); }, a2 = function () { disc(ctx, ox + p[0] * k1, oy - p[1] * k1, R2 * k1, C.s2); };
+        if (p[2] > 0) { a1(); a2(); } else { a2(); a1(); }
+        label(ctx, 'The pair from Earth, to scale', 12, 14, 'left', C.faint);
+        ctx.strokeStyle = C.faint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(g.w - pad - 2 * k1, g.h - 10); ctx.lineTo(g.w - pad, g.h - 10); ctx.stroke();
+        label(ctx, 'one Sun-width', g.w - pad, g.h - 22, 'right', C.faint);
+        return;
+      }
       // top band: the whole orbit of the small star around the larger one, to scale
       var sc = (g.w - 2 * pad) / (ext.x1 - ext.x0 + 2 * R2 + 2);
       var cx = pad + (-ext.x0 + R2 + 1) * sc, cy = 22 + band / 2;
@@ -250,7 +269,12 @@
     function drawCurve(o, ecl) {
       var g = setup(el.lc, 200), ctx = g.ctx, gap = 18, padL = 42, padT = 46, padB = 30;
       var pw = (g.w - padL - gap - 8) / 2, ph = g.h - padT - padB;
-      var titles = ['Deep eclipse: small star in front', 'Shallow eclipse: small star behind'];
+      // name each eclipse by its measured depth: near-twin pairs have two almost equal eclipses, and in some
+      // pairs the eclipse with the small star behind is the deeper one
+      var d0 = ecl[0].depth, d1 = ecl[1].depth, twin = Math.abs(d0 - d1) < 0.15 * Math.max(d0, d1);
+      var titles = twin ? ['One eclipse: small star in front', 'Other eclipse: small star behind']
+        : d0 >= d1 ? ['Deep eclipse: small star in front', 'Shallow eclipse: small star behind']
+        : ['Shallow eclipse: small star in front', 'Deep eclipse: small star behind'];
       ecl.forEach(function (e, n) {
         var x0 = padL + n * (pw + gap);
         function X(h) { return x0 + (h + WIN) / (2 * WIN) * pw; }
@@ -280,6 +304,8 @@
       var d = ecl[0].depth, s = ecl[1].depth, txt;
       if (d < 0.0005 && s < 0.0005) txt = 'No eclipses from Earth: the two stars pass above and below each other.';
       else if (s < 0.0005) txt = 'One eclipse per orbit dims the light by ' + pc(d) + '; the other line-up still misses.';
+      else if (Math.abs(d - s) < 0.15 * Math.max(d, s)) txt = 'Each orbit has two eclipses of almost the same depth (' + pc(d) + ' and ' + pc(s) + ' dimmer).';
+      else if (s > d) txt = 'Each orbit has a deep eclipse (' + pc(s) + ' dimmer, small star behind) and a shallow one (' + pc(d) + ').';
       else txt = 'Each orbit has a deep eclipse (' + pc(d) + ' dimmer) and a shallow one (' + pc(s) + ').';
       txt = yr + ', ' + when + '. ' + txt + ' The pair’s orbit is ' + off + '° away from exactly edge-on.';
       if (txt !== lastRead) { lastRead = txt; el.read.textContent = txt; }
@@ -299,7 +325,7 @@
       var dt = Math.min((now - S.last) / 1000, 0.1); S.last = now;
       if (S.visible) {
         var o = orbitsAt(S.t);
-        S.Mpair += TAU * PAIR_PACE * dt / o.pair.P;
+        S.Mpair += S.fast ? TAU * FAST_PAIR * dt : TAU * PAIR_PACE * dt / o.pair.P;   // the speed setting drives every panel
         S.t += (S.fast ? FAST : PAIR_PACE) * dt;
         if (S.t >= tEnd) { S.t = t0; S.eclT = null; }
         draw();

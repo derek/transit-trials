@@ -29,6 +29,8 @@ lost, restore the ledger from that copy (docs/RECOVERY.md).
   same kind of star in the same region/sample).
 - Until 2026-12-09: first take the first unclaimed [hourly] line under "Gaia focus" in `LEDGER.md`
   (section A only before 2026-12-02 12:00 UTC, section B only after). Otherwise:
+- Lines under "Thread work" and "Waiting" in `LEDGER.md` are not for hourly runs (big jobs for a
+  dedicated thread; ideas blocked on data or a fix). A nightly review keeps the Queue balanced.
 - Take the first idea under "Queue" in `LEDGER.md` that is not claimed. If the queue is
   empty, invent a new one that is genuinely different and add it.
 - An idea too big for ~40 minutes: do one slice (one sky region, one magnitude range,

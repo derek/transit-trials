@@ -14,7 +14,7 @@ large star, crossing near the middle, and fits no smaller companion star. The st
 anything orbiting it weighs less than about 30 Jupiter masses: not a star, though a brown dwarf is still possible. On the target, the body is about 14 Earth
 radii, a little larger than Jupiter.
 
-After removing the scenarios our tests exclude, TRICERATOPS gives a 6-9% chance it is something else. What is left
+TRICERATOPS gives a 22% chance it is something else (mean of 20 runs on 28 Nov 2026); about 17 points of that are the dip being on a neighbouring star, which our pixel test excludes. What is left (about 5%)
 is mainly "a planet around an unseen companion star". Two or three spectra would measure its mass and settle
 planet against brown dwarf.
 
@@ -31,7 +31,7 @@ planet against brown dwarf.
 | Star | Sun-like star starting to swell: 2.34 solar radii, about 1.6 solar masses, 874 parsecs, Gaia G 12.9 | [data/star.json](data/star.json) |
 | Size if on the target | 13.9 Earth radii (13.5-14.2), about 1.2 Jupiters | [data/fit_qlp.json](data/fit_qlp.json) |
 | Mass limit (no tidal stretching) | under about 30 Jupiter masses | [data/ellip_qlp_inj0.json](data/ellip_qlp_inj0.json) |
-| TRICERATOPS FPP | 0.20-0.27 raw; 0.06-0.09 after removing scenarios our tests exclude | [data/fpp_adjusted.json](data/fpp_adjusted.json) |
+| TRICERATOPS FPP | mean 0.223 over 20 runs (range 0.214 to 0.231); NFPP 0.17 | [data/triceratops_20runs_2026-11-28.json](data/triceratops_20runs_2026-11-28.json) |
 
 ## The tests
 
@@ -48,7 +48,7 @@ The last column asks: would an eclipsing pair of stars (blended in, or bound to 
 | companion | pass | RUWE 1.05 is ordinary (57th percentile). A companion star of 0.1-1.2 solar masses hosting the dip makes the shape fit worse by Δχ² 228 or more: the host must be a large, low-density star like the target. | no for the host masses tested; an unseen star outside that range would |
 | ellipsoidal | caveat | No tidal stretching: 47 ± 40 ppm, so anything orbiting the target is under about 30 Jupiter masses. That rules out a star (a small one would give thousands of ppm) but not a brown dwarf. A fake 300 ppm signal came back at 341. | no for a star orbiting the target itself; yes for a blend |
 | second_vetter | pass | LEO-Vetter raises no flag. Fake odd/even, secondary, V-shaped and oversized signals were all flagged. | yes: most blends pass light-curve vetters |
-| fpp | caveat | TRICERATOPS FPP 0.20-0.27 over three runs; 0.06-0.09 after removing scenarios the pixels and the egg-shape test exclude. Validation needs under 0.015. | n/a: it weighs every scenario |
+| fpp | caveat | TRICERATOPS FPP 0.223 as the mean of 20 runs on 28 Nov 2026 (range 0.214 to 0.231), NFPP 0.17; about 0.055 without the nearby-star part, which our pixels exclude. Replaces three runs of 0.20-0.27. Assumes the dip is real and a typical target. Validation lines: 0.015 and 0.001. | n/a: it weighs every scenario |
 
 ## Caveats
 
