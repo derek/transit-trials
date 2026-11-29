@@ -58,7 +58,7 @@
    (29 Nov 2026: simpler cards; status stays a filter and is on each case page). #}
 {% macro case_row(c, root, group, first=false) %}
     {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
-    <li class="card caserow casecard" data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}">
+    <li class="card caserow casecard" data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}"{% if c.verdict == 'convicted' %} hidden{% endif %}>
       {% if im %}<span class="picbox row-pic" title="Sky photo"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="7"/>{% endif %}</svg></span>{% else %}<span class="picbox row-pic" aria-hidden="true"></span>{% endif %}
       <div class="row-main">
         {% if c.kind != group.kinds[0] %}<div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span></div>{% endif %}
