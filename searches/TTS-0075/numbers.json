@@ -1,0 +1,128 @@
+{
+ "stars_in_sample": 80,
+ "stars_measured": 63,
+ "stars_unmeasured": 17,
+ "null_cutoffs": {
+  "semi": 39.870429276244515,
+  "coherent": 64.83499354841864
+ },
+ "real_signal_rows": 39,
+ "real_pass_gates": 16,
+ "real_above_cutoff": 5,
+ "real_above_cutoff_explained": {
+  "280095254": "known TOI/TCE period 10.0903 d (catalogue eclipse period 10.293 d does not fold)",
+  "309658221": "4 rows, same periods in upside-down copy (pulsation)"
+ },
+ "strongest_unexplained_below_cut": {
+  "tic": 350622185,
+  "P": 2.62062,
+  "sde": 38.996,
+  "cut_semi": 39.87,
+  "depth_ppm": 3737
+ },
+ "injections": {
+  "0.003_floor": {
+   "found": 14,
+   "n": 20,
+   "wilson95": [
+    48,
+    85
+   ]
+  },
+  "0.003_semi_cut": {
+   "found": 11,
+   "n": 20,
+   "wilson95": [
+    34,
+    74
+   ]
+  },
+  "0.003_coherent_cut": {
+   "found": 9,
+   "n": 20,
+   "wilson95": [
+    26,
+    66
+   ]
+  },
+  "0.003_P<5_coherent": {
+   "found": 8,
+   "n": 12,
+   "wilson95": [
+    39,
+    86
+   ]
+  },
+  "0.01_floor": {
+   "found": 13,
+   "n": 20,
+   "wilson95": [
+    43,
+    82
+   ]
+  },
+  "0.01_semi_cut": {
+   "found": 12,
+   "n": 20,
+   "wilson95": [
+    39,
+    78
+   ]
+  },
+  "0.01_coherent_cut": {
+   "found": 9,
+   "n": 20,
+   "wilson95": [
+    26,
+    66
+   ]
+  },
+  "0.01_P<5_coherent": {
+   "found": 6,
+   "n": 9,
+   "wilson95": [
+    35,
+    88
+   ]
+  },
+  "0.03_floor": {
+   "found": 12,
+   "n": 20,
+   "wilson95": [
+    39,
+    78
+   ]
+  },
+  "0.03_semi_cut": {
+   "found": 8,
+   "n": 20,
+   "wilson95": [
+    22,
+    61
+   ]
+  },
+  "0.03_coherent_cut": {
+   "found": 8,
+   "n": 20,
+   "wilson95": [
+    22,
+    61
+   ]
+  },
+  "0.03_P<5_coherent": {
+   "found": 6,
+   "n": 11,
+   "wilson95": [
+    28,
+    79
+   ]
+  }
+ },
+ "sources": [
+  "data/signals.csv",
+  "data/cutoffs.json",
+  "data/inject.jsonl",
+  "data/search_real.jsonl.gz",
+  "data/search_null.jsonl.gz"
+ ]
+}
