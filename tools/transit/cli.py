@@ -29,7 +29,7 @@ The automatic tier (rule proposed in the DIPLO plan, 28 Nov 2026), strictest fir
   TRICERATOPS), so a failed deep test can rule it out, but nothing lifts it above Unconfirmed signal.
 Never "validated", never a planet: the tier is a candidate's standing on these tests only.
 """
-import argparse, dataclasses, datetime, hashlib, json, os, platform, sys, time
+import argparse, dataclasses, datetime, hashlib, re, json, os, platform, sys, time
 
 import numpy as np
 
@@ -269,7 +269,7 @@ def _case_yaml(folder, tic, sig, today):
     d['verdict'] = TIERS[sig['tier']][1]
     d['status_line'] = f"{TIERS[sig['tier']][0]} on DIPLO's automatic tests. Not confirmed, not validated, not submitted anywhere."
     d['history'] = [dict(date=today, verdict=d['verdict'], why=f'DIPLO {__version__} automatic tier: {why}.')]
-    d['versions'] = [dict(version='1.0', date=today, verdict=d['verdict'], pipeline=f'v{__version__}',   # DIPLO's own version, not a Transit Trials release
+    d['versions'] = [dict(version='1.0', date=today, verdict=d['verdict'], pipeline='v' + re.match(r'\d+\.\d+(\.\d+)?', __version__).group(0),   # DIPLO's own version, not a Transit Trials release
                           why='First automatic run.')]
     # number (TTC-NNNN) and code_name belong to the Transit Trials site: python3 site/tools/new_case_ids.py adds them
     # when a case joins it. Everything else here already matches site/case.schema.json.
