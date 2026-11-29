@@ -15,6 +15,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never hand-edit or delete** files in the shared cache or the verdicts table. Superseded results are marked with `vd.supersede()`, not edited.
 
 ## Always
+- Run the literature look-up on every new case before its PR: `python3 tools/literature.py <TIC> --case cases/TTC-NNNN --out cases/TTC-NNNN/literature` (needs `ADS_API_TOKEN`). Read every hit, write the relevant ones into case.yaml `literature:` with their ids and a `says:` line, and record what was searched and when. The site build fails on a case without a `literature:` block or without `literature/literature_lookup.json` for its star (Derek, 28 Nov 2026). "Nothing found" is unmeasured, never proof a find is new.
 - Get data through `lccache` ([docs/data-cache.md](docs/data-cache.md)); check the cache before downloading.
 - Write one verdicts row per star and test ([docs/verdicts.md](docs/verdicts.md)), and include your model id in `code_version` ([docs/MODELS.md](docs/MODELS.md)).
 - Run TRICERATOPS on every survivor: any candidate that the star, fit, pixel and LEO-Vetter tests did not rule out (step 7 of [docs/PROCESS_GUIDE.md](docs/PROCESS_GUIDE.md)). `tools/transit` `deep_periodic` does this by default; it skips only candidates already ruled out. Report FPP and NFPP together.

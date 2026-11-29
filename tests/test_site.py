@@ -401,6 +401,9 @@ def breakers():
         c['literature'] = {'checked': '2026-11-28', 'searched': 'ADS full text',
                            'items': [{'label': 'A paper', 'url': 'https://example.org/x', 'id': '2020AJ....160....1X'}]}
 
+    def literature_lookup_for_another_star(c):
+        c['id'] = 'TIC 1'          # the case folder's literature_lookup.json is for its real star
+
     def literature_without_date(c):
         c['literature'] = {'searched': 'ADS full text', 'items': []}
 
@@ -516,7 +519,8 @@ def breakers():
             status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
-            literature_without_id, literature_without_says, literature_without_date,
+            literature_without_id, literature_without_says, literature_without_date, drop('literature'),
+            literature_lookup_for_another_star,
             bad_publication, submitted_without_go_ahead, archived_without_link, published_without_link,
             lambda c: c.update(verdict='planet'), lambda c: c.update(kind='thing'), lambda c: c.update(schema=2)]
 
