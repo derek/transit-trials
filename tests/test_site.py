@@ -810,6 +810,18 @@ def test_broken_art_block_is_rejected(block):
         site_art.render(c, d)
 
 
+def test_third_star_seen_in_spectra_is_not_called_unseen():
+    # A known triple whose third star's lines were seen in a spectrum must not be captioned "not seen".
+    c, d = load_case('TTC-0003')
+    stars = [{'teff': 6000, 'mass': 1.1, 'radius': 1.1}, {'teff': 5000, 'mass': 0.8, 'radius': 0.8}]
+    c['art'] = {'scene': 'triple', 'stars': stars + [{'teff': 4500, 'mass': 0.7, 'radius': 0.7}], 'source': 'REPORT.md'}
+    seen = site_art.render(copy.deepcopy(c), d)
+    assert 'seen in spectra' in seen['svg'] and 'has not been seen' not in seen['caption']
+    c['art']['stars'][2]['unseen'] = True
+    unseen = site_art.render(copy.deepcopy(c), d)
+    assert 'not seen directly' in unseen['svg'] and 'has not been seen' in unseen['caption']
+
+
 def test_star_colour_and_dot_come_from_the_numbers(tmp_path):
     # cooler stars are redder
     cool, sun, hot = (site_art.star_rgb(t) for t in (3000, 5772, 7500))
