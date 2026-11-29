@@ -84,6 +84,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   Derek). Release candidates (0.1.0rc1 onwards) go to PyPI to test the publishing path and installs on other
   computers. Transit Trials keeps developing and running its own toolkit meanwhile; the cut-over to DIPLO
   comes in a few days, under the identical-results rule above.
+- **DIPLO 1.0 waits for professional review; the switch happens at a 0.x** (29 Nov 2026, Derek: "hold off on
+  1.0 until it's actually reviewed and useful for science ... not something a paper can cite"). Transit Trials
+  switches to DIPLO at a 0.x release once the identical-results rule above is met and DIPLO steps 4 (one copy of
+  the download code) and 5 (newcomer guide) are done, before `diplo inject`, `survey`, `scorecard` and `timing`
+  are built, so they are built once (Derek chose this on 29 Nov). The in-repo toolkit is not reviewed either, so
+  nothing is lost; both stay described as unreviewed. 1.0 needs every check in DIPLO's docs/STANDALONE.md "Before
+  1.0" list plus that review.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
