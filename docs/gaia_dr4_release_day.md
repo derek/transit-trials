@@ -6,8 +6,8 @@ how we find a star's DR4 entry, and which servers we ask for the data, in which 
 
 **In short:** the 24 Gaia light-curve gates, the independent-data check GA8, the pre-registered
 test N6 and a DR4 match note are now in the verdicts test list. A star's DR4 entry must be found
-through DR4's `dr3_neighbourhood` table, never by reusing the DR3 number, and the code for that
-is specified below but not yet written (it is a testing-flow change). On release day the
+through DR4's `dr3_neighbourhood` table, never by reusing the DR3 number; `lc.gaia_dr4_for_tic(tic)`
+does that (added 28 Nov, tests in `tests/test_gaia_dr4_lookup.py`). On release day the
 script `discovery-gaia-dr4/scripts/mirror_probe.py` (project folder) is run first and says which
 servers already carry DR4; on 28 Nov none did.
 
@@ -89,9 +89,9 @@ DR2 and DR3, 8 were found through DR3's `dr2_neighbourhood`, and one of those 8,
 2083119714778755840). That is the trap the AGENTS.md rule is about, and DR4 can set the same
 trap for other stars.
 
-### How `lc.gaia_dr4_for_tic` should work
+### How `lc.gaia_dr4_for_tic` works
 
-A new function next to `gaia_for_tic`, which keeps returning DR3 unchanged. Steps:
+A function next to `gaia_for_tic` (in `tools/lccache.py`), which keeps returning DR3 unchanged. Steps:
 
 1. Start from the DR3 row: `gaia_for_tic(tic)` (already handles the DR2 numbers in the TIC).
    Keep its `_match`.
@@ -116,7 +116,7 @@ A new function next to `gaia_for_tic`, which keeps returning DR3 unchanged. Step
 8. Never use the DR3 number as a DR4 number on its own, not even as a last resort; if the same
    number exists in DR4, it is accepted only when `dr3_neighbourhood` says so.
 
-### Tests to add with the code (each made to fail once)
+### Its tests (`tests/test_gaia_dr4_lookup.py`; each check was broken once on purpose and the test went red)
 
 Using a fake TAP answer (no network), in `tests/`:
 
@@ -127,9 +127,11 @@ Using a fake TAP answer (no network), in `tests/`:
 - Only a row with `probable_match = false` (G off by 0.5 mag): goes to the position step, never
   accepted from the table.
 - Star only in `all_source_astrometry`: found, with `_dr4_table` saying so.
-- Empty or HTML answer from the server: `FetchError` (outage = unmeasured), not "no match".
-- Known answer on release day, once DR4 is live: all 25 case stars resolve, and the number
-  that are `ambiguous` or `position` is listed in the PR.
+- An HTML page or an outage from the server: `FetchError` (record unmeasured), never "no match".
+- The 2MASS route names a different DR4 source: `ambiguous`. The 2MASS look-up fails: `unmeasured`, never "agrees".
+- Nothing found: `KeyError`, or a row flagged `none` with `missing='flag'`; a `none` is looked up again next time rather than cached.
+- Still to do on release day, once DR4 is live: all 25 case stars must resolve; list how many
+  are `ambiguous` or `position`.
 
 This changes `tools/lccache.py` data handling, so it is a testing-flow PR: deep scorecard before
 opening it (AGENTS.md). Nothing that the scorecard measures calls it today, so the table should
