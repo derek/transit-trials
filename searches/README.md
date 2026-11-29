@@ -84,6 +84,7 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 | [`TTS-0076/`](TTS-0076/) | Long-lasting transits around 64 bright subgiants, southern continuous-viewing zone (slice 1) | 2026-11-29 | Clean negative. 13 new signals, all failed cheap checks (stellar flicker, odd/even); gates kept 13 of 40 fakes | `subgiants-south-cvz-s1` |
 | [`TTS-0077/`](TTS-0077/) | Planets around 294 young stars (5-150 Myr) in 17 nearby moving groups and young clusters (slice 1) | 2026-11-29 | Clean negative, low sensitivity: 172 new signals all failed cheap checks (spots); both known young planets in the sample missed; 13 of 40 fake 4-10 Earth-radius planets found | `young-moving-groups-s1` |
 | [`TTS-0078/`](TTS-0078/) | Planets around A and F stars, northern continuous-viewing zone (48 brightest, slice 1) | 2026-11-29 | Clean negative. 68 new signals; one passed the cheap checks (TIC 229762720, 0.71 d) and was ruled out by its dip shape and the star's density | `af-dwarfs-north-cvz` |
+| [`TTS-0079/`](TTS-0079/) | Doubly eclipsing systems, 100 more southern continuous-viewing-zone eclipsing pairs (slice 2) | 2026-11-29 | Clean negative. Two signals above the upside-down cutoff, both explained (TOI-1229.01, the pair's own eclipse shape); 6 pairs not measured | `doubly-eclipsing-south-cvz-s2` |
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.
