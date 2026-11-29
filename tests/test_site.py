@@ -1952,3 +1952,30 @@ def test_spot_game_file_is_checked(monkeypatch, change, message):
     load = spot_with(monkeypatch, change)
     with pytest.raises(site_build.SchemaError, match=message):
         load()
+
+
+def test_cases_page_map_places_every_case_around_the_sun(built):
+    # 29 Nov 2026: a 3D map at the bottom of the Cases page shows where each case is, with the Sun at the centre.
+    # Every case on the page needs a Gaia row in site/content/case-map.json (site/tools/make_case_map.py).
+    full = read('cases', 'index.html')
+    m = re.search(r'<script type="application/json" id="starmap-data">(.*?)</script>', full, re.S)
+    assert m and 'starmap.js' in full
+    data = json.loads(m.group(1))
+    assert data['missing'] == []
+    assert len(data['stars']) == full.count('class="card caserow casecard"')   # the same cases as the list
+    for s in data['stars']:
+        assert s['g'] in ('planets', 'star-systems')
+        r = sum(v * v for v in s['xyz']) ** 0.5
+        assert abs(r - s['ly']) <= 1 + 0.001 * s['ly']             # placed at its own distance from the Sun
+    ember = next(s for s in data['stars'] if s['name'] == 'Ember')
+    assert 180 <= ember['ly'] <= 200                                  # 57.4 parsecs on its page = about 190 light-years
+
+
+def test_cases_page_map_rejects_a_bad_parallax(monkeypatch, tmp_path):
+    p = tmp_path / 'case-map.json'
+    p.write_text(json.dumps({'cases': {'TTC-0007': {'ra': 1.0, 'dec': 2.0, 'parallax_mas': -0.5}}}))
+    real = os.path.join
+    monkeypatch.setattr(site_build.os.path, 'join', lambda *a: str(p) if a[-1] == 'case-map.json' else real(*a))
+    case = {'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
+    with pytest.raises(site_build.SchemaError):
+        site_build.case_map([{'id': 'planets', 'cases': [case]}])

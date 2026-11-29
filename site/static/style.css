@@ -851,3 +851,28 @@ details.fold { margin-top: 8px; }
 .caserow .interest .num { position: relative; top: .16em; font-variant-numeric: tabular-nums; }
 /* an open tip sits above the next card's (i) */
 .caserow .interest .infotip[open] { z-index: 6; }
+
+
+/* Cases page: 3D map of the cases around the Sun (static/starmap.js) */
+.starmap { position: relative; margin: 16px 0 12px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(ellipse at center, var(--card2), var(--card) 70%); overflow: hidden; }
+.starmap canvas { display: block; width: 100%; height: min(70vh, 620px); min-height: 360px; touch-action: none; cursor: grab; }
+.starmap canvas:active { cursor: grabbing; }
+.starmap canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.starmap:not(.sm-live) canvas, .starmap:not(.sm-live) .sm-tools { display: none; }
+.sm-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.sm-tools .chip { min-width: 40px; min-height: 40px; padding: 6px 12px; }
+.sm-legend { position: absolute; left: 12px; top: 10px; margin: 0; padding: 6px 10px; list-style: none; display: flex; flex-direction: column; gap: 4px; font: 500 .85rem var(--sans); color: var(--muted); background: color-mix(in srgb, var(--card) 80%, transparent); border-radius: 10px; pointer-events: none; }
+.sm-legend li { display: flex; align-items: center; gap: 6px; }
+.sm-legend .gicon { width: 18px; height: 18px; }
+.sm-tip { position: absolute; margin: 0; padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font: 500 .85rem var(--sans); white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }
+.sm-card { position: absolute; left: 10px; right: 10px; bottom: 10px; max-width: 360px; padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.sm-card p { margin: 0 0 4px; }
+.sm-card .sm-name { font: 600 1.1rem var(--sans); padding-right: 36px; }
+.sm-card .btn { margin-top: 8px; }
+.sm-close { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+@media (max-width: 600px) {
+  .starmap canvas { height: 72vh; min-height: 380px; }
+  .sm-tools { top: auto; bottom: 10px; right: 10px; }
+  .sm-card { bottom: 60px; }
+  .sm-legend { font-size: .8rem; }
+}

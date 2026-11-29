@@ -77,4 +77,38 @@
     {% for key, v in site.publication.items() %}<div><dt>{{ v.label }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}
   </dl>
 </section>
+<section class="wrap section starmap-sec" id="map" aria-labelledby="map-head">{# 3D map of the cases around the Sun (29 Nov 2026); data from build.py case_map, drawn by static/starmap.js #}
+  <h2 id="map-head">Where the cases are</h2>
+  <p>Every case on this page, placed around the Sun by its distance as measured by the Gaia space telescope. <span class="sm-how">Drag to turn the map, pinch or scroll to zoom, and tap or click a star to open its case.</span></p>
+  <div class="starmap" data-starmap data-root="{{ root }}">
+    <canvas tabindex="0" role="img" aria-label="A 3D map of {{ case_map.stars|length }} cases around the Sun, from about {{ '{:,}'.format(case_map.stars|map(attribute='ly')|min) }} to about {{ '{:,}'.format(case_map.stars|map(attribute='ly')|max) }} light-years away. Arrow keys turn it, plus and minus zoom. The same list is in the table below the map."></canvas>
+    <div class="sm-tools" role="group" aria-label="Map controls">
+      <button type="button" class="chip" data-sm="in" aria-label="Zoom in">+</button>
+      <button type="button" class="chip" data-sm="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" class="chip" data-sm="reset">Reset</button>
+      <button type="button" class="chip" data-sm="names" aria-pressed="true">Names</button>
+    </div>
+    <ul class="sm-legend" aria-label="Key">
+      <li><svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="var(--star)"/><circle cx="27" cy="22" r="5" fill="var(--bg)"/></svg>Possible planets</li>
+      <li><svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="15" r="8" fill="var(--star)"/><circle cx="27" cy="15" r="6" fill="var(--s2)"/><circle cx="21" cy="31" r="5" fill="var(--s1)"/></svg>Star systems</li>
+    </ul>
+    <p class="sm-tip" hidden></p>
+    <div class="sm-card" hidden>
+      <button type="button" class="sm-close" aria-label="Close">&times;</button>
+      <p class="sm-name"></p><p class="sm-sub small"></p><p class="sm-kind small"></p>
+      <a class="btn" href="#"></a>
+    </div>
+    <noscript><p class="small">The map needs JavaScript; the table below lists the same cases and distances.</p></noscript>
+  </div>
+  <p class="small">The flat rings lie in the disc of our galaxy, the Milky Way, and are marked in light-years (one light-year is about 9.5 trillion kilometres). A thin line drops from each star to the disc to show how far above or below it the star sits. Distances and sky positions come from Gaia DR3 parallaxes{% if case_map.missing %}; {{ case_map.missing|length }} case{{ 's' if case_map.missing|length != 1 }} ({{ case_map.missing|join(', ') }}) {{ 'are' if case_map.missing|length != 1 else 'is' }} not placed yet{% endif %}. Star sizes are not to scale: at this scale every star would be far smaller than a pixel.</p>
+  <details class="fold">
+    <summary>Every case's distance</summary>
+    <div class="tablewrap"><table class="order-table">
+      <thead><tr><th scope="col">Case</th><th scope="col">Type</th><th scope="col">Distance from the Sun</th></tr></thead>
+      <tbody>{% for s in case_map.stars|sort(attribute='ly') %}<tr><td><a href="{{ root }}{{ s.href }}">{{ s.name }}</a> <span class="small">{{ s.n }} · {{ s.id }}</span></td><td>{{ s.kind }}</td><td>about {{ '{:,}'.format(s.ly) }} light-years</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  <script type="application/json" id="starmap-data">{{ case_map|tojson }}</script>
+</section>
 {% endblock %}
+{% block scripts %}<script src="{{ root }}{{ asset('starmap.js') }}" defer></script>{% endblock %}
