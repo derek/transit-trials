@@ -1,0 +1,20 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0027). Written 29 Nov 2026.
+stars:   # star 1: "a little hotter and larger than the Sun" (case.yaml; TIC 8: 6,465 K, 1.31 Suns); star 2 is a guess
+  - {mass: 1.30, radius: 1.60}
+  - {mass: 0.35, radius: 0.36}
+outer: {file: searches/TTS-0060/data/fits/255921197.json}   # 1,040-day light-travel-time fit
+outer_tilt_deg: 90
+inner:
+  period: 0.8892865         # searches/TTS-0060/data/targets.csv (TESS EB catalogue)
+  t_deep: 3637.05657        # BTJD, eclipse measured in the TESS movie (site/content/case-images/TTC-0027/movie.json)
+  depths: [0.033, 0.0]      # TESS EB catalogue Dp-pf 0.033 (same file); no second eclipse listed
+third_light: 0.0
+limb: [0.30, 0.24]          # typical TESS-band values for a 6,400 K star (not fitted)
+names: [bright star, small companion, third star (not yet seen)]
+measured_years: [2019, 2024]
+start_year: 2021
+caveat: >
+  The third star has not been seen; its path comes from the eclipse times, drawn edge-on where it weighs least
+  (about {m3:.1f} Suns). An ordinary star that heavy would give much of the system's light; nobody has checked,
+  so it is drawn giving none, and that is the open question on this case. The small companion is a guess that
+  reproduces the 3% eclipse; nothing about it has been measured.

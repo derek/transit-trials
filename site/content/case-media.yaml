@@ -1,8 +1,9 @@
 # Which case pages have no TESS image movie or no orbit player, and why (Derek, 29 Nov 2026).
 # The site build (check_case_media in site/build.py) requires:
 #   - a TESS image movie (site/tools/make_case_movie.py) on every case, unless listed under no_movie;
-#   - an orbit player (cases/<folder>/orbit-sim.json, site/tools/make_orbit_sim.py) on every multi-star case
-#     (kind: triple-star), unless listed under no_orbit_player.
+#   - an orbit player (cases/<folder>/orbit-sim.json, site/tools/make_orbit_sim.py) on every star system
+#     (kind: triple-star or eclipsing-binary; a pair-only player when no third star's orbit is known), unless
+#     listed under no_orbit_player.
 # Each entry needs a reason from the list in site/build.py (MEDIA_REASONS) and a note saying what was checked.
 # An entry for a case that has since got its movie or player fails the build, so the list stays true.
 # How to decide: docs/PROCESS_GUIDE.md, "Case media".
@@ -29,10 +30,4 @@ no_movie:
   TTC-0025: {reason: too-shallow, note: "Whisper: 0.05% dip (case.yaml facts)."}
   TTC-0031: {reason: too-shallow, note: "Cinder: 1.9% fade in its TESS pixel against 0.5% frame noise, sector 97 (make_case_movie.py refused, 29 Nov 2026)."}
 
-no_orbit_player:
-  TTC-0019: {reason: no-orbit-fit, note: "Sway: TESS has not seen a full cycle; the third star's orbit can't be measured (case.yaml)."}
-  TTC-0020: {reason: no-orbit-fit, note: "Mask: the third star's orbit can't be measured yet (case.yaml)."}
-  TTC-0027: {reason: pending, note: "Anchor: 1,040-day timing fit exists (searches/TTS-0060/data/fits/255921197.json) but the case has no star sizes or second-eclipse depth to draw the pair (contact-like light curve)."}
-  TTC-0029: {reason: pending, note: "Tandem: its outer orbit is Gaia DR3's 288-day orbit, not a timing fit; site/tools/make_orbit_sim.py reads timing fits only, so it needs a converter for Gaia orbits."}
-  TTC-0030: {reason: pending, note: "Pendulum: outer orbit from Gaia DR3 (261 days), as for Tandem."}
-  TTC-0031: {reason: pending, note: "Cinder: outer orbit from Gaia DR3 (612 days), as for Tandem."}
+no_orbit_player: {}   # every star system has one (29 Nov 2026)

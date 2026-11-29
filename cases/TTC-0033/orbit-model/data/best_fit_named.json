@@ -3,7 +3,7 @@
  "t_deep": 3645.7668,
  "e1": 0.0,
  "w1": 0.0,
- "i1_deg": 84.18666753154932,
+ "i1_deg": 84.18666755402782,
  "a1_Rsun": 13.565023107038188,
  "R1": 1.9,
  "R2": 0.9,
@@ -16,7 +16,6 @@
  "w2": 1.370202686659596,
  "Tp2": 1335.541985683368,
  "A_min": 7.671303415159027,
- "a12sini_AU": 0.9223923694099688,
  "a2_AU": 3.766138850630815,
  "light": [
   0.92005,
@@ -28,9 +27,10 @@
   0.1687,
   0.0306
  ],
+ "pair_only": false,
  "depths_drawn": [
   0.1687,
   0.0306
  ],
- "note": "Written by site/tools/make_orbit_sim.py from orbit-model/sim_inputs.yaml and the case.yaml art block. P1, P2, Tp2, t_deep in days (BJD-2457000); angles in radians unless _deg."
+ "note": "Written by site/tools/make_orbit_sim.py from orbit-model/sim_inputs.yaml (and the case.yaml art block when the inputs give no stars). P1, P2, Tp2, t_deep in days (BJD-2457000); angles in radians unless _deg. A pair-only file has a placeholder outer orbit (third star of zero mass and light) that the player does not draw."
 }
