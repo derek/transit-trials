@@ -1739,3 +1739,18 @@ def test_searches_list_is_not_laid_out_as_case_tiles():
     for m in re.finditer(r'(^|[}\s,])\.glance\s*(>\s*\w+\s*)?\{([^}]*)\}', css):
         assert 'grid' not in m.group(3), 'a bare .glance rule sets a grid; it would reshape the Searches list'
     assert 'class="glance-tiles"' in open(os.path.join(ROOT, 'site', 'templates', 'case.html')).read()
+
+
+def test_case_filters_live_in_the_address(built):
+    # Derek, 2026-11-29: the Cases page's order and filters are kept in the address (?sort=...&verdict=...) so a
+    # reload or a shared link shows the same view; replaceState, so clicks don't fill the back button's history.
+    js = read('static', 'app.js')
+    assert 'URLSearchParams(location.search)' in js and 'history.replaceState' in js
+    assert 'history.pushState' not in js
+    page = read('cases', 'index.html')
+    allcases = page[page.index('id="all"'):]
+    # every filter and order value must survive a trip through the address unchanged
+    import re as _re
+    for v in _re.findall(r'class="chip"[^>]*data-value="([^"]*)"', allcases):
+        assert _re.fullmatch(r'[a-z0-9-]*', v), v
+        assert v != 'all', 'the value "all" is reserved for the address'
