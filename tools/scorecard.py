@@ -35,6 +35,10 @@ TV = os.path.join(ROOT, 'searches', 'TTS-0013', 'data')
 TOI_RECOVERY = os.path.join(TV, 'toi_recovery.csv')
 NULL500 = os.path.join(TV, 'null500.csv')
 LONG_TOIS = os.path.join(ROOT, 'searches', 'TTS-0053', 'data', 'long_tois.csv')
+# Known planets the toolkit had trouble with (added 29 Nov 2026): 16 confirmed planets around young (11-400 Myr), spotted
+# stars, and pi Men c and TOI-1718 b, confirmed planets the flatness gate (v6) ruled out in long light curves. Frozen list: add rows with a
+# new baseline, never remove one.
+HARD_KNOWN = os.path.join(ROOT, 'tests', 'data', 'hard_known_planets.csv')
 PERIOD_TOL = 0.003
 KNOWN_GATES = ('G0b_known', 'G0b_tce')     # "already known" is not a quality judgement; ignored for known answers
 
@@ -63,13 +67,16 @@ METRICS = {
     'deep_long_inject_pass':  ('deep', +1, 'planted 20-200 day fakes found AND passing every gate'),
     'deep_phys_inject_found': ('deep', +1, 'realistic fakes (40: limb-darkened, off-centre and grazing crossings, 1-4 Earth radii) planted in real light curves, found'),
     'deep_phys_inject_pass':  ('deep', +1, 'realistic fakes found AND passing every gate'),
+    'deep_young_found':     ('deep', +1, 'confirmed planets around young, spotted stars (16, tests/data/hard_known_planets.csv) the real search finds'),
+    'deep_young_pass':      ('deep', +1, 'confirmed young-star planets found AND passing every quality gate'),
+    'deep_must_pass':       ('deep', +1, 'confirmed planets that must be found and pass every quality gate (pi Men c, TOI-1718 b)'),
 }
 
 
 # How many trials each count is out of, where that is fixed: used only to print a 95% range next to the count.
 DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'deep_inject_found': 60, 'deep_inject_pass': 60,
          'deep_long_toi_found': 49, 'deep_long_toi_pass': 49, 'deep_long_inject_found': 40, 'deep_long_inject_pass': 40,
-         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'syn_planets_found': 15, 'syn_planets_pass': 15,
+         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2, 'syn_planets_found': 15, 'syn_planets_pass': 15,
          'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906}
 
 # Upside-down results of searches run on stars the frozen cutoffs were NOT derived from (the 500-star calibration
@@ -118,7 +125,7 @@ def _jsonl(path):
 
 def _tois(path=TOI_RECOVERY):
     import csv
-    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period'])) for r in csv.DictReader(open(path))]
+    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period']), group=r.get('group')) for r in csv.DictReader(open(path))]
 
 
 def _noise15(L):
@@ -573,17 +580,30 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
     long_inj = [(tic, False, inj) for tic, inj in long_injections(null[::-1], n_long)]
     phys_inj = [(tic, False, inj) for tic, inj in physical_injections(
         [int(r['tic']) for r in csv.DictReader(open(NULL500))][100:300], n_phys)]
+    hard = _tois(HARD_KNOWN)
+    hard_tics = sorted({t['tic'] for t in hard})              # one search per star, however many planets it has
     jobs = ([(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
-            + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj)
+            + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj + [(t, False, None) for t in hard_tics])
     res = _map_resumable(jobs, procs, resume_dir)
+    rhard = dict(zip(hard_tics, res[len(res) - len(hard_tics):]))
+    res = res[:len(res) - len(hard_tics)]
     a, b, c, d = len(tois), len(null), len(inj_jobs), len(long_tois)
     rt, rn, ri = res[:a], res[a:a + b], res[a + b:a + b + c]
     rlt, rli = res[a + b + c:a + b + c + d], res[a + b + c + d:a + b + c + d + len(long_inj)]
     rph = res[a + b + c + d + len(long_inj):]
     m = dict(deep_toi_found=0, deep_toi_pass=0, deep_null_false_alarms=0, deep_inject_found=0, deep_inject_pass=0,
              deep_long_toi_found=0, deep_long_toi_pass=0, deep_long_inject_found=0, deep_long_inject_pass=0,
-             deep_phys_inject_found=0, deep_phys_inject_pass=0)
+             deep_phys_inject_found=0, deep_phys_inject_pass=0, deep_young_found=0, deep_young_pass=0, deep_must_pass=0)
     unmeasured = 0
+    for t in hard:
+        r = rhard[t['tic']]
+        if 'error' in r:
+            unmeasured += 1; continue
+        hits = [s for s in r['signals'] if _match(s['P'], t['P'])]
+        if t['group'] == 'young':
+            m['deep_young_found'] += bool(hits); m['deep_young_pass'] += any(s['ok'] for s in hits)
+        else:
+            m['deep_must_pass'] += any(s['ok'] for s in hits)
     for t, r in zip(tois, rt):
         if 'error' in r:
             unmeasured += 1; continue
@@ -622,7 +642,8 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
                    unmeasured=unmeasured, tois=[dict(toi=t['toi'], **r) for t, r in zip(tois, rt)],
                    long_tois=[dict(toi=t['toi'], **r) for t, r in zip(long_tois, rlt)],
                    long_inject=[dict(truth=j[2], **r) for j, r in zip(long_inj, rli)],
-                   phys_inject=[dict(truth=j[2], **r) for j, r in zip(phys_inj, rph)])
+                   phys_inject=[dict(truth=j[2], **r) for j, r in zip(phys_inj, rph)],
+                   hard_known=[dict(toi=t['toi'], group=t['group'], **rhard[t['tic']]) for t in hard])
 
 
 # ---------------------------------------------------------------- comparison
