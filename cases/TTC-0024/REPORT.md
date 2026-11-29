@@ -13,8 +13,8 @@ Gaia's period, about 1.4% deep. It is not a NASA candidate, and we found no pape
 If the dip is on this star, the body is about 10 Earth radii (about Jupiter's size), too big for our small-planet
 gates, so it is a **lead**, not a candidate. The pixels put the dip on the target, the dip's shape roughly matches the
 star's density, there is no second eclipse and no Gaia sign of a companion, and LEO-Vetter raises no flag. Our own
-photometry is too noisy for the shape test, though, and TRICERATOPS gives it a high false-positive chance, mostly
-from a neighbouring star that our pixel test does exclude.
+photometry is too noisy for the shape test, though, and TRICERATOPS still gives it a high false-positive chance
+(about 30%), even with the neighbouring stars our pixel test excludes left out.
 
 ## Numbers
 
@@ -23,7 +23,7 @@ from a neighbouring star that our pixel test does exclude.
 - **Dip length:** 2.2 hours (fit) (source: `searches/TTS-0041/data/deep_info/445886244.json`)
 - **Size if on the star:** about 9.7 Earth radii (0.87 Jupiter radii) with our star size (0.80 solar radii) (radius ratio 0.112 ± 0.009) (source: `searches/TTS-0041/data/deep_info/445886244.json`)
 - **Star:** K-type, 5,100-5,200 K, about 600 parsecs, TESS magnitude 14.0 (source: `searches/TTS-0041/data/sample_known.csv`)
-- **TRICERATOPS FPP:** mean 0.58 over 20 runs (range 0.52 to 0.63); NFPP 0.41 (0.33 to 0.47) (source: `searches/TTS-0041/data/deep_info/445886244_triceratops_20runs_2026-11-28.json`)
+- **TRICERATOPS FPP:** mean 0.30 over 20 runs (range 0.23 to 0.37); NFPP 0 (0 to 0), with the two neighbours our pixel test excludes left out (with every neighbour in, 28 Nov: FPP 0.58, 0.52 to 0.63; NFPP 0.41, 0.33 to 0.47). Assumes the dip is real and a typical target. (source: `searches/TTS-0041/data/deep_info/445886244_triceratops_v7_20runs_2026-11-29.json`)
 - **Search score:** SDE 36 (cutoff 12.0; best upside-down signal 10.1) (source: `searches/TTS-0041/numbers.json`)
 
 ## Tests
@@ -43,7 +43,7 @@ from a neighbouring star that our pixel test does exclude.
 | faint_neighbour | pass | 4 catalogued stars are bright enough to cause the dip if they were eclipsed; the pixels exclude all of them. |
 | aperture | pass | The missing light sits on the target, not a pixel away (score 0.97 ± 0.07; recorded only). |
 | second_vetter | pass | LEO-Vetter raises no false-alarm or false-positive flag. |
-| fpp | fail | TRICERATOPS FPP 0.58 as the mean of 20 runs (range 0.52 to 0.63), NFPP 0.41 (0.33 to 0.47), far above the 0.015 validation line. Most of it is the dip being on the neighbour TIC 445886248 (as a planet there 38%, as an eclipsing pair there 8%), which our pixel test excludes; TRICERATOPS does not use our pixel result. Re-run on 28 Nov 2026 (UTC) with the final fit and the background-star scenarios included; three earlier runs (0.39, 0.44, 0.55) are replaced. |
+| fpp | fail | TRICERATOPS FPP 0.30 as the mean of 20 runs (range 0.23 to 0.37), NFPP 0, still far above the 0.015 validation line. Since 29 Nov 2026 the tool leaves out neighbours our pixel test clearly excludes (deep_tests_v7): here TIC 445886247 (12 arcsec) and TIC 445886248 (28 arcsec). With every neighbour in, the 28 Nov score was FPP 0.58 (0.52 to 0.63), NFPP 0.41 (0.33 to 0.47). This case prompted the change, so both are reported. |
 | companion | pass | Gaia RUWE 1.01, no orbit, acceleration or eclipse solution. |
 | gaia_rv_scatter | unmeasured | Too faint for a Gaia speed measurement. |
 | gaia_eb_neighbour | pass | No Gaia eclipsing binary within 2 arcminutes. |
