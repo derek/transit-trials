@@ -12,6 +12,7 @@ status:          # how far up the tier ladder it is
 
 origin:          # who noticed it first
   own: 20        # one of our own searches
+  known: 20      # a known star where our search made the first measurement (e.g. a third star's orbit)
   catalogue: 12  # flagged in another survey's list, and we worked out what it is
   external: 6    # someone else's claim that we tested
   toi: 0         # already on NASA's candidate list

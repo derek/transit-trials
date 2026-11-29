@@ -14,9 +14,9 @@ sources:
     claim: "A planet candidate from MIT's QLP faint-star search, alerted January 2026: a 0.05% dip every 27.48 days, about 7 Earth radii. Still undecided, with no follow-up observations listed."
 headline: A long, 14-hour dip every 27.5 days on a giant star. Its shape says it is on a big star, which points to the target, but our pixel test can't confirm that.
 summary: |
-  NASA flagged a dip every 27.48 days on a giant star (3.1 times the Sun's size) 620 parsecs away. Nobody had followed it up.
+  NASA flagged a dip every 27.48 days on a giant star (3.1 times the Sun's size) 620 parsecs away. We found no follow-up on record.
   We measure the dip at 0.14%, nearly three times the catalogue's 0.05%, consistently across 42 sectors and in
-  newer data the discovery search never used.
+  newer data the original search never used.
 
   Each dip lasts 14 hours. That length is the strongest clue: it needs a big, low-density star. A small companion of the
   target, or the faint Sun-like star 14 arcseconds away, would give a much shorter dip. Gaia's speed measurements rule
@@ -38,7 +38,7 @@ facts:
   - {label: TRICERATOPS FPP, value: "under 0.0001 over three runs", source: data/fpp_adjusted.json}
 tests:
   - {test: known, outcome: info, result: "TOI-7673.01 from MIT's faint-star search; no other TOI, NASA detection or variable star at a related period within 10 arcminutes; no papers."}
-  - {test: holdout, outcome: pass, result: "Sectors newer than the discovery search show 1,312 ± 87 ppm over 3 transits (1.1σ from the rest)."}
+  - {test: holdout, outcome: pass, result: "Sectors newer than the original search show 1,312 ± 87 ppm over 3 transits (1.1σ from the rest)."}
   - {test: odd_even, outcome: pass, result: "Odd and even dips match: 1,383 vs 1,485 ppm."}
   - {test: secondary, outcome: caveat, result: "167 ± 59 ppm at phase 0.5 (2.8σ), and 244 ppm at phase 0.56 (4.1σ, above the 3.5σ that 99% of noise-only scans reach). A planet this far out shouldn't show one; a companion star on the target is ruled out by Gaia, so this may be the giant's own flicker."}
   - {test: density, outcome: pass, result: "The shape gives a star density of 0.047 g/cc (0.026-0.082), consistent with our 0.075 for this giant."}

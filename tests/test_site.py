@@ -1546,6 +1546,45 @@ def test_art_never_calls_a_sub_earth_bigger_than_earth():
     assert 'size of Earth' in art.size_words('rocky', 1.0)
     assert 'bigger than Earth' in art.size_words('rocky', 1.5)
     assert art.size_words('giant', 11) == art.SIZE_WORDS['giant']
+    # Derek, 29 Nov 2026 wording audit: 8.5 Earth radii (Solo) is Saturn-sized, 18 (Blaze) far bigger than Jupiter
+    assert 'Saturn' in art.size_words('giant', 8.5)
+    assert 'bigger than Jupiter' in art.size_words('giant', 13.9)
+    assert 'much bigger than Jupiter' in art.size_words('giant', 18)
+
+
+def test_known_star_cases_are_not_labelled_our_find(built):
+    """Derek, 29 Nov 2026: a known star where we measured something first is not 'Our find'."""
+    for slug in ('ttc-0002', 'ttc-0006', 'ttc-0028'):
+        page = read('cases', slug, 'index.html')
+        assert 'Origin: Known star, our measurement' in page and 'Origin: Our find' not in page, slug
+        assert 'Measured by' in page, slug
+
+
+def test_site_never_claims_a_discovery(built):
+    """Derek, 29 Nov 2026: never 'discovered' or 'discovery' in our own words (no follow-up observations).
+    Literature entries and sources quote other people's titles, so they are skipped; folder names are not words."""
+    word = re.compile(r'\bdiscover(?:ed|y|ies|s)?\b(?!-)', re.I)
+
+    def strings(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k not in ('literature', 'sources'):
+                    yield from strings(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from strings(v)
+        elif isinstance(o, str):
+            yield o
+    files = sorted(glob.glob(os.path.join(ROOT, 'cases', 'TTC-*', 'case.yaml')))
+    files += sorted(glob.glob(os.path.join(ROOT, 'site', 'content', '*.yaml')))
+    for f in files:
+        with open(f, encoding='utf-8') as fh:
+            for s in strings(yaml.safe_load(fh)):
+                assert not word.search(s), (f, s[:120])
+    for f in glob.glob(os.path.join(ROOT, 'site', 'templates', '*.html')):
+        assert not word.search(open(f, encoding='utf-8').read()), f
+    home = read('index.html')
+    assert 'Hidden planets' not in home and 'not on any list' not in home
 
 
 # ---- case page layout (Derek, 29 Nov 2026): plain summary first, everything else in "Dig deeper" drawers

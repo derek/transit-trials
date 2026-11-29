@@ -1,5 +1,5 @@
 title: Transit Trials
-tagline: Hidden planets and unseen stars, found in public data, then tested hard to see if they hold up.
+tagline: Planet and hidden-star candidates in public data, tested hard to see if they hold up.
 repo: https://github.com/derek/transit-trials
 base_path: /transit-trials/   # where GitHub Pages serves the site (used only by the 404 page)
 updated: 2026-11-26
@@ -12,12 +12,13 @@ kinds:
   triple-star: {label: Hidden third star, plural: Hidden third stars}
 verdicts:   # the tier ladder, top to bottom (the /tiers/ page explains each one)
   strong: {label: Strong candidate, icon: check, text: "Passed every vetting test, and the TRICERATOPS false-alarm score is under 1.5%. The best a find can do with public data alone. Still a candidate: only a peer-reviewed paper or a professional team can confirm or validate it."}
-  survives: {label: Vetted, icon: check, text: "Passed every vetting test we could run, but the false-alarm score is not yet under 1.5%. A candidate, not a confirmed discovery."}
+  survives: {label: Vetted, icon: check, text: "Passed every vetting test we could run, but the false-alarm score is not yet under 1.5%. A candidate, not confirmed."}
   weak: {label: Weak candidate, icon: tilde, text: "A planet is still the favoured explanation, but it fails or only just passes some tests. Not ruled out, not vetted."}
   lead: {label: Unconfirmed signal, icon: dash, text: "Something real is there, but the evidence does not support a firm claim about what it is."}
   convicted: {label: Ruled out, icon: cross, text: "A test showed it is something else. Kept as teaching material."}
 origins:
   own: {label: Our find, icon: dot, text: "First noticed by one of this project's own searches."}
+  known: {label: "Known star, our measurement", icon: dot, text: "The star or eclipsing pair was already known. One of our searches made the first measurement of something new about it, such as a third star's orbit (as far as we found in the literature)."}
   toi: {label: NASA candidate, icon: ext, text: "Already on NASA's list of TESS candidates (a TOI). We did not find it; we tested it."}
   catalogue: {label: From a candidate list, icon: ext, text: "Flagged as a possible candidate in another survey's catalogue (for example Gaia's list of possible transits), not published as a planet candidate. We test it with other data and link to the catalogue."}
   external: {label: Reported by others, icon: ext, text: "Claimed in someone else's paper, preprint or catalogue. We test the claim and link to the source."}

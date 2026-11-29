@@ -14,7 +14,7 @@ sources:
     claim: "A planet candidate from MIT's QLP faint-star search, alerted July 2026: a 0.16% dip every 11.18 days, about 5 Earth radii. Still undecided, with no follow-up observations listed."
 headline: A NASA candidate about five times Earth's size, but a faint star 8 arcseconds away could be the one dimming.
 summary: |
-  NASA flagged a 0.16% dip every 11.18 days on a Sun-like star 515 parsecs away. Nobody had followed it up.
+  NASA flagged a 0.16% dip every 11.18 days on a Sun-like star 515 parsecs away. We found no follow-up on record.
 
   The light curve passes: two pipelines see it, odd and even dips match, and there is no second eclipse. The
   TESS-SPOC light curve gives about 4.6 Earth radii with a shape that fits the star, though the QLP light curve
@@ -54,7 +54,7 @@ tests:
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 4.97 days, not the 11.183-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: seasons, outcome: pass, result: "Seen in all 3 observing seasons (signal-to-noise 4.8, 9.5, 10.6; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
 caveats:
-  - "No sectors newer than the discovery search yet, so no held-out test."
+  - "No sectors newer than the original search yet, so no held-out test."
   - "Gaia did not measure this star's speed precisely enough for the speed tests, and 11 days is too long for the egg-shape test."
 next_steps:
   - "One seeing-limited ground-based light curve during a transit: it separates the target from the star 8 arcseconds away."

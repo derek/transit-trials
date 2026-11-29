@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "macros.html" import case_card %}
-{% block title %}Transit Trials: hidden planets and unseen stars, found in public data{% endblock %}
+{% block title %}Transit Trials: planet and hidden-star candidates in public data{% endblock %}
 {% block main %}
 <section class="hero">
   <div class="wrap herogrid">
     <div>
       <p class="eyebrow">An open research record</p>
-      <h1>Hidden planets and unseen stars, found in public data.</h1>
+      <h1>Planet and hidden-star candidates in public data.</h1>
       <p class="lede">Transit Trials searches public space-telescope data for planets and unusual stars. Every find is then put through tests designed to show it is something else: a pair of eclipsing stars, a neighbouring star, noise. Most signals do not pass. The ones that do are candidates for follow-up.</p>
       <p class="cta"><a class="btn primary" href="{{ root }}learn/transits/">See how a transit works {{ icon('arrow') }}</a> <a class="btn" href="{{ root }}cases/">Browse the {{ stats.cases }} cases</a></p>
     </div>
@@ -18,7 +18,7 @@
 
 <section class="wrap statrow" aria-label="The project in numbers">
   <div class="stat"><b>{{ stats.stars|thousands }}</b><span>stars searched in {{ stats.pace.searches }} light-curve searches, not counting re-checks of known signals, upside-down test copies or star lists made ready for later</span></div>
-  <div class="stat"><b>{{ stats.survive }}</b><span>vetted finds: passed every test so far</span></div>
+  <div class="stat"><b>{{ stats.survive }}</b><span>vetted cases: passed every test so far ({{ stats.survive_ours }} from our own searches, the rest first flagged by NASA, Gaia or other researchers)</span></div>
   {% set pace = stats.pace %}
   <div class="stat"><b>~{{ pace.per_day|thousands }}</b><span>stars searched a day on average: {{ pace.stars|thousands }} in {{ pace.searches }} light-curve <a href="{{ root }}searches/">searches</a> over {{ pace.days }} days, {{ pace.first.day }} to {{ pace.last.day }} {{ pace.last.strftime('%b') }}</span></div>
   <div class="stat"><b>0</b><span>confirmed planets. Candidates only, and none submitted</span></div>
@@ -61,7 +61,7 @@
 <section class="wrap section two">
   <div>
     <h2>Why negative results stay</h2>
-    <p>A search that only reports its wins cannot be trusted. Two of the four planet searches so far found no surviving candidate, and one promising Earth-sized signal turned out to be two faint stars far in the background. Those results are published here in the same detail as the survivors.</p>
+    <p>A search that only reports its wins cannot be trusted. Many searches so far found no surviving candidate, and one promising Earth-sized signal turned out to be two faint stars far in the background. Those results are published here in the same detail as the survivors.</p>
     <p>The same goes for the method. Its blind spots, the real planets its filters throw away, and the bugs found along the way are listed under <a href="{{ root }}learn/limits/">limits</a>.</p>
   </div>
   <div class="callout">

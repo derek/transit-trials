@@ -176,6 +176,14 @@ def size_words(cls, r):
             return 'a rocky world a little smaller than Earth'
         if r < 1.15:
             return 'a rocky world about the size of Earth'
+    if cls == 'giant' and r is not None:     # Saturn is 9.4 and Jupiter 11.2 Earth radii (TTC-0012 at 8.5, TTC-0015 at 18)
+        if r < 9.5:
+            return 'a gas giant about the size of Saturn'
+        if r < 13.5:
+            return 'a gas giant about the size of Jupiter'
+        if r < 15:
+            return 'a gas giant a little bigger than Jupiter'
+        return 'a gas giant much bigger than Jupiter, larger than almost any known planet'
     return SIZE_WORDS[cls]
 
 

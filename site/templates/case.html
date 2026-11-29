@@ -209,7 +209,7 @@
     {% if c.why_it_matters is defined %}<p class="whymatters"><strong>Why it matters:</strong> {{ c.why_it_matters }}</p>{% endif %}
     <p class="statusline v-{{ c.verdict }}"><strong>Status:</strong> {{ c.status_line }}</p>
     <div class="casesummary prose">{{ c.summary_html }}
-      <p class="small">{{ 'Found' if c.origin == 'own' else 'First tested' }} {{ c.found.date }} in search <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a>, the {{ c.run.name|lower }} ({{ c.run.sample }}).{% if c.also_runs %} Also tested in {% for r in c.also_runs %}<a href="{{ root }}searches/{{ r.slug }}/">{{ r.number }}</a> ({{ r.name|lower }}){{ ', ' if not loop.last and loop.revindex > 2 else (' and ' if not loop.last else '') }}{% endfor %}.{% endif %}
+      <p class="small">{{ {'own': 'Found', 'known': 'First measured'}.get(c.origin, 'First tested') }} {{ c.found.date }} in search <a href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a>, the {{ c.run.name|lower }} ({{ c.run.sample }}).{% if c.also_runs %} Also tested in {% for r in c.also_runs %}<a href="{{ root }}searches/{{ r.slug }}/">{{ r.number }}</a> ({{ r.name|lower }}){{ ', ' if not loop.last and loop.revindex > 2 else (' and ' if not loop.last else '') }}{% endfor %}.{% endif %}
       {% set cv = c.case_version %} <span class="caseversion">Case version {{ cv.version }} ({{ cv.date }}), scored with method <a href="{{ cv.pipeline_url }}">{{ cv.pipeline }}</a>{% if not cv.pipeline_info.released %} (not yet released){% endif %}{% if cv.get("doi") %}, <a href="https://doi.org/{{ cv.doi }}">archived</a>{% endif %}. <a href="#versions">All versions</a>.</span></p></div>
     {% if c.lesson is defined %}<div class="callout"><h3>Lesson for the process</h3><p>{{ c.lesson }}</p></div>{% endif %}
   </section>
@@ -398,7 +398,7 @@
 {% if c.verdict_rows %}
   <section class="drawer" id="log" aria-label="Raw test log">
     <div class="drawer-head"><h3>Raw test log</h3><a class="drawer-close" href="#deeper">Close</a></div>
-  <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited.{% if c.old_test_name %} Older rows say "desk test": that is the old name for a vetting test.{% endif %}</p>
+  <p class="small">Every automated test writes a row to a shared table: the value, the cutoff, and the outcome. These are this star's rows as exported on {{ c.verdicts_exported[:10] }}. Rows marked superseded were later replaced by a stricter version and are kept, not edited. Each row's note says what was known on its date, so an older note can quote a score or word that the case has since moved past; the summary above is current.{% if c.old_test_name %} Older rows say "desk test": that is the old name for a vetting test.{% endif %}</p>
   <div class="tablewrap"><table class="data log">
     <thead><tr><th>Test</th><th>Outcome</th><th>Value</th><th>Cutoff</th><th>Signal</th><th>Note</th><th>Date</th></tr></thead>
     <tbody>

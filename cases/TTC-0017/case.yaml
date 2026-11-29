@@ -14,7 +14,7 @@ sources:
     claim: "A planet candidate from MIT's QLP faint-star search, with a 0.06% dip every 2.68 days. Still undecided, with no follow-up observations listed."
 headline: An undecided NASA candidate that is a planet if it sits on its star, but could be a pair of stars hidden in its glare.
 summary: |
-  NASA flagged this 0.06% dip every 2.68 days on a bright F-type star in July 2026, and nobody has followed it up.
+  NASA flagged this 0.06% dip every 2.68 days on a bright F-type star in July 2026, and we found no follow-up on record.
   We picked it from 5,322 undecided candidates because it has 41 sectors of data and two red flags our vetting tests
   can check: the dip is too short for a star this size, and Gaia saw the star wobble.
 
@@ -36,7 +36,7 @@ triceratops: {adjusted: data/numbers.json, removed: [EB, EBx2P, PEB, PEBx2P, NTP
 tests:
   - {test: known, outcome: info, result: "TOI-7871.01 from MIT's faint-star search; no other TOI, TCE or variable within 10 arcminutes; no papers; no follow-up on ExoFOP."}
   - {test: second_pipeline, outcome: pass, result: "QLP (41 sectors) and NASA's TESS-SPOC (25 sectors) both show it at about 600 ppm, signal-to-noise 17.5 and 15.7."}
-  - {test: holdout, outcome: pass, result: "The two newest sectors (97-98), which the discovery search never used, show 585 ± 77 ppm at the predicted time."}
+  - {test: holdout, outcome: pass, result: "The two newest sectors (97-98), which the original search never used, show 585 ± 77 ppm at the predicted time."}
   - {test: odd_even, outcome: pass, result: "Odd and even dips match: 596 vs 605 ppm."}
   - {test: secondary, outcome: pass, result: "No secondary eclipse (−7 ± 40 ppm at phase 0.5)."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on either pipeline; injected odd/even and secondary signals are flagged."}

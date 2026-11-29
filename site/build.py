@@ -284,7 +284,7 @@ def validate_case(c, path, tests):
     need(origin in ORIGINS, f'origin must be one of {ORIGINS}')
     sources = c.get('sources', [])
     need(isinstance(sources, list), 'sources must be a list')
-    need(origin == 'own' or sources, f'origin "{origin}" needs at least one entry in sources (the paper, preprint or catalogue page)')
+    need(origin in ('own', 'known') or sources, f'origin "{origin}" needs at least one entry in sources (the paper, preprint or catalogue page)')
     for s in sources:
         need(isinstance(s, dict) and s.get('label'), 'every source needs a label')
         need(re.match(r'https://\S+$', str(s.get('url', ''))), f'source "{s.get("label")}" needs an https url')
@@ -463,7 +463,7 @@ def link_case_searches(cases, runs):
                 raise SchemaError(f'{c["id"]}: case.yaml points to searches/{n}, which has no run in site/content/runs.yaml')
             if n != c['run']['number']:
                 also.append(by_number[n])
-        c['found_label'] = 'Found by' if c['origin'] == 'own' else 'Tested by'
+        c['found_label'] = {'own': 'Found by', 'known': 'Measured by'}.get(c['origin'], 'Tested by')
         c['also_runs'] = sorted(also, key=lambda r: r['number'])
 
 
@@ -1761,6 +1761,7 @@ def build():
         'runs': len(runs),
         'cases': len(cases),
         'survive': sum(1 for c in cases if c['verdict'] in VETTED),
+        'survive_ours': sum(1 for c in cases if c['verdict'] in VETTED and c['origin'] in ('own', 'known')),
         'strong': sum(1 for c in cases if c['verdict'] == 'strong'),
         'weak': sum(1 for c in cases if c['verdict'] == 'weak'),
         'lead': sum(1 for c in cases if c['verdict'] == 'lead'),
@@ -1768,6 +1769,9 @@ def build():
         'tests_run': sum(len(c['tests']) for c in cases),
         'side_convicted': sum(1 for c in cases for r in c.get('related', []) if r['verdict'] == 'convicted'),
     }
+
+    # The footer's "Site updated" date: the newest dated change in any case file (a stale hand-kept date misled readers).
+    site['updated'] = max([str(site.get('updated') or '')] + [c['updated'] for c in cases])
 
     env = Environment(loader=FileSystemLoader(os.path.join(HERE, 'templates')), autoescape=True,
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
