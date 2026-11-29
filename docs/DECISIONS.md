@@ -50,9 +50,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **Long runs go in the cloud at night** (26 Nov 2026, Derek's choice on a decision card): anything
   expected to take over 10 minutes (full searches, the deep scorecard, long builds) is scheduled for the
   first hour from 8 PM Pacific, at a random minute, and the helper says when it will run. Derek can always
-  ask for a run now. Hourly search runs are the exception (he asked for them hourly). Ask again after 26 Dec 2026.
-- **Hourly searches** (26 Nov 2026; paused 27 Nov; back on 28 Nov 6:32 AM PT): a new search every hour on a
-  fresh target, never repeating an earlier one. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md).
+  ask for a run now. Search runs every 3 hours are the exception (he asked for regular runs). Ask again after 26 Dec 2026.
+- **Regular searches, every 3 hours** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
+  every 3 hours 28 Nov 9:47 PM PT, because runs take 20-40 minutes and hourly mostly added overlap and noise in
+  the queue): a new search on a fresh target, never repeating an earlier one, about 8 a day. A run is skipped if
+  the previous one is still going (lock file). Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
+  folder and file names keep the word "hourly".
 - **Extra Gaia focus until about 9 Dec 2026** (28 Nov 2026): hourly runs take Gaia DR4 preparation lines
   first (the "Gaia focus" section of the ledger).
 - **Never get worse** (26 Nov 2026): validation scores may only stay the same or improve (scorecard, AGENTS.md).
