@@ -983,3 +983,30 @@
     - {label: Not already known, n: 14, note: "VSX, Gaia DR3 EB list, TESS EB catalogue, TOI/CTOI/TCE, NASA full-frame reports"}
   completeness: "Not measured: a follow-up of dips already seen, no fake eclipses planted. Source: searches/TTS-0071/numbers.json"
   source: searches/TTS-0071/README.md
+- id: single-transit-k-dwarfs-s1
+  number: TTS-0072
+  name: Single transits around K dwarfs (400 brightest)
+  date: 2026-11-29
+  kind: planets
+  sample: "The 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs with at least 10 TESS sectors, from planet run 3's list, searched this time for one lone dip from a long-period planet"
+  result: "Clean negative. No single dip passed every vetting test and stood above the cutoff from the upside-down copy of the search; the strongest real dip that passed the tests scored 11.2 against a cutoff of 30.9. The search is weak for small planets: about a quarter of fake 6-Earth-radius transits and none of the 2-Earth-radius ones were recovered"
+  funnel:
+    - {label: Stars searched, n: 400, note: "real and upside-down; 0 unmeasured"}
+    - {label: Dips found, n: 3849, note: "score above 7; upside-down copy 3,410 bumps"}
+    - {label: Passed every vetting test, n: 4, note: "upside-down copy: 7"}
+    - {label: Above the upside-down cutoff, n: 0, note: "cutoffs 30.93 under 6 h, 14.14 for 6 h and longer"}
+  completeness: "Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 8/100 (4-15%), 4 Re 19/100 (13-28%), 6 Re 26/100 (18-35%). Source: searches/TTS-0072/numbers.json"
+  source: searches/TTS-0072/README.md
+- id: gaia-dark-partner-triples-followup
+  number: TTS-0073
+  name: Follow-up of the 14 triple-star leads
+  date: 2026-11-29
+  kind: stars
+  sample: "The 14 uncatalogued eclipsing stars of TTS-0071, each with a Gaia DR3 orbit of 171 to 961 days"
+  result: "For 3 stars the eclipses run early and late in step with the orbit Gaia measured for the star, and the pixel test puts them on the star: three close eclipsing pairs carried round a third body. Tandem (TIC 54041318) is Vetted; Pendulum and Cinder passed only after a timing fix made after seeing the first run, so they stay unconfirmed signals until Gaia DR4 checks them. For 1 star (TIC 464413844, a catalogued spotted star) the dips do not follow its Gaia orbit. 10 stay leads: the timing test was undecided (7) or could not be measured (3)"
+  funnel:
+    - {label: Stars searched, n: 14, note: "leads from TTS-0071; every eclipse timed in TESS light curves plus our own photometry of TESS cut-outs"}
+    - {label: Eclipses on the star itself, n: 13, note: "pixel test, all sectors"}
+    - {label: Eclipses keep time with Gaia's orbit, n: 3, note: "size > 5x the largest of 12 fakes and > 5 sigma, at least 5 sectors"}
+  completeness: "Fakes planted in every star's own light curve: the Gaia-sized delay was recovered within 30% in 11 of 13 timed stars. Source: searches/TTS-0073/data/results.csv"
+  source: searches/TTS-0073/README.md

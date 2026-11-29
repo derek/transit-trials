@@ -486,3 +486,54 @@ TTC-0028:   # Beacon
     - Gaia's new data should show the orbit in the star's position, and decide between the 7.5- and 8.7-year orbits.
     - New TESS eclipses would separate the two orbits too.
   finish: Gaia's orbit agreeing with the eclipse times would confirm the third star.
+
+TTC-0029:   # Tandem
+  glance:
+    - ["2.1 days", "two stars eclipse each other"]
+    - ["288 days", "Gaia's orbit, which the eclipses keep time with"]
+    - ["8 minutes", "how far apart the earliest and latest eclipses run"]
+    - ["860", "light-years away"]
+  answers:
+    real: The eclipses run early and late in step with Gaia's orbit, 18 times more than the star's own noise can fake.
+    here: The eclipses sit on this star; no neighbour is bright enough to fake them.
+    what: A close pair carried round a third body every 288 days. Which object in Gaia's orbit is the eclipsing pair is still open.
+    new: Nobody has reported the eclipses or a third body.
+  change_mind: If Gaia's new data shows no 288-day orbit, or the eclipses stop keeping time with it, the third-body reading is wrong.
+  next:
+    - Gaia's new data should show the orbit again and the eclipses in its own brightness measurements.
+    - Spectra would weigh the pair and say which object it is.
+  finish: Gaia's new data and spectra would confirm the three-body system and weigh it.
+
+TTC-0030:   # Pendulum
+  glance:
+    - ["27 hours", "two stars eclipse each other"]
+    - ["261 days", "Gaia's stretched orbit, which the eclipses keep time with"]
+    - ["4 minutes", "how far apart the earliest and latest eclipses run"]
+    - ["1,750", "light-years away"]
+  answers:
+    real: The eclipses run early and late in step with Gaia's orbit, 6 times more than the star's own noise can fake.
+    here: The eclipses sit on this star; the one neighbour bright enough is ruled out.
+    what: A close pair carried round a third body every 261 days, but the swing is less than half the size Gaia's orbit predicts, which we can't explain yet.
+    new: Nobody has reported the eclipses or a third body.
+  change_mind: If Gaia's new data shows no 261-day orbit, or the eclipses stop keeping time with it, the third-body reading is wrong.
+  next:
+    - Gaia's new data should show the orbit again and the eclipses in its own brightness measurements.
+    - Spectra would weigh the pair and could explain the small swing.
+  finish: Gaia's new data and spectra would confirm the three-body system and weigh it.
+
+TTC-0031:   # Cinder
+  glance:
+    - ["23 hours", "two small orange stars eclipse each other"]
+    - ["612 days", "Gaia's orbit, which the eclipses keep time with"]
+    - ["10 minutes", "how far apart the earliest and latest eclipses run"]
+    - ["840", "light-years away"]
+  answers:
+    real: The eclipses run early and late in step with Gaia's orbit, 10 times more than the star's own noise can fake.
+    here: The eclipses sit on this star; no neighbour is bright enough to fake them.
+    what: A close pair carried round a third body every 612 days. Which object in Gaia's orbit is the eclipsing pair is still open.
+    new: Nobody has reported the eclipses or a third body.
+  change_mind: If Gaia's new data shows no 612-day orbit, or the eclipses stop keeping time with it, the third-body reading is wrong.
+  next:
+    - Gaia's new data should show the orbit again and the eclipses in its own brightness measurements.
+    - Read the star's public infrared spectra for speed changes.
+  finish: Gaia's new data and spectra would confirm the three-body system and weigh it.

@@ -1,0 +1,39 @@
+{
+ "leads": 14,
+ "classes": {
+  "lead: timing test undecided": 7,
+  "triple: eclipses follow the Gaia orbit": 3,
+  "lead: timing test not measured": 3,
+  "ruled out as a triple: eclipses do not follow the Gaia orbit": 1
+ },
+ "pixel_on_target": 13,
+ "period_doubled": 2,
+ "period_halved": 3,
+ "sign_check": {
+  "270507305": {
+   "c": 0.8432655116566767,
+   "c_err": 0.09654268377354804,
+   "type": "SB1",
+   "verdict": "follows_gaia_orbit"
+  },
+  "324354226": {
+   "c": -5.447625081197509,
+   "c_err": 11.172408835452373,
+   "type": "SB1",
+   "verdict": "unmeasured"
+  },
+  "197760286": {
+   "c": -1.6766466242022386,
+   "c_err": 0.19275201837978284,
+   "type": "AstroSpectroSB1",
+   "verdict": "undecided"
+  },
+  "140212820": {
+   "c": -0.3660047293887854,
+   "c_err": 0.05545974346868447,
+   "type": "SB1",
+   "verdict": "undecided"
+  }
+ },
+ "source": "searches/TTS-0073/data/results.csv (from data/timing, data/pixels, data/literature, data/leave_one_out.json)"
+}

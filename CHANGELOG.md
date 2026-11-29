@@ -4,6 +4,15 @@ Releases are made automatically when the method changes (docs/VERSIONING.md), an
 list every merged pull request. This file holds the hand-written notes for releases that need explaining in
 plain words: the first one, major steps, and method changes worth a paragraph. Newest at the top.
 
+## v1.3
+
+**TRICERATOPS uses our pixel test.** The false-positive score no longer asks whether the dip is on a nearby star
+that our pixel test has already clearly excluded (`deep_tests_v7`, `vetters.pixel_drops`). A neighbour is left out
+only when the pixel test passed, fitted that star much worse than the target (Δχ² > 25) and the star is clearly the
+same in Gaia and the TIC; everything else stays in, and 5 runs with every neighbour in are kept beside the score.
+No cutoff changes and no verdict changes; scores can only go down. On TIC 445886244 (TTC-0024), which prompted it,
+a 10-run trial gave FPP 0.28 and NFPP 0 against 0.58 and 0.41 before. Cases keep their current scores until re-run.
+
 ## v1.1
 
 Fixes from the method audit (docs/METHOD_AUDIT.md). No existing cutoff changes and no case verdict changes.
