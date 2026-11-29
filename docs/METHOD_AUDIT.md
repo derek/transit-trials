@@ -18,7 +18,7 @@ The five things that matter most:
 
 None of these overturns a current result. Several mean that a future survivor would deserve less trust than the process currently implies, and finding 3 should be settled before the TIC 38699429 paper is submitted.
 
-## Status of the fixes (updated 27 Nov 2026, evening)
+## Status of the fixes (updated 28 Nov 2026, evening)
 
 Derek asked for all of these to be fixed. This table is kept current as the fixes land.
 
@@ -28,13 +28,13 @@ Derek asked for all of these to be fixed. This table is kept current as the fixe
 | 2 | Tests fixed after an unwelcome result | Rule added to AGENTS.md; existing cases listed in [MOTIVATED_BY.md](MOTIVATED_BY.md). Before/after scoring on false positives waits for finding 1 |
 | 3 | Unstable false-positive probability | Fixed for TIC 38699429.01: 20-run result (1.4%, range 1.1-1.7%) on the case page and README, "under 1%" removed, history kept. The toolkit now averages 20 runs and no longer drops the background-star scenarios (`deep_tests_v5`, PR #114, merged 27 Nov) |
 | 4 | Cutoff from one extreme value; copies in the null | Fixed in the toolkit: one shared rule for copies and for the two search scores (`pipeline.candidate_rows`), used for real and upside-down runs alike, and a shared cutoff function that can only raise the frozen cutoff (`pipeline.null_cutoffs`). Starspot-echo gate merged (`periodic_gates_v6`). Not changed: the cutoff is still the highest upside-down score. Across 1,406 upside-down stars only three signals pass every gate but the score, too few to fit a tail, so the honest statement is the bound in [TRIES.md](TRIES.md), and a candidate near the cutoff needs the held-out check |
-| 5 | Upside-down null covers symmetric noise only | Wording fixed on the TIC 193980106 page (28% margin stated). A dips-stay-dips null for single events: to do |
+| 5 | Upside-down null covers symmetric noise only | Partly done. Wording fixed on the TIC 193980106 page (28% margin stated). A count from the single-dip search ([searches/TTS-0056](../searches/TTS-0056/README.md), section 4): after every gate, stars with a one-off dip do not outnumber stars with a one-off bump (6 against 4 at score 12 or more; 3 against 2 above 15, and two of those 3 dips are real eclipses). So no sign of many dip-only false alarms, but the counts are too small to exclude a few. A dips-stay-dips null for single events is still to do (a testing-flow change) |
 | 6 | No count of tries; no held-out gate | Fixed, first step: [TRIES.md](TRIES.md) counts every search and its upside-down false alarms (`tools/tries.py`), and the held-out check `holdout.split_half` runs on every candidate that reaches the deep tests (`deep_tests_v6`). It is shown and cannot change a verdict yet; Derek decides whether it may hold a candidate back or rule one out once it has been scored |
-| 7 | Over-strict rejections never revisited | Rule added to AGENTS.md. The 330 affected signals (116 stars) are listed in [searches/TTS-0056](../searches/TTS-0056/README.md); the re-vet has not run yet (archive outage on 28 Nov) and is resumable |
+| 7 | Over-strict rejections never revisited | Done. Rule added to AGENTS.md. All 330 affected signals (116 stars) were searched and judged again with today's gates ([searches/TTS-0056](../searches/TTS-0056/README.md), section 2): 47 are found again, none passes (nearly all are below the search-score cutoff). No candidate was lost to the two over-strict checks in these samples |
 | 8 | Fakes too tidy | Fixed: `inject.physical_draw` and `inject.transit` plant limb-darkened fakes at any crossing point, mostly small; the deep scorecard has two lines for them. Box fakes kept for comparison |
 | 9 | No error ranges | Rule added to AGENTS.md; the scorecard table now prints a 95% range beside every count |
 | 10 | Re-tests are chosen, not sampled | Done for the two run-1 leads ([searches/TTS-0056](../searches/TTS-0056/README.md)): both pass today's cheap gates. TIC 167088080 then fails LEO-Vetter. TIC 289623211 passes every measured deep test with a false-positive probability of 9.5% (20 runs, range 8.9-10.0%): not ruled out, not strong, an unconfirmed signal. Two stars is not a sample; the random draw is finding 7's re-vet |
-| 11 | Star timing false-alarm rate | To do |
+| 11 | Star timing false-alarm rate | Measured on round 2's fakes ([searches/TTS-0056](../searches/TTS-0056/README.md), section 3): taking each of 507 noise-only fakes on 43 stars as if it were real, none beats its star's other fakes by 5 times, or even by 3 (under 0.6%; 4 of 507 beat them by 2). Round 1's 280 stars were not re-run: their fakes were not kept |
 | 12 | Holdout spent | Noted here; next holdout is TOIs settled after 26 Nov 2026. `giant_gates_v1` (27 Nov) was registered before scoring, which is the right pattern |
 | 13 | Record-keeping | Partly fixed: upside-down signals that pass every gate but the score are now recorded (`Recorder.null_survivor`), so the false-alarm count is one query. Old rows without a model id stay as they are |
 
