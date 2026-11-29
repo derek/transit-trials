@@ -236,7 +236,8 @@ table.matrix thead th:first-child { position: sticky; left: 0; z-index: 2; }
 tr.superseded { color: var(--faint); } .tag { font-size: .75rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
 table.log { min-width: 820px; font-size: .84rem; }
 
-.trial { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.trial { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.trial li { overflow-wrap: break-word; }
 .trial li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 12px; padding: 14px 18px; }
 .trial li.o-fail { border-left-color: var(--bad); } .trial li.o-caveat, .trial li.o-unmeasured { border-left-color: var(--warn); } .trial li.o-info { border-left-color: var(--faint); }
 .trialhead { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -434,6 +435,7 @@ h2.h3 { font-size: 1.1rem; margin-top: 0; }
 .followup { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent, var(--good)); border-radius: 8px; }
 .followup h2 { font-size: 1rem; margin: 0 0 .3rem; }
 .followup p, .followup ul { margin: .2rem 0; }
+.followup li { overflow-wrap: anywhere; }   /* long file names in plans must wrap on phones */
 .download { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 1.2rem 0 0; }
 .download .small { flex: 1 1 260px; min-width: 0; color: var(--muted); }
 .history { list-style: none; padding: 0; margin: 0; }
@@ -585,6 +587,7 @@ details.fold { margin-top: 8px; }
 .expect h3 { font-size: .98rem; margin: 0 0 .2rem; }
 .expect > p.small { margin: 0 0 .5rem; }
 .ptable { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; }
+.ptable td { overflow-wrap: anywhere; }   /* long file paths must not push a phone page sideways */
 .ptable th { text-align: left; vertical-align: top; width: 8.5rem; font: 600 .78rem var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--card2); }
 .ptable td { vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .ptable tr:last-child th, .ptable tr:last-child td { border-bottom: 0; }
@@ -679,6 +682,7 @@ details.fold { margin-top: 8px; }
 .m-pass .qmark { background: var(--good-bg); color: var(--good); }
 .m-caveat .qmark { background: var(--warn-bg); color: var(--warn); }
 .m-fail .qmark { background: var(--bad-bg); color: var(--bad); }
+.qbody { min-width: 0; overflow-wrap: break-word; }
 .qbody strong { display: block; font-size: 1.05rem; }
 .qans { display: block; color: var(--muted); margin-top: 3px; font-size: .95rem; }
 .qans b { color: var(--text); }
@@ -689,7 +693,7 @@ details.fold { margin-top: 8px; }
 .qtests li { padding: 5px 0; font-size: .93rem; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 .qtests li:last-child { border: 0; }
 .qmore { margin: 6px 0 14px 72px; font-size: .9rem; }
-@media (max-width: 600px) { .question > summary { grid-template-columns: 36px 1fr; } .qcount { grid-column: 2; text-align: left; } .qcount small { display: inline; } .qtests { padding-left: 18px; } .qmore { margin-left: 18px; } }
+@media (max-width: 600px) { .question > summary { grid-template-columns: 36px minmax(0, 1fr); } .qcount { grid-column: 2; text-align: left; white-space: normal; } .qcount small { display: inline; margin-left: .4em; } .qtests { padding-left: 18px; } .qmore { margin-left: 18px; } }
 .callout-mind { margin-top: 16px; padding: 16px 20px; border-radius: 14px; background: var(--info-bg); }
 .callout-mind .k { font: 700 .74rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .callout-mind p:last-child { margin: 6px 0 0; font-size: 1.02rem; }
