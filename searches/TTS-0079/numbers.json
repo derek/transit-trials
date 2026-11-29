@@ -1,0 +1,103 @@
+{
+ "stars_in_sample": 100,
+ "stars_measured": 94,
+ "stars_unmeasured": 6,
+ "null_measured": 94,
+ "null_cutoffs": {
+  "semi": 43.63540326834078,
+  "coherent": 71.71302535170337
+ },
+ "cutoff_set_by": {
+  "semi": {
+   "tic": 349832824,
+   "P": 0.34550611653901697,
+   "sde": 43.63540326834078
+  },
+  "coherent": {
+   "tic": 300932479,
+   "P": 0.4463308096024942,
+   "sde": 71.71302535170337
+  }
+ },
+ "null_passers": 18,
+ "null_passer_stars": 14,
+ "real_signal_rows": 71,
+ "real_signal_stars": 39,
+ "real_pass_gates": 23,
+ "real_above_cutoff": 2,
+ "real_above_cutoff_explained": {
+  "140760434": "known TOI-1229.01 period 31.8132 d (catalogue eclipse period 30.977 d is not this star's signal)",
+  "349832824": "0.3455 d ~ P1/3 and same period upside down (left-over eclipse shape)"
+ },
+ "strongest_unexplained_below_cut": {
+  "tic": 300446210,
+  "P": 2.7786550641050267,
+  "sde": 69.20913197369352,
+  "mode": "coherent",
+  "depth_ppm": 1296.415666328927
+ },
+ "injections": {
+  "0.003": {
+   "n": 15,
+   "floor": 9,
+   "floor_w": [
+    36,
+    80
+   ],
+   "above_coherent": 5,
+   "coh_w": [
+    15,
+    58
+   ],
+   "above_semi": 6,
+   "semi_w": [
+    20,
+    64
+   ]
+  },
+  "0.01": {
+   "n": 15,
+   "floor": 12,
+   "floor_w": [
+    55,
+    93
+   ],
+   "above_coherent": 8,
+   "coh_w": [
+    30,
+    75
+   ],
+   "above_semi": 10,
+   "semi_w": [
+    42,
+    85
+   ]
+  },
+  "0.03": {
+   "n": 15,
+   "floor": 10,
+   "floor_w": [
+    42,
+    85
+   ],
+   "above_coherent": 6,
+   "coh_w": [
+    20,
+    64
+   ],
+   "above_semi": 9,
+   "semi_w": [
+    36,
+    80
+   ]
+  }
+ },
+ "tmag_range": [
+  10.1297,
+  11.2923
+ ],
+ "unmeasured_reasons": [
+  "unavailable: too little data after detrending"
+ ],
+ "sources": "data/search_*.jsonl.gz, data/cutoffs.json, data/signals.csv, data/inject_summary.json"
+}
