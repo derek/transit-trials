@@ -439,18 +439,18 @@ TTC-0025:   # Whisper
 TTC-0026:   # Waltz
   glance:
     - ["20 hours", "two stars eclipse each other"]
-    - ["3.6 years", "a third star circles the pair"]
+    - ["3.66 years", "a third star circles the pair"]
     - ["8 minutes", "how early or late the eclipses run"]
     - ["1,270", "light-years away"]
   answers:
-    real: The drift is 22 times bigger than noise, and both kinds of eclipse move together, as a third star causes.
+    real: The drift is 22 times bigger than noise, and both kinds of eclipse move together, as a third star causes. A fit to the early data alone missed the 2024 eclipses, so the orbit rests on all five years.
     here: The eclipses sit on this star; the two neighbours bright enough are ruled out.
-    what: Gaia sees the star's path curving, a separate sign of a companion. The third star's light has not been checked yet.
+    what: A 3.66-year orbit fits every eclipse time, and Gaia's curved path matches it if the third star is an ordinary small star rather than a dark one.
     new: Nobody has reported a third star.
-  change_mind: If Gaia's new data shows no 3.6-year orbit in the star's position, the third-star reading is wrong.
+  change_mind: If Gaia's new data shows no 3.66-year orbit in the star's position, or a very different loop, the third-star reading is wrong.
   next:
-    - Gaia's new data should show the 3.6-year orbit in the star's position.
-    - Check the eclipse shapes for the third star's light.
+    - Gaia's new data should show the 3.66-year orbit in the star's position, with a loop about 1 thousandth of an arcsecond across.
+    - A spectrum to weigh the pair, which would turn the third star's minimum mass into a mass.
   finish: Seeing the orbit in Gaia's data would confirm the third star.
 
 TTC-0027:   # Anchor
@@ -473,16 +473,16 @@ TTC-0027:   # Anchor
 TTC-0028:   # Beacon
   glance:
     - ["2.5 days", "an unseen partner circles the star"]
-    - ["6-8 years", "a third star's rough orbit"]
-    - ["5 minutes", "how early or late the eclipses run"]
+    - ["8.7 years", "a third star's oval orbit (7.5 to 9.5)"]
+    - ["10 minutes", "how far the eclipses jumped in 2023-24"]
     - ["340", "light-years away"]
   answers:
     real: The drift is 68 times bigger than noise, and both kinds of eclipse move together.
     here: The eclipses sit on this star; every neighbour is far too faint.
-    what: Gaia sees the star's path curving strongly, and a third star this light would hide in the glare of a bright pair.
-    new: The 2.5-day partner has been known since 1976; nobody has reported the third star.
+    what: An oval orbit with a close pass in late 2023 fits every eclipse time, and Gaia sees the star's path curving strongly, though Gaia prefers a somewhat shorter orbit. A third star this light would hide in the glare of a bright pair.
+    new: The 2.5-day partner has been known since 1976, and a 2024 study listed the star as a likely triple; nobody has measured the third star's orbit.
   change_mind: If Gaia's new data shows no curved path or orbit of years, the third-star reading is wrong.
   next:
-    - Gaia's new data should show the orbit in the star's position.
-    - Add new TESS sectors to see a full cycle.
-  finish: A full cycle and Gaia's orbit would confirm the third star.
+    - Gaia's new data should show the orbit in the star's position, and decide between the 7.5- and 8.7-year orbits.
+    - New TESS eclipses would separate the two orbits too.
+  finish: Gaia's orbit agreeing with the eclipse times would confirm the third star.

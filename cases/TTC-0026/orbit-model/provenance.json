@@ -1,0 +1,59 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "1c54ff54af98c225caf2535a08fa39a4a115008e",
+ "inputs": {
+  "cases/TTC-0026/orbit-model/data/best_fit_named.json": "9be9d0df02e5c7387675dbf6f26ad7657666ae0f14ab0e32d8aae2317fa156e4",
+  "cases/TTC-0026/orbit-model/data/eclipse_times.csv": "87f6780c6afffecf715bc2f68163e48855bdcb71f1a4ae1dcbc0da5a5ce77427",
+  "cases/TTC-0026/orbit-model/data/fit_full.json": "d883100fb17475be3cf36fb74c4a3b7091233928df2da733fbad91de319c7ad4",
+  "cases/TTC-0026/orbit-model/data/fit_holdout.json": "efb52fd540794e0e1b5312e9ea290ef1b2a35732badbc39506e6c34f58f23a3d",
+  "cases/TTC-0026/orbit-model/data/forecast_schedule.json": "178f58cbe12198921ce51cddb88028c30a693997ce999da48b1bee0380ce4842",
+  "cases/TTC-0026/orbit-model/data/forecast_timing.csv": "e058a153f0c147fda514c654d4b6ff20f4376b3fd161d99fa038f8c29ad46554",
+  "cases/TTC-0026/orbit-model/data/gaia_forecast.json": "66d9e640303e446e12eba92f28dc42e79eba917f61a3740fcda77c5053fd76d9",
+  "cases/TTC-0026/orbit-model/data/gost_looks_waltz_beacon.csv": "195c902a4332d25678a00ece8e588cdc08f7d482f9d39a24bfdc6dbef221385f",
+  "cases/TTC-0026/orbit-model/data/headline.json": "10adce69d97cd05c2c291a2af0ad30680ccd5abf32183da79ea07aa874846477",
+  "cases/TTC-0026/orbit-model/data/holdout.json": "60814d352e60ebd407e5855ba237e6bb172d9c774542fc1e55c013ab79d4bedd",
+  "cases/TTC-0026/orbit-model/data/lightcurve_sources.json": "0265bfbdc8cdb1936a418338fb9f688f57ff9d58558ced41a21f82d75f570042",
+  "cases/TTC-0026/orbit-model/data/period_check.json": "bc68ad59dd16564efa636604f8c6b42fe204e6603dd1ac622594f76c0fb189c1",
+  "cases/TTC-0026/orbit-model/data/posterior_full.csv": "30c429e0cf21eae8204f2566a968365b0280642a63ce05355a477ef342565c01",
+  "cases/TTC-0026/orbit-model/data/posterior_holdout.csv": "159baf2ac0f1481b939e60d2cefc2757ffe79c70f84631ae6033d9c7f3610749",
+  "cases/TTC-0026/orbit-model/data/shape.json": "3b094ff243cc8c41e56a57d697943f96468298cd59883cad0e1b68e8f248bdb1",
+  "cases/TTC-0026/orbit-model/data/template_main.csv": "9d5402513ef171e83cb7df5a2d3b18b7afdd217fb3b8395da37f8a9339491300",
+  "cases/TTC-0026/orbit-model/data/template_second.csv": "e82a96a4e297e1076be78a328e755a1909c473275cf4b46345e0036e92d07582",
+  "cases/TTC-0026/orbit-model/scripts/collect.py": "3994c1fab24d5d19cc4d396bed24967fae54fa2729220cc0780892634a82a7b7",
+  "cases/TTC-0026/orbit-model/scripts/common.py": "262f0457fb2c66df252e525164d4f711ada8d962958b57398b294e727a3f42aa",
+  "cases/TTC-0026/orbit-model/scripts/figs.py": "9b3eee4f5881940f3e33527d3db581c2fa3ffd65266ef70aaa3cd01ac2ea97a8",
+  "cases/TTC-0026/orbit-model/scripts/fit.py": "b7d8abedbaba40c4369df37cbe8c0a9ed3520b84f80ca5bf9072903bda68c8d2",
+  "cases/TTC-0026/orbit-model/scripts/gaia.py": "d6b2d39e7bdadebadc80e6368bbb11e1b45c61ae5c3a3ba455241183d6b6c3f8",
+  "cases/TTC-0026/orbit-model/scripts/gaia_p2scan.py": "c169d216e50b071f5cd96771f9e388498ba62fe43be7b8af80a6368f491c0f26",
+  "cases/TTC-0026/orbit-model/scripts/getlc.py": "dde671e8e0bc74fbf85d5782d2c87feea7ec3dd0fdf8e81bee14943d8e24f50b",
+  "cases/TTC-0026/orbit-model/scripts/holdout_eval.py": "895dd623fd2368e764909c3075685f93c917ea8f562561428f7aad42b437b2d7",
+  "cases/TTC-0026/orbit-model/scripts/ltte.py": "1ea7a2d1f7b7b7444959dcedbc61802fe21f9aafda0efab78f955ff89f6dfec8",
+  "cases/TTC-0026/orbit-model/scripts/make_sim.py": "a7fd41e4812517a028d41d5b7869c27a4a1efb25a69c02b98bf64595deb4de07",
+  "cases/TTC-0026/orbit-model/scripts/record.py": "7e3add149553308cec64f5c8ff5249a0b3c1c354a78b5bbb519a2ea76789de87",
+  "cases/TTC-0026/orbit-model/scripts/shape.py": "0d0145588929e553f33189f4a1b175e7a67559f27683dfad9d8fb0bc785eb314",
+  "cases/TTC-0026/orbit-model/scripts/times.py": "99bd745543786ceb5a08d47326db654639768fa9a070650d8f586f31d6ca7fe7"
+ },
+ "light_curves": "regenerate with getlc.py (T3_WORK scratch folder, not committed)",
+ "model": "claude-opus-5-5",
+ "not_measured": [
+  "pair masses (no spectrum)",
+  "third star direct pull (analytic estimate only)"
+ ],
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "emcee": "3.1.6",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "scripts": "cases/TTC-0026/orbit-model/scripts",
+ "star": "waltz",
+ "utc": "2026-11-29T09:59:26Z"
+}
