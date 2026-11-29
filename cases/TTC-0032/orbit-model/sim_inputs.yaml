@@ -1,0 +1,20 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0032). Masses and sizes come from the
+# case.yaml art block. Written 29 Nov 2026.
+outer: {file: searches/TTS-0074/data/final_fit.json, key: "470124714"}   # 764-day light-travel-time fit
+outer_tilt_deg: 90          # not measured: edge-on gives the third star its minimum mass
+inner:
+  period: 5.519230920       # searches/TTS-0074/data/sort80.csv p_P (straight-line fit to the eclipse times)
+  t_deep: 3644.9107         # BTJD, deep eclipse measured in the TESS movie (site/content/case-images/TTC-0032/movie.json)
+  depths: [0.1290, 0.1169]  # sort80.csv pc_d0, sec_depth (TESS light curve, with the third star's light in it)
+  second_phase: 0.4651      # TESS EB catalogue (Prsa et al. 2022) Phis-pf, searches/TTS-0074/data/targets.csv
+third_light: {file: searches/TTS-0074/data/light_check.json}   # best three-star model's share (TESS-like RP band)
+limb: [0.36, 0.22]          # typical TESS-band values for a 5,600 K dwarf (not fitted)
+names: [larger star of the pair, smaller star of the pair, third star (not yet seen)]
+measured_years: [2019, 2024]
+start_year: 2020
+caveat: >
+  The third star has not been seen; its path comes from the eclipse times. Its tilt is not known, so it is drawn
+  edge-on, where it weighs least (about {m3:.1f} Suns). Gaia's brightness and colour fit best if it gives about
+  {l3:.0f}% of the light, but they also allow much less, so that share and the stars' sizes are estimates; the
+  pair's tilt is then set so the drawn eclipses are as deep as TESS measured. The two orbits are drawn as fixed
+  ellipses, so the eclipses look the same every year.

@@ -326,14 +326,14 @@ def test_images_have_alt_text(built):
 
 
 def test_case_movie_on_stowaway_page(built):
-    """Derek, 28 Nov 2026: the TESS image movie goes on Stowaway's page only, for now."""
+    """Derek, 28 Nov 2026: TESS image movies (first on Stowaway); since 29 Nov every case gets one or says why not."""
     page = read('cases', 'ttc-0003', 'index.html')
     mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0003', 'movie.json'), encoding='utf-8'))
     assert '<video' in page and 'src="movie.mp4"' in page and 'poster="movie-poster.png"' in page
     assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page and f'One {mv["event"]}, frame by frame' in page
     for f in ('movie.mp4', 'movie-poster.png'):
         assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
-    assert '<video' not in read('cases', 'ttc-0007', 'index.html')
+    assert '<video' not in read('cases', 'ttc-0007', 'index.html')    # Ember: too shallow (site/content/case-media.yaml)
 
 
 def test_case_movie_missing_file_fails(tmp_path, monkeypatch):
@@ -343,6 +343,43 @@ def test_case_movie_missing_file_fails(tmp_path, monkeypatch):
     monkeypatch.setattr(site_build, 'HERE', str(tmp_path))
     with pytest.raises(site_build.SchemaError, match='movie.mp4 listed in movie.json but missing'):
         site_build.load_case_movie('TTC-9999')
+
+
+# ---- case media (Derek, 29 Nov 2026): every case gets a TESS movie, every triple an orbit player, or says why not ----
+def media_cases():
+    return [{'folder': 'TTC-9001', 'id': 'TIC 1', 'kind': 'triple-star', 'movie': {'file': 'movie.mp4'}, 'orbit_sim': {'rows': []}},
+            {'folder': 'TTC-9002', 'id': 'TIC 2', 'kind': 'planet-candidate', 'movie': None, 'orbit_sim': None}]
+
+
+def media_ok():
+    return {'no_movie': {'TTC-9002': {'reason': 'too-shallow', 'note': '0.05% dip'}}}
+
+
+def test_case_media_passes_when_complete():
+    site_build.check_case_media(media_cases(), media_ok())
+
+
+@pytest.mark.parametrize('breaker, why', [
+    (lambda cs, m: m['no_movie'].pop('TTC-9002'), 'has no TESS image movie'),
+    (lambda cs, m: cs[0].__setitem__('orbit_sim', None), 'multi-star case with no orbit player'),
+    (lambda cs, m: m['no_movie'].__setitem__('TTC-9001', {'reason': 'too-shallow', 'note': 'x'}), 'remove it from no_movie'),
+    (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9001': {'reason': 'pending', 'note': 'x'}}), 'remove it from no_orbit_player'),
+    (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9002': {'reason': 'no-orbit-fit', 'note': 'x'}}), 'not a multi-star case'),
+    (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('reason', 'too hard'), 'needs a reason'),
+    (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('note', ' '), 'needs a note'),
+    (lambda cs, m: m['no_movie'].__setitem__('TTC-0000', {'reason': 'too-shallow', 'note': 'x'}), 'not a case folder'),
+])
+def test_case_media_gaps_fail_the_build(breaker, why):
+    cs, m = media_cases(), media_ok()
+    breaker(cs, m)
+    with pytest.raises(site_build.SchemaError, match=why):
+        site_build.check_case_media(cs, m)
+
+
+def test_new_triples_have_movie_and_orbit_player(built):
+    for slug in ('ttc-0032', 'ttc-0033', 'ttc-0034'):
+        page = read('cases', slug, 'index.html')
+        assert '<video' in page and 'id="orbit-sim"' in page, slug
 
 
 # ---- go-red: the schema check must be able to fail ----

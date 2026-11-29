@@ -1110,6 +1110,51 @@ def load_case_images(folder):
     return m
 
 
+MEDIA_REASONS = {
+    'no_movie': {
+        'too-shallow': 'the fade in the star\'s TESS pixel is under 2% or under 5 times the frame noise, too small to see '
+                       '(the limit site/tools/make_case_movie.py refuses below)',
+        'no-tess-pixels': 'TESS took no full-frame images of the star',
+    },
+    'no_orbit_player': {
+        'no-orbit-fit': 'nobody has fitted the third star\'s orbit yet, so there is nothing to play',
+        'pending': 'an orbit is fitted but the player is not made yet; the note says what is missing',
+    },
+}
+MULTI_STAR_KINDS = ('triple-star',)
+
+
+def check_case_media(cases, media):
+    """Every case page gets a TESS image movie, and every multi-star case an orbit player, unless
+    site/content/case-media.yaml says why not (Derek, 29 Nov 2026; docs/PROCESS_GUIDE.md, case media)."""
+    media = media or {}
+    where = 'site/content/case-media.yaml'
+    by_folder = {c['folder']: c for c in cases}
+    for section, reasons in MEDIA_REASONS.items():
+        for folder, entry in (media.get(section) or {}).items():
+            if folder not in by_folder:
+                raise SchemaError(f'{where}: {section} lists {folder}, which is not a case folder')
+            if not isinstance(entry, dict) or entry.get('reason') not in reasons:
+                raise SchemaError(f'{where}: {section}.{folder} needs a reason, one of {sorted(reasons)}')
+            if not str(entry.get('note') or '').strip():
+                raise SchemaError(f'{where}: {section}.{folder} needs a note saying what was checked')
+    no_movie, no_orbit = media.get('no_movie') or {}, media.get('no_orbit_player') or {}
+    for folder, c in sorted(by_folder.items()):
+        if c.get('movie') and folder in no_movie:
+            raise SchemaError(f'{where}: {folder} has a TESS movie now; remove it from no_movie')
+        if not c.get('movie') and folder not in no_movie:
+            raise SchemaError(f'{c["id"]} ({folder}) has no TESS image movie: make one with site/tools/make_case_movie.py, '
+                              f'or list it under no_movie in {where} with the reason')
+        multi = c['kind'] in MULTI_STAR_KINDS
+        if c.get('orbit_sim') and folder in no_orbit:
+            raise SchemaError(f'{where}: {folder} has an orbit player now; remove it from no_orbit_player')
+        if not multi and folder in no_orbit:
+            raise SchemaError(f'{where}: {folder} is not a multi-star case; it needs no entry in no_orbit_player')
+        if multi and not c.get('orbit_sim') and folder not in no_orbit:
+            raise SchemaError(f'{c["id"]} ({folder}) is a multi-star case with no orbit player: make cases/{folder}/orbit-sim.json '
+                              f'(site/tools/make_orbit_sim.py), or list it under no_orbit_player in {where} with the reason')
+
+
 def load_case_movie(folder):
     """The TESS image movie for the top of a case page (site/tools/make_case_movie.py), or None."""
     mj = os.path.join(HERE, 'content', 'case-images', folder, 'movie.json')
@@ -1707,6 +1752,7 @@ def build():
     glossary = sorted(load_yaml(os.path.join(HERE, 'content', 'glossary.yaml')), key=lambda g: g['term'].lower())
     check_tri_thresholds(site['triceratops'])
     cases = load_cases(site, tests)
+    check_case_media(cases, load_yaml(os.path.join(HERE, 'content', 'case-media.yaml')))
     try:    # "Most interesting" order for the Cases page, worked out from each case's file (site/interest.py)
         interest_cfg = load_yaml(os.path.join(HERE, 'content', 'interest.yaml'))
         ranked = interestlib.rank(cases, interest_cfg)
