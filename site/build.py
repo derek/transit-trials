@@ -556,8 +556,119 @@ def load_cases(site, tests):
         check_tri_consistency(c)
         check_strong(c, site['triceratops'])
         cases.append(c)
+    plain = load_plain({c['number']: c for c in cases})
+    for c in cases:
+        c['pv'] = plain_view(c, plain[c['number']], site, tests)
     cases.sort(key=lambda c: (c.get('order', 999), c['tic']))
     return cases
+
+
+# ---- the plain-language case page (Derek, 29 Nov 2026) ----
+# content/plain.yaml holds each case's short plain lines; site.yaml case_page the shared words.
+PLAIN_KEYS = {'glance', 'answers', 'change_mind', 'settled', 'next', 'finish'}
+MONTHS = {m: i for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], 1)}
+
+
+def _when_key(when):
+    """A sort key for a follow-up's free-text date ("2 Dec 2026", "December 2026", "2027"); undated steps go last."""
+    w = str(when or '').lower()
+    m = re.search(r'(?:(\d{1,2}) )?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* (\d{4})', w)
+    if m:
+        return (0, int(m.group(3)), MONTHS[m.group(2)], int(m.group(1) or 15))
+    m = re.search(r'\b(20\d\d)\b', w)
+    if m:
+        return (0, int(m.group(1)), 13, 0)
+    return (1, 0, 0, 0)
+
+
+def load_plain(cases_by_number, path=None):
+    data = load_yaml(path or os.path.join(HERE, 'content', 'plain.yaml')) or {}
+    for k in data:
+        if k not in cases_by_number:
+            raise SchemaError(f'site/content/plain.yaml: "{k}" is not a case number')
+    for k in cases_by_number:
+        if k not in data:
+            raise SchemaError(f'site/content/plain.yaml: case {k} has no plain-language entry (glance, answers, next ...)')
+    return data
+
+
+def plain_view(c, p, site, tests):
+    """Everything the plain part of a case page shows, checked against the case's own data."""
+    cp = site['case_page']
+    where = f'site/content/plain.yaml: {c["number"]}'
+
+    def need(cond, msg):
+        if not cond:
+            raise SchemaError(f'{where}: {msg}')
+    need(isinstance(p, dict) and not set(p) - PLAIN_KEYS, f'unknown keys {sorted(set(p or {}) - PLAIN_KEYS)}')
+    glance = p.get('glance') or []
+    need(2 <= len(glance) <= 4 and all(isinstance(g, list) and 2 <= len(g) <= 3 and all(str(x).strip() for x in g) for g in glance),
+         'glance needs 2 to 4 entries of [big number, label, optional note]')
+    out = c['verdict'] == 'convicted'
+    if out:
+        need(p.get('settled') and not p.get('change_mind'), 'a ruled-out case needs settled: (what ruled it out), not change_mind')
+    else:
+        need(p.get('change_mind') and not p.get('settled'), 'a case that is not ruled out needs change_mind:, not settled')
+    steps = c.get('follow_up') or []
+    nxt = p.get('next') or []
+    need(len(nxt) == len(steps), f'next has {len(nxt)} lines but case.yaml follow_up has {len(steps)} steps; give one plain line per step, in order')
+    # questions
+    group_of = {g: q for q, gs in cp['groups'].items() for g in gs}
+    qtext = cp['questions'][c['kind']]
+    answers = p.get('answers') or {}
+    questions = []
+    for qid in ('real', 'here', 'what', 'new'):
+        ts = [t for t in c['tests'] if group_of.get(tests[t['test']].get('group')) == qid]
+        if not ts:
+            need(qid not in answers, f'answers.{qid} is given but no test answers that question')
+            continue
+        need(qid in answers, f'answers.{qid} is missing ({len(ts)} tests answer "{qtext[qid]}")')
+        a = answers[qid]
+        if isinstance(a, dict):
+            need(set(a) == {'lead', 'text'}, f'answers.{qid} must be text or {{lead, text}}')
+            lead, text = a['lead'], a['text']
+        else:
+            lead, text = None, a
+        n = {o: sum(t['outcome'] == o for t in ts) for o in OUTCOMES}
+        if qid == 'new':
+            mark = 'info'
+        elif n['fail']:
+            mark = 'fail'
+        elif n['caveat'] or n['unmeasured']:
+            mark = 'caveat' if n['pass'] or n['caveat'] else 'unmeasured'
+        elif n['pass']:
+            mark = 'pass'
+        else:
+            mark = 'info'
+        if lead is None and qid != 'new':
+            lead = cp['leads']['none_measured' if mark == 'unmeasured' else mark]
+        words = [('pass', 'passed'), ('fail', 'failed'), ('caveat', 'with a catch'), ('unmeasured', "couldn't be run"), ('info', 'noted')]
+        questions.append({'id': qid, 'q': qtext[qid], 'mark': mark, 'lead': lead, 'text': str(text).strip(), 'tests': ts,
+                          'n': len(ts), 'bits': ', '.join(f'{n[o]} {w}' for o, w in words if n[o]),
+                          'failed': bool(n['fail'])})
+    questions.sort(key=lambda q: not q['failed'])        # a failed question comes first
+    # timeline: dated steps in date order, then the rest in the case's order
+    timeline = []
+    for i, (s, line) in enumerate(zip(steps, nxt)):
+        when = str(s.get('when', '')).split(' (')[0].strip() or 'Later'
+        timeline.append({'when': when, 'who': s['who'], 'who_label': site['follow_up'][s['who']]['label'], 'text': str(line).strip(),
+                         'key': _when_key(s.get('when')), 'i': i})
+    timeline.sort(key=lambda t: (t['key'], t['i']))
+    dates = [str(h['date']) for h in c['history']] + [str(v['date']) for v in c['versions']]
+    if c.get('scores_updated'):
+        dates.append(str(c['scores_updated']))
+    updated = max(dates)
+    def nice(day):
+        y, m, d = (int(x) for x in str(day).split('-'))
+        return f'{d} {datetime.date(y, m, d):%b} {y}'
+    tiers = ['convicted', 'lead', 'weak', 'survives', 'strong']
+    return {'glance': [{'big': str(g[0]), 'label': str(g[1]), 'note': str(g[2]) if len(g) > 2 else ''} for g in glance],
+            'questions': questions, 'change_mind': p.get('change_mind'), 'settled': p.get('settled'),
+            'timeline': timeline, 'finish': p.get('finish') or cp['finish'][c['kind']],
+            'updated': updated, 'updated_text': nice(updated), 'closed_text': nice(c['history'][-1]['date']),
+            'ladder': [{'id': t, 'label': site['verdicts'][t]['label'], 'on': t == c['verdict'],
+                        'past': (not out) and tiers.index(t) < tiers.index(c['verdict'])} for t in tiers],
+            'confirmed': cp['confirmed'][c['kind']], 'tier_text': cp['tiers'][c['verdict']]}
 
 
 # ---- TRICERATOPS false-positive scores (Giacalone et al. 2021) ----

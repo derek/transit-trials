@@ -122,3 +122,30 @@ card_labels:
   Inner pair: The pair circles every
   Outer orbit: The third star circles them every
   Timing swing: Its pull shifts the eclipses by
+# The case page layout (Derek, 29 Nov 2026: "think about it from the user perspective, who probably isn't a scientist").
+# Each case's own plain-language lines are in content/plain.yaml; these are the shared words.
+case_page:
+  # Four plain questions; each vetting test answers the one its tests.yaml group belongs to.
+  groups: {real: [noise, time, self-check], here: [pixels], what: [shape, light-curve, star, statistics, independent], new: [novelty]}
+  questions:
+    planet-candidate: {real: "Is the dip real, not a glitch?", here: "Is it coming from this star?", what: "Is it a planet, not two stars eclipsing?", new: "Has anyone reported it before?"}
+    single-transit: {real: "Was the dip real, not a glitch?", here: "Is it coming from this star?", what: "Is it a planet, not a small star?", new: "Has anyone reported it before?"}
+    impostor: {real: "Is the dip real, not a glitch?", here: "Is it coming from this star?", what: "Is it a planet, not two stars eclipsing?", new: "Has anyone reported it before?"}
+    eclipsing-binary: {real: "Are the eclipses real?", here: "Are they coming from this star?", what: "Is it really two stars eclipsing each other?", new: "Has anyone reported it before?"}
+    triple-star: {real: "Is the timing drift real?", here: "Are the eclipses on this star?", what: "Does a third star explain it?", new: "Has anyone reported it before?"}
+  # The one-word answer when the case's plain.yaml gives none. The mark beside it always follows the outcomes.
+  leads: {fail: "No", caveat: "Mostly", none_measured: "Not measured", pass: "Yes", info: "Noted"}
+  # "How sure are we?": one plain sentence under the tier ladder.
+  tiers:
+    strong: "It has passed every test we can run with public data, and the odds of a false alarm are low. Only bigger telescopes can confirm it."
+    survives: "It has passed every test we can run with public data. A few questions still need bigger telescopes or new data."
+    weak: "A planet is still the best explanation, but it fails or only just passes some tests."
+    lead: "Something real is there, but we can't yet say what it is."
+    convicted: "One of our tests showed what it really is. The case is closed."
+  confirmed: {planet-candidate: Confirmed planet, single-transit: Confirmed planet, impostor: Confirmed planet, eclipsing-binary: Confirmed, triple-star: Confirmed}
+  finish:
+    planet-candidate: "A measured mass would turn the candidate into a confirmed planet."
+    single-transit: "A second dip and a measured mass would turn the candidate into a confirmed planet."
+    impostor: "A measured mass would turn the candidate into a confirmed planet."
+    eclipsing-binary: "A listing in a refereed catalogue would put the pair on the record."
+    triple-star: "Measuring the third star's orbit directly would confirm it."
