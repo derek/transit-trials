@@ -1,8 +1,9 @@
 # Hourly search runbook
 
-Derek asked (2026-11-26) for a new search every hour, each on a fresh target. A scheduled
-task ("Hourly discovery search", docs/SCHEDULE.md) starts a fresh session every hour and points
-it at this file.
+Derek asked (2026-11-26) for a new search every hour, each on a fresh target; on 2026-11-29 he slowed it
+to **every 3 hours** (runs take 20-40 minutes, so hourly mostly added overlap). A scheduled task
+("Discovery search every 3 hours", docs/SCHEDULE.md) starts a fresh session every 3 hours and points it
+at this file. The folder and file names still say "hourly"; "hourly run" below means one of these runs.
 
 **This file (`ops/hourly/RUNBOOK.md` in derek/transit-trials, main branch) is the one true copy
 since 28 Nov 2026.** `/mnt/project-files/hourly-searches/RUNBOOK.md` is only a pointer here. To
@@ -15,10 +16,13 @@ the lock file `RUNNING` there. A nightly backup copies the ledger to `ops/hourly
 repo; **never edit that repo copy**, it is overwritten each night. If the project folder is ever
 lost, restore the ledger from that copy (docs/RECOVERY.md).
 
-## 0. Only one run at a time
+## 0. Only one run at a time (skip if the previous run is still going)
 - Look at `/mnt/project-files/hourly-searches/RUNNING`. If it exists and its start time is
   less than 100 minutes old, another run is still working: **stop now, quietly** (no message,
-  no PR). This keeps runs from piling up and costing double.
+  no PR). This keeps runs from piling up and costing double. A run is never queued for later: the
+  next one comes at its normal time.
+- A lock older than 100 minutes is left over from a run that crashed (runs stop by 55 minutes):
+  take it over, and note "stale lock taken over" in your ledger "Done" line.
 - Otherwise write `RUNNING` with the current UTC time and your session id, re-read it ~10 s
   later (network folder; last write wins), and continue only if it still holds your id.
 - Delete `RUNNING` when you finish, also when you stop early or fail.
