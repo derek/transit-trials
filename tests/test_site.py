@@ -39,7 +39,7 @@ def test_builds_one_page_per_case(built):
         c = yaml.safe_load(open(f, encoding='utf-8'))
         slug = c['number'].lower()
         html = read('cases', slug, 'index.html')
-        assert c['name'] in html and 'The tests' in html
+        assert c['name'] in html and 'Every test, in full' in html
 
 
 def test_test_summary_has_no_stray_comma(built):
@@ -995,7 +995,9 @@ def test_orbit_distance_strip_matches_keplers_law():
 
 def test_code_names_show_next_to_the_catalogue_id(built):
     page = read('cases', 'ttc-0007', 'index.html')
-    assert '<span class="codename">Ember</span> <span class="catid">TIC 38699429.01</span>' in page
+    # The case page puts the code name in the heading and the catalogue id right under it (29 Nov 2026 layout).
+    assert '<h1 class="casename"><span class="codename">Ember</span></h1>' in page
+    assert '<dt>Catalogue id</dt><dd><span class="catid">TIC 38699429.01</span>' in page
     assert '<title>Ember (TIC 38699429.01)' in page
     for listing in (('cases', 'index.html'), ('index.html',)):
         assert '<span class="codename">Goliath</span>' in read(*listing)
@@ -1009,7 +1011,7 @@ def test_every_case_explains_its_code_name(built):
         c = yaml.safe_load(open(f))
         assert str(c.get('code_name_why', '')).strip(), f'{f}: add code_name_why'
     page = read('cases', 'ttc-0003', 'index.html')
-    assert '<p class="codewhy"><strong>Behind the name:</strong> Its eclipses first showed up hidden' in page
+    assert '<p class="codewhy">Why “Stowaway”? Its eclipses first showed up hidden' in page
 
 
 def test_duplicate_code_name_is_rejected(monkeypatch):
@@ -1544,3 +1546,80 @@ def test_art_never_calls_a_sub_earth_bigger_than_earth():
     assert 'size of Earth' in art.size_words('rocky', 1.0)
     assert 'bigger than Earth' in art.size_words('rocky', 1.5)
     assert art.size_words('giant', 11) == art.SIZE_WORDS['giant']
+
+
+# ---- case page layout (Derek, 29 Nov 2026): plain summary first, everything else in "Dig deeper" drawers
+
+PLAIN = os.path.join(ROOT, 'site', 'content', 'plain.yaml')
+
+
+def plain_with(monkeypatch, change):
+    real = site_build.load_yaml
+
+    def patched(path):
+        d = real(path)
+        if os.path.abspath(path) == PLAIN:
+            change(d)
+        return d
+    monkeypatch.setattr(site_build, 'load_yaml', patched)
+    return lambda: site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
+
+
+@pytest.mark.parametrize('change, message', [
+    (lambda d: d.pop('TTC-0007'), 'has no plain-language entry'),
+    (lambda d: d.__setitem__('TTC-9999', d['TTC-0007']), 'is not a case number'),
+    (lambda d: d['TTC-0007']['next'].pop(), 'next has'),
+    (lambda d: d['TTC-0007'].__setitem__('settled', 'x'), 'needs change_mind'),
+    (lambda d: d['TTC-0010'].pop('settled'), 'needs settled'),
+    (lambda d: d['TTC-0007']['answers'].pop('here'), 'answers.here is missing'),
+    (lambda d: d['TTC-0007'].__setitem__('glance', [['1', 'one']]), 'glance needs 2 to 4'),
+    (lambda d: d['TTC-0007'].__setitem__('mood', 'x'), 'unknown keys'),
+])
+def test_plain_language_file_is_checked(monkeypatch, change, message):
+    load = plain_with(monkeypatch, change)
+    with pytest.raises(site_build.SchemaError, match=message):
+        load()
+
+
+def test_case_page_opens_with_pictures_ladder_and_id_table(built):
+    page = read('cases', 'ttc-0007', 'index.html')
+    hero = page[page.index('class="casehero"'):page.index('id="glance"')]
+    for s in ('<dt>Case</dt><dd>TTC-0007</dd>', 'Strong candidate', 'Data archived', '<dt>Updated</dt>',
+              'aria-current="step"', 'data-pic="sky"', 'data-pic="tess"'):
+        assert s in hero, s
+    assert hero.count('aria-current="step"') == 1
+
+
+def test_case_page_keeps_every_old_section_address(built):
+    # Old links into a case page (#fpp, #literature ...) must still land on something.
+    page = read('cases', 'ttc-0007', 'index.html')
+    for anchor in ('fpp', 'literature', 'origin', 'history', 'versions', 'download', 'see', 'maybe', 'predictions',
+                   'follow-up', 'worth-following-up', 'tests', 'measurements', 'odds', 'star', 'sources', 'record', 'log'):
+        assert f'id="{anchor}"' in page, anchor
+    for tile in re.findall(r'data-open="([a-z]+)" aria-controls', page):
+        assert f'<section class="drawer" id="{tile}"' in page, tile
+
+
+def test_case_page_loses_no_source_link(built):
+    # Every literature and source link in case.yaml still appears on the page.
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        page = read('cases', c['number'].lower(), 'index.html')
+        urls = [s['url'] for s in (c.get('literature') or {}).get('items') or []] + [s['url'] for s in c.get('sources') or []]
+        for u in urls:
+            assert f'href="{u}"'.replace('&', '&amp;') in page, (c['number'], u)
+
+
+def test_ruled_out_case_says_what_settled_it(built):
+    page = read('cases', 'ttc-0010', 'index.html')
+    assert 'What settled it' in page and 'What would change our mind' not in page
+    assert 'the case was closed on 26 Nov 2026' in page
+    # the failed question comes first
+    first = re.search(r'<details class="question m-(\w+)"', page).group(1)
+    assert first == 'fail'
+
+
+def test_unseen_stars_in_the_artwork_are_not_dashed(built):
+    # Derek does not like dashed outlines: the unseen companion is drawn faint with a solid ring.
+    art = read('cases', 'ttc-0010', 'art.svg')
+    assert 'stroke-dasharray="7 7"' not in art
