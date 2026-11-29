@@ -181,6 +181,7 @@ Rejected in the same study (don't use as gates): RUWE > 1.4 (5.8% of planets los
 - **Can it go green?** Run the gates on known planets the search recovered. Run 3: 43 of 69 pass (62%), so the gates lose more than a third of real planets, mostly on out-of-transit χ² and white-noise odd/even errors.
 - **Completeness per run:** recover the known TOIs in *this* sample; don't quote another run's number (run 1: 52 of 58; run 2: 12 of 24; run 3: 68 of 102 in the top 5 peaks).
 - **Injection-recovery:** put fake transits into real light curves and run search plus gates (600 single transits in the single-transit run).
+- **Fresh stars (overfitting check, 29 Nov 2026):** once a month, score the current method on a newly drawn set of stars nothing has used (settled planets and false positives, upside-down stars, realistic fakes), with the rules and seed fixed first, and compare with the fixed scorecard ([FRESH_SCORECARD.md](FRESH_SCORECARD.md)). Fresh sets are never part of the ratchet and never used to choose between versions of a gate.
 
 Run `pytest tests` and `python3 tools/frozen.py` before trusting a change.
 

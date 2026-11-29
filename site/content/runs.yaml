@@ -776,6 +776,17 @@
     - {label: Settled signals drawn, n: 40, note: "20 real planets and 20 false positives, from 241 and 333 eligible"}
   completeness: "Not a search. Pass marks are pre-registered in searches/TTS-0057/prereg/PREREGISTRATION.md"
   source: searches/TTS-0057/README.md
+- id: fresh-scorecard-fs01
+  number: TTS-0069
+  name: Fresh-star scorecard, set 1 (drawn; results to follow)
+  date: 2026-11-29
+  kind: planets
+  sample: "220 stars that nothing in the project had used: 40 settled NASA planets and 40 settled false positives (under 8 Earth radii, 0.5-30 days), 100 stars to search upside down and 40 stars that each get one realistic fake planet, drawn at random with a seed fixed by rules written down first"
+  result: "Not scored yet. This is a check for overfitting: the fixed scorecard uses the same stars every time, so once a month the method is scored on fresh stars too and compared. The rules, the seed and the draw were fixed before any star was tested"
+  funnel:
+    - {label: Stars drawn, n: 220, note: "40 planets from 85 eligible, 40 false positives from 119, 100 upside-down stars and 40 fake hosts; 50,872 already-used stars left out"}
+  completeness: "Not a search. Rules and comparisons are pre-registered in searches/TTS-0069/prereg/PREREGISTRATION.md; how the monthly sets work: docs/FRESH_SCORECARD.md"
+  source: searches/TTS-0069/README.md
 - id: audit-rechecks
   number: TTS-0056
   name: Going back over old decisions (audit follow-up)
