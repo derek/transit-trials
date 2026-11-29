@@ -86,3 +86,28 @@ M1 here is from an approximate absolute-G table; DR4 FLAME masses will replace i
   any error = unmeasured (gate cannot pass). Gate self-test now 24/24.
 - PITFALL: TIC's GAIA column can be a DR2 id that does not exist in DR3 (TIC 193980106);
   lccache.gaia_dr3 then returned NaN silently. Fixed in lccache (2026-11-26): use lc.gaia_for_tic(tic).
+
+## Search 4 (black holes) design, 2026-11-28
+- Lessons from BH1/BH2/BH3 papers and DR3 data: docs/gaia_dr4_black_holes/README.md (repo).
+- DR3 rehearsal (blackholes/dr3_rehearsal/): 1,902 of 169,227 DR3 orbits have fM > 0.3 Msun; gates leave only BH1, BH2;
+  7/7 known answers right. Two draft rules dropped on DR3 before freezing (half-year period cut killed BH1; four-star
+  light test killed BH2's giant). Fail-closed test caught 2 bugs (missing period error treated as 0; NaN neighbour flag passed).
+- PITFALL: DR3 FLAME mass for BH2's giant is 2.6 Msun (true 1.07): for giants use 0.6 Msun as the lower mass.
+- PITFALL for Search 1: GA7's RUWE < 1.4 is right for transits but would delete every known black hole host; never reuse it here.
+
+## Lesson 3 (2026-11-28, hourly run TTS-0062): GOST look times
+ESA's Gaia Observation Forecast Tool (https://gaia.esac.esa.int/gost/GostServlet?ra=..&dec=.., ~4 s per star,
+covers 2014-07-25 to 2025-07-01) matches real DR3 epoch photometry for 200 pool stars: 97.1% of DR3 points sit on a
+forecast field-of-view transit (within 7 min), 87.1% of forecast transits became a DR3 point (per star 61-97%,
+median 90%). Expected DR4 points per star (median) 84 vs 92 in the inject_v1 shifted-copy stand-in. Use GOST
+times thinned at each star's own keep rate for DR4 fake transits (repo searches/TTS-0062/scripts/s03_inject.py).
+The rerun of the fake-transit test with these times (2,400 trials) did not fit an hourly run (~5 s per DR4-length
+trial with 4 workers); ledger A5b.
+
+## Lesson 3b (2026-11-28, hourly run TTS-0063): fake-transit rates with GOST look times
+1,200 trials (repo searches/TTS-0063, numbers.json): 100 per depth x 3 look-time modes, half on G < 17 templates.
+Found with true period in top 10 and SNR above own upside-down null max (5.5 DR3 / 6.0 shift / 5.8 GOST):
+G < 17, 1% deep: 15/50 DR3 (19-44%), 24/50 shift, 24/50 GOST (35-61%); 3%: 14/50, 27/50, 26/50 (39-65%).
+G >= 17: 1% 0-1/50, 3% 4/50 DR3, 9-10/50 DR4. 0.3% dips: <= 6/50 anywhere. Shift stand-in == GOST within ranges,
+so Lesson 2's estimates stand; Search 1's known-planet recovery on release day should be compared with these.
+Sun-like vs M dwarf (GOST, G < 17, 1%): 18/25 vs 6/25. White noise only: real rates will be lower.
