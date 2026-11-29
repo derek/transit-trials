@@ -44,6 +44,10 @@ real, `_49f083` upside-down, `_24bebe` planted fakes).
   - TIC 389922871 at 2.1488 d (63 ppm, 11.6 h). The period equals the star's own brightness wave (2.1487 d) and
     shows up upside down too (score 20.2). A starspot pattern on a 3-Sun-radius star.
   Neither is a lead, but by the standing rule they wait for the fixed flatness test rather than being ruled out.
+  The narrow flatness fix `periodic_gates_v7` merged while this run was being written up; this run used v6. Both
+  signals still fail the v7 version too (red-noise χ² 7.3 and 3.0, not under 3; leftovers 31% and 21% of the dip,
+  not under 3%; values from `data/triage.jsonl.gz`), so they stay held for the wider rethink. The fakes were not
+  re-scored with v7.
 - **The other short ones are the stars' own flicker** (20-294 ppm on stars whose light between "dips" is far from
   flat), or have a second dip half an orbit later (TIC 167367014 at 0.821 d, 240 ppm; TIC 150301529 at 0.673 d),
   the mark of a pair of stars.

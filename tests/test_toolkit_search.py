@@ -239,7 +239,9 @@ def test_go_red_one_pattern_and_normal_window_miss_the_planet(monkeypatch):
     L = inject.periodic(_two_spot_clocks(21), 3.1, 1501.2, 1.0, 0.003)
     monkeypatch.setattr(periodic, 'ROT_PASSES', 1)
     monkeypatch.setattr(periodic, 'ROT_WIN_SCALE', 1.0)
-    pp = periodic.prep(L, star=STAR)
+    # notch=False: this checks the running-median path on its own (since 29 Nov a spotted star like this one may get
+    # the notch cleaning instead, which also finds the planet; that path has its own tests in test_flatness_v7.py)
+    pp = periodic.prep(L, star=STAR, notch=False)
     assert pp[3]['rotation']['patterns'] == pp[3]['rotation']['chunks'] and pp[3]['win'] >= 0.5
     assert not [p for p in found(periodic.search(L, STAR, prepped=pp), 3.1) if p['sde'] > 15]
 
