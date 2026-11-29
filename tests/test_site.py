@@ -1852,3 +1852,51 @@ def test_derek_mention_is_caught(tmp_path):
     assert sorted(f for f, _ in found) == ['a.js', 'index.html']
     assert all('github' not in s.lower() for _, s in found)
     assert any("go-ahead" in s for _, s in found)
+
+
+# ---- Spot the planet game (Derek, 29 Nov 2026: a guessing game in the Learn section) ----
+
+SPOT = os.path.join(ROOT, 'site', 'content', 'spot-game.yaml')
+
+
+def test_spot_game_page(built):
+    page = read('learn', 'spot-the-planet', 'index.html')
+    hub = read('learn', 'index.html')
+    assert 'learn/spot-the-planet/' in hub or 'spot-the-planet/' in hub
+    words = yaml.safe_load(open(SPOT, encoding='utf-8'))
+    n = len(words['rounds'])
+    assert page.count('class="card spotround"') == n
+    assert page.count('data-answer="planet"') + page.count('data-answer="impostor"') == n
+    assert '{' not in re.sub(r'<(script|style|svg)\b.*?</\1>', '', page.split('<main', 1)[1], flags=re.S)  # every number filled in
+    # the guess comes before the answer: no chart title or caption names the answer
+    for r in re.findall(r'<svg class="chart".*?</svg>', page, re.S):
+        assert not re.search(r'planet|binary|impostor|fake|neighbour', r, re.I)
+    for bad in ('validated', 'discovered'):
+        assert bad not in page.lower()
+
+
+def spot_with(monkeypatch, change):
+    real = site_build.load_yaml
+
+    def patched(path):
+        d = real(path)
+        if os.path.abspath(path) == SPOT:
+            change(d)
+        return d
+    monkeypatch.setattr(site_build, 'load_yaml', patched)
+    return lambda: site_build.load_spot_game(TESTS)
+
+
+@pytest.mark.parametrize('change, message', [
+    (lambda d: d['rounds'][0].__setitem__('answer', 'impostor'), 'but its source says planet'),   # HAT-P-11 b is a known planet
+    (lambda d: d['rounds'][1].__setitem__('answer', 'planet'), 'but its source says impostor'),
+    (lambda d: d['rounds'][4].__setitem__('answer', 'impostor'), 'but its source says planet'),   # planted fakes count as planets
+    (lambda d: d['rounds'][0].__setitem__('text', 'It is {deepness} deep'), 'unknown number'),
+    (lambda d: d['rounds'][0].__setitem__('test', 'vibes'), 'not a key in tests.yaml'),
+    (lambda d: d['rounds'].pop(), 'one for one'),
+    (lambda d: d['rounds'][0].__setitem__('mood', 'x'), 'unknown keys'),
+])
+def test_spot_game_file_is_checked(monkeypatch, change, message):
+    load = spot_with(monkeypatch, change)
+    with pytest.raises(site_build.SchemaError, match=message):
+        load()

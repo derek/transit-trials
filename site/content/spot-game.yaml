@@ -1,0 +1,131 @@
+# Words for the "Spot the planet" game (learn/spot-the-planet/). The light curves and every number are in
+# spot-game.json, made by site/tools/make_spot_game.py; rounds here match its rounds one for one, in order.
+#
+# Each round:
+#   key     the round's key in spot-game.json
+#   answer  planet | impostor. The build checks it against the source: a planted fake or a NASA known or
+#           confirmed planet (KP, CP) is a planet; a NASA false positive or false alarm (FP, FA) is an impostor.
+#   label   the answer's heading
+#   text    the plain explanation (Markdown). Numbers are {placeholders} filled from the JSON, never typed:
+#           {depth} {odd} {even} {half} {half_err} {oe_sigma} {size} (Earth widths) {star} (Sun widths)
+#           {orbits} {period} (days) {toi} {tic}; planted rounds also {planted_size} {planted_period}
+#   test    the vetting test to read about (a key in tests.yaml)
+#   clue    optional: oddeven | orbit, the clue that gives it away
+# Wording rules: never "discovered", "confirmed by us" or "validated"; a known planet is "confirmed by other
+# astronomers"; light on courtroom words. Known planets go by their published names (HAT-P-11 b); those are
+# other astronomers' planets, not ours, so the no-"b"-names rule for our own candidates does not apply.
+
+intro: >-
+  Ten real light curves from NASA's TESS telescope. Some show planets that other astronomers have confirmed.
+  Some are impostors that follow-up work ruled out. Two are fake planets we planted on purpose. Look at each
+  dip, open the clues if you like, then guess: planet or impostor?
+
+outro: >-
+  The real vetting tests look at much more than one light curve: where in the image the light dims, how big
+  the star really is, and whether a fainter star nearby could be the source. Round 2 is the reminder: its only
+  hint in the light curve was tiny, and it took the images to show which star the dip belongs to.
+
+rounds:
+  - key: hatp11
+    answer: planet
+    label: "A known planet: HAT-P-11 b"
+    text: >-
+      This is HAT-P-11 b, a planet about the size of Neptune, confirmed by other astronomers. The dip is
+      {depth} deep, with steep sides and a rounded floor: the shape of a small dark disc crossing a star that is
+      a little dimmer at its edge. For a star {star} times the Sun's width, a dip this deep means something
+      roughly {size} times Earth's width. Odd and even orbits match, and there is no dip halfway round.
+    test: secondary
+
+  - key: neb589
+    answer: impostor
+    label: The dip belongs to a fainter star nearby
+    text: >-
+      The dip looks like a planet's: a neat {depth}, and odd and even orbits match. The only hint is a faint
+      second dip halfway round ({half}). Follow-up work found the dip comes from a different star,
+      TIC 412961704, which sits in the same TESS pixels and is about 65 times fainter. To dim the total light
+      by {depth}, that faint star must itself dim by about 4%: two stars eclipsing each other, not a planet.
+      The image, not the light curve, is what shows where the light is lost.
+    test: pixels
+    clue: orbit
+
+  - key: eb184
+    answer: impostor
+    label: Two stars eclipsing each other
+    text: >-
+      The dip is {depth} deep. Around a star {star} times the Sun's width that needs an object about {size}
+      times Earth's width, twice Jupiter's size. Big planets, brown dwarfs and small stars are all about that
+      size, so size alone is not proof. The giveaway is halfway round the orbit: a second, shallow dip of
+      {half}. A companion star gives off its own light, which is lost when it passes behind the main star.
+      A planet is far too dim for TESS to notice that.
+    test: secondary
+    clue: orbit
+
+  - key: toi270
+    answer: planet
+    label: "A known planet: TOI-270 c"
+    text: >-
+      This is TOI-270 c, a small planet round a red dwarf, confirmed by other astronomers. The star is only
+      {star} times the Sun's width, so a planet about {size} times Earth's width blocks a lot of its light:
+      {depth}. Small stars are good places to look for small planets for exactly this reason.
+    test: odd_even
+
+  - key: plant1
+    answer: planet
+    label: A planted fake planet
+    text: >-
+      This one was made by computer. We took a quiet red dwarf's real TESS light curve and added a planet
+      {planted_size} times Earth's width on a {planted_period}-day orbit, with the soft edges a real planet's
+      dip has. The project plants fakes like this in every scorecard run, to measure how often the search
+      finds a planet that is really there. If you said planet, you are right: it was built to look like one.
+    test: injection
+
+  - key: eb463
+    answer: impostor
+    label: Two similar stars, taking turns
+    text: >-
+      Look halfway round the orbit: a second dip almost as deep as the first, {half} against {depth}. Two stars
+      of similar brightness pass in front of each other in turn, once each orbit. A planet gives off almost
+      no light of its own, so when it slips behind its star nothing changes that TESS could notice.
+    test: secondary
+    clue: orbit
+
+  - key: sv522
+    answer: impostor
+    label: Not a dip at all, the star itself
+    text: >-
+      The star brightens and dims smoothly, all the way round, every {period} days. There is no flat stretch
+      between dips, as there is when something crosses the star now and then. The light changes come from
+      the star itself (spots turning with it, or the star swelling and shrinking), and follow-up work
+      retired the signal.
+    test: rotation
+    clue: orbit
+
+  - key: pimen
+    answer: planet
+    label: "A known planet: pi Mensae c"
+    text: >-
+      This is pi Mensae c, a planet about twice Earth's width round a bright star much like the Sun,
+      confirmed by other astronomers. Its dip is only {depth} deep, so any single crossing is lost in the
+      noise. Stacking {orbits} orbits is what lifts it out. Shallow is not suspicious by itself: small
+      planets make shallow dips.
+    test: holdout
+
+  - key: eb1142
+    answer: impostor
+    label: Two stars, close together
+    text: >-
+      Odd and even orbits differ: {odd} against {even}. The dip also comes to a point instead of a flat floor,
+      the shape when two stars of similar size slide across each other. Together, those mean two stars at
+      twice the period, not a planet.
+    test: odd_even
+    clue: oddeven
+
+  - key: plant2
+    answer: planet
+    label: A planted fake planet, a small one
+    text: >-
+      Made by computer again: a planet {planted_size} times Earth's width on a {planted_period}-day orbit,
+      added to another quiet red dwarf. Even a planet only a little bigger than Earth shows after stacking
+      {orbits} orbits, as long as the star is small and the light curve is quiet. Fakes this size are how
+      the project checks the search does not miss small planets.
+    test: injection

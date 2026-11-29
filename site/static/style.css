@@ -746,3 +746,51 @@ details.fold { margin-top: 8px; }
 #glance .animlab, #glance .orbitwrap { margin-top: 16px; }
 #glance .animlab h3, #glance .orbitwrap h3 { margin: 0 0 6px; }
 .qtname small, .trialhead h4 small { display: block; font: 400 .85rem var(--sans); color: var(--muted); }
+
+/* ---- Spot the planet (learn/spot-the-planet/) ---- */
+.spot { display: grid; gap: 18px; }
+.spotbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.spotprog { margin: 0; font-weight: 600; }
+.spotdots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.spotdots li { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); }
+.spotdots li.now { border-color: var(--accent); }
+.spotdots li.hit { background: var(--good); border-color: var(--good); }
+.spotdots li.miss { background: var(--bad); border-color: var(--bad); }
+.spotround { display: grid; gap: 14px; min-width: 0; }
+.spothead h2 { margin-bottom: .15em; }
+.spothead p { margin: 0; }
+.spotviz { padding: 12px; }
+.spotviz figcaption p { margin-bottom: 4px; }
+.spotclues { display: grid; gap: 8px; }
+.spotclues > p { margin: 0; }
+.spotclue { border: 1px solid var(--line); border-radius: 12px; background: var(--card2); }
+.spotclue > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.spotclue[open] > summary { border-bottom: 1px solid var(--line); }
+.spotclue .viz { border: 0; background: transparent; }
+.spotguess { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.spotguess p { margin: 0 6px 0 0; }
+.spotbtn[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.spotbtn:disabled { cursor: default; }
+.spotbtn:disabled:not([aria-pressed="true"]) { opacity: .55; }
+.spotreveal { border: 1px solid var(--line); border-left: 4px solid var(--info); border-radius: 12px; padding: 0 16px; }
+.spotreveal > summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.spotreveal[open] { padding-bottom: 16px; }
+.spotreveal.got { border-left-color: var(--good); }
+.spotreveal.missed { border-left-color: var(--bad); }
+.spotanswer:focus { outline: none; }
+.spotanswer h3 { margin-top: .2em; }
+.spotverdict { font-weight: 700; margin: 0; }
+.spotverdict:empty { display: none; }
+.spotreveal.got .spotverdict { color: var(--good); }
+.spotreveal.missed .spotverdict { color: var(--bad); }
+.spot-js .spotreveal:not(.shown) { display: none; }
+.spot-js .spotreveal.shown > summary { display: none; }
+.spot-js .spotreveal.shown { padding-top: 14px; }
+.spotend .btn { margin: 4px 8px 4px 0; }
+.spotfinal { font-size: 1.3rem; font-weight: 700; }
+@media (max-width: 560px) {
+  .spotguess p { flex-basis: 100%; }
+  .spotguess .btn { flex: 1 1 40%; justify-content: center; }
+  .spotviz { padding: 8px; }
+  .card.spotround { padding: 14px; }
+}
