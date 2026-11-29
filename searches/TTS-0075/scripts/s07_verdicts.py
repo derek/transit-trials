@@ -1,0 +1,25 @@
+"""TTS-0075 step 7: one verdicts row per star and test (real and upside-down)."""
+import sys, json
+sys.path.insert(0, '/mnt/project-files/shared-data')
+import verdicts as vd, pandas as pd
+cuts = json.load(open('cutoffs.json'))['cuts']
+sig = pd.read_csv('signals.csv')
+WHY = {280095254: 'only strong second period 10.0903 d = known TOI/TCE period; the catalogue eclipse period 10.293 d does not fold to any eclipse, so this is the star\'s own known signal, not a second pair',
+       309658221: 'signals at 0.31-0.57 d also appear at the same periods in the upside-down copy: a smooth wave (pulsation), not dips'}
+for kind, f in (('real', 'search_real.jsonl'), ('inverted', 'search_null.jsonl')):
+    R = vd.Run(sample='doubly-eclipsing-south-cvz-s1', code_version='TTS-0075 claude-opus-5-5', threshold_version='periodic_gates_v6 + TTS-0075 null',
+               data_kind=kind, source='searches/TTS-0075/README.md')
+    for l in open(f):
+        r = json.loads(l); tic = r['tic']
+        if 'error' in r:
+            R.add(tic, 'search.screened', 'unmeasured', reason=r['error'])
+            R.add(tic, 'deb.second_period', 'unmeasured', reason=r['error']); continue
+        R.add(tic, 'search.screened', 'info', value=len(r['peaks']), reason='peaks in residual light curve, 0.3-40 d')
+        if kind == 'real':
+            s = sig[sig.tic == tic]; ok = s[s.gates_pass & s.above_cut]
+            if len(ok):
+                R.add(tic, 'deb.second_period', 'fail', value=float(ok.sde.max()), threshold=json.dumps(cuts), signal_id=f'P={ok.sort_values("sde").P.iloc[-1]:.5f}d', reason=WHY[tic])
+            else:
+                R.add(tic, 'deb.second_period', 'fail', value=float(s.sde.max()) if len(s) else None, threshold=json.dumps(cuts),
+                      reason='no second period passed the gates and the upside-down cutoff')
+    R.flush(); print(kind, R.run_id)
