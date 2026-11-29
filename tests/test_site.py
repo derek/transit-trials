@@ -183,18 +183,27 @@ def test_searches_are_listed_newest_first(tmp_path):
         site_build.newest_first([{'id': 'bad', 'date': '2026-01-02', 'source': 'x', 'finished_utc': 'teatime'}], str(tmp_path))
 
 
-def test_cases_page_is_one_list_ranked_by_interest(built):
+def test_cases_page_is_ranked_by_interest_in_two_groups(built):
     # Derek, 2026-11-28: the Cases page is ordered by how interesting each case is, with the filters kept.
     # The separate Highlights block is gone (it repeated the top of the list); old #highlights links still land.
+    # Derek, 2026-11-29: possible planets and star systems side by side, each in that same order.
     import yaml
     full = read('cases', 'index.html')
     n = len(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
-    assert full.count('class="card hl hl2 casecard"') == n and 'id="highlights"' in full
-    places = [int(x) for x in re.findall(r'data-place="(\d+)"', full)]
-    assert places == list(range(1, n + 1))                          # the page opens on "Most interesting"
-    verdicts = re.findall(r'data-verdict="(\w+)" data-origin', full)
-    first_out = verdicts.index('convicted')
-    assert all(v == 'convicted' for v in verdicts[first_out:])       # ruled-out cases come last
+    assert full.count('class="card caserow casecard"') == n and 'id="highlights"' in full
+    assert 'id="planets"' in full and 'id="star-systems"' in full
+    places = []
+    for part in full.split('class="casegroup ')[1:]:
+        p = [int(x) for x in re.findall(r'data-place="(\d+)"', part)]
+        assert p == sorted(p)                                        # each group opens on "Most interesting"
+        verdicts = re.findall(r'data-verdict="(\w+)" data-origin', part)
+        if 'convicted' in verdicts:
+            assert all(v == 'convicted' for v in verdicts[verdicts.index('convicted'):])   # ruled-out cases come last
+        places += p
+    assert sorted(places) == list(range(1, n + 1))                  # every case once, in one of the two groups
+    planets = full[full.index('id="planets"'):full.index('id="star-systems"')]
+    assert 'data-kind="triple-star"' not in planets and 'data-kind="planet-candidate"' in planets
+    assert 'data-filter="kind" hidden' in full                       # old ?kind= links keep working
     assert 'data-sort' in full and '>Newest<' in full and 'Recently updated' in full
     assert 'Search number' in full and full.count('data-search="TTS-') == n      # Derek, 2026-11-28
     assert 'data-filter="publication"' not in full                  # Derek, 2026-11-28: no "Sent out" filter
@@ -712,8 +721,8 @@ def test_case_pages_show_triceratops_scores(built):
     assert 'Not in either planet zone' in panel         # NFPP above 0.1%: not validated, not "likely planet"
     other = read('cases', 'ttc-0021', 'index.html')
     assert 'records this test as “fail”' in other      # the log's "fail" is explained next to the scores
-    cards = read('cases', 'index.html')
-    assert re.search(r'Planet probability</span> <strong>98.6%</strong>', cards)   # 100% - FPP 1.4%, same card as Highlights
+    cards = read('index.html')                           # the homepage Highlights keep the full card (Cases page: short cards)
+    assert re.search(r'Planet probability</span> <strong>98.6%</strong>', cards)   # 100% - FPP 1.4%
     for f in CASE_FILES:                                 # every fpp result shows its numbers
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if any(t['test'] == 'fpp' and t['outcome'] != 'unmeasured' for t in c['tests']):
@@ -771,6 +780,22 @@ def test_broken_orbit_data_is_rejected(breaker, why):
     breaker(bad)
     with pytest.raises(site_build.SchemaError, match=why):
         site_build.check_orbit_sim(bad, 'TICx')
+
+
+def test_case_groups_hold_every_kind_once():
+    # go-red: a kind in no group (its cases would vanish from the Cases page) or in two stops the build
+    site = {'kinds': {'a': {}, 'b': {}}, 'case_groups': [{'id': 'x', 'kinds': ['a']}]}
+    with pytest.raises(site_build.SchemaError, match='exactly one'):
+        site_build.case_groups(site, [])
+    site['case_groups'].append({'id': 'y', 'kinds': ['a', 'b']})
+    with pytest.raises(site_build.SchemaError, match='exactly one'):
+        site_build.case_groups(site, [])
+    site['case_groups'][1]['kinds'] = ['b', 'c']
+    with pytest.raises(site_build.SchemaError, match='not a case kind'):
+        site_build.case_groups(site, [])
+    site['case_groups'][1]['kinds'] = ['b']
+    out = site_build.case_groups(site, [{'kind': 'b', 'id': 1}, {'kind': 'a', 'id': 2}])
+    assert [[c['id'] for c in g['cases']] for g in out] == [[2], [1]]
 
 
 def test_full_case_list_starts_on_every_case(built):
@@ -952,16 +977,17 @@ def test_home_lists_only_the_highlights(built):
     assert 'href="cases/"' in home                      # full list still one click away
 
 
-def test_every_case_gets_the_same_card(built):
-    # Derek, 2026-11-28: the full list uses the Highlights card: pictures, plain numbers, link to the case file.
+def test_every_case_gets_a_short_card(built):
+    # Derek, 2026-11-28: one card style for every case in the list. Derek, 2026-11-29 (option C): the Cases page
+    # shows planets and star systems side by side as short cards: sky photo, status, name, the card's sentence.
     full = read('cases', 'index.html')
     listed = full[full.index('id="all"'):]
     n = len(glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml')))
-    assert listed.count('class="hl-pics"') == n and listed.count(' case file <') == n
+    assert listed.count('class="picbox row-pic" title="Sky photo"') == n and listed.count('class="row-why"') == n
     assert listed.count('class="badge v-') >= n           # the list still shows each case's status
-    decoy = listed[listed.index('Decoy'):]
+    decoy = listed[listed.rindex('<li', 0, listed.index('>Decoy<')):]
     decoy = decoy[:decoy.index('</li>')]
-    assert 'Planet probability' not in decoy and 'failed' in decoy   # ruled out: no planet score, the failed tests show
+    assert 'Planet probability' not in decoy and 'Ruled out' in decoy and 'False positive' in decoy
 
 
 def test_card_numbers_keep_their_units():
@@ -1235,7 +1261,7 @@ def test_case_page_shows_number_follow_up_history_and_score_date(built):
     page = read('cases', 'ttc-0007', 'index.html')
     assert 'TTC-0007' in page and 'Worth following up' in page and 'Verdict history' in page
     assert 'last updated 2026-11-27' in page
-    assert 'Scored 2026-11-27' in read('cases', 'index.html')
+    assert 'Scored 2026-11-27' in read('index.html')          # on the full Highlights card
     assert 'AI agents run this work' in read('index.html')
     for f in CASE_FILES:                                     # every page, not only the flagship
         c = yaml.safe_load(open(f, encoding='utf-8'))
