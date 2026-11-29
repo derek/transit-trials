@@ -75,15 +75,8 @@
 </section>
 <section class="wrap section">
   <p class="small">Each card's sentence and sky photo come from the case's own file, the same ones its page shows; open a case for its numbers, scores and tests. Nothing here has been submitted anywhere.</p>
-  <h2>What the statuses mean</h2>
-  <p>From top to bottom. The <a href="{{ root }}learn/tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
-  <dl class="deflist">
-    {% for key, v in site.verdicts.items() %}
-    <div><dt><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></dt><dd>{{ v.text }}</dd></div>
-    {% endfor %}
-  </dl>
   <h2>Origin and publication</h2>
-  <p>Status says what our tests found. Two more labels say who first reported a signal and how far it has gone outside this project. They are kept apart on purpose: a claim can be published elsewhere and still be ruled out here.</p>
+  <p>Two labels say who first reported a signal and how far it has gone outside this project. They are kept apart from what our tests found (each case page and the <a href="{{ root }}learn/tiers/">Tiers</a> page explain that): a claim can be published elsewhere and still be ruled out here.</p>
   <dl class="deflist">
     {% for key, v in site.origins.items() %}<div><dt>{{ v.label }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}
     {% for key, v in site.publication.items() %}<div><dt>{{ v.label }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}
