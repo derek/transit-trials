@@ -616,7 +616,7 @@ details.fold { margin-top: 8px; }
 .casehero .crumbs { padding-top: 18px; margin: 0 0 14px; }
 .casename { margin: 4px 0 12px; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; }
 .casename .codename::before, .casename .codename::after { content: none; }
-.idtable { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+.idtable { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
 .idtable > div { padding: 8px 14px; border-left: 1px solid var(--line); }
 .idtable > div:first-child { border-left: 0; }
 .idtable dt { font: 700 .66rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -626,7 +626,9 @@ details.fold { margin-top: 8px; }
 .idtable .st { color: var(--good); }
 .idtable .st.v-lead, .idtable .st.v-weak { color: var(--warn); } .idtable .st.v-convicted { color: var(--bad); }
 .idtable .st small a { font-weight: 600; }
-@media (max-width: 640px) { .idtable { grid-template-columns: 1fr 1fr; } .idtable > div:nth-child(3) { border-left: 0; } .idtable > div:nth-child(n+3) { border-top: 1px solid var(--line); } .idtable dd { white-space: normal; } }
+.idtable .searchcell small { white-space: normal; max-width: 30ch; } .idtable .searchcell small a { white-space: nowrap; }
+.idtable .searchid { color: var(--text); text-decoration-color: var(--line); }
+@media (max-width: 640px) { .idtable { grid-template-columns: 1fr 1fr; } .idtable > div:nth-child(odd) { border-left: 0; } .idtable > div:nth-child(n+3) { border-top: 1px solid var(--line); } .idtable dd { white-space: normal; } }
 .casehero .codewhy { font-size: .88rem; margin: 0 0 14px; font-style: italic; color: var(--faint); }
 .casehero .lede { font-size: 1.22rem; line-height: 1.45; color: var(--text); margin: 0 0 22px; max-width: 40ch; }
 .ladder-q { font: 700 .74rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
