@@ -1010,3 +1010,18 @@
     - {label: Eclipses keep time with Gaia's orbit, n: 3, note: "size > 5x the largest of 12 fakes and > 5 sigma, at least 5 sectors"}
   completeness: "Fakes planted in every star's own light curve: the Gaia-sized delay was recovered within 30% in 11 of 13 timed stars. Source: searches/TTS-0073/data/results.csv"
   source: searches/TTS-0073/README.md
+- id: doubly-eclipsing-south-cvz-s1
+  number: TTS-0075
+  name: Doubly eclipsing systems, southern continuous-viewing zone (80 brightest pairs)
+  date: 2026-11-29
+  kind: stars
+  sample: "The 80 brightest eclipsing pairs of the TESS eclipsing-binary catalogue near the south ecliptic pole, which TESS watches for months every year, searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)"
+  result: "Clean negative. Five signals cleared the cutoff from the upside-down copy of the search, and all five are explained: one is a known NASA TESS candidate on a star whose catalogue eclipse period is wrong, four are a pulsating star's waves that are just as strong upside down. 17 of the 80 pairs could not be measured"
+  funnel:
+    - {label: Stars searched, n: 80, note: "real and upside-down; 17 not measured (too little left after removing the pair's own eclipses)"}
+    - {label: Second periods vetted, n: 39, note: "not a whole-number ratio of the pair's period, above the frozen floor"}
+    - {label: Passed every vetting test, n: 16, note: "upside-down copy: 20"}
+    - {label: Above the upside-down cutoff, n: 5, note: "all explained: a known TESS candidate (1) and pulsation seen upside down too (4)"}
+    - {label: New second eclipse periods, n: 0}
+  completeness: "Planted box-shaped second pairs found above the all-data cutoff: 0.3% deep 9/20 (26-66%), 1% 9/20 (26-66%), 3% 8/20 (22-61%); search stage only. Source: searches/TTS-0075/numbers.json"
+  source: searches/TTS-0075/README.md
