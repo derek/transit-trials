@@ -1,0 +1,47 @@
+{
+ "calibration": {},
+ "catalogue": "Prsa+2022 J/ApJS/258/16 via VizieR Harvard mirror (fetched 2026-11-29)",
+ "command": [
+  "scripts/footprint.py",
+  "scripts/fetch3.py",
+  "scripts/known.py",
+  "scripts/batch.py",
+  "scripts/null_batch.py",
+  "scripts/fit_pool.py",
+  "scripts/inject_batch.py",
+  "scripts/pixel3.py",
+  "scripts/record_verdicts.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "85ff577c9e9867b33d60cc9fe40a4f839f038740",
+ "inputs": {
+  "searches/TTS-0074/data/ceiling12.csv": "7d344d039016e05a2e30e686d238171ccd4135e87bb2acc2380bf92dd4419c60",
+  "searches/TTS-0074/data/etv_summary.csv": "379908282e323dd785e85cd736ec2adca6c9aa98cade64225c6bc79dd15a9cbc",
+  "searches/TTS-0074/data/null_sample_all.csv": "752e3a6b1cce055bb4f64251e42f1c6e8fcf12b541a3ce3b34e1cea4a505ec0e",
+  "searches/TTS-0074/data/sort80.csv": "2c56ae375d4fb71146792ae9eaed20dc1e1eb78220fbf8ca602349cc7b54c08b",
+  "searches/TTS-0074/data/targets.csv": "8b4076de46850d9f016a571c650659c4ee858356b3ef36f998e57424c6b79d77"
+ },
+ "light_curves": "lccache spoc2min, sectors via TESScut footprint",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "etv-sweep-2026-11-29",
+ "unmeasured": {
+  "not_timed": 103,
+  "null_no_fake": 708,
+  "pixel": 1
+ },
+ "utc": "2026-11-29T12:09:58Z",
+ "verdicts_run": "2026-11-29_etv-sweep-2026-11-29_14f830"
+}
