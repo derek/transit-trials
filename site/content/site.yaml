@@ -16,12 +16,10 @@ case_groups:
   - id: planets
     title: Possible planets
     icon: planet
-    intro: "A dip that could be a planet passing in front of its star. Each one is tested to see whether something else, like a pair of stars, could make the same dip. Ruled-out signals stay at the bottom."
     kinds: [planet-candidate, single-transit, impostor]
   - id: star-systems
     title: Star systems
     icon: stars
-    intro: "Stars that orbit each other: pairs that pass in front of one another, and pairs with a hidden third star whose pull shifts the timing of their eclipses."
     kinds: [triple-star, eclipsing-binary]
 verdicts:   # the tier ladder, top to bottom (the /tiers/ page explains each one)
   strong: {label: Strong candidate, icon: check, text: "Passed every vetting test, and the TRICERATOPS false-alarm score is under 1.5%. The best a find can do with public data alone. Still a candidate: only a peer-reviewed paper or a professional team can confirm or validate it."}
