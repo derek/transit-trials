@@ -1,0 +1,44 @@
+{
+ "calibration": {
+  "calibration/deep_tests_v7.yaml": "d700c0fbd5460a189a0f61223fd1bcadc3a0ba2616cc26ecd891dd73f8d130fe",
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "cutoffs": {
+  "coherent": 14.86,
+  "semi": 12.0
+ },
+ "ffi_tce_fetched_utc": "2026-11-29T16:49:41Z",
+ "git_dirty": true,
+ "git_sha": "7962028d8413a0ba302c068ff76d54a5b6d25141",
+ "how": "sample.py -> fetch.py -> srch.py K 4 (first 48 of sample.csv = data/list_all.csv; NUMBA_NUM_THREADS=1) -> triage.py run --floor 12 -> analyse.py run out --record -> deep.py 229762720 0.70543 -> record_deep.py; inject_run.py K 4 6 29 -> record_inject.py run out/injections.json --record",
+ "inputs": {
+  "searches/TTS-0078/data/sample.csv": "871c75736fd19d3fc562b1a24054843ef30cfd6b6276b0f39d04af4c1b1059a5"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "af-dwarfs-north-cvz",
+ "unmeasured": 0,
+ "utc": "2026-11-29T16:50:50Z",
+ "verdict_runs": {
+  "real": "2026-11-29_af-dwarfs-north-cvz_0e4586",
+  "inverted": "2026-11-29_af-dwarfs-north-cvz_fc71e5",
+  "injected": "2026-11-29_af-dwarfs-north-cvz_fcf042",
+  "deep": "2026-11-29_af-dwarfs-north-cvz_c71eac"
+ },
+ "verdict_runs_superseded": "2026-11-29_af-dwarfs-north-cvz_ce4aa5/_8eabea/_d52836/_d6cb6e (recorded under the old number TTS-0076)"
+}
