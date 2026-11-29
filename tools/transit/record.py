@@ -23,13 +23,20 @@ PERIODIC_TEST = {
 
 
 def git_version():
+    """'transit@<commit>' in the repository; 'transit@<package version>' in an installed copy (no git)."""
+    from . import __version__
+    from .paths import PACKAGED
+    if os.path.isdir(PACKAGED):        # an installed copy: never borrow the commit of a repo it happens to sit in
+        return f'transit@{__version__}'
     here = os.path.dirname(os.path.abspath(__file__))
     try:
         sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=here, capture_output=True, text=True).stdout.strip()
         dirty = subprocess.run(['git', 'status', '--porcelain', '.'], cwd=here, capture_output=True, text=True).stdout.strip()
-        return f"transit@{sha or 'nogit'}{'+dirty' if dirty else ''}"
-    except FileNotFoundError:
-        return 'transit@nogit'
+    except (FileNotFoundError, NotADirectoryError):
+        sha, dirty = '', ''
+    if not sha:
+        return f'transit@{__version__}'
+    return f"transit@{sha}{'+dirty' if dirty else ''}"
 
 
 def _vd():

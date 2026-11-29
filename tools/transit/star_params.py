@@ -18,7 +18,7 @@ from .outcome import Check, INFO, num, ok
 from .gaia_checks import _table_lookup
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAL_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'calibration')
+from .paths import CAL_DIR
 
 
 def load(version=1):

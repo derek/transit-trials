@@ -39,7 +39,7 @@ PLAIN = {
     'stellar.density_match': ('Shape fits the star', 'Star density from the transit shape vs the measured star', 'often not'),
     'shape.radius_ratio': ('Not a big diluted object', 'Larger objects at any dilution and grazing angle fit worse', 'often not'),
     'vet.leo': ('LEO-Vetter', 'Independent automatic vetter, second opinion', 'often'),
-    'fpp.triceratops': ('False-alarm odds (TRICERATOPS)', 'Probability it is not a planet on the target; < 1.5% validates', 'partly'),
+    'fpp.triceratops': ('False-alarm odds (TRICERATOPS)', 'Probability it is not a planet on the target; under 1.5% is the line for a Strong candidate', 'partly'),
     'known.ffi_tce': ("NASA full-frame detection list", "Whether NASA's own full-frame search (TESS-SPOC) already flagged this star at this period (info only; a match means the detection is not new)", 'n/a'),
     'stellar.density_eccentric': ('Oval orbit needed', 'Smallest eccentricity that would make the transit fit the measured star; the density test assumes a circle (info only)', 'n/a'),
     'gaia.ruwe': ('Gaia wobble (RUWE)', 'Gaia position fit worse than for a single star: hint of an unseen companion (info only)', 'n/a'),

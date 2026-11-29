@@ -14,7 +14,7 @@ import yaml
 from .outcome import Check, PASS, FAIL, UNMEASURED, compare, num, ok
 from . import single
 
-CAL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'calibration')
+from .paths import CAL_DIR
 
 
 def load(version):

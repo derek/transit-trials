@@ -39,7 +39,9 @@ from datetime import datetime, timezone
 import numpy as np
 import requests
 
-ROOT = os.environ.get("LCCACHE_ROOT", "/mnt/project-files/shared-data")
+_PROJECT_ROOT = "/mnt/project-files/shared-data"     # Transit Trials' shared folder; outside it, a home-folder cache
+ROOT = os.environ.get("LCCACHE_ROOT") or (_PROJECT_ROOT if os.path.isdir(_PROJECT_ROOT)
+                                          else os.path.expanduser("~/.cache/diplo/shared"))
 # Bulk data (light-curve bundles, TESScut cubes, raw TCE files) lives on THIS machine's local
 # disk, never in the project folder (project storage is limited to 10 GB for everything).
 BULK = os.environ.get("LCCACHE_BULK", os.path.expanduser("~/.cache/lccache"))
@@ -1342,6 +1344,34 @@ def lc_url(tic, source, sector):
     raise ValueError("source must be one of %s" % (SOURCES,))
 
 
+MAST_DOWNLOAD = "https://mast.stsci.edu/api/v0.1/Download/file?uri="
+
+
+def mirror_url(url):
+    """The same light-curve file through MAST's download API, or None.
+
+    archive.stsci.edu sometimes refuses connections (28 Nov 2026: it reset every connection
+    from cloud machines while mast.stsci.edu answered), so a failed fetch is retried here."""
+    if not url:
+        return None
+    if url.startswith("https://archive.stsci.edu/hlsps/"):
+        return MAST_DOWNLOAD + "mast:HLSP/" + url[len("https://archive.stsci.edu/hlsps/"):]
+    if url.startswith("https://archive.stsci.edu/missions/tess/tid/"):
+        return MAST_DOWNLOAD + "mast:TESS/product/" + url.rsplit("/", 1)[1]
+    return None
+
+
+def _http_lc(url):
+    """Fetch a light-curve file; on an outage, try the MAST download API mirror once."""
+    try:
+        return _http(url)
+    except FetchError:
+        m = mirror_url(url)
+        if m is None:
+            raise
+        return _http(m)
+
+
 _HDR_KEYS = ["SECTOR", "CAMERA", "CCD", "TESSMAG", "TEFF", "LOGG", "RADIUS", "RA_OBJ", "DEC_OBJ",
              "PMRA", "PMDEC", "TIMEDEL", "EXPOSURE", "CROWDSAP", "FLFRCSAP", "PDCVAR", "PDCMETHD",
              "CDPP0_5", "CDPP1_0", "CDPP2_0", "NUMBAND", "DATA_REL", "PROCVER", "FILEVER"]
@@ -1449,7 +1479,7 @@ def lightcurve(tic, source="tess-spoc", sectors=None, refresh=False, workers=8):
             u = lc_url(tic, source, s)
             if u is None:
                 return s, u, None
-            b = _http(u)
+            b = _http_lc(u)
             return s, u, (None if b is None else _parse_lc_fits(b))
         with ThreadPoolExecutor(min(workers, len(todo))) as ex:
             got = list(ex.map(one, todo))          # FetchError propagates: nothing written

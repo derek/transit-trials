@@ -47,10 +47,14 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **Cheap triage gates first** (26 Nov 2026): catalogue cross-match, known TOIs/EBs, crowding, odd/even,
   secondary eclipse before pixel tests, injections or TRICERATOPS.
 - **Log every new or changed process step** in [PROCESS_GUIDE.md](PROCESS_GUIDE.md), in the same pull request.
-- **Long runs go in the cloud at night** (26 Nov 2026, Derek's choice on a decision card): anything
-  expected to take over 10 minutes (full searches, the deep scorecard, long builds) is scheduled for the
-  first hour from 8 PM Pacific, at a random minute, and the helper says when it will run. Derek can always
-  ask for a run now. Search runs every 3 hours are the exception (he asked for regular runs). Ask again after 26 Dec 2026.
+- **Ask when to run long runs** (28 Nov 2026, replaces the 26 Nov "cloud at night" rule): for anything
+  expected to take over 10 minutes (full searches, the deep scorecard, long builds), the helper asks Derek
+  once on a decision card: **Now**, **In 3 hours**, **Tonight** (first hour from 8 PM Pacific, random
+  minute) or **Helper's choice** (recommended). Helper's choice means: now when Derek, a pull request or other
+  work is waiting on the result; otherwise tonight. If Derek has not answered within 30 minutes, helper's
+  choice applies, so nothing stalls. Runs nobody is watching (hourly searches, scheduled tasks) don't ask:
+  they use helper's choice. The helper always says when the run will start and finish. Regular search
+  runs keep their own schedule (every 3 hours).
 - **Regular searches, every 3 hours** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
   every 3 hours 28 Nov 9:47 PM PT, because runs take 20-40 minutes and hourly mostly added overlap and noise in
   the queue): a new search on a fresh target, never repeating an earlier one, about 8 a day. A run is skipped if
@@ -69,6 +73,17 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   "Make the toolkit a stand-alone download"). Derek asked to hold off on the Kepler/K2 integration until
   DIPLO is finished; the 1 Dec scheduled task was cancelled, and Kepler will build on DIPLO's single copy
   of the data cache. Exomoons stay waiting on Kepler.
+- **DIPLO replaces the in-repo toolkit only when the results are identical** (28 Nov 2026, Derek: "when
+  we're super duper confident it is exactly the same results"). At step 5 the code moves to derek/diplo and
+  Transit Trials installs DIPLO instead of keeping tools/transit, only once: the deep scorecard on DIPLO
+  matches the in-repo toolkit star for star (not just the totals); every existing case re-run on both gets
+  the same verdict; and the exact DIPLO version is pinned. Each later DIPLO upgrade is a testing-flow change
+  (deep scorecard first, nothing worse). Frozen cutoff files ship inside DIPLO unchanged and stay under
+  tools/frozen.py; the scorecard, verdicts table, cases, searches and site stay in Transit Trials.
+- **DIPLO 0.x releases are for shaking out install and packaging bugs, not for real science** (28 Nov 2026,
+  Derek). Release candidates (0.1.0rc1 onwards) go to PyPI to test the publishing path and installs on other
+  computers. Transit Trials keeps developing and running its own toolkit meanwhile; the cut-over to DIPLO
+  comes in a few days, under the identical-results rule above.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
