@@ -78,6 +78,7 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 | [`TTS-0070/`](TTS-0070/) | Planets around the nearest stars: every star within 20 parsecs with a TESS light curve (2,037 stars) | 2026-11-29 | Clean negative. Two new signals passed the cheap checks and both were ruled out as false alarms by LEO-Vetter; 34 of 46 known planets and candidates re-found | `nearby-20pc-census` |
 | [`TTS-0071/`](TTS-0071/) | Eclipses on 38 Gaia "dark partner" binaries with deep TESS dips (follow-up of TTS-0067) | 2026-11-29 | 26 repeat (null 1); 12 already known, 14 uncatalogued triple-star leads (pixel and literature checks to do) | none (new) |
 | [`TTS-0072/`](TTS-0072/) | Single transits around the 400 brightest K dwarfs (slice 1 of planet run 3's list) | 2026-11-29 | Clean negative. No lone dip passed every test above the upside-down cutoff; recovers about a quarter of fake 6-Earth-radius transits | `single-transit-k-dwarfs-s1` |
+| [`TTS-0073/`](TTS-0073/) | Follow-up of the 14 TTS-0071 triple-star leads: pixel test, literature, true period, eclipse timing against each star's Gaia DR3 orbit | 2026-11-29 | 3 follow Gaia's orbit (Tandem Vetted; Pendulum, Cinder held until DR4), 1 ruled out, 10 stay leads | none (new) |
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.
