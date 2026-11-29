@@ -49,11 +49,14 @@ def test_already_known_is_information_not_a_rule_out():
 
 def test_command_line_takes_tic_in_either_form(monkeypatch):
     seen = {}
-    monkeypatch.setattr(cli, 'run', lambda tic, period, out, quick, argv=(): seen.update(tic=tic, period=period) or dict(result='x'))
+    monkeypatch.setattr(cli, 'run', lambda tic, period, out, quick, **kw: seen.update(tic=tic, period=period) or dict(result='x'))
     cli.main(['TIC', '402710280', '--period', '36.34'])
     assert seen == dict(tic=402710280, period=36.34)
     cli.main(['402710280'])
     assert seen['tic'] == 402710280 and seen['period'] is None
+    for form in (['TIC402710280'], ['TIC-402710280'], ['tic_402710280'], ['TIC 402710280']):
+        seen.clear(); cli.main(form + ['--quiet'])
+        assert seen['tic'] == 402710280, form
     with pytest.raises(SystemExit):
         cli.main(['TIC', 'abc'])
 
@@ -77,7 +80,10 @@ def test_case_yaml_matches_the_site_schema(tmp_path):
     """DIPLO's case.yaml passes the website's schema, apart from the two fields only the project assigns."""
     import os, sys, yaml
     pytest.importorskip('markdown')
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site'))
+    site = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
+    if not os.path.isdir(site):
+        pytest.skip('the website schema lives in the Transit Trials repo')
+    sys.path.insert(0, site)
     import build as site_build
     checks = OK + [Check('search.sde', PASS, 20.0, '> 14.86', '')] + deep(host=FAIL)
     key, why = cli.tier(checks[:3], checks[3:], True, DCAL)

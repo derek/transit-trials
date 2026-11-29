@@ -115,14 +115,17 @@ def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, r
         if int(n_runs) < 1:
             raise ValueError('n_runs must be at least 1')
         _patch_triceratops()
-        import triceratops.triceratops as tr
+        with contextlib.redirect_stdout(io.StringIO()):     # display only: on import astroquery prints the Gaia
+            import triceratops.triceratops as tr          # archive's status page (a whole HTML page in outages)
         kw = {}
         if exptime is not None:
             kw['exptime'] = float(exptime)
         if nsamples is not None:
             kw['nsamples'] = int(nsamples)
         runs = []
+        from .progress import note
         with contextlib.redirect_stdout(log):
+            note('finding nearby stars in Gaia', step='triceratops')
             T = tr.target(ID=int(tic), sectors=np.array(sectors), search_radius=10)
             if apertures is None:
                 apertures = []
@@ -131,6 +134,7 @@ def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, r
                     cx, cy = int(np.floor(tx + 0.5)), int(np.floor(ty + 0.5))
                     apertures.append(np.array([[cx + dx, cy + dy] for dx in range(-2, 3) for dy in range(-2, 3)
                                                if np.hypot(cx + dx - tx, cy + dy - ty) < 1.5]))
+            note('measuring how much light each nearby star adds', step='triceratops')
             T.calc_depths(tdepth=float(depth), all_ap_pixels=apertures)
 
             def calc():
@@ -146,7 +150,9 @@ def triceratops(tic, sectors, phase, flux, flux_err, P, depth, apertures=None, r
                     raw = [calc() for _ in range(int(px.get('raw_runs', 0)))]
                     more['pixel_exclusion']['raw_runs'] = raw
                     T.stars.loc[T.stars['ID'].astype(str).isin(drop), 'tdepth'] = 0.0
-            for _ in range(int(n_runs)):
+            for k in range(int(n_runs)):
+                so_far = f' (FPP so far {100 * np.mean([r[0] for r in runs]):.2g}%)' if runs else ''
+                note(f'run {k + 1} of {int(n_runs)}{so_far}', done=k / int(n_runs), step='triceratops')
                 runs.append(calc())
         if more.get('pixel_exclusion', {}).get('dropped'):
             lab += '; neighbours the pixel test excluded are left out'
