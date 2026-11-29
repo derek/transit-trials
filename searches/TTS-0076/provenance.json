@@ -1,0 +1,46 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "7962028d8413a0ba302c068ff76d54a5b6d25141",
+ "inputs": {
+  "searches/TTS-0076/data/inject.jsonl": "aba18a6b4733fdc168a601400ce156c35762f8d7e954361672a2f7d6cf695442",
+  "searches/TTS-0076/data/injections.json": "9867f0bead7385bd0682a2e64041a152f09206738e6d84258331b915ede40091",
+  "searches/TTS-0076/data/known_lists_fetched.json": "cab186faa3baab28f35e2178b7523150466521fdec4d41972c2c35bf413bd88a",
+  "searches/TTS-0076/data/not_yet_searched.csv": "6d3644cb0aa3dc121ab334dc386024fc37848a00b1957c851673ad93a68b06f5",
+  "searches/TTS-0076/data/sample.csv": "d043ecc2ffeddc174d1b77005aacc53efea0a84a8b8cc969121ab9148f314249",
+  "searches/TTS-0076/data/search.jsonl.gz": "38bcbe4b71811b4397bc38093a89a84805544e3f900e69fa542e581fd418cf03",
+  "searches/TTS-0076/data/search_inv.jsonl.gz": "1df982e54c0970d8b854d9206afa4d4e5e37a8fd2f98582804ccd7e0d0b10688",
+  "searches/TTS-0076/data/tic_raw.csv": "dd80460751ba9758b434f720aafa2f0ea17029f9783aa000bea98825d5220a8e",
+  "searches/TTS-0076/data/triage.jsonl.gz": "0a407f9c0fd6b7b76c66b1aae5e733d6d95eea0c413ea254b9cd0756f9b37389",
+  "searches/TTS-0076/data/triage_inv.jsonl.gz": "f09f1b2ef2dc7a0994a1b4d5530d11562df6fd9724fd7f2e05848b302a719c29"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "sample_q.py; pick.py 64; srch.py K 8 (K=0..7); triage.py run; analyse.py run out --record; inject_run.py K 2 20 76 (K=0,1); record_inject.py run out/injections.json --record",
+ "sample": "subgiants-south-cvz-s1",
+ "search_code_sha": "15cc487",
+ "unmeasured": 0,
+ "utc": "2026-11-29T16:06:58Z",
+ "verdict_runs": [
+  "2026-11-29_subgiants-south-cvz-s1_4f1267",
+  "2026-11-29_subgiants-south-cvz-s1_49dc60",
+  "2026-11-29_subgiants-south-cvz-s1_05eb04"
+ ]
+}
