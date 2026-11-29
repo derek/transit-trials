@@ -1,0 +1,27 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "drawn_utc": "2026-11-29T06:11:04Z",
+ "git_dirty": true,
+ "git_sha": "39cc511e6f70fbfcddb69b5d0de784adf2f950c8",
+ "inputs": {
+  "searches/TTS-0011/data/answer_key.csv": "ff964292a188d27bf0b35489eaf0419bed1de33ed448a89447e1bd9b64ae04c2",
+  "searches/TTS-0057/data/sample.csv": "af06f8b177c9480d607d26ecf325c6d3069c3ccc03baf2c9f141bf277c8ef937",
+  "searches/TTS-0069/data/fresh_sample.csv": "d533d8ae0fd7966a45c6099c8c929b20cb70836519e4cb2c7bbfbfba480f7707",
+  "searches/TTS-0069/prereg/PREREGISTRATION.md": "4b908cb6d0ec96ce7a1ef38a6ce6a2c0f0fa92b0a511b1b57fc74de74cf14388"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "set": "FS-01",
+ "spoc_target_lists": "sectors 1-86",
+ "step": "draw (tools/fresh_scorecard.py draw)",
+ "toi_list_fetched_utc": "2026-11-29T05:59:14.665615+00:00",
+ "utc": "2026-11-29T06:11:21Z"
+}

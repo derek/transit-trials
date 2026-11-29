@@ -12,6 +12,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 - **Never commit secrets** (for example `ADS_API_TOKEN`; read it from the environment) or files over 5 MB. Bulk data stays on local disk; write down how to regenerate it.
 - **Never force-push main**, and never rewrite someone else's history.
 - **Never copy a headline number from a summary.** Recompute it from raw output and name the source file.
+- **Never tune on a fresh scorecard set** ([docs/FRESH_SCORECARD.md](docs/FRESH_SCORECARD.md), 29 Nov 2026): don't score a pull request on the active set, add it to the ratchet baseline, or look at its stars or per-star results while designing or choosing a gate.
 - **Never hand-edit or delete** files in the shared cache or the verdicts table. Superseded results are marked with `vd.supersede()`, not edited.
 
 ## Always
