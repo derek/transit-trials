@@ -77,6 +77,10 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   the same verdict; and the exact DIPLO version is pinned. Each later DIPLO upgrade is a testing-flow change
   (deep scorecard first, nothing worse). Frozen cutoff files ship inside DIPLO unchanged and stay under
   tools/frozen.py; the scorecard, verdicts table, cases, searches and site stay in Transit Trials.
+- **DIPLO 0.x releases are for shaking out install and packaging bugs, not for real science** (28 Nov 2026,
+  Derek). Release candidates (0.1.0rc1 onwards) go to PyPI to test the publishing path and installs on other
+  computers. Transit Trials keeps developing and running its own toolkit meanwhile; the cut-over to DIPLO
+  comes in a few days, under the identical-results rule above.
 
 ## Website and README
 
