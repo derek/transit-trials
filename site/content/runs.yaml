@@ -1043,3 +1043,17 @@
     - {label: New second eclipse periods, n: 0}
   completeness: "Planted box-shaped second pairs found above the all-data cutoff: 0.3% deep 9/20 (26-66%), 1% 9/20 (26-66%), 3% 8/20 (22-61%); search stage only. Source: searches/TTS-0075/numbers.json"
   source: searches/TTS-0075/README.md
+- id: subgiants-south-cvz-s1
+  number: TTS-0076
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (64 nearest the pole)
+  date: 2026-11-29
+  kind: planets
+  sample: "64 bright subgiants (stars a little heavier than the Sun that have swollen to about twice its size) within 3.5 degrees of the south ecliptic pole, which TESS watches most of the year; a planet takes from about 6 hours to more than a day to cross such a star. None had been searched for repeating dips before"
+  result: "Clean negative. 13 new signals stood out from the noise and every one failed a cheap check: most are tiny ripples from the stars' own flicker and spots, three fail the odd/even check. The search found 33 of 40 fake planets, but the gates kept only 13, mostly losing them to the flatness check"
+  funnel:
+    - {label: Stars searched, n: 64, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 18, note: "frozen cutoffs 12.0 / 14.86 stand: no upside-down signal passed the other gates"}
+    - {label: New signals, n: 13, note: "5 match a NASA TCE or known object"}
+    - {label: Passed every cheap vetting test, n: 0}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 33/40 (68-91%), also passed every cheap gate 13/40 (20-48%); 14 of the 20 lost failed the flatness check. Source: searches/TTS-0076/data/injections.json"
+  source: searches/TTS-0076/README.md
