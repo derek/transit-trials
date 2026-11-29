@@ -26,7 +26,7 @@ import re
 from html import escape
 
 W, H = 1200, 560
-SCENES = ('planet', 'pair', 'triple', 'background')
+SCENES = ('planet', 'pair', 'triple', 'quad', 'background')
 RSUN_AU = 0.00465047
 REARTH_RSUN = 0.0091577
 
@@ -531,6 +531,28 @@ def scene_pair(cv, c, stars, period):
     return ' '.join(cap), f'Artist\'s impression: two stars close together on a shared orbit, {describe_star(a)[0]} and {describe_star(b)[0]}.'
 
 
+def scene_quad(cv, c, stars):
+    """Two eclipsing pairs side by side (a 2+2 quadruple): pair A from stars 1-2, pair B from stars 3-4."""
+    periods = []
+    for lab in ('pair a', 'pair b'):
+        m = fact(c, lab, r'([\d.]+) days')
+        periods.append(float(m.group(1)) if m else None)
+    scale = []
+    for (a, b), cx, per, name in (((stars[0], stars[1]), 330, periods[0], 'Pair A'), ((stars[2], stars[3]), 870, periods[1], 'Pair B')):
+        to_scale, _ = draw_pair(cv, a, b, cx, 290, 400, pair_geometry(a, b, per), rmax=70)
+        scale.append(to_scale)
+        cv.label(cx, 470, name + (f', every {per:.4g} days' if per else ''), 'middle')
+    cap = [f'{c["name"]}: two pairs of stars, each pair eclipsing, with the two pairs circling each other.']
+    note = colour_note(stars)
+    if note:
+        cap.append('Drawn from the measurements: the ' + note.replace('star colours follow', 'colours follow')
+                   + ' (' + ', '.join(describe_star(s)[1] for s in stars) + ')'
+                   + ('; sizes and the gap between the two stars of each pair are to scale.' if all(scale)
+                      else '; the four stars\' sizes are to scale with each other, but the gaps between them are not.'))
+    cap.append('In reality the two pairs are about 13 times farther apart than the two stars of each pair; surfaces and viewpoint are imagined.')
+    return ' '.join(cap), 'Artist\'s impression: two pairs of pale yellow-white stars, side by side, each pair on its own tilted orbit.'
+
+
 def scene_triple(cv, c, stars, period):
     a, b = stars[0], stars[1]
     third = stars[2] if len(stars) > 2 else None
@@ -623,11 +645,15 @@ def validate(c, where='case.yaml'):
     need(art.get('scene', 'planet') in SCENES, f'scene must be one of {SCENES}')
     if 'stars' in art:
         need(art.get('source'), 'stars need a source: the file their temperatures and sizes come from')
-        need(isinstance(art['stars'], list) and 1 <= len(art['stars']) <= 3, 'stars must be a list of one to three stars')
+        most = 4 if art.get('scene') == 'quad' else 3
+        need(isinstance(art['stars'], list) and 1 <= len(art['stars']) <= most,
+             'stars must be a list of one to three stars (four for scene quad)')
         for s in art['stars']:
             need(isinstance(s, dict) and set(s) <= {'teff', 'radius', 'mass', 'unseen'}, 'a star takes teff, radius, mass, unseen')
             need(all(isinstance(s[k], (int, float)) and s[k] > 0 for k in ('teff', 'radius', 'mass') if k in s), 'star numbers must be positive')
             need(1500 <= s.get('teff', 5000) <= 50000, 'teff is a temperature in kelvin')
+    if art.get('scene') == 'quad':
+        need(len(art.get('stars') or []) == 4, 'scene quad needs four stars: pair A (two), then pair B (two)')
 
 
 def render(c, case_dir=None):
@@ -650,6 +676,8 @@ def render(c, case_dir=None):
         caption, alt = scene_planet(cv, c, stars[0], planet_from_case(c, stars[0]))
     elif scene == 'background':
         caption, alt = scene_background(cv, c, stars[0])
+    elif scene == 'quad':
+        caption, alt = scene_quad(cv, c, stars)
     else:
         if not given:           # two temperatures in a fact ("about 5,950 K and 5,630 K") are the two stars
             temps = [_num(t) for f in c.get('facts', []) if re.search(r'star', str(f.get('label', '')), re.I)

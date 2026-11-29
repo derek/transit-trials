@@ -1087,3 +1087,17 @@
     - {label: Survived the deep tests, n: 0}
   completeness: "Low. Of 24 realistic fake planets (1-6 Earth radii, 0.5-50 days) planted in these light curves, 11 were found (46%, 95% range 28-65%) and 2 passed the cheap checks (8%, 2-26%); 7 of the 9 rejected were lost to the light-wavy-between-dips check, which the stars' pulsations trip. Source: searches/TTS-0078/data/injections.json"
   source: searches/TTS-0078/README.md
+- id: known-quadruple-tic454140642
+  number: TTS-0079
+  name: Re-checking a known quadruple star
+  date: 2026-11-29
+  kind: stars
+  sample: "One known system, TIC 454140642 (TYC 74-1254-1): two eclipsing pairs that orbit each other every 432 days (Kostov et al. 2021), re-timed in TESS sectors 5, 32 and 98"
+  result: "The published orbits, run forward with gravity, predict the 9 clean eclipses TESS recorded in Nov 2025 - Jan 2026 (almost five years after the paper's data) to 4.3 minutes rms; a fixed schedule misses by 129 minutes. Case page TTC-0035 (Quartet)"
+  funnel:
+    - {label: Systems checked, n: 1}
+    - {label: Eclipses timed in TESS, n: 28, note: "sectors 5, 32 and 98; 4 blended with the other pair's eclipse or cut by a data gap are left out of the test"}
+    - {label: New eclipses the paper never saw, n: 9, note: "clean, in sector 98"}
+  completeness: "Not a search: one hand-picked known system. Source: cases/TTC-0035/data/compare.json"
+  source: searches/TTS-0079/README.md
+  folders: [searches/TTS-0079/]

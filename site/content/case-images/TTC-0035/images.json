@@ -1,0 +1,115 @@
+{
+ "tic": 454140642,
+ "ra": 64.7734730427625,
+ "dec": 0.900042404712982,
+ "epoch": "J2000 (TIC v8.2)",
+ "pm_mas_yr": [
+  2.82736,
+  -10.8466
+ ],
+ "fetched_utc": "2026-11-29T19:25:32Z",
+ "made_by": "site/tools/fetch_case_images.py",
+ "neighbours_from": "TIC v8.2 cone search at MAST",
+ "sky": {
+  "file": "sky.jpg",
+  "survey": "DSS2 colour (CDS/P/DSS2/color)",
+  "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=600&height=600&fov=0.06666666666666667&projection=TAN&coordsys=icrs&ra=64.7734730427625&dec=0.900042404712982&format=jpg",
+  "fov_arcmin": 4.0,
+  "px": 600,
+  "north_up": true
+ },
+ "tess": {
+  "file": "tess.png",
+  "sector": 110,
+  "camera": 1,
+  "ccd": 4,
+  "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=64.7734730427625&dec=0.900042404712982&y=11&x=11&sector=110",
+  "pixels": 11,
+  "arcsec_per_pixel": 21,
+  "frames": 6919,
+  "north_deg": 50.7,
+  "east_deg": 142.2,
+  "turned": {
+   "quarter_turns_ccw": 1,
+   "mirrored": true
+  },
+  "note": "Median of the sector's good full-frame images, soft (asinh) brightness scale."
+ },
+ "stars": [
+  {
+   "dx": 0.0,
+   "dy": 0.0,
+   "mag": 9.85,
+   "band": "TESS",
+   "role": "target",
+   "sky": [
+    0.5,
+    0.5
+   ],
+   "tess": [
+    0.4901,
+    0.527
+   ]
+  },
+  {
+   "dx": 138.33,
+   "dy": 30.22,
+   "mag": 12.72,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    -0.0764,
+    0.3741
+   ],
+   "tess": [
+    0.072,
+    0.0325
+   ]
+  },
+  {
+   "dx": -92.83,
+   "dy": -108.13,
+   "mag": 13.67,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.8868,
+    0.9505
+   ],
+   "tess": [
+    0.5233,
+    1.161
+   ]
+  },
+  {
+   "dx": -140.22,
+   "dy": 28.48,
+   "mag": 14.61,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    1.0842,
+    0.3813
+   ],
+   "tess": [
+    1.0804,
+    0.8248
+   ]
+  },
+  {
+   "dx": 148.86,
+   "dy": -41.47,
+   "mag": 14.29,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    -0.1203,
+    0.6728
+   ],
+   "tess": [
+    -0.1682,
+    0.2494
+   ]
+  }
+ ]
+}

@@ -561,6 +561,11 @@ def load_cases(site, tests):
         if os.path.exists(oj):
             c['orbit_sim'] = check_orbit_sim(json.load(open(oj, encoding='utf-8')), folder)
             c['orbit_sim']['url'] = repo_href(site, folder, 'orbit-sim.json')
+        qj = os.path.join(d, 'quad-sim.json')
+        c['quad_sim'] = None
+        if os.path.exists(qj):
+            c['quad_sim'] = check_quad_sim(json.load(open(qj, encoding='utf-8')), folder)
+            c['quad_sim']['url'] = repo_href(site, folder, 'quad-sim.json')
         vj = os.path.join(d, 'verdicts.json')
         c['verdict_rows'], c['verdicts_exported'] = [], None
         if os.path.exists(vj):
@@ -1006,6 +1011,38 @@ def check_orbit_sim(data, folder):
     return data
 
 
+QUAD_ORBIT_KEYS = ('a', 'e', 'i', 'O', 'w', 'dw', 'P', 't0', 'M0')
+
+
+def check_quad_sim(data, folder):
+    """The two-pair player (static/quad.js) draws whatever this file says, so refuse one it would draw wrongly."""
+    def bad(why):
+        raise SchemaError(f'cases/{folder}/quad-sim.json: {why}')
+    for key in ('quad', 'masses', 'radii', 'light', 'limb', 'names', 'periods', 'orbits', 'years', 'measured_years',
+                'start_year', 'source', 'made_by', 'caveat'):
+        if key not in data:
+            bad(f'missing "{key}"')
+    if len(data['masses']) != 4 or len(data['radii']) != 4 or len(data['names']) != 4 or len(data['light']) != 4:
+        bad('needs four masses, four sizes, four names and four light shares')
+    if abs(sum(data['light']) - 1) > 0.01 or any(not 0 <= v <= 1 for v in data['light']):
+        bad('the four light shares must add up to 1')
+    if sorted(data['orbits']) != ['A', 'AB', 'B']:
+        bad('needs three orbits: A, B and AB')
+    for k, o in data['orbits'].items():
+        if sorted(o) != sorted(QUAD_ORBIT_KEYS) or any(not isinstance(v, (int, float)) or v != v for v in o.values()):
+            bad(f'orbit {k} needs the numbers {QUAD_ORBIT_KEYS}')
+        if not (0 <= o['e'] < 1 and o['a'] > 0 and o['P'] > 0):
+            bad(f'orbit {k} has an impossible size, period or shape')
+    if not (data['years'][0] < data['start_year'] < data['years'][1]):
+        bad('start_year must lie inside years')
+    if not (isinstance(data['caveat'], str) and data['caveat'].strip()):
+        bad('"caveat" must be a line of text')
+    for f in ('source', 'made_by'):
+        if not os.path.exists(os.path.join(ROOT, data[f])):
+            bad(f'"{f}" points at {data[f]}, which is not in the repository')
+    return data
+
+
 def copy_case_assets(cases, site):
     for c in cases:
         dst = os.path.join(OUT, 'cases', c['slug'])
@@ -1020,9 +1057,10 @@ def copy_case_assets(cases, site):
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
-        oj = os.path.join(ROOT, 'cases', c['folder'], 'orbit-sim.json')
-        if os.path.exists(oj):
-            shutil.copy(oj, os.path.join(dst, 'orbit-sim.json'))
+        for sim in ('orbit-sim.json', 'quad-sim.json'):
+            oj = os.path.join(ROOT, 'cases', c['folder'], sim)
+            if os.path.exists(oj):
+                shutil.copy(oj, os.path.join(dst, sim))
         if c.get('images'):
             for k in ('sky', 'tess'):
                 shutil.copy(os.path.join(HERE, 'content', 'case-images', c['folder'], c['images'][k]['file']),
@@ -1042,7 +1080,7 @@ def card_facts(c, site_cfg, n=3):
     Candidates: size, then orbital period (no dip depths: they mean little to most readers, Derek 27 Nov 2026).
     Star systems: how fast the pair circles, how fast the third star circles them (or how far it shifts the
     eclipses, if its orbit is not measured), and how far away it is."""
-    stars = c['kind'] in ('triple-star', 'eclipsing-binary')
+    stars = c['kind'] in MULTI_STAR_KINDS
     order = ([r'^eclipsing pair|^inner pair|^period', r'^outer orbit', r'^timing swing'] if stars
              else [r'^size', r'^period|^outer orbit|^inner pair|^eclipsing pair', r'third star|timing swing'])
     skip = r'^(star|brightness|triceratops|search score|distance)'
@@ -1138,7 +1176,7 @@ MEDIA_REASONS = {
         'pending': 'the player is not made yet; the note says what is missing',
     },
 }
-MULTI_STAR_KINDS = ('triple-star', 'eclipsing-binary')    # Derek, 29 Nov 2026: every star system gets an animation
+MULTI_STAR_KINDS = ('triple-star', 'eclipsing-binary', 'quadruple-star')    # Derek, 29 Nov 2026: every star system gets an animation
 
 
 def check_case_media(cases, media):
@@ -1163,6 +1201,17 @@ def check_case_media(cases, media):
             raise SchemaError(f'{c["id"]} ({folder}) has no TESS image movie: make one with site/tools/make_case_movie.py, '
                               f'or list it under no_movie in {where} with the reason')
         multi = c['kind'] in MULTI_STAR_KINDS
+        if c['kind'] == 'quadruple-star' and c.get('orbit_sim'):
+            raise SchemaError(f'cases/{folder}: two eclipsing pairs are drawn by quad-sim.json, not orbit-sim.json')
+        if c.get('quad_sim') and c['kind'] != 'quadruple-star':
+            raise SchemaError(f'cases/{folder}: quad-sim.json is only for kind quadruple-star')
+        if c['kind'] == 'quadruple-star':
+            if not c.get('quad_sim') and folder not in no_orbit:
+                raise SchemaError(f'{c["id"]} ({folder}) has two eclipsing pairs and no orbit player: make cases/{folder}/quad-sim.json, '
+                                  f'or list it under no_orbit_player in {where} with the reason')
+            if c.get('quad_sim') and folder in no_orbit:
+                raise SchemaError(f'{where}: {folder} has an orbit player now; remove it from no_orbit_player')
+            continue
         if c.get('orbit_sim') and folder in no_orbit:
             raise SchemaError(f'{where}: {folder} has an orbit player now; remove it from no_orbit_player')
         if not multi and folder in no_orbit:

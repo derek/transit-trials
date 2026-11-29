@@ -193,6 +193,14 @@ refuses a file with missing keys, uneven years or impossible orbits. For TIC 300
 by `cases/TTC-0006/orbit-model/scripts/make_sim.py`, for TIC 167208380 by `cases/TTC-0004/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
 `measured_years` are labelled as the model's forecast.
 
+### quad-sim.json (two eclipsing pairs, `kind: quadruple-star`)
+A case with two eclipsing pairs that orbit each other gets the two-pair player (`site/static/quad.js`) from
+`quad-sim.json` instead of `orbit-sim.json`: `quad: true`, four `masses`, `radii`, `light` (adding up to 1) and
+`names`, `limb`, `periods` (pair A, pair B, outer), `orbits` (`A`, `B` and `AB`, each with `a`, `e`, `i`, `O`, `w`,
+`dw` (turning rate, radians a day), `P`, `t0`, `M0`), `years`, `measured_years`, `start_year`, `caveat`, `source` and
+`made_by`. The build checks it (`check_quad_sim`). First used for TIC 454140642, written by
+`cases/TTC-0035/scripts/make_quad_sim.py`.
+
 ### TESS image movie (optional)
 `site/content/case-images/<folder>/movie.json` puts a short movie of real TESS images through one eclipse
 or dip under the pictures in "What we see". `python3 site/tools/make_case_movie.py <folder> --sector N --near BTJD

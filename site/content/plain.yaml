@@ -588,3 +588,18 @@ TTC-0034:   # Huddle
     - Gaia's new data should show the 322-day orbit in the star's position.
     - Spectra at a few points of the orbit would weigh the third star directly.
   finish: Seeing the orbit in Gaia's data would confirm the timing orbit.
+
+TTC-0035:   # Quartet
+  glance:
+    - ["4 stars", "in two pairs, each pair eclipsing"]
+    - ["13.6 and 10.4 days", "how often each pair's stars go round each other"]
+    - ["432 days", "how often the two pairs go round each other"]
+    - ["4 minutes", "how closely the published orbits predicted the 2025 eclipses"]
+  answers:
+    real: "TESS saw both sets of eclipses again in 2025, and the published orbits, run forward five years, predicted when they would come to about 4 minutes."
+    here: "The centre of the starlight stays put during both pairs' eclipses, so all four stars are in this one point of light."
+    what: "Spectra show the lines of all four stars, and the two pairs' speeds change together over 432 days, as two pairs bound to each other must."
+    new: {lead: "Known", text: "Kostov and colleagues reported and measured the system in 2021. Our only new part is checking their orbits against the 2025 eclipses."}
+  change_mind: "If later eclipses drift far from the published orbits' predictions, the model of the four stars would need refitting."
+  next:
+    - "Time the eclipses again in the next TESS visit and compare them with the published orbits."
