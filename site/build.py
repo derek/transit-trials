@@ -284,7 +284,18 @@ def validate_case(c, path, tests):
         need(s.get('claim'), f'source "{s.get("label")}" needs a claim: what the source itself says, in one sentence')
     # Literature: earlier work that mentions this star or its signal (docs/PROCESS_GUIDE.md, "Already known?").
     # Ids or it doesn't count: every item names a paper id or the exact page of a data product.
+    # Every case gets the scripted look-up when it is created (Derek, 28 Nov 2026): tools/literature.py writes
+    # literature/literature_lookup.json, and a person or model reads its hits into the literature block.
     lit = c.get('literature')
+    run_it = (f' (run: python3 tools/literature.py {str(c.get("id", "TIC ?")).split()[-1]} --case cases/{os.path.basename(os.path.dirname(path))}'
+              f' --out cases/{os.path.basename(os.path.dirname(path))}/literature, read its hits, then fill in literature:)')
+    need(lit is not None, 'missing literature block: every case records its search for earlier work' + run_it)
+    lookup = os.path.join(os.path.dirname(path), 'literature', 'literature_lookup.json')
+    need(os.path.exists(lookup), 'no literature/literature_lookup.json: the scripted literature look-up has not been run' + run_it)
+    with open(lookup, encoding='utf-8') as fh:
+        lk = json.load(fh)
+    need(str(lk.get('tic')) == str(c.get('id', '')).split()[-1],
+         f'literature/literature_lookup.json is for TIC {lk.get("tic")}, not this case\'s star' + run_it)
     if lit is not None:
         need(isinstance(lit, dict) and lit.get('checked') and lit.get('searched'),
              'literature needs checked (the date of the search) and searched (where we looked, in a few words)')

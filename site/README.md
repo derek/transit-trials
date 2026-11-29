@@ -57,12 +57,11 @@ scores_updated: 2026-11-27  # required when the case has TRICERATOPS scores: dat
 origin: own                 # optional: own (default) | toi (a NASA candidate) | catalogue (flagged in a survey catalogue such as Gaia DR3) | external (someone else's claim)
 sources:                    # required unless origin is own: where the claim comes from
   - {label: "Author 2026, preprint", url: "https://...", fetched: 2026-12-01, claim: "What the source itself says, in one sentence."}
-literature:                 # optional: earlier work that mentions this star or its signal, shown as "Earlier work on this star"
+literature:                 # required (Derek, 28 Nov 2026), with literature/literature_lookup.json from tools/literature.py: earlier work that mentions this star or its signal, shown as "Earlier work on this star"
   checked: 2026-11-28       # date of the search
   searched: "ADS full text on the TIC number and aliases, SIMBAD"   # where we looked
   items:                    # may be empty (we looked and found nothing); every item needs a resolvable id
     - {label: "Author et al. 2020, AJ 160, 1", url: "https://ui.adsabs.harvard.edu/abs/2020AJ....160....1A", id: 2020AJ....160....1A, says: "What the source itself says about this star, in one sentence."}
-                            # with no literature block the page says no search has been recorded yet
 publication: {state: none}  # optional: none (default) | drafted | archived | submitted | published
                             # drafted: add href (path to the draft) and a note
                             # submitted: needs where, date and go_ahead (the date Derek approved sending it)
