@@ -1,0 +1,45 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "5271d3a840301a02937f7a6a75719b11c13a7d52",
+ "inputs": {
+  "searches/TTS-0085/data/inject.jsonl": "e299779c4d374d54f53ce41c6927b0a2363542ae6615ffd3739f5016686f023f",
+  "searches/TTS-0085/data/injections.json": "21d389fe8c18db31f639588e2bb7ecf07c6ef82e8659a552f08a96675dca43fd",
+  "searches/TTS-0085/data/known_lists_fetched.json": "f9ab7a5c20e67178b72fba1176e80f096231509e9a3d22ca0374cf3b5a2ba6af",
+  "searches/TTS-0085/data/not_yet_searched.csv": "7d54ca5367047a53728028774306c097ae5cbca673cee1f2229ab648a85c1622",
+  "searches/TTS-0085/data/sample.csv": "10654740eb514e388404e8544434846bb2a2a9bad62a337ca1eeb0a22337af02",
+  "searches/TTS-0085/data/search.jsonl.gz": "c3807c12ec31898ca3947bfe785dcd41f4b9aa27823c726d1ca413f2f1dde889",
+  "searches/TTS-0085/data/search_inv.jsonl.gz": "e5835eb25363d21781778e0210ecadcb9c255f6d6782d8f26a87b5b806c398e3",
+  "searches/TTS-0085/data/triage.jsonl.gz": "981f39021e7363b947dd408bb2cfdf0b15cfc8f11a18ea654914f42b51e6fdb0",
+  "searches/TTS-0085/data/triage_inv.jsonl.gz": "66a08392e41e2efd62a03d306467fcc69f89c3953148001cc2b4fd0b09dd8c4d"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "pick2.py 64 (from TTS-0076 not_yet_searched.csv); srch.py K 8 (K=0..7); triage.py run; analyse.py run out --record; inject_run.py K 2 20 77 (K=0,1); record_inject.py run out/injections.json --record",
+ "sample": "subgiants-south-cvz-s2",
+ "search_code_sha": "433a069",
+ "unmeasured": 0,
+ "utc": "2026-11-29T23:22:59Z",
+ "verdict_runs": [
+  "2026-11-29_subgiants-south-cvz-s2_ff9223",
+  "2026-11-29_subgiants-south-cvz-s2_49f083",
+  "2026-11-29_subgiants-south-cvz-s2_24bebe"
+ ]
+}

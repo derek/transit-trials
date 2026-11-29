@@ -1200,3 +1200,17 @@
   completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 1/100 (0.2-5.4%), 4 Re 18/100 (12-27%),
     6 Re 34/100 (26-44%). Source: searches/TTS-0084/numbers.json'
   source: searches/TTS-0084/README.md
+- id: subgiants-south-cvz-s2
+  number: TTS-0085
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 2, next 64)
+  date: 2026-11-29
+  kind: planets
+  sample: "The next 64 bright subgiants (stars a little heavier than the Sun that have swollen to about twice its size), 3.5-5.4 degrees from the south ecliptic pole, which TESS watches most of the year; a planet takes many hours to cross such a star. None had been searched for repeating dips before"
+  result: "Clean negative. 20 new signals stood out from the noise. 18 failed a cheap check (the stars' own flicker and spots, a second dip, or one-off events). Two failed only the too-strict flatness check and are held for re-check, but both show up just as strongly in the upside-down light curve, the mark of a brightness wave rather than a dip. The search found 33 of 40 fake planets; the gates kept 9, mostly losing them to the flatness check"
+  funnel:
+    - {label: Stars searched, n: 64, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 25, note: "frozen cutoffs 12.0 / 14.86 stand: no upside-down signal passing the other gates scored higher"}
+    - {label: New signals, n: 20, note: "5 match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "2 more failed only the flatness check and are held for re-check"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 33/40 (68-91%), also passed every cheap gate 9/40 (12-38%); 19 of the 24 lost failed the flatness check first. Source: searches/TTS-0085/data/injections.json"
+  source: searches/TTS-0085/README.md
