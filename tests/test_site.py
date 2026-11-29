@@ -1623,3 +1623,23 @@ def test_unseen_stars_in_the_artwork_are_not_dashed(built):
     # Derek does not like dashed outlines: the unseen companion is drawn faint with a solid ring.
     art = read('cases', 'ttc-0010', 'art.svg')
     assert 'stroke-dasharray="7 7"' not in art
+
+
+def test_repeated_test_needs_a_label(monkeypatch):
+    # Derek, 29 Nov 2026: several rows all called "Physically possible?" could not be told apart.
+    real = site_build.load_yaml
+
+    def unlabelled(path):
+        c = real(path)
+        if path.endswith(os.path.join('TTC-0006', 'case.yaml')):
+            for t in c['tests']:
+                t.pop('label', None)
+        return c
+    monkeypatch.setattr(site_build, 'load_yaml', unlabelled)
+    with pytest.raises(site_build.SchemaError, match='short label'):
+        site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
+
+
+def test_repeated_tests_show_their_labels(built):
+    page = read('cases', 'ttc-0006', 'index.html')
+    assert 'Physically possible?<small>Predicts the future</small>' in page

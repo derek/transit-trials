@@ -271,6 +271,14 @@ def validate_case(c, path, tests):
         need(t.get('test') in tests, f'unknown test "{t.get("test")}" (add it to site/content/tests.yaml)')
         need(t.get('outcome') in OUTCOMES, f'test "{t.get("test")}": outcome must be one of {OUTCOMES}')
         need(t.get('result'), f'test "{t.get("test")}" needs a result sentence')
+    # The same test run more than once on a case must say which run is which (Derek, 29 Nov 2026: five rows
+    # all called "Physically possible?" can't be told apart).
+    ids = [t['test'] for t in c['tests']]
+    for t in c['tests']:
+        if ids.count(t['test']) > 1:
+            need(str(t.get('label', '')).strip(), f'test "{t["test"]}" appears {ids.count(t["test"])} times: give each one a short label: telling them apart')
+    labels = [(t['test'], t.get('label')) for t in c['tests'] if t.get('label')]
+    need(len(labels) == len(set(labels)), 'two runs of the same test share a label')
     # Origin: who first reported it. Anything not found here must cite where the claim comes from.
     origin = c.get('origin', 'own')
     need(origin in ORIGINS, f'origin must be one of {ORIGINS}')

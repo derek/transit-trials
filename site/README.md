@@ -89,6 +89,7 @@ facts:                      # every fact names the file its number comes from
   - {label: Period, value: "11.7 days", note: "optional", source: paper/data/tfit.json}
 tests:                      # test = a key in site/content/tests.yaml
   - {test: pixels, outcome: pass, result: "One sentence saying what was measured."}
+  - {test: physics, label: "Any other orbit?", outcome: pass, result: "..."}   # label: a few words, needed when a test appears more than once
   # outcome: pass | fail | caveat | unmeasured | info
 star:                       # optional: a profile of the host star, shown as "The star"
   intro: "One plain sentence."   # optional
