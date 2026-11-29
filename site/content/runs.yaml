@@ -1143,3 +1143,18 @@
   completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 2/100 (0.6-7%), 4 Re 10/100 (5.5-17%),
     6 Re 28/100 (20-38%). Source: searches/TTS-0081/numbers.json'
   source: searches/TTS-0081/README.md
+- id: af-dwarfs-north-cvz-s2
+  number: TTS-0082
+  name: Planets around A and F stars, northern continuous-viewing zone (next 48, slice 2)
+  date: 2026-11-29
+  kind: planets
+  sample: "The next 48 hot, fast-spinning A and F type stars (6,600-10,000 K, T mag 8.1-8.7) within 8° of the north ecliptic pole, which TESS watched for about 39 sectors each; none searched for repeating dips before"
+  result: "Clean negative. 72 new signals cleared the cutoff and none passed every cheap check. 23 failed only the light-wavy-between-dips check, which is known to be too strict, so they are held for re-check; 20 of those 23 are just as strong in the upside-down copy of the light curve, the mark of the stars' own pulsation rather than a dip"
+  funnel:
+    - {label: Stars searched, n: 48, note: "real and upside-down; 0 not measured"}
+    - {label: Signals above the cutoff, n: 110, note: "upside-down copy set no higher cutoff than the frozen one"}
+    - {label: New signals, n: 72, note: "38 more match a known NASA TESS signal"}
+    - {label: Held for re-check, n: 23, note: "failed only the light-wavy check, which is being fixed"}
+    - {label: Passed every cheap test, n: 0}
+  completeness: "Low. Of 24 realistic fake planets (1-6 Earth radii, 0.5-50 days) planted in these light curves, 11 were found (46%, 95% range 28-65%) and 5 passed the cheap checks (21%, 9-40%); 5 of the 6 rejected were lost to the light-wavy-between-dips check, which the stars' pulsations trip. Source: searches/TTS-0082/data/injections.json"
+  source: searches/TTS-0082/README.md
