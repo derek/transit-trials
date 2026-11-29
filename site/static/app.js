@@ -70,6 +70,11 @@
     var state = {};
     var count = document.getElementById('casecount');
     var controls = [];   // {param, def, values, set(value)}
+    // Possible planets and star systems sit side by side (29 Nov 2026); each group keeps its own count, and says so
+    // when the filters leave it empty. The Type filter is no longer shown (the groups do its job), but an old
+    // ?kind= link still narrows the list, with a way back to every case.
+    var kindNames = {};
+    document.querySelectorAll('.chips[data-filter="kind"] .chip').forEach(function (b) { kindNames[b.dataset.value] = b.textContent; });
     function apply() {
       var n = 0, cards = list.querySelectorAll('.casecard');
       cards.forEach(function (c) {
@@ -77,7 +82,20 @@
         c.hidden = !ok;
         if (ok) n++;
       });
+      list.querySelectorAll('.casegroup').forEach(function (g) {
+        var shown = g.querySelectorAll('.casecard:not([hidden])').length;
+        g.querySelector('[data-groupcount]').textContent = shown;
+        g.querySelector('.grp-empty').hidden = shown > 0;
+      });
       count.textContent = n === cards.length ? 'Showing all ' + n + ' cases.' : 'Showing ' + n + ' of ' + cards.length + ' cases.';
+      if (state.kind) {
+        count.textContent = 'Showing only ' + (kindNames[state.kind] || state.kind).toLowerCase() + ': ' + n + ' of ' + cards.length + ' cases. ';
+        var all = document.createElement('button');
+        all.type = 'button';
+        all.textContent = 'Show every type';
+        all.addEventListener('click', function () { controls.forEach(function (ctl) { if (ctl.param === 'kind') ctl.set(''); }); });
+        count.appendChild(all);
+      }
     }
     function valuesOf(group) {
       return Array.prototype.map.call(group.querySelectorAll('.chip'), function (c) { return c.dataset.value; });
@@ -143,7 +161,7 @@
           for (var i = 0; i < x.length; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; }
           return 0;
         });
-        cards.forEach(function (c) { list.appendChild(c); });
+        cards.forEach(function (c) { c.parentNode.appendChild(c); });   // each card stays in its own group
         sorter.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.value === by ? 'true' : 'false'); });
         if (sel) sel.value = by;
         if (!quiet) writeURL();

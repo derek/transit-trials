@@ -53,6 +53,20 @@
     </li>
 {% endmacro %}
 
+{# The Cases page's short card (29 Nov 2026: planets and star systems side by side). It carries the same data the
+   filters and sort read as case_card; one sky photo, the name, status and the start of the card's sentence. #}
+{% macro case_row(c, root, group, first=false) %}
+    {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}
+    <li class="card caserow casecard" data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}">
+      {% if im %}<span class="picbox row-pic" title="Sky photo"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="7"/>{% endif %}</svg></span>{% else %}<span class="picbox row-pic" aria-hidden="true"></span>{% endif %}
+      <div class="row-main">
+        <div class="cardtop">{{ verdict_badge(c) }}{% if c.kind != group.kinds[0] %}<span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{% endif %}</div>
+        <h3><a href="{{ cu }}">{{ case_title(c) }}</a></h3>
+        <p class="row-why">{{ c.get('why_it_matters') or c.headline }}</p>
+      </div>
+    </li>
+{% endmacro %}
+
 {% macro pred_table(p) -%}
 <table class="ptable" id="{{ p.uid }}">
   <tr><th scope="row">When</th><td class="p-when">{{ p.when }}</td></tr>
