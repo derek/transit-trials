@@ -86,4 +86,4 @@ that set's rules say how many it takes, and the wider range is quoted.
 
 | Set | Folder | Drawn | Start score | End score | Warnings |
 | --- | --- | --- | --- | --- | --- |
-| FS-01 | [TTS-0069](../searches/TTS-0069/README.md) | 2026-11-29 | not scored yet | due 1 Jan 2027 | |
+| FS-01 | [TTS-0069](../searches/TTS-0069/README.md) | 2026-11-29 | 29 Nov: planets 25/39 pass, false alarms 1/100, fakes 13/40 found and 11/40 pass, false positives let through 17/40 | due 1 Jan 2027 | none (fakes found closest: ranges just overlap) |
