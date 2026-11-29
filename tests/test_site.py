@@ -1566,7 +1566,7 @@ def test_art_never_calls_a_sub_earth_bigger_than_earth():
 
 def test_known_star_cases_are_not_labelled_our_find(built):
     """Derek, 29 Nov 2026: a known star where we measured something first is not 'Our find'."""
-    for slug in ('ttc-0002', 'ttc-0006', 'ttc-0028'):
+    for slug in ('ttc-0002', 'ttc-0006', 'ttc-0028', 'ttc-0032'):
         page = read('cases', slug, 'index.html')
         assert 'Origin: Known star, our measurement' in page and 'Origin: Our find' not in page, slug
         assert 'Measured by' in page, slug
