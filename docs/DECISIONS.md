@@ -63,6 +63,14 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **Every hunt thread opens by describing its topic** (29 Nov 2026, Derek: "have the threads describe their topic at
   the beginning"): one short plain-language message on what is hunted, why it is interesting and how the search
   works, before the work starts ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 1b).
+- **Every hunt reports suggested test improvements, and the coordinator is judicious with them** (29 Nov 2026,
+  Derek: "be judicious about the recommendations. You are the research coordinator and are tasked with ensuring
+  the quality of science stays high"). Each hunt's final report ends with a short list of test weaknesses it
+  measured, with counts, the cost of the obvious fix and how sure it is, or "none"; items also go in the ledger.
+  Hunts never change tests. The coordinator starts a fix thread only for a weakness that recurs across
+  independent runs or clearly costs real planets; ideas that rescue one signal, rest on a handful of stars or
+  have no measured cost stay in the ledger. Every judging change still goes through the deep scorecard and the
+  never-get-worse rule ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 3b).
 - **Extra Gaia focus until about 9 Dec 2026** (28 Nov 2026): hourly runs take Gaia DR4 preparation lines
   first (the "Gaia focus" section of the ledger).
 - **Never get worse** (26 Nov 2026): validation scores may only stay the same or improve (scorecard, AGENTS.md).
