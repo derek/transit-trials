@@ -234,6 +234,12 @@ From the stellar re-test:
 - Pixel test for a timing case: stack each eclipse at its own measured time, take the target as the nearest Gaia star after proper motion (not a fixed 1″ match: HD 160861 sits 1.3″ from its catalogue position), and quote the mean offset with an error from the sector-to-sector scatter (`searches/TTS-0061/scripts/pixel3.py`).
 - Novelty: match Czavalinga et al. 2023 (J/A+A/670/A75) by Gaia DR3 id, not TIC. The 2024 and 2026 north-pole timing papers (arXiv 2402.01486, 2604.04004) are not on VizieR; take their TIC lists from the arXiv source.
 
+**Timing the whole catalogue** (third-star sweep, 29 Nov; [notes](../searches/TTS-0074/PROCESS_NOTES.md)):
+- Pick the sample from the TESScut footprint (no download): at least 3 sectors and at least 40 sectors between the first and last. Count the 2-minute sectors after the download and report both numbers (1,696 of 2,295 pairs had 3 or more).
+- Set the shortlist cutoff from the same sample's own null every time: it scales with the number of sectors (410 here, 3,098 in round 2).
+- Sort the pairs that beat their own noise by rules written down before reading the fits: at least 7 sector averages; both eclipses moving together; period pinned to 10% and no longer than 1.5 times the data; minimum third-star mass under 5 Suns.
+- Keep Gaia DR3 ids as text: written as floats they lose their last digits.
+
 **Eclipses on a star with a Gaia orbit: the Gaia timing test** (triple-star leads follow-up, 29 Nov; [notes](../searches/TTS-0073/README.md)):
 - When the eclipsing star has a Gaia DR3 orbit, test the eclipse times against the light-travel delay that orbit predicts: fix Gaia's period, eccentricity and periastron (and the orientation, `searches/TTS-0072/scripts/orbit.py`), fit only its size `c` with zero points and period. Thiele-Innes C, H of an AstroSpectroSB1 solution are in AU; an astrometric-only orbit leaves the sign open. Test name `etv.gaia_orbit_timing`.
 - Rule: `|c|` above 5 times the largest of 12 fakes (the star's own eclipse planted at quiet phases, timed the same way) and above 5 sigma, the planted Gaia delay recovered within 0.3, and at least 5 sectors timed (with 3 sectors a zero point, a period and `c` fit any three points). Then leave out each season in turn: the sign must hold.
