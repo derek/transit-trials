@@ -5,21 +5,21 @@
 {% block main %}
 <section class="wrap pagehead">
   <h1>Cases</h1>
-  <p class="lede">Every find gets a case file: what was seen, how it was tested, and the result. Possible planets and star systems are listed side by side, the most interesting first, and ruled-out cases are never deleted.</p>
+  <p class="lede">Every find we have tested, the most interesting first.</p>
 </section>
 <section class="wrap" id="all" aria-labelledby="all-head">
   <span id="highlights"></span>
   <h2 id="all-head" class="visually-hidden">All cases</h2>
   <div class="filters" role="group" aria-label="Order and filter cases">
     <div class="chips" data-sort>
-      <span class="chiplabel" id="fl-s">Order</span>
-      <button type="button" class="chip" aria-pressed="true" data-value="place">Most interesting</button>
-      <button type="button" class="chip" aria-pressed="false" data-value="updated">Recently updated</button>
-      <button type="button" class="chip" aria-pressed="false" data-value="num">Newest</button>
-      <button type="button" class="chip" aria-pressed="false" data-value="search">Search number</button>
+      <span class="chiplabel"><span id="fl-s">Order</span> <details class="infotip"><summary aria-label="What each order means"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="tip"><dl class="tipdefs"><div><dt>Most interesting</dt><dd>Points worked out from each case's own file: who found it, how solid it is and what kind of find it is. <a href="#order">How the points work</a></dd></div><div><dt>Recently updated</dt><dd>The case whose file changed most recently comes first.</dd></div><div><dt>Newest</dt><dd>The case added most recently comes first.</dd></div><div><dt>Search number</dt><dd>Cases grouped by the search that first turned them up, oldest search first.</dd></div></dl></div></details></span>
+      <button type="button" class="chip" aria-pressed="true" data-value="place" title="Points worked out from each case's own file: who found it, how solid it is and what kind of find it is.">Most interesting</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="updated" title="The case whose file changed most recently comes first.">Recently updated</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="num" title="The case added most recently comes first.">Newest</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="search" title="Cases grouped by the search that first turned them up, oldest search first.">Search number</button>
       <select class="chipselect" aria-labelledby="fl-s"><option value="place">Most interesting</option><option value="updated">Recently updated</option><option value="num">Newest</option><option value="search">Search number</option></select>
     </div>
-    <div class="chips" data-filter="verdict">
+    <div class="chips" data-filter="verdict" hidden>{# not shown since 29 Nov 2026 (simpler page); kept so old ?verdict= links still work #}
       <span class="chiplabel" id="fl-v">Status</span>
       <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
       {% for key, v in site.verdicts.items() %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ v.label }}</button>{% endfor %}
@@ -34,38 +34,32 @@
       {% for key, k in site.kinds.items() %}{% if cases|selectattr('kind', 'equalto', key)|list %}<option value="{{ key }}">{{ k.plural }}</option>{% endif %}{% endfor %}</select>
     </div>
     <div class="chips" data-filter="origin">
-      <span class="chiplabel" id="fl-o">Origin</span>
+      <span class="chiplabel"><span id="fl-o">Origin</span> <details class="infotip"><summary aria-label="What each origin means"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="tip"><dl class="tipdefs">{% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<div><dt>{{ o.label }}</dt><dd>{{ o.text }}</dd></div>{% endif %}{% endfor %}</dl></div></details></span>
       <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
-      {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ o.label }}</button>{% endif %}{% endfor %}
+      {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}" title="{{ o.text }}">{{ o.label }}</button>{% endif %}{% endfor %}
       <select class="chipselect" aria-labelledby="fl-o"><option value="">Any</option>
       {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<option value="{{ key }}">{{ o.label }}</option>{% endif %}{% endfor %}</select>
     </div>
   </div>
-  <p class="small" id="casecount" aria-live="polite">Showing all {{ cases|length }} cases.</p>
+  <p class="small" id="casecount" aria-live="polite" hidden></p>{# shown only while a filter narrows the list #}
+  {% set top_points = ranked|map(attribute='interest.points')|max %}
   <div class="casecols" id="caselist">
     {% for g in groups %}
     <section class="casegroup g-{{ g.id }}" id="{{ g.id }}" aria-labelledby="{{ g.id }}-head">
-      <h2 id="{{ g.id }}-head">{% if g.icon == 'planet' %}<svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="var(--star)"/><circle cx="27" cy="22" r="5" fill="var(--text)"/></svg>{% else %}<svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="15" r="8" fill="var(--star)"/><circle cx="27" cy="15" r="6" fill="var(--s2)"/><circle cx="21" cy="31" r="5" fill="var(--s1)"/></svg>{% endif %}{{ g.title }} <span class="n" data-groupcount>{{ g.cases|length }}</span></h2>
-      <p class="grp-intro">{{ g.intro }}</p>
+      <h2 id="{{ g.id }}-head">{% if g.icon == 'planet' %}<svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="var(--star)"/><circle cx="27" cy="22" r="5" fill="var(--text)"/></svg>{% else %}<svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="15" r="8" fill="var(--star)"/><circle cx="27" cy="15" r="6" fill="var(--s2)"/><circle cx="21" cy="31" r="5" fill="var(--s1)"/></svg>{% endif %}{{ g.title }} <span class="n" data-groupcount>{{ g.cases|rejectattr('verdict', 'equalto', 'convicted')|list|length }}</span></h2>
       <ul class="caserows">
-        {% for c in g.cases %}{{ case_row(c, root, g, first=loop.index <= 3) }}{% endfor %}
+        {% for c in g.cases %}{{ case_row(c, root, g, first=loop.index <= 3, top=top_points) }}{% endfor %}
       </ul>
       <p class="small grp-empty" hidden>No {{ g.title|lower }} match these filters.</p>
     </section>
     {% endfor %}
   </div>
+  {% set n_out = cases|selectattr('verdict', 'equalto', 'convicted')|list|length %}{% if n_out %}<p class="small" id="ruledout-link">Signals our tests ruled out are hidden here. <a href="?verdict=convicted">See the {{ n_out }} ruled-out signal{{ 's' if n_out != 1 }}</a></p>{% endif %}
   <p class="small"><a href="#order">How "Most interesting" is worked out</a></p>
 </section>
 <section class="wrap section" id="order" aria-labelledby="order-head">
   <h2 id="order-head">How "Most interesting" is worked out</h2>
-  <p>The order is not kept by hand. Each case collects points from facts in its own file, and the case with the most comes first. When a case's file changes (a new test, a new score), it moves by itself. Ruled-out cases always come last.</p>
-  <ol class="order-rules">
-    <li><strong>Who found it.</strong> One of our own searches: {{ interest.origin.own }} points. A known star where we made the first measurement: {{ interest.origin.known }}. Flagged in another survey's list: {{ interest.origin.catalogue }}. Someone else's claim we tested: {{ interest.origin.external }}. Already on NASA's list: {{ interest.origin.toi }}.</li>
-    <li><strong>How solid it is.</strong> Strong candidate {{ interest.status.strong }}, Vetted {{ interest.status.survives }}, Weak candidate {{ interest.status.weak }}, Unconfirmed signal {{ interest.status.lead }}. A planet candidate also gets its planet probability times {{ interest.planet_probability }} (so 98% adds 9.8). Each test that only just passed takes off {{ -interest.per_caveat }}, each failed test {{ -interest.per_fail }}.</li>
-    <li><strong>What kind of find.</strong> A planet candidate or a single dip: {{ interest.kind['planet-candidate'] }}. A hidden third star: {{ interest.kind['triple-star'] }}. A plain pair of stars: {{ interest.kind['eclipsing-binary'] }}, because they are common.</li>
-    <li><strong>Extras.</strong> We measured a third star's orbit: {{ interest.extras.third_star_orbit }}; with one model of all three orbits: {{ interest.extras.orbit_model }} more. No earlier work found on the star: {{ interest.extras.nothing_earlier }}. About as much sunlight as Earth gets, under 4 times Earth's size, or an orbit of 30 days or more: {{ interest.extras.temperate }} each.</li>
-  </ol>
-  <p>Points are a way to sort, not a measure of how likely a find is to be real. Ties go to the older case.</p>
+  <p>Each case gets points from facts in its own file: who found it, how solid it is, and what kind of find it is. Most points come first; ruled-out cases always come last. The points only sort the list. They do not say how likely a find is to be real.</p>
   <details class="fold">
     <summary>Every case's points</summary>
     <div class="tablewrap"><table class="order-table">
@@ -76,18 +70,45 @@
 </section>
 <section class="wrap section">
   <p class="small">Each card's sentence and sky photo come from the case's own file, the same ones its page shows; open a case for its numbers, scores and tests. Nothing here has been submitted anywhere.</p>
-  <h2>What the statuses mean</h2>
-  <p>From top to bottom. The <a href="{{ root }}learn/tiers/">Tiers</a> page explains each step and the 1.5% bar.</p>
-  <dl class="deflist">
-    {% for key, v in site.verdicts.items() %}
-    <div><dt><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></dt><dd>{{ v.text }}</dd></div>
-    {% endfor %}
-  </dl>
   <h2>Origin and publication</h2>
-  <p>Status says what our tests found. Two more labels say who first reported a signal and how far it has gone outside this project. They are kept apart on purpose: a claim can be published elsewhere and still be ruled out here.</p>
+  <p>Two labels say who first reported a signal and how far it has gone outside this project. They are kept apart from what our tests found (each case page and the <a href="{{ root }}learn/tiers/">Tiers</a> page explain that): a claim can be published elsewhere and still be ruled out here.</p>
   <dl class="deflist">
     {% for key, v in site.origins.items() %}<div><dt>{{ v.label }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}
     {% for key, v in site.publication.items() %}<div><dt>{{ v.label }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}
   </dl>
 </section>
+<section class="wrap section starmap-sec" id="map" aria-labelledby="map-head">{# 3D map of the cases around the Sun (29 Nov 2026); data from build.py case_map, drawn by static/starmap.js #}
+  <h2 id="map-head">Where the cases are</h2>
+  <p>Every case on this page, placed around the Sun by its distance as measured by the Gaia space telescope. <span class="sm-how">Drag to turn the map, pinch or scroll to zoom, and tap or click a star to open its case.</span></p>
+  <div class="starmap" data-starmap data-root="{{ root }}">
+    <canvas tabindex="0" role="img" aria-label="A 3D map of {{ case_map.stars|length }} cases around the Sun, from about {{ '{:,}'.format(case_map.stars|map(attribute='ly')|min) }} to about {{ '{:,}'.format(case_map.stars|map(attribute='ly')|max) }} light-years away. Arrow keys turn it, plus and minus zoom. The same list is in the table below the map."></canvas>
+    <div class="sm-tools" role="group" aria-label="Map controls">
+      <button type="button" class="chip" data-sm="in" aria-label="Zoom in">+</button>
+      <button type="button" class="chip" data-sm="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" class="chip" data-sm="reset">Reset</button>
+      <button type="button" class="chip" data-sm="names" aria-pressed="true">Names</button>
+    </div>
+    <ul class="sm-legend" aria-label="Key">
+      <li><svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="var(--star)"/><circle cx="27" cy="22" r="5" fill="var(--bg)"/></svg>Possible planets</li>
+      <li><svg class="gicon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="15" r="8" fill="var(--star)"/><circle cx="27" cy="15" r="6" fill="var(--s2)"/><circle cx="21" cy="31" r="5" fill="var(--s1)"/></svg>Star systems</li>
+    </ul>
+    <p class="sm-tip" hidden></p>
+    <div class="sm-card" hidden>
+      <button type="button" class="sm-close" aria-label="Close">&times;</button>
+      <p class="sm-name"></p><p class="sm-sub small"></p><p class="sm-kind small"></p>
+      <a class="btn" href="#"></a>
+    </div>
+    <noscript><p class="small">The map needs JavaScript; the table below lists the same cases and distances.</p></noscript>
+  </div>
+  <p class="small">The flat rings lie in the disc of our galaxy, the Milky Way, and are marked in light-years (one light-year is about 9.5 trillion kilometres). A thin line drops from each star to the disc to show how far above or below it the star sits. Distances and sky positions come from Gaia DR3 parallaxes{% if case_map.missing %}; {{ case_map.missing|length }} case{{ 's' if case_map.missing|length != 1 }} ({{ case_map.missing|join(', ') }}) {{ 'are' if case_map.missing|length != 1 else 'is' }} not placed yet{% endif %}. Star sizes are not to scale: at this scale every star would be far smaller than a pixel.</p>
+  <details class="fold">
+    <summary>Every case's distance</summary>
+    <div class="tablewrap"><table class="order-table">
+      <thead><tr><th scope="col">Case</th><th scope="col">Type</th><th scope="col">Distance from the Sun</th></tr></thead>
+      <tbody>{% for s in case_map.stars|sort(attribute='ly') %}<tr><td><a href="{{ root }}{{ s.href }}">{{ s.name }}</a> <span class="small">{{ s.n }} · {{ s.id }}</span></td><td>{{ s.kind }}</td><td>about {{ '{:,}'.format(s.ly) }} light-years</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  <script type="application/json" id="starmap-data">{{ case_map|tojson }}</script>
+</section>
 {% endblock %}
+{% block scripts %}<script src="{{ root }}{{ asset('starmap.js') }}" defer></script>{% endblock %}

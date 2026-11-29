@@ -852,7 +852,8 @@ def test_full_case_list_starts_on_every_case(built):
     page = read('cases', 'index.html')
     allcases = page[page.index('id="all"'):]
     assert 'data-default=' not in allcases
-    assert 'data-filter="verdict"' in allcases and 'data-filter="origin"' in allcases
+    assert 'data-filter="verdict" hidden' in allcases and 'data-filter="origin"' in allcases
+    assert 'data-filter="origin" hidden' not in allcases       # Derek, 2026-11-29: Status row hidden, old links still work
 
 
 # ---- artist's impressions (site/art.py) ----
@@ -1036,10 +1037,16 @@ def test_every_case_gets_a_short_card(built):
     assert listed.count('class="picbox row-pic" title="Sky photo"') == n and listed.count('class="row-why"') == n
     cards = listed[:listed.index('id="order"')]
     assert 'class="badge v-' not in cards                  # Derek, 2026-11-29: no status labels on the cards
-    assert 'data-verdict="strong"' in cards               # ... but the Status filter still works
+    assert 'data-verdict="strong"' in cards               # ... but old ?verdict= links still work
     decoy = listed[listed.rindex('<li', 0, listed.index('>Decoy<')):]
     decoy = decoy[:decoy.index('</li>')]
-    assert 'Planet probability' not in decoy and 'False positive' in decoy
+    assert 'Planet probability' not in decoy and 'data-kind="impostor"' in decoy
+    assert ' hidden>' in decoy.split('\n')[0]            # Derek, 2026-11-29: ruled-out cases hidden from the list...
+    assert 'href="?verdict=convicted"' in full            # ... one link away; their own pages stay
+    # Derek, 2026-11-29: each card shows its interest score as a full-width bar with the number and an (i)
+    assert cards.count('class="interest"') == n and cards.count('class="ibar" style="--w: 100.0%"') >= 1
+    assert cards.count('aria-label="What the interest score means"') == n
+    assert 'class="kind k-' not in cards                  # Derek, 2026-11-29: no type titles on the cards
 
 
 def test_card_numbers_keep_their_units():
@@ -1128,7 +1135,8 @@ def test_code_names_show_next_to_the_catalogue_id(built):
     assert '<title>Ember (TIC 38699429.01)' in page
     for listing in (('cases', 'index.html'), ('index.html',)):
         assert '<span class="codename">Goliath</span>' in read(*listing)
-    assert '<span class="codename">Scorch</span> <span class="catid">TOI-7900.01</span>' in read('cases', 'index.html')
+    assert re.search(r'<span class="codename">Scorch</span></a></h3>\s*<span class="catid row-id">TOI-7900.01</span>',
+                     read('cases', 'index.html'))                    # 29 Nov 2026: the id sits top right of the short card
 
 
 def test_every_case_explains_its_code_name(built):
@@ -1980,3 +1988,31 @@ def test_spot_game_file_is_checked(monkeypatch, change, message):
     load = spot_with(monkeypatch, change)
     with pytest.raises(site_build.SchemaError, match=message):
         load()
+
+
+def test_cases_page_map_places_every_case_around_the_sun(built):
+    # 29 Nov 2026: a 3D map at the bottom of the Cases page shows where each case is, with the Sun at the centre.
+    # Every case on the page needs a Gaia row in site/content/case-map.json (site/tools/make_case_map.py).
+    full = read('cases', 'index.html')
+    m = re.search(r'<script type="application/json" id="starmap-data">(.*?)</script>', full, re.S)
+    assert m and 'starmap.js' in full
+    data = json.loads(m.group(1))
+    assert data['missing'] == []
+    listed = len(re.findall(r'<li class="card caserow casecard"[^>]*data-verdict="(?!convicted)', full))
+    assert len(data['stars']) == listed                              # the same cases the list shows (ruled out hidden)
+    for s in data['stars']:
+        assert s['g'] in ('planets', 'star-systems')
+        r = sum(v * v for v in s['xyz']) ** 0.5
+        assert abs(r - s['ly']) <= 1 + 0.001 * s['ly']             # placed at its own distance from the Sun
+    ember = next(s for s in data['stars'] if s['name'] == 'Ember')
+    assert 180 <= ember['ly'] <= 200                                  # 57.4 parsecs on its page = about 190 light-years
+
+
+def test_cases_page_map_rejects_a_bad_parallax(monkeypatch, tmp_path):
+    p = tmp_path / 'case-map.json'
+    p.write_text(json.dumps({'cases': {'TTC-0007': {'ra': 1.0, 'dec': 2.0, 'parallax_mas': -0.5}}}))
+    real = os.path.join
+    monkeypatch.setattr(site_build.os.path, 'join', lambda *a: str(p) if a[-1] == 'case-map.json' else real(*a))
+    case = {'verdict': 'survives', 'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
+    with pytest.raises(site_build.SchemaError):
+        site_build.case_map([{'id': 'planets', 'cases': [case]}])

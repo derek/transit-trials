@@ -798,11 +798,10 @@ details.fold { margin-top: 8px; }
 .casecols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; margin-top: 8px; }
 @media (max-width: 800px) { .casecols { grid-template-columns: 1fr; gap: 12px; } }
 .casegroup { margin: 12px 0 24px; scroll-margin-top: 80px; }
-.casegroup h2 { display: flex; align-items: center; gap: .45em; font-size: 1.45rem; margin: 0; padding-bottom: 10px; border-bottom: 3px solid var(--star); }
+.casegroup h2 { display: flex; align-items: center; gap: .45em; font-size: 1.45rem; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 3px solid var(--star); }
 .g-star-systems h2 { border-color: var(--s2); }
 .casegroup h2 .n { font: 600 .9rem var(--sans); color: var(--muted); background: var(--card2); border: 1px solid var(--line); border-radius: 99px; padding: .1em .7em; }
 .casegroup .gicon { width: 30px; height: 30px; flex: none; }
-.grp-intro { color: var(--muted); font-size: .92rem; margin: .5em 0 1em; }
 .caserows { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .caserow { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; padding: 12px 14px; }
 .caserow .row-pic { display: block; width: 88px; height: 88px; border-radius: 8px; overflow: hidden; }
@@ -820,3 +819,60 @@ details.fold { margin-top: 8px; }
 #casecount button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .filters .chips[hidden] { display: none; }   /* the Type filter: kept only so old ?kind= links work */
 .spothinttext { margin: 0; padding: 10px 14px 12px; }
+/* Order and Origin explained in an (i) next to their label (29 Nov 2026) */
+.filters .chips { position: relative; }
+.filters .chiplabel { display: inline-flex; align-items: center; gap: 2px; }
+.filters .infotip .tip { right: auto; width: min(460px, calc(100vw - 32px)); max-width: none; }
+.tipdefs { margin: 0; display: grid; gap: 8px; }
+.tipdefs dt { font-weight: 600; color: var(--text); }
+.tipdefs dd { margin: 0; }
+@media (max-width: 720px) {
+  .filters .chiplabel { display: flex; }
+  .filters .chips[data-filter="origin"] .infotip .tip { left: auto; right: 0; }
+}
+/* Short cards: the catalogue id sits top right (29 Nov 2026) */
+.caserow { position: relative; }
+.caserow .row-id { position: absolute; top: 14px; right: 16px; font-size: .82rem; color: var(--faint); }
+.caserow .row-main > :first-child { padding-right: 140px; }
+@media (max-width: 600px) {
+  .caserow .row-id { position: static; display: block; font-size: .78rem; }
+  .caserow .row-main > :first-child { padding-right: 0; }
+}
+/* Short cards: interest score as a full-width bar, its number and an (i) (29 Nov 2026) */
+.caserow .interest { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 .8rem/1 var(--sans); color: var(--muted); }
+.caserow .interest .ibar { flex: 1 1 0; height: 6px; border-radius: 9px; background: var(--card2); border: 1px solid var(--line); overflow: hidden; }
+.caserow .interest .ibar::after { content: ""; display: block; height: 100%; width: var(--w); background: var(--star); }
+.caserow .interest .infotip { position: relative; z-index: 2; display: inline-flex; align-items: center; }
+.caserow .interest .infotip > summary { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; line-height: 0; color: var(--faint); }
+.caserow .interest .infotip > summary svg { display: block; }
+.caserow .interest .infotip .tip { left: auto; right: 0; width: min(300px, calc(100vw - 48px)); max-width: none; font: 400 .82rem/1.45 var(--sans); }
+.caserow .interest .infotip .tip strong { color: var(--text); }
+/* digits have no descenders, so their ink sits above the line box's middle: move them onto the bar's centre line */
+.caserow .interest .num { position: relative; top: .16em; font-variant-numeric: tabular-nums; }
+/* an open tip sits above the next card's (i) */
+.caserow .interest .infotip[open] { z-index: 6; }
+
+
+/* Cases page: 3D map of the cases around the Sun (static/starmap.js) */
+.starmap { position: relative; margin: 16px 0 12px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(ellipse at center, var(--card2), var(--card) 70%); overflow: hidden; }
+.starmap canvas { display: block; width: 100%; height: min(70vh, 620px); min-height: 360px; touch-action: none; cursor: grab; }
+.starmap canvas:active { cursor: grabbing; }
+.starmap canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.starmap:not(.sm-live) canvas, .starmap:not(.sm-live) .sm-tools { display: none; }
+.sm-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.sm-tools .chip { min-width: 40px; min-height: 40px; padding: 6px 12px; }
+.sm-legend { position: absolute; left: 12px; top: 10px; margin: 0; padding: 6px 10px; list-style: none; display: flex; flex-direction: column; gap: 4px; font: 500 .85rem var(--sans); color: var(--muted); background: color-mix(in srgb, var(--card) 80%, transparent); border-radius: 10px; pointer-events: none; }
+.sm-legend li { display: flex; align-items: center; gap: 6px; }
+.sm-legend .gicon { width: 18px; height: 18px; }
+.sm-tip { position: absolute; margin: 0; padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font: 500 .85rem var(--sans); white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }
+.sm-card { position: absolute; left: 10px; right: 10px; bottom: 10px; max-width: 360px; padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.sm-card p { margin: 0 0 4px; }
+.sm-card .sm-name { font: 600 1.1rem var(--sans); padding-right: 36px; }
+.sm-card .btn { margin-top: 8px; }
+.sm-close { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+@media (max-width: 600px) {
+  .starmap canvas { height: 72vh; min-height: 380px; }
+  .sm-tools { top: auto; bottom: 10px; right: 10px; }
+  .sm-card { bottom: 60px; }
+  .sm-legend { font-size: .8rem; }
+}

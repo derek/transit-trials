@@ -503,6 +503,44 @@ def case_groups(site, ranked):
     return [dict(g, cases=[c for c in ranked if c['kind'] in g['kinds']]) for g in groups]
 
 
+# ICRS (J2000) -> Galactic rotation (Hipparcos, ESA 1997 vol. 1 sec. 1.5.3), so the Milky Way's disc is flat on the map.
+_ICRS_TO_GAL = ((-0.0548755604, -0.8734370902, -0.4838350155),
+                (+0.4941094279, -0.4448296300, +0.7469822445),
+                (-0.8676661490, -0.1980763734, +0.4559837762))
+LY_PER_PC = 3.261564
+
+
+def case_map(groups):
+    """The 3D map at the bottom of the Cases page (29 Nov 2026): every case shown in the groups above, placed
+    around the Sun from its Gaia DR3 position and parallax (site/content/case-map.json, written by
+    site/tools/make_case_map.py). x points toward the centre of the Milky Way, y along the direction the Sun
+    moves round it, z out of the disc (north). Distances in light-years. Ruled-out cases are left off, as in the
+    list; a case with no row is left off and counted in 'missing'."""
+    p = os.path.join(HERE, 'content', 'case-map.json')
+    rows = {}
+    if os.path.exists(p):
+        with open(p) as f:
+            rows = json.load(f).get('cases', {})
+    stars, missing = [], []
+    for g in groups:
+        for c in g['cases']:
+            if c['verdict'] == 'convicted':
+                continue                        # hidden from the list since 29 Nov 2026 (PR #236), so off the map too
+            r = rows.get(c['folder'])
+            if not r:
+                missing.append(c['number'])
+                continue
+            if not (r.get('parallax_mas') or 0) > 0:
+                raise SchemaError(f'site/content/case-map.json: {c["folder"]} needs a positive parallax_mas')
+            d_ly = 1000.0 / r['parallax_mas'] * LY_PER_PC
+            ra, dec = math.radians(r['ra']), math.radians(r['dec'])
+            v = (math.cos(dec) * math.cos(ra), math.cos(dec) * math.sin(ra), math.sin(dec))
+            x, y, z = (sum(m * a for m, a in zip(row, v)) * d_ly for row in _ICRS_TO_GAL)
+            stars.append({'n': c['number'], 'name': c['code_name'], 'id': c['id'], 'href': f'cases/{c["slug"]}/',
+                          'g': g['id'], 'kind': c['kind_label'], 'ly': round(d_ly), 'xyz': [round(x, 1), round(y, 1), round(z, 1)]})
+    return {'stars': stars, 'missing': missing}
+
+
 def load_cases(site, tests):
     cases = []
     art_extra = load_yaml(os.path.join(HERE, 'content', 'art.yaml')) or {}
@@ -1994,7 +2032,8 @@ def build():
         ('index.html', 'index.html', {'highlights': highlights}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates,
-                                            'groups': case_groups(site, ranked)}),
+                                            'groups': case_groups(site, ranked),
+                                            'case_map': case_map(case_groups(site, ranked))}),
         ('404.html', '404.html', {}),
     ]
     extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},

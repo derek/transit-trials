@@ -71,14 +71,19 @@
     var count = document.getElementById('casecount');
     var controls = [];   // {param, def, values, set(value)}
     // Possible planets and star systems sit side by side (29 Nov 2026); each group keeps its own count, and says so
-    // when the filters leave it empty. The Type filter is no longer shown (the groups do its job), but an old
-    // ?kind= link still narrows the list, with a way back to every case.
-    var kindNames = {};
-    document.querySelectorAll('.chips[data-filter="kind"] .chip').forEach(function (b) { kindNames[b.dataset.value] = b.textContent; });
+    // when the filters leave it empty. The Type and Status filters are no longer shown (simpler page), but an old
+    // ?kind= or ?verdict= link still narrows the list, with a way back to every case.
+    var hiddenNames = {};   // {param: {value: label}} for the filters kept only for old links
+    document.querySelectorAll('.chips[data-filter][hidden]').forEach(function (g) {
+      var names = hiddenNames[g.dataset.filter] = {};
+      g.querySelectorAll('.chip').forEach(function (b) { names[b.dataset.value] = b.textContent; });
+    });
     function apply() {
       var n = 0, cards = list.querySelectorAll('.casecard');
       cards.forEach(function (c) {
-        var ok = Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
+        // Ruled-out cases are hidden unless asked for with ?verdict=convicted (29 Nov 2026); their pages stay.
+        var ok = (c.dataset.verdict !== 'convicted' || state.verdict === 'convicted') &&
+          Object.keys(state).every(function (k) { return !state[k] || c.dataset[k] === state[k]; });
         c.hidden = !ok;
         if (ok) n++;
       });
@@ -87,13 +92,19 @@
         g.querySelector('[data-groupcount]').textContent = shown;
         g.querySelector('.grp-empty').hidden = shown > 0;
       });
-      count.textContent = n === cards.length ? 'Showing all ' + n + ' cases.' : 'Showing ' + n + ' of ' + cards.length + ' cases.';
-      if (state.kind) {
-        count.textContent = 'Showing only ' + (kindNames[state.kind] || state.kind).toLowerCase() + ': ' + n + ' of ' + cards.length + ' cases. ';
+      var listed = Array.prototype.filter.call(cards, function (c) { return c.dataset.verdict !== 'convicted'; }).length;
+      count.hidden = n === listed && state.verdict !== 'convicted';   // the line shows only while a filter narrows the list
+      count.textContent = 'Showing ' + n + ' of ' + listed + ' cases.';
+      var outLink = document.getElementById('ruledout-link');
+      if (outLink) outLink.hidden = state.verdict === 'convicted';
+      var only = Object.keys(hiddenNames).filter(function (k) { return state[k]; });
+      if (only.length) {
+        count.textContent = 'Showing only ' + only.map(function (k) { return (hiddenNames[k][state[k]] || state[k]).toLowerCase(); }).join(', ') +
+          ': ' + n + (state.verdict === 'convicted' ? ' cases. ' : ' of ' + listed + ' cases. ');
         var all = document.createElement('button');
         all.type = 'button';
-        all.textContent = 'Show every type';
-        all.addEventListener('click', function () { controls.forEach(function (ctl) { if (ctl.param === 'kind') ctl.set(''); }); });
+        all.textContent = state.verdict === 'convicted' ? 'Back to every case' : 'Show every case';
+        all.addEventListener('click', function () { controls.forEach(function (ctl) { if (hiddenNames[ctl.param]) ctl.set(''); }); });
         count.appendChild(all);
       }
     }
