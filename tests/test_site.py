@@ -1756,14 +1756,7 @@ def test_case_filters_live_in_the_address(built):
         assert v != 'all', 'the value "all" is reserved for the address'
 
 
-# ---- the site may credit Derek as its creator, but never speak to him or about his approvals (29 Nov 2026)
-
-DEREK_CREDITS = (
-    'Derek directs it.',                                                   # footer byline
-    'Derek, who runs the project, decides what to look into next.',        # home page AI note
-    "at Derek's request and reviewed by him.",                             # limits page AI disclosure
-)
-
+# ---- the site does not name Derek, credits included (29 Nov 2026)
 
 def _visible_text(path):
     """What a reader can see on a built file: page text plus tooltips and alt text; scripts and styles left out.
@@ -1801,25 +1794,24 @@ def _derek_mentions(out):
         if not path.endswith(('.html', '.js', '.json', '.txt', '.xml', '.svg', '.css')):
             continue
         text = _visible_text(path)
-        for c in DEREK_CREDITS:
-            text = text.replace(c, ' ')
         for m in re.finditer(r'.{0,60}\bderek\b.{0,60}', text, re.I):
             found.append((os.path.relpath(path, out), m.group(0)))
     return found
 
 
-def test_site_mentions_derek_only_as_a_credit(built):
-    """Derek, 29 Nov 2026: fine to be credited as the creator, not to be someone the site speaks to or about
-    (approvals, go-aheads, decisions). Rules about approvals say "the project lead"."""
+def test_site_does_not_name_derek(built):
+    """Derek, 29 Nov 2026: the site does not name Derek, not even as a credit. Links to github.com/derek and
+    derek.io are addresses, not mentions. Rules about approvals say "the project lead"."""
     assert _derek_mentions(site_build.OUT) == []
     page = read('learn', 'index.html')
     assert 'only after the project lead approves' in page
 
 
-def test_derek_mention_outside_the_credits_is_caught(tmp_path):
-    (tmp_path / 'index.html').write_text('<p>Derek directs it.</p><a href="https://github.com/derek/x">code</a>'
+def test_derek_mention_is_caught(tmp_path):
+    (tmp_path / 'index.html').write_text('<p>Made here.</p><a href="https://github.com/derek/x">code</a>'
                                          '<p>Nothing is sent without Derek\'s go-ahead.</p>', encoding='utf-8')
     (tmp_path / 'a.js').write_text('// (Derek, 29 Nov)', encoding='utf-8')
     found = _derek_mentions(str(tmp_path))
     assert sorted(f for f, _ in found) == ['a.js', 'index.html']
-    assert all('directs' not in s for _, s in found)
+    assert all('github' not in s.lower() for _, s in found)
+    assert any("go-ahead" in s for _, s in found)
