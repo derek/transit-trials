@@ -830,3 +830,11 @@ details.fold { margin-top: 8px; }
   .filters .chiplabel { display: flex; }
   .filters .chips[data-filter="origin"] .infotip .tip { left: auto; right: 0; }
 }
+/* Short cards: the catalogue id sits top right (29 Nov 2026) */
+.caserow { position: relative; }
+.caserow .row-id { position: absolute; top: 14px; right: 16px; font-size: .82rem; color: var(--faint); }
+.caserow .row-main > :first-child { padding-right: 140px; }
+@media (max-width: 600px) {
+  .caserow .row-id { position: static; display: block; font-size: .78rem; }
+  .caserow .row-main > :first-child { padding-right: 0; }
+}

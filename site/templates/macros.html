@@ -62,7 +62,8 @@
       {% if im %}<span class="picbox row-pic" title="Sky photo"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="7"/>{% endif %}</svg></span>{% else %}<span class="picbox row-pic" aria-hidden="true"></span>{% endif %}
       <div class="row-main">
         {% if c.kind != group.kinds[0] %}<div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span></div>{% endif %}
-        <h3><a href="{{ cu }}">{{ case_title(c) }}</a></h3>
+        <h3><a href="{{ cu }}"><span class="codename">{{ c.code_name }}</span></a></h3>
+        <span class="catid row-id">{{ c.name }}</span>
         <p class="row-why">{{ c.get('why_it_matters') or c.headline }}</p>
       </div>
     </li>
