@@ -5,24 +5,32 @@ aka: HIP 86187
 kind: triple-star
 verdict: survives
 found: {date: 2026-11-28, run: etv-search-2}
-headline: A bright, nearby star pair whose eclipses drift 5 minutes early and late over years, pointing to a third star on a roughly 6-to-8-year orbit.
+headline: A bright, nearby star pair whose eclipses drifted slowly for four years, then jumped back 10 minutes in a year and a half as a third star on an oval 8-to-9-year orbit swung past.
 summary: |
   HD 160861 is a bright star (visible in binoculars) about 340 light-years away. Astronomers
   have known since 1976 that it has an unseen partner that circles it every 2.5 days. TESS shows
   the partner also eclipses it.
 
-  From 2019 to 2024 those eclipses drift smoothly from about 5 minutes late to 5 minutes early and
-  back, with both kinds of eclipse moving together. That is the mark of a third star swinging the
-  pair nearer and farther. TESS has not yet watched a full cycle, so the orbit is rough: about 6
-  to 8 years. Gaia also sees the star's path across the sky curving strongly. The 1976 study
-  already noticed old velocity measurements that did not quite fit, which a third star could
-  explain.
-status_line: Vetted. A clean, large timing change from a probable third star, with the eclipses on this star in the pixels; its full orbit is longer than the data so far.
+  From 2019 to early 2023 those eclipses came slowly and steadily earlier, by about 8 minutes in all.
+  Then, within about a year and a half, they jumped back by 10 minutes, with both kinds of eclipse moving
+  together. That is the mark of a third star on a very oval orbit: it spends years far from the
+  pair and swings past quickly, here in about November 2023, pulling the pair nearer to us and
+  farther away. Fitted to all 576 eclipse times, the orbit is about 8.7 years (8.1 to 9.5). Gaia
+  also sees the star's path across the sky curving strongly, and a 2024 study listed the star as a
+  likely triple from Gaia's data alone. The 1976 study already noticed old velocity measurements
+  that did not quite fit, which a third star could explain.
+
+  The orbit is not settled: TESS has seen only one close pass, and Gaia DR3's curved path fits a
+  somewhat shorter orbit (about 7.5 years) better than the eclipse times do. Our forecasts for
+  Gaia DR4 (2 Dec 2026) were written down before its release and cover both.
+status_line: Vetted. A clean, large timing change from a probable third star, with the eclipses on this star in the pixels. TESS has seen one close pass of an oval 8-to-9-year orbit; Gaia DR3 prefers a somewhat shorter one.
 facts:
   - {label: Eclipses, value: "every 2.5055 days", source: ../../searches/TTS-0060/data/etv_summary.csv}
-  - {label: Timing swing, value: "about ±5 minutes, 2019 to 2024", source: ../../searches/TTS-0060/data/ceiling_result.csv}
-  - {label: Third star's orbit, value: "roughly 6 to 8 years (fit 3,089 ± 141 days, longer than the 1,897-day data span)", source: ../../searches/TTS-0060/data/fits/233193944.json}
-  - {label: Third star's minimum mass, value: "about 0.4 to 0.5 Suns", note: "for a pair of 2.1 to 2.8 Suns; rough, because the orbit is not complete", source: ../../searches/TTS-0060/README.md}
+  - {label: Timing swing, value: "about 15 minutes from earliest to latest (±7.5, light-travel orbit)", source: orbit-model/data/headline.json}
+  - {label: Third star's orbit, value: "about 3,170 days (8.7 years; 2,950 to 3,460), very oval (eccentricity 0.69 to 0.75)", note: "95% ranges from the eclipse times alone; TESS has seen one close pass, in about November 2023. Gaia DR3 prefers about 2,700 days", source: orbit-model/data/headline.json}
+  - {label: Inner pair, value: "an F star of about 1.5 Suns and a red dwarf of about 0.44 Suns", note: "red dwarf's size from the eclipse shape (0.44 solar radii) and its mass from the 1976 velocity orbit, if the F star weighs 1.46 Suns", source: orbit-model/data/shape.json}
+  - {label: Third star's minimum mass, value: "about 0.35 to 0.39 Suns", note: "for a pair of 1.75 to 2.05 Suns; it would give under 1% of the light", source: orbit-model/data/headline.json}
+  - {label: Forecast wobble in Gaia DR4, value: "7.6 to 9.4 milliarcseconds", note: "half the long axis of the light centre's loop times the sine of its tilt; forecast P1", source: orbit-model/data/gaia_dr3_period_scan.csv}
   - {label: Distance, value: "about 340 light-years (Gaia parallax 9.61 mas)", source: ../../searches/TTS-0060/data/gaia_shortlist.csv}
 tests:
   - {test: null_run, outcome: pass, result: "Timing score 304,619 against a sample cutoff of 3,098, the 95th percentile of fake eclipses copied into 270 stars' own data."}
@@ -31,26 +39,33 @@ tests:
   - {test: pri_sec, outcome: pass, result: "Deeper and shallower eclipses move together (average swing 4.95 minutes, half-difference 0.12 minutes), as a third star causes."}
   - {test: faint_neighbour, outcome: pass, result: "Every other Gaia star within 60 arcseconds is at least 7.4 magnitudes fainter: far too faint to make these eclipses."}
   - {test: pixels, outcome: pass, result: "On target in all 28 sectors of TESS images: the lost light sits 0.6 ± 0.2 arcseconds from the star. The nearest other Gaia star, 7 arcseconds away and 7.4 magnitudes fainter, fits far worse and is too faint to make these eclipses."}
-  - {test: independent, outcome: pass, result: "Gaia DR3 fits a strongly curving path (Acceleration9 solution, RUWE 5.9): a separate sign of a companion with a period of years."}
-  - {test: physics, outcome: pass, result: "A third star of about 0.4 to 0.5 Suns would add about 1% of the light of this bright pair: consistent with nobody having seen it."}
-  - {test: known, outcome: pass, result: "The 2.5-day partner is known (spectroscopic orbit, 1976). A 0.3-arcsecond companion was reported twice (1984, 1993), but at this distance that is about 30 AU, a century-long orbit, too slow for this wobble. No timing study or measured third star found (ADS, SIMBAD, VizieR, 28 Nov 2026)."}
+  - {test: independent, label: "Gaia's curved path", outcome: pass, result: "Gaia DR3 fits a strongly curving path (Acceleration9 solution, RUWE 5.9): a separate sign of a companion with a period of years."}
+  - {test: physics, label: "Third star's light", outcome: pass, result: "A third star of at least about 0.35 to 0.39 Suns would add under 1% of the light of this bright pair if it is a red dwarf (or none, if a white dwarf): consistent with nobody having seen it, and with the eclipse shape, which allows up to about 10 to 15% of extra light. (source: orbit-model/data/shape.json)"}
+  - {test: odd_even, outcome: pass, result: "Odd and even eclipses are equally deep (6.34% both, 0.02 sigma apart), and a much shallower eclipse sits between them, so the 2.5055-day period is not doubled; it is also the period of the 1976 velocity orbit. (source: orbit-model/data/period_check.json)"}
+  - {test: physics, label: "Third-star orbit", outcome: pass, result: "A light-travel orbit of about 8.7 years fits all 576 eclipse times (296 deeper, 280 shallower, 2019 to 2024) to within their errors plus 0.03 minutes. A fixed schedule fits about 940 times worse, a steadily changing period about 60 times worse. The third star's direct pull on the pair could shift the eclipses by about 0.2 minutes, which this model leaves out. (source: orbit-model/data/headline.json)"}
+  - {test: holdout, outcome: unmeasured, result: "Could not be tested here (the forecast missed, but the test had no power). Fitted from scratch on the eclipses before mid-2023 only, the model forecast almost no change, while the 2023-24 eclipses moved by 10 minutes. Before mid-2023 the eclipses drifted in a straight line, which a schedule alone explains; all the curve is in the held-out year. (source: orbit-model/data/holdout.json)"}
+  - {test: independent, label: "Gaia's curved path, re-made", outcome: caveat, result: "Gaia DR3's curved path (its acceleration, the change in acceleration, and the Hipparcos-to-Gaia speed change) is re-made well by orbits of about 2,700 to 2,750 days, but not by the eclipse times' best 3,170 days. Those shorter orbits fit the eclipse times a little worse (fit score up by 17 to 24), so the two disagree mildly; the previous close pass, around 2015-16, fell inside Gaia DR3's 2014-17 window, which makes Gaia's numbers very sensitive to the period. (source: orbit-model/data/gaia_dr3_period_scan.csv)"}
+  - {test: known, outcome: caveat, result: "The 2.5-day partner is known (spectroscopic orbit, 1976). Bashi et al. (2024) list the star as a likely compact triple from Gaia DR3's curved path, and Hipparcos-Gaia studies flag its changing motion (Frankowski et al. 2007 already noted it as a triple), but none gives an orbit or period. A 0.3-arcsecond companion was reported twice (1984, 1993), but at this distance that is about 30 AU, a century-long orbit, too slow for this wobble. As far as we found (ADS, SIMBAD, VizieR, 29 Nov 2026), the orbit here is the first measurement of the third star, not the first hint."}
 caveats:
-  - "TESS has seen less than one full cycle, so the period and mass are rough."
+  - "TESS has seen one close pass and less than one full cycle, so the period and mass are rough; Gaia DR3 prefers about 7.5 years, the eclipse times about 8.7."
+  - "The pair's masses are partly assumed: the F star's 1.46 Suns is typical for its type, not measured."
   - "The 1984 and 1993 close companion (CHR 62) may or may not be real; it is not this third star."
 next_steps:
-  - "Gaia DR4 (December 2026) should measure the orbit on the sky, and further TESS sectors should close the cycle."
+  - "Gaia DR4 (2 Dec 2026) should measure the orbit on the sky (forecasts P1 and P2); new TESS eclipses would separate the 7.5- and 8.7-year orbits (forecast in orbit-model/data/forecast_timing.csv)."
   - "Old velocity measurements of this star (1919-1976) could be re-checked for the third star's pull."
 figures:
+  - {src: orbit-model/figures/timing_model.png, alt: "Eclipse times against a fixed schedule from 2019 to 2024: a slow fall from about 3 minutes late to 5 minutes early by early 2023, then a steep rise to 5 minutes late by late 2024, with the fitted 8.7-year orbit drawn through them and continued to 2030.", caption: "The third star's orbit fitted to every eclipse time (dots: sector medians; line: the model, grey: its 95% range; right of the dotted line: forecast). The steep part is the close pass of about November 2023. Bottom: what is left over."}
   - {src: figures/oc_233193944.png, alt: "Eclipse times minus a constant schedule, in minutes, falling from plus 5 to minus 5 minutes between 2019 and 2022 and rising again by 2024, blue and orange points together.", caption: "Eclipse timing. Top: how early or late each eclipse came (blue deeper, orange shallower; large dots are sector averages). Bottom: eclipse depth."}
 links:
   - {label: Case report, href: REPORT.md}
   - {label: Search report, href: ../../searches/TTS-0060/README.md}
+  - {label: Orbit model, href: orbit-model/README.md}
 follow_up:
-  - {who: data, when: "December 2026", what: "Gaia DR4 should show the orbit in the star's position."}
+  - {who: data, when: "2 Dec 2026", what: "Gaia DR4 should show the orbit in the star's position and the third star's pull in its velocity (forecasts P1 and P2)."}
   - {who: project, what: "Add new TESS sectors to close the cycle."}
 literature:
-  checked: '2026-11-28'
-  searched: Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX), the Washington Double Star and SB9 catalogues, plus the 2024 and 2026 north-pole timing papers matched by TIC number (literature/literature_lookup.json)
+  checked: '2026-11-29'
+  searched: Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX), the Washington Double Star and SB9 catalogues, plus the 2024 and 2026 north-pole timing papers matched by TIC number (literature/literature_lookup.json); re-run on 29 Nov 2026 with every SIMBAD name, which added the Gaia and Hipparcos companion studies, checked in VizieR (Frankowski et al. 2007, Brandt 2021, Kervella et al. 2022)
   items:
   - label: Carquillat 1976, A&AS 23, 277
     url: https://ui.adsabs.harvard.edu/abs/1976A%26AS...23..277C/abstract
@@ -64,6 +79,26 @@ literature:
     url: https://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-source=B/wds/wds&WDS=17364%2B6820
     id: WDS 17364+6820
     says: Lists a 0.3-arcsecond companion (CHR 62 Aa,Ab) from two observations in 1984 and 1993, plus two wide companions at 50 and 178 arcseconds.
+  - label: Bashi et al. 2024, A&A 692, A247 (compact triple candidates from Gaia DR3)
+    url: https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.247B/abstract
+    id: 2024A&A...692A.247B
+    says: Lists HD 160861 as a candidate compact hierarchical triple, from its Gaia DR3 acceleration solution and its large velocity swing (about 46 km/s); gives no outer orbit or period.
+  - label: Tokovinin 2006, A&A 450, 681 (tertiary companions to close spectroscopic binaries)
+    url: https://ui.adsabs.harvard.edu/abs/2006A%26A...450..681T/abstract
+    id: 2006A&A...450..681T
+    says: Includes HD 160861 among close spectroscopic binaries with a tertiary companion, counting the 0.3-arcsecond CHR 62 pair, which is far too wide for this timing orbit.
+  - label: Frankowski et al. 2007, A&A 464, 377 (proper-motion binaries in Hipparcos)
+    url: https://ui.adsabs.harvard.edu/abs/2007A%26A...464..377F/abstract
+    id: 2007A&A...464..377F
+    says: Flags the star as a proper-motion binary (its Hipparcos motion differs from its long-term motion, chi-square 28, probability 1.00) and notes it as a triple; gives no outer orbit.
+  - label: Kervella et al. 2022, A&A 657, A7 (proper-motion anomaly from Gaia EDR3)
+    url: https://ui.adsabs.harvard.edu/abs/2022A%26A...657A...7K/abstract
+    id: 2022A&A...657A...7K
+    says: Measures a strong difference between the star's 2016 motion and its 1991-2016 average (2.60 ± 0.08 km/s), a sign of an unseen companion on a years-long orbit; used in our Gaia back-check.
+  - label: Brandt 2021, ApJS 254, 42 (Hipparcos-Gaia Catalog of Accelerations)
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJS..254...42B/abstract
+    id: 2021ApJS..254...42B
+    says: Its Hipparcos and Gaia motions disagree strongly (chi-square 1,349 for 2 degrees of freedom), a sign of acceleration; gives no companion orbit.
 number: TTC-0028
 code_name: Beacon
 code_name_why: "A bright star, visible in binoculars, about 340 light-years away."
@@ -73,3 +108,27 @@ history:   # verdict history, oldest first; the last entry is the current verdic
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case."}
   - {version: "2.0", date: 2026-11-28, verdict: survives, pipeline: v1.2, why: "Pixel test run; raised to Vetted."}
+  - {version: "2.1", date: 2026-11-29, verdict: survives, pipeline: v1.3, why: "Full third-star orbit fit (8.7 years), pair re-weighed (about 1.9 Suns, not 2.1-2.8), Gaia DR3 back-check and hold-out test; blind forecasts for Gaia DR4."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-11-29
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 sees the star's light centre on a long oval path. If it fits an orbit: period 2,650 to 3,460 days (7.3 to 9.5 years; the eclipse times favour about 3,170, Gaia DR3 about 2,700), eccentricity 0.64 to 0.75, closest pass between 28 October and 5 November 2023 (the one before between May 2014 and August 2016), and half the loop's long axis times the sine of its tilt 7.6 to 9.4 milliarcseconds. If it fits only a curved path, the curve is strong (much more than Gaia DR3's typical noise) and its direction changes over 2014-2020 as the close pass of 2015-16 goes by."
+    who: data
+    how: "Gaia DR4's orbit or acceleration solution and its dated positions (DR4 covers July 2014 to January 2020, about two thirds of one turn). A period outside 2,650 to 3,460 days, an eccentricity below 0.6, a closest pass far from the dates given, or a loop under 6 or over 11 milliarcseconds (times the sine of the tilt) counts against the model. A single-star fit with a small RUWE would count against it too."
+    basis: "the light-travel fit to 576 TESS eclipse times (cases/TTC-0028/orbit-model/data/headline.json, posterior_full.csv) and refits at fixed periods from 2,500 to 3,700 days compared with Gaia DR3's curved path (orbit-model/data/gaia_dr3_period_scan.csv); parallax 9.717 mas (Gaia DR3 acceleration solution); the third star gives under 1% of the light, so the light centre moves with the pair"
+    blind: partial
+    blind_note: "The orbit comes from TESS eclipse times. The period range was widened to include what Gaia DR3's published curved-path summary prefers (no dated positions were used). Written three days before the release."
+    status: pending
+  - id: P2
+    made: 2026-11-29
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "On top of the 2.5-day swing, the bright star's average speed towards and away from us changes over the third star's orbit, by 8.6 to 9.2 km/s from lowest to highest (twice 4.3 to 4.6), most of it within a year of each close pass (around 2015-16 inside DR4's time span)."
+    who: data
+    how: "Gaia DR4's dated velocities or a two-orbit or orbit-plus-trend speed solution for this star. A change much under 6 or over 12 km/s across a full turn, or none at all over 2014-2020, counts against the model; if DR4 publishes neither, this is recorded as not checkable."
+    basis: "the posterior samples of the light-travel fit (cases/TTC-0028/orbit-model/data/headline.json, K_pair_kms); this number needs no tilt"
+    blind: full
+    blind_note: "No velocities were used. The 1976 spectroscopic orbit's velocities were not compared."
+    status: pending
