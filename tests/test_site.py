@@ -979,15 +979,17 @@ def test_home_lists_only_the_highlights(built):
 
 def test_every_case_gets_a_short_card(built):
     # Derek, 2026-11-28: one card style for every case in the list. Derek, 2026-11-29 (option C): the Cases page
-    # shows planets and star systems side by side as short cards: sky photo, status, name, the card's sentence.
+    # shows planets and star systems side by side as short cards: sky photo, name, the card's sentence.
     full = read('cases', 'index.html')
     listed = full[full.index('id="all"'):]
     n = len(glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml')))
     assert listed.count('class="picbox row-pic" title="Sky photo"') == n and listed.count('class="row-why"') == n
-    assert listed.count('class="badge v-') >= n           # the list still shows each case's status
+    cards = listed[:listed.index('id="order"')]
+    assert 'class="badge v-' not in cards                  # Derek, 2026-11-29: no status labels on the cards
+    assert 'data-verdict="strong"' in cards               # ... but the Status filter still works
     decoy = listed[listed.rindex('<li', 0, listed.index('>Decoy<')):]
     decoy = decoy[:decoy.index('</li>')]
-    assert 'Planet probability' not in decoy and 'Ruled out' in decoy and 'False positive' in decoy
+    assert 'Planet probability' not in decoy and 'False positive' in decoy
 
 
 def test_card_numbers_keep_their_units():
