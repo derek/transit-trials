@@ -12,11 +12,11 @@
   <h2 id="all-head" class="visually-hidden">All cases</h2>
   <div class="filters" role="group" aria-label="Order and filter cases">
     <div class="chips" data-sort>
-      <span class="chiplabel" id="fl-s">Order</span>
-      <button type="button" class="chip" aria-pressed="true" data-value="place">Most interesting</button>
-      <button type="button" class="chip" aria-pressed="false" data-value="updated">Recently updated</button>
-      <button type="button" class="chip" aria-pressed="false" data-value="num">Newest</button>
-      <button type="button" class="chip" aria-pressed="false" data-value="search">Search number</button>
+      <span class="chiplabel"><span id="fl-s">Order</span> <details class="infotip"><summary aria-label="What each order means"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="tip"><dl class="tipdefs"><div><dt>Most interesting</dt><dd>Points worked out from each case's own file: who found it, how solid it is and what kind of find it is. Ruled-out cases always come last. <a href="#order">How the points work</a></dd></div><div><dt>Recently updated</dt><dd>The case whose file changed most recently comes first.</dd></div><div><dt>Newest</dt><dd>The case added most recently comes first.</dd></div><div><dt>Search number</dt><dd>Cases grouped by the search that first turned them up, oldest search first.</dd></div></dl></div></details></span>
+      <button type="button" class="chip" aria-pressed="true" data-value="place" title="Points worked out from each case's own file: who found it, how solid it is and what kind of find it is. Ruled-out cases always come last.">Most interesting</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="updated" title="The case whose file changed most recently comes first.">Recently updated</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="num" title="The case added most recently comes first.">Newest</button>
+      <button type="button" class="chip" aria-pressed="false" data-value="search" title="Cases grouped by the search that first turned them up, oldest search first.">Search number</button>
       <select class="chipselect" aria-labelledby="fl-s"><option value="place">Most interesting</option><option value="updated">Recently updated</option><option value="num">Newest</option><option value="search">Search number</option></select>
     </div>
     <div class="chips" data-filter="verdict" hidden>{# not shown since 29 Nov 2026 (simpler page); kept so old ?verdict= links still work #}
@@ -34,14 +34,14 @@
       {% for key, k in site.kinds.items() %}{% if cases|selectattr('kind', 'equalto', key)|list %}<option value="{{ key }}">{{ k.plural }}</option>{% endif %}{% endfor %}</select>
     </div>
     <div class="chips" data-filter="origin">
-      <span class="chiplabel" id="fl-o">Origin</span>
+      <span class="chiplabel"><span id="fl-o">Origin</span> <details class="infotip"><summary aria-label="What each origin means"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="tip"><dl class="tipdefs">{% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<div><dt>{{ o.label }}</dt><dd>{{ o.text }}</dd></div>{% endif %}{% endfor %}</dl></div></details></span>
       <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
-      {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}">{{ o.label }}</button>{% endif %}{% endfor %}
+      {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<button type="button" class="chip" aria-pressed="false" data-value="{{ key }}" title="{{ o.text }}">{{ o.label }}</button>{% endif %}{% endfor %}
       <select class="chipselect" aria-labelledby="fl-o"><option value="">Any</option>
       {% for key, o in site.origins.items() %}{% if cases|selectattr('origin', 'equalto', key)|list %}<option value="{{ key }}">{{ o.label }}</option>{% endif %}{% endfor %}</select>
     </div>
   </div>
-  <p class="small" id="casecount" aria-live="polite">Showing all {{ cases|length }} cases.</p>
+  <p class="small" id="casecount" aria-live="polite" hidden></p>{# shown only while a filter narrows the list #}
   <div class="casecols" id="caselist">
     {% for g in groups %}
     <section class="casegroup g-{{ g.id }}" id="{{ g.id }}" aria-labelledby="{{ g.id }}-head">

@@ -90,7 +90,8 @@
         g.querySelector('[data-groupcount]').textContent = shown;
         g.querySelector('.grp-empty').hidden = shown > 0;
       });
-      count.textContent = n === cards.length ? 'Showing all ' + n + ' cases.' : 'Showing ' + n + ' of ' + cards.length + ' cases.';
+      count.hidden = n === cards.length;   // the line shows only while a filter narrows the list
+      count.textContent = 'Showing ' + n + ' of ' + cards.length + ' cases.';
       var only = Object.keys(hiddenNames).filter(function (k) { return state[k]; });
       if (only.length) {
         count.textContent = 'Showing only ' + only.map(function (k) { return (hiddenNames[k][state[k]] || state[k]).toLowerCase(); }).join(', ') +
