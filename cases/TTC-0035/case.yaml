@@ -6,7 +6,7 @@ number: TTC-0035
 code_name: Quartet
 code_name_why: "Four Sun-like stars in two eclipsing pairs that circle each other, all in almost the same flat plane."
 kind: quadruple-star
-verdict: survives
+verdict: established
 found: {date: 2026-11-29, run: known-quadruple-tic454140642}
 origin: external
 sources:
@@ -28,7 +28,7 @@ summary: |
   paper's last data. Pair A's eclipses now arrive about three hours earlier than a fixed schedule would put them,
   because the two pairs pull on each other. We started the four stars on the paper's orbits, let gravity run for
   five years, and the predicted eclipse times landed within about 4 minutes of the ones TESS recorded.
-status_line: "Known quadruple star (Kostov et al. 2021). Our check: the published orbits, run forward with gravity, predict the 2025 TESS eclipses to about 4 minutes, where a fixed schedule misses by more than 3 hours."
+status_line: "Known system, published by Kostov et al. (2021): not our find and not a candidate. Our check: the published orbits, run forward with gravity, predict the 2025 TESS eclipses to about 4 minutes, where a fixed schedule misses by more than 3 hours."
 why_it_matters: "Only a handful of systems are known where two eclipsing pairs orbit each other this closely, and their eclipses let astronomers weigh all four stars."
 art:
   scene: quad
@@ -133,5 +133,7 @@ literature:
     says: Includes the star as one row in a sample of stars sorted by galactic population for PLATO planning; nothing about its eclipses.
 history:
   - {date: 2026-11-29, verdict: survives, why: "Known quadruple (Kostov et al. 2021); the published orbits predict the 2025 TESS eclipses, which the paper never saw, to about 4 minutes."}
+  - {date: 2026-11-29, verdict: established, why: "Moved off the candidate ladder to Known system: it is a published system (Kostov et al. 2021), not a candidate and not our find."}
 versions:
   - {version: "1.0", date: 2026-11-29, verdict: survives, pipeline: v1.7, why: "First version of the case."}
+  - {version: "2.0", date: 2026-11-29, verdict: established, pipeline: v1.7, why: "Shown as a known system instead of Vetted: Vetted is for candidates, and this system was measured and published by Kostov et al. (2021). No number changed."}

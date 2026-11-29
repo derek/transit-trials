@@ -397,7 +397,7 @@ def colour_note(stars):
 
 # ---------- scenes ----------
 def scene_planet(cv, c, star, p):
-    lead = c['verdict'] not in ('strong', 'survives')
+    lead = c['verdict'] not in ('strong', 'survives', 'established')
     cls, warm = size_class(p.get('radius')), warmth(p.get('teq'))
     ratio = p['radius'] * REARTH_RSUN / star['radius'] if 'radius' in p else None
     imagined = 'imagined' + (', if it is there' if lead else '')
@@ -557,7 +557,7 @@ def scene_triple(cv, c, stars, period):
     a, b = stars[0], stars[1]
     third = stars[2] if len(stars) > 2 else None
     sep = pair_geometry(a, b, period)
-    lead = c['verdict'] not in ('strong', 'survives')
+    lead = c['verdict'] not in ('strong', 'survives', 'established')
     if third and not third.get('unseen') and third['radius'] >= max(a['radius'], b['radius']):
         # the third star is the big bright one: put it in front, the pair behind
         to_scale, px = draw_pair(cv, a, b, 360, 225, 430, sep, rmax=95)

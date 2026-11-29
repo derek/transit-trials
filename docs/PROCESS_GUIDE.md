@@ -400,6 +400,8 @@ Every case sits on one of five steps, top to bottom. `case.yaml` stores the key 
 4. **Unconfirmed signal** (`lead`): something real is there, but we can't yet say what.
 5. **Ruled out** (`convicted`): a test showed it is something else; the page must show that test.
 
+Off the ladder: **Known system** (`established`, 29 Nov 2026, Derek, for Quartet TTC-0035). A system that professional astronomers have already measured and published, shown because it is worth seeing; we only re-check it with newer data. It is not a candidate and not our find. The build requires `origin: external` with its `sources`, and allows no failed check. Its page shows no ladder. A known star where *we* measured something new (a third star's orbit: Glare, Huddle) stays on the ladder, because that new measurement is the candidate.
+
 Never call anything **validated**, even below both TRICERATOPS lines: validation needs peer review or a professional team. Never call a candidate a planet.
 
 ## Step 10. Committing to this repo

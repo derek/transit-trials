@@ -141,6 +141,7 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 .t-pass .ic { color: var(--good); } .t-fail .ic { color: var(--bad); } .t-caveat .ic, .t-unmeasured .ic { color: var(--warn); }
 
 .badge { display: inline-flex; align-items: center; gap: 5px; font: 600 .8rem var(--sans); padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.v-established.badge { background: var(--line); color: var(--text); }
 .v-strong.badge, .v-survives.badge, .o-pass.badge { background: var(--good-bg); color: var(--good); }
 .v-weak.badge, .v-lead.badge, .o-caveat.badge, .o-unmeasured.badge { background: var(--warn-bg); color: var(--warn); }
 .v-convicted.badge, .o-fail.badge { background: var(--bad-bg); color: var(--bad); }

@@ -27,14 +27,18 @@
       </dl>
       {% if c.code_name_why is defined %}<p class="codewhy">Why “{{ c.code_name }}”? {{ c.code_name_why }}</p>{% endif %}
       <p class="lede">{{ c.headline }}</p>
-      <div class="ladder{% if out %} out{% endif %}">
+      {% if not pv.ladder %}<div class="ladder known">
+        <p class="ladder-q">Where this stands</p>
+        <p class="ladder-text">{{ pv.tier_text }} <a href="{{ root }}learn/tiers/#tier-established">What "known system" means</a></p>
+      </div>
+      {% else %}<div class="ladder{% if out %} out{% endif %}">
         <p class="ladder-q" id="ladder-q">How sure are we?</p>
         <ol aria-labelledby="ladder-q">
           {% for t in pv.ladder %}<li class="{% if t.on %}on{% elif t.past %}past{% endif %}"{% if t.on %} aria-current="step"{% endif %}><span>{{ t.label }}</span></li>{% endfor %}
           <li class="goal"><span>{{ pv.confirmed }}</span></li>
         </ol>
         <p class="ladder-text">{{ pv.tier_text }} <a href="{{ root }}learn/tiers/">How the levels work</a></p>
-      </div>
+      </div>{% endif %}
     </div>
 
 {% if c.images %}{% set im = c.images %}

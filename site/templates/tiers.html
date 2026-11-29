@@ -5,11 +5,11 @@
 {% block learn %}
 <section class="wrap pagehead">
   <h1>The tier ladder</h1>
-  <p class="lede">Every find sits on one of five steps, from strong candidate at the top to ruled out at the bottom. None of them means "confirmed planet": that takes a peer-reviewed paper or a professional team, and this project has neither.</p>
+  <p class="lede">Every find sits on one of five steps, from strong candidate at the top to ruled out at the bottom. None of them means "confirmed planet": that takes a peer-reviewed paper or a professional team, and this project has neither. A few systems that professional astronomers have already measured are shown as <a href="#tier-established">known systems</a>, off the ladder.</p>
 </section>
 <section class="wrap section">
   <ol class="cards tiers">
-    {% for key, v in site.verdicts.items() %}
+    {% for key, v in site.verdicts.items() if v.ladder is not defined or v.ladder %}
     {% set n = cases|selectattr('verdict', 'equalto', key)|list|length %}
     <li class="card" id="tier-{{ key }}">
       <h2><span class="badge v-{{ key }}">{{ icon(v.icon) }}{{ v.label }}</span></h2>
@@ -18,6 +18,12 @@
     </li>
     {% endfor %}
   </ol>
+</section>
+{% set kv = site.verdicts.established %}{% set nk = cases|selectattr('verdict', 'equalto', 'established')|list|length %}
+<section class="wrap section" id="tier-established">
+  <h2>Off the ladder: <span class="badge v-established">{{ icon(kv.icon) }}{{ kv.label }}</span></h2>
+  <p>{{ kv.text }}</p>
+  <p class="small">{% if nk %}<a href="{{ root }}cases/">{{ nk }} case{{ 's' if nk != 1 }}</a> like this today.{% else %}No case like this yet.{% endif %}</p>
 </section>
 <section class="wrap section">
   <h2>The 1.5% bar</h2>

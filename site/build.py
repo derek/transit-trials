@@ -69,6 +69,8 @@ KINDS = _ENUM['kind']
 # weak = Weak candidate, lead = Unconfirmed signal, convicted = Ruled out.
 VERDICTS = _ENUM['verdict']
 VETTED = ('strong', 'survives')         # passed every vetting test
+# Outside the ladder: a system already measured and published by others, shown for what it is (Quartet, 29 Nov 2026).
+ESTABLISHED = 'established'
 OUTCOMES = _ENUM['outcome']
 ORIGINS = _ENUM['origin']            # who first reported the signal
 PUB_STATES = _ENUM['pub_state']
@@ -366,6 +368,11 @@ def validate_case(c, path, tests):
     # The status line must not name a higher step than the verdict (Ember's said "Strong candidate" while Vetted).
     need(c['verdict'] == 'strong' or 'strong candidate' not in c['status_line'].lower(),
          'status_line says "strong candidate" but the verdict is not strong')
+    if c['verdict'] == ESTABLISHED:
+        need(c.get('origin') == 'external' and c.get('sources'),
+             'a known system (verdict "established") must be origin external and name the published source')
+        need(not any(t['outcome'] == 'fail' and t['test'] != 'known' for t in c['tests']),
+             'a known system cannot show a failed check (re-think the verdict)')
     if c['verdict'] in VETTED:
         need(not any(t['outcome'] == 'fail' and t['test'] != 'fpp' for t in c['tests']),
              'a vetted case cannot show a failed vetting test (use weak, lead or convicted)')
@@ -750,7 +757,8 @@ def plain_view(c, p, site, tests):
             'questions': questions, 'change_mind': p.get('change_mind'), 'settled': p.get('settled'),
             'timeline': timeline, 'finish': p.get('finish') or cp['finish'][c['kind']],
             'updated': updated, 'updated_text': nice(updated), 'closed_text': nice(c['history'][-1]['date']),
-            'ladder': [{'id': t, 'label': site['verdicts'][t]['label'], 'on': t == c['verdict'],
+            'ladder': [] if c['verdict'] == ESTABLISHED else
+                      [{'id': t, 'label': site['verdicts'][t]['label'], 'on': t == c['verdict'],
                         'past': (not out) and tiers.index(t) < tiers.index(c['verdict'])} for t in tiers],
             'confirmed': cp['confirmed'][c['kind']], 'tier_text': cp['tiers'][c['verdict']]}
 

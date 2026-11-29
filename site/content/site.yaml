@@ -28,6 +28,7 @@ verdicts:   # the tier ladder, top to bottom (the /tiers/ page explains each one
   weak: {label: Weak candidate, icon: tilde, text: "A planet is still the favoured explanation, but it fails or only just passes some tests. Not ruled out, not vetted."}
   lead: {label: Unconfirmed signal, icon: dash, text: "Something real is there, but the evidence does not support a firm claim about what it is."}
   convicted: {label: Ruled out, icon: cross, text: "A test showed it is something else. Kept as teaching material."}
+  established: {label: Known system, icon: check, ladder: false, text: "Not a candidate and not our find: a system that professional astronomers have already measured and published. We show it because it is worth seeing, and we re-check what we can with newer data."}
 origins:
   own: {label: Our find, icon: dot, text: "First noticed by one of this project's own searches."}
   known: {label: "Known star, our measurement", icon: dot, text: "The star or eclipsing pair was already known. One of our searches made the first measurement of something new about it, such as a third star's orbit (as far as we found in the literature)."}
@@ -156,6 +157,7 @@ case_page:
     weak: "A planet is still the best explanation, but it fails or only just passes some tests."
     lead: "Something real is there, but we can't yet say what it is."
     convicted: "One of our tests showed what it really is. The case is closed."
+    established: "This system is not on the candidate ladder: it was already measured and published by professional astronomers. Our part is a re-check with newer data."
   confirmed: {planet-candidate: Confirmed planet, single-transit: Confirmed planet, impostor: Confirmed planet, eclipsing-binary: Confirmed, triple-star: Confirmed, quadruple-star: Confirmed}
   finish:
     planet-candidate: "A measured mass would turn the candidate into a confirmed planet."
