@@ -110,7 +110,7 @@
     </div>
     <form class="labctl" onsubmit="return false">
       <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
-        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
+        <button type="button" class="btn" data-orbit="view">Angled view</button></div>
       <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
       <input id="orbit-year" data-orbit="year" type="range" min="1990" max="2060" step="0.05" value="{{ c.orbit_sim.start_year }}">
       <fieldset>
@@ -123,7 +123,7 @@
         <li><span class="swatch s1" aria-hidden="true"></span>The {{ c.orbit_sim.names[0] }} ({{ '%.2f'|format(c.orbit_sim.masses[0]) }} Suns)</li>
         <li><span class="swatch s2" aria-hidden="true"></span>The {{ c.orbit_sim.names[1] }} ({{ '%.2f'|format(c.orbit_sim.masses[1]) }} Suns)</li>
       </ul>
-      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the magnified strip mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
+      <p class="small">In fast forward the pair is slowed down so you can still see it move; its real orbit takes {{ '%.1f'|format(c.orbit_sim.pair_period) }} days. The dashed circles in the middle panel mark where the small star sits at each line-up. Which way is "up" on the sky is not known from eclipses alone.</p>
       {% if c.orbit_sim.get("caveat") %}<p class="small">{{ c.orbit_sim.caveat }}</p>{% endif %}
     </form>
   </div>
