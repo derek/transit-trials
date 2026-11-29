@@ -838,3 +838,12 @@ details.fold { margin-top: 8px; }
   .caserow .row-id { position: static; display: block; font-size: .78rem; }
   .caserow .row-main > :first-child { padding-right: 0; }
 }
+/* Short cards: interest score as a full-width bar, its number and an (i) (29 Nov 2026) */
+.caserow .interest { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 .8rem/1 var(--sans); color: var(--muted); }
+.caserow .interest .ibar { flex: 1 1 0; height: 6px; border-radius: 9px; background: var(--card2); border: 1px solid var(--line); overflow: hidden; }
+.caserow .interest .ibar::after { content: ""; display: block; height: 100%; width: var(--w); background: var(--star); }
+.caserow .interest .infotip { position: relative; z-index: 2; display: inline-flex; align-items: center; }
+.caserow .interest .infotip > summary { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; line-height: 0; color: var(--faint); }
+.caserow .interest .infotip > summary svg { display: block; }
+.caserow .interest .infotip .tip { left: auto; right: 0; width: min(300px, calc(100vw - 48px)); max-width: none; font: 400 .82rem/1.45 var(--sans); }
+.caserow .interest .infotip .tip strong { color: var(--text); }
