@@ -1,0 +1,160 @@
+{
+ "tic": 399694500,
+ "ra": 20.3039700038644,
+ "dec": 2.04429121410403,
+ "epoch": "J2000 (TIC v8.2)",
+ "pm_mas_yr": [
+  3.12134,
+  -24.0285
+ ],
+ "fetched_utc": "2026-11-29T11:38:39Z",
+ "made_by": "site/tools/fetch_case_images.py",
+ "neighbours_from": "TIC v8.2 cone search at VizieR (IV/39/tic82, Harvard mirror; MAST catalog API down 29 Nov)",
+ "sky": {
+  "file": "sky.jpg",
+  "survey": "DSS2 colour (CDS/P/DSS2/color)",
+  "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=600&height=600&fov=0.06666666666666667&projection=TAN&coordsys=icrs&ra=20.3039700038644&dec=2.04429121410403&format=jpg",
+  "fov_arcmin": 4.0,
+  "px": 600,
+  "north_up": true
+ },
+ "tess": {
+  "file": "tess.png",
+  "sector": 97,
+  "camera": 1,
+  "ccd": 3,
+  "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=20.3039700038644&dec=2.04429121410403&y=11&x=11&sector=97",
+  "pixels": 11,
+  "arcsec_per_pixel": 21,
+  "frames": 19838,
+  "north_deg": 111.5,
+  "east_deg": -156.9,
+  "turned": {
+   "quarter_turns_ccw": 2,
+   "mirrored": true
+  },
+  "note": "Median of the sector's good full-frame images, soft (asinh) brightness scale."
+ },
+ "stars": [
+  {
+   "dx": 80.01,
+   "dy": -53.82,
+   "mag": 17.91,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.1666,
+    0.7243
+   ],
+   "tess": [
+    0.2759,
+    0.9566
+   ]
+  },
+  {
+   "dx": 129.89,
+   "dy": -50.8,
+   "mag": 17.5,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    -0.0412,
+    0.7117
+   ],
+   "tess": [
+    0.0664,
+    1.0308
+   ]
+  },
+  {
+   "dx": 133.36,
+   "dy": -82.78,
+   "mag": 17.97,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    -0.0557,
+    0.8449
+   ],
+   "tess": [
+    0.1064,
+    1.1744
+   ]
+  },
+  {
+   "dx": 103.27,
+   "dy": -34.07,
+   "mag": 17.52,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.0697,
+    0.642
+   ],
+   "tess": [
+    0.1471,
+    0.9123
+   ]
+  },
+  {
+   "dx": -0.0,
+   "dy": -0.0,
+   "mag": 13.18,
+   "band": "TESS",
+   "role": "target",
+   "sky": [
+    0.5,
+    0.5
+   ],
+   "tess": [
+    0.5125,
+    0.5852
+   ]
+  },
+  {
+   "dx": 67.22,
+   "dy": 61.28,
+   "mag": 16.57,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.2199,
+    0.2447
+   ],
+   "tess": [
+    0.1331,
+    0.439
+   ]
+  },
+  {
+   "dx": 122.71,
+   "dy": 48.69,
+   "mag": 16.29,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    -0.0113,
+    0.2971
+   ],
+   "tess": [
+    -0.073,
+    0.5902
+   ]
+  },
+  {
+   "dx": -41.16,
+   "dy": 98.51,
+   "mag": 17.16,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.6715,
+    0.0895
+   ],
+   "tess": [
+    0.5141,
+    0.0894
+   ]
+  }
+ ]
+}

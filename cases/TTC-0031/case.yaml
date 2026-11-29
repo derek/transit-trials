@@ -1,0 +1,112 @@
+schema: 1
+id: TIC 399694500
+name: TIC 399694500
+aka: 2MASS J01211295+0202393
+kind: triple-star
+verdict: lead
+found: {date: 2026-11-29, run: gaia-dark-partner-triples-followup}
+headline: Two small orange stars eclipsing each other every 23 hours, whose eclipses run early and late in step with the 612-day orbit Gaia measured for the star.
+summary: |
+  Two small orange stars, about 840 light-years away, orbit each other every 0.94 days (23 hours) and
+  take turns passing in front of each other: the star dims by 2.1% at one eclipse and 1.4% at the other.
+
+  Gaia had seen this star swing round a partner every 612 days, a partner that seemed too dark to be an
+  ordinary star. From 2018 to 2025 the eclipses arrive up to about five minutes early and five minutes
+  late in step with that orbit: the light-travel delay of a pair carried round a third body.
+status_line: "Unconfirmed signal, held back until Gaia DR4 checks it: the timing passed only after a fix to the timing step that we made after seeing the first run. The eclipses keep time with Gaia's independently measured 612-day orbit, and the pixel test puts them on this star. Which object in Gaia's orbit is the eclipsing pair is not settled."
+facts:
+  - {label: Eclipses, value: "every 0.9443 days (two eclipses, 2.1% and 1.4% deep)", source: ../../searches/TTS-0073/data/survivors.json}
+  - {label: Gaia's orbit, value: "612 ± 6 days (Gaia DR3, astrometric orbit, eccentricity 0.38)", source: ../../searches/TTS-0073/data/gaia_orbits.csv}
+  - {label: Timing swing, value: "about 10 minutes from earliest to latest, 1.32 ± 0.07 times the size Gaia's orbit predicts", source: ../../searches/TTS-0073/data/survivors.json}
+  - {label: Eclipses timed, value: "276 in 6 TESS sectors, 2018-2025", source: ../../searches/TTS-0073/data/results.csv}
+  - {label: Distance, value: "about 840 light-years (Gaia parallax 3.89 mas)", source: ../../searches/TTS-0071/data/sample.csv}
+tests:
+  - {test: null_run, outcome: pass, result: "In the search that found these eclipses (TTS-0071), the same rule found repeating eclipses on 26 of 38 real light curves and 1 of 38 upside-down ones (a known variable star)."}
+  - {test: independent, outcome: pass, result: "The eclipse times follow the light-travel delay that Gaia DR3's 612-day orbit predicts (its period, shape and timing fixed, only the size free): size 1.32 ± 0.07 times Gaia's (sign not fixed for an orbit seen only on the sky). The timing scatter drops from 4.7 to 3.4 minutes."}
+  - {test: noise_ceiling, outcome: pass, result: "The star's own eclipse copied into 12 quiet parts of its own light curve and timed the same way gave sizes up to 0.13: the real 1.32 is 10 times larger (rule: 5 times)."}
+  - {test: wobble_recovery, outcome: pass, result: "The Gaia-sized delay planted on those fakes came back at 0.95 times its true size."}
+  - {test: seasons, outcome: pass, result: "Leaving out each of the 5 observing seasons in turn gives sizes between 1.17 and 1.65, always the same sign."}
+  - {test: pri_sec, outcome: pass, result: "Both kinds of eclipse move together, as a third body causes: sizes 1.25 ± 0.08 and 1.42 ± 0.13."}
+  - {test: pixels, outcome: pass, result: "On target in all 6 sectors of TESS images: every other Gaia star within 60 arcseconds fits the lost light far worse."}
+  - {test: faint_neighbour, outcome: pass, result: "No other Gaia star within 60 arcseconds is bright enough to fake eclipses this deep (it would need to be within 4.2 magnitudes)."}
+  - {test: known, outcome: pass, result: "No eclipse, timing or triple-star study found: scripted look-up of ADS, SIMBAD, VizieR and VSX (29 Nov 2026), Czavalinga et al. 2023 by Gaia id, and Gaia's own eclipsing-binary table. VSX lists it only as a Gaia variability-classifier entry with no period."}
+  - {test: physics, outcome: unmeasured, result: "Not checked: whether the eclipsing pair is the star Gaia sees or its seemingly dark partner, and how much light each gives. The size 1.32 fits either reading for an orbit seen only on the sky."}
+caveats:
+  - "Held at unconfirmed signal: in the first full run every TESS sector with 10- or 30-minute images was silently dropped from the timing; we fixed that (for every star and every fake alike, no cutoff changed) and only then did this star pass. A result that passes only after a change made after seeing it waits for new data, here Gaia DR4. Before the fix: size -2.03 ± 0.99 from 2 sectors, not measured."
+  - "The eclipse times scatter by about 3 minutes even after the orbit is taken out, more than their error bars; the eclipses are shallow and short (0.8 hours)."
+  - "The sign of the timing curve is not fixed for an orbit Gaia saw only on the sky, so the timing cannot yet say whether the pair is the bright star or its partner."
+  - "Two of the six sectors were timed from our own photometry of TESS full-frame cut-outs."
+next_steps:
+  - "Gaia DR4 (2 Dec 2026): the orbit again and the eclipses in Gaia's own brightness measurements (predictions below)."
+  - "The star has APOGEE spectra (SDSS): their speeds may show the pair or the third body."
+figures:
+  - {src: figures/oc_399694500.png, alt: "Eclipse times minus a constant schedule, in minutes, from 2018 to 2025, scattered but following a wave with the 612-day period of Gaia's orbit.", caption: "Eclipse timing. How early or late each eclipse came (blue deeper, orange shallower; squares are sector averages), with the delay Gaia's 612-day orbit predicts at the fitted size (solid) and at size 1 (dotted)."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search report, href: ../../searches/TTS-0073/README.md}
+  - {label: Search that found the eclipses, href: ../../searches/TTS-0071/README.md}
+follow_up:
+  - {who: data, when: "2 December 2026", what: "Gaia DR4: the 612-day orbit again, and the eclipses in Gaia's own brightness measurements."}
+  - {who: project, what: "Read the star's public APOGEE spectra for speed changes from the pair or the third body."}
+predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in searches/TTS-0073/data/survivors.json
+  - id: P1
+    made: 2026-11-29
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 again fits an orbit to this star, with a period between 590 and 635 days (DR3: 612 ± 6)."
+    who: data
+    how: "Gaia DR4's orbit table. A single-star fit with RUWE below 1.4, or an orbit far from 612 days, would undercut the third-body reading."
+    basis: "Gaia DR3 2559471861814060672 astrometric orbit (612.4 ± 5.6 days, eccentricity 0.38, RUWE 5.0) and our eclipse timing, which follows it (searches/TTS-0073/data/survivors.json)."
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-11-29
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4 epoch photometry"
+    claim: "Gaia's own brightness measurements show the eclipses: looks taken inside an eclipse (about 7% of the time, on the schedule 1386.4843 + n × 0.944333 days in BTJD, plus the Gaia-orbit delay) are fainter than the rest by about 2% in G; at least 1% fainter on average."
+    who: data
+    how: "Fold Gaia DR4's G-band epochs on our schedule. No dimming at all would mean the eclipses come from a star Gaia sees separately."
+    basis: "TESS eclipse depths 2.1% and 1.4%, duration 0.8 hours, ephemeris from 276 timed eclipses (searches/TTS-0073/data/survivors.json)."
+    blind: full
+    status: pending
+  - id: P3
+    made: 2026-11-29
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4 orbit"
+    claim: "Refitting our eclipse times with Gaia DR4's orbit instead of DR3's still finds the delay, at a size between 1.0 and 1.8 times DR4's prediction, sign aside (with DR3: 1.32 ± 0.07)."
+    who: project
+    how: "Rerun searches/TTS-0073/scripts/s02_timing.py gaia_fit with the DR4 orbit row. A size near 0 would mean the eclipses do not follow DR4's orbit."
+    basis: "With DR3's orbit: 1.32 ± 0.07 in size; leaving out each observing season: 1.17 to 1.65."
+    blind: full
+    status: pending
+literature:
+  checked: '2026-11-29'
+  searched: "Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX; literature/literature_lookup.json), Czavalinga et al. 2023 table 1 matched by Gaia DR3 id (no match), Gaia DR3 eclipsing-binary table (no entry)."
+  items:
+  - label: Jönsson et al. 2020, AJ 160, 120 (APOGEE data release 16)
+    url: https://ui.adsabs.harvard.edu/abs/2020AJ....160..120J/abstract
+    id: 2020AJ....160..120J
+    says: "The star was observed by the APOGEE infrared spectrograph; the release gives its spectrum and catalogue values, nothing about eclipses or companions."
+  - label: Sprague et al. 2022, AJ 163, 152 (APOGEE Net)
+    url: https://ui.adsabs.harvard.edu/abs/2022AJ....163..152S/abstract
+    id: 2022AJ....163..152S
+    says: "Estimates temperature and surface gravity for the star from its APOGEE spectrum, treating it as a single star."
+  - label: Abdurro'uf et al. 2022, ApJS 259, 35 (SDSS data release 17)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..259...35A/abstract
+    id: 2022ApJS..259...35A
+    says: "The data release that contains the star's APOGEE spectra; no comment on the star."
+  - label: Kostov et al. 2025, ApJS 279, 50 (TESS Ten Thousand eclipsing binaries)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..279...50K/abstract
+    id: 2025ApJS..279...50K
+    says: "The star appears only in the table of about 900,000 unvetted targets (identifying information), not among the catalogued eclipsing binaries."
+  - label: AAVSO VSX entry Gaia DR3 2559471861814060672
+    url: https://www.aavso.org/vsx/index.php?view=detail.top&oid=2696303
+    id: VSX OID 2696303
+    says: "Imported from Gaia DR3's variability classifier as a rotating variable (ROT), G 13.92-13.95, with no period; no eclipses listed."
+number: TTC-0031
+code_name: Cinder
+code_name_why: "Two small orange stars glow like cinders as they eclipse each other daily, carried round a third body every 612 days."
+history:
+  - {date: 2026-11-29, verdict: lead, why: "The eclipses keep time with Gaia's independent 612-day orbit and sit on this star, but the timing passed only after a fix (sectors with 10- and 30-minute images had been dropped) made after seeing the first run, so it stays an unconfirmed signal until Gaia DR4 checks it (AGENTS.md rule on changes made after seeing a result)."}
+versions:
+  - {version: "1.0", date: 2026-11-29, verdict: lead, pipeline: v1.4, why: "First version of the case."}
