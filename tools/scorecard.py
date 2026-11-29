@@ -56,6 +56,8 @@ METRICS = {
     'pooled_null_false_alarms': ('fast', -1, 'upside-down signals from six searches on stars the cutoffs were NOT set on (906 stars) that pass every gate'),
     'small_planets_kept':   ('fast', +1, 'settled small TOI planets (answer key, development half) passing every quality gate'),
     'small_fps_caught':     ('fast', +1, 'settled small-TOI false positives (answer key, development half) rejected by a quality gate'),
+    'single_null_false_alarms': ('fast', -1, 'single dips: upside-down bumps from four searches (14,132 stars) passing every gate and the cutoff'),
+    'single_fakes_pass':    ('fast', +1, 'single dips: fake lone dips planted in K dwarfs (800, 2-6 Earth radii) passing every gate and the cutoff'),
     'deep_toi_found':       ('deep', +1, 'known TOIs the real search finds again (of 24)'),
     'deep_toi_pass':        ('deep', +1, 'known TOIs found AND passing every quality gate'),
     'deep_null_false_alarms': ('deep', -1, 'upside-down real light curves: signals passing every gate'),
@@ -77,7 +79,8 @@ METRICS = {
 DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'deep_inject_found': 60, 'deep_inject_pass': 60,
          'deep_long_toi_found': 49, 'deep_long_toi_pass': 49, 'deep_long_inject_found': 40, 'deep_long_inject_pass': 40,
          'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2, 'syn_planets_found': 15, 'syn_planets_pass': 15,
-         'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906}
+         'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906,
+         'single_fakes_pass': 800}
 
 # Upside-down results of searches run on stars the frozen cutoffs were NOT derived from (the 500-star calibration
 # null and its re-runs are left out on purpose). Frozen list: add a search with a new baseline, never edit old ones.
@@ -101,6 +104,23 @@ def dev_half(tic):
     number (the same rule as the vetting-test study), so it never depends on what the star turned out to be."""
     import hashlib
     return int(hashlib.sha256(str(int(tic)).encode()).hexdigest(), 16) % 2 == 0
+
+
+def current_single_cal():
+    """The newest registered single_transit_gates version (v1 is a text record only and is never scored)."""
+    from transit import sgates
+    vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', 'single_transit_gates_v*.yaml'))]
+    return sgates.load(max(v for v in vs if v >= 2))
+
+
+def single_dips(cal=None):
+    """Replay the single-dip gates on the stored measurements (tools/transit/sreplay.py)."""
+    from transit import sreplay
+    cal = cal or current_single_cal()
+    r = sreplay.replay(cal)
+    return dict(single_null_false_alarms=r['null_false_alarms'], single_fakes_pass=r['fakes_pass']), \
+        dict(calibration=f"single_transit_gates_v{cal['version']}", cuts=r['cuts'], fakes_by_size=r['fakes_pass_by_size'],
+             real_above_cut=r['real_above_cut'], leave_one_out=sreplay.leave_one_out(cal))
 
 
 def current_periodic_cal():
@@ -488,6 +508,8 @@ def fast(procs=4):
     m['pooled_null_false_alarms'], n_pooled = replay_pooled_null(cal)
     info = dict(calibration=f"periodic_gates_v{cal['version']}", synthetic=rows, circumbinary=crows,
                 pooled_null_signals=n_pooled, denominators=dict(DENOM))
+    sm, sinfo = single_dips()
+    m.update(sm); info['single_dips'] = sinfo
     key = small_answer_key(cal)
     if key:
         m['small_planets_kept'], m['small_fps_caught'] = key['kept'], key['caught']
