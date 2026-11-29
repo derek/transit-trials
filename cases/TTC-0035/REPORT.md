@@ -1,6 +1,6 @@
 # TTC-0035 Quartet: TYC 74-1254-1 (TIC 454140642)
 
-**Result (Vetted, known system): four stars in two eclipsing pairs, reported and measured by Kostov et al. (2021). The
+**Result (Known system, not a candidate and not our find): four stars in two eclipsing pairs, reported and measured by Kostov et al. (2021). The
 published orbits, run forward with gravity, predict the eclipses TESS recorded in late 2025, almost five years after the
 paper's data, to about 4 minutes.**
 

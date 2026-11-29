@@ -1213,6 +1213,8 @@ def test_ember_is_the_strong_candidate():
 @pytest.mark.parametrize('folder,verdict,match', [
     ('TTC-0023', 'weak', None),                              # all its tests pass or only note: not weak
     ('TTC-0008', 'survives', 'cannot show a failed'),         # fails the pixel test: not vetted
+    ('TTC-0025', 'established', 'must be origin external'),   # our own find can't be a published known system
+    ('TTC-0008', 'established', 'cannot show a failed'),      # a known system can't fail a check
 ])
 def test_tier_needs_matching_test_results(folder, verdict, match):
     c, d = load_case(folder)
@@ -1227,6 +1229,14 @@ def test_tier_needs_matching_test_results(folder, verdict, match):
                 t['outcome'] = 'pass'
     with pytest.raises(site_build.SchemaError, match=match or 'weak candidate must show'):
         site_build.validate_case(c, os.path.join(d, 'case.yaml'), TESTS)
+
+
+def test_quartet_is_a_known_system_off_the_ladder(built):
+    # Derek, 29 Nov 2026: Quartet is a published, well-documented system, not ours and not a candidate.
+    page = read('cases', 'ttc-0035', 'index.html')
+    assert '<dd class="st v-established">Known system' in page and 'aria-current="step"' not in page
+    tiers = read('learn', 'tiers', 'index.html')
+    assert 'id="tier-established"' in tiers and tiers.index('Ruled out') < tiers.index('Off the ladder')
 
 
 def test_tiers_page_lists_the_ladder_in_order(built):
@@ -1496,7 +1506,7 @@ def test_schema_problems_name_the_field_and_the_fix():
 
 def test_build_lists_come_from_the_schema():
     d = site_build.CASE_SCHEMA['$defs']
-    assert site_build.VERDICTS == tuple(d['verdict']['enum']) == ('strong', 'survives', 'weak', 'lead', 'convicted')
+    assert site_build.VERDICTS == tuple(d['verdict']['enum']) == ('strong', 'survives', 'weak', 'lead', 'convicted', 'established')
     assert site_build.KINDS == tuple(d['kind']['enum'])
     assert site_build.OUTCOMES == tuple(d['outcome']['enum'])
     import art as artlib
