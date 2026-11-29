@@ -6,12 +6,13 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.pa
 sys.path.insert(0, '/mnt/project-files/shared-data')  # shared verdicts table
 import verdicts as vd
 N = json.load(open(os.path.join(HERE, 'numbers.json'))); cut = N['cutoffs_used']
-E = pd.read_csv(os.path.join(HERE, 'data', 'events.csv'))
+E = pd.read_csv(os.path.join(HERE, 'data', 'events.csv'), keep_default_na=False, na_values={'ses': ['']})  # 'null' kind must stay a string (fixed 29 Nov, TTS-0081)
 R = [json.loads(l) for l in open(os.path.join(HERE, 'data', 'run', 'search_all.jsonl'))]
 sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, cwd=ROOT).stdout.strip()
 CV = f'TTS-0072 s02_search+s03_gates+s05_analyse@{sha};model=' + os.environ.get('TT_MODEL', 'claude-opus-5-5')
 TV = 'single_transit_gates_v2 (all gates incl. K0-K1, C1-C10, P1-P2, A1) + own null cutoff per duration class'
-for dk, kind in (('real', 'real'), ('inverted', 'null')):
+ONLY = sys.argv[1:]  # e.g. 'inverted' to redo one run only
+for dk, kind in [x for x in (('real', 'real'), ('inverted', 'null')) if not ONLY or x[0] in ONLY]:
     run = vd.Run(sample='single-transit-k-dwarfs-s1', code_version=CV, threshold_version=TV, data_kind=dk,
                  source='searches/TTS-0072')
     for r in R:
