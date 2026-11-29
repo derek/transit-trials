@@ -290,7 +290,7 @@
         [0, 1, 2, 3, 4].forEach(function (k) {
           var v = 1 - k * TOP / 400;
           ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x0 + pw, Y(v)); ctx.stroke();
-          if (!n && k % 2 === 0) label(ctx, Math.round(v * 100) + '%', x0 - 6, Y(v), 'right', C.faint);
+          if (!n && k % 2 === 0) label(ctx, +(v * 100).toFixed(1) + '%', x0 - 6, Y(v), 'right', C.faint);
         });
         [-WIN, 0, WIN].forEach(function (h) { label(ctx, (h > 0 ? '+' : '') + h + ' h', X(h), g.h - 14, h < 0 ? 'left' : h > 0 ? 'right' : 'center', C.faint); });
         ctx.beginPath();
