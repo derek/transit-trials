@@ -767,14 +767,16 @@
   source: searches/TTS-0055/numbers.json
 - id: blind-vetting-test
   number: TTS-0057
-  name: Blind test of the vetting pipeline (set up; results to follow)
-  date: 2026-11-28
+  name: Blind test of the vetting pipeline
+  date: 2026-11-29
   kind: planets
-  sample: "40 settled NASA candidates that none of our cutoffs or scorecards had used: 20 confirmed or known planets and 20 false positives, drawn at random with a seed fixed by the pre-registered rules, labels sealed outside the repository"
-  result: "Not run yet. The rules, the sample and a fingerprint of the sealed answer key were fixed before any star was tested; the run is scheduled in the cloud"
+  sample: "40 settled NASA candidates that none of our cutoffs or scorecards had used: 20 confirmed or known planets and 20 false positives, drawn at random with a seed fixed by the pre-registered rules, labels sealed outside the repository until all 40 were judged"
+  result: "Did not pass. No false positive got through (0 of 20, all 20 ruled out), but 14 of the 20 real planets were ruled out too and only 2 were kept, so the pipeline did not keep clearly more planets than false positives. The cheap check that the light stays flat between dips threw out 8 real planets and 10 false positives alike"
   funnel:
-    - {label: Settled signals drawn, n: 40, note: "20 real planets and 20 false positives, from 241 and 333 eligible"}
-  completeness: "Not a search. Pass marks are pre-registered in searches/TTS-0057/prereg/PREREGISTRATION.md"
+    - {label: Settled signals judged blind, n: 40, note: "20 real planets and 20 false positives, from 241 and 333 eligible"}
+    - {label: False positives ruled out, n: 20, note: "of 20; none reached Vetted or Strong candidate"}
+    - {label: Real planets kept (Vetted), n: 2, note: "of 20 (95% range 3-30%); 14 ruled out, 4 not settled"}
+  completeness: "Not a search. Pass marks were pre-registered (searches/TTS-0057/prereg/PREREGISTRATION.md); with 20 per group every share has a range of about plus or minus 20 points"
   source: searches/TTS-0057/README.md
 - id: fresh-scorecard-fs01
   number: TTS-0069
