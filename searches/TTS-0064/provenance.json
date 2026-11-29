@@ -1,0 +1,34 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "b0ea9dadc06a959ff10aec0e6900d88c7837e55b",
+ "inputs": {
+  "searches/TTS-0062/data/gost_transits.csv.gz": "918f1479f17237097d22081fb52acc97d92880a93dc04c44b2a067cfa4d8c441",
+  "searches/TTS-0064/data/gb5_selftest.json": "9f2154baa4b7baac6654ee05d164ce0da5124150bb6397482f89933e5aeb2158",
+  "searches/TTS-0064/data/known_answers_addendum_dr3.csv": "107e9d805fb18b11ae8f5f013c9e6dab1fcce34245f7e7e870ce16489a3640c3"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "prereg": "discovery-gaia-dr4/blackholes/prereg_bh_v1_addendum.yaml sha256 f6d8a1ae24922c3266085c6eb48d51bd16aa9923fc94b25f7f87769ee354f12d",
+ "python": "3.13.18",
+ "run_command": "python3 -I scripts/rehearse_addendum.py data/known_answers_addendum_dr3.csv; python3 -I scripts/write_verdicts.py; python3 -I scripts/test_bh_gb5.py data/gb5_selftest.json (scripts run from the project-files copies in discovery-gaia-dr4/)",
+ "sample": "gaia-dr3-bh-rehearsal",
+ "utc": "2026-11-28T20:15:01Z",
+ "verdict_runs": [
+  "2026-11-28_gaia-dr3-bh-rehearsal_c241da"
+ ]
+}

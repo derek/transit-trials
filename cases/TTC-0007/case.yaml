@@ -2,6 +2,7 @@ schema: 1
 id: TIC 38699429
 name: TIC 38699429.01
 code_name: Ember
+code_name_why: "Its star is a small, cool red dwarf that glows faintly, like an ember."
 kind: planet-candidate
 verdict: strong
 order: 1
@@ -133,3 +134,13 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "The star's entry in Gaia DR4. We expect this, since DR3 already looked steady (RUWE 1.09); it is a consistency check, not a test of the planet. A companion star would not rule the candidate out, but would make the dip's size and origin uncertain again. TESS has no visits planned before September 2028, so this is the nearest check."
     basis: "Gaia DR3 (RUWE 1.09, no orbit solution)"
     blind: full
+  - id: P2
+    made: 2026-11-28
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia's one snapshot of this star taken inside a predicted transit, on 11 March 2018 at 09:57 UTC, shows it about 2.6% fainter than its other snapshots. Each snapshot is good to about 0.66%, so the drop is about 3.9 times the noise."
+    who: data
+    how: "Gaia DR4 brightness snapshots (epoch photometry). The TESS schedule, carried back 88 orbits, puts this snapshot 4 minutes after the middle of a transit (allowed range plus or minus 4.7 minutes, inside a 1.3-hour dip); Gaia's other 115 snapshots fall outside transits. Under the frozen rule (test N6) it passes if the snapshot is at least two thirds of the expected depth fainter and the drop is more than 3 times the noise, about 2.0% here; if the dip is on this star, that should happen about 4 times in 5. A smaller drop is recorded as not measured, not as a failure: with a single snapshot even a missing dip cannot reach the fail line. If DR4 has no snapshot at that time (about 1 in 16 predicted looks is absent), it is also not measured."
+    basis: "Gaia DR3 4676612253064169344, the TESS schedule and dip shape from its sectors, and Gaia's predicted look times (docs/gaia_dr4_n6_windows/n6_windows.csv); numbers in cases/TTC-0007/predictions/gaia_dr4_snapshots.json. The 2.6% is the depth in this timing fit; the headline 2.9% removes neighbouring stars' light differently (range 2.2 to 3.0%). The snapshot noise is estimated from Gaia DR3's mean brightness error"
+    blind: full
+    status: pending

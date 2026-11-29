@@ -17,7 +17,7 @@
 </section>
 
 <section class="wrap statrow" aria-label="The project in numbers">
-  <div class="stat"><b>{{ stats.stars|thousands }}</b><span>stars searched across {{ stats.runs }} searches</span></div>
+  <div class="stat"><b>{{ stats.stars|thousands }}</b><span>stars searched in {{ stats.pace.searches }} light-curve searches, not counting re-checks of known signals, upside-down test copies or star lists made ready for later</span></div>
   <div class="stat"><b>{{ stats.survive }}</b><span>vetted finds: passed every test so far</span></div>
   {% set pace = stats.pace %}
   <div class="stat"><b>~{{ pace.per_day|thousands }}</b><span>stars searched a day on average: {{ pace.stars|thousands }} in {{ pace.searches }} light-curve <a href="{{ root }}searches/">searches</a> over {{ pace.days }} days, {{ pace.first.day }} to {{ pace.last.day }} {{ pace.last.strftime('%b') }}</span></div>

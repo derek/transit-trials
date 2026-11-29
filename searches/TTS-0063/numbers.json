@@ -1,0 +1,3108 @@
+{
+ "source": "searches/TTS-0063/data/inject_v3.jsonl.gz",
+ "n_trials": 1200,
+ "trials_per_mode_depth": {
+  "0.0": {
+   "dr3": 100,
+   "dr4_gost": 100,
+   "dr4_shift": 100
+  },
+  "0.003": {
+   "dr3": 100,
+   "dr4_gost": 100,
+   "dr4_shift": 100
+  },
+  "0.01": {
+   "dr3": 100,
+   "dr4_gost": 100,
+   "dr4_shift": 100
+  },
+  "0.03": {
+   "dr3": 100,
+   "dr4_gost": 100,
+   "dr4_shift": 100
+  }
+ },
+ "null_max_snr": {
+  "dr3": 5.52,
+  "dr4_shift": 6.04,
+  "dr4_gost": 5.8
+ },
+ "null_99pct_snr": {
+  "dr3": 5.15,
+  "dr4_shift": 5.71,
+  "dr4_gost": 5.77
+ },
+ "null_n": {
+  "dr3": 100,
+  "dr4_shift": 100,
+  "dr4_gost": 100
+ },
+ "null_above_7": {
+  "dr3": 0,
+  "dr4_shift": 0,
+  "dr4_gost": 0
+ },
+ "table": [
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 3,
+   "frac": 0.03,
+   "wilson95": [
+    0.01,
+    0.085
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 48.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 2.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 51.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 2.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 44.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 1.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 5,
+   "frac": 0.05,
+   "wilson95": [
+    0.022,
+    0.112
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 2,
+   "frac": 0.02,
+   "wilson95": [
+    0.006,
+    0.07
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 6,
+   "frac": 0.06,
+   "wilson95": [
+    0.028,
+    0.125
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 1,
+   "frac": 0.01,
+   "wilson95": [
+    0.002,
+    0.054
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 4,
+   "frac": 0.04,
+   "wilson95": [
+    0.016,
+    0.098
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 48.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 1.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 5,
+   "frac": 0.1,
+   "wilson95": [
+    0.043,
+    0.214
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 5,
+   "frac": 0.1,
+   "wilson95": [
+    0.043,
+    0.214
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 4,
+   "frac": 0.08,
+   "wilson95": [
+    0.032,
+    0.188
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 51.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 1.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 44.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 1.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 32,
+   "frac": 0.32,
+   "wilson95": [
+    0.237,
+    0.417
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 23,
+   "frac": 0.23,
+   "wilson95": [
+    0.158,
+    0.322
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 18,
+   "frac": 0.18,
+   "wilson95": [
+    0.117,
+    0.267
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 9,
+   "frac": 0.09,
+   "wilson95": [
+    0.048,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 15,
+   "frac": 0.15,
+   "wilson95": [
+    0.093,
+    0.233
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 48.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 2.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 32,
+   "frac": 0.64,
+   "wilson95": [
+    0.501,
+    0.759
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 23,
+   "frac": 0.46,
+   "wilson95": [
+    0.33,
+    0.596
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 16,
+   "frac": 0.32,
+   "wilson95": [
+    0.208,
+    0.458
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 9,
+   "frac": 0.18,
+   "wilson95": [
+    0.098,
+    0.308
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 15,
+   "frac": 0.3,
+   "wilson95": [
+    0.191,
+    0.438
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 51.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 2.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 44.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 1.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 41,
+   "frac": 0.41,
+   "wilson95": [
+    0.319,
+    0.508
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 37,
+   "frac": 0.37,
+   "wilson95": [
+    0.282,
+    0.468
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 18,
+   "frac": 0.18,
+   "wilson95": [
+    0.117,
+    0.267
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 10,
+   "frac": 0.1,
+   "wilson95": [
+    0.055,
+    0.174
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 18,
+   "frac": 0.18,
+   "wilson95": [
+    0.117,
+    0.267
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 48.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 1.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 34,
+   "frac": 0.68,
+   "wilson95": [
+    0.542,
+    0.792
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 33,
+   "frac": 0.66,
+   "wilson95": [
+    0.522,
+    0.776
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 14,
+   "frac": 0.28,
+   "wilson95": [
+    0.175,
+    0.417
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 8,
+   "frac": 0.16,
+   "wilson95": [
+    0.083,
+    0.285
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 14,
+   "frac": 0.28,
+   "wilson95": [
+    0.175,
+    0.417
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 51.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 2.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 7,
+   "frac": 0.14,
+   "wilson95": [
+    0.07,
+    0.262
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 4,
+   "frac": 0.08,
+   "wilson95": [
+    0.032,
+    0.188
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 4,
+   "frac": 0.08,
+   "wilson95": [
+    0.032,
+    0.188
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 4,
+   "frac": 0.08,
+   "wilson95": [
+    0.032,
+    0.188
+   ]
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 44.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr3",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 1.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 5,
+   "frac": 0.05,
+   "wilson95": [
+    0.022,
+    0.112
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 96.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 103.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 3,
+   "frac": 0.06,
+   "wilson95": [
+    0.021,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 89.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 13,
+   "frac": 0.13,
+   "wilson95": [
+    0.078,
+    0.21
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 7,
+   "frac": 0.07,
+   "wilson95": [
+    0.034,
+    0.137
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 9,
+   "frac": 0.09,
+   "wilson95": [
+    0.048,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 3,
+   "frac": 0.03,
+   "wilson95": [
+    0.01,
+    0.085
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 6,
+   "frac": 0.06,
+   "wilson95": [
+    0.028,
+    0.125
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 96.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 10,
+   "frac": 0.2,
+   "wilson95": [
+    0.112,
+    0.33
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 7,
+   "frac": 0.14,
+   "wilson95": [
+    0.07,
+    0.262
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 8,
+   "frac": 0.16,
+   "wilson95": [
+    0.083,
+    0.285
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 3,
+   "frac": 0.06,
+   "wilson95": [
+    0.021,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 6,
+   "frac": 0.12,
+   "wilson95": [
+    0.056,
+    0.238
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 103.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 4.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 3,
+   "frac": 0.06,
+   "wilson95": [
+    0.021,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 89.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 36,
+   "frac": 0.36,
+   "wilson95": [
+    0.273,
+    0.458
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 28,
+   "frac": 0.28,
+   "wilson95": [
+    0.201,
+    0.375
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 28,
+   "frac": 0.28,
+   "wilson95": [
+    0.201,
+    0.375
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 20,
+   "frac": 0.2,
+   "wilson95": [
+    0.133,
+    0.289
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 25,
+   "frac": 0.25,
+   "wilson95": [
+    0.175,
+    0.343
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 96.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 4.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 34,
+   "frac": 0.68,
+   "wilson95": [
+    0.542,
+    0.792
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 27,
+   "frac": 0.54,
+   "wilson95": [
+    0.404,
+    0.67
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 25,
+   "frac": 0.5,
+   "wilson95": [
+    0.366,
+    0.634
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 20,
+   "frac": 0.4,
+   "wilson95": [
+    0.276,
+    0.538
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 24,
+   "frac": 0.48,
+   "wilson95": [
+    0.348,
+    0.615
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 103.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 3,
+   "frac": 0.06,
+   "wilson95": [
+    0.021,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 89.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 4.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 54,
+   "frac": 0.54,
+   "wilson95": [
+    0.443,
+    0.634
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 51,
+   "frac": 0.51,
+   "wilson95": [
+    0.413,
+    0.606
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 39,
+   "frac": 0.39,
+   "wilson95": [
+    0.3,
+    0.488
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 26,
+   "frac": 0.26,
+   "wilson95": [
+    0.184,
+    0.354
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 37,
+   "frac": 0.37,
+   "wilson95": [
+    0.282,
+    0.468
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 96.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 42,
+   "frac": 0.84,
+   "wilson95": [
+    0.715,
+    0.917
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 41,
+   "frac": 0.82,
+   "wilson95": [
+    0.692,
+    0.902
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 27,
+   "frac": 0.54,
+   "wilson95": [
+    0.404,
+    0.67
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 18,
+   "frac": 0.36,
+   "wilson95": [
+    0.241,
+    0.499
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 27,
+   "frac": 0.54,
+   "wilson95": [
+    0.404,
+    0.67
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 103.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 12,
+   "frac": 0.24,
+   "wilson95": [
+    0.143,
+    0.374
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 10,
+   "frac": 0.2,
+   "wilson95": [
+    0.112,
+    0.33
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 12,
+   "frac": 0.24,
+   "wilson95": [
+    0.143,
+    0.374
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 8,
+   "frac": 0.16,
+   "wilson95": [
+    0.083,
+    0.285
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 10,
+   "frac": 0.2,
+   "wilson95": [
+    0.112,
+    0.33
+   ]
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 89.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_shift",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 1,
+   "frac": 0.01,
+   "wilson95": [
+    0.002,
+    0.054
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.037
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 87.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 91.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 83.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.0,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 8,
+   "frac": 0.08,
+   "wilson95": [
+    0.041,
+    0.15
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 4,
+   "frac": 0.04,
+   "wilson95": [
+    0.016,
+    0.098
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 6,
+   "frac": 0.06,
+   "wilson95": [
+    0.028,
+    0.125
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 3,
+   "frac": 0.03,
+   "wilson95": [
+    0.01,
+    0.085
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 2,
+   "frac": 0.02,
+   "wilson95": [
+    0.006,
+    0.07
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 86.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 8,
+   "frac": 0.16,
+   "wilson95": [
+    0.083,
+    0.285
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 4,
+   "frac": 0.08,
+   "wilson95": [
+    0.032,
+    0.188
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 5,
+   "frac": 0.1,
+   "wilson95": [
+    0.043,
+    0.214
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 3,
+   "frac": 0.06,
+   "wilson95": [
+    0.021,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 90.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 2.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 82.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.003,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 37,
+   "frac": 0.37,
+   "wilson95": [
+    0.282,
+    0.468
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 31,
+   "frac": 0.31,
+   "wilson95": [
+    0.228,
+    0.406
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 27,
+   "frac": 0.27,
+   "wilson95": [
+    0.193,
+    0.364
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 20,
+   "frac": 0.2,
+   "wilson95": [
+    0.133,
+    0.289
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 25,
+   "frac": 0.25,
+   "wilson95": [
+    0.175,
+    0.343
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 87.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 35,
+   "frac": 0.7,
+   "wilson95": [
+    0.562,
+    0.809
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 31,
+   "frac": 0.62,
+   "wilson95": [
+    0.482,
+    0.741
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 24,
+   "frac": 0.48,
+   "wilson95": [
+    0.348,
+    0.615
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 20,
+   "frac": 0.4,
+   "wilson95": [
+    0.276,
+    0.538
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 24,
+   "frac": 0.48,
+   "wilson95": [
+    0.348,
+    0.615
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 90.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 2,
+   "frac": 0.04,
+   "wilson95": [
+    0.011,
+    0.135
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 3,
+   "frac": 0.06,
+   "wilson95": [
+    0.021,
+    0.162
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0,
+    0.071
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 1,
+   "frac": 0.02,
+   "wilson95": [
+    0.004,
+    0.105
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 82.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.01,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax",
+   "k": 55,
+   "frac": 0.55,
+   "wilson95": [
+    0.452,
+    0.644
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_7",
+   "k": 49,
+   "frac": 0.49,
+   "wilson95": [
+    0.394,
+    0.587
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "top10_period",
+   "k": 36,
+   "frac": 0.36,
+   "wilson95": [
+    0.273,
+    0.458
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "best_period",
+   "k": 25,
+   "frac": 0.25,
+   "wilson95": [
+    0.175,
+    0.343
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 35,
+   "frac": 0.35,
+   "wilson95": [
+    0.264,
+    0.447
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_points",
+   "k": null,
+   "frac": 88.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "all",
+   "n": 100,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 42,
+   "frac": 0.84,
+   "wilson95": [
+    0.715,
+    0.917
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 41,
+   "frac": 0.82,
+   "wilson95": [
+    0.692,
+    0.902
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 26,
+   "frac": 0.52,
+   "wilson95": [
+    0.385,
+    0.652
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 18,
+   "frac": 0.36,
+   "wilson95": [
+    0.241,
+    0.499
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 26,
+   "frac": 0.52,
+   "wilson95": [
+    0.385,
+    0.652
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 89.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G<17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 2.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax",
+   "k": 13,
+   "frac": 0.26,
+   "wilson95": [
+    0.159,
+    0.396
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_7",
+   "k": 8,
+   "frac": 0.16,
+   "wilson95": [
+    0.083,
+    0.285
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "top10_period",
+   "k": 10,
+   "frac": 0.2,
+   "wilson95": [
+    0.112,
+    0.33
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "best_period",
+   "k": 7,
+   "frac": 0.14,
+   "wilson95": [
+    0.07,
+    0.262
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "snr_gt_nullmax_and_top10",
+   "k": 9,
+   "frac": 0.18,
+   "wilson95": [
+    0.098,
+    0.308
+   ]
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_points",
+   "k": null,
+   "frac": 81.5,
+   "wilson95": null
+  },
+  {
+   "mode": "dr4_gost",
+   "depth": 0.03,
+   "gbin": "G>=17",
+   "n": 50,
+   "metric": "median_in_transit_points",
+   "k": null,
+   "frac": 3.0,
+   "wilson95": null
+  }
+ ]
+}

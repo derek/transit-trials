@@ -524,6 +524,7 @@ def load_cases(site, tests):
         except artlib.ArtError as e:
             raise SchemaError(str(e))
         c['images'] = load_case_images(folder)
+        c['movie'] = load_case_movie(folder)
         c['card_facts'] = card_facts(c, site)
         c['anim'] = transit_anim(c, d)
         c['tri'] = load_triceratops(c, d, site['triceratops'])
@@ -831,6 +832,11 @@ def check_orbit_sim(data, folder):
     for f in ('source', 'made_by'):
         if not os.path.exists(os.path.join(ROOT, data[f])):
             bad(f'"{f}" points at {data[f]}, which is not in the repository')
+    if 'sizes' in data and not (isinstance(data['sizes'], list) and len(data['sizes']) == 3
+                                and all(isinstance(v, (int, float)) and 0 < v <= 20 for v in data['sizes'])):
+        bad('"sizes" must be three drawn disc sizes between 0 and 20')
+    if 'caveat' in data and not (isinstance(data['caveat'], str) and data['caveat'].strip()):
+        bad('"caveat" must be a line of text')
     data['pair_period'] = rows[len(rows) // 2][7]
     return data
 
@@ -856,6 +862,10 @@ def copy_case_assets(cases, site):
             for k in ('sky', 'tess'):
                 shutil.copy(os.path.join(HERE, 'content', 'case-images', c['folder'], c['images'][k]['file']),
                             os.path.join(dst, c['images'][k]['file']))
+        if c.get('movie'):
+            for k in ('file', 'poster'):
+                shutil.copy(os.path.join(HERE, 'content', 'case-images', c['folder'], c['movie'][k]),
+                            os.path.join(dst, c['movie'][k]))
         name, data, listing = starter_package(c, site)
         with open(os.path.join(dst, name), 'wb') as fh:
             fh.write(data)
@@ -949,6 +959,19 @@ def load_case_images(folder):
     m['marks'] = stars
     m['target'] = next((s for s in stars if s['role'] == 'target'), None)
     m['culprit'] = next((s for s in stars if s['role'] == 'culprit'), None)
+    return m
+
+
+def load_case_movie(folder):
+    """The TESS image movie for the top of a case page (site/tools/make_case_movie.py), or None."""
+    mj = os.path.join(HERE, 'content', 'case-images', folder, 'movie.json')
+    if not os.path.exists(mj):
+        return None
+    m = json.load(open(mj, encoding='utf-8'))
+    for k in ('file', 'poster'):
+        if not os.path.exists(os.path.join(os.path.dirname(mj), m[k])):
+            raise SchemaError(f'site/content/case-images/{folder}: {m[k]} listed in movie.json but missing')
+    m['url'] = f'site/content/case-images/{folder}/movie.json'
     return m
 
 
@@ -1287,6 +1310,11 @@ def check_run_schema(runs):
     for i, r in enumerate(runs):
         who = (r.get('number') or r.get('id') or f'entry {i + 1}') if isinstance(r, dict) else f'entry {i + 1}'
         bad += [f'{who}: {m}' for m in schema_problems(r, SEARCH_SCHEMA)]
+    for i, r in enumerate(runs):   # a star list made ready for later must say so, or it would count as searched
+        if isinstance(r, dict) and r.get('status', 'done') != 'prepared' and r.get('funnel') and \
+                isinstance(r['funnel'][0], dict) and r['funnel'][0].get('label') == 'Stars listed':
+            bad.append(f"{r.get('number') or r.get('id') or f'entry {i + 1}'}: starts with \"Stars listed\", so it is a "
+                       'prepared star list: add "status: prepared" (it then does not count as stars searched)')
     if bad:
         raise SchemaError('site/content/runs.yaml does not match site/search.schema.json:\n  - ' + '\n  - '.join(bad))
 
@@ -1378,14 +1406,21 @@ def check_search_folders(runs, searches_dir=None):
 
 
 # Runs whose first step is a light-curve search of a fresh set of stars. Re-checks of known
-# objects (TOI re-vets, claims, catalogue cross-checks) and upside-down calibration runs are left out.
+# objects (TOI re-vets, claims, catalogue cross-checks), upside-down calibration runs and
+# prepared star lists (status: prepared, first step "Stars listed") are left out.
 PACE_LABEL = re.compile(r'(Stars|Eclipsing binaries) (searched|timed)')
+
+
+def searched_runs(runs):
+    """The runs that count as stars searched on the homepage: light-curve searches of fresh stars
+    that have run. Both the headline count and the stars-a-day figure use this one list."""
+    return [r for r in runs if r.get('status', 'done') != 'prepared' and PACE_LABEL.fullmatch(r['funnel'][0]['label'])]
 
 
 def search_pace(runs):
     """Stars searched per day, from site/content/runs.yaml: stars in light-curve searches,
     divided by the calendar days from the first search to the latest one (both counted)."""
-    rows = [r for r in runs if PACE_LABEL.fullmatch(r['funnel'][0]['label'])]
+    rows = searched_runs(runs)
     if not rows:
         return None
     dates = [datetime.date.fromisoformat(str(r['date'])) for r in rows]
@@ -1571,7 +1606,7 @@ def build():
         matrix.append(row)
 
     stats = {
-        'stars': sum(r['funnel'][0]['n'] for r in runs),
+        'stars': sum(r['funnel'][0]['n'] for r in searched_runs(runs)),
         'pace': search_pace(runs),
         'runs': len(runs),
         'cases': len(cases),

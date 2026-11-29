@@ -325,6 +325,26 @@ def test_images_have_alt_text(built):
             assert re.search(r'alt="[^"]+"', img), f'{path}: {img}'
 
 
+def test_case_movie_on_stowaway_page(built):
+    """Derek, 28 Nov 2026: the TESS image movie goes on Stowaway's page only, for now."""
+    page = read('cases', 'ttc-0003', 'index.html')
+    mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0003', 'movie.json'), encoding='utf-8'))
+    assert '<video' in page and 'src="movie.mp4"' in page and 'poster="movie-poster.png"' in page
+    assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page and f'One {mv["event"]}, frame by frame' in page
+    for f in ('movie.mp4', 'movie-poster.png'):
+        assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
+    assert '<video' not in read('cases', 'ttc-0007', 'index.html')
+
+
+def test_case_movie_missing_file_fails(tmp_path, monkeypatch):
+    d = tmp_path / 'content' / 'case-images' / 'TTC-9999'
+    d.mkdir(parents=True)
+    (d / 'movie.json').write_text(json.dumps({'file': 'movie.mp4', 'poster': 'movie-poster.png'}))
+    monkeypatch.setattr(site_build, 'HERE', str(tmp_path))
+    with pytest.raises(site_build.SchemaError, match='movie.mp4 listed in movie.json but missing'):
+        site_build.load_case_movie('TTC-9999')
+
+
 # ---- go-red: the schema check must be able to fail ----
 def good_case():
     path = os.path.join(ROOT, 'cases', 'TTC-0016', 'case.yaml')
@@ -699,6 +719,8 @@ def test_orbit_data_matches_the_fit_it_names():
     (lambda d: d['years'].__setitem__(4, d['years'][4] + 0.1), 'evenly spaced'),
     (lambda d: d.__setitem__('light', [0.5, 0.5, 0.5]), 'add up to 1'),
     (lambda d: d.__setitem__('source', 'cases/nowhere/best_fit.json'), 'not in the repository'),
+    (lambda d: d.__setitem__('sizes', [6, 0, 9]), 'drawn disc sizes'),
+    (lambda d: d.__setitem__('caveat', ''), 'line of text'),
 ])
 def test_broken_orbit_data_is_rejected(breaker, why):
     f = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'orbit-sim.json')))[0]
@@ -836,6 +858,38 @@ def test_stars_per_day_counts_only_light_curve_searches():
     assert (pace['stars'], pace['days'], pace['searches'], pace['per_day']) == (900, 3, 2, 300)
 
 
+def test_prepared_star_lists_do_not_count_as_stars_searched():
+    # Go-red: TTS-0058 and TTS-0059 are the same 57,165-star Gaia DR4 list, made ready but not yet
+    # searched; counted as searched they put 177,119 on the homepage on 28 Nov 2026.
+    runs = [{'date': '2026-11-24', 'funnel': [{'label': 'Stars searched', 'n': 300}]},
+            {'date': '2026-11-28', 'status': 'prepared', 'funnel': [{'label': 'Stars listed', 'n': 57165}]},
+            {'date': '2026-11-28', 'status': 'prepared', 'funnel': [{'label': 'Stars searched', 'n': 57165}]},
+            {'date': '2026-11-25', 'funnel': [{'label': 'Stars searched', 'n': 600}]}]
+    assert [r['funnel'][0]['n'] for r in site_build.searched_runs(runs)] == [300, 600]
+    pace = site_build.search_pace(runs)
+    assert (pace['stars'], pace['days'], pace['searches']) == (900, 2, 2)
+
+
+def test_a_star_list_without_status_prepared_stops_the_build():
+    run = yaml.safe_load(open(os.path.join(site_build.HERE, 'content', 'runs.yaml')))
+    listed = [r for r in run if r['funnel'][0]['label'] == 'Stars listed']
+    assert listed and all(r.get('status') == 'prepared' for r in listed)
+    bad = dict(listed[0]); bad.pop('status')
+    with pytest.raises(site_build.SchemaError, match='status: prepared'):
+        site_build.check_run_schema([bad])
+
+
+def test_home_headline_and_pace_count_the_same_stars(built):
+    runs = yaml.safe_load(open(os.path.join(site_build.HERE, 'content', 'runs.yaml')))
+    rows = site_build.searched_runs(runs)
+    stars = sum(r['funnel'][0]['n'] for r in rows)
+    assert stars == site_build.search_pace(runs)['stars']
+    assert all(r.get('status', 'done') != 'prepared' for r in rows)
+    home = read('index.html')
+    assert f'<b>{stars:,}</b><span>stars searched in {len(rows)} light-curve searches' in home
+    assert f'{stars:,} in {len(rows)} light-curve' in home
+
+
 def test_home_lists_only_the_highlights(built):
     home = read('index.html')
     cases = [yaml.safe_load(open(f)) for f in glob.glob(os.path.join(site_build.ROOT, 'cases', '*', 'case.yaml'))]
@@ -942,6 +996,16 @@ def test_code_names_show_next_to_the_catalogue_id(built):
     for listing in (('cases', 'index.html'), ('index.html',)):
         assert '<span class="codename">Goliath</span>' in read(*listing)
     assert '<span class="codename">Scorch</span> <span class="catid">TOI-7900.01</span>' in read('cases', 'index.html')
+
+
+def test_every_case_explains_its_code_name(built):
+    # Derek, 28 Nov 2026: each case page says in one line why its code name fits.
+    import yaml
+    for f in sorted(glob.glob(os.path.join(ROOT, 'cases', 'TTC-*', 'case.yaml'))):
+        c = yaml.safe_load(open(f))
+        assert str(c.get('code_name_why', '')).strip(), f'{f}: add code_name_why'
+    page = read('cases', 'ttc-0003', 'index.html')
+    assert '<p class="codewhy"><strong>Behind the name:</strong> Its eclipses first showed up hidden' in page
 
 
 def test_duplicate_code_name_is_rejected(monkeypatch):

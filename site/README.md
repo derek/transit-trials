@@ -44,6 +44,7 @@ name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
 aka: HD 12345               # optional
 number: TTC-0007            # case number (Transit Trials Case), 4 digits, never reused; must match the folder name
 code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
+code_name_why: A small, cool red dwarf that glows faintly, like an ember.   # one plain sentence, shown under the name
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
 versions:                   # case versions, oldest first (docs/VERSIONING.md); the build checks every rule
@@ -179,10 +180,28 @@ Preview one picture with `python3 site/art.py <TIC number> > /tmp/art.svg`.
 If a case folder holds `orbit-sim.json`, its page gets an orbit player ("Watch the orbits", drawn by
 `site/static/orbit.js`). The file lists the fitted orbits every half year: `masses`, `radii`, `light`
 (three shares adding up to 1), `limb`, `names`, `measured_years`, `start_year`, `years`, `columns` and
-`rows`, plus `source` (the fit it came from) and `made_by` (the script that wrote it). The build
+`rows`, plus `source` (the fit it came from) and `made_by` (the script that wrote it). Optional: `sizes` (drawn disc sizes in the top view, pair star 1, pair star 2, third star; default `[6, 4.5, 9]`, for a bright third star) and `caveat` (one plain-language line shown under the player). The build
 refuses a file with missing keys, uneven years or impossible orbits. For TIC 300560295 it is written
-by `cases/TTC-0006/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
+by `cases/TTC-0006/orbit-model/scripts/make_sim.py`, for TIC 167208380 by `cases/TTC-0004/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
 `measured_years` are labelled as the model's forecast.
+
+### TESS image movie (optional)
+`site/content/case-images/<folder>/movie.json` puts a short movie of real TESS images through one eclipse
+or dip under the pictures in "What we see". `python3 site/tools/make_case_movie.py <folder> --sector N --near BTJD
+--period P [--t0 T0] [--own-depth "<the star's own depth in words>"] [--neighbour TIC] [--label-brightest]`
+writes `movie.mp4`, `movie-poster.png` and `movie.json` (sector, ephemeris, frames used, the fade and the
+frame-to-frame noise in the target's pixel, the exact command); the page caption takes its numbers from
+`movie.json`. Without `--t0`, `--near` is taken as the middle of the event and refined to the faintest
+point. "Normal brightness" for each pixel is a gentle curve through the frames well outside the event, so slow
+drifts and scattered light don't show as change. Eclipsing pairs and triples say "eclipse"; other kinds say
+"dip". The tool refuses an event whose fade in the target pixel is under 2% or under 5 times the frame
+noise, so only events you can see by eye get a movie. Run by hand (it needs MAST through the shared cache);
+the output is committed. The build refuses a `movie.json` whose files are missing.
+
+Movies so far (28 Nov 2026; Derek asked for one wherever possible): Graze, Metronome, Stowaway, Jitter,
+Trinity, Carousel, Waltz, Anchor, Beacon. The commands are in each `movie.json`. Every other case's dip is
+too shallow in a single TESS pixel (Ember's 2.9% transit fades its pixel by about 1%, under the frame noise;
+Mask's eclipse by 1.4%).
 
 ### charts.json
 
@@ -212,6 +231,7 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
   date: 2026-12-01          # YYYY-MM-DD, the day it ran
   finished_utc: 2026-12-01T14:30:00Z   # optional; else the utc in the folder's provenance.json
   kind: planets             # planets | stars (eclipsing binaries, third stars, other star systems)
+  status: done              # optional: done (default) | prepared (a star list or groundwork; never counted as stars searched)
   sample: 3,000 red dwarfs with 10 or more TESS sectors
   result: Clean negative. No new signal passed the gates
   funnel:                   # counts at each stage, in order; start with "Stars searched" for a fresh light-curve search
@@ -229,6 +249,13 @@ its source or in its folders list, that ids and numbers are unique, and that eve
 is claimed by some search. Funnel counts are whole numbers; a funnel `label:` or `note:` holding a comma or
 a colon must be quoted, or YAML splits it (this once turned a label into an unknown field).
 The search's kinds are read from the schema (`build.RUN_KINDS`).
+
+**Stars searched on the homepage.** The headline count and the stars-a-day figure add up the first funnel
+step of the same searches (`build.searched_runs`): runs whose first step is "Stars searched", "Eclipsing
+binaries searched" or "... timed", and whose `status` is not `prepared`. Re-checks of known signals,
+upside-down copies and prepared star lists (start their funnel with "Stars listed" and set
+`status: prepared`) are listed on the Searches page but not counted. A star searched by two searches
+counts twice.
 
 **Provenance.** Each `provenance.json` under `searches/` is checked against
 [`provenance.schema.json`](provenance.schema.json): the fields `tools/provenance.py` writes (`utc`,

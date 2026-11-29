@@ -25,6 +25,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Gaia DR3 transit candidates | Gaia's 214 `vari_planetary_transit` stars | [`searches/TTS-0041/README.md`](../searches/TTS-0041/README.md) |
 | Gaia DR3 low-mass companions | 783 stars with a Gaia wobble companion under 80 Jupiter masses | [`searches/TTS-0042/README.md`](../searches/TTS-0042/README.md) |
 | Gaia DR4 black hole companions (pre-registered 28 Nov) | DR3 rehearsal: 1,902 heavy-wobble orbits, 7 known answers | [`docs/gaia_dr4_black_holes/README.md`](gaia_dr4_black_holes/README.md) |
+| Gaia DR4 snapshot windows for test N6 (28 Nov) | 24 periodic cases, 3,098 predicted Gaia looks | [`docs/gaia_dr4_n6_windows/README.md`](gaia_dr4_n6_windows/README.md) |
 | Heartbeat stars | 210 hot stars near the south ecliptic pole | [`searches/TTS-0046/README.md`](../searches/TTS-0046/README.md) |
 | Settle leads | TIC 167304040 (third star), TOI-7900, 7879, 7737, 7673, 7930.02 | [`searches/TTS-0029/PROCESS_NOTES.md`](../searches/TTS-0029/PROCESS_NOTES.md) |
 | Hidden third stars, round 2 | 363 detached TESS eclipsing pairs (north ecliptic pole + southern band) | [`searches/TTS-0061/PROCESS_NOTES.md`](../searches/TTS-0061/PROCESS_NOTES.md) |
@@ -239,6 +240,21 @@ From the stellar re-test:
 - A third star of about a solar mass or more must add light. Check third light in the two-star eclipse fit and Gaia's absolute brightness against the pair's; no extra light contradicts the third star (or means a dark one).
 - **Weigh the eclipsing pair from archive spectra before quoting the third star's mass.** The minimum mass depends on the pair's mass: an assumed 2.4-2.8 Suns gave 1.2 Suns, one public GALAH spectrum gave 1.9 Suns for the pair and moved it to 1.0. Look up GALAH, RAVE, TESS-HERMES and the Gaia DR3 two-body tables for every eclipsing-binary case; cross-correlate a high-resolution spectrum with a sharp-lined single star of similar temperature from the same survey. Never trust a survey's single-star velocity, temperature or metallicity for a double-lined star, and check Gaia's double-lined solution (its period can be wrong: 0.756 d against 5.819 d here). Plant fake third stars in the line profile before writing "no third star seen" (code: `cases/TTC-0005/spectrum/`; tests `spectrum.double_lined`, `spectrum.third_lines`).
 
+**Fast third stars: a full orbit model** (Jitter orbit fit, 28 Nov; [notes](../cases/TTC-0004/orbit-model/README.md)):
+- When the timing shifts are larger than light travel can explain (hours, not minutes), the third star is close enough to pull the pair's own orbit. Fit an N-body model (`rebound`, the pair and third star together) to every eclipse time, plus the eclipse depth or impact parameter, which also changes as the pair's orbit turns.
+- Time the second eclipse too once the period check finds it: it gives the pair's eccentricity and orientation, which the main eclipses alone leave free.
+- Give the eclipse-shape scale a physical prior (the star's size from the TIC and Gaia FLAME); without one it ran to its bound. If the data still pull away from the prior, mark the quantities that depend on the pair's tilt as not trusted.
+- Search periods widely (here 70-3,000 d, and short periods) and quote how much worse the next-best answer is.
+- Plant two orbits unlike the best fit and recover them from scratch, not only the best fit: here a 700-day orbit came back, a 1,300-day one only roughly.
+- When forecasting a Gaia photocentre wobble, include the third star's own light (it shrinks the wobble: 1.16 to 0.98 mas here).
+- Test names: `etv.period_check`, `etv.orbit_fit`, `etv.holdout_forecast`, `etv.injection_recovery`.
+
+**Full three-star model of a timing case** (Metronome, 28 Nov; [notes](../cases/TTC-0002/orbit-model/README.md)):
+- Reuse Carousel's gravity-and-eclipse model (`cases/TTC-0006/orbit-model/scripts/photodyn.py`); import it, don't copy it. Find the outer orbit first with a cheap timing-only fit from a few hundred random orbits (each window timed against one fixed eclipse shape), then fit every eclipse point from the best few. Random starts straight into the full fit mostly stall in worse minima.
+- When Gaia DR3 has a double-lined orbit for the pair, use it as the mass prior (both speeds weigh the pair), with its errors widened because Gaia assumed a constant average speed.
+- Weigh the third star's light three ways and report all three: the eclipse shapes (third light free and held fixed), the system's total brightness against the pair's from the fitted sizes, and Gaia DR3's acceleration solution re-made from Gaia's predicted look times and scan directions (`gaia_scan.py`, GOST file in `docs/gaia_dr4_n6_windows/`). The masses barely depend on it; Gaia's loop size depends on it entirely.
+- A published pulsation frequency can be the orbit's own harmonic: divide it by the orbit frequency before treating it as pulsation (Metronome's 0.50 per day is exactly twice its orbit frequency).
+
 **Pixel test when the target control wobbles** (settle-leads run): inject fakes of the real lost light on the target *and* on the named neighbour at 3-5 other phases (five or more is better) and compare the real dip's score with both sets. The neighbour is excluded only if the real dip sits more than 3 scatters from the neighbour fakes and less than 3 from the target fakes; if the two sets overlap the test has no power (*unmeasured*). Use every sector, not a sub-sample. This is a case script (`searches/TTS-0029/scripts/pixel/`), not a toolkit gate yet; promoting it is a testing-flow PR.
 
 ## Step 8b. Special searches
@@ -308,6 +324,19 @@ From the stellar re-test:
 - Use the mass function's lower 2σ bound (> 3 Suns). It needs no star mass, and a glowing partner would only make it heavier. Where a star mass is needed, use its lowest value (Gaia's FLAME masses can be badly off for giants: BH2 2.6 vs 1.07 Suns).
 - Bad orbit fits are the main trap: very stretched orbits and implied masses of 100+ Suns. Check that Gaia's own speeds swing as much as the wobble predicts, and refit the positions ourselves from scratch, with time-shuffled copies as the upside-down run.
 - Test a hidden *pair* of ordinary stars, not just one, as the alternative to a dark partner.
+- Our own refit (GB5, `bh_gb5.py`, 28 Nov): fit DR4's per-transit along-scan positions from a periodogram plus 20 random starting periods, never from the Gaia team's orbit; the upside-down copies shuffle the single-star residuals among transits (scan geometry kept); go-red self-test: a planted orbit must pass, its time-shuffled copy and a no-orbit star must fail.
+- The mass function is far below the partner's real mass when the visible star is Sun-like, so neutron-star partners (1.3-1.9 Suns) give mass functions of only ~0.3-0.9 Suns: don't expect them on a list cut on the mass function alone (TTS-0064).
+
+**Self-lensing flashes** (brightenings from a white dwarf lensing its partner, 28 Nov, [`searches/TTS-0067/`](../searches/TTS-0067/README.md)):
+- Sample: Gaia DR3 orbits whose wobble is too big for any partner that shines (AMRF above the one-star and close-pair limits, Shahaf et al. 2019) and whose tilt is 80-100 degrees.
+- Search the flipped light curve (2 - flux) with the toolkit's single-dip search; the upside-down run is the same search on the unflipped light curve. Flip before any processing so both runs are detrended and clipped the same way (the single-dip detrend protects dips, so searching with `sign=-1` would treat the two runs differently).
+- Apply the frozen single-dip quality gates to real, upside-down and fake events alike. Expect real eclipses in the upside-down run: on these stars they set the short-event cutoff (181 here), and they are leads in their own right (a dip of several percent means the dark partner is probably a pair of stars).
+- Predicted flashes are often longer than the search's 15-h longest box (median 13.6 h here); quote the expected number of lined-up stars next to the result.
+
+**Gaia snapshots inside a dip** (test N6 prep, 28 Nov; [docs/gaia_dr4_n6_windows](gaia_dr4_n6_windows/README.md)):
+- Gaia's look times come from ESA's forecaster GOST (one CSV upload for all stars; covers all of DR4). Checked against Gaia DR3's real snapshots: 94% of predicted looks are there and times agree to about 20 s, so expect a few predicted looks to be missing in DR4.
+- Measure every case's dip schedule the same way (per-sector dip times, straight line, errors scaled up by the scatter) and carry the catalogue's schedule back too; use the larger error plus the gap between the two.
+- A snapshot counts as in the dip only if it is inside it for every timing the errors allow (3 sigma, plus timing swings for triples). If the allowed range is as wide as the dip, it is *window too wide*: unmeasured, never a pass.
 
 ## Step 9. Reporting
 

@@ -250,7 +250,12 @@
     function drawCurve(o, ecl) {
       var g = setup(el.lc, 200), ctx = g.ctx, gap = 18, padL = 42, padT = 46, padB = 30;
       var pw = (g.w - padL - gap - 8) / 2, ph = g.h - padT - padB;
-      var titles = ['Deep eclipse: small star in front', 'Shallow eclipse: small star behind'];
+      // name each eclipse by its measured depth: near-twin pairs have two almost equal eclipses, and in some
+      // pairs the eclipse with the small star behind is the deeper one
+      var d0 = ecl[0].depth, d1 = ecl[1].depth, twin = Math.abs(d0 - d1) < 0.15 * Math.max(d0, d1);
+      var titles = twin ? ['One eclipse: small star in front', 'Other eclipse: small star behind']
+        : d0 >= d1 ? ['Deep eclipse: small star in front', 'Shallow eclipse: small star behind']
+        : ['Shallow eclipse: small star in front', 'Deep eclipse: small star behind'];
       ecl.forEach(function (e, n) {
         var x0 = padL + n * (pw + gap);
         function X(h) { return x0 + (h + WIN) / (2 * WIN) * pw; }
@@ -280,6 +285,8 @@
       var d = ecl[0].depth, s = ecl[1].depth, txt;
       if (d < 0.0005 && s < 0.0005) txt = 'No eclipses from Earth: the two stars pass above and below each other.';
       else if (s < 0.0005) txt = 'One eclipse per orbit dims the light by ' + pc(d) + '; the other line-up still misses.';
+      else if (Math.abs(d - s) < 0.15 * Math.max(d, s)) txt = 'Each orbit has two eclipses of almost the same depth (' + pc(d) + ' and ' + pc(s) + ' dimmer).';
+      else if (s > d) txt = 'Each orbit has a deep eclipse (' + pc(s) + ' dimmer, small star behind) and a shallow one (' + pc(d) + ').';
       else txt = 'Each orbit has a deep eclipse (' + pc(d) + ' dimmer) and a shallow one (' + pc(s) + ').';
       txt = yr + ', ' + when + '. ' + txt + ' The pair’s orbit is ' + off + '° away from exactly edge-on.';
       if (txt !== lastRead) { lastRead = txt; el.read.textContent = txt; }

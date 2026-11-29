@@ -1,0 +1,35 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "extra_packages": {
+  "rebound": "5.2.3"
+ },
+ "git_dirty": true,
+ "git_sha": "eb7eebc3ed3e9271389b1080e32ff008a970c189",
+ "inputs": {
+  "cases/TTC-0002/orbit-model/data/best_fit.json": "697526c76cb5b0ff40aae913de134bd3ef3a5e1d27be3c1085ff1a00bf9130d0",
+  "cases/TTC-0002/orbit-model/data/eclipse_times.csv": "618d2431e2f4f389c2406a538fa04f34f5d3b2ec9939b751d2901d7b82df5069",
+  "cases/TTC-0002/orbit-model/data/headline.json": "df89c33517a3f41d098298938f48efcfa4f85993b08c9ce88547ad8a642f9786",
+  "docs/gaia_dr4_n6_windows/gost_2026-11-28.csv": "0986f48bb399cbeb65a2def0d2c945b973e957ae9b4f6e7f954c1d0e10da3a58",
+  "searches/TTS-0002/stellar-retest-2026-11-26/data/eclipse_times_TIC55369219_pri.csv": "a581e39033b68a7c65bbc6ff973a5e3a58452a22491e4c3f6d22fe5f30e506e0",
+  "searches/TTS-0002/stellar-retest-2026-11-26/data/eclipse_times_TIC55369219_sec.csv": "7463b89d515c57d9f2ece4b9800c520bbe99b50aa265f5c7ac24f5551ad14114"
+ },
+ "light_curves": "30 SPOC 2-minute sectors via MAST download API (archive.stsci.edu refused connections), see scripts/getlc_alt.py",
+ "mcmc": "14,280 steps x 40 walkers; split R-hat up to 1.76 (not fully settled)",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "triple-orbit-model-tic55369219",
+ "utc": "2026-11-28T23:23:19Z"
+}

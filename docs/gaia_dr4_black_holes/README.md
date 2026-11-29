@@ -99,6 +99,25 @@ The working copies are in the project files: gates and test in `discovery-gaia-d
 `discovery-gaia-dr4/blackholes/` (rehearsal inputs, scripts and `HASHES.txt`). The copies here are identical
 (same hashes) and are what fixes the date publicly. The test's import path points at the project-files copy.
 
+## Addendum, 28 Nov 2026 (`prereg_bh_v1_addendum.yaml`, search TTS-0064)
+
+Added before DR4, as the plan allowed; no cut or gate was changed.
+
+- **32 more known answers.** One bad orbit from the Gaia BH1 paper's appendix E (the other three of its four are
+  already in v1), 10 orbits that El-Badry et al. 2024 showed were wrong with speed measurements, and their 21
+  neutron-star candidates (partners of 1.3-1.9 Suns, incl. Gaia NS1). On DR3 numbers **32 of 32 come out right**:
+  all fail GB1, so none reaches the black hole list (`known_answers_addendum_dr3.csv`). 39 of 39 in all.
+- **An expectation that was wrong.** v1 expected the neutron-star candidates on the 1-3 Sun "mass gap" list. None
+  of the 21 is there: the list uses the lowest dark mass the wobble allows (the mass function, 0.07-0.92 Suns for
+  these), which for a Sun-like visible star is far below the partner's true mass. The list is information only, so
+  the search is unchanged; a better list needs a v2 file and Derek's look.
+- **GB5 code** (`bh_gb5.py`, self-test `test_bh_gb5.py`): our own orbit fit of DR4's per-transit along-scan
+  positions (`epoch_astrometry`, draft data model section 3.1), started from a periodogram and 20 random periods,
+  never from the Gaia team's answer, with 200 time-shuffled copies and a leave-one-year-out check. Self-test on fake
+  data: see `searches/TTS-0064/README.md`.
+- Test names `bh.GB0`-`bh.GB6` are registered (`tools/verdicts/tests.csv`); the DR3 rehearsal of all 39 is in the
+  verdicts table (run `2026-11-28_gaia-dr3-bh-rehearsal_c241da`).
+
 ## Sources
 
 - El-Badry et al. 2023, MNRAS 518, 1057, "A Sun-like star orbiting a black hole" (Gaia BH1), arXiv:2209.06833
@@ -106,3 +125,4 @@ The working copies are in the project files: gates and test in `discovery-gaia-d
 - Gaia Collaboration, Panuzzo et al. 2024, A&A 686, L2, "Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry" (Gaia BH3)
 - Shahaf et al. 2023, MNRAS 518, 2991, "Triage of the Gaia DR3 astrometric orbits. I.", arXiv:2209.00828
 - Halbwachs et al. 2023, A&A 674, A9 (Gaia DR3 astrometric binary processing; the precision cuts, often cited as Halbwachs et al. 2022)
+- El-Badry et al. 2024, OJAp 7, 58, "A population of neutron star candidates in wide orbits from Gaia astrometry", arXiv:2405.00089
