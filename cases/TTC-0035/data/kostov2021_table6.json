@@ -1,0 +1,24 @@
+{
+ "what": "Published parameters of TIC 454140642 (median values), copied by hand from Kostov et al. 2021, ApJ 917, 93, Table 6 (photodynamical solution) and Table 1 (temperatures, age); arXiv:2105.12586 source, fetched 2026-11-29.",
+ "paper": "https://ui.adsabs.harvard.edu/abs/2021ApJ...917...93K/abstract",
+ "epoch_bjd": 2458437.5,
+ "note": "Orbital elements are osculating (instantaneous) values at the epoch; the paper warns the periods are not for timing. Mean eclipse periods are from Table 2 (global fit).",
+ "orbits": {
+  "A":  {"P_days": 13.61594, "P_err": 0.00016, "a_rsun": 31.87, "i_deg": 87.55, "e": 0.07449, "omega_deg": 161.21, "tau_bjd": 2458437.0411, "Omega_deg": -0.13, "mean_eclipse_period_days": 13.6239},
+  "B":  {"P_days": 10.39063, "P_err": 0.00008, "a_rsun": 26.27, "i_deg": 87.52, "e": 0.02700, "omega_deg": 190.89, "tau_bjd": 2458443.3691, "Omega_deg": 0.0, "mean_eclipse_period_days": 10.3928},
+  "AB": {"P_days": 432.1, "P_err": 0.5, "a_rsun": 400.0, "i_deg": 87.69, "e": 0.32285, "omega_deg": 325.77, "tau_bjd": 2459070.05, "Omega_deg": -0.15}
+ },
+ "mutual_inclination_deg": {"A_vs_B": 0.25, "A_vs_AB": 0.37, "B_vs_AB": 0.47},
+ "apsidal_period_years_numerical": {"A": 70, "B": 97, "AB": 472},
+ "stars": {
+  "Aa": {"mass": 1.195, "radius": 1.255, "teff": 6434, "tess_light": 0.305},
+  "Ab": {"mass": 1.146, "radius": 1.161, "teff": 6303, "tess_light": 0.246},
+  "Ba": {"mass": 1.146, "radius": 1.161, "teff": 6303, "tess_light": 0.247},
+  "Bb": {"mass": 1.105, "radius": 1.091, "teff": 6188, "tess_light": 0.204}
+ },
+ "age_gyr": 1.945,
+ "metallicity_feh": -0.039,
+ "distance_pc_photodynamical": 357,
+ "distance_pc_gaia_edr3": 358.9,
+ "systemic_velocity_kms": 25.97
+}

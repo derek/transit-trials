@@ -1,0 +1,137 @@
+schema: 1
+id: TIC 454140642
+name: TYC 74-1254-1
+aka: TIC 454140642, Gaia DR3 3255659981455492608
+number: TTC-0035
+code_name: Quartet
+code_name_why: "Four Sun-like stars in two eclipsing pairs that circle each other, all in almost the same flat plane."
+kind: quadruple-star
+verdict: survives
+found: {date: 2026-11-29, run: known-quadruple-tic454140642}
+origin: external
+sources:
+  - label: "Kostov et al. 2021, ApJ 917, 93"
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJ...917...93K/abstract
+    fetched: 2026-11-29
+    claim: "Reports TIC 454140642 as a compact, coplanar quadruple of two eclipsing pairs (13.624 and 10.393 days) that orbit each other every 432 days, with all four stars seen in its spectra."
+headline: A known system of four stars in two eclipsing pairs. The published orbits still predict where its eclipses fall, five years on.
+summary: |
+  TYC 74-1254-1 looks like one ordinary star, about 1,170 light-years away. It is
+  really four stars, each a little heavier than the Sun, in two pairs. In each pair the two stars pass in front
+  of each other, so TESS sees two sets of eclipses at once: one pair every 13.6 days, the other every 10.4 days.
+  The two pairs also circle each other every 432 days, coming within about 1.3 times the Earth-Sun distance.
+  Kostov and colleagues worked all of this out in 2021, from TESS, older sky surveys, telescopes on the ground and
+  spectra that show the lines of all four stars. This is their find, not ours. All three orbits lie in almost
+  exactly the same plane, flatter than our own solar system.
+
+  What we add is a check. TESS came back to the star from November 2025 to January 2026, almost five years after the
+  paper's last data. Pair A's eclipses now arrive about three hours earlier than a fixed schedule would put them,
+  because the two pairs pull on each other. We started the four stars on the paper's orbits, let gravity run for
+  five years, and the predicted eclipse times landed within about 4 minutes of the ones TESS recorded.
+status_line: "Known quadruple star (Kostov et al. 2021). Our check: the published orbits, run forward with gravity, predict the 2025 TESS eclipses to about 4 minutes, where a fixed schedule misses by more than 3 hours."
+why_it_matters: "Only a handful of systems are known where two eclipsing pairs orbit each other this closely, and their eclipses let astronomers weigh all four stars."
+art:
+  scene: quad
+  stars:
+    - {teff: 6434, mass: 1.195, radius: 1.255}
+    - {teff: 6303, mass: 1.146, radius: 1.161}
+    - {teff: 6303, mass: 1.146, radius: 1.161}
+    - {teff: 6188, mass: 1.105, radius: 1.091}
+  source: "Kostov et al. 2021, Table 6 (data/kostov2021_table6.json)"
+facts:
+  - {label: Eclipsing pair A, value: "every 13.62 days: stars of 1.20 and 1.15 Suns", note: "the two stars are 0.15 times the Earth-Sun distance apart; the orbit is slightly oval (eccentricity 0.074)", source: data/kostov2021_table6.json}
+  - {label: Eclipsing pair B, value: "every 10.39 days: stars of 1.15 and 1.11 Suns", note: "0.12 times the Earth-Sun distance apart; eccentricity 0.027", source: data/kostov2021_table6.json}
+  - {label: Outer orbit, value: "432 days (1.18 years), eccentricity 0.32", note: "the two pairs come within 1.26 and go out to 2.46 times the Earth-Sun distance", source: data/kostov2021_table6.json}
+  - {label: Flatness, value: "all three orbits within half a degree of each other", note: "mutual tilts 0.25, 0.37 and 0.47 degrees", source: data/kostov2021_table6.json}
+  - {label: Eclipse depths, value: "8.2% to 9.5% each, as TESS saw them in 2025", note: "each star gives a fifth to a third of the light, so no single eclipse goes deeper; when both pairs eclipse at once the dips add up", source: data/tess_eclipses.csv}
+  - {label: Star sizes and temperatures, value: "1.09 to 1.26 times the Sun's width, 6,190 to 6,430 K", note: "slightly hotter than the Sun; about 1.9 billion years old", source: data/kostov2021_table6.json}
+  - {label: Timing forecast, value: "2025 eclipses predicted to 4.3 minutes (rms)", note: "a fixed schedule misses by 129 minutes rms", source: data/compare.json}
+  - {label: Distance, value: "about 1,170 light-years (Gaia parallax 2.786 mas)", source: data/kostov2021_table6.json}
+tests:
+  - {test: retime, outcome: pass, result: "We timed 28 eclipses ourselves in TESS sectors 5, 32 and 98. Of the 15 clean ones from 2018-2020 that the paper also timed, 12 agree with its times to within 1 minute; three of pair B's shallower eclipses in December 2020 come 4 to 6 minutes later in our timing. (source: ../../cases/TTC-0035/data/tess_eclipses.csv)"}
+  - {test: holdout, outcome: pass, result: "The paper's orbits, run forward with gravity from 2018, predict the 9 clean TESS eclipses of Nov 2025 - Jan 2026 to 4.3 minutes (rms), against 2.2 minutes on the 2018-2020 eclipses and 129 minutes for a fixed schedule. Rule set before the comparison: under 3 times the 2018-2020 error and under half the fixed schedule's. The paper's two starting periods had to be nudged first (by 0.0029 and 0.0013 days) to match its own eclipse times. (source: ../../cases/TTC-0035/data/compare.json)"}
+  - {test: pixels, outcome: pass, result: "The centre of the star's light in TESS's 2-minute images does not move during either pair's eclipses: 0.002 ± 0.008 arcseconds for pair A (8 eclipses) and 0.014 ± 0.021 for pair B (10). Any other star making these 9% eclipses would have to sit within about an arcsecond of the target. Kostov et al. found both sets on target too. (source: ../../cases/TTC-0035/data/centroid.json)"}
+  - {test: independent, label: "Four stars in the spectra", outcome: pass, result: "Kostov et al. 2021 saw four sets of lines in spectra from the 1.5 m telescope at the Whipple Observatory: each pair's two stars swing to and fro on their own period, and the two pairs' average speeds drift in opposite directions over 432 days, as two pairs bound to each other must."}
+  - {test: known, outcome: info, result: "Known: Kostov et al. 2021 (ApJ 917, 93) reported and measured the system. Not a NASA TESS candidate (TOI) or community candidate (CTOI) (lists fetched 29 Nov 2026); NASA's 2-minute pipeline flagged its eclipses as 8 signals in sectors 32 and 98, as it does for many eclipsing stars."}
+caveats:
+  - "Everything about the four stars (masses, sizes, orbits) is the published model, not our measurement. We checked only that it still predicts the eclipse times."
+  - "The paper's table gives the orbits' starting periods to 0.0002 days, but put into a gravity model exactly as printed, they drift from the paper's own eclipse times by hours within two years. The paper warns that these are instantaneous values not meant for timing. We nudged the two starting periods by 0.0029 and 0.0013 days to match the paper's eclipse times before forecasting; nothing was fitted to the 2025 data."
+  - "Our gravity model is plain Newtonian gravity for four point masses (no tides or relativity), which by the paper's numbers add only about a thousandth to how fast the orbits turn."
+next_steps:
+  - "TESS may return to this part of the sky; each new sector is another free test of the published orbits."
+figures:
+  - {src: figures/lightcurve_s98.png, alt: "TESS light curve from November 2025 to January 2026 with about a dozen dips of 8 to 10%, labelled A or B by pair, and two places where both pairs eclipse at nearly the same time.", caption: "TESS sector 98 (2-minute data): pair A's eclipses (blue labels) and pair B's (orange). Twice both pairs eclipse at almost the same time (A+B); the second of those falls at the edge of a gap in the data."}
+  - {src: figures/timing.png, alt: "Two panels of eclipse times against a fixed schedule from 2008 to 2027. Pair A's drift from 10 hours late to 3 hours early with small wiggles; pair B's swing by about an hour every 432 days. Open circles from the paper and black diamonds from 2025 sit on the model lines.", caption: "Eclipse times minus a fixed schedule, for each pair (lines: the published orbits run forward with gravity; circles: the paper's eclipse times; diamonds: our 2025 TESS times, which the paper never saw). Pair A's two kinds of eclipse drift apart because its oval orbit slowly turns, and both drift because pair B's pull changes its average period; pair B's swing every 432 days is mostly pair A's pull, plus the light-travel time across the outer orbit."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Kostov et al. 2021 (paper), href: "https://ui.adsabs.harvard.edu/abs/2021ApJ...917...93K/abstract"}
+follow_up:
+  - {who: data, when: "next TESS visit", what: "Time the eclipses in the next TESS sector and compare them with the published orbits again."}
+literature:
+  checked: '2026-11-29'
+  searched: "Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX; literature/literature_lookup.json), 29 Nov 2026: 15 papers. We read where each mentions the star (arXiv full text, or the abstract for Zasche 2025)."
+  items:
+  - label: Kostov et al. 2021, ApJ 917, 93
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJ...917...93K/abstract
+    id: 2021ApJ...917...93K
+    says: Reports and fully models the system - two eclipsing pairs (13.624 and 10.393 days) orbiting each other every 432 days, all four stars' masses and sizes, three orbits aligned within half a degree, from TESS, WASP, ASAS-SN, ground-based eclipse timing and spectra.
+  - label: Kostov et al. 2022, ApJS 259, 66
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..259...66K/abstract
+    id: 2022ApJS..259...66K
+    says: Lists it as TGV-89, a confirmed 2+2 quadruple, in a catalogue of 97 eclipsing quadruple candidates from TESS.
+  - label: Tokovinin 2021, Universe 7, 352
+    url: https://ui.adsabs.harvard.edu/abs/2021Univ....7..352T/abstract
+    id: 2021Univ....7..352T
+    says: Lists it among compact 2+2 quadruples (432-day outer orbit) and as an example of coplanar orbits.
+  - label: Southworth 2021, Universe 7, 369
+    url: https://ui.adsabs.harvard.edu/abs/2021Univ....7..369S/abstract
+    id: 2021Univ....7..369S
+    says: A review of binary stars seen from space; cites it as an outstanding example of two eclipsing pairs whose four stars can all be measured.
+  - label: Borkovits 2022, Galaxies 10, 9
+    url: https://ui.adsabs.harvard.edu/abs/2022Galax..10....9B/abstract
+    id: 2022Galax..10....9B
+    says: A review of eclipsing stars in multiple systems; lists it among the few compact double eclipsing pairs.
+  - label: Pejcha et al. 2022, A&A 667, A53
+    url: https://ui.adsabs.harvard.edu/abs/2022A%26A...667A..53P/abstract
+    id: 2022A&A...667A..53P
+    says: Cites its well-aligned orbits when discussing another double eclipsing system (CzeV343).
+  - label: Powell et al. 2022, ApJ 938, 133
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJ...938..133P/abstract
+    id: 2022ApJ...938..133P
+    says: Mentions it as a compact, nearly coplanar quadruple whose pairs come within 1 AU of each other.
+  - label: Kostov et al. 2023, MNRAS 522, 90
+    url: https://ui.adsabs.harvard.edu/abs/2023MNRAS.522...90K/abstract
+    id: 2023MNRAS.522...90K
+    says: Compares a newer quadruple with it (the closest to coplanar known) and reuses its modelling method.
+  - label: Pribulla et al. 2023, MNRAS 524, 4220
+    url: https://ui.adsabs.harvard.edu/abs/2023MNRAS.524.4220P/abstract
+    id: 2023MNRAS.524.4220P
+    says: Notes that its three orbits, like those of other compact TESS quadruples, are aligned within a degree.
+  - label: Borkovits & Mitnyan 2023, Universe 9, 485
+    url: https://ui.adsabs.harvard.edu/abs/2023Univ....9..485B/abstract
+    id: 2023Univ....9..485B
+    says: Cites the 2021 paper in a review of slow orbit changes in tight multiple stars; no new measurement of this star.
+  - label: Powell et al. 2025, ApJ 985, 213
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJ...985..213P/abstract
+    id: 2025ApJ...985..213P
+    says: Ranks it sixth among 2+2 quadruples with the shortest outer orbits (432.1 ± 0.5 days).
+  - label: Majewski et al. 2025, ApJ 994, 133
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJ...994..133M/abstract
+    id: 2025ApJ...994..133M
+    says: Speckle imaging does not split it into separate stars, which puts the whole system's size on the sky under about 18 AU; the smallest such limit in their sample.
+  - label: Zasche 2025, Contributions of the Astronomical Observatory Skalnate Pleso 55, 255
+    url: https://ui.adsabs.harvard.edu/abs/2025CoSka..55c.255Z/abstract
+    id: 2025CoSka..55c.255Z
+    says: A review of doubly eclipsing systems whose full text mentions it (we read only the abstract).
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: Scores NASA's automatic detections on this star in a catalogue of TESS signals; they are its eclipses, not planets.
+  - label: Boettner et al. 2024, A&A 692, A150
+    url: https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.150B/abstract
+    id: 2024A&A...692A.150B
+    says: Includes the star as one row in a sample of stars sorted by galactic population for PLATO planning; nothing about its eclipses.
+history:
+  - {date: 2026-11-29, verdict: survives, why: "Known quadruple (Kostov et al. 2021); the published orbits predict the 2025 TESS eclipses, which the paper never saw, to about 4 minutes."}
+versions:
+  - {version: "1.0", date: 2026-11-29, verdict: survives, pipeline: v1.7, why: "First version of the case."}

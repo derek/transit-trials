@@ -1,0 +1,311 @@
+{
+ "what": "Eclipse times predicted by integrating the published orbits (Kostov et al. 2021, Table 6), compared with the paper's own eclipse times (Tables 4-5).",
+ "source": "Kostov et al. 2021, ApJ 917, 93 (arXiv:2105.12586); eclipse times in data/kostov2021_eclipse_times.csv",
+ "integrator": "REBOUND 5.2.3 IAS15, Newtonian point masses, sampled every 0.01 d, light-travel time added",
+ "conventions_tried": {
+  "line_of_sight_minus_z__outer_B_around_A": {
+   "rms_minutes": 526.64,
+   "n": 47
+  },
+  "line_of_sight_minus_z__outer_A_around_B": {
+   "rms_minutes": 525.55,
+   "n": 47
+  },
+  "line_of_sight_plus_z__outer_B_around_A": {
+   "rms_minutes": 7936.0,
+   "n": 47
+  },
+  "line_of_sight_plus_z__outer_A_around_B": {
+   "rms_minutes": 7937.36,
+   "n": 47
+  }
+ },
+ "kept": "line_of_sight_minus_z__outer_A_around_B",
+ "rms_minutes_all": 525.55,
+ "n_all": 47,
+ "rms_minutes_tess_and_followup_2018_2021": 144.85,
+ "per_eclipse": [
+  {
+   "pair": "A",
+   "bjd": 2454817.3305099998,
+   "cycle": -267.0,
+   "o_minus_c_min": -1109.76
+  },
+  {
+   "pair": "A",
+   "bjd": 2454824.35102,
+   "cycle": -266.5,
+   "o_minus_c_min": -1116.06
+  },
+  {
+   "pair": "A",
+   "bjd": 2455130.58298,
+   "cycle": -244.0,
+   "o_minus_c_min": -993.67
+  },
+  {
+   "pair": "A",
+   "bjd": 2455137.62361,
+   "cycle": -243.5,
+   "o_minus_c_min": -1003.76
+  },
+  {
+   "pair": "A",
+   "bjd": 2455171.45487,
+   "cycle": -241.0,
+   "o_minus_c_min": -979.31
+  },
+  {
+   "pair": "A",
+   "bjd": 2455212.35313,
+   "cycle": -238.0,
+   "o_minus_c_min": -972.6
+  },
+  {
+   "pair": "A",
+   "bjd": 2455859.75174,
+   "cycle": -190.5,
+   "o_minus_c_min": -786.32
+  },
+  {
+   "pair": "A",
+   "bjd": 2456227.60857,
+   "cycle": -163.5,
+   "o_minus_c_min": -694.37
+  },
+  {
+   "pair": "A",
+   "bjd": 2456268.466,
+   "cycle": -160.5,
+   "o_minus_c_min": -681.93
+  },
+  {
+   "pair": "A",
+   "bjd": 2456574.59403,
+   "cycle": -138.0,
+   "o_minus_c_min": -585.57
+  },
+  {
+   "pair": "A",
+   "bjd": 2458440.8411,
+   "cycle": -1.0,
+   "o_minus_c_min": -9.51
+  },
+  {
+   "pair": "A",
+   "bjd": 2458448.26119,
+   "cycle": -0.5,
+   "o_minus_c_min": -7.46
+  },
+  {
+   "pair": "A",
+   "bjd": 2458454.45985,
+   "cycle": 0.0,
+   "o_minus_c_min": -2.34
+  },
+  {
+   "pair": "A",
+   "bjd": 2458461.88171,
+   "cycle": 0.5,
+   "o_minus_c_min": -0.21
+  },
+  {
+   "pair": "A",
+   "bjd": 2459143.08895,
+   "cycle": 50.5,
+   "o_minus_c_min": 196.85
+  },
+  {
+   "pair": "A",
+   "bjd": 2459176.53298,
+   "cycle": 53.0,
+   "o_minus_c_min": 203.98
+  },
+  {
+   "pair": "A",
+   "bjd": 2459183.95313,
+   "cycle": 53.5,
+   "o_minus_c_min": 208.49
+  },
+  {
+   "pair": "A",
+   "bjd": 2459190.15168,
+   "cycle": 54.0,
+   "o_minus_c_min": 207.57
+  },
+  {
+   "pair": "A",
+   "bjd": 2459197.57368,
+   "cycle": 54.5,
+   "o_minus_c_min": 211.79
+  },
+  {
+   "pair": "A",
+   "bjd": 2459244.6195,
+   "cycle": 58.0,
+   "o_minus_c_min": 224.45
+  },
+  {
+   "pair": "B",
+   "bjd": 2454766.52662,
+   "cycle": -354.0,
+   "o_minus_c_min": -671.38
+  },
+  {
+   "pair": "B",
+   "bjd": 2454813.46435,
+   "cycle": -349.5,
+   "o_minus_c_min": -659.95
+  },
+  {
+   "pair": "B",
+   "bjd": 2454818.5006,
+   "cycle": -349.0,
+   "o_minus_c_min": -665.56
+  },
+  {
+   "pair": "B",
+   "bjd": 2455109.43785,
+   "cycle": -321.0,
+   "o_minus_c_min": -642.6
+  },
+  {
+   "pair": "B",
+   "bjd": 2455135.59379,
+   "cycle": -318.5,
+   "o_minus_c_min": -616.15
+  },
+  {
+   "pair": "B",
+   "bjd": 2455156.38361,
+   "cycle": -316.5,
+   "o_minus_c_min": -617.68
+  },
+  {
+   "pair": "B",
+   "bjd": 2455161.42771,
+   "cycle": -316.0,
+   "o_minus_c_min": -615.55
+  },
+  {
+   "pair": "B",
+   "bjd": 2455208.38458,
+   "cycle": -311.5,
+   "o_minus_c_min": -601.69
+  },
+  {
+   "pair": "B",
+   "bjd": 2455483.58635,
+   "cycle": -285.0,
+   "o_minus_c_min": -561.86
+  },
+  {
+   "pair": "B",
+   "bjd": 2455873.51828,
+   "cycle": -247.5,
+   "o_minus_c_min": -455.26
+  },
+  {
+   "pair": "B",
+   "bjd": 2456268.45172,
+   "cycle": -209.5,
+   "o_minus_c_min": -384.76
+  },
+  {
+   "pair": "B",
+   "bjd": 2456595.68135,
+   "cycle": -178.0,
+   "o_minus_c_min": -309.63
+  },
+  {
+   "pair": "B",
+   "bjd": 2456647.61573,
+   "cycle": -173.0,
+   "o_minus_c_min": -327.86
+  },
+  {
+   "pair": "B",
+   "bjd": 2456663.38911,
+   "cycle": -171.5,
+   "o_minus_c_min": -308.13
+  },
+  {
+   "pair": "B",
+   "bjd": 2458440.54817,
+   "cycle": -0.5,
+   "o_minus_c_min": 8.42
+  },
+  {
+   "pair": "B",
+   "bjd": 2458445.56571,
+   "cycle": 0.0,
+   "o_minus_c_min": 8.15
+  },
+  {
+   "pair": "B",
+   "bjd": 2458455.95559,
+   "cycle": 1.0,
+   "o_minus_c_min": 8.61
+  },
+  {
+   "pair": "B",
+   "bjd": 2458461.32839,
+   "cycle": 1.5,
+   "o_minus_c_min": 8.69
+  },
+  {
+   "pair": "B",
+   "bjd": 2459162.70763,
+   "cycle": 69.0,
+   "o_minus_c_min": 148.79
+  },
+  {
+   "pair": "B",
+   "bjd": 2459178.45726,
+   "cycle": 70.5,
+   "o_minus_c_min": 147.17
+  },
+  {
+   "pair": "B",
+   "bjd": 2459183.49229,
+   "cycle": 71.0,
+   "o_minus_c_min": 154.33
+  },
+  {
+   "pair": "B",
+   "bjd": 2459188.84938,
+   "cycle": 71.5,
+   "o_minus_c_min": 150.38
+  },
+  {
+   "pair": "B",
+   "bjd": 2459193.88343,
+   "cycle": 72.0,
+   "o_minus_c_min": 156.08
+  },
+  {
+   "pair": "B",
+   "bjd": 2459199.24128,
+   "cycle": 72.5,
+   "o_minus_c_min": 153.37
+  },
+  {
+   "pair": "B",
+   "bjd": 2459214.66803,
+   "cycle": 74.0,
+   "o_minus_c_min": 163.75
+  },
+  {
+   "pair": "B",
+   "bjd": 2459230.41337,
+   "cycle": 75.5,
+   "o_minus_c_min": 157.21
+  },
+  {
+   "pair": "B",
+   "bjd": 2459235.45419,
+   "cycle": 76.0,
+   "o_minus_c_min": 174.27
+  }
+ ]
+}

@@ -131,6 +131,38 @@
   </div>
 </div>
 {% endif %}
+{% if c.quad_sim %}{% set q = c.quad_sim %}
+<div class="orbitwrap" id="quad-sim" data-src="quad-sim.json" data-start="{{ q.start_year }}">
+  <h3>Watch the orbits</h3>
+  <p class="small">This plays the published orbits of all four stars. The top view shows the two pairs circling each other every {{ q.periods[2]|round|int }} days, the strips below show each pair as Earth sees it, and the bottom panel draws the brightness of all four stars together, the way TESS records it, with each pair's eclipses in its own colour. It is a picture of the published model, drawn from <a href="{{ q.url }}">quad-sim.json</a>; years outside {{ q.measured_years[0] }} to {{ q.measured_years[1] }} are the model's forecast or back-cast, not measurements.</p>
+  <div class="lab orbitlab">
+    <div class="labview">
+      <canvas data-orbit="wide" width="640" height="400" tabindex="0" role="img" aria-label="The four stars on their orbits: two pairs circling each other. Drag, or use the arrow keys, to turn the view."></canvas>
+      <canvas data-orbit="sky" width="640" height="170" role="img" aria-label="Each eclipsing pair as seen from Earth, to scale"></canvas>
+      <canvas data-orbit="curve" width="640" height="190" role="img" aria-labelledby="orbit-readout"></canvas>
+      <p class="readout" id="orbit-readout" data-orbit="readout" aria-live="off"></p>
+    </div>
+    <form class="labctl" onsubmit="return false">
+      <div class="labbtns"><button type="button" class="btn primary" data-orbit="play" aria-pressed="false">Play</button>
+        <button type="button" class="btn" data-orbit="view">View from Earth</button></div>
+      <label for="orbit-year">Year <output data-orbit="year-out"></output></label>
+      <input id="orbit-year" data-orbit="year" type="range" min="{{ q.years[0] }}" max="{{ q.years[1] }}" step="0.01" value="{{ q.start_year }}">
+      <fieldset>
+        <legend>Speed</legend>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="0.5"> Slow: half a day a second, to watch an eclipse</label>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="2" checked> Two days a second, to follow the pairs</label>
+        <label class="check"><input type="radio" name="orbit-pace" data-orbit="pace" value="40"> Fast: 40 days a second, one outer orbit in {{ (q.periods[2] / 40)|round|int }} seconds</label>
+      </fieldset>
+      <ul class="legend orbitkey">
+        <li><span class="swatch s1" aria-hidden="true"></span>Pair A: two stars of {{ '%.2f'|format(q.masses[0]) }} and {{ '%.2f'|format(q.masses[1]) }} Suns, going round each other every {{ '%.1f'|format(q.periods[0]) }} days ({{ ((q.light[0] + q.light[1]) * 100)|round|int }}% of the light)</li>
+        <li><span class="swatch s2" aria-hidden="true"></span>Pair B: two stars of {{ '%.2f'|format(q.masses[2]) }} and {{ '%.2f'|format(q.masses[3]) }} Suns, every {{ '%.1f'|format(q.periods[1]) }} days ({{ ((q.light[2] + q.light[3]) * 100)|round|int }}% of the light)</li>
+      </ul>
+      <p class="small">Every speed is the real motion, just sped up. The smaller star of each pair is drawn paler. The pairs never pass in front of each other as seen from Earth: they always miss by several times a star's width.</p>
+      <p class="small">{{ q.caveat }}</p>
+    </form>
+  </div>
+</div>
+{% endif %}
 </section>
 
 <section class="wrap block" id="else">
@@ -421,4 +453,4 @@
   {% if next %}<a class="next" href="{{ root }}cases/{{ next.slug }}/"><span>Next case</span>{{ next.code_name }} · {{ next.name }}</a>{% endif %}
 </nav>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}{{ asset('casepage.js') }}" defer></script>{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% if case.anim %}<script src="{{ root }}{{ asset('transit.js') }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}<script src="{{ root }}{{ asset('casepage.js') }}" defer></script>{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% if case.quad_sim %}<script src="{{ root }}{{ asset('quad.js') }}" defer></script>{% endif %}{% if case.anim %}<script src="{{ root }}{{ asset('transit.js') }}" defer></script>{% endif %}{% endblock %}

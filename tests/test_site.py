@@ -374,6 +374,8 @@ def test_case_media_passes_when_complete():
     (lambda cs, m: m['no_movie'].__setitem__('TTC-9001', {'reason': 'too-shallow', 'note': 'x'}), 'remove it from no_movie'),
     (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9001': {'reason': 'pending', 'note': 'x'}}), 'remove it from no_orbit_player'),
     (lambda cs, m: cs[1].__setitem__('kind', 'eclipsing-binary'), 'multi-star case with no orbit player'),
+    (lambda cs, m: cs[1].__setitem__('kind', 'quadruple-star'), 'two eclipsing pairs and no orbit player'),
+    (lambda cs, m: cs[0].__setitem__('kind', 'quadruple-star'), 'drawn by quad-sim.json'),
     (lambda cs, m: m.__setitem__('no_orbit_player', {'TTC-9002': {'reason': 'no-orbit-data', 'note': 'x'}}), 'not a multi-star case'),
     (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('reason', 'too hard'), 'needs a reason'),
     (lambda cs, m: m['no_movie']['TTC-9002'].__setitem__('note', ' '), 'needs a note'),
@@ -390,7 +392,39 @@ def test_every_star_system_has_an_orbit_player(built):
     for f in CASE_FILES:
         c = yaml.safe_load(open(f, encoding='utf-8'))
         if c['kind'] in site_build.MULTI_STAR_KINDS:
-            assert os.path.exists(os.path.join(os.path.dirname(f), 'orbit-sim.json')), f
+            sim = 'quad-sim.json' if c['kind'] == 'quadruple-star' else 'orbit-sim.json'
+            assert os.path.exists(os.path.join(os.path.dirname(f), sim)), f
+
+
+def test_quadruple_case_has_the_two_pair_player(built):
+    # Derek, 29 Nov 2026: a known quadruple (two eclipsing pairs) with details and an animation
+    page = read('cases', 'ttc-0035', 'index.html')
+    assert 'id="quad-sim"' in page and re.search(r'static/quad\.js\?v=\w+', page) and 'orbit.js' not in page
+    assert '<video' in page and os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0035', 'quad-sim.json'))
+    sim = json.load(open(os.path.join(ROOT, 'cases', 'TTC-0035', 'quad-sim.json'), encoding='utf-8'))
+    pub = json.load(open(os.path.join(ROOT, sim['source']), encoding='utf-8'))
+    assert sim['masses'] == [pub['stars'][k]['mass'] for k in ('Aa', 'Ab', 'Ba', 'Bb')]
+    assert sim['orbits']['AB']['P'] == pub['orbits']['AB']['P_days']
+    assert sim['periods'][0] == pytest.approx(pub['orbits']['A']['mean_eclipse_period_days'], abs=0.01)
+
+
+@pytest.mark.parametrize('breaker, why', [
+    (lambda d: d.pop('caveat'), 'missing'),
+    (lambda d: d['masses'].pop(), 'four masses'),
+    (lambda d: d.__setitem__('light', [0.5, 0.5, 0.5, 0.5]), 'add up to 1'),
+    (lambda d: d['orbits'].pop('AB'), 'three orbits'),
+    (lambda d: d['orbits']['A'].__setitem__('e', 1.3), 'impossible'),
+    (lambda d: d['orbits']['B'].__setitem__('w', float('nan')), 'needs the numbers'),
+    (lambda d: d.__setitem__('start_year', 1900), 'inside years'),
+    (lambda d: d.__setitem__('source', 'cases/nowhere.json'), 'not in the repository'),
+])
+def test_broken_quad_data_is_rejected(breaker, why):
+    good = json.load(open(os.path.join(ROOT, 'cases', 'TTC-0035', 'quad-sim.json'), encoding='utf-8'))
+    site_build.check_quad_sim(copy.deepcopy(good), 'TICx')
+    bad = copy.deepcopy(good)
+    breaker(bad)
+    with pytest.raises(site_build.SchemaError, match=why):
+        site_build.check_quad_sim(bad, 'TICx')
 
 
 def test_new_triples_have_movie_and_orbit_player(built):
@@ -879,7 +913,9 @@ def test_ruled_out_case_cannot_be_drawn_as_a_planet():
     {'stars': [{'teff': 60}], 'source': 'REPORT.md'},              # not a temperature
     {'stars': [{'teff': 6000, 'colour': 'blue'}], 'source': 'REPORT.md'},
     {'stars': [], 'source': 'REPORT.md'},
-], ids=['unknown scene', 'no source', 'bad teff', 'unknown key', 'no stars'])
+    {'scene': 'quad', 'stars': [{'teff': 6000}] * 3, 'source': 'REPORT.md'},
+    {'scene': 'pair', 'stars': [{'teff': 6000}] * 4, 'source': 'REPORT.md'},
+], ids=['unknown scene', 'no source', 'bad teff', 'unknown key', 'no stars', 'quad needs four', 'four only for quad'])
 def test_broken_art_block_is_rejected(block):
     c, d = load_case('TTC-0003')
     c['art'] = block

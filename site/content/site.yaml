@@ -10,6 +10,7 @@ kinds:
   impostor: {label: False positive, plural: False positives}
   eclipsing-binary: {label: Eclipsing binary, plural: Eclipsing binaries}
   triple-star: {label: Hidden third star, plural: Hidden third stars}
+  quadruple-star: {label: Two eclipsing pairs, plural: Two eclipsing pairs}
 # The Cases page shows these two groups side by side (29 Nov 2026). Every kind above must be in exactly one group;
 # the build stops otherwise, so no case can drop off the page. The first kind of a group is not labelled on its cards.
 case_groups:
@@ -20,7 +21,7 @@ case_groups:
   - id: star-systems
     title: Star systems
     icon: stars
-    kinds: [triple-star, eclipsing-binary]
+    kinds: [triple-star, eclipsing-binary, quadruple-star]
 verdicts:   # the tier ladder, top to bottom (the /tiers/ page explains each one)
   strong: {label: Strong candidate, icon: check, text: "Passed every vetting test, and the TRICERATOPS false-alarm score is under 1.5%. The best a find can do with public data alone. Still a candidate: only a peer-reviewed paper or a professional team can confirm or validate it."}
   survives: {label: Vetted, icon: check, text: "Passed every vetting test we could run, but the false-alarm score is not yet under 1.5%. A candidate, not confirmed."}
@@ -145,6 +146,7 @@ case_page:
     impostor: {real: "Is the dip real, not a glitch?", here: "Is it coming from this star?", what: "Is it a planet, not two stars eclipsing?", new: "Has anyone reported it before?"}
     eclipsing-binary: {real: "Are the eclipses real?", here: "Are they coming from this star?", what: "Is it really two stars eclipsing each other?", new: "Has anyone reported it before?"}
     triple-star: {real: "Is the timing drift real?", here: "Are the eclipses on this star?", what: "Does a third star explain it?", new: "Has anyone reported it before?"}
+    quadruple-star: {real: "Are both sets of eclipses real, and on time?", here: "Are they all coming from this star?", what: "Is it really two pairs of stars bound together?", new: "Has anyone reported it before?"}
   # The one-word answer when the case's plain.yaml gives none. The mark beside it always follows the outcomes.
   leads: {fail: "No", caveat: "Mostly", none_measured: "Not measured", pass: "Yes", info: "Noted"}
   # "How sure are we?": one plain sentence under the tier ladder.
@@ -154,10 +156,11 @@ case_page:
     weak: "A planet is still the best explanation, but it fails or only just passes some tests."
     lead: "Something real is there, but we can't yet say what it is."
     convicted: "One of our tests showed what it really is. The case is closed."
-  confirmed: {planet-candidate: Confirmed planet, single-transit: Confirmed planet, impostor: Confirmed planet, eclipsing-binary: Confirmed, triple-star: Confirmed}
+  confirmed: {planet-candidate: Confirmed planet, single-transit: Confirmed planet, impostor: Confirmed planet, eclipsing-binary: Confirmed, triple-star: Confirmed, quadruple-star: Confirmed}
   finish:
     planet-candidate: "A measured mass would turn the candidate into a confirmed planet."
     single-transit: "A second dip and a measured mass would turn the candidate into a confirmed planet."
     impostor: "A measured mass would turn the candidate into a confirmed planet."
     eclipsing-binary: "A listing in a refereed catalogue would put the pair on the record."
     triple-star: "Measuring the third star's orbit directly would confirm it."
+    quadruple-star: "Already on the record: a refereed paper measured all four stars' orbits and masses."

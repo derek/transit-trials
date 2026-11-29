@@ -1,0 +1,26 @@
+{
+ "file": "movie.mp4",
+ "poster": "movie-poster.png",
+ "width": 1100,
+ "height": 792,
+ "tic": 454140642,
+ "sector": 98,
+ "event": "double eclipse (pair A, then pair B five hours later)",
+ "cadence_s": 200,
+ "ephemeris": {
+  "period_days": 13.6239,
+  "t0_btjd": null
+ },
+ "mid_eclipse_btjd": 4002.01353,
+ "mid_eclipse_utc": "2025-11-22 12:18",
+ "hours_shown": 19.1,
+ "images_used": 345,
+ "seconds": 11.5,
+ "pixel_fade_percent": 3.7,
+ "frame_noise_percent": 0.17,
+ "own_depth": null,
+ "neighbour_tic": null,
+ "source": "MAST TESScut 15x15 full-frame cut-out via the shared lccache",
+ "made_by": "python3 site/tools/make_case_movie.py TTC-0035 --sector 98 --near 4002.0 --period 13.6239 --blurb 'Here both pairs eclipse within hours of each other, so the light dips twice in a row.'",
+ "fetched_utc": "2026-11-29T19:43:03Z"
+}

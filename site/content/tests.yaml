@@ -7,7 +7,7 @@ known:
   how: Cross-match ExoFOP's TOI and CTOI lists, the NASA Exoplanet Archive, NASA's own detections (TCEs, in both the 2-minute lists and the full-frame reports) at every period ratio up to 10, the literature (ADS), SIMBAD and the variable-star index.
   fail_looks_like: Someone already reported it, or NASA's pipeline already flagged and dismissed it.
   group: novelty
-  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star, quadruple-star]
 pixels:
   name: Right star?
   question: Which star in the blurry TESS pixel actually dims?
@@ -15,7 +15,7 @@ pixels:
   how: Subtract in-dip images from out-of-dip images, then fit every nearby Gaia star in turn as the only source. A fake dip injected on the target must come back on the target.
   fail_looks_like: The missing light lines up with a neighbour.
   group: pixels
-  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star, quadruple-star]
 faint_neighbour:
   name: Faint-neighbour limit
   question: Could a star too faint to notice be responsible?
@@ -63,7 +63,7 @@ holdout:
   how: Fix the schedule using older data only, then look at newer sectors (or older ones) that played no part in the search.
   fail_looks_like: Dips missing, late, or a different depth.
   group: time
-  applies_to: [planet-candidate, impostor, eclipsing-binary]
+  applies_to: [planet-candidate, impostor, eclipsing-binary, quadruple-star]
 seasons:
   name: Every season
   question: Is the signal there in every observing season?
@@ -151,7 +151,7 @@ independent:
   how: Gaia's orbit and acceleration solutions, NASA's own centroid measurements, ground-based surveys.
   fail_looks_like: Nothing supports it, or something contradicts it.
   group: independent
-  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star]
+  applies_to: [planet-candidate, single-transit, impostor, eclipsing-binary, triple-star, quadruple-star]
 luminosity:
   name: Stars match the eclipses
   question: Do the star sizes from the eclipse fit agree with the catalogue stars?
@@ -167,7 +167,7 @@ retime:
   how: Measure every eclipse time again with a method that follows each eclipse instead of using fixed windows.
   fail_looks_like: The pattern changes or disappears.
   group: time
-  applies_to: [eclipsing-binary, triple-star]
+  applies_to: [eclipsing-binary, triple-star, quadruple-star]
 noise_ceiling:
   name: Noise ceiling
   question: How big a wobble can this star's own noise fake?

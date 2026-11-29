@@ -1,0 +1,99 @@
+{
+ "tic": 454140642,
+ "quad": true,
+ "made_by": "cases/TTC-0035/scripts/make_quad_sim.py",
+ "source": "cases/TTC-0035/data/kostov2021_table6.json",
+ "note": "Angles in radians; z points away from Earth; times in days (BJD - 2457000). Pair sizes in solar radii, the outer orbit in AU (pair B's centre round pair A's). Each ellipse turns at a fixed rate (dw, radians a day); no gravity is computed in the player.",
+ "names": [
+  "larger star of pair A",
+  "smaller star of pair A",
+  "larger star of pair B",
+  "smaller star of pair B"
+ ],
+ "masses": [
+  1.195,
+  1.146,
+  1.146,
+  1.105
+ ],
+ "radii": [
+  1.255,
+  1.161,
+  1.161,
+  1.091
+ ],
+ "light": [
+  0.3044,
+  0.2455,
+  0.2465,
+  0.2036
+ ],
+ "limb": [
+  0.24,
+  0.3
+ ],
+ "periods": [
+  13.623132,
+  10.392853,
+  432.1
+ ],
+ "orbits": {
+  "A": {
+   "a": 31.87,
+   "e": 0.07449,
+   "i": 1.52803576,
+   "O": -0.00226893,
+   "w": 2.81364529,
+   "dw": 0.00024575,
+   "t0": 1437.5,
+   "P": 13.63039492,
+   "M0": 0.20797816
+  },
+  "B": {
+   "a": 26.27,
+   "e": 0.027,
+   "i": 1.52751216,
+   "O": 0.0,
+   "w": 3.33165901,
+   "dw": 0.00017734,
+   "t0": 1437.5,
+   "P": 10.39590272,
+   "M0": -3.55515703
+  },
+  "AB": {
+   "a": 1.860188,
+   "e": 0.32285,
+   "i": 1.53047922,
+   "O": -0.00261799,
+   "w": 5.6857591,
+   "dw": 3.6445813e-05,
+   "P": 432.1,
+   "t0": 1437.5,
+   "M0": -9.19793767
+  }
+ },
+ "fit": {
+  "A": {
+   "n_eclipses": 24,
+   "rms_minutes": 33.4,
+   "max_minutes": 88.3,
+   "mean_eclipse_period_days": 13.623132
+  },
+  "B": {
+   "n_eclipses": 32,
+   "rms_minutes": 25.7,
+   "max_minutes": 54.3,
+   "mean_eclipse_period_days": 10.392853
+  }
+ },
+ "years": [
+  2008.0,
+  2032.0
+ ],
+ "measured_years": [
+  2008,
+  2026
+ ],
+ "start_year": 2025.97,
+ "caveat": "Drawn from the published orbits (Kostov et al. 2021) as three slowly turning ellipses. The real pairs also tug each other's eclipses earlier and later by up to about an hour; the drawn eclipses fall within 88 minutes of the 56 measured ones we checked (2008 to 2026). Which way is \"up\" on the sky is not known from eclipses alone."
+}
