@@ -1699,10 +1699,96 @@ def load_sources(tests, root=None):
 
 # The Learn section: a hub page (learn/) and one short page per topic, in reading order. A topic with `href`
 # lives outside the site. `read` overrides the measured reading time. Old addresses forward (MOVED below).
+SPOT_ANSWERS = ('planet', 'impostor')
+SPOT_KEYS = {'key', 'answer', 'hint', 'label', 'text', 'test', 'clue'}
+
+
+def _pct(v):
+    """A change in brightness in percent, written plainly: 2.2%, 0.41%, 0.056%."""
+    if v is None:
+        return 'not measured'
+    a = abs(v)
+    return f'{v:.1f}%' if a >= 1 else (f'{v:.2f}%' if a >= 0.1 else f'{v:.3f}%')
+
+
+def load_spot_game(tests, root=None):
+    """The "Spot the planet" game (Learn): light curves from site/content/spot-game.json (made by
+    site/tools/make_spot_game.py), words from spot-game.yaml. Numbers in the words are {placeholders}
+    filled from the JSON, so the text always quotes what was measured."""
+    root = root or HERE
+    with open(os.path.join(root, 'content', 'spot-game.json'), encoding='utf-8') as fh:
+        doc = json.load(fh)
+    words = load_yaml(os.path.join(root, 'content', 'spot-game.yaml'))
+    where = 'site/content/spot-game.yaml'
+    by_key = {r['key']: r for r in doc['rounds']}
+    if [w.get('key') for w in words['rounds']] != [r['key'] for r in doc['rounds']]:
+        raise SchemaError(f'{where}: rounds must match spot-game.json one for one, in the same order')
+    rounds = []
+    for i, w in enumerate(words['rounds']):
+        r = by_key[w['key']]
+        bad = set(w) - SPOT_KEYS
+        if bad:
+            raise SchemaError(f'{where}: round {w["key"]} has unknown keys {sorted(bad)}')
+        if not str(w.get('hint') or '').strip():
+            raise SchemaError(f'{where}: round {w["key"]} needs a hint')
+        if w.get('answer') not in SPOT_ANSWERS:
+            raise SchemaError(f'{where}: round {w["key"]} answer must be one of {SPOT_ANSWERS}')
+        if w['test'] not in tests:
+            raise SchemaError(f'{where}: round {w["key"]} test "{w["test"]}" is not a key in tests.yaml')
+        if w.get('clue') not in (None, 'oddeven', 'orbit'):
+            raise SchemaError(f'{where}: round {w["key"]} clue must be oddeven or orbit')
+        # The answer must agree with the source: a planted fake or a NASA known/confirmed planet is a planet;
+        # a NASA false positive or false alarm is an impostor.
+        truth = 'planet' if r['kind'] == 'planted' or r.get('disposition') in ('KP', 'CP') else (
+            'impostor' if r.get('disposition') in ('FP', 'FA') else None)
+        if truth != w['answer']:
+            raise SchemaError(f'{where}: round {w["key"]} says {w["answer"]} but its source says {truth or "undecided"}')
+        st = r['stats']
+        size = st.get('size_re')
+        vals = {'depth': _pct(st['depth_pct']), 'odd': _pct(st['odd_pct']), 'even': _pct(st['even_pct']),
+                'half': _pct(st['half_pct']), 'half_err': _pct(st['half_err']),
+                'oe_sigma': f'{st["oe_sigma"]:.1f}' if st.get('oe_sigma') is not None else 'not measured',
+                'size': (f'{size:.0f}' if size and size >= 10 else f'{size:.1f}') if size else 'not measured',
+                'star': f'{r["star_radius_rsun"]:.2f}' if r.get('star_radius_rsun') else 'not measured',
+                'orbits': str(r['n_orbits']), 'period': f'{r["P"]:.3g}', 'toi': r.get('toi', ''), 'tic': str(r['tic'])}
+        if r['kind'] == 'planted':
+            vals.update(planted_size=f'{r["planted"]["rp_re"]:.1f}', planted_period=f'{r["planted"]["P"]:.3g}')
+        try:
+            text = w['text'].format_map(vals)
+            label = w['label'].format_map(vals)
+        except (KeyError, ValueError) as e:
+            raise SchemaError(f'{where}: round {w["key"]} uses an unknown number {e}')
+        cid = f'spot-{i + 1}'
+        z = r['zoom']
+        charts = {'zoom': chartlib.render({
+            'type': 'xy', 'title': 'The dip, all orbits stacked',
+            'caption': f'{r["n_orbits"]} orbits of {r["P"]:.3g} days folded on top of each other and averaged in {z["bin_min"]}-minute bins.',
+            'xlabel': 'Hours from the middle of the dip', 'ylabel': 'Change in brightness (%)', 'zero': True,
+            'series': [{'name': 'Stacked orbits', 'x': z['x'], 'y': z['y'], 'e': z['e']}]}, cid + '-zoom')}
+        oe = r['oddeven']
+        charts['oddeven'] = chartlib.render({
+            'type': 'xy', 'title': 'Odd orbits against even orbits',
+            'caption': 'The same dip, with orbits 1, 3, 5 ... stacked separately from orbits 2, 4, 6 ...',
+            'xlabel': 'Hours from the middle of the dip', 'ylabel': 'Change in brightness (%)', 'zero': True,
+            'series': [{'name': 'Odd orbits', **oe['odd']}, {'name': 'Even orbits', **oe['even']}]}, cid + '-oe')
+        o = r['orbit']
+        charts['orbit'] = chartlib.render({
+            'type': 'xy', 'title': 'The whole orbit', 'zero': True,
+            'caption': 'One full orbit, folded. 0 is the dip; 0.5 is halfway round, where a second star would be hidden behind the first.',
+            'xlabel': 'Fraction of the orbit', 'ylabel': 'Change in brightness (%)',
+            'marks': [{'x': 0.5, 'label': 'halfway'}],
+            'series': [{'name': 'Stacked orbits', 'x': o['x'], 'y': o['y'], 'e': o['e']}]}, cid + '-orbit')
+        rounds.append({**w, 'n': i + 1, 'label': label, 'text': text, 'data': r, 'charts': charts,
+                       'test_name': tests[w['test']].get('name') or w['test']})
+    return {'rounds': rounds, 'intro': words['intro'], 'outro': words['outro'], 'doc': doc}
+
+
 LEARN = [
     {'title': 'The basics', 'topics': [
         {'slug': 'transits', 'template': 'transits.html', 'title': 'How transits work',
          'blurb': 'Interactive demos: make a dip, stack many orbits, flip the data upside down, and fake a planet with two stars.'},
+        {'slug': 'spot-the-planet', 'template': 'spot_game.html', 'title': 'Spot the planet',
+         'blurb': 'A game with ten real TESS light curves. Planet or impostor? Guess, then see what the tests found.'},
         {'slug': 'tiers', 'template': 'tiers.html', 'title': 'The five tiers',
          'blurb': 'What Strong candidate, Vetted and Ruled out mean, and the 1.5% bar for the top step.'},
         {'slug': 'glossary', 'template': 'glossary.html', 'title': 'Glossary',
@@ -1862,7 +1948,7 @@ def build():
     ]
     extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},
              'vetting-tests': {'used_tests': env_used}, 'test-grid': {'matrix': matrix}, 'data': {'src': sources},
-             'sharing': {'pubstates': pubstates}}
+             'sharing': {'pubstates': pubstates}, 'spot-the-planet': {'game': load_spot_game(tests)}}
     learn = copy.deepcopy(LEARN)
     topics = [t for g in learn for t in g['topics'] if not t.get('href')]
     for i, t in enumerate(topics):
