@@ -27,6 +27,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            requirements.lock
+            site/requirements.txt
+      # The toolkit is the pinned DIPLO package (30 Nov 2026): the build checks the data-sources page against its code.
+      - run: pip install --require-hashes -r requirements.lock
       - run: pip install -r site/requirements.txt pytest
       - run: pytest tests/test_site.py -q
       - run: python3 site/build.py

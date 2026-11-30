@@ -7,8 +7,8 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'tools'))
 from transit import lamost  # noqa: E402
 import importlib.util  # noqa: E402
-_spec = importlib.util.spec_from_file_location('lccache_repo', os.path.join(os.path.dirname(__file__), '..', 'tools', 'lccache.py'))
-lccache = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(lccache)   # the repo copy, not the shared one
+_spec = importlib.util.spec_from_file_location('lccache_repo', importlib.util.find_spec('lccache').origin)   # the installed DIPLO copy
+lccache = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(lccache)   # a fresh module, not the shared copy
 
 ST = dict(teff=5700.0, gaia=dict(ra=280.0, dec=45.0))
 SM = dict(M=1.0, M_e=0.05, R=1.0, R_e=0.03)                 # logg 4.44

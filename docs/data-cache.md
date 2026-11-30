@@ -2,7 +2,7 @@
 
 In plain words: every search used to download its own copy of the same TESS light curves and star catalogues. `lccache` gives every run one way to get them. It looks in the cache first and downloads only what's missing.
 
-[`tools/lccache.py`](../tools/lccache.py) is the one copy of the download code that the toolkit (`tools/transit`, and DIPLO) uses (since 29 Nov 2026, DIPLO step 4), even inside the project. The project folder also holds a copy (`/mnt/project-files/shared-data/lccache.py`, full guide in its README there) for other scripts that import it from there; keep it identical to `tools/lccache.py`. If it ever differs, the toolkit still loads its own copy. The data itself stays in the shared folder either way. Set `LCCACHE_ROOT` and `LCCACHE_BULK` to point it at your own folders.
+`lccache` is the one copy of the download code that the toolkit uses (since 29 Nov 2026, DIPLO step 4); since the switch to DIPLO (30 Nov 2026) it is installed with the pinned DIPLO version, not kept in `tools/`. The project folder also holds a copy (`/mnt/project-files/shared-data/lccache.py`, full guide in its README there) for other scripts that import it from there; keep it identical to the installed `lccache` (`python3 -c "import lccache; print(lccache.__file__)"`). If it ever differs, the toolkit still loads its own copy. The data itself stays in the shared folder either way. Set `LCCACHE_ROOT` and `LCCACHE_BULK` to point it at your own folders.
 
 ```python
 import sys; sys.path.insert(0, 'tools')      # or the project's shared-data folder

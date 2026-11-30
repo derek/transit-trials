@@ -5,8 +5,10 @@ import subprocess
 import sys
 import textwrap
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-TOOLS = os.path.join(os.path.dirname(HERE), 'tools')
+import transit                                                    # noqa: E402
+
+# DIPLO runs its tests against the installed package: lccache.py is installed next to the transit folder.
+TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(transit.__file__)))
 
 
 def _run(tmp_path, code):

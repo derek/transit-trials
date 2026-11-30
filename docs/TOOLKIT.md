@@ -1,4 +1,9 @@
-# The shared search toolkit (`tools/transit`)
+# The shared search toolkit (`transit`, from DIPLO)
+
+**Since 30 Nov 2026 the toolkit is the pinned DIPLO version** (`diplo==0.1.0` in `requirements.lock`), installed
+as the Python package `transit` (with `gates`, `vetting_gates` and `lccache`); it is no longer kept in `tools/`.
+Paths below such as `tools/gates.py` name the module, now inside DIPLO. Changes are made in
+[derek/diplo](https://github.com/derek/diplo) and reach this project by a pin bump ([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)).
 
 **In plain words:** every planet search in this project now runs the same tested code, in the
 same order, with the same cutoffs. A new search picks a sample of stars and calls the toolkit;
@@ -130,8 +135,8 @@ the calibration files are for the samples named there.
 
 ## Installing it elsewhere (DIPLO)
 
-The toolkit can be installed with pip as a stand-alone package (working name DIPLO,
-[STANDALONE.md](STANDALONE.md)): `pip install "git+https://github.com/derek/transit-trials"`. An installed
+The toolkit is the stand-alone package DIPLO ([STANDALONE.md](STANDALONE.md)): `pip install "diplo[leo]"`, or
+here the pinned version from `requirements.lock`. An installed
 copy carries the frozen cutoff files inside it (`transit/_calibration`); every module finds them through
 `transit.paths.CAL_DIR`, which in this repository is `calibration/`. Load cutoffs through it, never through a
 path built from `__file__`. Outside the repository the version stamp is the package version, not a commit.

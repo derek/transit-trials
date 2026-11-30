@@ -125,6 +125,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   fix found on TTC-0014 Shadow) and the single-dip fix finish. Nothing else changes `tools/transit`,
   `tools/gates.py`, `tools/vetting_gates.py`, `tools/lccache.py` or `calibration/` until DIPLO 0.1.0 is in
   ([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)); later improvements are built in derek/diplo first.
+- **Transit Trials runs on DIPLO 0.1.0** (30 Nov 2026, Derek merged DIPLO 0.1.0 after his Mac test). DIPLO matched
+  the in-repo toolkit on every check (deep scorecard 28 of 28 lines, 16 of 16 case re-runs, drift.py identical), so
+  the switch pull request pins `diplo==0.1.0` and removes `tools/transit`, `tools/gates.py`, `tools/vetting_gates.py`
+  and `tools/lccache.py`. From now on every change to how a signal is found, measured or judged is made in
+  derek/diplo (with the deep scorecard run here against the new version, nothing worse) and reaches this project as a
+  pin bump, its own testing-flow PR. The way back is reverting the switch merge ([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)).
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes

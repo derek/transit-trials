@@ -10,7 +10,7 @@ import sys
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'tools'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # DIPLO: the transit package is the installed one
 from transit import sgates, sreplay  # noqa: E402
 from transit.outcome import first_failure, all_pass  # noqa: E402
 import test_toolkit_single_gates as v2t  # noqa: E402
@@ -76,7 +76,7 @@ def test_own_null_is_never_skipped():
 
 @pytest.fixture(scope='module')
 def D():
-    return sreplay.load()
+    return sreplay.load(os.path.join(ROOT, 'tests', 'data', 'single_dip', 'replay.csv.gz'))   # DIPLO: from the checkout
 
 
 def test_replay_reproduces_the_v2_searches(D):

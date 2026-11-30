@@ -114,13 +114,14 @@ def current_single_cal():
 
 
 def single_dips(cal=None):
-    """Replay the single-dip gates on the stored measurements (tools/transit/sreplay.py)."""
+    """Replay the single-dip gates on the stored measurements (transit.sreplay, from DIPLO)."""
     from transit import sreplay
     cal = cal or current_single_cal()
-    r = sreplay.replay(cal)
+    D = sreplay.load(os.path.join(ROOT, 'tests', 'data', 'single_dip', 'replay.csv.gz'))   # the package ships no tests/data
+    r = sreplay.replay(cal, D)
     return dict(single_null_false_alarms=r['null_false_alarms'], single_fakes_pass=r['fakes_pass']), \
         dict(calibration=f"single_transit_gates_v{cal['version']}", cuts=r['cuts'], fakes_by_size=r['fakes_pass_by_size'],
-             real_above_cut=r['real_above_cut'], leave_one_out=sreplay.leave_one_out(cal))
+             real_above_cut=r['real_above_cut'], leave_one_out=sreplay.leave_one_out(cal, D))
 
 
 def current_periodic_cal():
