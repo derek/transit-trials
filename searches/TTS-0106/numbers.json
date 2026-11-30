@@ -1,0 +1,156 @@
+{
+ "stars_searched": 32,
+ "stars_null": 32,
+ "search_errors": 0,
+ "triage_errors": 0,
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 15.415650013452318
+ },
+ "frozen_v6": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_passing_other_gates": [
+  {
+   "tic": 349153627,
+   "P": 2.8494,
+   "sde": 15.42,
+   "mode": "coherent"
+  },
+  {
+   "tic": 391890749,
+   "P": 1.5469,
+   "sde": 11.2,
+   "mode": "coherent"
+  },
+  {
+   "tic": 177354263,
+   "P": 1.8775,
+   "sde": 9.71,
+   "mode": "coherent"
+  },
+  {
+   "tic": 349371819,
+   "P": 1.5596,
+   "sde": 9.22,
+   "mode": "coherent"
+  },
+  {
+   "tic": 350480893,
+   "P": 2.99,
+   "sde": 8.34,
+   "mode": "coherent"
+  }
+ ],
+ "null_peaks_vetted": 209,
+ "real_peaks_vetted": 232,
+ "real_rows_above_cut": 32,
+ "real_signals_above_cut": 9,
+ "stars_above_cut": 8,
+ "above_cut_known": 3,
+ "stars_known": [
+  25195623,
+  349153627
+ ],
+ "above_cut_new": 6,
+ "stars_new": 6,
+ "new_first_fail": {
+  "G1_oe": 3,
+  "G1_oot": 2,
+  "G1_snr": 1
+ },
+ "new_first_fail_by_period": {
+  "100+ d: G1_oe": 3,
+  "<5 d: G1_oot": 2,
+  "<5 d: G1_snr": 1
+ },
+ "held_for_recheck_g1oot_only": [
+  {
+   "tic": 55525364,
+   "P": 0.9767,
+   "sde": 22.41,
+   "mode": "coherent",
+   "depth_ppm": 41
+  }
+ ],
+ "new_passed_all_cheap": [],
+ "real_long_best_below_cut": [],
+ "null_long_best_passing_other_gates": [],
+ "new_detail": [
+  {
+   "tic": 350480893,
+   "P": 400.0885,
+   "sde": 35.4,
+   "mode": "coherent",
+   "depth_ppm": 165,
+   "first_fail": "G1_oe"
+  },
+  {
+   "tic": 271725271,
+   "P": 379.8774,
+   "sde": 16.1,
+   "mode": "coherent",
+   "depth_ppm": 778,
+   "first_fail": "G1_oe"
+  },
+  {
+   "tic": 29778225,
+   "P": 318.2832,
+   "sde": 17.8,
+   "mode": "coherent",
+   "depth_ppm": 3975,
+   "first_fail": "G1_oe"
+  },
+  {
+   "tic": 140529555,
+   "P": 1.3984,
+   "sde": 18.1,
+   "mode": "coherent",
+   "depth_ppm": 50,
+   "first_fail": "G1_oot"
+  },
+  {
+   "tic": 55525364,
+   "P": 0.9767,
+   "sde": 22.4,
+   "mode": "coherent",
+   "depth_ppm": 41,
+   "first_fail": "G1_oot"
+  },
+  {
+   "tic": 279054854,
+   "P": 0.663,
+   "sde": 16.0,
+   "mode": "coherent",
+   "depth_ppm": 27,
+   "first_fail": "G1_snr"
+  }
+ ],
+ "known_detail": [
+  {
+   "tic": 349153627,
+   "P": 1.8049,
+   "sde": 17.6,
+   "gate": [
+    "G0b_tce"
+   ]
+  },
+  {
+   "tic": 25195623,
+   "P": 1.9488,
+   "sde": 15.9,
+   "gate": [
+    "G0b_tce"
+   ]
+  },
+  {
+   "tic": 25195623,
+   "P": 1.9476,
+   "sde": 125.8,
+   "gate": [
+    "G0b_tce"
+   ]
+  }
+ ]
+}
