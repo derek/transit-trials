@@ -56,10 +56,10 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: requirements.lock
-      - name: Transit Trials toolkit (pinned dependencies, plus LEO-Vetter so that test is measured)
+      - name: Transit Trials toolkit (pinned dependencies, plus LEO-Vetter and TRICERATOPS as DIPLO has them)
         run: |
           pip install --require-hashes -r requirements.lock
-          pip install leo-vetter
+          pip install leo-vetter "triceratops>=1.1"   # the same extras DIPLO pulls in (TRICERATOPS brings an older pandas)
       # DIPLO gets the same pinned libraries first, so a difference can only come from the code, not from a newer
       # numpy or scipy (rc6, 30 Nov 2026: pixel-test numbers differed in the 8th digit with different libraries).
       - name: DIPLO ${{ inputs.diplo_version }} from PyPI, in its own environment, on the same libraries

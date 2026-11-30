@@ -120,6 +120,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   suite and one real star; Ember with all 20 TRICERATOPS runs and the ten known answers run every night on main
   (derek/diplo `nightly.yml`). A release candidate does not merge while the latest nightly run failed; an
   official version (0.1.0 and later) still runs everything on its own release PR before Derek merges it.
+- **Toolkit freeze until the switch to DIPLO** (30 Nov 2026, Derek: "We need to prioritize getting diplo
+  integrated, so let's wind down any toolkit improvements"). Only the shape-test fix (with the shape-fit crash
+  fix found on TTC-0014 Shadow) and the single-dip fix finish. Nothing else changes `tools/transit`,
+  `tools/gates.py`, `tools/vetting_gates.py`, `tools/lccache.py` or `calibration/` until DIPLO 0.1.0 is in
+  ([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)); later improvements are built in derek/diplo first.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
