@@ -237,6 +237,11 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
    data in `searches/TTS-NNNN/`, with a `provenance.json` from `tools/provenance.py`.
 2. Append one entry to `site/content/runs.yaml` (`tools/transit` `report.run_entry(...)` builds one) and
    a row to the table in `searches/README.md`. That gives the search its page, `searches/tts-nnnn/`.
+3. Give the entry its `intro:` (`what`, `why`, `how`): the plain-language topic intro the hunt posted in its
+   thread when it started (`ops/hourly/RUNBOOK.md` section 1b), edited for the page (drop "I'll write again"
+   lines, say "we" rather than "I"). It is shown near the top of the search's page under "About this
+   search", and the build stops on a search without one (since 30 Nov 2026). `report.run_entry` does not
+   write it; add it by hand.
 
 ### Searches (runs.yaml)
 
@@ -247,6 +252,10 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
   date: 2026-12-01          # YYYY-MM-DD, the day it ran
   finished_utc: 2026-12-01T14:30:00Z   # optional; else the utc in the folder's provenance.json
   kind: planets             # planets | stars (eclipsing binaries, third stars, other star systems)
+  intro:                    # required: the plain-language topic intro the hunt posted at its start (RUNBOOK 1b);
+    what: Small planets around red dwarfs, the most common stars in the galaxy.   # what it looks for
+    why: Red dwarfs are small, so a small planet makes a deeper, easier-to-see dip.   # why it matters
+    how: We search each light curve for repeating dips, then cheap vetting tests, then an upside-down copy sets the cutoff.
   status: done              # optional: done (default) | prepared (a star list or groundwork; never counted as stars searched)
   sample: 3,000 red dwarfs with 10 or more TESS sectors
   result: Clean negative. No new signal passed the gates

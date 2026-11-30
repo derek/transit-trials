@@ -1,0 +1,66 @@
+{
+ "cuts": {
+  "semi": 23.322012693263158,
+  "coherent": 72.0573233788341
+ },
+ "by_depth": {
+  "0.003": {
+   "n": 15,
+   "errors": 0,
+   "floor": 15,
+   "floor_w": [
+    80,
+    100
+   ],
+   "above_coherent": 11,
+   "coh_w": [
+    48,
+    89
+   ],
+   "above_semi": 14,
+   "semi_w": [
+    70,
+    99
+   ]
+  },
+  "0.01": {
+   "n": 15,
+   "errors": 0,
+   "floor": 15,
+   "floor_w": [
+    80,
+    100
+   ],
+   "above_coherent": 14,
+   "coh_w": [
+    70,
+    99
+   ],
+   "above_semi": 15,
+   "semi_w": [
+    80,
+    100
+   ]
+  },
+  "0.03": {
+   "n": 15,
+   "errors": 0,
+   "floor": 13,
+   "floor_w": [
+    62,
+    96
+   ],
+   "above_coherent": 12,
+   "coh_w": [
+    55,
+    93
+   ],
+   "above_semi": 13,
+   "semi_w": [
+    62,
+    96
+   ]
+  }
+ },
+ "note": "found = right period (or x0.5/x2) among peaks above the frozen floor; above cut uses the best matching peak score vs both null cutoffs (upper limits: gates not applied)"
+}

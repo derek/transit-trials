@@ -54,12 +54,29 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   work is waiting on the result; otherwise tonight. If Derek has not answered within 30 minutes, helper's
   choice applies, so nothing stalls. Runs nobody is watching (hourly searches, scheduled tasks) don't ask:
   they use helper's choice. The helper always says when the run will start and finish. Regular search
-  runs keep their own schedule (every 3 hours).
-- **Regular searches, every 3 hours** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
+  runs keep their own schedule (every hour).
+- **Regular searches, every hour** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
   every 3 hours 28 Nov 9:47 PM PT, because runs take 20-40 minutes and hourly mostly added overlap and noise in
-  the queue): a new search on a fresh target, never repeating an earlier one, about 8 a day. A run is skipped if
-  the previous one is still going (lock file). Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
+  the queue; back to hourly at 47 past on 29 Nov 4:44 PM PT, Derek: "update the three hour check to instead be
+  hourly"): a new search on a fresh target, never repeating an earlier one, up to 24 a day. A run is skipped if
+  the previous one is still going (lock file under 100 minutes old), which matters while the machine is busy
+  with hunts and scorecards. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
   folder and file names keep the word "hourly".
+- **Every hunt thread opens by describing its topic** (29 Nov 2026, Derek: "have the threads describe their topic at
+  the beginning"): one short plain-language message on what is hunted, why it is interesting and how the search
+  works, before the work starts ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 1b).
+- **The topic intro is kept with the search and shown on its page** (30 Nov 2026, Derek: "Ensure those are added
+  to the search documents and the search's individual page on the website"): `intro: {what, why, how}` in the
+  search's `site/content/runs.yaml` entry, shown under "About this search"; the site build requires it. Searches
+  from before the rule got intros written from their write-ups.
+- **Every hunt reports suggested test improvements, and the coordinator is judicious with them** (29 Nov 2026,
+  Derek: "be judicious about the recommendations. You are the research coordinator and are tasked with ensuring
+  the quality of science stays high"). Each hunt's final report ends with a short list of test weaknesses it
+  measured, with counts, the cost of the obvious fix and how sure it is, or "none"; items also go in the ledger.
+  Hunts never change tests. The coordinator starts a fix thread only for a weakness that recurs across
+  independent runs or clearly costs real planets; ideas that rescue one signal, rest on a handful of stars or
+  have no measured cost stay in the ledger. Every judging change still goes through the deep scorecard and the
+  never-get-worse rule ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 3b).
 - **Extra Gaia focus until about 9 Dec 2026** (28 Nov 2026): hourly runs take Gaia DR4 preparation lines
   first (the "Gaia focus" section of the ledger).
 - **Never get worse** (26 Nov 2026): validation scores may only stay the same or improve (scorecard, AGENTS.md).
@@ -84,6 +101,25 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   Derek). Release candidates (0.1.0rc1 onwards) go to PyPI to test the publishing path and installs on other
   computers. Transit Trials keeps developing and running its own toolkit meanwhile; the cut-over to DIPLO
   comes in a few days, under the identical-results rule above.
+- **DIPLO 1.0 waits for professional review; the switch happens at a 0.x** (29 Nov 2026, Derek: "hold off on
+  1.0 until it's actually reviewed and useful for science ... not something a paper can cite"). Transit Trials
+  switches to DIPLO at a 0.x release once the identical-results rule above is met and DIPLO steps 4 (one copy of
+  the download code) and 5 (newcomer guide) are done, before `diplo inject`, `survey`, `scorecard` and `timing`
+  are built, so they are built once (Derek chose this on 29 Nov). The in-repo toolkit is not reviewed either, so
+  nothing is lost; both stay described as unreviewed. 1.0 needs every check in DIPLO's docs/STANDALONE.md "Before
+  1.0" list plus that review.
+- **DIPLO version numbers** (29 Nov 2026, Derek: "Yes"): release candidates 0.1.0-rcN until DIPLO matches the
+  toolkit; then 0.1.0, the first non-RC release and the one Transit Trials switches to (Derek merges it after
+  testing); then 0.2, 0.3, ... as new commands land; 1.0 only after professional review. The "every case re-run
+  on both" check runs on GitHub (Derek: not his Mac): the workflow `DIPLO case re-runs`
+  (`.github/workflows/diplo-cases.yml`, started by hand with the exact DIPLO version) runs each periodic case in
+  `tests/data/diplo_case_reruns.csv` through both on the same light curves and compares them test by test
+  (`tools/diplo_compare.py`; a missing run is not measured, never the same).
+- **DIPLO's slow checks run nightly, not on every release candidate** (30 Nov 2026, Derek: "Yes, make it nightly
+  now"). Each release-candidate PR still installs fresh on Linux, Intel Mac and Apple-silicon Mac, runs the test
+  suite and one real star; Ember with all 20 TRICERATOPS runs and the ten known answers run every night on main
+  (derek/diplo `nightly.yml`). A release candidate does not merge while the latest nightly run failed; an
+  official version (0.1.0 and later) still runs everything on its own release PR before Derek merges it.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes

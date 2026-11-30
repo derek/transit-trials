@@ -11,7 +11,16 @@
   <p class="lede">{{ r.result }}.</p>
 </section>
 
-<section class="wrap two">
+<section class="wrap searchintro" id="about" aria-labelledby="about-h">
+  <h2 id="about-h">About this search</h2>
+  <div class="cols3 explain">
+    <div><h3>What it looks for</h3><p>{{ r.intro.what }}</p></div>
+    <div><h3>Why it matters</h3><p>{{ r.intro.why }}</p></div>
+    <div><h3>How it works</h3><p>{{ r.intro.how }}</p></div>
+  </div>
+</section>
+
+<section class="wrap two section">
   <div class="prose">
     <h2>What was searched</h2>
     <p>{{ r.sample }}.</p>
