@@ -16,6 +16,11 @@ KEY = '/mnt/project-files/blind-test/TTS-0057/sealed/answer_key.json'
 Z = 1.959963984540054
 KEPT = ('vetted', 'strong')
 LABEL_USED_ELSEWHERE = (361343239,)   # prereg/DEVIATIONS.md
+# The 29 Nov re-score with the flatness fix (periodic_gates_v7) writes to its own files and says it is not a fresh test.
+OUT_MD = os.environ.get('TT_SCORE_MD', 'RESULTS.md')
+OUT_JSON = os.environ.get('TT_SCORE_JSON', 'numbers.json')
+TITLE = os.environ.get('TT_SCORE_TITLE', 'Blind test of the vetting pipeline: results')
+PREFACE = os.environ.get('TT_SCORE_PREFACE', '')
 
 
 def wilson(k, n):
@@ -101,12 +106,12 @@ def main():
     numbers = dict(source=RUN + '/stars/*.json + ' + KEY, frozen_commit=FROZEN, main=main_, without_gaia_ruleout=nog,
                    small_planet_gates_only=v6, without_star_used_in_TTS_0054=no54,
                    fp_by_kind=by_kind, blind_search_found_above_cutoff=found, stars=rows)
-    json.dump(numbers, open(os.path.join(FOLDER, 'data', 'numbers.json'), 'w'), indent=1, default=str)
+    json.dump(numbers, open(os.path.join(FOLDER, 'data', OUT_JSON), 'w'), indent=1, default=str)
 
     m = main_; C = m['criteria']
     yes = lambda b: 'pass' if b else 'MISS'
-    L = [f"# Blind test of the vetting pipeline: results", '',
-         f"**Result: the pipeline {'passed' if m['overall_pass'] else 'did NOT pass'} the pre-registered blind test** "
+    L = [f"# {TITLE}", ''] + ([PREFACE, ''] if PREFACE else []) + [
+         f"**Result: the pipeline {'passed' if m['overall_pass'] else 'did NOT pass'} " + os.environ.get('TT_SCORE_WHAT', 'the pre-registered blind test') + "** "
          f"(C1 {yes(C['C1']['passed'])}, C2 {yes(C['C2']['passed'])}).", '',
          f"- Real planets kept (Vetted or Strong candidate): {frac(m['planets_kept'], m['n_planets'])}",
          f"- False positives kept by mistake: {frac(m['fps_kept'], m['n_fps'])}",
@@ -144,8 +149,8 @@ def main():
         f_ = f"{r['fpp']:.3g} ({r['fpp_range'][0]:.2g}-{r['fpp_range'][1]:.2g})" if r['fpp'] is not None and r['fpp_range'] else ''
         L.append(f"| {r['blind_id']} | {r['tic']} | {r['toi']} | {r['disposition']} | {r['kind']} | {r['gate_set']} | {r['call']} | "
                  f"{str(r['why'])[:120].replace('|', '/')} | {f_} |")
-    L += ['', f"Source: `{numbers['source']}`; numbers in `data/numbers.json`, written by `scripts/score.py`."]
-    open(os.path.join(FOLDER, 'RESULTS.md'), 'w').write('\n'.join(L) + '\n')
+    L += ['', f"Source: `{numbers['source']}`; numbers in `data/{OUT_JSON}`, written by `scripts/score.py`."]
+    open(os.path.join(FOLDER, OUT_MD), 'w').write('\n'.join(L) + '\n')
     print('\n'.join(L[:16]))
 
 
