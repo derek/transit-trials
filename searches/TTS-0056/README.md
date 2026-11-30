@@ -5,7 +5,7 @@ decision that nobody had gone back to. First, signals that were thrown out by a 
 (finding 7). Second, two weak leads from the very first planet run that were set aside and never tested again,
 while the stars we liked got test after test (finding 10). This folder goes back to both, and both are now done. **Result of the second part (28 Nov, evening): of 330 signals
 thrown out by the two over-strict checks, none passes today's checks.** Sections 3 and 4 add two small measurements
-for findings 11 and 5.
+for findings 11 and 5, and section 5 scores the held-out check (finding 6).
 
 ## 1. The two leads from planet run 1 (`scripts/leads_deep.py`)
 
@@ -144,6 +144,73 @@ Source: `data/single_dip_asymmetry.json`.
   run, not the "dips stay dips" null the audit proposed (searching other stars on the same camera at the same
   time, and the target's own background). The search's common-mode and background gates cover part of that for
   each event; a full second null is still to be built, and it would be a change to the testing flow.
+
+**Shared dips (added 29 Nov).** A camera-wide artefact would make dips on several stars at once. So for every event
+before any gate (score above 7; `cases/TTC-0012/data/events.jsonl.gz`) we asked: does another star on the same
+sector and camera show an event of the same direction within 0.2 days? The share is compared with what the
+camera's own event rate gives by chance.
+
+| Score at least | Dips with a partner (above chance) | Bumps with a partner (above chance) |
+| --- | --- | --- |
+| 7 | 73.5% of 20,964 (+8.7 points) | 71.3% of 18,811 (+10.2 points) |
+| 12 | 66.3% of 8,765 (+1.9) | 65.3% of 7,768 (+4.2) |
+| 20 | 61.8% of 4,344 (-1.8) | 61.3% of 3,645 (+0.2) |
+
+Dips do not coincide across stars more than bumps do. Shared effects exist at low scores, in both directions
+alike, which the upside-down null does represent. The "by chance" figure is a rough one (a steady event rate over
+the sector), so only the comparison between the two columns is meaningful.
+
+**Design for the second null (not built).** On 29 Nov Derek froze toolkit changes until the DIPLO switch, so this is
+written down for later and nothing in the testing flow was changed:
+1. For each star searched, also search a control light curve made from the pixels just outside its aperture
+   (same sector, same times). A planet cannot dim empty sky; scattered light, pointing jumps and a neighbour's
+   eclipse can. Control events are dips that stayed dips.
+2. Apply every gate to the control events exactly as to the real ones (AGENTS.md: real and null treated alike).
+3. The cutoff becomes the larger of the upside-down maximum and the control maximum, per duration class.
+4. Cost: it needs image cut-outs for every star, not only light curves. On 12,820 stars that is a long run.
+
+## 5. Scoring the held-out check (finding 6, `scripts/holdout_score.py`)
+
+The held-out check (`holdout.split_half`) fixes a signal's timing from half of its dips and looks for the dip in
+the other half. Since v1.1 it has been shown on case pages and has not been allowed to change a verdict. Before it
+may, it had to be scored. This scores it with its settings unchanged (`deep_tests_v6`), on the development half
+of the settled-TOI answer key ([TTS-0055](../TTS-0055/)), 135 stars. The locked half was not read.
+
+- **Real signals:** the 135 settled TOIs at their known periods (75 planets, 60 false positives). Both kinds are
+  real dips: a false positive on that list is nearly always a real eclipse on the wrong star or of the wrong
+  kind, which this check is not meant to catch.
+- **Noise:** the same 135 light curves turned upside down and searched as usual. The three strongest signals of
+  each are noise by construction.
+
+| | Tried | Seen again (pass) | Called missing (fail) | Not decisive |
+| --- | --- | --- | --- | --- |
+| Known planets | 75 | 48 (64%, 53-74%) | 11 (15%, 8-24%) | 16 |
+| Known false positives (real dips) | 60 | 36 (60%, 47-71%) | 9 (15%, 8-26%) | 15 |
+| All real signals | 135 | 84 (62%, 54-70%) | 20 (15%, 10-22%) | 31 |
+| Noise, strongest signal per star | 135 | 1 (0.7%, 0.1-4%) | 11 | 123 |
+| Noise, three strongest per star | 405 | 2 (0.5%, 0.1-1.8%) | 43 | 360 |
+
+Source: `data/holdout_score.json` (counts and 95% ranges), `data/holdout_score.jsonl.gz` (every star).
+
+**What this says.**
+- **A pass can be trusted.** Noise passes about 1 time in 200, real signals 6 times in 10.
+- **A fail cannot.** The check calls 15% of real, settled signals "missing", including 11 known planets, some of
+  them very strong (TOI-442.01 was expected at 48 times the noise and "measured" at nothing).
+- **Why it fails on real planets (checked on four of the 20).** In each, one half of the data is a single sector.
+  The period fitted from that half alone is off by a tiny amount (for TOI-442.01, 0.0015 days in 4.05). Carried
+  across the two-year gap to the other half, that puts the predicted dips 0.2 to 0.7 days from where they are,
+  several times the dip's length. The check then looks at empty light curve and reports the dip missing. In the
+  other direction, where the fitted half is long, all four are seen at full strength. The other 16 were not
+  examined one by one.
+- **Not decisive is common** (23% of real signals, 89% of noise), so requiring a pass would hold back about 4 real
+  signals in 10.
+
+**Recommendation.** Leave the check as it is today: shown, and unable to change a verdict. As scored, letting it
+rule signals out would wrongly remove about 1 real planet in 7. The repair is small and known: when the period
+from the fitted half is not precise enough to reach the other half (its uncertainty times the gap is a good
+part of the dip's length), call that direction "not measured", never "missing". It belongs in DIPLO after
+the switch, followed by this same scoring, and then the decision is Derek's. Until then a pass on a case page
+(as on TTC-0025) is real supporting evidence, and a fail should be read as "look again", not "ruled out".
 
 ## What this does not show
 

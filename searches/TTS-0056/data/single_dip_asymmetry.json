@@ -127,5 +127,62 @@
    "depth_ppm": 2119,
    "hours": 3.0
   }
- ]
+ ],
+ "shared_across_stars": {
+  "source": "cases/TTC-0012/data/events.jsonl.gz",
+  "window_days": 0.2,
+  "rows": [
+   {
+    "score_at_least": 7,
+    "dips": {
+     "events": 20964,
+     "with_another_star": 15411,
+     "share": 0.735,
+     "by_chance": 0.648,
+     "excess_points": 8.7
+    },
+    "bumps": {
+     "events": 18811,
+     "with_another_star": 13403,
+     "share": 0.713,
+     "by_chance": 0.611,
+     "excess_points": 10.2
+    }
+   },
+   {
+    "score_at_least": 12,
+    "dips": {
+     "events": 8765,
+     "with_another_star": 5808,
+     "share": 0.663,
+     "by_chance": 0.644,
+     "excess_points": 1.9
+    },
+    "bumps": {
+     "events": 7768,
+     "with_another_star": 5070,
+     "share": 0.653,
+     "by_chance": 0.611,
+     "excess_points": 4.2
+    }
+   },
+   {
+    "score_at_least": 20,
+    "dips": {
+     "events": 4344,
+     "with_another_star": 2685,
+     "share": 0.618,
+     "by_chance": 0.636,
+     "excess_points": -1.8
+    },
+    "bumps": {
+     "events": 3645,
+     "with_another_star": 2236,
+     "share": 0.613,
+     "by_chance": 0.612,
+     "excess_points": 0.2
+    }
+   }
+  ]
+ }
 }
