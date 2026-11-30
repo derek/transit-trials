@@ -2776,7 +2776,7 @@
   date: 2026-11-30
   kind: planets
   sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.6 to 3 times its size), 9.2-9.5 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
-  result: "No candidate yet. 8 new signals on 6 stars stood out from the noise; 7 failed a cheap check, and 1 very faint 0.75-day rhythm on TIC 231071856 passed them all and waits for deeper tests (an Unconfirmed signal: the same kind of signal turned out to be star pulsation twice before). 4 more are NASA detections already. The search found 19 of 20 fake planets; the gates kept 9"
+  result: "No candidate. 8 new signals on 6 stars stood out from the noise; 7 failed a cheap check, and 1 very faint 0.75-day rhythm on TIC 231071856 passed them all, then was ruled out in its deeper tests (TTS-0104: LEO-Vetter flags it as a false alarm). 4 more are NASA detections already. The search found 19 of 20 fake planets; the gates kept 9"
   intro:
     what: >-
       Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
@@ -2799,3 +2799,31 @@
     - {label: Passed every cheap vetting test, n: 1, note: "TIC 231071856, 0.7536 d, 29 ppm: deeper tests queued (Unconfirmed signal)"}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 9/20 (26-66%). Source: searches/TTS-0103/data/injections.json"
   source: searches/TTS-0103/README.md
+- id: deep-tests-subgiant-sub-day-2026-11-30
+  number: TTS-0104
+  name: Deep tests on three faint sub-day signals on subgiants
+  date: 2026-11-30
+  kind: planets
+  sample: "Follow-up, not a new search: the one signal from subgiants slice 11 (TTS-0103) that passed every cheap check, TIC 231071856 at 0.7536 days, plus the two similar signals from slices 3 and 5 (TIC 40893005, TIC 299943844) whose deep tests had LEO-Vetter not measured"
+  result: "All three ruled out. Each fails LEO-Vetter's false-alarm checks: the separate dips do not add up the way a steady dip would. For TIC 231071856 the dip is also much weaker in the half of the data that did not set its timing. First hourly run on the DIPLO toolkit, which installs LEO-Vetter"
+  intro:
+    what: >-
+      A second, harder look at a tiny, regular dimming found by the previous search: star TIC 231071856, a slightly
+      swollen Sun-like star (a subgiant), dims by about 0.003% every 0.75 days. It passed every cheap test, so it gets
+      the expensive ones.
+    why: >-
+      A signal this small and this fast is usually the star itself flickering: many stars of this kind pulse gently.
+      Two similar signals earlier the same day did not repeat in a fresh half of the data. Still, any signal that
+      gets through the cheap tests has to be checked properly before it is set aside.
+    how: >-
+      First the hold-out test: split the data in two and ask whether the dip shows up again in the half that was not
+      used to find it. Then the pixel test (which star in the image dims), Gaia's notes on the star, NASA's own
+      detection reports, LEO-Vetter (a published set of checks that tells real dips from noise), and a search of
+      published papers. The slow shape fit, which checks whether the dip's length suits a planet crossing this star,
+      runs last. This was the first run on the newly installed DIPLO toolkit.
+  funnel:
+    - {label: Signals followed up, n: 3, note: "TIC 231071856 (new), TIC 40893005 and TIC 299943844 (LEO-Vetter only)"}
+    - {label: Passed LEO-Vetter, n: 0, note: "all three flagged as false alarms"}
+    - {label: Candidates, n: 0}
+  completeness: "Not a search: no new stars. Sensitivity is that of TTS-0092, TTS-0097 and TTS-0103. Sources: searches/TTS-0104/data/deep_side_231071856.json, leo_40893005.json, leo_299943844.json"
+  source: searches/TTS-0104/README.md

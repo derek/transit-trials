@@ -1,5 +1,7 @@
 # TTS-0097: long-lasting transits around bright subgiant stars, southern continuous-viewing zone, slice 5 (no candidate; one signal followed up with deep tests)
 
+**Update (TTS-0104, 30 Nov 2026 17Z):** LEO-Vetter, missing from the run environment before the DIPLO switch, has now been run on TIC 299943844's 0.6527-day signal: false alarm. The signal is ruled out. See [TTS-0104](../TTS-0104/).
+
 **In plain words:** we searched the next 32 bright subgiants (stars a little heavier than the Sun that have used up the
 hydrogen in their cores and swollen to about 1.7 to 3.3 times its size) near the south ecliptic pole, where TESS watches
 most of the year. **No candidate.** Six new signals stood out from the noise. Five failed the cheap checks. The sixth, a
