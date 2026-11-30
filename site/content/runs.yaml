@@ -2599,3 +2599,32 @@
     - {label: Passed every cheap vetting test, n: 0, note: "TIC 55293484 0.692 d failed only the flatness check but is a symmetric wave; TIC 30311749 173 d failed five checks"}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above this slice's cutoff 16/20 (58-92%), also passed every cheap gate 8/20 (22-61%); 3 more were found below the raised cutoff. Source: searches/TTS-0096/data/injections.json"
   source: searches/TTS-0096/README.md
+- id: subgiants-south-cvz-s5
+  number: TTS-0097
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 5, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.7 to 3.3 times its size), 6.6-7.1 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 6 new signals stood out from the noise; 5 failed the cheap checks. The sixth, a tiny 0.653-day signal on TIC 299943844, passed them, but the same period shows up even more strongly with the light curve turned upside down, so it is a smooth wave in the star's light, not a dip; it is queued for the deep tests. 6 more are NASA detections already. The search found 19 of 20 fake planets; the gates kept 7"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a bit older and bigger than the Sun that have used up the
+      hydrogen in their cores and are starting to swell, about 1.6 to 3 times the Sun's width.
+    why: >-
+      Because these stars are big, a planet's crossing lasts many hours and its dip is shallow, and standard
+      searches tuned for Sun-like stars tend to miss dips that long. TESS watches this patch of sky most of the
+      year, so even shallow dips build up. Planets around stars at this late stage tell us how planets fare as
+      their star ages.
+    how: >-
+      We take the next 32 bright subgiants nearest the southern sky pole and search each light curve for
+      repeating dips, with the search window stretched to fit long crossings. Cheap tests then check whether a dip
+      is real and planet-like: odd and even dips equal, no second dip from a companion star, flat light between
+      dips, seen in several seasons. The same search on upside-down copies of the data sets how strong a real
+      signal must be, and fake planets planted in the data show what we would catch. This is the fifth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 12, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 6, note: "6 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 1, note: "TIC 299943844 0.653 d, 13 ppm; the same period is stronger upside down (21.7 vs 16.3), so a wave, not a dip; deep tests queued"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 7/20 (18-57%). Source: searches/TTS-0097/data/injections.json"
+  source: searches/TTS-0097/README.md
