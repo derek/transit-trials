@@ -48,3 +48,7 @@ folder. Nothing is sent anywhere: results stay on the user's computer.
 Results are candidates, never planets, and nothing is called "validated". An outage, missing value or
 empty input is *not measured*, never a pass. The tier words are those of the project's
 [tier ladder](https://github.com/derek/transit-trials/blob/main/docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026).
+
+## The switch
+
+The checklist for moving Transit Trials onto DIPLO, and the one-line way back, is [SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md).
