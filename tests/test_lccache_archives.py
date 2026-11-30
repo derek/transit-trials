@@ -3,7 +3,7 @@ import importlib.util, os
 
 import pytest
 
-PATH = os.path.join(os.path.dirname(__file__), '..', 'tools', 'lccache.py')
+PATH = importlib.util.find_spec('lccache').origin   # the installed DIPLO copy
 spec = importlib.util.spec_from_file_location('lccache_ps1_test', PATH)
 lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
 

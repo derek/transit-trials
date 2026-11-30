@@ -1387,7 +1387,7 @@ def starter_package(c, site):
         f'`lccache` (docs/data-cache.md) fetches and caches them.',
         f'- ExoFOP target page: https://exofop.ipac.caltech.edu/tess/target.php?id={c["tic"]}',
         f'- Case folder: {gh}/tree/main/cases/{c["folder"]}',
-        f'- Search and vetting code: {gh}/tree/main/tools/transit (toolkit), {gh}/blob/main/docs/PROCESS_GUIDE.md (process)',
+        f'- Search and vetting code: https://github.com/derek/diplo (the DIPLO toolkit, pinned in requirements.lock), {gh}/blob/main/docs/PROCESS_GUIDE.md (process)',
         f'- Case page: https://derek.io/transit-trials/cases/{c["slug"]}/',
         '',
     ])
@@ -1743,15 +1743,37 @@ NOT_A_SOURCE = {'www.ivoa.net',   # XML namespace addresses, never fetched
                 'github.com'}    # DIPLO's credit line (cli.CITE) names its repository; nothing is downloaded from it
 
 
+def diplo_files():
+    """The toolkit's files in the installed DIPLO package, by the repository path they had before the switch
+    (30 Nov 2026, docs/SWITCH_TO_DIPLO.md): {'tools/transit/known.py': <installed file>, 'tools/lccache.py': ...}.
+    None when DIPLO is not installed (the website-only build); the test suite always has it."""
+    import importlib.util
+    spec = importlib.util.find_spec('transit')
+    if spec is None or not spec.origin:
+        return None
+    pkg = os.path.dirname(spec.origin)
+    out = {'tools/transit/' + os.path.relpath(f, pkg).replace(os.sep, '/'): f
+           for f in glob.glob(os.path.join(pkg, '**', '*.py'), recursive=True)}
+    for mod in ('gates', 'vetting_gates', 'lccache'):
+        m = importlib.util.find_spec(mod)
+        if m is not None and m.origin:
+            out[f'tools/{mod}.py'] = m.origin
+    return out
+
+
 def toolkit_hosts(root=None):
-    """Every web host named in the shared toolkit's code (tools/**/*.py): what the pipeline can download from."""
+    """Every web host named in the shared toolkit's code (tools/**/*.py, plus the installed DIPLO package that has
+    been the toolkit since 30 Nov 2026): what the pipeline can download from."""
     root = root or ROOT
     hosts = {}
-    for path in sorted(glob.glob(os.path.join(root, 'tools', '**', '*.py'), recursive=True)):
+    paths = sorted(glob.glob(os.path.join(root, 'tools', '**', '*.py'), recursive=True))
+    installed = diplo_files() if os.path.abspath(root) == os.path.abspath(ROOT) else None
+    named = {v: k for k, v in (installed or {}).items()}
+    for path in paths + sorted(named):
         with open(path, encoding='utf-8') as fh:
             for h in re.findall(r'https?://([A-Za-z0-9.-]+)', fh.read()):
                 if h not in NOT_A_SOURCE:
-                    hosts.setdefault(h, os.path.relpath(path, root))
+                    hosts.setdefault(h, named.get(path) or os.path.relpath(path, root))
     return hosts
 
 
@@ -1777,7 +1799,13 @@ def load_sources(tests, root=None):
         for k in s['tests']:
             if k not in tests:
                 raise SchemaError(f'site/content/sources.yaml: source "{sid}" names unknown test "{k}" (see site/content/tests.yaml)')
-        if s['code'] and not os.path.exists(os.path.join(root, s['code'])):
+        toolkit_code = s['code'].startswith(('tools/transit/', 'tools/gates.py', 'tools/vetting_gates.py', 'tools/lccache.py'))
+        if toolkit_code and not os.path.exists(os.path.join(root, s['code'])):
+            installed = diplo_files()                  # since 30 Nov 2026 the toolkit is the installed DIPLO package
+            if installed is not None and s['code'] not in installed:
+                raise SchemaError(f'site/content/sources.yaml: source "{sid}" points at "{s["code"]}", which is not in '
+                                  'the installed DIPLO toolkit')
+        elif s['code'] and not os.path.exists(os.path.join(root, s['code'])):
             raise SchemaError(f'site/content/sources.yaml: source "{sid}" points at "{s["code"]}", which is not in the repository')
         if not (s['link'] or {}).get('url', '').startswith('https://'):
             raise SchemaError(f'site/content/sources.yaml: source "{sid}" needs a link with an https url')

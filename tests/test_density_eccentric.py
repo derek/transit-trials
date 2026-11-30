@@ -14,7 +14,7 @@ import yaml
 from transit import star, fit
 from transit.outcome import PASS, FAIL, UNMEASURED
 
-CAL_DIR = os.path.join(os.path.dirname(__file__), '..', 'calibration')
+from transit.paths import CAL_DIR                                    # the installed package's copy
 V7 = yaml.safe_load(open(os.path.join(CAL_DIR, 'deep_tests_v7.yaml')))
 V8 = yaml.safe_load(open(os.path.join(CAL_DIR, 'deep_tests_v8.yaml')))
 NO_OVAL = V8

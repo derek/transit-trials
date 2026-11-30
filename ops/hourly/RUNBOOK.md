@@ -27,6 +27,13 @@ lost, restore the ledger from that copy (docs/RECOVERY.md).
   later (network folder; last write wins), and continue only if it still holds your id.
 - Delete `RUNNING` when you finish, also when you stop early or fail.
 
+## 0b. Install the toolkit (DIPLO, pinned)
+Since 30 Nov 2026 the toolkit is the DIPLO version pinned in `requirements.lock`, not a folder in `tools/`.
+Before searching, in the repository checkout: `pip install --require-hashes -r requirements.lock && diplo-setup`.
+`python3 -c "import transit; print(transit.__version__)"` must print the pinned version (0.1.0); if it does not,
+or `import transit` fails, stop and say so in the ledger (never run on another version). The shared cache stays
+`/mnt/project-files/shared-data/`, set by the same `LCCACHE_*` variables as before.
+
 ## 1. Pick a fresh target
 - Read `/mnt/project-files/hourly-searches/LEDGER.md`, project memory, `searches/README.md` and `site/content/runs.yaml`
   in derek/transit-trials. Never repeat a search already listed there (same method on the

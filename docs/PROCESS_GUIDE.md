@@ -78,9 +78,15 @@ The detailed notes stay where they are. This page is the version to follow.
 
 ---
 
+**The toolkit is DIPLO 0.1.0 (30 Nov 2026).** Every step below runs in the pinned DIPLO version (`requirements.lock`;
+`pip install --require-hashes -r requirements.lock && diplo-setup`) instead of a copy in `tools/`. DIPLO 0.1.0
+matched the in-repo toolkit on the deep scorecard (28 of 28 lines) and on all 16 case re-runs, so no result changes.
+Toolkit changes are now made in [derek/diplo](https://github.com/derek/diplo) and arrive as a pin bump
+([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)).
+
 ## Step 1. Getting the data
 
-All light curves, TESScut image cutouts and star look-ups come through the shared cache, `lccache` (copy in [`tools/lccache.py`](../tools/lccache.py), guide in [docs/data-cache.md](data-cache.md)).
+All light curves, TESScut image cutouts and star look-ups come through the shared cache, `lccache` (installed with DIPLO, guide in [docs/data-cache.md](data-cache.md)).
 
 - Check the cache first; it downloads only on a miss.
 - Bulk data (light curves, cutouts, Gaia epoch photometry) stays on each machine's local disk. It never goes in the shared project folder or in this repo: project storage is capped at 10 GB.
