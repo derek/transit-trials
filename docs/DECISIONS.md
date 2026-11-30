@@ -54,11 +54,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   work is waiting on the result; otherwise tonight. If Derek has not answered within 30 minutes, helper's
   choice applies, so nothing stalls. Runs nobody is watching (hourly searches, scheduled tasks) don't ask:
   they use helper's choice. The helper always says when the run will start and finish. Regular search
-  runs keep their own schedule (every 3 hours).
-- **Regular searches, every 3 hours** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
+  runs keep their own schedule (every hour).
+- **Regular searches, every hour** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
   every 3 hours 28 Nov 9:47 PM PT, because runs take 20-40 minutes and hourly mostly added overlap and noise in
-  the queue): a new search on a fresh target, never repeating an earlier one, about 8 a day. A run is skipped if
-  the previous one is still going (lock file). Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
+  the queue; back to hourly at 47 past on 29 Nov 4:44 PM PT, Derek: "update the three hour check to instead be
+  hourly"): a new search on a fresh target, never repeating an earlier one, up to 24 a day. A run is skipped if
+  the previous one is still going (lock file under 100 minutes old), which matters while the machine is busy
+  with hunts and scorecards. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
   folder and file names keep the word "hourly".
 - **Every hunt thread opens by describing its topic** (29 Nov 2026, Derek: "have the threads describe their topic at
   the beginning"): one short plain-language message on what is hunted, why it is interesting and how the search
