@@ -1,0 +1,154 @@
+# Search 7: a wide-binary gravity test in Gaia DR4. Pre-registration v1.
+# STATUS: FROZEN 2026-11-30 with Derek's OK (decision card, 30 Nov 10:02 UTC), before Gaia DR4 exists
+# (release 2 Dec 2026 ~11:00 UTC). Nobody in the project has seen DR4 data. Hash in widebinaries/HASHES.txt;
+# public copy in the repo at docs/gaia_dr4_wide_binaries/. Any later change = prereg_wb_v2.yaml with
+# motivated_by, reported next to v1, never an edit of this file.
+# Values marked "set_on_DR3" may be tuned ON DR3 ONLY during the rehearsal; the final values go into
+# rehearsal_settings_wb_v1.yaml, which is hashed (with the code) BEFORE the DR4 run is unblinded. No DR4
+# number may be looked at while setting them. Everything else is fixed now.
+frozen_utc: "2026-11-30"   # exact time in HASHES.txt
+# Scoping doc: https://claude.ai/artifact/RJHxzs1ZbHkyf6R3fKreHu
+# Wording: results are "consistent with", "favours"; never "confirmed", "discovered" or "validated".
+
+question: >
+  Do pairs of stars orbiting each other thousands of times farther apart than the Earth and Sun move as
+  Newton's gravity predicts, or about 20% faster (about 1.4-1.6 times Newton's pull), as MOND predicts near
+  the Sun? Measured as one number, gamma = (effective pull) / (Newton's pull), in bins of Newtonian
+  acceleration g_N = G M / r^2.
+
+predictions:   # written before DR4; both camps agree on these sizes (Banik+2024 abstract; Chae 2023, 2024)
+  newton: "gamma = 1 at every g_N"
+  mond_with_galactic_external_field: "gamma = 1 for g_N > 1e-8 m/s^2; rising to about 1.4-1.6 for g_N < 1e-10 m/s^2"
+  decision_midpoint: 1.20          # halfway (in pull) between 1.0 and the low end of the MOND range, 1.4
+
+sample:
+  source: DR4 all_source_astrometry + all_source_photometry + all_source_rvs (+ ap_xp FLAME masses for a variant);
+    pairs built by us from the source list, El-Badry, Rix & Heintz 2021 method (not a published DR3 pair list),
+    because DR4 ids are new. DR3 rehearsal uses the same code on DR3 gaia_source.
+  distance_pc_max: [130, 200, 300]                 # variant axis Q-dist; 200 is the primary
+  both_stars:
+    parallax_over_error_min: 20                    # set_on_DR3
+    G_max: 17.0
+    main_sequence_band: "within 1 mag of a fixed MS ridge in M_G vs BP-RP (ridge table frozen with code)"
+    M_G_range: [4.0, 14.0]                         # Chae 2023 range; masses about 0.1-1.3 Msun
+  pair:
+    projected_sep_kau: [0.2, 30.0]                 # 0.2-2 kau = Newtonian control; widest pairs > 30 kau excluded
+    parallax_consistency_sigma: 3.0                # |plx1 - plx2| < 3 sigma combined (+ a 0.02*s/d geometric term)
+    chance_alignment_R_max: 0.01                   # El-Badry 2021 R, estimated from shifted-position fake pairs
+    no_third_gaia_source_within_kau: 50            # any other comoving source -> excluded (resolved triple)
+    no_bright_neighbour_arcsec: 2.0                # no source within 2" brighter than G+4 of either star
+    velocity_precision_max: 0.1                    # error on v_tilde (= v_sky / v_circ) < 0.1; set_on_DR3
+  perspective_correction: "Shaya & Olling 2011 / El-Badry 2019 projection correction using the mean of the two
+    stars' Gaia RVs where available, else the pair's mean motion; pairs where the correction exceeds 0.2 v_circ
+    and no RV exists are excluded"
+  mass: [mass_luminosity_Pecaut_Mamajek_M_G, FLAME]   # variant axis Q-mass; first is primary
+
+purity_ladder:   # DR4-only; each rung is a subset of the one before. Variant axis Q-pure.
+  P0: "RUWE < 1.4 for both stars"
+  P1: "P0 + RUWE < 1.2 + ipd_frac_multi_peak <= 2 + ipd_gof_harmonic_amplitude < 0.1 for both"
+  P2: "P1 + neither star has any nss_* solution (orbit, acceleration, SB1/SB2) or a non-zero nss_epoch_flags"
+  P3: "P2 + our own fit of DR4 epoch astrometry shows no acceleration at > 3 sigma for either star"
+  P4: "P3 + where per-visit RVs exist (rvs_epoch_parameters_single), the RV scatter is consistent with
+       constant at p > 0.01 for that star (stars without RVs stay in; P4_rv_only variant keeps only pairs
+       with steady RVs for both stars)"
+  test: "slope of gamma_low across rungs P0..P4 (weighted linear fit vs rung index)"
+
+model:
+  observable: "v_tilde = projected relative speed / Newtonian circular speed at the projected separation,
+    for each pair, binned in g_N (5 bins, edges 1e-11, 1e-10, 1e-9.5, 1e-9, 1e-8, 1e-7 m/s^2)"
+  population: "mixture of (a) bound pairs with gamma free per g_N bin, (b) hidden-companion triples
+    (inner binary periods and mass ratios from Moe & Di Stefano 2017, fraction f_multi), (c) flybys / unbound
+    pairs, (d) chance alignments; (c) and (d) shapes taken from the shuffled-pair and shifted-pair nulls"
+  eccentricity: [Hwang2022_separation_dependent, thermal]   # variant axis Q-ecc; first is primary
+  f_multi: [calibrated_on_control, free_everywhere]          # variant axis Q-fmulti: the Chae vs Banik crux
+  control_bins: "g_N > 1e-8 m/s^2 (in practice s < ~2 kau): both theories predict gamma = 1"
+  test_bins: "g_N < 1e-10 m/s^2 (in practice s > ~8 kau for 1 Msun pairs); 1e-10 to 1e-8 = transition bins,
+    reported but not used for the decision"
+  statistic: "gamma_low = gamma fitted jointly over test_bins, with 95% interval; also gamma per bin"
+  fit: "maximum likelihood + MCMC (emcee), 4 chains, started away from both 1.0 and 1.44 (start 0.8 and 2.0);
+    a result identical to the start is unmeasured"
+
+variant_grid:   # every combination is run and reported; none is chosen after the reveal
+  axes: {Q-dist: 3, Q-pure: 5, Q-ecc: 2, Q-fmulti: 2, Q-mass: 2}
+  n_variants: 120
+  primary: {Q-dist: 200, Q-pure: P2, Q-ecc: Hwang2022_separation_dependent, Q-fmulti: calibrated_on_control,
+    Q-mass: mass_luminosity_Pecaut_Mamajek_M_G}
+  report: "a table of all 120 gamma_low values with 95% intervals; the spread between variants (max - min of
+    the central values) quoted next to the primary's statistical error"
+
+blinding:
+  how: "on DR4, every pair's relative velocity is multiplied by a secret factor k drawn uniformly from 0.85-1.20
+    by blind.py with a seed written only to sealed/blind_seed.json (hash recorded in HASHES.txt at freeze).
+    All cuts, control-bin checks and diagnostics are run blind. The code is hashed, then the seed is read once
+    (unblinding). Results before and after unblinding are both kept."
+  seed_file: "sealed/blind_seed.json (128-bit random seed, written at freeze; SHA-256 in HASHES.txt). Only blind.py
+    reads it, and it never prints k. Nobody opens the file before unblinding."
+  note: "k multiplies gamma by k^2 in every bin, so the absolute control-bin check (gamma = 1) can only be made
+    after the reveal. Order after the reveal: control bins first; if they fail, the test bins are reported as
+    unmeasured, whatever they show."
+
+known_answer_tests:   # all must come out as stated before the DR4 result is believed; else stop and report
+  fake_catalogues:
+    what: "simulated pair catalogues with DR4-like errors, real DR4 pair positions/magnitudes, hidden-companion
+      fraction 0.3-0.6, plus flyby and chance-alignment tails from the nulls"
+    newton_injected: "gamma = 1.00; recovered gamma_low 95% interval contains 1.00 and excludes 1.20, in >= 90 of
+      100 fake catalogues (Wilson range quoted)"
+    mond_injected: "gamma = 1.44 in test bins; recovered interval contains 1.44 and excludes 1.20 in >= 90 of 100"
+    fmulti_trap: "Newton injected with f_multi 0.6 in test bins and 0.3 in control bins: report how often each
+      Q-fmulti option fakes a boost (this is the measured size of crux 1, reported whatever it is)"
+  control_regime: "DR4 control bins (g_N > 1e-8): gamma consistent with 1 within 2 sigma for the primary variant"
+  dr3_rehearsal: "the same code on DR3 (purity rungs P0-P1 only; P2-P4 need DR4) must give, for Banik-like
+    settings (2-30 kau, 250 pc, f_multi free), a gamma_low 95% interval that contains 1.0 (Banik+2024: Newton),
+    and for Chae-like settings (200 pc, f_multi calibrated on control), an interval that contains 1.4
+    (Chae 2023/2024). If it cannot reproduce BOTH, stop: report
+    that, do not tune until it does (a change needs motivated_by and Derek's look)"
+
+null_runs:   # treated identically to the real pairs: same cuts, same masks, same fit
+  shuffled_pairs: "each star's velocity swapped with a random star of similar distance and magnitude in the
+    same sample (seed 20261202): gives the chance-alignment tail shape; must give no bound-pair peak"
+  shifted_pairs: "positions of one star offset by 0.5-1 deg (El-Badry 2021): estimates the chance-alignment rate R"
+
+outcomes:   # fixed now; the result is put in exactly one of these
+  favours_newton: "primary gamma_low 95% upper bound < 1.20, AND at least 90% of the 120 variants have upper bound
+    < 1.20, AND known-answer tests passed. An unmeasured variant counts as NOT agreeing (never as a pass)"
+  favours_mond_sized_boost: "primary gamma_low 95% lower bound > 1.20, AND at least 90% of the 120 variants have lower
+    bound > 1.20 (unmeasured variants count as not agreeing), AND the purity-ladder slope is consistent with zero (|slope| < 2 sigma), AND control bins
+    consistent with 1, AND known-answer tests passed"
+  depends_on_analysis: "anything else: report every variant, the spread, and which axis moves the answer most"
+  unmeasured: "fewer than 300 pairs in the primary variant's test bins, an archive outage, or a failed known-answer test"
+  never: "a single variant chosen after the reveal; calling any outcome confirmed or validated; a paper without
+    Derek asking for one; outreach without Derek's go-ahead (docs/SHARING.md)"
+
+limits_stated_in_advance:
+  - "2D only: Gaia RVs (about 1 km/s at best) cannot measure the third speed component (0.3-0.5 km/s orbits)"
+  - "MOND prediction used as a boost factor, not full orbit integrations with the Galactic field"
+  - "hidden-companion population model (Moe & Di Stefano 2017) may not describe companions DR4 cannot see"
+  - "not independent of DR3 pairs: DR4 contains DR3's observations"
+
+recording: "verdicts rows via vd.Run(sample='gaia-dr4-wb', threshold_version='prereg_wb_v1'), one row per
+  variant with test names wb.gamma_low and wb.purity_slope (registered in tests.csv first). Search folder
+  searches/TTS-NNNN with runs.yaml entry, provenance.json and the literature lookup. Flag Derek: Zenodo-worthy
+  whatever the outcome (the frozen plan + result is the product)."
+
+code: "discovery-gaia-dr4/widebinaries/ (pairs.py, purity.py, model.py, blind.py, fakes.py, test_*.py);
+  not part of tools/transit (toolkit freeze unaffected). Every gate fails once on purpose in its self-test."
+
+literature_read_2026_11_30:   # ADS query: abs:"wide binaries" AND (MOND OR modified gravity OR Newtonian), 2022-2026
+  - {id: 2023ApJ...952..128C, says: "Chae: boost ~1.4 at g_N ~1e-10, 26,615 DR3 pairs, 10 sigma"}
+  - {id: 2023MNRAS.525.1401H, says: "Hernandez: Newton at high g, anomaly at low g"}
+  - {id: 2024MNRAS.527.4573B, says: "Banik+: 8,611 pairs 2-30 kau, alpha_grav -0.02, MOND excluded 16-19 sigma"}
+  - {id: 2024MNRAS.533..729H, says: "Hernandez, Chae, Aguayo-Ortiz: critique of Newton-favouring analyses"}
+  - {id: 2024ApJ...972..186C, says: "Chae: Gamma 0.068 +- 0.015 from normalized velocity profile"}
+  - {id: 2025OJAp....8E.109P, says: "Pittordis, Sutherland, Shepherd: realistic triples, Newton preferred"}
+  - {id: 2025ApJ...985..210C, says: "Chae: Bayesian 3D, 312 pairs with RVs"}
+  - {id: 2025A&A...699A.151S, says: "Saglia+: HARPS 3D speeds, 27% of pairs multiple or unsuitable"}
+  - {id: 2025ApJ...992..102Y, says: "Yoon, Tian, Chae: to 50 kau with perspective effects, boost 1.61"}
+  - {id: 2026ApJ...998L..43C, says: "Chae: HARPS pilot, Newton-consistent for 24 pairs"}
+  - {id: 2026arXiv260121728C, says: "Chae+: 36 pairs 3D, boost 1.60, dominated by 2 pairs"}
+  - {id: 2026A&A...707L...2P, says: "Pasquini+: 12/26 ESPRESSO pairs multiple; 3 unbound-looking"}
+  - {id: 2026MNRAS.547ag342C, says: "Cookson, Banik, El-Badry, Sutherland: quality framework, no MOND boost, 130 pc"}
+  - {id: 2026OJAp....970182S, says: "Saad & Ting: same 36 pairs give gamma 1.00 with forward-modelled orbits"}
+  - {id: 2026OJAp....972194S, says: "Saad & Ting: 57 C3PO pairs, MOND tension 1.5-2.5 sigma"}
+  - {id: 2026arXiv260714450C, says: "Chae & Yoon: anomaly survives cuts; f_multi must be calibrated on Newtonian regime"}
+  - {id: 2026arXiv261040388C, says: "Chae, Park, Yoon: disputes Saad & Ting's code"}
+  - {id: 2023OJAp....6E...2M, says: "Manchanda+: ~90% of hidden triples detectable with follow-up; brown-dwarf dead zone"}

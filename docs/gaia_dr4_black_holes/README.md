@@ -118,6 +118,35 @@ Added before DR4, as the plan allowed; no cut or gate was changed.
 - Test names `bh.GB0`-`bh.GB6` are registered (`tools/verdicts/tests.csv`); the DR3 rehearsal of all 39 is in the
   verdicts table (run `2026-11-28_gaia-dr3-bh-rehearsal_c241da`).
 
+## Day one, 30 Nov 2026 (`dayone/`, `zenodo_template/`)
+
+Prepared two days before release; **no cut, gate or known answer changed** (the frozen files' hashes are checked
+every time the runner starts).
+
+- **Order.** ESA releases DR4 on 2 Dec at about 11:00 UTC (3 AM Pacific). Search 4 needs only the orbit table,
+  filtered at the archive, so it runs first, before any big light-curve download (`dayone/DAY_ONE.md`).
+- **Runner** (`dayone/dayone_bh.py`): orbit table, then the cheap gates GB0-GB2 on every orbit, then extra facts
+  (brightness, FLAME star mass, speed summary, neighbours within 2") only for what is left, then the recovery test,
+  then tiers. A new star at Weak candidate or better raises an `ALERT` line at once, after the recovery test has
+  passed; a failed recovery test stops the search, as the plan says. It also labels each survivor with whether the
+  Gaia team's own DR4 black-hole table (`bh_two_body_orbit`, new in DR4) already lists it.
+- **DR4 table layout** (draft data model, June 2026): star facts are in `all_source_astrometry`,
+  `all_source_photometry`, `all_source_rvs` and `ap_xp` (FLAME), not in `gaia_source` and
+  `astrophysical_parameters` as in DR3. The plan's wording "joined to gaia_source and astrophysical_parameters"
+  is read as "the same columns, wherever DR4 keeps them"; no column or cut changed.
+- **Rehearsal on live DR3 data** (`dayone/rehearsal_dr3_2026-11-30/`): 21 seconds end to end from Heidelberg;
+  all 39 known answers come out as in the 28 Nov rehearsal (same gate results star by star, same mass bounds to
+  the last digit); only BH1 and BH2 survive among 1,902 heavy orbits.
+- **Rehearsal on DR4-shaped stand-in data** (`dayone/make_standin.py`, DR4 table and column names, new DR4 ids
+  through `dr3_neighbourhood`, BH3 added, three planted fakes): 13 of 13 checks right, including one alert for the
+  clean fake, none for the fake with a bright neighbour or the one without a star mass, a stop when BH1 is missing,
+  an outage when the table is missing, and our GB5 refit reading DR4-format epoch astrometry (period 421 ± 1 d vs
+  420 planted).
+- **Timing.** GB5 takes about 2.7 minutes per star on 4 cores (measured). The plan's 300-orbit control therefore
+  needs about 13 hours on one machine; `gb5 --shard K/N` splits it across parallel sessions.
+- **Zenodo template** (`zenodo_template/`): fills a draft record from a run folder for a Vetted candidate; nothing is
+  uploaded by a helper (the project lead uploads).
+
 ## Sources
 
 - El-Badry et al. 2023, MNRAS 518, 1057, "A Sun-like star orbiting a black hole" (Gaia BH1), arXiv:2209.06833

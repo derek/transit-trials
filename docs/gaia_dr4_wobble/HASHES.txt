@@ -1,0 +1,14 @@
+# Searches 5-6 frozen files (sha256, paths relative to wobble/). Frozen 2026-11-30T10:31:09Z, before Gaia DR4.
+# Self-tests on the frozen code: test_wobble_gates OK, test_wobble_transits OK, test_wobble_refit SELF-TEST OK (re-run on final code, same numbers as w6_selftest.json).
+# Public copy: the hashes are of the working files in the project folder discovery-gaia-dr4/; the copies here are byte-identical.
+638fcd83d8394f147218af5b38e1ea94191a50055ae097e5d72f0525565ee909  ../giants/prereg_gp_v1.yaml
+bb9424f905ccac8ae7533327184f2d5f2f88188b73eb474a9f2794e21aaf96fd  ../browndwarfs/prereg_bd_v1.yaml
+b3f366c2c98b77490ab448b319e7669a01f09aa4fbe7656f80b9fdc7db8f47ee  known_answers_v1.yaml
+4dff97a7fd5ffcaff91c92ad3ee42e8a660c0ceb7d139ac045ae2a503c017b5a  ms_locus_dr3_50pc.csv
+15c4764cae7add1769ac50b5032f6eed3df35fd4cd4149c656e4e011f7f20670  ../scripts/wobble_gates.py
+098c2e6879f0d7d6108ccb48230805406e48136cab5c0c0efbf6c982b9b237fb  ../scripts/test_wobble_gates.py
+e2244be5ee71514a353bd0c9450fbad1e9fda885f0625e76b67d703b5c63fe2e  ../scripts/wobble_refit.py
+3c695a26d2e44de6a87a5666c9350277917e16328dc39e73cb53a98e8cb82f12  ../scripts/test_wobble_refit.py
+7e77fc037ee0c04e924511f4d8e87d8cefbf712c74a709ae7a2f475c4a277807  ../scripts/wobble_transits.py
+0ba944f1bdbd45ff88fe99054854410d2fcb0d3dcf58d53628481ac0bb2fd7ac  ../scripts/test_wobble_transits.py
+c2231b019ae9a69f129789b5a9cefc24c70993bfdd10ae0123eb30f79073181a  w6_selftest.json

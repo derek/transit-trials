@@ -1,0 +1,48 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "ff45f94ddbdcc0c469f2e19b9bc98c613bc46324",
+ "inputs": {
+  "searches/TTS-0086/data/catalogue_fetched.json": "d1713db713267af44006250a30c517aa774c5306f3f1ce3b6e8056bdc7fcca61",
+  "searches/TTS-0086/data/catalogues.csv": "c90bf849b42c257fc1f4d9912dfa78d1362c19c1b9d7b314ab5b115b01bc5af4",
+  "searches/TTS-0086/data/cutoffs.json": "9ba929ff01a349c03c9ba84a289b92f79f0a8e480d297c77d577d87e071ed571",
+  "searches/TTS-0086/data/inject.jsonl": "8615e99fefd99ff73ac883c7966a0ebafc48b1c84c7a49370f857ae2e9c2d97b",
+  "searches/TTS-0086/data/inject_summary.json": "5b7aee73c4cb090b4e57cd34a4e04cee6fae4a504616c3346a89a64333f1a42e",
+  "searches/TTS-0086/data/known_answer.json": "9844aefe12ba5f324a8fd8c74d06e64f34caa2e8e72d6c902fcaf2eb054fa238",
+  "searches/TTS-0086/data/not_yet_searched.csv": "55fb1a27ff99fa38cf9af988fdeb516d92135380dd2f24b158e8da66ada78a47",
+  "searches/TTS-0086/data/search_null.jsonl.gz": "1c14207a442e02c96669d74b54cf802b303b7f105c8f3fa4268a98e6cf9c4274",
+  "searches/TTS-0086/data/search_real.jsonl.gz": "b1fb266a6890238263107a0bd59f9752482cde1af51e66f5719c8b4f3cb187ad",
+  "searches/TTS-0086/data/signals.csv": "fe4662ec1c9718caa65d0726d500441f344495a890ab9d674323656f470a71cb",
+  "searches/TTS-0086/data/targets.csv": "dae0c8c6923085f6e3b057e9e182cde7634e3152d4783ec712b8aa442c855bca",
+  "searches/TTS-0086/data/triage.jsonl.gz": "c460965a6a3f36d90121639d6052624416f0fcc64414622f3f31f1817a329edc",
+  "searches/TTS-0086/numbers.json": "af252d5bd8dca8b54482f6621da8dda0e6a3908461fe3898072b7feda6b1d5dc"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s02_search.py real|null 2 + s03_catalogues.py together; s04_triage.py (two parts, merged) + s05_inject.py 45 (NPROC=2) together; k01_known.py; s06_analyse.py; s07_verdicts.py; s08_numbers.py",
+ "sample": "doubly-eclipsing-north-cvz-s1",
+ "source_list": "searches/TTS-0060/data/targets.csv (region north-cvz)",
+ "unmeasured": 11,
+ "utc": "2026-11-30T00:28:23Z",
+ "verdict_runs": [
+  "2026-11-30_doubly-eclipsing-north-cvz-s1_955651",
+  "2026-11-30_doubly-eclipsing-north-cvz-s1_c5eafb"
+ ]
+}

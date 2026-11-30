@@ -106,6 +106,8 @@ code { font: .88em var(--mono); background: var(--card2); padding: .1em .35em; b
 @media (max-width: 860px) { .two, .cols3 { grid-template-columns: 1fr; } }
 .explain h3 { margin-top: .2em; }
 .explain > div { border-top: 2px solid var(--line); padding-top: 14px; }
+.searchintro { margin-top: 24px; }
+.searchintro h2 { margin-bottom: .6em; }
 .prose p, .prose li { max-width: 70ch; }
 
 .steps, .pipeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }

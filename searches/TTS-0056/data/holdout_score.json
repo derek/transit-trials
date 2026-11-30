@@ -1,0 +1,252 @@
+{
+ "source": "searches/TTS-0055/data/answer_key_small.jsonl.gz (development half, alias_jump rows left out)",
+ "settings": "calibration/deep_tests_v6.yaml holdout block, unchanged",
+ "stars": 135,
+ "stars_not_measured": 0,
+ "real_planets": {
+  "n": 75,
+  "pass": 48,
+  "fail": 11,
+  "unmeasured": 16,
+  "pass_range95": [
+   0.527,
+   0.739
+  ],
+  "fail_range95": [
+   0.084,
+   0.244
+  ],
+  "unmeasured_range95": [
+   0.136,
+   0.319
+  ]
+ },
+ "real_false_positives": {
+  "n": 60,
+  "pass": 36,
+  "fail": 9,
+  "unmeasured": 15,
+  "pass_range95": [
+   0.474,
+   0.714
+  ],
+  "fail_range95": [
+   0.081,
+   0.261
+  ],
+  "unmeasured_range95": [
+   0.158,
+   0.372
+  ]
+ },
+ "real_all": {
+  "n": 135,
+  "pass": 84,
+  "fail": 20,
+  "unmeasured": 31,
+  "pass_range95": [
+   0.538,
+   0.7
+  ],
+  "fail_range95": [
+   0.098,
+   0.218
+  ],
+  "unmeasured_range95": [
+   0.167,
+   0.307
+  ]
+ },
+ "noise_strongest": {
+  "n": 135,
+  "pass": 1,
+  "fail": 11,
+  "unmeasured": 123,
+  "pass_range95": [
+   0.001,
+   0.041
+  ],
+  "fail_range95": [
+   0.046,
+   0.14
+  ],
+  "unmeasured_range95": [
+   0.851,
+   0.948
+  ]
+ },
+ "noise_top3": {
+  "n": 405,
+  "pass": 2,
+  "fail": 43,
+  "unmeasured": 360,
+  "pass_range95": [
+   0.001,
+   0.018
+  ],
+  "fail_range95": [
+   0.08,
+   0.14
+  ],
+  "unmeasured_range95": [
+   0.855,
+   0.916
+  ]
+ },
+ "real_strong_snr10_8dips": {
+  "n": 112,
+  "pass": 81,
+  "fail": 14,
+  "unmeasured": 17,
+  "pass_range95": [
+   0.634,
+   0.798
+  ],
+  "fail_range95": [
+   0.076,
+   0.199
+  ],
+  "unmeasured_range95": [
+   0.097,
+   0.23
+  ]
+ },
+ "real_fails": [
+  {
+   "tic": 192790476,
+   "toi": "2459.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 30.0 over 3 predicted dips, measured -2.2"
+  },
+  {
+   "tic": 241174783,
+   "toi": "5381.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 7.8 over 8 predicted dips, measured 0.7"
+  },
+  {
+   "tic": 18017227,
+   "toi": "3890.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 11.6 over 37 predicted dips, measured 0.1"
+  },
+  {
+   "tic": 366484980,
+   "toi": "4411.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 12.5 over 7 predicted dips, measured -0.6"
+  },
+  {
+   "tic": 267561446,
+   "toi": "1284.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 5.5 over 27 predicted dips, measured 0.1"
+  },
+  {
+   "tic": 436575927,
+   "toi": "6977.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 6.2 over 9 predicted dips, measured -2.6"
+  },
+  {
+   "tic": 219151731,
+   "toi": "2483.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 22.6 over 46 predicted dips, measured 0.8"
+  },
+  {
+   "tic": 399642071,
+   "toi": "4337.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 8.9 over 21 predicted dips, measured -0.6"
+  },
+  {
+   "tic": 282485660,
+   "toi": "5005.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 26.7 over 4 predicted dips, measured -1.0"
+  },
+  {
+   "tic": 317548889,
+   "toi": "480.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 7.6 over 4 predicted dips, measured -0.1"
+  },
+  {
+   "tic": 269424395,
+   "toi": "2042.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 7.7 over 9 predicted dips, measured 0.3"
+  },
+  {
+   "tic": 201186294,
+   "toi": "1634.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 12.4 over 17 predicted dips, measured -0.4"
+  },
+  {
+   "tic": 408469564,
+   "toi": "7182.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 6.9 over 3 predicted dips, measured -1.5"
+  },
+  {
+   "tic": 144193715,
+   "toi": "4308.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 12.7 over 4 predicted dips, measured -0.5"
+  },
+  {
+   "tic": 70899085,
+   "toi": "442.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 47.9 over 7 predicted dips, measured -1.7"
+  },
+  {
+   "tic": 302895996,
+   "toi": "531.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 5.5 over 78 predicted dips, measured 0.3"
+  },
+  {
+   "tic": 443556801,
+   "toi": "2768.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 6.4 over 15 predicted dips, measured 0.6"
+  },
+  {
+   "tic": 249067445,
+   "toi": "957.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 16.8 over 29 predicted dips, measured -1.5"
+  },
+  {
+   "tic": 358631536,
+   "toi": "1343.01",
+   "group": "fp",
+   "reason": "the dip is missing from held-out data: expected at S/N 7.5 over 29 predicted dips, measured -0.3"
+  },
+  {
+   "tic": 368287008,
+   "toi": "2015.01",
+   "group": "planet",
+   "reason": "the dip is missing from held-out data: expected at S/N 13.5 over 6 predicted dips, measured -0.9"
+  }
+ ],
+ "noise_passes": [
+  {
+   "tic": 359496368,
+   "P": 2.6651576182610786,
+   "sde": 19.944065798924946,
+   "snr": 13.835127878917215,
+   "reason": "seen again in held-out data in both directions: weaker direction S/N 3.5 over 160 predicted dips, depth 0.78 of the fitted half"
+  },
+  {
+   "tic": 391949880,
+   "P": 9.441751640115744,
+   "sde": 9.14114569679355,
+   "snr": 14.915588764051805,
+   "reason": "seen again in held-out data in both directions: weaker direction S/N 4.2 over 19 predicted dips, depth 0.55 of the fitted half"
+  }
+ ]
+}

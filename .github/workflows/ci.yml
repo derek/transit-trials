@@ -84,6 +84,7 @@ jobs:
       - name: Install the tested dependencies
         run: |
           pip install --require-hashes -r requirements.lock
+          diplo-setup          # the toolkit is the pinned DIPLO; this makes TRICERATOPS import under numpy 2
           pip install -r site/requirements.txt
       - name: Tests (${{ needs.scope.outputs.scope }})
         run: pytest $(python3 tools/ci_scope.py --pytest-args "${{ needs.scope.outputs.scope }}") -q

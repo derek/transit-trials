@@ -20,7 +20,7 @@ def _load():
     """This repo's tools/lccache.py as a fresh module (another test may have imported the shared
     project-folder copy under the name 'lccache')."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location("lccache_under_test", os.path.join(TOOLS, "lccache.py"))
+    spec = importlib.util.spec_from_file_location("lccache_under_test", importlib.util.find_spec('lccache').origin)   # the installed DIPLO copy
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m

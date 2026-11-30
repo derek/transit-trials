@@ -9,6 +9,16 @@
   kind: stars
   sample: 2,255 stars in two TESS sectors around RA 105°, Dec −30°
   result: Two eclipsing binaries not in any catalogue
+  intro:
+    what: >-
+      Eclipsing binaries: pairs of stars that orbit each other edge-on, so that each passes in front of the
+      other and the light dips on a steady beat. This first search looked at every star in one patch of sky.
+    why: >-
+      Eclipsing pairs are the main way astronomers weigh and measure stars directly. They are also the most
+      common thing that mimics a planet, so knowing them well matters for every planet search.
+    how: >-
+      We took the TESS light curves of 2,255 stars in two TESS sectors, searched each for repeating dips, and
+      checked the strong ones against the catalogues of known eclipsing and variable stars.
   funnel:
     - {label: Stars searched, n: 2255}
     - {label: New eclipsing binaries, n: 2}
@@ -21,6 +31,19 @@
   kind: stars
   sample: 280 known eclipsing binaries in the TESS southern continuous-viewing zone
   result: Three third-star candidates and one lead
+  intro:
+    what: >-
+      Hidden third stars around eclipsing pairs. The eclipses of a pair keep time like a clock; if a third
+      star circles the pair, it tugs the pair nearer to us and then farther away, so the eclipses arrive a few
+      minutes early and then a few minutes late in a slow repeating pattern.
+    why: >-
+      Triple stars show how stars form in groups, and a timing pattern can reveal a third star that is too
+      faint to see directly. An orbit written down before Gaia's next data release becomes a test made in
+      advance.
+    how: >-
+      We timed every eclipse of 280 known eclipsing pairs in the TESS southern continuous-viewing zone and
+      looked for a repeating early-late pattern. Each pair's own noise ceiling was measured from copies of its
+      eclipses at a perfectly steady period, and a real pattern had to beat it.
   funnel:
     - {label: Eclipsing binaries timed, n: 280}
     - {label: Candidates after the re-test, n: 3}
@@ -34,6 +57,17 @@
   kind: planets
   sample: 4,028 red dwarfs with 20 or more TESS sectors
   result: One vetted candidate, two weak leads, three false positives identified
+  intro:
+    what: >-
+      Small planets around red dwarfs, the most common stars in the galaxy, using stars TESS watched for 20 or
+      more sectors.
+    why: >-
+      Red dwarfs are small, so a small planet blocks a larger share of their light and is easier to see. Many
+      of their planets orbit in or near the zone where liquid water could exist.
+    how: >-
+      We searched 4,028 light curves for small dips that repeat, put the signals that stood out through
+      automatic screens (known signals, odd and even dips, second eclipses), then a pixel test to check the
+      dip is on the target star and not a neighbour, and finally a false-positive probability score.
   funnel:
     - {label: Stars searched, n: 4028}
     - {label: Signals that stood out, n: 607}
@@ -50,6 +84,16 @@
   kind: planets
   sample: 3,821 red dwarfs with 10 to 19 TESS sectors
   result: Clean negative. The one lead was a background eclipsing binary
+  intro:
+    what: >-
+      Small planets around red dwarfs, this time the 3,821 stars that TESS watched for 10 to 19 sectors.
+    why: >-
+      These stars have less data than the first run's, but there are many of them, and each one can hide a
+      planet that NASA's own pipeline missed.
+    how: >-
+      The same method as planet run 1: search each light curve for repeating dips, then cheap screens, then
+      the more expensive pixel and probability tests on the few that survive. Known NASA candidates in the
+      same stars measure how much the search could catch.
   funnel:
     - {label: Stars searched, n: 3821}
     - {label: Shortlisted signals, n: 234}
@@ -65,6 +109,16 @@
   kind: planets
   sample: 4,557 orange (K) dwarfs
   result: Clean negative. No new signal passed the gates
+  intro:
+    what: >-
+      Planets around orange (K) dwarfs, stars a little smaller and cooler than the Sun.
+    why: >-
+      K dwarfs are quiet, long-lived stars, often thought to be the best places for planets that could hold
+      liquid water, and small enough that a small planet still makes a visible dip.
+    how: >-
+      We searched 4,557 K dwarfs for repeating dips, set aside signals already known, and put the rest through
+      the cheap vetting tests. Known candidates in the same stars show how many real planets the tests would
+      keep.
   funnel:
     - {label: Stars searched, n: 4557}
     - {label: Signals that stood out, n: 322}
@@ -79,6 +133,17 @@
   kind: planets
   sample: 282 eclipsing binaries, mostly in the TESS southern continuous-viewing zone (planets that would orbit both stars)
   result: Clean negative. Four stars stood out and all four were explained
+  intro:
+    what: >-
+      Circumbinary planets: planets that orbit both stars of a close pair, like Tatooine in Star Wars.
+    why: >-
+      Only a handful are known. They show that planets can form even in the pull of two stars, and each one is
+      a test of how planets form.
+    how: >-
+      Because the pair moves, a circumbinary planet's dips do not repeat on a fixed beat. We removed each
+      pair's own eclipses, searched what was left for single dips, combined dips that fit a planet's orbit,
+      and set the cutoff from an upside-down copy of the data. Fake dips planted in the light curves measured
+      how much the search could catch.
   funnel:
     - {label: Eclipsing binaries searched, n: 282, note: "one of the 282 could not be measured"}
     - {label: Dips examined, n: 1838}
@@ -94,6 +159,17 @@
   kind: planets
   sample: The same 282 eclipsing binaries as the circumbinary planet hunt, searched again with a method that allows for the star's swing around its partner
   result: The known planet TOI-1338 b, missed by the first hunt, is recovered. No new candidate; one weak lead written down
+  intro:
+    what: >-
+      Circumbinary planets again, on the same 282 eclipsing pairs, after the first hunt missed the known
+      planet TOI-1338 b.
+    why: >-
+      A search that misses a known planet in its own sample can miss new ones too. Fixing the cause and
+      re-running tells us whether the first clean result meant anything.
+    how: >-
+      The new method allows for the star's own swing around its partner, which shifts the planet's crossing
+      times. We searched again, set the cutoff from upside-down data, planted 265 fake planets, and checked
+      the method on Kepler's known circumbinary planets.
   funnel:
     - {label: Eclipsing binaries searched, n: 282, note: "12 of the 282 could not be measured"}
     - {label: Signals examined, n: 2160}
@@ -110,6 +186,17 @@
   kind: planets
   sample: 12,820 Sun-like stars within 150 parsecs (62,898 light curves)
   result: One single-transit candidate; two deep dips that are eclipsing binaries
+  intro:
+    what: >-
+      Single transits around Sun-like stars: one lone dip from a planet on a long orbit, which TESS may see
+      cross its star only once.
+    why: >-
+      Long-orbit planets are cooler, more like the planets of our own Solar System, and searches that need
+      repeating dips miss them.
+    how: >-
+      We scanned 62,898 light curves of 12,820 Sun-like stars within 150 parsecs for single dips, put each
+      through automatic gates (data quality, shape, size, no camera-wide glitch) and set the bar from an
+      upside-down copy of the search.
   funnel:
     - {label: Stars searched, n: 12820}
     - {label: Single dips found (score 7 or more), n: 20964}
@@ -126,6 +213,16 @@
   kind: planets
   sample: 6,041 white dwarfs brighter than magnitude 17 with TESS 2-minute data
   result: Clean negative. Nine stars stood out and all nine were explained (WD 1856+534 b, TOI 7388, known eclipsing pairs, blends)
+  intro:
+    what: >-
+      Planets and debris around white dwarfs, the small, dense cores left behind when Sun-like stars die.
+    why: >-
+      A white dwarf is about the size of Earth, so a planet in front of it would block much of its light. Only
+      a few such objects are known, and they show what happens to planets after their star dies.
+    how: >-
+      We searched 6,041 white dwarfs with TESS 2-minute data for repeating dips, applied cheap gates, set the
+      cutoff from upside-down data, and planted 600 fake planets. The known planet WD 1856+534 b served as a
+      check.
   funnel:
     - {label: Stars searched, n: 6041}
     - {label: Signals above the upside-down noise after the cheap gates, n: 9}
@@ -139,6 +236,17 @@
   kind: planets
   sample: "Undecided TESS candidates with a strong signal, 8+ sectors, a bright star and no follow-up: TOI-7871.01 first, then a batch of 8"
   result: "Of 9 re-vetted, 2 ruled out (a pair of stars; a dip on a faint neighbour), 2 survive every vetting test, 5 not settled. Each needs a telescope to finish"
+  intro:
+    what: >-
+      NASA TESS candidates (TOIs) that nobody has settled yet: strong signals on bright stars, with many
+      sectors of data and no follow-up on record.
+    why: >-
+      Thousands of TESS candidates wait for a telescope. Ruling some out, or showing others survive every test
+      we can run from archives, helps decide which are worth a telescope's time.
+    how: >-
+      We picked undecided candidates with strong signals, 8 or more sectors and a bright star, and put each
+      through our full set of vetting tests: odd and even dips, second eclipses, a pixel test for nearby
+      stars, Gaia checks and a false-positive probability score.
   funnel:
     - {label: Undecided TOIs (PC or APC), n: 5322}
     - {label: "Strong signal, 8+ sectors, bright, no follow-up yet", n: 13}
@@ -156,6 +264,16 @@
   kind: planets
   sample: Two planet claims posted on Zenodo by independent researchers (TIC 402710280, TIC 4206066)
   result: One survives every test; one is real but stays a lead
+  intro:
+    what: >-
+      Planet claims posted publicly by independent researchers, outside the journals, checked with our own
+      tests.
+    why: >-
+      Independent claims deserve a fair, open check. Testing them also tests our own method on signals it did
+      not pick.
+    how: >-
+      We re-ran each claimed signal through the same vetting tests we use on our own finds, from the TESS data
+      up, and recorded which tests each passed or failed.
   funnel:
     - {label: Claims checked, n: 2}
     - {label: Signals tested, n: 3}
@@ -171,6 +289,15 @@
   kind: planets
   sample: "Four NASA candidates left undecided by the re-vet (TOI-7900, 7879, 7737, 7673) and our two leads (TOI-7930 on TIC 4206066; the triple-star lead TIC 167304040)"
   result: "One lead became a measured 16-year third-star orbit (TIC 167304040, using 2000-2009 ASAS data); TOI-7900.01 now survives every vetting test; four stay unsettled"
+  intro:
+    what: >-
+      Six open cases: four NASA candidates our re-vet left undecided and two of our own leads, looked at again
+      with more data.
+    why: >-
+      Leaving cases open forever is not useful. More data can settle some of them either way.
+    how: >-
+      We used every TESS sector instead of a sample, an older ground-based survey (ASAS, 2000-2009) for
+      long-term brightness changes, and a calibrated pixel test, and re-scored each case.
   funnel:
     - {label: Objects re-examined, n: 6}
     - {label: Upgraded to survives, n: 2}
@@ -186,6 +313,16 @@
   kind: planets
   sample: 2,416 NASA candidates whose fate is settled (1,347 planets, 990 false positives), split in half by star
   result: Two Gaia tests adopted (eclipsing-binary neighbour, velocity scatter); eight candidates rejected
+  intro:
+    what: >-
+      New vetting tests, built from Gaia data, for telling real planets from false alarms.
+    why: >-
+      Most planet-like dips are not planets: they come from eclipsing star pairs, often a faint neighbour. A
+      good new test removes false alarms without losing real planets.
+    how: >-
+      We tried candidate tests on 2,416 NASA candidates whose fate is settled, split in half by star. Each
+      test was designed on one half and scored once on the other half; only tests that kept real planets and
+      caught false positives on the held-out half were added.
   funnel:
     - {label: Candidate new tests, n: 11}
     - {label: Passed every rule on the held-out half, n: 3}
@@ -200,6 +337,17 @@
   kind: planets
   sample: 346 known TESS planets and candidates on 338 stars, each with strong single transits and years of TESS data
   result: No new planet. Two eclipsing star pairs (TOI-924, TOI-1425) whose eclipse times drift as a third star would cause
+  intro:
+    what: >-
+      Hidden planets found by timing: a second planet in a system tugs the first, so its crossings come a
+      little early or late in a repeating pattern.
+    why: >-
+      Timing can show planets that never pass in front of their star themselves, and it can reveal third stars
+      around eclipsing pairs that pose as planets.
+    how: >-
+      We timed every crossing of 346 known TESS planets and candidates with strong dips and years of data,
+      looked for repeating early-late patterns, and compared each star's pattern with fake ones made from its
+      own noise.
   funnel:
     - {label: Planets and candidates timed, n: 346, note: "28 could not be measured (too few usable transits or no light curve)"}
     - {label: Above the noise-only cutoff, n: 11}
@@ -214,6 +362,16 @@
   kind: planets
   sample: "500 red dwarfs from run 2 (upside-down null), the 20 run-2 stars with 24 known TOIs, 600 planted single dips, and four known-answer stars"
   result: "One shared, tested toolkit for every future transit search. It re-finds the two candidates and rejects the two known false positives"
+  intro:
+    what: >-
+      Our shared search toolkit: one tested set of code that every later transit search uses.
+    why: >-
+      Results from one-off scripts are hard to compare and easy to get wrong. A shared toolkit that is checked
+      against known answers makes every later search more reliable.
+    how: >-
+      We ran the toolkit on known answers: 500 red dwarfs upside down (where no real dip exists), 24 known
+      NASA candidates, 600 planted single dips and four stars with known outcomes, and compared it with the
+      old searches.
   funnel:
     - {label: Known TOIs in run-2 stars, n: 24}
     - {label: Found by the old search, n: 12}
@@ -227,6 +385,20 @@
   kind: planets
   sample: 129 Sun-like (G) dwarfs nearest the south ecliptic pole, T mag < 11
   result: Clean negative. No new signal passed the gates
+  intro:
+    what: >-
+      Slice 1: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches for months
+      every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 129}
     - {label: Signals that stood out, n: 105}
@@ -241,6 +413,16 @@
   kind: planets
   sample: 8,371 bright A and F stars within 150 parsecs (all TESS sectors; sectors 1-26 were searched before by Norazman et al. 2025)
   result: Clean negative. The strongest real dips were eclipses of known eclipsing binaries, not comet tails
+  intro:
+    what: >-
+      Exocomets: comets around other stars, whose dusty tails make a lopsided dip, a sharp drop and a slow
+      recovery.
+    why: >-
+      Comets carry water and dust around young systems. Only a few stars, like Beta Pictoris, show them, so
+      each new case teaches us about young planetary systems.
+    how: >-
+      We searched 8,371 bright A and F stars within 150 parsecs for one-off lopsided dips, set the cutoff from
+      an upside-down copy of the data, and planted 400 fake comet dips to see what the search could catch.
   funnel:
     - {label: Stars searched, n: 7800}
     - {label: Dips that passed every check, n: 12}
@@ -255,6 +437,17 @@
   kind: planets
   sample: 1,795 bright K dwarfs with 10 or more TESS sectors, orbits of 0.33-3 days, dips allowed to change depth
   result: Clean negative. All 44 stars above the noise bar were known planets, eclipsing binaries or single deep events
+  intro:
+    what: >-
+      Crumbling planets: small planets so close to their star that they are evaporating, leaving a dusty tail
+      whose dip changes depth from one orbit to the next.
+    why: >-
+      Only a few are known. Their dust shows what rocky planets are made of, which is otherwise very hard to
+      measure.
+    how: >-
+      We searched 1,795 bright K dwarfs for dips repeating every 0.33 to 3 days, allowed the depth to change
+      from orbit to orbit, set the cutoff from upside-down data, and planted 200 fake crumbling planets. The
+      known crumbling planet BD+05 4868 Ab served as a check.
   funnel:
     - {label: Stars searched, n: 1792}
     - {label: Stars above the upside-down noise bar, n: 44}
@@ -269,6 +462,20 @@
   kind: planets
   sample: The next 130 Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11
   result: Clean negative. No new signal passed the gates
+  intro:
+    what: >-
+      Slice 2: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches for months
+      every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 130, note: "1 could not be measured (toolkit bug)"}
     - {label: Signals that stood out, n: 99}
@@ -283,6 +490,20 @@
   kind: planets
   sample: 60 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (70 more planned for this slice were queued for a later run)
   result: Clean negative. Both new signals failed the secondary-eclipse check; five known TESS candidates were found
+  intro:
+    what: >-
+      Slice 3: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches for months
+      every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 60}
     - {label: Signals that stood out, n: 12, note: "on 7 stars, at this sample's raised cutoff; 3 were copies of a stronger signal"}
@@ -297,6 +518,16 @@
   kind: planets
   sample: 140 red (M) dwarfs within 10° of the north ecliptic pole (T mag < 13) that no earlier run had searched; 92 have TESS light curves
   result: Clean negative. No new signal passed the gates; most strong signals were the stars' own spin
+  intro:
+    what: >-
+      Small planets around faint red dwarfs within 10 degrees of the north ecliptic pole that no earlier run
+      had searched.
+    why: >-
+      TESS watches the pole for most of the year, so even faint stars there have a lot of data. Red dwarfs are
+      small, so small planets make visible dips.
+    how: >-
+      We searched the stars that have NASA light curves for repeating dips, put the signals that stood out
+      through the cheap vetting tests, and set the cutoff from an upside-down copy of the data.
   funnel:
     - {label: Stars searched, n: 92, note: "48 more have no TESS-SPOC light curve yet"}
     - {label: Signals that stood out, n: 56}
@@ -311,6 +542,16 @@
   kind: planets
   sample: the 48 red (M) dwarfs within 10° of the north ecliptic pole that the previous run skipped because NASA's pipeline made no light curve for them; searched with MIT Quick-Look (QLP) light curves
   result: Clean negative. Every strong signal was the star's own spin, a likely pair of stars, or the ~100-day instrument signal
+  intro:
+    what: >-
+      Small planets around the 48 faint red dwarfs near the north ecliptic pole that the previous run had to
+      skip because NASA's pipeline made no light curve for them.
+    why: >-
+      Stars without a NASA light curve are the least searched of all, so anything there is less likely to be
+      known already.
+    how: >-
+      We used light curves from MIT's Quick-Look pipeline instead, searched them for repeating dips, ran the
+      cheap vetting tests, set the cutoff from upside-down data and planted 40 fake planets.
   funnel:
     - {label: Stars searched, n: 48}
     - {label: Signals that stood out, n: 33}
@@ -325,6 +566,15 @@
   kind: stars
   sample: the 3 faint red dwarfs the previous run flagged as probable close pairs of stars (TIC 233580770, 233075746, 353873238)
   result: None is an eclipsing binary. All three show a smooth brightness wave, most likely starspots on a fast-spinning star; one was already catalogued
+  intro:
+    what: >-
+      A check of three faint red dwarfs that the previous run flagged as possible close pairs of stars.
+    why: >-
+      A close eclipsing pair would be worth recording; a spotted spinning star would not. Settling which it is
+      keeps the record clean.
+    how: >-
+      We looked at each light curve's shape over many cycles: eclipses make sharp dips, while starspots on a
+      fast-spinning star make a smooth wave. We also checked the catalogues of known variable stars.
   funnel:
     - {label: Stars checked, n: 3}
     - {label: Not already catalogued, n: 2, note: "TIC 233075746 is already in VSX as a spotted star; SIMBAD/VizieR could not be reached"}
@@ -338,6 +588,16 @@
   kind: planets
   sample: the 500 nearest K and M dwarfs (all within 14 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 466 have TESS light curves
   result: Clean negative. No new signal passed the gates; the two known ultra-short-period planets (GJ 367 b, GJ 806 b) were found
+  intro:
+    what: >-
+      Ultra-short-period planets: planets that circle their star in less than a day, around the 500 nearest
+      orange and red dwarfs.
+    why: >-
+      These scorched planets are rare and puzzling, since they likely formed further out and moved in. Around
+      nearby stars they are bright enough to study in detail.
+    how: >-
+      We searched for dips repeating every 0.2 to 1 day, ran the cheap vetting tests, set the cutoff from
+      upside-down data and planted 60 fake planets. The known planets GJ 367 b and GJ 806 b served as checks.
   funnel:
     - {label: Stars searched, n: 466, note: "34 more have no TESS-SPOC light curve"}
     - {label: Signals that stood out, n: 523}
@@ -352,6 +612,16 @@
   kind: planets
   sample: the 42 red (M) dwarfs within 10° of the south ecliptic pole that had never been searched because NASA's pipeline made no light curve for them; searched with MIT Quick-Look (QLP) light curves
   result: Clean negative. The strong signals came from two spotted, spinning stars and the ~100-day instrument signal
+  intro:
+    what: >-
+      Small planets around the 42 faint red dwarfs near the south ecliptic pole that had never been searched
+      because NASA's pipeline made no light curve for them.
+    why: >-
+      Stars without a NASA light curve are the least searched of all, so anything there is less likely to be
+      known already.
+    how: >-
+      We used MIT Quick-Look light curves, searched them for repeating dips, ran the cheap vetting tests, set
+      the cutoff from upside-down data and planted 40 fake planets.
   funnel:
     - {label: Stars searched, n: 42}
     - {label: Signals that stood out, n: 10, note: "on 3 stars; 1 was a copy of a stronger signal"}
@@ -366,6 +636,15 @@
   kind: planets
   sample: the eight strongest surviving finds (five planet candidates, two eclipsing binaries, one triple-star candidate), each given tests it had not had before
   result: None ruled out. Two open caveats closed (TOI-7552.01's neighbour, TIC 64143368's host star), one narrowed, and one small unexplained excess noted on TOI-7552.01
+  intro:
+    what: >-
+      The eight strongest finds so far, each given tests it had not had before.
+    why: >-
+      A find that has only passed tests its own search chose may still have a weak spot. Trying hard to rule
+      out our best finds is the honest way to know how strong they are.
+    how: >-
+      For each find we picked new tests aimed at its likeliest false explanation (a faint neighbour, a wrong
+      host star, an eclipsing pair) and ran them, recording every result, including caveats that stay open.
   funnel:
     - {label: Finds re-tested, n: 8}
     - {label: Ruled out, n: 0}
@@ -380,6 +659,16 @@
   kind: planets
   sample: 70 TOIs with settled answers, drawn with a fixed seed (40 confirmed or known planets and 30 false positives whose notes say the dip is on a nearby star), up to four sectors of images each
   result: The test failed no confirmed planet and caught 4 of the 30 known off-target false positives, but could not decide for 45 of the 70 stars and passed 4 known blends. It is now recorded for every candidate and cannot change a verdict
+  intro:
+    what: >-
+      A test of the aperture-size check: does a dip get deeper or shallower when we measure the star's light
+      through a smaller or bigger patch of pixels?
+    why: >-
+      If a dip comes from a nearby star rather than the target, changing the patch of pixels changes its
+      depth. The check needed calibrating on known answers before we could trust it.
+    how: >-
+      We ran the check on 70 NASA candidates with settled answers (40 known planets and 30 false positives
+      known to sit on a nearby star) and counted how often it got each right, wrong or could not decide.
   funnel:
     - {label: Stars measured, n: 70}
     - {label: Confirmed planets that failed, n: 0, note: "of 40; 17 passed, 23 not measured"}
@@ -393,6 +682,16 @@
   kind: planets
   sample: the 82 red (M) dwarfs within 10° of the south ecliptic pole that have NASA (TESS-SPOC) light curves but had never been searched by this project
   result: Clean negative. The new signals came from spotted spinning stars, day-length and ~100-day patterns, and signals seen in only one season. The known candidate TOI-7615.01 was found
+  intro:
+    what: >-
+      Small planets around the 82 red dwarfs near the south ecliptic pole that have NASA light curves but had
+      never been searched by this project.
+    why: >-
+      TESS watches the pole for most of the year, so these stars have years of data, and red dwarfs are small
+      enough that small planets make visible dips.
+    how: >-
+      We searched each light curve for repeating dips, ran the cheap vetting tests, set the cutoff from
+      upside-down data and planted 40 fake planets to see what the search could catch.
   funnel:
     - {label: Stars searched, n: 82}
     - {label: Signals that stood out, n: 81, note: "on 23 stars; 18 were copies of a stronger signal"}
@@ -407,6 +706,15 @@
   kind: planets
   sample: "The NASA candidate TOI-7709.01, and the 500 red dwarfs of the toolkit's upside-down calibration run"
   result: "Cause found and fixed: the more sensitive all-data score was only run for long orbits. It now covers every period; TOI-7709.01 is found and passes every gate, and no upside-down signal passes"
+  intro:
+    what: >-
+      Why the search missed a known NASA candidate, TOI-7709.01, and a check that the fix does no harm.
+    why: >-
+      A known candidate that the search misses points to a gap that can hide new planets too.
+    how: >-
+      We traced the miss to its cause (the more sensitive all-data score ran only for long orbits), extended
+      it to every period, then re-ran the 500-star upside-down calibration set to make sure the fix lets no
+      false alarm through, and re-scored the known candidates and planted fakes.
   funnel:
     - {label: Stars searched upside down, n: 500}
     - {label: Upside-down signals that stood out, n: 559}
@@ -420,6 +728,17 @@
   kind: planets
   sample: "The known system TOI-2267 (three NASA signals around a pair of spotted red dwarfs), the 39 fastest-spinning stars of the calibration set, and the 69 calibration stars the fix alters"
   result: "Cause found and fixed: the light curve holds two stars' spot wobbles and only one was removed. All three known signals are now found and pass every gate (one did before), and no upside-down signal passes"
+  intro:
+    what: >-
+      Why three NASA signals around TOI-2267, a pair of spotted red dwarfs, stayed hidden, and a check on the
+      fix.
+    why: >-
+      Starspots make a star's brightness wobble far more than a planet's dip. If the search cleans spots
+      badly, it misses planets around active stars.
+    how: >-
+      We found that the light curve holds two stars' spot wobbles and only one was being removed, fixed the
+      cleaning step, and re-ran the fastest-spinning calibration stars upside down to check that no false
+      alarm gets through.
   funnel:
     - {label: Stars searched upside down again, n: 69, note: "the other 431 calibration stars are unchanged by the fix"}
     - {label: Upside-down signals that stood out, n: 145}
@@ -433,6 +752,20 @@
   kind: planets
   sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (the last 30 of this slice were queued for a later run)
   result: Clean negative. All 12 new signals failed the cheap checks, most because the star itself varies
+  intro:
+    what: >-
+      Slice 3, second part: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches
+      for months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 40}
     - {label: Signals that stood out, n: 58, note: "on 11 stars; 20 were copies of a stronger signal"}
@@ -447,6 +780,20 @@
   kind: planets
   sample: The last 30 Sun-like (G) dwarfs of slice 3 plus the first 10 of slice 4, near the south ecliptic pole, T mag < 11
   result: Clean negative. All 4 new signals failed the cheap checks
+  intro:
+    what: >-
+      Slice 3, last part: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches for
+      months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 40}
     - {label: Signals that stood out, n: 24, note: "on 9 stars; 7 were copies of a stronger signal"}
@@ -461,6 +808,20 @@
   kind: planets
   sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (198 of this slice still queued)
   result: "Clean negative. All 9 new signals failed the cheap checks, most because the star itself varies. A community candidate on one of these stars (CTOI 349304574.01) is not seen at its listed depth"
+  intro:
+    what: >-
+      Slice 4, first batch: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches
+      for months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 40}
     - {label: Signals that stood out, n: 23, note: "on 6 stars; 4 were copies of a stronger signal"}
@@ -475,6 +836,20 @@
   kind: planets
   sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (158 of this slice still queued)
   result: "Clean negative. All 21 new signals failed the cheap checks: most sit near the ~100-day instrument pattern or on stars that vary, and two look like eclipsing pairs of stars"
+  intro:
+    what: >-
+      Slice 4, second batch: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches
+      for months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 40}
     - {label: Signals that stood out, n: 66, note: "on 12 stars; 19 were copies of a stronger signal"}
@@ -489,6 +864,20 @@
   kind: planets
   sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (118 of this slice still queued)
   result: "Clean negative. All 14 new signals failed the cheap checks: most are echoes on two stars with strong known signals (one is our own triple-star case) or show a second dip like a pair of stars"
+  intro:
+    what: >-
+      Slice 4, third batch: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches
+      for months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 40}
     - {label: Signals that stood out, n: 34, note: "on 11 stars; 4 were copies of a stronger signal"}
@@ -503,6 +892,17 @@
   kind: planets
   sample: "Development data from the 500-star upside-down calibration run and the 24 known TOIs, 415 upside-down signals and 13 planted planets from the under-1-day search, and the 60 planted planets of the validation scorecard"
   result: "New check rejects signals at 3-25 turns of a spotted star (it catches all 17 upside-down echoes that only the flatness test stopped before) at a chance cost to real planets of about 0.2-0.5%. Measuring the spin with the dips cut out stops real short orbits being taken for the spin"
+  intro:
+    what: >-
+      A new check for starspot echoes, and a better way of measuring a star's spin.
+    why: >-
+      A spotted star's brightness wobbles each time it spins, and the search can mistake a regular echo of
+      that wobble for a planet. A check aimed at echoes can stop those false alarms without leaning on a
+      stricter flatness test.
+    how: >-
+      We built the check on upside-down signals and planted planets from earlier calibration runs, then scored
+      it on the scorecard every change must pass. We also measured each star's spin with the planet's own dips
+      cut out, so a real short orbit is not taken for the spin.
   funnel:
     - {label: Upside-down echoes that only the flatness test caught, n: 17}
     - {label: Caught by the new check, n: 17}
@@ -517,6 +917,20 @@
   kind: planets
   sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (78 of this slice still queued)
   result: "Clean negative. Only 3 new signals stood out and each failed a cheap check: one on a star that varies, one near the ~100-day instrument pattern, and one very shallow dip not seen consistently from year to year"
+  intro:
+    what: >-
+      Slice 4, fourth batch: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches
+      for months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 40}
     - {label: Signals that stood out, n: 4, note: "on 3 stars; 1 was a copy of a stronger signal"}
@@ -531,6 +945,20 @@
   kind: planets
   sample: 40 more Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (38 of this slice still queued)
   result: "Clean negative. 11 of the 14 strong signals were already on NASA's own pipeline list; the 3 new ones were too weak, a single dip, or showed a second dip like a pair of stars"
+  intro:
+    what: >-
+      Slice 4, fifth batch: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches
+      for months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 40}
     - {label: Signals that stood out, n: 14, note: "on 7 stars; none were copies of a stronger signal"}
@@ -545,6 +973,17 @@
   kind: planets
   sample: 2,851 NASA candidates whose fate is settled (1,431 planets, 1,420 false positives), split in half by star, the same answer key as the vetting-tests study
   result: "A Gaia orbit at the transit period with a companion above 13 Jupiter masses now rules a candidate out, with the Gaia eclipsing-neighbour and speed-scatter tests. A star Gaia has no data for is not held back"
+  intro:
+    what: >-
+      Three warnings from Gaia that can rule a candidate out: an orbit at the transit period with a heavy
+      companion, a known eclipsing neighbour, and a star whose speed scatters too much.
+    why: >-
+      If Gaia already shows a star being pulled by something heavier than a planet, the dip is not from a
+      planet. Using that information rules out false positives cheaply.
+    how: >-
+      We scored each rule on 2,851 NASA candidates whose fate is settled, split in half by star: rules were
+      set on one half and checked once on the other. A star Gaia has no data for is never held back by these
+      rules.
   funnel:
     - {label: Settled candidates checked, n: 2851}
     - {label: Star has a Gaia orbit at the transit period, n: 73, note: "69 false positives, 3 brown dwarfs listed as planets, and WASP-18 b"}
@@ -558,6 +997,20 @@
   kind: planets
   sample: The last 38 Sun-like (G) dwarfs near the south ecliptic pole, T mag < 11 (this finishes the 637-star sample)
   result: "Clean negative. 18 new signals stood out and each failed a cheap check: most sit on stars whose light wobbles between the dips, near the ~100-day instrument pattern, or rest on a single dip"
+  intro:
+    what: >-
+      Slice 4, last batch: Sun-like (G) dwarfs near the south ecliptic pole, the patch of sky TESS watches for
+      months every year, searched for small dips that repeat as a planet passes in front of its star.
+    why: >-
+      Planets around stars like the Sun are the closest match to our own Solar System. Near the pole TESS has
+      years of data on each star, so smaller and longer-period planets have a chance to show up.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through cheap
+      vetting tests first: is it already known, is the light flat between dips, are odd and even dips the same
+      depth, is there a hint of a second eclipse. We also run the same search on an upside-down copy of each
+      light curve, where no real dip can exist, and the strongest signal found there sets how strong a real
+      one must be to count. A few fake planets planted in the real data show how many real ones the search
+      would catch.
   funnel:
     - {label: Stars searched, n: 38}
     - {label: Signals that stood out, n: 48, note: "on 11 stars; 21 were copies of a stronger signal"}
@@ -572,6 +1025,16 @@
   kind: planets
   sample: All 214 stars that Gaia DR3 lists as possible transiting-planet hosts (vari_planetary_transit)
   result: "No new candidate. 185 of the 214 already host a known planet or candidate. Of the other 29, TESS shows no dip at Gaia's period on 14, sees two stars eclipsing each other or a variable star on 10, and never observed 2. Two giant-sized dips failed only our size limit, which is set for small planets; they are kept as leads"
+  intro:
+    what: >-
+      Gaia's own list of possible transiting-planet hosts: 214 stars where Gaia DR3 saw dips in its brightness
+      measurements.
+    why: >-
+      Gaia sees each star only now and then, so its candidates need a second look with a telescope that
+      watches continuously, like TESS.
+    how: >-
+      We matched each Gaia candidate to known planets, searched the TESS light curve of each new one for dips
+      at Gaia's period and others, and put any signal through our vetting tests and upside-down cutoffs.
   funnel:
     - {label: Gaia candidates, n: 214}
     - {label: Not already known, n: 29, note: "185 are NASA TOIs, confirmed planets or other listed candidates"}
@@ -587,6 +1050,17 @@
   kind: planets
   sample: "783 stars whose Gaia DR3 wobble shows an unseen companion under 80 Jupiter masses (mostly brown dwarfs, orbits 25-1,344 days); 512 have TESS-SPOC light curves"
   result: "Clean negative, as expected: no single dip and no pair of dips at the Gaia period passed the checks. TESS watched a median 15% of each orbit, so across the sample it could have caught only about half a transit even with perfect checks"
+  intro:
+    what: >-
+      Brown dwarfs and giant planets that Gaia found by their pull on a star: do any of them also pass in
+      front of their star?
+    why: >-
+      A companion seen both by its pull and by its dip has both its mass and size measured, which is rare and
+      valuable.
+    how: >-
+      For 512 stars with TESS light curves, we searched for single dips and pairs of dips at the period Gaia
+      measured, ran the vetting tests and planted 40 fake companion dips. We also worked out how many transits
+      TESS could have caught at all, given how little of each orbit it watched.
   funnel:
     - {label: Stars with a TESS light curve, n: 512, note: "271 more not measured (no TESS-SPOC light curve)"}
     - {label: Single dips that stood out, n: 410, note: "strength above 7"}
@@ -601,6 +1075,16 @@
   kind: planets
   sample: 300 NASA candidates whose fate is settled (150 planets, 150 false positives), north of dec -28, fixed random seed
   result: "Not added. Pan-STARRS sources with no Gaia match, bright enough to fake the dip, turn up as often around real planets (29) as around false positives (25); most are pieces of the bright target's own saturated image"
+  intro:
+    what: >-
+      A possible new vetting test: do Pan-STARRS images show faint neighbours that Gaia missed, which could
+      cause a false dip?
+    why: >-
+      Many false alarms come from a faint eclipsing star next to the target. A second sky survey might show
+      neighbours that Gaia's catalogue lacks.
+    how: >-
+      We checked 300 NASA candidates whose fate is settled (half planets, half false positives) for bright
+      Pan-STARRS sources with no Gaia match, and compared how often they turn up around each group.
   funnel:
     - {label: Settled candidates checked, n: 300}
     - {label: With a bright Pan-STARRS source Gaia lacks, n: 54, note: "29 planets, 25 false positives"}
@@ -614,6 +1098,20 @@
   kind: planets
   sample: The 1,140 brightest known hot subdwarfs (bare cores of stars, a fifth the Sun's size; Gaia G < 14.5) with TESS 2-minute data (2,306 fainter ones queued)
   result: "Nothing new. The 6 stars above the noise level, and 4 more strong ones just below it or seen in one sector only, are all published eclipsing pairs (a hot subdwarf and a red dwarf, including HW Vir and AA Dor)"
+  intro:
+    what: >-
+      Hot subdwarfs: the bare, hot cores of stars that lost their outer layers, about a fifth the width of the
+      Sun. We look for eclipses and transits in their TESS light curves. This slice took the 1,140 brightest
+      with TESS 2-minute data.
+    why: >-
+      Because the star is so small, even a small companion or planet blocks a big share of its light.
+      Companions that survived the star's shedding of its outer layers tell us how stars and planets live
+      through that stage.
+    how: >-
+      We search each light curve for repeating dips and run the same search on an upside-down copy to set the
+      noise cutoff. Signals above it go through cheap vetting tests and are checked against catalogues of
+      known eclipsing and variable stars. Fake planets planted in the real light curves show how much the
+      search could catch.
   funnel:
     - {label: Stars searched, n: 1140}
     - {label: Signals above the upside-down noise after the cheap gates, n: 6}
@@ -627,6 +1125,20 @@
   kind: planets
   sample: 991 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 14.5-15.5 and TESS 2-minute data (1,315 fainter ones queued)
   result: "Nothing new. The 3 stars above the strict noise level, and 6 more above this slice's own lower noise level, are all catalogued eclipsing or reflection binaries (for example V470 Cam and the planetary-nebula nucleus A 46)"
+  intro:
+    what: >-
+      Hot subdwarfs: the bare, hot cores of stars that lost their outer layers, about a fifth the width of the
+      Sun. We look for eclipses and transits in their TESS light curves. This slice took fainter ones (Gaia G
+      14.5-15.5) with TESS 2-minute data.
+    why: >-
+      Because the star is so small, even a small companion or planet blocks a big share of its light.
+      Companions that survived the star's shedding of its outer layers tell us how stars and planets live
+      through that stage.
+    how: >-
+      We search each light curve for repeating dips and run the same search on an upside-down copy to set the
+      noise cutoff. Signals above it go through cheap vetting tests and are checked against catalogues of
+      known eclipsing and variable stars. Fake planets planted in the real light curves show how much the
+      search could catch.
   funnel:
     - {label: Stars searched, n: 991}
     - {label: Signals above the strict noise level after the cheap gates, n: 3, note: "9 stars above this slice's own upside-down noise level"}
@@ -640,6 +1152,16 @@
   kind: stars
   sample: 210 hot (A and F type) stars brighter than Gaia G 11 within 6° of the south ecliptic pole, with TESS-SPOC light curves
   result: "No heartbeat candidate, and this first version could not have found one. Planted fake heartbeats all fail the planet-style checks (the dip beside the flash looks like a second eclipse); without those checks, ordinary pulsating stars set the noise cutoff higher than any fake. The 4 signals that got through anyway are plainly pulsating stars"
+  intro:
+    what: >-
+      Heartbeat stars: pairs of stars on stretched, oval orbits whose light flashes briefly each time they
+      swing close, like a heartbeat on a monitor.
+    why: >-
+      The flash's shape gives the orbit's tilt and stretch without eclipses, and close passes can set off
+      pulsations, so these stars are natural laboratories for how stars respond to tides.
+    how: >-
+      We searched 210 hot A and F stars near the south ecliptic pole with the planet search and planted fake
+      heartbeats to see whether it could find them. This first version showed it could not, and recorded why.
   funnel:
     - {label: Stars searched, n: 210, note: "real (brightenings) and upside-down (dips) runs; no archive errors"}
     - {label: Signals that stood out, n: 513, note: "on 138 stars, with the standard planet checks; 196 were copies of a stronger signal"}
@@ -654,6 +1176,20 @@
   kind: planets
   sample: 1,315 known hot subdwarfs (bare cores of stars, a fifth the Sun's size) with Gaia G 15.5-20 and TESS 2-minute data; finishes the 2-minute part of the known list
   result: "Nothing new. The 5 stars above this slice's own noise level (2 above the strict level) are all catalogued eclipsing binaries or variables (for example the planetary-nebula nucleus Abell 63 = UU Sge)"
+  intro:
+    what: >-
+      Hot subdwarfs: the bare, hot cores of stars that lost their outer layers, about a fifth the width of the
+      Sun. We look for eclipses and transits in their TESS light curves. This slice took the faintest ones
+      (Gaia G 15.5 and fainter) with TESS 2-minute data.
+    why: >-
+      Because the star is so small, even a small companion or planet blocks a big share of its light.
+      Companions that survived the star's shedding of its outer layers tell us how stars and planets live
+      through that stage.
+    how: >-
+      We search each light curve for repeating dips and run the same search on an upside-down copy to set the
+      noise cutoff. Signals above it go through cheap vetting tests and are checked against catalogues of
+      known eclipsing and variable stars. Fake planets planted in the real light curves show how much the
+      search could catch.
   funnel:
     - {label: Stars searched, n: 1315}
     - {label: Signals above the strict noise level after the cheap gates, n: 2, note: "5 stars above this slice's own upside-down noise level"}
@@ -667,6 +1203,20 @@
   kind: planets
   sample: 1,076 Gaia hot-subdwarf candidates brighter than G 14.5 that TESS never watched at 2-minute cadence; 406 have a ready-made full-frame light curve (10-minute or 200-second exposures), the other 637 are not measured yet
   result: "Nothing that could be a planet or a companion of the hot subdwarf. Of 3 stars above the noise level, one (TIC 155486257) is an eclipsing binary with two unequal eclipses, not in the catalogues we checked, and two are noise; another dip comes from a known eclipsing binary next door"
+  intro:
+    what: >-
+      Hot subdwarfs: the bare, hot cores of stars that lost their outer layers, about a fifth the width of the
+      Sun. We look for eclipses and transits in their TESS light curves. This slice took Gaia candidates that
+      TESS never watched at 2-minute cadence, using its full-frame pictures instead.
+    why: >-
+      Because the star is so small, even a small companion or planet blocks a big share of its light.
+      Companions that survived the star's shedding of its outer layers tell us how stars and planets live
+      through that stage.
+    how: >-
+      We search each light curve for repeating dips and run the same search on an upside-down copy to set the
+      noise cutoff. Signals above it go through cheap vetting tests and are checked against catalogues of
+      known eclipsing and variable stars. Fake planets planted in the real light curves show how much the
+      search could catch.
   funnel:
     - {label: Stars searched, n: 406}
     - {label: Signals above this slice's own noise level after the cheap gates, n: 3}
@@ -680,6 +1230,21 @@
   kind: planets
   sample: The 200 brightest of 637 Gaia hot-subdwarf candidates (brighter than G 14.5) that have no 2-minute TESS data and no ready-made full-frame light curve; light curves made here from TESS full-frame image cutouts
   result: "Nothing that could be a planet. One star above the noise level, TIC 306247349, is an eclipsing binary: two unequal eclipses every 6.87 hours, on the star itself. Gaia already lists it as an eclipsing binary, but with a different period (0.239 d); TESS gives 0.286 d"
+  intro:
+    what: >-
+      Hot subdwarfs: the bare, hot cores of stars that lost their outer layers, about a fifth the width of the
+      Sun. We look for eclipses and transits in their TESS light curves. This slice took the 200 brightest
+      Gaia candidates with no ready-made light curve.
+    why: >-
+      Because the star is so small, even a small companion or planet blocks a big share of its light.
+      Companions that survived the star's shedding of its outer layers tell us how stars and planets live
+      through that stage.
+    how: >-
+      There is no ready-made light curve for these stars, so we cut small images of each star out of TESS's
+      full-frame pictures (TESScut) and measure its brightness ourselves. We search each light curve for
+      repeating dips and run the same search on an upside-down copy to set the noise cutoff. Signals above it
+      go through cheap vetting tests and are checked against catalogues of known eclipsing and variable stars.
+      Fake planets planted in the real light curves show how much the search could catch.
   funnel:
     - {label: Stars searched, n: 198}
     - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
@@ -693,6 +1258,16 @@
   kind: planets
   sample: 144 NASA candidates in the Kepler field whose fate is settled (112 planets, 32 false positives), from the vetting-tests answer key
   result: "Added as information only. With the second version of the rules, at least one of the three Kepler checks flags 9 of 100 real planets and 8 of 10 false positives that Kepler watched; the first version flagged 74 real planets and was replaced"
+  intro:
+    what: >-
+      Kepler and K2, the TESS mission's predecessors, as a second look at candidates whose stars they also
+      watched.
+    why: >-
+      Kepler watched one patch of sky far more closely than TESS can. Its data can show a second eclipse or a
+      neighbour's dip that TESS cannot.
+    how: >-
+      We wrote three Kepler checks and tested them on 144 NASA candidates in the Kepler field whose fate is
+      settled. The checks are recorded as information only and cannot change a result.
   funnel:
     - {label: Settled candidates in the Kepler field, n: 144}
     - {label: With usable Kepler or K2 data, n: 110, note: "100 planets, 10 false positives"}
@@ -706,6 +1281,21 @@
   kind: planets
   sample: The next 200 (Gaia G 13.85-14.23) of 637 Gaia hot-subdwarf candidates that have no 2-minute TESS data and no ready-made full-frame light curve; light curves made here from TESS full-frame image cutouts
   result: "Nothing that could be a planet. The one star above the noise level, TIC 33743252, is an already published eclipsing binary of the HW Vir kind (a hot subdwarf with a small cool companion, orbit 11.7 hours); TESS confirms the published period"
+  intro:
+    what: >-
+      Hot subdwarfs: the bare, hot cores of stars that lost their outer layers, about a fifth the width of the
+      Sun. We look for eclipses and transits in their TESS light curves. This slice took the next 200 Gaia
+      candidates with no ready-made light curve.
+    why: >-
+      Because the star is so small, even a small companion or planet blocks a big share of its light.
+      Companions that survived the star's shedding of its outer layers tell us how stars and planets live
+      through that stage.
+    how: >-
+      There is no ready-made light curve for these stars, so we cut small images of each star out of TESS's
+      full-frame pictures (TESScut) and measure its brightness ourselves. We search each light curve for
+      repeating dips and run the same search on an upside-down copy to set the noise cutoff. Signals above it
+      go through cheap vetting tests and are checked against catalogues of known eclipsing and variable stars.
+      Fake planets planted in the real light curves show how much the search could catch.
   funnel:
     - {label: Stars searched, n: 196}
     - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
@@ -719,6 +1309,21 @@
   kind: planets
   sample: The last 237 (Gaia G 14.23-14.50) of 637 Gaia hot-subdwarf candidates that have no 2-minute TESS data and no ready-made full-frame light curve; light curves made here from TESS full-frame image cutouts
   result: "Nothing that could be a planet. The one star above the noise level, TIC 389742049, picks up light from a fainter neighbour 36 arcsec away that is a catalogued Gaia eclipsing binary with the same 0.3289-day period"
+  intro:
+    what: >-
+      Hot subdwarfs: the bare, hot cores of stars that lost their outer layers, about a fifth the width of the
+      Sun. We look for eclipses and transits in their TESS light curves. This slice took the last 237 Gaia
+      candidates with no ready-made light curve.
+    why: >-
+      Because the star is so small, even a small companion or planet blocks a big share of its light.
+      Companions that survived the star's shedding of its outer layers tell us how stars and planets live
+      through that stage.
+    how: >-
+      There is no ready-made light curve for these stars, so we cut small images of each star out of TESS's
+      full-frame pictures (TESScut) and measure its brightness ourselves. We search each light curve for
+      repeating dips and run the same search on an upside-down copy to set the noise cutoff. Signals above it
+      go through cheap vetting tests and are checked against catalogues of known eclipsing and variable stars.
+      Fake planets planted in the real light curves show how much the search could catch.
   funnel:
     - {label: Stars searched, n: 235}
     - {label: Signals above this slice's own noise level after the cheap gates, n: 1}
@@ -732,6 +1337,16 @@
   kind: planets
   sample: "49 known NASA candidates at 20-200 days, 40 fake planets planted at 20-200 days, and the 500 red dwarfs of the toolkit's upside-down calibration run"
   result: "Cause found and fixed: the search never tried periods longer than 100 days. It now goes to 400 days; more long-period planets are found and no upside-down signal passes, but most new finds still score just under the cutoff"
+  intro:
+    what: >-
+      Why the search missed planets on long orbits, and a check on the fix.
+    why: >-
+      Long-orbit planets are cooler and more like our own, and a search that cannot reach them gives a clean
+      negative that means less than it seems.
+    how: >-
+      We traced the misses to their cause (the search never tried periods longer than 100 days), extended it
+      to 400 days, re-ran the 500-star upside-down calibration set to check for new false alarms, and
+      re-scored known candidates and planted fakes at 20-200 days.
   funnel:
     - {label: Stars searched upside down, n: 500}
     - {label: Upside-down signals that stood out, n: 850}
@@ -745,6 +1360,16 @@
   kind: planets
   sample: "120 NASA candidates whose fate is settled, 8-22.4 Earth radii and 0.5-20 days: 60 confirmed or known planets and 60 false positives, fixed random seed; then every signal from the Gaia transit-candidate check"
   result: "The small-planet checks throw out anything over 8 Earth radii, so they could never pass a giant planet. The new giant set (frozen before scoring) keeps 24 of 60 real giant planets and catches 49 of 60 false positives. On the Gaia stars it passes the two giant-sized leads, TIC 93622019 and TIC 445886244, and none of the upside-down signals"
+  intro:
+    what: >-
+      A separate set of cheap checks for giant planets, the size of Saturn or Jupiter.
+    why: >-
+      Our checks were built for small planets and throw out anything over 8 Earth radii, so they could never
+      pass a giant planet. Giants need their own rules.
+    how: >-
+      We fixed the giant-planet rules before scoring them, then tested them on 120 NASA candidates whose fate
+      is settled (60 giant planets, 60 false positives) and on the signals from the Gaia transit-candidate
+      check.
   funnel:
     - {label: Settled giant-sized candidates scored, n: 120, note: "19 more drawn had no TESS-SPOC light curve"}
     - {label: Real giant planets kept, n: 24, note: "of 60; lost mostly to light changing between dips (20) and a second eclipse (8), both real effects of hot Jupiters"}
@@ -759,6 +1384,15 @@
   kind: planets
   sample: "300 NASA candidates under 8 Earth radii whose fate is settled (150 confirmed or known planets, 150 false positives, fixed random seed), and the stored upside-down signals of six earlier searches (906 stars)"
   result: "Not a search: new lines for the scorecard that every change is scored against, after an audit found it only measured planets kept. On the development half of the answer key the cheap checks keep 52 of 87 real small planets and catch 38 of 69 false positives; most of the false positives that slip through sit on a neighbouring star, which the pixel test is there for. No upside-down signal passes"
+  intro:
+    what: >-
+      A false-positive side for the scorecard that every change to the method is scored against.
+    why: >-
+      An audit found the scorecard only counted real planets kept. A method can keep every planet and still
+      let many false alarms through, so both sides need counting.
+    how: >-
+      We added new scorecard lines from 300 settled NASA candidates (half planets, half false positives) and
+      from the stored upside-down signals of six earlier searches.
   funnel:
     - {label: Stars searched upside down (replayed), n: 906}
     - {label: Upside-down signals judged, n: 575}
@@ -772,6 +1406,17 @@
   kind: planets
   sample: "40 settled NASA candidates that none of our cutoffs or scorecards had used: 20 confirmed or known planets and 20 false positives, drawn at random with a seed fixed by the pre-registered rules, labels sealed outside the repository until all 40 were judged"
   result: "Did not pass. No false positive got through (0 of 20, all 20 ruled out), but 14 of the 20 real planets were ruled out too and only 2 were kept, so the pipeline did not keep clearly more planets than false positives. The cheap check that the light stays flat between dips threw out 8 real planets and 10 false positives alike"
+  intro:
+    what: >-
+      A blind test of our vetting: 40 settled NASA candidates whose answers were sealed away before any star
+      was tested.
+    why: >-
+      Testing a method on answers you can see invites quiet tuning. A sealed answer key shows how the method
+      does on signals it has never met.
+    how: >-
+      The rules, the sample and a fingerprint of the sealed answer key were fixed first. The pipeline then
+      judged all 40 signals without seeing the labels, and only afterwards were its answers compared with the
+      key.
   funnel:
     - {label: Settled signals judged blind, n: 40, note: "20 real planets and 20 false positives, from 241 and 333 eligible"}
     - {label: False positives ruled out, n: 20, note: "of 20; none reached Vetted or Strong candidate"}
@@ -785,6 +1430,17 @@
   kind: planets
   sample: "220 stars that nothing in the project had used: 40 settled NASA planets and 40 settled false positives (under 8 Earth radii, 0.5-30 days), 100 stars to search upside down and 40 stars that each get one realistic fake planet, drawn at random with a seed fixed by rules written down first"
   result: "No sign of overfitting at the start score: on fresh stars the method kept 25 of 39 settled planets (64%, against 67% on the fixed scorecard), let 1 upside-down signal through in 100 stars (0 on the fixed ones) and found 13 of 40 realistic fake planets (against 22 of 40), all within chance by the rule set beforehand. The fake-planet gap is the closest to a warning and will be checked again at the end score on 1 Jan 2027"
+  intro:
+    what: >-
+      A fresh-star scorecard: 220 stars nothing in the project had used, to check that our method has not been
+      overfitted to the stars it was built on.
+    why: >-
+      A method tuned again and again on the same test stars can look better than it is. Fresh stars show
+      whether the scores hold up.
+    how: >-
+      With rules written down first, we drew settled planets, settled false positives, stars to search upside
+      down and stars given one realistic fake planet each, ran the full method, and compared its scores with
+      the fixed scorecard's.
   funnel:
     - {label: Stars drawn, n: 220, note: "40 planets from 85 eligible, 40 false positives from 119, 100 upside-down stars and 40 fake hosts; 50,872 already-used stars left out"}
     - {label: Stars searched, n: 219, note: "1 planet unmeasured: no TESS-SPOC light curve in the archive"}
@@ -801,6 +1457,17 @@
   kind: planets
   sample: "The two weak leads of planet run 1 (TIC 167088080 and TIC 289623211), and 330 signals on 116 stars that were rejected by two cheap checks later found too strict"
   result: "Of the two old leads, TIC 167088080 fails the independent LEO-Vetter false-alarm test, so it is not a candidate. TIC 289623211 passes every test that could be measured, with a false-positive probability of 9.5% (strong candidates need under 1.5%); it stays an unconfirmed signal (case TTC-0025, listed under planet run 1, the search that first flagged it). Of the 330 signals once rejected by two over-strict checks, 47 are found again and none passes today's checks, so no candidate was lost to them"
+  intro:
+    what: >-
+      Going back over old decisions: two weak leads from planet run 1, and 330 signals rejected by two cheap
+      checks that were later found too strict.
+    why: >-
+      When a test turns out too strict, signals it threw out may include real planets. Re-checking them is the
+      only way to know nothing was lost.
+    how: >-
+      We searched and judged every listed signal again with today's tests, and gave the two old leads the
+      deeper tests too, including the independent LEO-Vetter false-alarm test and a false-positive probability
+      score.
   funnel:
     - {label: Old leads re-tested, n: 2}
     - {label: Passed today's cheap checks, n: 2}
@@ -819,6 +1486,17 @@
   status: prepared
   sample: "Gaia DR3 Sun-like and orange dwarfs, magnitude G 13.5-16.5, closer than about 1 kiloparsec, within 6 degrees of the north ecliptic pole and 5 degrees of the south ecliptic pole"
   result: "Preparation, not a search. The list holds 57,165 stars, but only 99 have a ready-made NASA TESS light curve, so the TESS period check on release day must cut its own photometry from TESS images. That is about 1 GB per star, so it should run only on the stars Gaia's own dips put forward"
+  intro:
+    what: >-
+      A star list for a planet-dip search in Gaia DR4: Sun-like and orange dwarfs in the TESS
+      continuous-viewing zones.
+    why: >-
+      Gaia's fourth data release (DR4), due 2 Dec 2026, will publish years of brightness and position
+      measurements for about two billion stars. Stars that TESS also watched for years let us check any Gaia
+      dip against a second data set straight away.
+    how: >-
+      We picked Gaia DR3 stars by brightness, distance and colour within a few degrees of each ecliptic pole
+      and counted how many already have a TESS light curve. Preparation only: nothing was searched yet.
   funnel:
     - {label: Stars listed, n: 57165, note: "31,654 north and 25,511 south; no star searched yet"}
     - {label: With a NASA full-frame light curve, n: 99, note: "TESS-SPOC target lists sectors 1-86"}
@@ -833,6 +1511,15 @@
   status: prepared
   sample: "The 57,165 Sun-like and orange dwarfs of TTS-0058 (Gaia DR3 G 13.5-16.5, closer than about 1 kiloparsec, both TESS continuous-viewing zones)"
   result: "Preparation, not a search. 56,325 of the 57,165 stars now have a TESS Input Catalog id. The MIT Quick-Look pipeline has light curves for most of the brightest stars (G 13.5-14.0: 75-84% in a typical sector) but under 1% of stars fainter than G 14.5, so ready-made TESS light curves cover only about the brightest 14% of the list. Three TIC ids in TTS-0058 were a neighbouring star's and are corrected here"
+  intro:
+    what: >-
+      TESS catalogue ids and MIT Quick-Look light-curve coverage for the Gaia DR4 dip-search star list.
+    why: >-
+      On release day we need to know which stars already have TESS light curves and which would need their own
+      cut from TESS images, which is slow.
+    how: >-
+      We matched the 57,165 stars to the TESS Input Catalog and sampled 14 sectors to see how many have a
+      Quick-Look light curve. Preparation only: nothing was searched yet.
   funnel:
     - {label: Stars listed, n: 57165, note: "the TTS-0058 list; no star searched"}
     - {label: TIC id found, n: 56325, note: "808 south stars unmeasured (MAST cones did not answer in time)"}
@@ -846,6 +1533,18 @@
   kind: stars
   sample: "363 eclipsing star pairs from the TESS eclipsing-binary catalogue that the project had never timed: 207 near the north ecliptic pole and 156 in a southern band next to round 1"
   result: "First timing orbits for three probable third stars (TIC 237290473, BD+70 1123 and HD 160861; HD 160861 was already a suspected triple), all with the eclipses on the target in a pixel test; two (TIC 237290473 and HD 160861) are vetted and BD+70 1123 stays an unconfirmed signal until its heavy third star's light is looked for; one triple proposed from Gaia data in 2023 confirmed by eclipse timing; nine more pairs with a real timing change but no measurable orbit yet"
+  intro:
+    what: >-
+      Hidden third stars around eclipsing pairs, round 2: 363 pairs never timed before. The eclipses of a pair
+      keep time like a clock; a third star circling the pair makes them arrive a few minutes early, then late,
+      in a slow repeating pattern.
+    why: >-
+      Triple stars show how stars form in groups, and timing reveals third stars too faint to see. An orbit
+      written down before Gaia DR4 becomes a test made in advance.
+    how: >-
+      We checked each pair's true period, timed every eclipse and looked for a repeating early-late pattern.
+      Copies of each pair's own eclipse at a perfectly steady period set its noise ceiling, and a real pattern
+      had to beat them by a wide margin. Survivors got an orbit fit, planted fake wobbles and a pixel test.
   funnel:
     - {label: Stars searched, n: 363}
     - {label: Eclipsing pairs timed, n: 334}
@@ -866,6 +1565,18 @@
   kind: planets
   sample: 243 Sun-like and orange (G and K) dwarfs within 5° of the north ecliptic pole, T mag < 11, a median 38 TESS sectors each, searched for orbits up to 400 days
   result: "Clean negative. 46 new signals stood out and each failed a cheap check; most long ones sit near one year or fail the odd/even check, an instrument pattern. NASA's 177-day candidate TOI-2091.01 shows its first two dips but none at four later predicted times"
+  intro:
+    what: >-
+      Long-period planets, with orbits of up to 400 days, around Sun-like and orange dwarfs near the north
+      ecliptic pole.
+    why: >-
+      Planets on orbits of months to a year are cooler and more like Earth and the planets of our own system,
+      and they are rare in TESS catalogues. Near the pole, TESS has a median of 38 sectors per star, enough to
+      catch several crossings.
+    how: >-
+      We searched for repeating dips out to 400 days, ran the cheap vetting tests (odd and even dips matter
+      here, since an instrument pattern near one year can mimic a planet), set the cutoff from upside-down
+      data and planted 40 fake planets at 20-300 days.
   funnel:
     - {label: Stars searched, n: 243, note: "real and upside-down; none unmeasured"}
     - {label: Signals that stood out, n: 68, note: "on 41 stars"}
@@ -881,6 +1592,16 @@
   status: prepared
   sample: "200 quiet stars from the Gaia DR3 brightness files used by the first Gaia fake-transit test (Gaia magnitude 9.5-20.8, median 19.0)"
   result: "Preparation, not a search. ESA's forecast of when Gaia looks at a star matches the real Gaia DR3 data: 97% of real points sit on a forecast look, and 87% of forecast looks (95% range 86-88%) became data. Gaia DR4 should hold about 84 points per star for these stars, a little fewer than the 92 assumed before. The fake-transit test redone with these times did not finish in the time box and is unmeasured"
+  intro:
+    what: >-
+      Forecast times when Gaia DR4 will have looked at each star, for a fake-transit test before the release.
+    why: >-
+      Gaia's fourth data release (DR4), due 2 Dec 2026, will publish years of brightness and position
+      measurements for about two billion stars. To know how often it could catch a planet's dip, we need to
+      know when it looked.
+    how: >-
+      We took ESA's published forecast of Gaia's look times for 200 quiet test stars and checked it against
+      the real Gaia DR3 data, where we know when Gaia actually looked. Preparation only.
   funnel:
     - {label: Stars listed, n: 200, note: "fake-transit test stars; no star searched for dips"}
     - {label: With a Gaia forecast, n: 200, note: "GOST answered for every star"}
@@ -895,6 +1616,16 @@
   status: prepared
   sample: "Fake dips planted in noisy copies of 200 quiet Gaia DR3 test stars (from TTS-0062), half the trials on stars brighter than Gaia magnitude 17"
   result: "Preparation, not a search. With ESA's forecast of Gaia DR4's look times, a 1% deep dip on a star brighter than magnitude 17 is found with its true period in 24 of 50 trials (95% range 35-61%), against 15 of 50 (19-44%) with DR3's look times; on fainter stars dips of 1% or less are almost never found. The old stand-in for DR4's look times gives the same answers within the ranges"
+  intro:
+    what: >-
+      How often Gaia DR4 would catch a planet's dip, tested with fake transits on its forecast look times.
+    why: >-
+      Gaia's fourth data release (DR4), due 2 Dec 2026, will publish years of brightness and position
+      measurements for about two billion stars. Knowing in advance which dips it can catch tells us which DR4
+      results to trust.
+    how: >-
+      We planted fake dips of different depths in noisy copies of 200 quiet test stars, sampled them at ESA's
+      forecast look times, and counted how often a search found the true period. Preparation only.
   funnel:
     - {label: Stars listed, n: 200, note: "fake-transit test stars; no real star searched for dips"}
     - {label: Fake-transit trials, n: 1200, note: "100 per depth (0, 0.3, 1, 3%) for each of 3 look-time versions"}
@@ -909,6 +1640,19 @@
   status: prepared
   sample: "39 known answers from Gaia DR3 (black holes BH1 and BH2, 21 neutron-star candidates, 16 stars whose black-hole-like orbits turned out wrong), plus fake Gaia DR4 position data for the orbit-fit self-test"
   result: "Preparation, not a search. 32 more known answers added to the frozen black hole plan before Gaia DR4; on DR3 numbers all 32 come out right (39 of 39 with the plan's first 7). None of the 21 neutron-star candidates lands on the plan's 1-3 Sun 'mass gap' list, contrary to what the plan expected; that list is information only, so nothing changes. Our own orbit fit of DR4's individual positions (gate GB5) is written and self-tested on fake data"
+  intro:
+    what: >-
+      Getting the Gaia DR4 black hole search ready: lists of known impostors, and a self-test of our own orbit
+      fit.
+    why: >-
+      A black hole or neutron star in orbit with an ordinary star makes the star wobble on the sky without any
+      light of its own. Gaia DR3 already turned up two such dormant black holes (Gaia BH1 and BH2), and DR4's
+      longer data should hold more. Getting the checks ready and tested beforehand means the rules are fixed
+      before we see the new data.
+    how: >-
+      We added 32 known answers from Gaia DR3 (the two known black holes, neutron-star candidates and stars
+      whose black-hole-like orbits turned out wrong) to the frozen plan, checked that the plan gets them
+      right, and tested our orbit fit on fake DR4 position data. Preparation only.
   funnel:
     - {label: Stars listed, n: 39, note: "DR3 known answers; no star searched for a new signal"}
     - {label: Added before DR4, n: 32, note: "1 bad orbit (BH1 paper), 10 bad orbits and 21 neutron-star candidates (El-Badry+2024)"}
@@ -923,6 +1667,17 @@
   status: prepared
   sample: "12 fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 12 different test stars (G 12-17, periods 100-2000 days)"
   result: "Code check, not a search. Our own orbit refit (gate GB5) kept 9 of 12 planted black hole orbits (95% range 47-91%). All 3 misses had a true minimum mass near the 3-Sun line (3.3, 5.1 and 9.1 Suns); every planted orbit of 10 Suns or more was kept (3 of 3). No rule changed"
+  intro:
+    what: >-
+      How often our own black hole orbit refit catches a planted black hole.
+    why: >-
+      A black hole or neutron star in orbit with an ordinary star makes the star wobble on the sky without any
+      light of its own. Gaia DR3 already turned up two such dormant black holes (Gaia BH1 and BH2), and DR4's
+      longer data should hold more. Getting the checks ready and tested beforehand means the rules are fixed
+      before we see the new data.
+    how: >-
+      We planted 12 fake black-hole-like wobble orbits on ESA's forecast DR4 look times for 12 test stars and
+      counted how many our refit kept. A code check, not a search.
   funnel:
     - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 12 stars' look times"}
     - {label: Planted orbits, n: 12, note: "of 20 planned; the hour allowed 12"}
@@ -937,6 +1692,17 @@
   status: prepared
   sample: "16 more fake black-hole-like wobble orbits planted on ESA's forecast Gaia DR4 look times for 16 new test stars (G 12-17, periods 100-2000 days), pooled with TTS-0065's 12"
   result: "Code check, not a search. Our own orbit refit (gate GB5) kept 14 of 16 new planted orbits; with TTS-0065, 23 of 28 (95% range 64-92%). Every orbit of 10 Suns or more was kept (10 of 10); BH1/BH2-like orbits of 5-10 Suns 8 of 11 (43-90%). No rule changed"
+  intro:
+    what: >-
+      More planted black holes for our own black hole orbit refit.
+    why: >-
+      A black hole or neutron star in orbit with an ordinary star makes the star wobble on the sky without any
+      light of its own. Gaia DR3 already turned up two such dormant black holes (Gaia BH1 and BH2), and DR4's
+      longer data should hold more. Getting the checks ready and tested beforehand means the rules are fixed
+      before we see the new data.
+    how: >-
+      We planted 16 more fake orbits on 16 new test stars, pooled them with the first 12, and counted how many
+      our refit kept, with a 95% range. A code check, not a search.
   funnel:
     - {label: Stars searched, n: 0, note: "no real star searched; fake orbits on 16 stars' look times"}
     - {label: Planted orbits, n: 16, note: "28 pooled with TTS-0065"}
@@ -950,6 +1716,17 @@
   kind: stars
   sample: "205 stars that Gaia sees wobbling around an unseen partner of 0.4-1.9 Suns (likely white dwarfs) on 10-1000-day orbits tilted close to edge-on, with TESS full-frame light curves"
   result: "No brightening flash found. The dip finder was turned upside down to look for the short brightening a white dwarf causes when its gravity lenses its partner's light. Fake flashes of the predicted size (0.3%) were found 43 of 205 times (16-27%), and only about one of these stars is expected to be lined up well enough to flash, so this is a clean negative, not a strong limit"
+  intro:
+    what: >-
+      Self-lensing flashes: when a white dwarf passes in front of its partner star, its gravity bends and
+      briefly brightens the partner's light, the opposite of a dip.
+    why: >-
+      A flash measures the dark partner's mass directly. Only a few self-lensing systems are known, and Gaia's
+      list of stars wobbling around unseen partners points to where to look.
+    how: >-
+      We turned the dip finder upside down to look for short brightenings in 205 Gaia binaries with dark
+      partners on near edge-on orbits, set the cutoff from a flipped copy of the data, and planted fake
+      flashes of the expected size.
   funnel:
     - {label: Stars searched, n: 205, note: "flattened light curves searched both ways up; 0 unmeasured"}
     - {label: Brightenings found, n: 309, note: "up to 5 per star"}
@@ -964,6 +1741,20 @@
   kind: planets
   sample: "Every star within 20 parsecs (65 light years) with a NASA TESS light curve: 2,037 stars, most of them red dwarfs (Alpha Centauri A and B left out), searched for orbits of half a day to 400 days"
   result: "Clean negative. 438 new signals stood out from the noise; two passed every cheap check (an Earth-sized one every 3.52 days on TIC 355815567, a slightly larger one every 26.0 days on TIC 258822427), and both were then ruled out as false alarms because their dips disagree with each other. The search re-found 34 of the 46 known TESS planets and candidates around these stars"
+  intro:
+    what: >-
+      Planets around the nearest stars: every star within 20 parsecs (65 light-years) with a NASA TESS light
+      curve, most of them red dwarfs.
+    why: >-
+      Planets around our nearest neighbours are the ones future telescopes can study best, including their
+      air. Most nearby stars have been searched before, so what this search can add is a careful, uniform
+      check.
+    how: >-
+      We searched 2,037 stars for repeating dips from half a day to 400 days, ran the cheap vetting tests,
+      then the deeper tests (including the independent LEO-Vetter) on the survivors. We also run the same
+      search on an upside-down copy of each light curve, where no real dip can exist, and the strongest signal
+      found there sets how strong a real one must be to count. Realistic fake planets and the known planets in
+      the sample measured how much the search could catch.
   funnel:
     - {label: Stars searched, n: 2037, note: "real and upside-down; 277 more stars within 20 pc have no TESS-SPOC light curve and are not measured"}
     - {label: Signals that stood out, n: 607, note: "on 457 stars, above this sample's own noise cutoff (16.57 all-data, 12.0 per season)"}
@@ -979,6 +1770,16 @@
   kind: stars
   sample: "38 stars that Gaia sees wobbling around a seemingly dark partner, where TTS-0067 had noticed deep dips in the TESS light curve"
   result: "26 of 38 stars show repeating eclipses. 12 were already known (catalogued eclipsing binaries, NASA detections, or light from a bright eclipsing neighbour); 14 are in none of the catalogues checked and are leads for possible triple stars (a close eclipsing pair plus a third star on Gaia's long orbit). Not yet checked: which star in the pixels dims, and the literature"
+  intro:
+    what: >-
+      Eclipses on Gaia's dark-partner binaries: stars that Gaia sees wobbling around a seemingly dark partner,
+      where our self-lensing search noticed deep dips.
+    why: >-
+      A deep eclipse on a star with a long, dark-partner orbit may mean three stars: a close eclipsing pair,
+      carried round by a third body on Gaia's long orbit.
+    how: >-
+      We checked each of the 38 stars for repeating eclipses and matched them against eclipsing-binary
+      catalogues, NASA detections and bright eclipsing neighbours.
   funnel:
     - {label: Stars searched, n: 38, note: "right way up and upside down; 0 unmeasured"}
     - {label: Repeating eclipses, n: 26, note: "upside-down run: 1 star, a known variable"}
@@ -992,6 +1793,23 @@
   kind: planets
   sample: "The 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs with at least 10 TESS sectors, from planet run 3's list, searched this time for one lone dip from a long-period planet"
   result: "Clean negative. No single dip passed every vetting test and stood above the cutoff from the upside-down copy of the search; the strongest real dip that passed the tests scored 11.2 against a cutoff of 30.9. The search is weak for small planets: about a quarter of fake 6-Earth-radius transits and none of the 2-Earth-radius ones were recovered"
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      first slice took the 400 brightest.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      cooler and further from their stars, and much rarer in the catalogues than short-orbit ones, so a lone
+      deep dip is one of the few ways archival data can turn up something new. A K dwarf is small, so the same
+      planet makes a deeper, easier-to-see dip.
+    how: >-
+      We scan each star's light curve for one lone dip of 2 to 15 hours. We also run the same search on an
+      upside-down copy of each light curve, where no real dip can exist, and the strongest signal found there
+      sets how strong a real one must be to count. Every dip then has to pass vetting tests: no known planet
+      or NASA signal at that time, good data around it, no camera-wide glitch, no shift in the star's
+      position, a planet-like size and length, and no asteroid passing by. Fake dips planted in the data show
+      what the search can actually find.
   funnel:
     - {label: Stars searched, n: 400, note: "real and upside-down; 0 unmeasured"}
     - {label: Dips found, n: 3849, note: "score above 7; upside-down copy 3,410 bumps"}
@@ -1006,6 +1824,17 @@
   kind: stars
   sample: "The 14 uncatalogued eclipsing stars of TTS-0071, each with a Gaia DR3 orbit of 171 to 961 days"
   result: "For 3 stars the eclipses run early and late in step with the orbit Gaia measured for the star, and the pixel test puts them on the star: three close eclipsing pairs carried round a third body. Tandem (TIC 54041318) is Vetted; Pendulum and Cinder passed only after a timing fix made after seeing the first run, so they stay unconfirmed signals until Gaia DR4 checks them. For 1 star (TIC 464413844, a catalogued spotted star) the dips do not follow its Gaia orbit. 10 stay leads: the timing test was undecided (7) or could not be measured (3)"
+  intro:
+    what: >-
+      The 14 triple-star leads from the dark-partner eclipses: do their eclipses keep time with the orbit Gaia
+      measured?
+    why: >-
+      If the eclipsing pair is carried round a third body, its eclipses should arrive early and late in step
+      with Gaia's orbit. That ties the two measurements together.
+    how: >-
+      We timed every eclipse, compared the early-late pattern with what Gaia's orbit predicts, planted
+      Gaia-sized delays in each star's own light curve to check we could recover them, and ran a pixel test to
+      put the eclipses on the star itself.
   funnel:
     - {label: Stars searched, n: 14, note: "leads from TTS-0071; every eclipse timed in TESS light curves plus our own photometry of TESS cut-outs"}
     - {label: Eclipses on the star itself, n: 13, note: "pixel test, all sectors"}
@@ -1019,6 +1848,19 @@
   kind: stars
   sample: "2,295 eclipsing star pairs from the TESS eclipsing-binary catalogue outside the 643 already timed near the poles, each seen by TESS in at least 3 sectors over 3 or more years; 1,696 have 3 or more sectors of 2-minute data"
   result: "Five new probable third stars with measured timing orbits of 517 to 1,342 days and the eclipses on the target in a pixel test (TIC 470124714, now Vetted as TTC-0032 Chorus; BD+81 47, V919 Cep, HD 210055 and HD 228426 still unconfirmed signals), with dated Gaia DR4 forecasts. Three triples found by others got their first timing orbits: HD 22220 (Oblak et al. 2007, TTC-0033) and NLTT 51361 (Irwin et al. 2018, 322 days, TTC-0034), both first listed here as new by mistake and corrected the same day, and one proposed from Gaia data in 2024. Five published triples or period-change pairs were found again blind"
+  intro:
+    what: >-
+      An all-sky sweep for third stars around eclipsing pairs: 2,295 pairs outside the polar regions already
+      timed. A third star circling the pair makes its eclipses arrive early, then late, in a slow repeating
+      pattern.
+    why: >-
+      Triple stars have been one of the project's strongest themes. Any orbit written down before Gaia DR4 (2
+      Dec 2026) becomes a test made in advance: if the third star is real, Gaia should see the pair wobble
+      with the same period.
+    how: >-
+      We checked each pair's true period, timed every eclipse and compared the pattern with copies of the
+      pair's own eclipse at a perfectly steady period. Survivors got an orbit fit, planted fake wobbles, a
+      literature check and a pixel test.
   funnel:
     - {label: Stars searched, n: 2295, note: "599 had fewer than 3 two-minute sectors"}
     - {label: Eclipsing pairs timed, n: 1569, note: "103 unmeasured"}
@@ -1037,6 +1879,22 @@
   kind: stars
   sample: "The 80 brightest eclipsing pairs of the TESS eclipsing-binary catalogue near the south ecliptic pole, which TESS watches for months every year, searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)"
   result: "Clean negative. Five signals cleared the cutoff from the upside-down copy of the search, and all five are explained: one is a known NASA TESS candidate on a star whose catalogue eclipse period is wrong, four are a pulsating star's waves that are just as strong upside down. 17 of the 80 pairs could not be measured"
+  intro:
+    what: >-
+      Star systems with two separate sets of eclipses, called doubly eclipsing systems. An eclipsing pair is
+      two stars that orbit each other and take turns blocking each other's light, so TESS sees the brightness
+      dip on a steady beat. Sometimes a second, unrelated beat sits on top of the first.
+    why: >-
+      A second beat can mean two pairs of stars bound together (four stars in all), or a third star or planet
+      that also passes in front. These systems are rare, and the two beats let astronomers work out the masses
+      of every star in the system.
+    how: >-
+      We take known eclipsing pairs near the south ecliptic pole, where TESS watches almost all the time,
+      remove each pair's own eclipses from its light curve, and search what is left for a second, unrelated
+      dip pattern. We also run the same search on an upside-down copy of each light curve, where no real dip
+      can exist, and the strongest signal found there sets how strong a real one must be to count. Fake second
+      pairs planted in the data show how many real ones the search would catch. This first slice took the 80
+      brightest pairs.
   funnel:
     - {label: Stars searched, n: 80, note: "real and upside-down; 17 not measured (too little left after removing the pair's own eclipses)"}
     - {label: Second periods vetted, n: 39, note: "not a whole-number ratio of the pair's period, above the frozen floor"}
@@ -1052,6 +1910,21 @@
   kind: planets
   sample: "64 bright subgiants (stars a little heavier than the Sun that have swollen to about twice its size) within 3.5 degrees of the south ecliptic pole, which TESS watches most of the year; a planet takes from about 6 hours to more than a day to cross such a star. None had been searched for repeating dips before"
   result: "Clean negative. 13 new signals stood out from the noise and every one failed a cheap check: most are tiny ripples from the stars' own flicker and spots, three fail the odd/even check. The search found 33 of 40 fake planets, but the gates kept only 13, mostly losing them to the flatness check"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a bit older and bigger than the Sun that have used up the
+      hydrogen in their cores and are starting to swell.
+    why: >-
+      Because these stars are big, a planet's crossing lasts a long time, often 4 to 14 hours or more instead
+      of the usual 2 or 3, and standard searches tend to miss dips that long. Planets around stars at this
+      late stage are rare in the catalogues, so they tell us how planets fare as their star ages.
+    how: >-
+      We search bright subgiants near the south ecliptic pole, where TESS has watched for years, for repeating
+      dips, with the search window stretched to fit long crossings. We also run the same search on an
+      upside-down copy of each light curve, where no real dip can exist, and the strongest signal found there
+      sets how strong a real one must be to count. Fake planets planted in the real data show what we would
+      catch, and anything that clears the cutoff goes through the usual vetting tests, cheapest first. This
+      first slice took the 64 nearest the pole.
   funnel:
     - {label: Stars searched, n: 64, note: "real and upside-down; 0 unmeasured"}
     - {label: Signals above the cutoff, n: 18, note: "frozen cutoffs 12.0 / 14.86 stand: no upside-down signal passed the other gates"}
@@ -1066,6 +1939,18 @@
   kind: planets
   sample: "294 young stars, about 5 to 150 million years old, that belong to 17 nearby moving groups and young clusters (beta Pic, Tuc-Hor, AB Dor, TW Hya and others, from the BANYAN Sigma member list), searched for orbits of half a day to 400 days"
   result: "Clean negative, but the search is weak on these spotty young stars. 172 new signals stood out from the noise and all failed a cheap check, mostly because of the stars' own spots and flicker. The search also missed both known young planets in the sample (DS Tuc A b and HIP 94235 b), so a search tuned for young stars is needed before slice 2"
+  intro:
+    what: >-
+      Planets around young stars, about 5 to 150 million years old, in nearby moving groups: families of stars
+      born together that still travel through space side by side.
+    why: >-
+      Young planets show us what planets look like soon after they form, before they shrink, lose air or drift
+      inward. Few are known, because young stars are covered in big starspots that make their brightness swing
+      far more than a planet's dip.
+    how: >-
+      We searched 294 young stars for repeating dips, ran the cheap vetting tests, set the cutoff from
+      upside-down data, and planted realistic fake planets. The two known young planets in the sample served
+      as checks.
   funnel:
     - {label: Stars searched, n: 294, note: "real and upside-down; 53 more members have no TESS-SPOC light curve and are not measured; 15 already searched in TTS-0070 were skipped"}
     - {label: Signals that stood out, n: 220, note: "on 126 stars, above the frozen cutoffs (12.0 per season, 14.86 all data); the upside-down run did not raise them"}
@@ -1081,6 +1966,20 @@
   kind: planets
   sample: "The 48 brightest hot, fast-spinning A and F type stars (6,500-10,000 K, T mag 4.3-8.0) within 8° of the north ecliptic pole, which TESS watched for about 39 sectors each; the first repeating-dip planet search on this kind of star here"
   result: "Clean negative. 68 new signals cleared the cutoff; 67 failed cheap checks (mostly light wavy between dips from the stars' own pulsations, or an eclipse-like second dip). The one survivor, a 0.002% dip every 0.71 days on TIC 229762720, was ruled out by the deep tests: its shape fits a V or a large body and it does not match the star's density"
+  intro:
+    what: >-
+      Planets around A and F stars: hot, fast-spinning stars a bit bigger and brighter than the Sun, near the
+      north ecliptic pole where TESS watched for about 39 sectors each.
+    why: >-
+      Few small planets are known around hot stars, because these stars pulse and their light is busier than a
+      Sun-like star's, which hides small dips. Each one found tells us how planets form around heavier stars.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through the cheap
+      vetting tests (already known, flat light between dips, matching odd and even dips, no second eclipse).
+      We also run the same search on an upside-down copy of each light curve, where no real dip can exist, and
+      the strongest signal found there sets how strong a real one must be to count. Realistic fake planets
+      planted in the light curves show how much the search could catch on these pulsating stars. This first
+      slice took the 48 brightest.
   funnel:
     - {label: Stars searched, n: 48, note: "real and upside-down; 0 not measured"}
     - {label: Signals above the cutoff, n: 114, note: "upside-down copy set no higher cutoff than the frozen one"}
@@ -1096,6 +1995,22 @@
   kind: stars
   sample: "100 more eclipsing pairs of the TESS eclipsing-binary catalogue near the south ecliptic pole (T mag 10.1-11.3), searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)"
   result: "Clean negative. Two signals cleared the cutoff from the upside-down copy of the search, and both are explained: one is the known NASA TESS candidate TOI-1229.01 on a star whose catalogue eclipse period is wrong, the other is left-over shape from the pair's own eclipses that is just as strong upside down. 6 of the 100 pairs could not be measured"
+  intro:
+    what: >-
+      Star systems with two separate sets of eclipses, called doubly eclipsing systems. An eclipsing pair is
+      two stars that orbit each other and take turns blocking each other's light, so TESS sees the brightness
+      dip on a steady beat. Sometimes a second, unrelated beat sits on top of the first.
+    why: >-
+      A second beat can mean two pairs of stars bound together (four stars in all), or a third star or planet
+      that also passes in front. These systems are rare, and the two beats let astronomers work out the masses
+      of every star in the system.
+    how: >-
+      We take known eclipsing pairs near the south ecliptic pole, where TESS watches almost all the time,
+      remove each pair's own eclipses from its light curve, and search what is left for a second, unrelated
+      dip pattern. We also run the same search on an upside-down copy of each light curve, where no real dip
+      can exist, and the strongest signal found there sets how strong a real one must be to count. Fake second
+      pairs planted in the data show how many real ones the search would catch. This is the second slice, 100
+      more pairs.
   funnel:
     - {label: Stars searched, n: 100, note: "real and upside-down; 6 not measured (too little left after removing the pair's own eclipses)"}
     - {label: Second periods vetted, n: 71, note: "on 39 stars; not a whole-number ratio of the pair's period, above the frozen floor"}
@@ -1111,6 +2026,16 @@
   kind: stars
   sample: "One known system, TIC 454140642 (TYC 74-1254-1): two eclipsing pairs that orbit each other every 432 days (Kostov et al. 2021), re-timed in TESS sectors 5, 32 and 98"
   result: "The published orbits, run forward with gravity, predict the 9 clean eclipses TESS recorded in Nov 2025 - Jan 2026 (almost five years after the paper's data) to 4.3 minutes rms; a fixed schedule misses by 129 minutes. Case page TTC-0035 (Quartet)"
+  intro:
+    what: >-
+      A known quadruple star, TIC 454140642: two eclipsing pairs that orbit each other every 432 days,
+      re-timed with newer TESS data.
+    why: >-
+      A published orbit is a prediction. Checking it against eclipses recorded years after the paper is a fair
+      test of both the orbit and our timing tools.
+    how: >-
+      We timed the eclipses TESS recorded in Nov 2025 - Jan 2026, almost five years after the paper's data,
+      and compared them with the published orbits run forward with gravity and with a fixed schedule.
   funnel:
     - {label: Systems checked, n: 1}
     - {label: Eclipses timed in TESS, n: 28, note: "sectors 5, 32 and 98; 4 blended with the other pair's eclipse or cut by a data gap are left out of the test"}
@@ -1129,6 +2054,23 @@
     copy of the search; the strongest real dip that passed the tests scored 8.1 against a cutoff of 15.8. The search
     is weak for small planets: about 3 in 10 fake 6-Earth-radius transits and none of the 2-Earth-radius ones were
     recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      second slice took the next 400 brightest.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      cooler and further from their stars, and much rarer in the catalogues than short-orbit ones, so a lone
+      deep dip is one of the few ways archival data can turn up something new. A K dwarf is small, so the same
+      planet makes a deeper, easier-to-see dip.
+    how: >-
+      We scan each star's light curve for one lone dip of 2 to 15 hours. We also run the same search on an
+      upside-down copy of each light curve, where no real dip can exist, and the strongest signal found there
+      sets how strong a real one must be to count. Every dip then has to pass vetting tests: no known planet
+      or NASA signal at that time, good data around it, no camera-wide glitch, no shift in the star's
+      position, a planet-like size and length, and no asteroid passing by. Fake dips planted in the data show
+      what the search can actually find.
   funnel:
   - label: Stars searched
     n: 400
@@ -1152,6 +2094,20 @@
   kind: planets
   sample: "The next 48 hot, fast-spinning A and F type stars (6,600-10,000 K, T mag 8.1-8.7) within 8° of the north ecliptic pole, which TESS watched for about 39 sectors each; none searched for repeating dips before"
   result: "Clean negative. 72 new signals cleared the cutoff and none passed every cheap check. 23 failed only the light-wavy-between-dips check, which is known to be too strict, so they are held for re-check; 20 of those 23 are just as strong in the upside-down copy of the light curve, the mark of the stars' own pulsation rather than a dip"
+  intro:
+    what: >-
+      Planets around A and F stars: hot, fast-spinning stars a bit bigger and brighter than the Sun, near the
+      north ecliptic pole where TESS watched for about 39 sectors each.
+    why: >-
+      Few small planets are known around hot stars, because these stars pulse and their light is busier than a
+      Sun-like star's, which hides small dips. Each one found tells us how planets form around heavier stars.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through the cheap
+      vetting tests (already known, flat light between dips, matching odd and even dips, no second eclipse).
+      We also run the same search on an upside-down copy of each light curve, where no real dip can exist, and
+      the strongest signal found there sets how strong a real one must be to count. Realistic fake planets
+      planted in the light curves show how much the search could catch on these pulsating stars. This second
+      slice took the next 48.
   funnel:
     - {label: Stars searched, n: 48, note: "real and upside-down; 0 not measured"}
     - {label: Signals above the cutoff, n: 110, note: "upside-down copy set no higher cutoff than the frozen one"}
@@ -1167,6 +2123,20 @@
   kind: stars
   sample: "The last 100 eclipsing pairs of the TESS eclipsing-binary catalogue near the south ecliptic pole (T mag 11.3-15.2), searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)"
   result: "Clean negative. Two signals cleared the cutoff from the upside-down copy of the search, and both were already known: the known planet TOI-1232.01 on a star whose catalogue eclipses look like a neighbour's light, and a second period NASA's own pipeline already detects many times. 7 of the 100 pairs could not be measured"
+  intro:
+    what: >-
+      Star systems with two separate sets of eclipses, called doubly eclipsing systems. An eclipsing pair is
+      two stars that orbit each other and take turns blocking each other's light, so TESS sees the brightness
+      dip on a steady beat. Sometimes a second, unrelated beat sits on top of the first.
+    why: >-
+      A second beat can mean two pairs of stars bound together (four stars in all), or a third star or planet
+      that also passes in front. These systems are rare, and the two beats let astronomers work out the masses
+      of every star in the system.
+    how: >-
+      We take 100 known eclipsing pairs near the south pole of the sky, where TESS watches almost all the
+      time, remove each pair's own known eclipses from its light curve, and search what is left for a second,
+      unrelated dip pattern. We run the same search on an upside-down copy of the data: any signal found there
+      is just noise, so it sets how strong a real one must be to count. This is the last third of that list.
   funnel:
     - {label: Stars searched, n: 100, note: "real and upside-down; 7 not measured (too little left after removing the pair's own eclipses)"}
     - {label: Second periods vetted, n: 89, note: "on 43 stars; not a whole-number ratio of the pair's period, above the frozen floor"}
@@ -1186,6 +2156,23 @@
     copy of the search; the strongest real dip that passed the tests scored 7.9 against a cutoff of 11.0. The search
     is weak for small planets: about a third of fake 6-Earth-radius transits and none of the 2-Earth-radius ones were
     recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      third slice took the next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      cooler and further from their stars, and much rarer in the catalogues than short-orbit ones, so a lone
+      deep dip is one of the few ways archival data can turn up something new. A K dwarf is small, so the same
+      planet makes a deeper, easier-to-see dip.
+    how: >-
+      We scan each star's light curve for one lone dip of 2 to 15 hours. We also run the same search on an
+      upside-down copy of each light curve, where no real dip can exist, and the strongest signal found there
+      sets how strong a real one must be to count. Every dip then has to pass vetting tests: no known planet
+      or NASA signal at that time, good data around it, no camera-wide glitch, no shift in the star's
+      position, a planet-like size and length, and no asteroid passing by. Fake dips planted in the data show
+      what the search can actually find.
   funnel:
   - label: Stars searched
     n: 400
@@ -1202,3 +2189,672 @@
   completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 1/100 (0.2-5.4%), 4 Re 18/100 (12-27%),
     6 Re 34/100 (26-44%). Source: searches/TTS-0084/numbers.json'
   source: searches/TTS-0084/README.md
+- id: subgiants-south-cvz-s2
+  number: TTS-0085
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 2, next 64)
+  date: 2026-11-29
+  kind: planets
+  sample: "The next 64 bright subgiants (stars a little heavier than the Sun that have swollen to about twice its size), 3.5-5.4 degrees from the south ecliptic pole, which TESS watches most of the year; a planet takes many hours to cross such a star. None had been searched for repeating dips before"
+  result: "Clean negative. 20 new signals stood out from the noise. 18 failed a cheap check (the stars' own flicker and spots, a second dip, or one-off events). Two failed only the too-strict flatness check and are held for re-check, but both show up just as strongly in the upside-down light curve, the mark of a brightness wave rather than a dip. The search found 33 of 40 fake planets; the gates kept 9, mostly losing them to the flatness check"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a bit older and bigger than the Sun that have used up the
+      hydrogen in their cores and are starting to swell. These are about 1.6 to 3.5 times the Sun's width.
+    why: >-
+      Because these stars are big, a planet's crossing lasts a long time, often 4 to 14 hours or more instead
+      of the usual 2 or 3, and standard searches tend to miss dips that long. Planets around stars at this
+      late stage are rare in the catalogues, so they tell us how planets fare as their star ages.
+    how: >-
+      We take the next 64 bright subgiants nearest the southern sky pole, where TESS has watched for years,
+      and search each light curve for repeating dips, with the search window stretched to fit long crossings.
+      We run the same search on upside-down copies of the data to set the too-noisy-to-trust line, and plant
+      fake planets to see what we would catch. Anything that clears that line goes through the usual vetting
+      tests, cheapest first. This is the second batch of this search; the first 64 stars came back clean.
+  funnel:
+    - {label: Stars searched, n: 64, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 25, note: "frozen cutoffs 12.0 / 14.86 stand: no upside-down signal passing the other gates scored higher"}
+    - {label: New signals, n: 20, note: "5 match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "2 more failed only the flatness check and are held for re-check"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 33/40 (68-91%), also passed every cheap gate 9/40 (12-38%); 19 of the 24 lost failed the flatness check first. Source: searches/TTS-0085/data/injections.json"
+  source: searches/TTS-0085/README.md
+- id: doubly-eclipsing-north-cvz-s1
+  number: TTS-0086
+  name: Doubly eclipsing systems, northern continuous-viewing zone (slice 1, 104 brightest pairs)
+  date: 2026-11-30
+  kind: stars
+  intro:
+    what: >-
+      Eclipsing star pairs whose light also holds a second, unrelated set of dips. That usually means a second
+      eclipsing pair sits in the same spot: either a true four-star system (two pairs orbiting each other), or a
+      separate star that just lines up on the sky.
+    why: >-
+      Four-star systems are rare, and they help explain how stars form in groups. Quartet (TTC-0035) is one we have
+      already studied. The south-pole list of 280 pairs came back clean, so this is the first slice of the north.
+    how: >-
+      For each pair we take out the known eclipses and search what is left for any other repeating dip. The same
+      search on an upside-down copy, which cannot hold real dips, sets how strong a real signal must be. Then come
+      cheap quality tests, NASA's lists and the literature. Fake second pairs planted in the data, and a known
+      four-star system, show what the search can catch.
+  sample: The 104 brightest eclipsing pairs of the TESS eclipsing-binary catalogue near the north ecliptic pole (T mag 3.4-10.4), searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)
+  result: "Clean negative. One star cleared the cutoff from the upside-down copy of the search, TIC 420114772, and its periods are simple fractions of a 0.2416-day period NASA's own pipeline already detects, on a pulsating star. A known four-star system searched the same way as a check (TGV-87) was found strongly. 11 of the 104 pairs could not be measured"
+  funnel:
+  - label: Stars searched
+    n: 104
+    note: real and upside-down; 11 not measured (too little left after removing the pair's own eclipses)
+  - label: Second periods vetted
+    n: 93
+    note: on 39 stars; not a whole-number ratio of the pair's period, above the frozen floor
+  - label: Passed every vetting test
+    n: 39
+    note: 'on 15 stars; upside-down copy: 33 on 15 stars'
+  - label: Above the upside-down cutoff
+    n: 5
+    note: 'all on TIC 420114772: fractions of a period NASA''s pipeline already detects'
+  - label: New second eclipse periods
+    n: 0
+  completeness: 'Planted box-shaped second pairs above the all-data cutoff (412.9, set by brightness waves): 0.3% deep 2/15 (4-38%), 1% 4/15 (11-52%), 3% 4/15 (11-52%); search stage only. Known four-star TGV-87 found at score 544. Source: searches/TTS-0086/numbers.json'
+  source: searches/TTS-0086/README.md
+- id: revet-flatness-v7-2026-11-30
+  number: TTS-0088
+  name: Re-checking signals thrown out by the old flatness test
+  date: 2026-11-30
+  kind: planets
+  sample: "Every stored signal from 27 earlier planet searches (25 with the shared toolkit, plus planet runs 2 and 3) that had been ruled out by the flatness test and nothing else: 327 real signals on 206 stars, and 371 from the upside-down copies"
+  result: "No lost candidate. Re-measured with today's code and judged with the fixed flatness test, none of the 327 real signals passes the cheap checks. One upside-down signal now passes them, a false alarm that shows the fixed test needs its upside-down check redone with today's code"
+  intro:
+    what: >-
+      Not a new hunt: a second look at old rejections. Many signals in earlier searches were thrown out by one
+      check, the flatness test, which asks whether the light is steady between dips.
+    why: >-
+      A blind test showed that this check threw out real planets about as often as false alarms, and it was
+      fixed on 29 November. Searches judged with the old check could have missed a planet, so their "nothing
+      found" needed checking again.
+    how: >-
+      We take every stored signal that failed only the flatness test, re-measure it on the saved light curve
+      with today's code, and judge it with the fixed test, without searching again. The upside-down copies of
+      the data get exactly the same treatment, so we can see how often the fixed test lets a false alarm through.
+  funnel:
+    - {label: Signals that failed only the flatness test, n: 327, note: "real, on 206 stars; plus 371 upside-down, treated the same way"}
+    - {label: Re-measured, n: 322, note: "5 not measured: no TESS-SPOC light curve"}
+    - {label: Flat enough under the fixed test, n: 33}
+    - {label: Passed every cheap vetting test, n: 0, note: "1 upside-down signal passed: a false alarm (TIC 30270183)"}
+  completeness: "Not a search. Sensitivity is that of each original search; this re-check only removes the old flatness test as a reason for rejection. Real signals passing: 0 of 322 (under 0.9%). Source: searches/TTS-0088/data/numbers.json"
+  source: searches/TTS-0088/README.md
+- id: young-moving-groups-s2
+  number: TTS-0087
+  name: Planets around young stars in the Pleiades, Sco-Cen and Taurus (slice 2)
+  date: 2026-11-30
+  kind: planets
+  sample: "493 young stars, about 5 to 125 million years old, in the Pleiades cluster, the Scorpius-Centaurus group (Upper Centaurus-Lupus, Lower Centaurus-Crux, Upper Scorpius) and Taurus (BANYAN Sigma member list), searched for orbits of half a day to 400 days with the new cleaning for spotted stars"
+  result: "Clean negative. 254 new signals stood out from the noise and all failed a cheap check, mostly because of the stars' own spots, pulsations and flicker. Planted Neptune-to-Jupiter-sized planets are kept about half the time on orbits under 3 days and less often on longer ones, but small planets are almost never kept, so the search says little about small planets here. Most rho Ophiuchi and Upper Scorpius stars have no TESS-SPOC light curve and could not be searched"
+  intro:
+    what: >-
+      Planets around very young stars, in the Pleiades cluster and the young groups in Scorpius-Centaurus,
+      Taurus and rho Ophiuchi, about 5 to 125 million years old.
+    why: >-
+      Young planets show what planets look like soon after they form, before they shrink, lose air or drift
+      inward. Few are known, because young stars are covered in big starspots that make their brightness swing
+      far more than a planet's dip. Our first young-star search (TTS-0077) found nothing and missed both known
+      young planets in its sample. The cleaning added on 29 Nov 2026 removes those spot swings first, and it
+      finds 11 of 16 known young planets instead of 3.
+    how: >-
+      For each star we take its TESS light curve, remove the starspot wiggles and look for small dips that
+      repeat. Cheap tests come first: is it a known signal, is the dip the same depth every time, is there a
+      hidden second eclipse (a sign of two stars). The same search on the light curve flipped upside down,
+      where no real dip can exist, sets how strong a signal must be to count, and fake planets planted in the
+      light curves measure how many real ones we would catch.
+  funnel:
+    - {label: Stars searched, n: 493, note: "real and upside-down; 191 more members (all rho Oph, most Upper Sco) have no TESS-SPOC light curve and are not measured"}
+    - {label: Signals that stood out, n: 299, note: "on 149 stars, above this sample's cutoffs (15.41 per season, raised from 12.0 by 4 upside-down signals; 14.86 all data)"}
+    - {label: Not already known, n: 254, note: "45 match a NASA pipeline detection on the same star"}
+    - {label: Passed the cheap gates, n: 0, note: "first failures: wavy light between dips 91, odd/even 69, second eclipse 57, too weak 33, other 4"}
+  completeness: "Realistic fake planets at 0.5-50 days: 0.7-4 Earth radii 8/60 found (95% range 7-24%), 0 passed the gates (under 5%); 4-10 Earth radii 15/40 found (24-53%), 9 passed (12-38%); at 0.5-3 days 6/12 passed (25-75%). No known planet in the sample. Source: searches/TTS-0087/data/numbers.json, injections.json, injections_4-10Re.json"
+  source: searches/TTS-0087/README.md
+  folders: [searches/TTS-0087/]
+- id: single-transit-k-dwarfs-s4
+  number: TTS-0089
+  name: Single transits around K dwarfs (slice 4, next 400 brightest)
+  date: 2026-11-30
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff from the upside-down
+    copy of the search. Seven of the eight real dips that passed the tests are the shallow second eclipses of one
+    eclipsing binary star we already knew (TIC 307361219, a 23.83-day orbit). The search is weak for small planets:
+    about a quarter of fake 6-Earth-radius transits and none of the 2- or 3-Earth-radius ones were recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      fourth slice took the next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      the cooler ones and the least explored. On a smaller star, the same planet blocks a bigger share of the
+      light, so its dip is easier to see.
+    how: >-
+      We scan each star's light curve for a single dip lasting 2 to 15 hours. Each dip then goes through cheap
+      tests that throw out the usual impostors: known planets, camera glitches, asteroids, starspots and light
+      from a neighbouring star. We run the same search on an upside-down copy of every light curve. Nothing
+      real makes a bump, so the strongest bump that gets through tells us how strong a dip has to be before we
+      take it seriously. Fake planets planted in the data show what the search can actually find.
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 2551
+    note: score above 7; upside-down copy 2,197 bumps
+  - label: Passed every vetting test
+    n: 8
+    note: 'upside-down copy: 8; 7 of the real ones are second eclipses of the binary TIC 307361219'
+  - label: Above the upside-down cutoff
+    n: 0
+    note: cutoffs 30.93 under 6 h, 11.03 for 6 h and longer
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 0/100 (under 3.7%), 4 Re 8/100 (4-15%),
+    6 Re 24/100 (17-33%). Source: searches/TTS-0089/numbers.json'
+  source: searches/TTS-0089/README.md
+- id: etv-full-frame-2026-11-30
+  number: TTS-0090
+  name: Third-star timing from full-frame images (the sweep's leftover 600 pairs)
+  date: 2026-11-30
+  kind: stars
+  sample: "The 600 eclipsing pairs that the third-star sweep (TTS-0074) skipped because TESS saw them in fewer than 3 sectors of 2-minute data, timed from TESS's full-frame pictures instead (TESS-SPOC or QLP light curves, 30-, 10- and 3.3-minute exposures)"
+  result: "No new third-star candidate. 17 pairs show eclipse-timing changes more than 5 times larger than copies of their own eclipses, but none has enough separate seasons of data to pin down a third star's orbit; they are kept as leads for later TESS years and Gaia DR4. Carousel, timed from its full-frame data alone, gave the same wobble as its 2-minute data"
+  intro:
+    what: >-
+      Hidden third stars around eclipsing pairs, in the 600 pairs the third-star sweep had to skip because TESS
+      only recorded them in its wider, coarser full-frame pictures. A third star circling a pair tugs it nearer
+      to us and then farther away, so the eclipses arrive a few minutes early, then a few minutes late, in a slow
+      repeating pattern.
+    why: >-
+      Triple stars have been one of the project's strongest themes. Any orbit written down before Gaia's data
+      release on 2 Dec 2026 becomes a test made in advance: if the third star is real, Gaia should see the pair
+      wobble with the same period.
+    how: >-
+      We check each pair's true period, time every eclipse and look for a repeating early/late pattern. Copies
+      of each pair's own eclipse are planted in quiet parts of its light curve at a perfectly steady period and
+      timed the same way; a real signal has to beat its own copies by a wide margin. Survivors get an orbit fit
+      and planted fake wobbles.
+  funnel:
+    - {label: Stars searched, n: 600, note: "eclipsing pairs; 143 had fewer than 3 sectors of full-frame data"}
+    - {label: Eclipsing pairs timed, n: 431, note: "25 unmeasured; 1 period under 0.2 d"}
+    - {label: Enough sectors for a wobble score, n: 108}
+    - {label: Above the sample's null cutoff, n: 53}
+    - {label: Wobble 5x larger than the star's own fakes, n: 17, note: "6 unmeasured"}
+    - {label: Orbit pinned down and third-star-like, n: 0, note: "1 passed the sorting rules but a period re-scan found no single orbit"}
+  completeness: "Each shortlisted pair's noise ceiling comes from 12 copies of its own eclipse; for TIC 363933313 planted wobbles came back in 6 of 9 tries (35-88%). 323 of the 431 timed pairs had fewer than 5 sectors with timed eclipses and could not be scored. Source: searches/TTS-0090/data/ceiling_result.csv"
+  source: searches/TTS-0090/README.md
+  folders: [searches/TTS-0090/]
+- id: bbmen-check-2026-11-30
+  number: TTS-0091
+  name: A closer look at one star's 2.835-day dip (TIC 141975903, BB Men)
+  date: 2026-11-30
+  kind: stars
+  sample: "One star, TIC 141975903, flagged by an earlier planet search (TTS-0034) for a 1.8% dip every 2.835 days with a second dip halfway between; 24 sectors of 2-minute and 34 of full-frame TESS data, 2018-2025"
+  result: "No new eclipsing pair. The star is BB Men, a known contact binary (two touching stars, 0.2577-day orbit), and the 2.835-day dip is exactly 11 of its turns; nothing is left once the binary's light is removed. Side lead for Gaia DR4: its eclipses drift by about 35 minutes over 2018-2025, not as a steady period change"
+  intro:
+    what: >-
+      A planet search on 27 November found a 1.8% dip on this Sun-like star every 2.835 days, with a second,
+      shallower dip halfway between, the usual sign of two stars eclipsing each other rather than a planet. NASA's
+      pipeline also flags a separate 0.515-day signal on the same star. We asked which star the dips come from, and
+      what the second signal is.
+    why: >-
+      TESS pixels are 21 arcseconds wide, so light from several stars mixes in one pixel. If the eclipsing pair were
+      a fainter neighbour, the target would still be clean for planet searches; if both signals came from one place,
+      it could be a system with more than two stars, which has been our most productive theme.
+    how: >-
+      Cheap checks first: the eclipsing-binary catalogues and NASA's lists, the true period, the shape and timing of
+      the second eclipse, and Gaia's list of nearby stars. A pixel test, which looks at which star in the image goes
+      dark, was kept for the case where these left the question open. This is a one-star check, so it has no
+      detection cutoff and no batch of planted fake planets.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 141975903 (BB Men)"}
+    - {label: Signals to explain, n: 3, note: "2.835 d and 3.350 d from TTS-0034, and NASA's 0.515 d"}
+    - {label: Explained by the known contact binary, n: 3, note: "11, 13 and 2 times its 0.2577-day period"}
+    - {label: Signal left after removing the binary, n: 0}
+  completeness: "One-star check. After subtracting the binary, a dip at 2.835 d scores 5.5 (2-minute data) against a median of 8.3 at 141 random periods: no dip of about 0.05% or more remains at that period. Source: searches/TTS-0091/data/residual_vs_other_periods.json"
+  source: searches/TTS-0091/README.md
+- id: subgiants-south-cvz-s3
+  number: TTS-0092
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 3, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about twice its size), 5.4-6.1 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 6 new signals stood out from the noise; 5 failed a cheap check. One, a 34-millionths dip every 0.537 days on TIC 40893005, passed every cheap check; in its deep tests the dip did not show up again in the half of the data that did not set its timing, and the pixel and LEO-Vetter tests could not be measured, so it stays an unconfirmed signal, not a candidate. The search found 19 of 20 fake planets; the gates kept 8"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a bit older and bigger than the Sun that have used up the
+      hydrogen in their cores and are starting to swell, about 1.6 to 3.5 times the Sun's width.
+    why: >-
+      Because these stars are big, a planet's crossing lasts many hours, and standard searches tuned for Sun-like
+      stars tend to miss dips that long. Planets around stars at this late stage are rare in the catalogues, so
+      they tell us how planets fare as their star ages.
+    how: >-
+      We take the next 32 bright subgiants nearest the southern sky pole, where TESS has watched for years, and
+      search each light curve for repeating dips, with the search window stretched to fit long crossings. The same
+      search on upside-down copies of the data sets how strong a real signal must be, and fake planets planted in
+      the data show what we would catch. Anything that clears that line goes through the vetting tests, cheapest
+      first. This is the third batch, and the first with the fixed flatness test.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 12, note: "frozen cutoffs 12.0 / 14.86 stand: no upside-down signal passing the other gates scored higher"}
+    - {label: New signals, n: 6, note: "6 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 1, note: "TIC 40893005 at 0.537 d"}
+    - {label: Passed the deep tests, n: 0, note: "TIC 40893005: not seen again in the hold-out half; pixel and LEO-Vetter tests not measured"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 8/20 (22-61%). Source: searches/TTS-0092/data/injections.json"
+  source: searches/TTS-0092/README.md
+- id: single-transit-k-dwarfs-s5
+  number: TTS-0093
+  name: Single transits around K dwarfs (slice 5, next 400 brightest)
+  date: 2026-11-30
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff (the frozen value, which
+    is higher than the strongest bump in the upside-down copy of the search). Seven real dips passed every test, all below the cutoff (the strongest scored 10.44 against
+    11.03). The search is weak for small planets: about a quarter of fake 6-Earth-radius transits, 4 in 100 of the
+    3-Earth-radius ones and none of the 2-Earth-radius ones were recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      fifth slice took the next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      the ones most like the planets in our own Solar System, and the least well counted. On a smaller star,
+      the same planet blocks a bigger share of the light, so its dip is easier to see.
+    how: >-
+      We scan each star's light curve for a single dip lasting 2 to 15 hours. Each dip then goes through cheap
+      tests that throw out the usual impostors: known planets and NASA detections, moments when the whole camera
+      was disturbed, gaps and messy data, asteroids, starspots and light from a neighbouring star. We run the
+      same search on an upside-down copy of every light curve. Real stars do not make transit-shaped bumps, so
+      the strongest bump that gets through tells us how strong a dip has to be before we take it seriously.
+      Fake planets planted in the data show what the search can actually find.
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 2101
+    note: score above 7; upside-down copy 1,773 bumps
+  - label: Passed every vetting test
+    n: 7
+    note: 'upside-down copy: 6; all seven real dips are long and shallow (8-15 h, 0.10-0.23%)'
+  - label: Above the cutoff
+    n: 0
+    note: frozen cutoffs 30.93 under 6 h, 11.03 for 6 h and longer (both above the upside-down maxima 12.18 and 7.36); best real dip 10.44
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 4/100 (1.6-9.8%), 4 Re 15/100 (9.3-23.3%),
+    6 Re 24/100 (16.7-33.2%). Source: searches/TTS-0093/numbers.json'
+  source: searches/TTS-0093/README.md
+- id: single-transit-k-dwarfs-s6
+  number: TTS-0094
+  name: Single transits around K dwarfs (slice 6, next 400 brightest)
+  date: 2026-11-30
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff (for long dips, the
+    strongest bump in the upside-down copy of the search, 11.42; for short dips, the frozen 30.93). Seven real dips passed every test, all below the cutoff (the strongest scored 8.88).
+    The search is weak for small planets: about one in six fake 6-Earth-radius transits, 11 in 100 of the
+    4-Earth-radius ones and none of the 2- or 3-Earth-radius ones were recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      sixth slice took the next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      the least well counted, and small cool planets far enough from a K dwarf could be temperate. On a smaller
+      star, the same planet blocks a bigger share of the light, so its dip is easier to see.
+    how: >-
+      We scan each star's light curve for a single dip lasting 2 to 15 hours. Each dip then goes through cheap
+      tests that throw out the usual impostors: known planets and NASA detections, moments when the whole camera
+      was disturbed, gaps and messy data, asteroids, starspots and light from a neighbouring star. We run the
+      same search on an upside-down copy of every light curve. Real stars do not make transit-shaped bumps, so
+      the strongest bump that gets through tells us how strong a dip has to be before we take it seriously.
+      Fake planets of 2 to 6 Earth sizes planted in the data show what the search can actually find.
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 2058
+    note: score above 7; upside-down copy 1,796 bumps
+  - label: Passed every vetting test
+    n: 7
+    note: 'upside-down copy: 8; all seven real dips are long and shallow (8-15 h, 0.11-0.17%)'
+  - label: Above the cutoff
+    n: 0
+    note: cutoffs 30.93 under 6 h (frozen; upside-down maximum 18.40) and 11.42 for 6 h and longer (upside-down maximum, above the frozen 11.03); best real dip 8.88
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 0/100 (under 3.7%), 4 Re 11/100 (6.3-18.6%),
+    6 Re 16/100 (10.1-24.4%). Source: searches/TTS-0094/numbers.json'
+  source: searches/TTS-0094/README.md
+- id: single-transit-k-dwarfs-s7
+  number: TTS-0095
+  name: Single transits around K dwarfs (slice 7, next 400 brightest)
+  date: 2026-11-30
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff (for long dips, the
+    strongest bump in the upside-down copy of the search, 13.42; for short dips, the frozen 30.93). Six real dips passed every test, all below the cutoff (the strongest scored 12.85).
+    The search is weak for small planets: about one in four fake 6-Earth-radius transits, 7 in 100 of the
+    4-Earth-radius ones and none of the 2- or 3-Earth-radius ones were recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      seventh slice took the next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      the least well counted, and small cool planets far enough from a K dwarf could be temperate. On a smaller
+      star, the same planet blocks a bigger share of the light, so its dip is easier to see.
+    how: >-
+      We scan each star's light curve for a single dip lasting 2 to 15 hours. Each dip then goes through cheap
+      tests that throw out the usual impostors: known planets and NASA detections, moments when the whole camera
+      was disturbed, gaps and messy data, asteroids, starspots and light from a neighbouring star. We run the
+      same search on an upside-down copy of every light curve. Real stars do not make transit-shaped bumps, so
+      the strongest bump that gets through tells us how strong a dip has to be before we take it seriously.
+      Fake planets of 2 to 6 Earth sizes planted in the data show what the search can actually find.
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 1785
+    note: score above 7; upside-down copy 1,617 bumps
+  - label: Passed every vetting test
+    n: 6
+    note: 'upside-down copy: 13; the strongest real dip (TIC 229593785, 15 h, 0.50%) scored 12.85'
+  - label: Above the cutoff
+    n: 0
+    note: cutoffs 30.93 under 6 h (frozen; upside-down maximum 12.28) and 13.42 for 6 h and longer (upside-down maximum, above the frozen 11.03); best real dip 12.85
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 0/100 (under 3.7%), 4 Re 7/100 (3.4-13.7%),
+    6 Re 24/100 (16.7-33.2%). Source: searches/TTS-0095/numbers.json'
+  source: searches/TTS-0095/README.md
+- id: subgiants-south-cvz-s4
+  number: TTS-0096
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 4, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about twice its size), 6.1-6.6 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 2 new signals stood out from the noise and neither passed every cheap check: a 0.692-day rhythm on TIC 55293484 that looks the same with the light curve turned upside down (a smooth wave in the star's light, not a dip), and a deep 173-day event on TIC 30311749 far bigger than a planet. 4 more are NASA detections already. The search found 16 of 20 fake planets; the gates kept 8"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a bit older and bigger than the Sun that have used up the
+      hydrogen in their cores and are starting to swell, about 1.6 to 3 times the Sun's width.
+    why: >-
+      Because these stars are big, a planet's crossing lasts many hours and its dip is shallow, and standard
+      searches tuned for Sun-like stars tend to miss dips that long. TESS watches this patch of sky most of the
+      year, so even shallow dips build up. Planets around stars at this late stage tell us how planets fare as
+      their star ages.
+    how: >-
+      We take the next 32 bright subgiants nearest the southern sky pole and search each light curve for
+      repeating dips, with the search window stretched to fit long crossings. Cheap tests then check whether a dip
+      is real and planet-like: odd and even dips equal, no second dip from a companion star, flat light between
+      dips, seen in several seasons. The same search on upside-down copies of the data sets how strong a real
+      signal must be, and fake planets planted in the data show what we would catch. This is the fourth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 6, note: "all-data cutoff raised from 14.86 to 33.3 by a pulsation-like rhythm on TIC 55293484 that also shows upside down; per-season cutoff 12.0 stands"}
+    - {label: New signals, n: 2, note: "4 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "TIC 55293484 0.692 d failed only the flatness check but is a symmetric wave; TIC 30311749 173 d failed five checks"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above this slice's cutoff 16/20 (58-92%), also passed every cheap gate 8/20 (22-61%); 3 more were found below the raised cutoff. Source: searches/TTS-0096/data/injections.json"
+  source: searches/TTS-0096/README.md
+- id: subgiants-south-cvz-s5
+  number: TTS-0097
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 5, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.7 to 3.3 times its size), 6.6-7.1 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 6 new signals stood out from the noise; 5 failed the cheap checks. The sixth, a tiny 0.653-day signal on TIC 299943844, passed them, but the same period shows up even more strongly with the light curve turned upside down, so it is a smooth wave in the star's light, not a dip. In its deep tests it did not show up again in the half of the data that did not set its timing, and the pixel and LEO-Vetter tests could not be measured, so it stays an unconfirmed signal, not a candidate. 6 more are NASA detections already. The search found 19 of 20 fake planets; the gates kept 7"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a bit older and bigger than the Sun that have used up the
+      hydrogen in their cores and are starting to swell, about 1.6 to 3 times the Sun's width.
+    why: >-
+      Because these stars are big, a planet's crossing lasts many hours and its dip is shallow, and standard
+      searches tuned for Sun-like stars tend to miss dips that long. TESS watches this patch of sky most of the
+      year, so even shallow dips build up. Planets around stars at this late stage tell us how planets fare as
+      their star ages.
+    how: >-
+      We take the next 32 bright subgiants nearest the southern sky pole and search each light curve for
+      repeating dips, with the search window stretched to fit long crossings. Cheap tests then check whether a dip
+      is real and planet-like: odd and even dips equal, no second dip from a companion star, flat light between
+      dips, seen in several seasons. The same search on upside-down copies of the data sets how strong a real
+      signal must be, and fake planets planted in the data show what we would catch. This is the fifth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 12, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 6, note: "6 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 1, note: "TIC 299943844 0.653 d, 13 ppm; the same period is stronger upside down (21.7 vs 16.3), so a wave, not a dip"}
+    - {label: Passed the deep tests, n: 0, note: "TIC 299943844: not seen again in the hold-out half; pixel and LEO-Vetter tests not measured"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 7/20 (18-57%). Source: searches/TTS-0097/data/injections.json"
+  source: searches/TTS-0097/README.md
+- id: subgiants-south-cvz-s6
+  number: TTS-0098
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 6, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.7 to 3.3 times its size), 7.2-7.5 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 13 new signals on 11 stars stood out from the noise and every one failed a cheap check: 8 were not flat between dips, 5 had odd and even dips of different depth. 3 more are NASA detections already. The search found 15 of 20 fake planets; the gates kept 4"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 2 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, 6 to 30 hours instead of the usual 2 to 4,
+      and some standard searches miss dips that long. Few planets are known around subgiants, and they show what
+      happens to planets as their star starts to age and grow.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? a second, shallower dip from a companion star? too big for a planet? Fake planets planted
+      in the real data measure how many the search would catch. This is the sixth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 16, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 13, note: "3 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "8 failed the flatness check (4 of them only that one, held for re-check), 5 the odd/even check"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 15/20 (53-89%), also passed every cheap gate 4/20 (8-42%). Source: searches/TTS-0098/data/injections.json"
+  source: searches/TTS-0098/README.md
+- id: subgiants-south-cvz-s7
+  number: TTS-0099
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 7, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.6 to 2.9 times its size), 7.6-7.9 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 13 new signals on 7 stars stood out from the noise and every one failed a cheap check: 10 were not flat between dips, 2 showed a second dip from a companion star, 1 had odd and even dips of different depth. 3 more are a NASA detection already. The search found 15 of 20 fake planets; the gates kept 11"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 2 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, 6 to 30 hours instead of the usual 2 to 4,
+      and some standard searches miss dips that long. Few planets are known around subgiants, and they show what
+      happens to planets as their star starts to age and grow.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? a second, shallower dip from a companion star? too big for a planet? Fake planets planted
+      in the real data measure how many the search would catch. This is the seventh batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 16, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 13, note: "3 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "10 failed the flatness check (4 of them only that one, held for re-check), 2 the second-dip check, 1 the odd/even check"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 15/20 (53-89%), also passed every cheap gate 11/20 (34-74%). Source: searches/TTS-0099/data/injections.json"
+  source: searches/TTS-0099/README.md
+- id: subgiants-south-cvz-s8
+  number: TTS-0100
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 8, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.6 to 3 times its size), 7.9-8.3 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 8 new signals on 6 stars stood out from the noise and every one failed a cheap check: 7 were not flat between dips, 1 (a 398-day signal) had odd and even dips of different depth. 2 more are NASA detections already. The search found 19 of 20 fake planets; the gates kept 7"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 2 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, 6 to 30 hours instead of the usual 2 to 4,
+      and some standard searches miss dips that long. Few planets are known around subgiants, and they show what
+      happens to planets as their star starts to age and grow.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? a second, shallower dip from a companion star? odd and even dips the same depth? Fake
+      planets planted in the real data measure how many the search would catch. This is the eighth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 10, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 8, note: "2 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "7 failed the flatness check (3 of them only that one, held for re-check), 1 the odd/even check"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 7/20 (18-57%). Source: searches/TTS-0100/data/injections.json"
+  source: searches/TTS-0100/README.md
+- id: subgiants-south-cvz-s9
+  number: TTS-0101
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 9, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.7 to 3.3 times its size), 8.3-8.6 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 3 new signals on 3 stars stood out from the noise and every one failed the flatness check (2 also matched the star's spin). 3 more are NASA detections already. The search found 17 of 20 fake planets; the gates kept 4"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 2 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, 6 to 30 hours instead of the usual 2 to 4,
+      and some standard searches miss dips that long. Few planets are known around subgiants, and they show what
+      happens to planets as their star starts to age and grow.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? a second, shallower dip from a companion star? odd and even dips the same depth? Fake
+      planets planted in the real data measure how many the search would catch. This is the ninth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 6, note: "cutoffs 13.30 per season (raised from 12.0 by an upside-down signal) / 14.86 all data"}
+    - {label: New signals, n: 3, note: "3 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "all 3 failed the flatness check (1 only that one, held for re-check)"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 17/20 (64-95%), also passed every cheap gate 4/20 (8-42%). Source: searches/TTS-0101/data/injections.json"
+  source: searches/TTS-0101/README.md
+- id: subgiants-south-cvz-s10
+  number: TTS-0102
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 10, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.6 to 3 times its size), 8.7-9.1 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 2 new signals on 2 stars stood out from the noise and both failed the odd/even check (alternating dip depths, the sign of two stars eclipsing each other). 1 more is a NASA detection already. The search found 15 of 20 fake planets; the gates kept 3"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 2 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, often 5 to 15 hours instead of the usual 2 to
+      4, and the star dims only very slightly. Subgiants are under-searched, and planets around them show what
+      happens to planets as their star starts to age and grow.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? the star's spin or a pulsation? a second, shallower dip from a companion star? odd and even
+      dips the same depth? Fake planets planted in the real data measure how many the search would catch. This is
+      the tenth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 3, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 2, note: "1 more matches a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "both failed the odd/even check (and the flatness check)"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 15/20 (53-89%), also passed every cheap gate 3/20 (5-36%). Source: searches/TTS-0102/data/injections.json"
+  source: searches/TTS-0102/README.md
+- id: subgiants-south-cvz-s11
+  number: TTS-0103
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 11, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.6 to 3 times its size), 9.2-9.5 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 8 new signals on 6 stars stood out from the noise; 7 failed a cheap check, and 1 very faint 0.75-day rhythm on TIC 231071856 passed them all, then was ruled out in its deeper tests (TTS-0104: LEO-Vetter flags it as a false alarm). 4 more are NASA detections already. The search found 19 of 20 fake planets; the gates kept 9"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 1.6 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, often 5 to 15 hours instead of the usual 2 to
+      4, and the star dims only very slightly. Few planets are known around subgiants, and they show what happens to
+      planets as their star starts to age and grow.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? the star's spin or a pulsation? a second, shallower dip from a companion star? odd and even
+      dips the same depth? Fake planets planted in the real data measure how many the search would catch. This is
+      the eleventh batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 12, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 8, note: "4 more match NASA detections"}
+    - {label: Passed every cheap vetting test, n: 1, note: "TIC 231071856, 0.7536 d, 29 ppm: deeper tests queued (Unconfirmed signal)"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 9/20 (26-66%). Source: searches/TTS-0103/data/injections.json"
+  source: searches/TTS-0103/README.md
+- id: deep-tests-subgiant-sub-day-2026-11-30
+  number: TTS-0104
+  name: Deep tests on three faint sub-day signals on subgiants
+  date: 2026-11-30
+  kind: planets
+  sample: "Follow-up, not a new search: the one signal from subgiants slice 11 (TTS-0103) that passed every cheap check, TIC 231071856 at 0.7536 days, plus the two similar signals from slices 3 and 5 (TIC 40893005, TIC 299943844) whose deep tests had LEO-Vetter not measured"
+  result: "All three ruled out. Each fails LEO-Vetter's false-alarm checks: the separate dips do not add up the way a steady dip would. For TIC 231071856 the dip is also much weaker in the half of the data that did not set its timing. First hourly run on the DIPLO toolkit, which installs LEO-Vetter"
+  intro:
+    what: >-
+      A second, harder look at a tiny, regular dimming found by the previous search: star TIC 231071856, a slightly
+      swollen Sun-like star (a subgiant), dims by about 0.003% every 0.75 days. It passed every cheap test, so it gets
+      the expensive ones.
+    why: >-
+      A signal this small and this fast is usually the star itself flickering: many stars of this kind pulse gently.
+      Two similar signals earlier the same day did not repeat in a fresh half of the data. Still, any signal that
+      gets through the cheap tests has to be checked properly before it is set aside.
+    how: >-
+      First the hold-out test: split the data in two and ask whether the dip shows up again in the half that was not
+      used to find it. Then the pixel test (which star in the image dims), Gaia's notes on the star, NASA's own
+      detection reports, LEO-Vetter (a published set of checks that tells real dips from noise), and a search of
+      published papers. The slow shape fit, which checks whether the dip's length suits a planet crossing this star,
+      runs last. This was the first run on the newly installed DIPLO toolkit.
+  funnel:
+    - {label: Signals followed up, n: 3, note: "TIC 231071856 (new), TIC 40893005 and TIC 299943844 (LEO-Vetter only)"}
+    - {label: Passed LEO-Vetter, n: 0, note: "all three flagged as false alarms"}
+    - {label: Candidates, n: 0}
+  completeness: "Not a search: no new stars. Sensitivity is that of TTS-0092, TTS-0097 and TTS-0103. Sources: searches/TTS-0104/data/deep_side_231071856.json, leo_40893005.json, leo_299943844.json"
+  source: searches/TTS-0104/README.md
+- id: subgiants-south-cvz-s12-2026-11-30
+  number: TTS-0105
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 12, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.6 to 3 times its size), 9.5-9.9 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 2 new signals on 2 stars stood out from the noise and both failed a cheap check; 4 more are NASA detections already. The search found 15 of 20 fake planets; the gates kept 7. First slice of this hunt run on the DIPLO toolkit"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 1.6 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, often 5 to 15 hours instead of the usual 2 to
+      4, and the star dims only very slightly. Long, shallow dips like that are easy for standard searches to miss,
+      and near the south ecliptic pole TESS watches these stars almost all year, so any dip repeats many times.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? the star's spin or a pulsation? a second, shallower dip from a companion star? odd and even
+      dips the same depth? Fake planets planted in the real data measure how many the search would catch. This is
+      the twelfth batch, and the first run on the DIPLO toolkit.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 6, note: "frozen cutoffs 12.0 per season / 14.86 all data; the upside-down run did not raise them"}
+    - {label: New signals, n: 2, note: "4 more match NASA detections"}
+    - {label: Passed every cheap vetting test, n: 0}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 15/20 (53-89%), also passed every cheap gate 7/20 (18-57%). Source: searches/TTS-0105/data/injections.json"
+  source: searches/TTS-0105/README.md

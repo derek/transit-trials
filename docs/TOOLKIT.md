@@ -1,4 +1,9 @@
-# The shared search toolkit (`tools/transit`)
+# The shared search toolkit (`transit`, from DIPLO)
+
+**Since 30 Nov 2026 the toolkit is the pinned DIPLO version** (`diplo==0.1.0` in `requirements.lock`), installed
+as the Python package `transit` (with `gates`, `vetting_gates` and `lccache`); it is no longer kept in `tools/`.
+Paths below such as `tools/gates.py` name the module, now inside DIPLO. Changes are made in
+[derek/diplo](https://github.com/derek/diplo) and reach this project by a pin bump ([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)).
 
 **In plain words:** every planet search in this project now runs the same tested code, in the
 same order, with the same cutoffs. A new search picks a sample of stars and calls the toolkit;
@@ -88,6 +93,8 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | --- | --- |
 | `periodic_gates_v6.yaml` | repeating-dip gates (v5: 3-transit fix in G1_single; v6: starspot-echo gate G1_echo); search cutoff per score type from the upside-down null |
 | `single_transit_gates_v2.yaml` | single-dip gates; SES cutoff per duration class from the upside-down null |
+| `single_transit_gates_v3.yaml` | single-dip gates v3 (29 Nov, never used): SES cutoff sized by the number of stars searched; quiet-star C10 cut 5.0 |
+| `single_transit_gates_v4.yaml` | single-dip gates, current (30 Nov): v3 rules with six searches pooled (`sgates.ses_cutoffs`, never below the own null); 24.5 under 6 h for a 400-star search |
 | `prereg_null_v1.yaml` | `prereg.run`, test `null.prereg`: fixed-period noise test for a signal whose ephemeris was public before the data; only data after the prediction; beside the whole-range null, never instead of it for a blind find |
 | `pma_v1.yaml` | when a bright star's motion changed between Hipparcos and Gaia (an unseen companion); information only |
 | `lamost_v1.yaml` | when a LAMOST spectrum disagrees on temperature or surface gravity, or shows the star's speed changing; information only |
@@ -96,6 +103,7 @@ Never in the code. They are in frozen, versioned files in `calibration/`:
 | `gaia_flags_v1.yaml` | Gaia DR3 flags shown for survivors (RUWE, double image, orbits, eclipsing binaries, RV scatter, variability); information only |
 | `deep_tests_v6.yaml` | pixel, density, shape and TRICERATOPS cutoffs (mean of 20 runs on the final fit; FPP and NFPP both needed to validate); which tests can rule a signal out; the aperture-size test's settings (recorded only, cannot change a verdict); the Gaia tests that rule a signal out on a clear warning but never hold one back (`rule_out_tests`); the held-out check's settings (`holdout`, recorded only: v6 is v5 plus this) |
 | `deep_tests_v7.yaml` | as v6, plus `triceratops.drop_pixel_excluded`: a neighbour is left out of TRICERATOPS's nearby-star scenarios only if the pixel test passed, fitted that star worse than the target by Δχ² > 25, and the Gaia and TIC entries are clearly the same star (2", 0.5 mag); 5 extra runs with every neighbour in are recorded (`vetters.pixel_drops`) |
+| `deep_tests_v8.yaml` | as v7, plus `density_match.profile`: the density test is judged from a profile of the transit fit over density (`fit.density_profile`) instead of the sampler's ± error, which depended on the starting guess for small planets. The `tools/transit` / `diplo` command uses v8 (it used v6 before, so it also picks up v7's TRICERATOPS neighbour step) |
 | `kepler_v2.yaml` | Kepler/K2 second look at survivors (information only; v1 kept for the record) |
 
 To change one, add a new version and register it (`python3 tools/frozen.py --add ...`).
@@ -127,8 +135,8 @@ the calibration files are for the samples named there.
 
 ## Installing it elsewhere (DIPLO)
 
-The toolkit can be installed with pip as a stand-alone package (working name DIPLO,
-[STANDALONE.md](STANDALONE.md)): `pip install "git+https://github.com/derek/transit-trials"`. An installed
+The toolkit is the stand-alone package DIPLO ([STANDALONE.md](STANDALONE.md)): `pip install "diplo[leo]"`, or
+here the pinned version from `requirements.lock`. An installed
 copy carries the frozen cutoff files inside it (`transit/_calibration`); every module finds them through
 `transit.paths.CAL_DIR`, which in this repository is `calibration/`. Load cutoffs through it, never through a
 path built from `__file__`. Outside the repository the version stamp is the package version, not a commit.

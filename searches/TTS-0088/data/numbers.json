@@ -1,0 +1,19 @@
+{
+  "source": "data/remeasured_summary.csv, data/legacy_summary.csv, data/oot_only_rows.csv (recomputed 2026-11-30)",
+  "selection": {
+    "triage_rows_read": 24973,
+    "failed_only_G1_oot_toolkit_searches": 522,
+    "rows_re_measured_toolkit": 534,
+    "legacy_run2_run3_first_failed_G1_oot": 164,
+    "skipped": "TTS-0057 blind test (its own thread re-scores it); TTS-0046 heartbeat search (verdicts were 'not measured', not G1_oot)"
+  },
+  "stored_numbers_v7_rule": {"passes": 0, "of": 522, "rows_with_leftovers_under_3pct_of_dip": 0, "median_leftovers_pct_of_dip": 46.8},
+  "re_measured": {
+    "real": {"signals": 327, "stars": 206, "unmeasured": 5, "flatness_now_passes": 33, "pass_every_gate": 0, "wilson95_upper_pct": 0.93},
+    "upside_down": {"signals": 371, "stars": 174, "unmeasured": 4, "flatness_now_passes": 14, "pass_every_gate": 1, "wilson95_pct": [0.05, 1.53]},
+    "passed_by_new_leftovers_rule_not_old_rule": 1,
+    "null_survivor": {"tic": 30270183, "search": "TTS-0017", "P_d": 0.56459, "depth_ppm": 69, "sde": 50.22, "mode": "semi", "oot_chi2_stored": 13.30, "oot_chi2_now": 2.92}
+  },
+  "legacy_lead_checked": {"tic": 281979481, "search": "TTS-0005", "P_d": 0.54179, "result": "TOI 274.01 (false positive on TOI list), fails the known-object check"},
+  "density_rule_outs": {"real_signals_failing_density": 7, "density_alone": 0, "density_plus_flatness_only": 0, "second_pass_after_shape_fix": [229762720]}
+}

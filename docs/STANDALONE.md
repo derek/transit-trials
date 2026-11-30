@@ -1,10 +1,10 @@
 # DIPLO: the Transit Trials toolkit as a stand-alone download
 
 **DIPLO** (**D**ip **I**nvestigation **P**ipeline for **L**ight-curve **O**bservations, after Diplodocus) is the
-transit-vetting toolkit of [Transit Trials](https://derek.io/transit-trials/) (`tools/transit`,
-[TOOLKIT.md](https://github.com/derek/transit-trials/blob/main/docs/TOOLKIT.md)) packaged so that anyone can
+transit-vetting toolkit of [Transit Trials](https://derek.io/transit-trials/) ([TOOLKIT.md](https://github.com/derek/transit-trials/blob/main/docs/TOOLKIT.md)) packaged so that anyone can
 install it and run it on their own computer. Its home is [github.com/derek/diplo](https://github.com/derek/diplo).
-**0.1.0rc1 is a release candidate (29 Nov 2026): try it, but expect changes.**
+**Since 30 Nov 2026 Transit Trials itself runs on DIPLO 0.1.0** (pinned in `requirements.lock`); the toolkit is no
+longer kept in this repository. DIPLO's own docs are the current ones: [derek/diplo](https://github.com/derek/diplo).
 
 | Step | What | State |
 | --- | --- | --- |
@@ -48,3 +48,7 @@ folder. Nothing is sent anywhere: results stay on the user's computer.
 Results are candidates, never planets, and nothing is called "validated". An outage, missing value or
 empty input is *not measured*, never a pass. The tier words are those of the project's
 [tier ladder](https://github.com/derek/transit-trials/blob/main/docs/PROCESS_GUIDE.md#tier-ladder-27-nov-2026).
+
+## The switch
+
+The checklist for moving Transit Trials onto DIPLO, and the one-line way back, is [SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md).

@@ -130,7 +130,8 @@ class Run:
 
     def __init__(self, sample: str, code_version: str | None = None, threshold_version: str = '',
                  run_id: str | None = None, data_kind: str = 'real', source: str = '',
-                 date: str | None = None, autoflush: int = 20000, _overwrite=False):
+                 date: str | None = None, autoflush: int = 20000, _overwrite=False,
+                 allow_all_zero_null: bool = False):
         if not sample or '/' in sample:
             raise ValueError('sample must be a short name without "/", e.g. "planets-run2-mdwarfs"')
         self.date = date or _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%d')
@@ -141,6 +142,8 @@ class Run:
         self.code_version = code_version or _caller_hash()
         self.data_kind, self.source = data_kind, source
         self.autoflush, self._overwrite = autoflush, _overwrite
+        self.allow_all_zero_null = allow_all_zero_null
+        self._null_scores = [0, 0]           # [search rows with a number, of which non-zero], whole run
         self.rows, self._part = [], 0
         self.written = []
 
@@ -184,6 +187,7 @@ class Run:
         """Write the rows collected so far as a new part file. Returns its path (or None)."""
         if not self.rows:
             return None
+        check_null_not_all_zero(self.rows, self._null_scores, self.allow_all_zero_null)
         df = pd.DataFrame(self.rows, columns=COLUMNS)
         df['tic'] = df['tic'].astype('Int64')
         buf = io.BytesIO()
@@ -204,6 +208,38 @@ class Run:
     def __exit__(self, *exc):
         if exc[0] is None:
             self.flush()
+
+
+NULL_ZERO_MIN_ROWS = 10
+
+
+class AllZeroNullError(ValueError):
+    pass
+
+
+def check_null_not_all_zero(rows, tally=None, allow=False):
+    """Refuse an upside-down (inverted) run whose search scores are ALL zero.
+
+    In plain words: an upside-down run on real stars always finds some bumps, so every search row
+    reading 0 means the null rows were lost on the way (TTS-0072, 29 Nov 2026: the run label "null" was
+    read back as a missing value, every upside-down row came out empty and the cutoff check saw nothing).
+    Counts `search.*` rows of data_kind 'inverted' that carry a number (not unmeasured), across the whole
+    run (`tally` = [rows with a number, of which non-zero], updated in place). Raises AllZeroNullError once
+    at least NULL_ZERO_MIN_ROWS such rows have been seen and none is non-zero. `allow=True` (with a reason
+    in the run's rows) is for a run that is genuinely empty."""
+    tally = tally if tally is not None else [0, 0]
+    for r in rows:
+        if r.get('data_kind') != 'inverted' or not str(r.get('test', '')).startswith('search.'):
+            continue
+        v = r.get('value')
+        if r.get('outcome') == 'unmeasured' or not isinstance(v, (int, float)) or v != v:
+            continue
+        tally[0] += 1; tally[1] += (v != 0)
+    if not allow and tally[0] >= NULL_ZERO_MIN_ROWS and tally[1] == 0:
+        raise AllZeroNullError(f'upside-down run: all {tally[0]} search rows are 0, so the null rows were probably '
+                               'lost (e.g. the label "null" read as a missing value: use keep_default_na=False). '
+                               'Nothing written. Pass allow_all_zero_null=True only if the run is truly empty.')
+    return tally
 
 
 def supersede(note: str, run_id: str = '', test: str = '', threshold_version: str = '',

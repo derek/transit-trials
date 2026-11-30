@@ -6,7 +6,7 @@ kind: triple-star
 verdict: survives
 order: 6
 found: {date: 2026-11-24, run: etv-search}
-publication: {state: drafted, note: "A paper draft exists but is kept outside the public repository. It has not been sent to a journal, preprint server or catalogue, and there is no plan to send it."}
+publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24675348)", date: 2026-11-30, go_ahead: 2026-11-30, url: "https://doi.org/10.5281/zenodo.24675348", note: "The eclipse timings, the three-star orbit model, the test results and the forecasts are archived there as a dated record, published two days before Gaia DR4 so the forecasts are on record before the data. It credits the earlier listings of the 10.29-day eclipses. A paper draft also exists, kept outside the public repository; nothing has been sent to a journal, preprint server or catalogue."}
 headline: Two small stars eclipse each other every 10 days while circling a Sun-like star every 5.8 years, and the eclipses deepen each year.
 summary: |
   Three stars, about 800 light-years away. Two small, cool stars circle each other every 10.29 days on a
@@ -61,6 +61,7 @@ figures:
   - {src: orbit-model/figures/TIC300560295_depth_forecast.png, caption: "The model's history and forecast of eclipse depth. The deep eclipse began about 2005 and should peak near 9% around 2045.", alt: "Two curves of eclipse depth against year from 1990 to 2060, both rising through the TESS years."}
   - {src: figures/TIC300560295_etv_retest.png, caption: "Earlier timing figure with the noise band (old 20.59-day period).", alt: "Eclipse timing variations with the noise ceiling shaded."}
 links:
+  - {label: "Data record on Zenodo (DOI 10.5281/zenodo.24675348)", href: "https://doi.org/10.5281/zenodo.24675348"}
   - {label: Case report, href: REPORT.md}
   - {label: "Orbit model: scripts and data", href: orbit-model/README.md}
   - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
@@ -129,7 +130,7 @@ literature:
       labelled a false positive (not a planet), and its training table labels five of them eclipsing binaries.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
-  - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.1, why: "Four extra tests before archiving: the predict-the-future test redone from scratch (1.4 and 1.6 minutes), a wider period scan, sensitivity fits that moved, and the Gaia loop forecast recalculated for Gaia's band (6.6 to 7.5 milliarcseconds)."}
+  - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.1, why: "Four extra tests before archiving: the predict-the-future test redone from scratch (1.4 and 1.6 minutes), a wider period scan, sensitivity fits that moved, and the Gaia loop forecast recalculated for Gaia's band (6.6 to 7.5 milliarcseconds).", doi: 10.5281/zenodo.24675348}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28

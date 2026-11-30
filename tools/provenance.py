@@ -14,7 +14,7 @@ anyone can tell whether two results came from the same code and data.
 import datetime, hashlib, json, os, platform, subprocess, sys
 from importlib import metadata
 
-PACKAGES = ['numpy', 'scipy', 'pandas', 'astropy', 'astroquery', 'numba', 'wotan',
+PACKAGES = ['diplo', 'numpy', 'scipy', 'pandas', 'astropy', 'astroquery', 'numba', 'wotan',
             'batman-package', 'emcee', 'triceratops', 'leo-vetter', 'pyyaml']
 
 

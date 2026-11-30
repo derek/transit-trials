@@ -1,6 +1,6 @@
 name: Known answers (live data)
 
-# The slow end-to-end check: the shared toolkit (tools/transit) re-runs its four known-answer stars on
+# The slow end-to-end check: the shared toolkit (the pinned DIPLO package) re-runs its four known-answer stars on
 # live MAST / Gaia / SkyBoT data (about an hour), then the deep tier of tools/scorecard.py (fails on any
 # metric worse than tests/scorecard_baseline.json). Weekly, and on demand from the Actions tab.
 # An archive outage is reported as "unmeasured": it does not fail the known-answer step, but the scorecard step
@@ -31,7 +31,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.lock
       - name: Install pinned dependencies
-        run: pip install --require-hashes -r requirements.lock
+        run: |
+          pip install --require-hashes -r requirements.lock
+          diplo-setup
       - name: Reuse last week's downloads (kinder to MAST)
         uses: actions/cache@v4
         with:

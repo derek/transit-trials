@@ -10,7 +10,7 @@ import release  # noqa: E402
 
 
 @pytest.mark.parametrize('path,method', [
-    ('tools/transit/periodic.py', True), ('calibration/deep_tests_v6.yaml', True), ('tools/gates.py', True),
+    ('requirements.lock', True), ('tools/transit/periodic.py', True), ('calibration/deep_tests_v6.yaml', True), ('tools/gates.py', True),
     ('tools/lccache.py', True), ('cases/TTC-0007/case.yaml', False), ('site/build.py', False),
     ('docs/PROCESS_GUIDE.md', False), ('searches/TTS-0001/REPORT.md', False), ('tools/release.py', False),
 ])

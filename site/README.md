@@ -214,6 +214,8 @@ drifts and scattered light don't show as change. Eclipsing pairs and triples say
 noise, so only events you can see by eye get a movie. Run by hand (it needs MAST through the shared cache);
 the output is committed. The build refuses a `movie.json` whose files are missing.
 
+Planet-type cases (dip too small to see in one image) use `python3 site/tools/make_planet_movie.py <folder>` instead: it stacks every clean transit of one camera orientation and plays the stack with the brightness chart (`movie.json` has `stacked: true`, `detected`, `transits_stacked`, the pixel fade and its error). `--faint` ships the movie even when the stack misses its limits (the caption then says no dip is detectable); `--scan-t0` finds a transit time from the images when none is on file. Rules: docs/PROCESS_GUIDE.md, "Case media".
+
 Movies so far (28 Nov 2026; Derek asked for one wherever possible): Graze, Metronome, Stowaway, Jitter,
 Trinity, Carousel, Waltz, Anchor, Beacon. The commands are in each `movie.json`. Every other case's dip is
 too shallow in a single TESS pixel (Ember's 2.9% transit fades its pixel by about 1%, under the frame noise;
@@ -237,6 +239,11 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
    data in `searches/TTS-NNNN/`, with a `provenance.json` from `tools/provenance.py`.
 2. Append one entry to `site/content/runs.yaml` (`tools/transit` `report.run_entry(...)` builds one) and
    a row to the table in `searches/README.md`. That gives the search its page, `searches/tts-nnnn/`.
+3. Give the entry its `intro:` (`what`, `why`, `how`): the plain-language topic intro the hunt posted in its
+   thread when it started (`ops/hourly/RUNBOOK.md` section 1b), edited for the page (drop "I'll write again"
+   lines, say "we" rather than "I"). It is shown near the top of the search's page under "About this
+   search", and the build stops on a search without one (since 30 Nov 2026). `report.run_entry` does not
+   write it; add it by hand.
 
 ### Searches (runs.yaml)
 
@@ -247,6 +254,10 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
   date: 2026-12-01          # YYYY-MM-DD, the day it ran
   finished_utc: 2026-12-01T14:30:00Z   # optional; else the utc in the folder's provenance.json
   kind: planets             # planets | stars (eclipsing binaries, third stars, other star systems)
+  intro:                    # required: the plain-language topic intro the hunt posted at its start (RUNBOOK 1b);
+    what: Small planets around red dwarfs, the most common stars in the galaxy.   # what it looks for
+    why: Red dwarfs are small, so a small planet makes a deeper, easier-to-see dip.   # why it matters
+    how: We search each light curve for repeating dips, then cheap vetting tests, then an upside-down copy sets the cutoff.
   status: done              # optional: done (default) | prepared (a star list or groundwork; never counted as stars searched)
   sample: 3,000 red dwarfs with 10 or more TESS sectors
   result: Clean negative. No new signal passed the gates
@@ -304,3 +315,7 @@ headline is the mean and the range is printed under it. `adjusted: false` stops 
 hand-adjusted file (`data/fpp_adjusted.json`) on top. `superseded: [globs]` lists earlier run files that a
 later run replaced: they appear in the "Show every run" table and in one sentence, labelled as replaced,
 and are never the headline or a dot on the chart. `superseded_note` (required) says why they were replaced.
+
+## Share cards
+
+Links to the site preview with a picture (Open Graph and Twitter cards, 1200 x 630). `site/social.py` draws them at build time with Pillow from the same data as the pages: one default card, one per case (code name, catalogue id, tier, headline) and one per search, written to `social/` in the built site. A new case or search gets its card with no extra step. The meta tags are in `templates/base.html`; the site address they use is `url` in `content/site.yaml`. Fonts are Inter (SIL Open Font License) in `site/social/fonts/`.

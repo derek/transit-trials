@@ -29,8 +29,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANGELOG = os.path.join(ROOT, 'CHANGELOG.md')
 
 # Files that can change a verdict or a score. Keep in step with the "Testing-flow PR" list in AGENTS.md.
-METHOD_PATHS = ('tools/transit/', 'tools/gates.py', 'tools/vetting_gates.py', 'tools/cometgates.py',
-                'tools/lccache.py', 'calibration/')
+# Since the switch to DIPLO (docs/SWITCH_TO_DIPLO.md) the toolkit is the pinned DIPLO version in requirements.lock;
+# the old in-repo paths stay listed so releases before the switch are still read correctly.
+METHOD_PATHS = ('requirements.lock', 'tools/transit/', 'tools/gates.py', 'tools/vetting_gates.py',
+                'tools/cometgates.py', 'tools/lccache.py', 'calibration/')
 FIRST = 'v1.0'
 VERSION = re.compile(r'^v(\d+)\.(\d+)$')
 

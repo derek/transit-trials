@@ -8,8 +8,10 @@ import json
 import glob
 import os
 import re
+import shutil
 import sys
 
+import markupsafe
 import pytest
 
 pytest.importorskip('jinja2')
@@ -342,7 +344,33 @@ def test_case_movie_on_stowaway_page(built):
     assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page and f'One {mv["event"]}, frame by frame' in page
     for f in ('movie.mp4', 'movie-poster.png'):
         assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
-    assert '<video' not in read('cases', 'ttc-0007', 'index.html')    # Ember: too shallow (site/content/case-media.yaml)
+    ember = read('cases', 'ttc-0007', 'index.html')    # Ember: too faint for TESS's pixels, but still gets a stacked movie (30 Nov 2026)
+    assert '<video' in ember and 'no dip is detectable here' in ember
+
+
+def test_planet_movie_on_goliath_page(built):
+    """Derek, 30 Nov 2026: planet cases get a stacked-transit movie when the stack passes its limits (Goliath only so far)."""
+    page = read('cases', 'ttc-0023', 'index.html')
+    mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0023', 'movie.json'), encoding='utf-8'))
+    assert mv['stacked'] and '<video' in page and f'stacked from {mv["transits_stacked"]} transits' in page
+    assert 'make_planet_movie.py' in page
+    # the limits the tool enforces (site/tools/make_planet_movie.py) hold for every shipped stacked movie
+    for p in glob.glob(os.path.join(ROOT, 'site', 'content', 'case-images', '*', 'movie.json')):
+        m = json.load(open(p, encoding='utf-8'))
+        if m.get('stacked') and m.get('detected', True):
+            assert m['transits_stacked'] >= 5 and m['pixel_fade_sigma'] >= 5 and m['loss_offset_pixels'] <= 1.5, p
+
+
+def test_planet_movie_tool_refuses_faint_stacks():
+    """Go-red: the limits exist and a made-up faint stack would be refused (a stack under 5 sigma is not a movie)."""
+    src = open(os.path.join(ROOT, 'site', 'tools', 'make_planet_movie.py'), encoding='utf-8').read()
+    assert 'MIN_TRANSITS, MIN_SIGMA' in src and 'stacked dip {100 * depth:.3f}% is only' in src
+    assert "raise SystemExit(f'not centred" in src and 'detected = not refused' in src
+    # a faint stack is shipped but labelled: every stacked movie that failed a limit must say so
+    for p in glob.glob(os.path.join(ROOT, 'site', 'content', 'case-images', '*', 'movie.json')):
+        m = json.load(open(p, encoding='utf-8'))
+        if m.get('stacked') and m.get('detected') is False:
+            assert m['not_detected_because'], p
 
 
 def test_case_movie_missing_file_fails(tmp_path, monkeypatch):
@@ -1657,7 +1685,34 @@ def test_toolkit_run_entry_matches_the_search_schema():
     e = report.run_entry('planet-run-9', 'Planet run 9', '2026-12-01', 'planets', '100 stars', 'Clean negative.',
                          [('Stars searched', 100), ('Passed the gates', 0)], 'Not measured.', 'searches/TTS-0099/',
                          number='TTS-0099')
+    # the topic intro is written by hand from the intro the hunt posted (ops/hourly/RUNBOOK.md 1b), not by run_entry
+    assert [m for m in site_build.schema_problems(e, site_build.SEARCH_SCHEMA)] == ['missing required field "intro"']
+    e['intro'] = {'what': 'Small planets around red dwarfs.', 'why': 'They are common.', 'how': 'Repeating dips.'}
     assert site_build.schema_problems(e, site_build.SEARCH_SCHEMA) == []
+
+
+def test_a_search_without_its_topic_intro_stops_the_build():
+    # go-red (Derek, 30 Nov 2026): every search keeps the plain-language intro its hunt posted at the start
+    pytest.importorskip('jsonschema')
+    r = copy.deepcopy(_runs()[-1]); del r['intro']
+    with pytest.raises(site_build.SchemaError, match='missing required field "intro"'):
+        site_build.check_run_schema([r])
+    r = copy.deepcopy(_runs()[-1]); del r['intro']['why']
+    with pytest.raises(site_build.SchemaError, match='missing required field "why"'):
+        site_build.check_run_schema([r])
+    r = copy.deepcopy(_runs()[-1]); r['intro']['how'] = ''
+    with pytest.raises(site_build.SchemaError, match='intro.how'):
+        site_build.check_run_schema([r])
+
+
+def test_search_page_opens_with_its_topic_intro(built):
+    for r in _runs():
+        page = read('searches', r['number'].lower(), 'index.html')
+        about = page.index('id="about"')
+        assert page.index('class="lede"') < about < page.index('What was searched'), r['number']
+        for k in ('what', 'why', 'how'):
+            words = ' '.join(r['intro'][k].split())
+            assert str(markupsafe.escape(words)) in ' '.join(page.split()), (r['number'], k)
 
 
 def test_every_search_field_is_documented():
@@ -2026,3 +2081,47 @@ def test_cases_page_map_rejects_a_bad_parallax(monkeypatch, tmp_path):
     case = {'verdict': 'survives', 'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
     with pytest.raises(site_build.SchemaError):
         site_build.case_map([{'id': 'planets', 'cases': [case]}])
+
+
+# ---- Share cards (30 Nov 2026: links preview well when shared) ----
+
+def _share_problems(out_dir):
+    """Every page built from base.html must name a share card that exists, is 1200x630 and has an absolute address."""
+    from PIL import Image
+    problems = []
+    for dirpath, _, files in os.walk(out_dir):
+        for f in files:
+            if not f.endswith('.html'):
+                continue
+            path = os.path.join(dirpath, f)
+            html = open(path, encoding='utf-8').read()
+            if 'noindex' in html:       # the moved-page stubs
+                continue
+            m = re.search(r'<meta property="og:image" content="([^"]*)"', html)
+            if not m or not m.group(1).startswith('https://'):
+                problems.append((path, 'no absolute og:image'))
+                continue
+            rel = m.group(1).split('/transit-trials/', 1)[1]
+            card = os.path.join(out_dir, rel)
+            if not os.path.exists(card) or Image.open(card).size != (1200, 630):
+                problems.append((path, f'card {rel} missing or not 1200x630'))
+            if 'name="twitter:card" content="summary_large_image"' not in html:
+                problems.append((path, 'no twitter card'))
+    return problems
+
+
+def test_every_page_has_a_share_card(built):
+    assert _share_problems(site_build.OUT) == []
+
+
+def test_case_and_search_pages_use_their_own_card(built):
+    for f in CASE_FILES:
+        slug = yaml.safe_load(open(f, encoding='utf-8'))['number'].lower()
+        assert f'https://derek.io/transit-trials/social/cases/{slug}.png' in read('cases', slug, 'index.html')
+    assert 'social/default.png' in read('index.html')
+
+
+def test_missing_share_card_is_caught(built, tmp_path):
+    shutil.copytree(site_build.OUT, tmp_path / 'o')
+    os.remove(tmp_path / 'o' / 'social' / 'default.png')
+    assert any('default.png' in why for _, why in _share_problems(str(tmp_path / 'o')))

@@ -5,7 +5,7 @@
   "description": "Every field a search's entry in site/content/runs.yaml may hold, with its type and allowed values. site/build.py checks every search against this file before its own cross-field rules (unique ids and numbers, the folder named after the number, paths that exist, every searches/ folder claimed), so a misspelt or unknown field, a wrong type or a value outside the list stops the build. The run kinds the build uses are read from this file. Field-by-field notes: site/README.md, 'Searches'. The provenance.json in each search folder has its own schema, site/provenance.schema.json.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "number", "name", "date", "kind", "sample", "result", "funnel", "completeness", "source"],
+  "required": ["id", "number", "name", "date", "kind", "intro", "sample", "result", "funnel", "completeness", "source"],
   "properties": {
     "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$",
            "x-hint": "lower-case letters, digits and hyphens, such as \"planet-run-4\"; cases point at it with found.run",
@@ -21,6 +21,16 @@
     "status": {"enum": ["done", "prepared"], "default": "done",
                "x-hint": "done = the search ran; prepared = a star list or other groundwork for a search that has not run yet",
                "description": "Optional, default done. A prepared entry is listed on the Searches page but never counts as stars searched on the homepage."},
+    "intro": {
+      "type": "object", "additionalProperties": false, "required": ["what", "why", "how"],
+      "x-hint": "three plain-language paragraphs, {what, why, how}: the topic intro the hunt posts at its start (ops/hourly/RUNBOOK.md section 1b)",
+      "description": "The plain-language topic intro, shown near the top of the search's page under 'About this search'. Copy it from the intro the hunt posted when it started, edited for the page (no 'I'll write again' lines).",
+      "properties": {
+        "what": {"$ref": "#/$defs/text", "description": "What the search is about: the kind of object or signal, in plain words."},
+        "why": {"$ref": "#/$defs/text", "description": "Why it is interesting."},
+        "how": {"$ref": "#/$defs/text", "description": "How the search works: the cheap tests, the upside-down check, planted fakes."}
+      }
+    },
     "sample": {"$ref": "#/$defs/text", "description": "Which stars or signals were searched, in plain words."},
     "result": {"$ref": "#/$defs/text", "description": "The outcome in one or two plain sentences, misses included."},
     "funnel": {

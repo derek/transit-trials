@@ -1,6 +1,6 @@
 {
  "note": "Best-so-far validation scores (tools/scorecard.py). Only ever moves up: write it with python3 tools/scorecard.py --update-baseline, never by hand.",
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "calibration": "periodic_gates_v7",
  "metrics": {
   "toi_signals_pass": 10,
@@ -28,7 +28,9 @@
   "deep_phys_inject_pass": 15,
   "deep_young_found": 11,
   "deep_young_pass": 4,
-  "deep_must_pass": 2
+  "deep_must_pass": 2,
+  "single_null_false_alarms": 0,
+  "single_fakes_pass": 229
  },
  "deep_sample": {
   "n_null": 100,
