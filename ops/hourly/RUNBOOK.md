@@ -1,9 +1,9 @@
 # Hourly search runbook
 
 Derek asked (2026-11-26) for a new search every hour, each on a fresh target; on 2026-11-29 he slowed it
-to **every 3 hours** (runs take 20-40 minutes, so hourly mostly added overlap). A scheduled task
-("Discovery search every 3 hours", docs/SCHEDULE.md) starts a fresh session every 3 hours and points it
-at this file. The folder and file names still say "hourly"; "hourly run" below means one of these runs.
+to every 3 hours, and on 2026-11-30 (29 Nov 4:44 PM PT) set it back to **every hour** at 47 past. A scheduled
+task ("Discovery search every hour", docs/SCHEDULE.md) starts a fresh session every hour and points it at
+this file. Runs often overlap now, so the lock-file skip in step 0 matters. The folder and file names still say "hourly"; "hourly run" below means one of these runs.
 
 **This file (`ops/hourly/RUNBOOK.md` in derek/transit-trials, main branch) is the one true copy
 since 28 Nov 2026.** `/mnt/project-files/hourly-searches/RUNBOOK.md` is only a pointer here. To
