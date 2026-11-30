@@ -1,0 +1,130 @@
+# Search 5: giant planets found by Gaia's wobble, with a TESS transit check. Pre-registration v1.
+# Written 2026-11-30, before Gaia DR4 exists (release 2 Dec 2026, ~11:00 UTC). Nobody in the project has seen DR4 data.
+# Cuts were designed on Gaia DR3 (the training set: ../wobble_dr3_rehearsal/) and are frozen here. DR4 is the test set.
+# Any later change = a new file prereg_gp_v2.yaml with motivated_by, reported next to the v1 result, never an edit of
+# this file (hash in ../wobble/HASHES.txt). Sister plan: ../browndwarfs/prereg_bd_v1.yaml (same gates, 13-80 MJ).
+# Code: ../scripts/wobble_gates.py (V_GP must equal `thresholds`; ../scripts/test_wobble_gates.py checks it),
+#       ../scripts/wobble_refit.py (W6), ../scripts/wobble_transits.py (transit check), ../dayone/dayone_wobble.py (runner).
+
+question: >
+  Which stars does Gaia DR4 see wobbling because of an unseen companion lighter than 13 Jupiter masses (a giant-planet
+  candidate), once a hidden second star, Gaia artefacts and blending neighbours are ruled out? And for those whose orbit
+  could be edge-on, does TESS show a dip at the times the Gaia orbit predicts?
+
+why_here: >
+  Gaia measures the true mass (not a lower limit, as radial velocities do), and it is most sensitive to giant planets
+  on 1-5 year orbits around nearby small stars, especially M dwarfs, where few such planets are known. DR4 doubles DR3's
+  time span (66 vs 34 months) and publishes epoch astrometry, so we can refit every orbit ourselves.
+
+sample:
+  input: DR4 nss_two_body_orbit, every solution type with Thiele-Innes elements (Orbital, AstroSpectroSB1, targeted
+    searches, and any new DR4 type, listed in the run log), with t_periastron when given.
+  prefilter: fM = (a0/parallax)^3 / (P/yr)^2 < 0.02 Msun, server-side. Any companion under 80 MJ around a host of at least
+    0.08 Msun has fM < 0.0184, so this keeps every possible planet and brown dwarf for both Searches 5 and 6 (one download).
+  parallax: the orbit solution's own parallax.
+  several solutions for one star: each is tested; the star's tier is the best tier any of its solutions reaches, and the
+    report lists all of them.
+  star facts: DR4 all_source_photometry (G, BP-RP), all_source_astrometry (ipd_frac_multi_peak, RUWE for the report only),
+    all_source_rvs (RV summary), ap_xp (FLAME mass, radius, evolution stage); draft names as in dayone_bh.TABLES. If DR4
+    renames a column, map by meaning and write the map in the run log; no rule changes.
+  host mass: FLAME mass (1-sigma = half the 16-84% range, at least 5%) for a main-sequence star (evolstage_flame <= 420);
+    otherwise an absolute-G main-sequence table (wobble_gates.MG_TAB, +-10%), only for stars within -1.0/+1.5 mag of the
+    single-star sequence (not white dwarfs, subdwarfs or giants). No host mass = W1 unmeasured.
+
+thresholds:            # must equal wobble_gates.V_GP
+  sig_min: 5.0
+  m_lo: 0.0
+  m_hi: 13.0
+  relerr_max: 0.25
+  e_max: 0.9
+  yr_tol: 0.02
+  P_min: 10.0
+  P_max_frac: 1.0
+  ob_max: 0.6
+  ob_sig: 2.0
+  ob_evolved: 1.5
+  ob_under: 1.0
+  rv_p_min: 0.001
+  rv_katz_p: 0.01
+  rv_katz_gof: 4.0
+  rv_katz_n: 10
+  rv_amp_factor: 2.0
+  nb_radius_arcsec: 2.0
+  nb_dG: 4.0
+  ipd_max: 10.0
+  refit_nsig: 3.0
+  n_shuffle: 200
+  jk_frac: 0.1
+  m1_relerr_table: 0.1
+  m1_relerr_floor: 0.05
+  n_draws: 4000
+
+gates:
+  W0: "orbit measured well: Halbwachs et al. 2022 parallax cut (parallax/sigma > 20000/P[d]) and DPAC significance (a0/sigma_a0, full covariance) >= 5. Halbwachs's a0 and eccentricity cuts are not used (see design_history_on_DR3); whether the orbit is real is tested by W6"
+  W1: "companion mass in range: median of the Monte Carlo mass posterior (4000 draws: a0 from N(a0, a0/significance), parallax, period and host mass; dark companion) below 13 MJ. A fail here alone means 'Outside this search' (the other search, or a star), not a verdict"
+  W1b: "mass measured to 25%: (84th - 16th percentile) / 2 / median <= 0.25"
+  W2: "not a known Gaia artefact: e <= 0.90; period not within 2% of 1 yr; 10 d <= P <= DR4 baseline (2005 d)"
+  W3: "no hidden second star: (a) over-brightness against single stars of the same BP-RP (../wobble/ms_locus_dr3_50pc.csv, Gaia DR3 stars within 50 pc; an equal pair is 0.75 mag brighter and its photocentre barely moves, the classic way a binary star fakes a planet): up to 0.6 mag passes; 0.6-1.5 mag fails if also more than 2x the single-star scatter at that colour, otherwise unmeasured (metal-rich single M dwarfs reach that high); more than 1.5 mag over (giants, subgiants), more than 1.0 mag under (white dwarfs, subdwarfs) or colour outside 0.55-4.55 = unmeasured. (b) Gaia lists no SB2 (double-lined) solution for the star. (c) no pair of stars fits instead: for companion-to-star mass ratios from 0.08 Msun up to 1, using the main-sequence table for both stars' masses and light, no ratio that reproduces the measured wobble size exactly also matches the measured over-brightness (within 2 x the single-star scatter); if a star pair does fit, W3 passes only when Gaia's own speeds were measured and agree (W4 pass), otherwise unmeasured. Around M dwarfs, whose single-star sequence is broad, this usually needs the speeds"
+  W4: "speeds agree: with DR4 epoch RVs, the residual chi2 after the RV curve the wobble orbit predicts (systemic free, both omega choices) has p >= 0.001; with summary statistics only (rv_nb_transits >= 10), the star is not RV-variable by Katz et al. 2023 (p < 0.01 and renormalised gof > 4), or if it is, the robust RV amplitude is <= 2 x the predicted peak-to-peak. No RVs = unmeasured"
+  W5: "no blending neighbour: no Gaia source within 2 arcsec brighter than G+4; ipd_frac_multi_peak <= 10"
+  W6: "our own refit of DR4 epoch astrometry from scratch (bh_gb5.refit, the frozen Search 4 fitter, unchanged; 20 random starting periods, never DPAC's answer): period within 3 sigma of DPAC's; the improvement over a single star beats all 200 copies with time stamps shuffled; refit mass median below 13 MJ; with each calendar year left out, the 2-sigma lower fM bound stays >= 0.1 x the full-data fM"
+  no_RUWE_cut: "RUWE is not used as a gate (an orbit raises it); it is reported"
+  expensive_after_gates: [single-star fit to the DR4 XP spectrum (a hidden companion star shows as a red excess), archival
+    high-resolution imaging, SIMBAD/VSX/ADS literature (tools/literature.py), DR4 nss_masses and DPAC exoplanet lists,
+    TESS transit-window check (below)]
+
+transit_check:   # a label, not a gate (wobble_transits.TC must equal this block)
+  what: "Monte Carlo over the orbit (4000 draws) gives the chance the companion passes in front of the star at each of the two possible conjunctions (astrometry cannot tell them apart), assuming a 1 Jupiter-radius companion. Orbits with >= 1% chance get predicted TESS-era windows (central 95% of drawn times, at most 30 d wide)"
+  look: "TESS light curves through lccache (tess-spoc, then qlp); TIC by 3 arcsec MAST cone with |Tmag - G| < 2.0, exactly one; 1-day running-median detrend; box search inside each window at 0.5, 1 and 2 x the predicted duration"
+  null: "identical search on the flipped light curve in the same window and on 200 randomly placed same-length windows elsewhere (real and flipped)"
+  lead: "SNR >= 7, above every null value, >= 3 in-dip points. A lead goes to the Transit Trials single-dip vetting unchanged (toolkit freeze). No data in a window = unmeasured, never 'no transit'"
+  numbers: {n_draws: 4000, p_geo_min: 0.01, max_window_d: 30.0, rp_rjup: 1.0, detrend_d: 1.0, n_null: 200, snr_min: 7.0, tic_radius_arcsec: 3.0, tic_dmag: 2.0}
+
+null_run:
+  what: "W6's per-star shuffle null (200 copies) is the detection cutoff. Control: 100 DR4 single stars with no orbit solution (RUWE < 1.4, parallax > 5 mas), G matched to the survivors (5-95%), random draw with seed 20261202, run through the same refit code and settings (dayone_wobble.py control-ids / slow --ids control)"
+  report: "how many control stars show an orbit that beats all 200 shuffled copies, with a Wilson 95% range (zero: under 3/N)"
+  rule: "nothing is called Vetted before the control summary exists"
+
+recovery_test: "../wobble/known_answers_v1.yaml (frozen with this file). Must-keep planets (GJ 876 b, BD-17 63 b) must not be Ruled out or Outside this search; stars must not reach Weak candidate. Fewer than half of the must-keep list with a DR4 orbit = recovery unmeasured, no candidate is announced. A failure stops the search; nothing is loosened"
+
+tiers:   # project ladder; never "planet", never "confirmed", never "validated", no "b" names
+  Outside this search: W1 fails (mass not under 13 MJ); no verdict from this search
+  Ruled out: any other gate fails
+  Unconfirmed signal: no fail, but any of W0, W1, W1b, W2, W3, W5 unmeasured
+  Weak candidate: W0-W3 and W5 pass; W4 or W6 unmeasured
+  Vetted: all of W0-W6 pass, the control summary exists, and no expensive check fails
+  beyond: needs radial velocities or imaging from a professional team (docs/SHARING.md, Derek's go-ahead). A TESS dip at a
+    predicted time is reported as a transit lead and vetted like any single dip; TRICERATOPS runs only if it survives.
+
+novelty: "label, not a gate: NASA Exoplanet Archive (known planets at the same star), TOI list (5 arcsec), DR4 nss_masses
+  and any DPAC exoplanet list, SIMBAD/ADS. Report overlap both ways, including DPAC candidates we rule out and why."
+
+dr3_rehearsal_result:   # ../wobble_dr3_rehearsal/dr3_run/ (run 2026-11-30T10:20Z, recomputed from tiers.csv); DR3 has no epoch astrometry, so W6 is unmeasured and Weak candidate is the DR3 ceiling
+  orbits_fM_lt_0p02: 36516
+  pass_W0_W2: 35041
+  W1_pass_planet_range: 31
+  tiers_all_stars: {Weak candidate: 9, Unconfirmed signal: 3563, Ruled out: 13, Outside this search: 31397}
+  unconfirmed_without_host_mass: 3553
+  weak_new_without_known_answers_or_known_companion: 4
+  among_W1_pass: {W3: {pass: 9, fail: 8, unmeasured: 14}, W4: {pass: 12, fail: 5, unmeasured: 14}, W5_unmeasured: 12}
+  recovery: "passed: GJ 876 b Unconfirmed signal (no Gaia RVs), BD-17 63 b Weak candidate; no must-not star reached Weak candidate"
+  note: "W5 unmeasured where the 2-arcsec neighbour cone was not run in the rehearsal (only stars that could reach Weak candidate get cones)"
+
+design_history_on_DR3:   # changes made while rehearsing on DR3 (the training set), before freezing; DR4 is the test
+  - change: "Halbwachs et al. 2022 a0-precision and eccentricity-precision cuts dropped from W0 (parallax cut kept)"
+    motivated_by: "GJ 876 b (P 61 d, a well-known planet), removed by the a0 cut; the two cuts removed only 1.7% of orbits"
+    instead: "whether an orbit is real is tested by our own refit (W6) and its 100-star control"
+  - change: "one-year artefact window narrowed from 5% to 2% of 365.25 d"
+    motivated_by: "Gaia-5 b (P 358.6 d, confirmed with radial velocities), 2.1% from one year"
+  - change: "W0 and the mass posterior use DPAC's significance (a0/sigma, full covariance) instead of independent Thiele-Innes draws"
+    motivated_by: "BD-17 63 b: independent draws give a0/sigma 1.7 against DPAC's 9.5 (the correlations matter for small orbits)"
+  - change: "over-brightness 0.6-1.5 mag fails only when also > 2x the single-star scatter at that colour, else unmeasured"
+    motivated_by: "GJ 876 (a metal-rich single M dwarf) sits 0.67 mag over the single-star sequence, inside the M-dwarf spread"
+  - change: "no main-sequence table mass, and W3 unmeasured, for stars more than 1.0 mag under the sequence (ob_under)"
+    motivated_by: "white dwarfs and subdwarfs were given M-dwarf table masses in the first DR3 pass"
+  - change: "W3 part (c) added: a pair of stars that reproduces both the wobble size and the over-brightness keeps W3 unmeasured unless Gaia's speeds agree"
+    motivated_by: "the DR3 pass without it gave 768 Weak candidates in the brown dwarf range (10 in the planet range), many around M dwarfs whose broad sequence hides a near-equal companion star; with it, 263 (4). Not tuned to a target count: the rule is physical and was written before the new count was seen"
+
+recording: "verdicts rows via vd.Run(sample='gaia-dr4-giants', threshold_version='prereg_gp_v1'), test names gp.W0 ... gp.W6 and gp.transit_window registered in verdicts tests.csv first. Rehearsal rows: sample='gaia-dr3-wobble-rehearsal'."
+
+wording: "candidate only; 'giant-planet candidate' or 'wobble companion'; never discovered/confirmed/validated; plain words for Derek"

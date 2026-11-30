@@ -45,6 +45,38 @@ with `vd.Run(sample='gaia-dr4-bh', threshold_version='prereg_bh_v1')` as in `../
 Same orbit table, other mass end, plus `nss_masses` (new in DR4) and our 8 hidden-companion stars in
 `companion_predictions.md`. Ids only through `dr3_neighbourhood` (`lc.gaia_dr4_for_tic`).
 
+## 2b. Searches 5-6 (giant planets and brown dwarfs by wobble): after Search 4, minutes then hours
+Added 30 Nov 2026 by the thread that wrote these plans. Frozen plans (public copies in `docs/gaia_dr4_wobble/`): `../giants/prereg_gp_v1.yaml` (Search 5, companions
+under 13 Jupiter masses, with a TESS transit check) and `../browndwarfs/prereg_bd_v1.yaml` (Search 6, 13-80 Jupiter
+masses); known answers `../wobble/known_answers_v1.yaml`; hashes in `../wobble/HASHES.txt`. They make Search 2's
+planet/brown-dwarf part concrete and share one download (orbits with fM < 0.02 Msun, the light end; Search 4 takes
+the heavy end). Run them once Search 4's first pass has finished, so the black-hole search stays first:
+```bash
+OUT=/mnt/project-files/discovery-gaia-dr4/wobble/dr4_run
+python3 -I dayone/dayone_wobble.py selftest                                   # gate tests + frozen-file check
+python3 -I dayone/dayone_wobble.py run --release dr4 --out $OUT 2>&1 | tee -a $OUT.console
+```
+Same exit codes and `ALERT` lines as Search 4 (watch with Monitor, post each to the project chat). The first pass
+alerts on at most the 10 nearest new stars per search (no DR3 orbit, no known companion); every other star at Weak
+candidate or better is listed in `$OUT/candidates.csv` and `REPORT_gp.md` / `REPORT_bd.md`, and counted in the `done`
+line. Rehearsed 30 Nov on live DR3 orbits (`../wobble_dr3_rehearsal/`): recovery test right, first pass about 5.5
+minutes including 594 neighbour look-ups (DR4 will have more stars, so expect longer).
+
+Then the slow parts, in this order (each can be split over parallel sessions with `--shard K/N`, like Search 4's GB5):
+```bash
+python3 -I dayone/dayone_wobble.py transits --out $OUT                         # TESS transit windows (label), ~1 min/star
+python3 -I dayone/dayone_wobble.py slow --release dr4 --out $OUT --ids survivors   # own refit W6 + epoch RVs W4, ~2.5 min/star
+python3 -I dayone/dayone_wobble.py control-ids --release dr4 --out $OUT        # 100 single stars for the W6 null run
+python3 -I dayone/dayone_wobble.py slow --release dr4 --out $OUT --ids control --shard K/4
+python3 -I dayone/dayone_wobble.py control-summary --out $OUT
+```
+`slow` on survivors runs nearest-first; if there are more survivors than fit in a day, run the planet range and the
+M dwarfs first and say how many are still queued. Nothing is called Vetted before `W6_CONTROL.md` exists. A `transits`
+LEAD (a TESS dip inside a predicted window) is posted at once and then goes to the usual single-dip vetting
+(toolkit unchanged). Record verdict rows with `vd.Run(sample='gaia-dr4-giants' | 'gaia-dr4-browndwarfs',
+threshold_version='prereg_gp_v1' | 'prereg_bd_v1')`, tests `gp.W0`-`gp.W6`, `bd.W0`-`bd.W6` (register them in
+tests.csv first). Wording: "giant-planet candidate" / "brown dwarf candidate" only; no "b" names.
+
 ## 3. Search 1 (Gaia light curves): last, hours
 Light curves are DataLink only (7.2 TB in all; the per-CCD set 23 TB), one star at a time. Start with tier 1
 (`../search1_tier1/`), through `lccache.cached_url`, bulk on local session disk, not the project folder (10 GB cap).
