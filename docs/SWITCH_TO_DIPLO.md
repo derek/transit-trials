@@ -9,12 +9,12 @@ release (the first is 0.1.0), and only when DIPLO gives the same results.
 
 | # | Check | How it is checked | Where it stands |
 | --- | --- | --- | --- |
-| 1 | The code is the same in both repositories, apart from the version line | `python3 scripts/drift.py <transit-trials folder>` in derek/diplo prints "identical"; DIPLO's DRIFT.md has no open rows except the version line | one open change: one copy of the download module (TT PR #259), then the copy into DIPLO |
+| 1 | The code is the same in both repositories, apart from the version line | `python3 scripts/drift.py <transit-trials folder>` in derek/diplo prints "identical"; DIPLO's DRIFT.md has no open rows except the version line | identical since 0.1.0rc8 (TT PR #259, 30 Nov) until the two fixes below land |
 | 2 | Every science fix merged in Transit Trials is in DIPLO | a DRIFT.md row for each PR that changed `tools/transit`, `tools/gates.py`, `tools/vetting_gates.py`, `tools/lccache.py` or `calibration/` | the shape-test and single-dip fixes due on 29-30 Nov still to copy; the pulsating-star fix is held until after the switch and will be built in DIPLO first |
-| 3 | Every existing case gets the same verdict and the same outcome on every test | GitHub workflow **DIPLO case re-runs**, started with the exact DIPLO version: "16 of 16 cases give the same verdict" (a case that did not run is *not measured* and blocks the switch) | to run on rc6, then on the release candidate that has #259 |
+| 3 | Every existing case gets the same verdict and the same outcome on every test | GitHub workflow **DIPLO case re-runs**, started with the exact DIPLO version: "16 of 16 cases give the same verdict" (a case that did not run is *not measured* and blocks the switch) | rc6 and rc7: 15 of 16 the same; TTC-0014 Shadow crashed in both (shared shape-fit bug, fix in the shape-test PR). Same libraries and LEO-Vetter on both sides since PRs #266 and #268 |
 | 4 | The deep scorecard on DIPLO matches the one on the toolkit, star for star | `python3 tools/scorecard.py --deep --markdown` with DIPLO installed and the in-repo toolkit moved aside, compared with the same run on main | after check 1 |
 | 5 | DIPLO's own checks pass | the release PR's install checks (Linux, Intel Mac, Apple-silicon Mac), the real-star check and the latest nightly run (Ember end to end, ten known answers) | green on rc6 |
-| 6 | Derek tested 0.1.0 on his own Mac | DIPLO `docs/RELEASE_TEST.md`; Derek merges the 0.1.0 release PR himself | waits for 0.1.0 |
+| 6 | Derek tested 0.1.0 on his own Mac | DIPLO `docs/RELEASE_TEST.md`; Derek merges the 0.1.0 release PR himself | dry run on 0.1.0rc8 worked on his Mac (29 Nov 2026, 9:41 PM PT); the real test waits for 0.1.0 |
 
 ## 2. What the switch pull request changes
 
