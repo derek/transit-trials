@@ -1,0 +1,57 @@
+# Known answers for Searches 5 (giant planets by wobble) and 6 (brown dwarf companions), v1.
+# Written 2026-11-30, before Gaia DR4 exists (release 2 Dec 2026). Frozen with the two plans (hash in HASHES.txt).
+# Ids are Gaia DR3; on DR4 they are matched through gaiadr4.dr3_neighbourhood (probable_match, exactly one), never
+# by reusing the number. Masses are TRUE masses in Jupiter masses from joint radial-velocity + astrometry papers.
+#
+# Rule for choosing (decided before looking at any gate result): a companion is a must-keep or must-not answer only
+# when its published true mass is at least 25% away from the class boundary (13 MJ planet/brown dwarf, 80 MJ brown
+# dwarf/star) and the Gaia DR3 period agrees with the published one within 10%. Everything else is information only
+# (reported, never a stop). Sources:
+#   U23 = Unger et al. 2023, A&A 680, A16 (arXiv:2310.02758), joint Gaia DR3 + RV fits, sections 4.1-4.3
+#   NEA = NASA Exoplanet Archive pscomppars, fetched 2026-11-30 (wobble_dr3_rehearsal/pscomppars_P_gt_10d.csv)
+#
+# Recovery rule (both plans): a must-keep that has a DR4 orbit must not come out Ruled out or Outside this search in
+# its own search; a must-not must not reach Weak candidate or better in either search. If fewer than half of either
+# must-keep list have a DR4 orbit, the recovery test is UNMEASURED and no candidate is announced (fail closed).
+# Any failure: stop, report which gate, do not loosen (a v2 file needs motivated_by and Derek's look).
+
+must_keep_planet:          # Search 5 must keep these (true mass < 10.4 MJ)
+  - {name: "GJ 876 b", dr3_id: 2603090003484152064, mass_mj: 2.28, source: NEA, note: "M dwarf host, P 61 d; DR3 OTSV orbit P 61.4 d"}
+  - {name: "BD-17 63 b", dr3_id: 2367734656180397952, mass_mj: 5.04, source: U23}
+
+must_keep_brown_dwarf:     # Search 6 must keep these (true mass 16.25-64 MJ)
+  - {name: "HD 68638 A b", dr3_id: 1035000055055287680, mass_mj: 35, source: U23}
+  - {name: "HD 91669 b", dr3_id: 3750881083756656128, mass_mj: 38.6, source: U23}
+  - {name: "BD-00 4475 b", dr3_id: 2651390587219807744, mass_mj: 50.5, source: U23}
+  - {name: "Gaia-5 b", dr3_id: 2074815898041643520, mass_mj: 20.87, source: NEA}
+  - {name: "TYC 4998-437-1 b", dr3_id: 6330529666839726592, mass_mj: 28.81, source: NEA}
+  - {name: "HIP 105707 b", dr3_id: 1853704144046204032, mass_mj: 24.55, source: NEA}
+  - {name: "DENIS-P J082303.1-491201 b", dr3_id: 5514929155583865216, mass_mj: 28.5, source: NEA, note: "L-dwarf host: host mass may be unmeasured (still kept)"}
+
+must_not_be_candidate:     # stars (true mass >= 100 MJ): neither search may call them a candidate
+  - {name: "HD 148284 B", dr3_id: 1318110830190386048, mass_mj: 103.6, source: U23}
+  - {name: "HD 112758 B", dr3_id: 3626268998574790656, mass_mj: 258, source: U23}
+  - {name: "HD 164427 B", dr3_id: 6647630950597964544, mass_mj: 354, source: U23}
+  - {name: "HD 162020 B", dr3_id: 5957920668132624256, mass_mj: 411, source: U23, note: "no DR3 orbit with fM < 0.02"}
+  - {name: "HD 3277 B", dr3_id: 4994200964065634432, mass_mj: 489, source: U23, note: "glowing companion shrinks the wobble; no DR3 orbit with fM < 0.02"}
+  - {name: "HD 17289 B", dr3_id: 4724313637321332864, mass_mj: 540, source: U23, note: "as HD 3277; no DR3 orbit with fM < 0.02"}
+  - {name: "HD 114762 B", dr3_id: 3937211745905473024, mass_mj: null, source: U23, note: "stellar nature confirmed again in U23"}
+  - {name: "HD 48679 B", dr3_id: 1142214430312151424, mass_mj: null, source: U23, note: "low-mass star per U23 conclusions"}
+
+information_only:          # near a class boundary, disputed, or period mismatch: reported, never a stop
+  - {name: "Gaia-4 b", dr3_id: 1457486023639239296, mass_mj: 11.41, source: NEA, why: "within 25% of 13 MJ"}
+  - {name: "HIP 66074 b (Gaia-3 b)", dr3_id: 1712614124767394816, mass_mj: 5.0, source: NEA, why: "Gaia and RV masses disagree (U23 4.2.1)"}
+  - {name: "HR 810 b", dr3_id: 4745373133284418816, mass_mj: 6.2, source: NEA, why: "U23 challenging case"}
+  - {name: "HD 81040 b", dr3_id: 637329067477530368, mass_mj: 7.24, source: NEA, why: "DR3 period 851 d vs 1003 d published"}
+  - {name: "HD 111232 b", dr3_id: 5855730584310531200, mass_mj: 7.97, source: NEA, why: "DR3 period 882 d vs 1169 d published"}
+  - {name: "HD 132406 b", dr3_id: 1594127865540229888, mass_mj: 5.94, source: NEA, why: "DR3 significance 3.8"}
+  - {name: "HD 40503 b", dr3_id: 2884087104955208064, mass_mj: null, source: U23, why: "U23 challenging case"}
+  - {name: "HD 77065 b", dr3_id: 685029558383335168, mass_mj: 66.8, source: U23, why: "within 25% of 80 MJ"}
+  - {name: "CD-46 10046 b", dr3_id: 5999024986946599808, mass_mj: 66.2, source: U23, why: "within 25% of 80 MJ"}
+  - {name: "HD 52756 b", dr3_id: 5563001178343925376, mass_mj: 66.9, source: U23, why: "within 25% of 80 MJ"}
+  - {name: "HD 5433 b", dr3_id: 2778298280881817984, mass_mj: 69, source: U23, why: "within 25% of 80 MJ; U23 challenging"}
+  - {name: "HD 140913 B", dr3_id: 1224551770875466496, mass_mj: 93.7, source: U23, why: "within 25% of 80 MJ"}
+  - {name: "HD 89707 B", dr3_id: 3751763647996317056, mass_mj: 105, source: U23, why: "U23: solution to be taken with caution"}
+  - {name: "HD 128717 b (Gaia-6 B)", dr3_id: 1610837178107032192, mass_mj: 19.8, source: NEA, why: "DR3 period 1089 d vs 3420 d published"}
+
+pre_release_additions: "Published lists of Gaia DR3 planet or brown dwarf orbits ruled out by follow-up may be added in an addendum BEFORE 2 Dec 2026 11:00 UTC, under the same choosing rule; after that time nothing is added."
