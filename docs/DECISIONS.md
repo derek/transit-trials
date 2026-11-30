@@ -63,6 +63,10 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **Every hunt thread opens by describing its topic** (29 Nov 2026, Derek: "have the threads describe their topic at
   the beginning"): one short plain-language message on what is hunted, why it is interesting and how the search
   works, before the work starts ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 1b).
+- **The topic intro is kept with the search and shown on its page** (30 Nov 2026, Derek: "Ensure those are added
+  to the search documents and the search's individual page on the website"): `intro: {what, why, how}` in the
+  search's `site/content/runs.yaml` entry, shown under "About this search"; the site build requires it. Searches
+  from before the rule got intros written from their write-ups.
 - **Every hunt reports suggested test improvements, and the coordinator is judicious with them** (29 Nov 2026,
   Derek: "be judicious about the recommendations. You are the research coordinator and are tasked with ensuring
   the quality of science stays high"). Each hunt's final report ends with a short list of test weaknesses it

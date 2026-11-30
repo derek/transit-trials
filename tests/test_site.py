@@ -10,6 +10,7 @@ import os
 import re
 import sys
 
+import markupsafe
 import pytest
 
 pytest.importorskip('jinja2')
@@ -1657,7 +1658,34 @@ def test_toolkit_run_entry_matches_the_search_schema():
     e = report.run_entry('planet-run-9', 'Planet run 9', '2026-12-01', 'planets', '100 stars', 'Clean negative.',
                          [('Stars searched', 100), ('Passed the gates', 0)], 'Not measured.', 'searches/TTS-0099/',
                          number='TTS-0099')
+    # the topic intro is written by hand from the intro the hunt posted (ops/hourly/RUNBOOK.md 1b), not by run_entry
+    assert [m for m in site_build.schema_problems(e, site_build.SEARCH_SCHEMA)] == ['missing required field "intro"']
+    e['intro'] = {'what': 'Small planets around red dwarfs.', 'why': 'They are common.', 'how': 'Repeating dips.'}
     assert site_build.schema_problems(e, site_build.SEARCH_SCHEMA) == []
+
+
+def test_a_search_without_its_topic_intro_stops_the_build():
+    # go-red (Derek, 30 Nov 2026): every search keeps the plain-language intro its hunt posted at the start
+    pytest.importorskip('jsonschema')
+    r = copy.deepcopy(_runs()[-1]); del r['intro']
+    with pytest.raises(site_build.SchemaError, match='missing required field "intro"'):
+        site_build.check_run_schema([r])
+    r = copy.deepcopy(_runs()[-1]); del r['intro']['why']
+    with pytest.raises(site_build.SchemaError, match='missing required field "why"'):
+        site_build.check_run_schema([r])
+    r = copy.deepcopy(_runs()[-1]); r['intro']['how'] = ''
+    with pytest.raises(site_build.SchemaError, match='intro.how'):
+        site_build.check_run_schema([r])
+
+
+def test_search_page_opens_with_its_topic_intro(built):
+    for r in _runs():
+        page = read('searches', r['number'].lower(), 'index.html')
+        about = page.index('id="about"')
+        assert page.index('class="lede"') < about < page.index('What was searched'), r['number']
+        for k in ('what', 'why', 'how'):
+            words = ' '.join(r['intro'][k].split())
+            assert str(markupsafe.escape(words)) in ' '.join(page.split()), (r['number'], k)
 
 
 def test_every_search_field_is_documented():
