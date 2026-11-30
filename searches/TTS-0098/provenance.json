@@ -1,0 +1,36 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "7ec180abdb7ea3972d4bb2e550a74132cd4cae14",
+ "inputs": {
+  "searches/TTS-0098/data/inject.jsonl": "c881448a2adb977e4b00439c9c2d7c90d4f10b3e85d528ac192440d6034e0bd6",
+  "searches/TTS-0098/data/injections.json": "7dd324a3d42e9070d8a6436025e16d17fcf3491963eb1ecc9248425c792ba55d",
+  "searches/TTS-0098/data/known_lists_fetched.json": "06315c8a96ba0a7ea9bf26b96c9e1276978da0565e13a14b5b14b7e9a4b370b4",
+  "searches/TTS-0098/data/not_yet_searched.csv": "478a43a49357485ae167d8ccb0f0d2c1f86011d5b3e1654cf1df80be85828a4a",
+  "searches/TTS-0098/data/sample.csv": "c3a6f934b4850fcd08067a072a490939cf64b68c4938c31fb879dd99c4261e8b",
+  "searches/TTS-0098/data/search.jsonl.gz": "9011b4fe251062dec0c54ac55541c540b5ce2aecca06bbe44cab622c032b505b",
+  "searches/TTS-0098/data/search_inv.jsonl.gz": "8e57a5e3e79ab2954597438910b6e8201c4d19a1a5892cf45d46beed086cd5c3",
+  "searches/TTS-0098/data/triage.jsonl.gz": "5916cd685ce7a39be5c72f5b919b8be249507c22ad83b2f72c58e7906a6edf18",
+  "searches/TTS-0098/data/triage_inv.jsonl.gz": "208be85cb5ae001cfa8d223d527975fdb6c93b6284756abf2f83743ca8b9071d"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-11-30T10:32:01Z"
+}
