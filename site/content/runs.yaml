@@ -2215,3 +2215,40 @@
     - {label: Passed every cheap vetting test, n: 0, note: "2 more failed only the flatness check and are held for re-check"}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 33/40 (68-91%), also passed every cheap gate 9/40 (12-38%); 19 of the 24 lost failed the flatness check first. Source: searches/TTS-0085/data/injections.json"
   source: searches/TTS-0085/README.md
+- id: doubly-eclipsing-north-cvz-s1
+  number: TTS-0086
+  name: Doubly eclipsing systems, northern continuous-viewing zone (slice 1, 104 brightest pairs)
+  date: 2026-11-30
+  kind: stars
+  intro:
+    what: >-
+      Eclipsing star pairs whose light also holds a second, unrelated set of dips. That usually means a second
+      eclipsing pair sits in the same spot: either a true four-star system (two pairs orbiting each other), or a
+      separate star that just lines up on the sky.
+    why: >-
+      Four-star systems are rare, and they help explain how stars form in groups. Quartet (TTC-0035) is one we have
+      already studied. The south-pole list of 280 pairs came back clean, so this is the first slice of the north.
+    how: >-
+      For each pair we take out the known eclipses and search what is left for any other repeating dip. The same
+      search on an upside-down copy, which cannot hold real dips, sets how strong a real signal must be. Then come
+      cheap quality tests, NASA's lists and the literature. Fake second pairs planted in the data, and a known
+      four-star system, show what the search can catch.
+  sample: The 104 brightest eclipsing pairs of the TESS eclipsing-binary catalogue near the north ecliptic pole (T mag 3.4-10.4), searched for a second set of eclipses at an unrelated period (a sign of four stars, or a third body that also passes in front)
+  result: "Clean negative. One star cleared the cutoff from the upside-down copy of the search, TIC 420114772, and its periods are simple fractions of a 0.2416-day period NASA's own pipeline already detects, on a pulsating star. A known four-star system searched the same way as a check (TGV-87) was found strongly. 11 of the 104 pairs could not be measured"
+  funnel:
+  - label: Stars searched
+    n: 104
+    note: real and upside-down; 11 not measured (too little left after removing the pair's own eclipses)
+  - label: Second periods vetted
+    n: 93
+    note: on 39 stars; not a whole-number ratio of the pair's period, above the frozen floor
+  - label: Passed every vetting test
+    n: 39
+    note: 'on 15 stars; upside-down copy: 33 on 15 stars'
+  - label: Above the upside-down cutoff
+    n: 5
+    note: 'all on TIC 420114772: fractions of a period NASA''s pipeline already detects'
+  - label: New second eclipse periods
+    n: 0
+  completeness: 'Planted box-shaped second pairs above the all-data cutoff (412.9, set by brightness waves): 0.3% deep 2/15 (4-38%), 1% 4/15 (11-52%), 3% 4/15 (11-52%); search stage only. Known four-star TGV-87 found at score 544. Source: searches/TTS-0086/numbers.json'
+  source: searches/TTS-0086/README.md

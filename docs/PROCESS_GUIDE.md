@@ -338,6 +338,7 @@ From the stellar re-test:
 - A signal found at the same period in the upside-down copy is a smooth wave (pulsation), not dips. A strong "second period" close to the catalogue period is usually the catalogue period being wrong: fold at both before believing it.
 - Near-contact pairs (morphology near 0.6) lose about half the light curve to the eclipse windows and often leave too little to search; they are recorded as not measured.
 - Test name `deb.second_period`.
+- Known answer (30 Nov, TTS-0086): run the same search on a published doubly eclipsing system from the same list but outside the slice (Kostov et al. 2022), and check its second pair is found and not found upside down, before trusting a clean negative. TGV-87 (TIC 441794509) is the north-CVZ one.
 
 **Transit-timing variations** (TTV search):
 - Time each transit in two stages: a wide box scan first (large swings, ±9.6 h for TOI-216 c, escape a fixed window), then a fixed-shape fit around it.
@@ -443,6 +444,7 @@ A search that finds nothing only means something together with how much it could
 | Shared toolkit, ultra-short periods (0.2-1 d), 500 nearest K and M dwarfs | 60 injected planets, 0.7-3 Earth radii; known planets GJ 367 b, GJ 806 b | found 78%, passed gates 25% (bigger planets pass less: flatness 17, rotation 15). Both known planets found, but both fail the flatness check (3.6, 3.2 vs 3) ([USP run](../searches/TTS-0021/README.md)) |
 | Shared toolkit, Sun-like and orange dwarfs in the northern continuous-viewing zone (14-43 sectors), periods to 400 d | 40 injected planets, 2-8 Earth radii, 20-300 d | found 26 of 40 (65%, 95% range 50-78%), passed gates 18 (45%, 31-60%). Beyond 100 d: found 6 of 15, passed 2 (95% range 4-38%) ([TTS-0061](../searches/TTS-0061/README.md)) |
 | Doubly eclipsing systems, 63 southern continuous-viewing-zone eclipsing pairs (TTS-0075) | 60 planted box-shaped second pairs, 0.3-3% deep, 0.5-30 d, search stage only | above the upside-down cutoff: 0.3% deep 9 of 20 (26-66%), 1% 9 of 20 (26-66%), 3% 8 of 20 (22-61%); deeper is not better, mostly because the toolkit clips points more than 20x the noise below the curve |
+| Doubly eclipsing systems, 104 brightest northern continuous-viewing-zone eclipsing pairs (TTS-0086) | 45 planted box-shaped second pairs, 0.3-3% deep, 0.5-30 d, search stage only; known four-star TGV-87 | above the upside-down all-data cutoff (412.9, set by brightness waves on bright stars): 0.3% deep 2 of 15 (4-38%), 1% 4 of 15 (11-52%), 3% 4 of 15 (11-52%); TGV-87's second pair found at score 544 ([TTS-0086](../searches/TTS-0086/README.md)) |
 
 ## Known issues to fix in the shared toolkit
 
