@@ -2278,6 +2278,37 @@
     - {label: Passed every cheap vetting test, n: 0, note: "1 upside-down signal passed: a false alarm (TIC 30270183)"}
   completeness: "Not a search. Sensitivity is that of each original search; this re-check only removes the old flatness test as a reason for rejection. Real signals passing: 0 of 322 (under 0.9%). Source: searches/TTS-0088/data/numbers.json"
   source: searches/TTS-0088/README.md
+- id: young-moving-groups-s2
+  number: TTS-0087
+  name: Planets around young stars in the Pleiades, Sco-Cen and Taurus (slice 2)
+  date: 2026-11-30
+  kind: planets
+  sample: "493 young stars, about 5 to 125 million years old, in the Pleiades cluster, the Scorpius-Centaurus group (Upper Centaurus-Lupus, Lower Centaurus-Crux, Upper Scorpius) and Taurus (BANYAN Sigma member list), searched for orbits of half a day to 400 days with the new cleaning for spotted stars"
+  result: "Clean negative. 254 new signals stood out from the noise and all failed a cheap check, mostly because of the stars' own spots, pulsations and flicker. Planted Neptune-to-Jupiter-sized planets are kept about half the time on orbits under 3 days and less often on longer ones, but small planets are almost never kept, so the search says little about small planets here. Most rho Ophiuchi and Upper Scorpius stars have no TESS-SPOC light curve and could not be searched"
+  intro:
+    what: >-
+      Planets around very young stars, in the Pleiades cluster and the young groups in Scorpius-Centaurus,
+      Taurus and rho Ophiuchi, about 5 to 125 million years old.
+    why: >-
+      Young planets show what planets look like soon after they form, before they shrink, lose air or drift
+      inward. Few are known, because young stars are covered in big starspots that make their brightness swing
+      far more than a planet's dip. Our first young-star search (TTS-0077) found nothing and missed both known
+      young planets in its sample. The cleaning added on 29 Nov 2026 removes those spot swings first, and it
+      finds 11 of 16 known young planets instead of 3.
+    how: >-
+      For each star we take its TESS light curve, remove the starspot wiggles and look for small dips that
+      repeat. Cheap tests come first: is it a known signal, is the dip the same depth every time, is there a
+      hidden second eclipse (a sign of two stars). The same search on the light curve flipped upside down,
+      where no real dip can exist, sets how strong a signal must be to count, and fake planets planted in the
+      light curves measure how many real ones we would catch.
+  funnel:
+    - {label: Stars searched, n: 493, note: "real and upside-down; 191 more members (all rho Oph, most Upper Sco) have no TESS-SPOC light curve and are not measured"}
+    - {label: Signals that stood out, n: 299, note: "on 149 stars, above this sample's cutoffs (15.41 per season, raised from 12.0 by 4 upside-down signals; 14.86 all data)"}
+    - {label: Not already known, n: 254, note: "45 match a NASA pipeline detection on the same star"}
+    - {label: Passed the cheap gates, n: 0, note: "first failures: wavy light between dips 91, odd/even 69, second eclipse 57, too weak 33, other 4"}
+  completeness: "Realistic fake planets at 0.5-50 days: 0.7-4 Earth radii 8/60 found (95% range 7-24%), 0 passed the gates (under 5%); 4-10 Earth radii 15/40 found (24-53%), 9 passed (12-38%); at 0.5-3 days 6/12 passed (25-75%). No known planet in the sample. Source: searches/TTS-0087/data/numbers.json, injections.json, injections_4-10Re.json"
+  source: searches/TTS-0087/README.md
+  folders: [searches/TTS-0087/]
 - id: single-transit-k-dwarfs-s4
   number: TTS-0089
   name: Single transits around K dwarfs (slice 4, next 400 brightest)

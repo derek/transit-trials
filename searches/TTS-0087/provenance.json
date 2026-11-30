@@ -1,0 +1,47 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "-"
+ ],
+ "cutoffs": {
+  "coherent": 14.86,
+  "semi": 15.41
+ },
+ "git_dirty": true,
+ "git_sha": "385b65580eeaf08f5f3c42a8324178b7d2d37138",
+ "how": "ticmatch.py PLE,UCL,USCO,LCC,TAU,ROPH -> fetch.py (4 parts) -> srch.py K 4 (NUMBA_NUM_THREADS=1) -> triage.py run --floor 12 -> analyse.py run out --record -> toi_recovery.py (no TOI in sample); inject_run.py K 4 15 87 (0.7-4 Re) and RP_RE=4,10 inject_run.py K 4 10 88 -> record_inject.py ... --record",
+ "inputs": {
+  "searches/TTS-0087/data/list_all.csv": "2b2d396e3f478759c785be0c14d7b89850c351883ee682955b808612665b0827",
+  "searches/TTS-0087/data/sample.csv": "b34b1ac65417a1f41d392dbfd9ae517dbfd7d78b4fe64baf92fe1ce54b6e9824"
+ },
+ "light_curves": "TESS-SPOC FFI light curves via lccache (scripts/mastpatch.py: MAST download API route; shared-cache cap unchanged)",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "young-moving-groups-s2",
+ "search_code_sha": "ade7450 (search, triage, injections; tools/ unchanged at 385b655)",
+ "star_list": "Gagne et al. 2018 (BANYAN Sigma, ApJ 856, 23) bona fide members, VizieR J/ApJ/856/23/members; TIC v8.2 (IV/39/tic82) by 2MASS id via vizier.cfa.harvard.edu",
+ "toi_list_fetched_utc": "2026-11-29T05:59:14Z",
+ "unmeasured": 191,
+ "utc": "2026-11-30T01:34:54Z",
+ "verdict_runs": [
+  "2026-11-30_young-moving-groups-s2_28f11f (real)",
+  "2026-11-30_young-moving-groups-s2_86493a (inverted)",
+  "2026-11-30_young-moving-groups-s2_94fa02 (no light curve, unmeasured)",
+  "2026-11-30_young-moving-groups-s2_70de16 (fakes 0.7-4 Re)",
+  "2026-11-30_young-moving-groups-s2_f08980 (fakes 4-10 Re)"
+ ]
+}
