@@ -8,6 +8,7 @@ import json
 import glob
 import os
 import re
+import shutil
 import sys
 
 import markupsafe
@@ -2054,3 +2055,47 @@ def test_cases_page_map_rejects_a_bad_parallax(monkeypatch, tmp_path):
     case = {'verdict': 'survives', 'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
     with pytest.raises(site_build.SchemaError):
         site_build.case_map([{'id': 'planets', 'cases': [case]}])
+
+
+# ---- Share cards (30 Nov 2026: links preview well when shared) ----
+
+def _share_problems(out_dir):
+    """Every page built from base.html must name a share card that exists, is 1200x630 and has an absolute address."""
+    from PIL import Image
+    problems = []
+    for dirpath, _, files in os.walk(out_dir):
+        for f in files:
+            if not f.endswith('.html'):
+                continue
+            path = os.path.join(dirpath, f)
+            html = open(path, encoding='utf-8').read()
+            if 'noindex' in html:       # the moved-page stubs
+                continue
+            m = re.search(r'<meta property="og:image" content="([^"]*)"', html)
+            if not m or not m.group(1).startswith('https://'):
+                problems.append((path, 'no absolute og:image'))
+                continue
+            rel = m.group(1).split('/transit-trials/', 1)[1]
+            card = os.path.join(out_dir, rel)
+            if not os.path.exists(card) or Image.open(card).size != (1200, 630):
+                problems.append((path, f'card {rel} missing or not 1200x630'))
+            if 'name="twitter:card" content="summary_large_image"' not in html:
+                problems.append((path, 'no twitter card'))
+    return problems
+
+
+def test_every_page_has_a_share_card(built):
+    assert _share_problems(site_build.OUT) == []
+
+
+def test_case_and_search_pages_use_their_own_card(built):
+    for f in CASE_FILES:
+        slug = yaml.safe_load(open(f, encoding='utf-8'))['number'].lower()
+        assert f'https://derek.io/transit-trials/social/cases/{slug}.png' in read('cases', slug, 'index.html')
+    assert 'social/default.png' in read('index.html')
+
+
+def test_missing_share_card_is_caught(built, tmp_path):
+    shutil.copytree(site_build.OUT, tmp_path / 'o')
+    os.remove(tmp_path / 'o' / 'social' / 'default.png')
+    assert any('default.png' in why for _, why in _share_problems(str(tmp_path / 'o')))

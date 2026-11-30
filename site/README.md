@@ -313,3 +313,7 @@ headline is the mean and the range is printed under it. `adjusted: false` stops 
 hand-adjusted file (`data/fpp_adjusted.json`) on top. `superseded: [globs]` lists earlier run files that a
 later run replaced: they appear in the "Show every run" table and in one sentence, labelled as replaced,
 and are never the headline or a dot on the chart. `superseded_note` (required) says why they were replaced.
+
+## Share cards
+
+Links to the site preview with a picture (Open Graph and Twitter cards, 1200 x 630). `site/social.py` draws them at build time with Pillow from the same data as the pages: one default card, one per case (code name, catalogue id, tier, headline) and one per search, written to `social/` in the built site. A new case or search gets its card with no extra step. The meta tags are in `templates/base.html`; the site address they use is `url` in `content/site.yaml`. Fonts are Inter (SIL Open Font License) in `site/social/fonts/`.
