@@ -56,8 +56,8 @@ METRICS = {
     'pooled_null_false_alarms': ('fast', -1, 'upside-down signals from six searches on stars the cutoffs were NOT set on (906 stars) that pass every gate'),
     'small_planets_kept':   ('fast', +1, 'settled small TOI planets (answer key, development half) passing every quality gate'),
     'small_fps_caught':     ('fast', +1, 'settled small-TOI false positives (answer key, development half) rejected by a quality gate'),
-    'single_null_false_alarms': ('fast', -1, 'single dips: upside-down bumps from four searches (14,132 stars) passing every gate and the cutoff'),
-    'single_fakes_pass':    ('fast', +1, 'single dips: fake lone dips planted in K dwarfs (800, 2-6 Earth radii) passing every gate and the cutoff'),
+    'single_null_false_alarms': ('fast', -1, 'single dips: upside-down bumps from six searches (14,932 stars) passing every gate and the cutoff'),
+    'single_fakes_pass':    ('fast', +1, 'single dips: fake lone dips planted in K dwarfs (1,600 in four slices, 2-6 Earth radii) passing every gate and the cutoff'),
     'deep_toi_found':       ('deep', +1, 'known TOIs the real search finds again (of 24)'),
     'deep_toi_pass':        ('deep', +1, 'known TOIs found AND passing every quality gate'),
     'deep_null_false_alarms': ('deep', -1, 'upside-down real light curves: signals passing every gate'),
@@ -80,7 +80,7 @@ DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'dee
          'deep_long_toi_found': 49, 'deep_long_toi_pass': 49, 'deep_long_inject_found': 40, 'deep_long_inject_pass': 40,
          'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2, 'syn_planets_found': 15, 'syn_planets_pass': 15,
          'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906,
-         'single_fakes_pass': 800}
+         'single_fakes_pass': 1600}
 
 # Upside-down results of searches run on stars the frozen cutoffs were NOT derived from (the 500-star calibration
 # null and its re-runs are left out on purpose). Frozen list: add a search with a new baseline, never edit old ones.

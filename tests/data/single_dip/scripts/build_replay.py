@@ -21,7 +21,7 @@ for e in E:
     if e['st'] is None:
         s = data.star(e['tic'], gaia=False); e['st'] = dict(rad=s.get('rad'), mass=s.get('mass'), ra=s.get('ra'), dec=s.get('dec'))
 # K-slice A1 results already queried by s03 (first_fail A1 = hit; pass_all = no hit)
-for smp in ('TTS-0072', 'TTS-0081'):
+for smp in ('TTS-0072', 'TTS-0081', 'TTS-0084', 'TTS-0089'):
     f = f'{TT}/searches/{smp}/data/events.csv'
     S = pd.read_csv(f, keep_default_na=False)
     got = {}

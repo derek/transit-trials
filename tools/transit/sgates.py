@@ -1,6 +1,6 @@
 """Single-dip gates, driven by calibration/single_transit_gates_vN.yaml. Fail-closed.
 
-    cal = sgates.load(3)
+    cal = sgates.load(4)
     cuts = sgates.ses_cutoffs(cal, n_stars, {'short': [...], 'long': [...]})   # own upside-down survivors
     checks = sgates.evaluate(m, ev, star, cm_p, known, asteroid_status, cal, ses_cuts=cuts)
     outcome.first_failure(checks)    # None means every gate passed
@@ -8,7 +8,7 @@
 m: single.metrics(...) dict; ev: (t, dur_h, depth, ses, sector); star: dict(rad, mass);
 cm_p: common-mode Poisson p; known: dict(host=bool|None, tce_epoch=bool|None);
 asteroid_status: (status, hits) from asteroid.near, or None when not yet looked up (unmeasured).
-v3 (29 Nov 2026): the SES cutoff depends on the search (ses_cutoffs: number of stars and the search's own null);
+v3+ (29 Nov 2026; current v4): the SES cutoff depends on the search (ses_cutoffs: number of stars and the search's own null);
 without ses_cuts the SES gate is unmeasured. v2 keeps its fixed cutoffs.
 """
 import os

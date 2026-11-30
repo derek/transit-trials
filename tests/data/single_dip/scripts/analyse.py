@@ -13,6 +13,7 @@ from transit import sgates
 
 TT = _ROOT
 CAL2 = sgates.load(2)
+K_SLICES = [(f'TTS-00{n}', _os.path.join(_WORK, f'rg{n}', 'regated.jsonl')) for n in (72, 81, 84, 89)]
 
 
 def load_all():
@@ -40,7 +41,7 @@ def load_all():
         # star radius back from rp_re (P1 only) ; P2 needs rho: keep the stored P1/P2 outcomes
         E.append(dict(sample='TTS-0042', sign=r['sign'], ev=tuple(r['event']), m=r['metrics'], st=None, cm=ch['C1']['value'], kn=kn,
                       a1=a1, tic=r['tic'], stored=ch))
-    for smp, f in (('TTS-0072', _os.path.join(_WORK, 'rg72', 'regated.jsonl')), ('TTS-0081', _os.path.join(_WORK, 'rg81', 'regated.jsonl'))):
+    for smp, f in K_SLICES:
         for l in open(f):
             r = json.loads(l)
             if r.get('what') != 'event':
@@ -52,7 +53,7 @@ def load_all():
 
 def load_fakes():
     F = []
-    for smp, f in (('TTS-0072', _os.path.join(_WORK, 'rg72', 'regated.jsonl')), ('TTS-0081', _os.path.join(_WORK, 'rg81', 'regated.jsonl'))):
+    for smp, f in K_SLICES:
         for l in open(f):
             r = json.loads(l)
             if r.get('what') == 'fake':

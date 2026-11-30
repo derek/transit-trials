@@ -1,12 +1,12 @@
 """Replay the single-dip gates on stored measurements (tests/data/single_dip/replay.csv.gz), for the scorecard.
 
-In plain words: every lone dip (and every upside-down bump) that the four single-dip searches so far scored above 7,
-and every fake dip planted in the two K-dwarf slices, was measured once with the shared code and stored. Any version
+In plain words: every lone dip (and every upside-down bump) that the six single-dip searches so far scored above 7,
+and every fake dip planted in the four K-dwarf slices, was measured once with the shared code and stored. Any version
 of the single-dip cutoffs file can then be judged on all of them in seconds: how many upside-down bumps would pass
 (false alarms), how many fakes would pass, and what cutoff each search would have used.
 
 Samples (stars searched): TTS-0013 Sun-like dwarfs (12,820; events stored above SES 15 for dips under 6 h, 10 for
-longer), TTS-0042 Gaia companion hosts (512), TTS-0072 and TTS-0081 K dwarfs (400 each; events above SES 7).
+longer), TTS-0042 Gaia companion hosts (512), TTS-0072, TTS-0081, TTS-0084 and TTS-0089 K dwarfs (400 each; events above SES 7).
 A1 (SkyBoT asteroid look-up) was queried for every event that passes all other gates with C10 switched off; an
 event never looked up counts as passing A1 here for upside-down bumps (worst case) and for planted fakes.
 
@@ -22,8 +22,8 @@ from .outcome import num
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPLAY = os.path.join(HERE, 'tests', 'data', 'single_dip', 'replay.csv.gz')
-N_STARS = {'TTS-0013': 12820, 'TTS-0042': 512, 'TTS-0072': 400, 'TTS-0081': 400}
-FAKE_SAMPLES = ('TTS-0072', 'TTS-0081')
+N_STARS = {'TTS-0013': 12820, 'TTS-0042': 512, 'TTS-0072': 400, 'TTS-0081': 400, 'TTS-0084': 400, 'TTS-0089': 400}
+FAKE_SAMPLES = ('TTS-0072', 'TTS-0081', 'TTS-0084', 'TTS-0089')
 MKEYS = ['cov_in', 'cov_L', 'cov_R', 'edge_d', 'n_badflag', 'bkg_z', 'cen_z', 'asym_z', 'flare_n', 'dep_z', 'depth', 'var_ratio']
 
 

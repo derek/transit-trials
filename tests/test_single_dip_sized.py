@@ -1,4 +1,4 @@
-"""Single-dip gates v3 (calibration/single_transit_gates_v3.yaml): cutoff sized by the number of stars searched,
+"""Single-dip gates v3/v4 (calibration/single_transit_gates_v3.yaml, v4 = v3 rules with two more pooled searches): cutoff sized by the number of stars searched,
 C10 quiet-star cut 5.0, and the scorecard replay of stored single-dip measurements (tools/transit/sreplay.py).
 
 go-red: every v3 gate stops its broken case; the sized cutoff never drops below the search's own null; the replay
@@ -15,7 +15,7 @@ from transit import sgates, sreplay  # noqa: E402
 from transit.outcome import first_failure, all_pass  # noqa: E402
 import test_toolkit_single_gates as v2t  # noqa: E402
 
-V2, V3 = sgates.load(2), sgates.load(3)
+V2, V3, V4 = sgates.load(2), sgates.load(3), sgates.load(4)
 CUTS = {'short': 25.0, 'long': 16.0}
 
 
@@ -82,17 +82,31 @@ def D():
 def test_replay_reproduces_the_v2_searches(D):
     r = sreplay.replay(V2, D)
     # numbers recorded by the searches themselves (searches/TTS-0072, TTS-0081 numbers.json; TTS-0013 report)
-    assert r['fakes_pass_by_sample'] == {'TTS-0072': 53, 'TTS-0081': 40}
+    assert r['fakes_pass_by_sample'] == {'TTS-0072': 53, 'TTS-0081': 40, 'TTS-0084': 53, 'TTS-0089': 32}
+    assert r['null_survivors']['TTS-0084']['short'][-1] == 24.5
     assert r['null_survivors']['TTS-0072']['short'][-1] == 23.04 and r['null_survivors']['TTS-0081']['short'][-1] == 11.68
     assert r['null_survivors']['TTS-0013']['short'][-1] == 30.93
     assert {x['tic'] for x in r['real_above_cut']} >= {193980106, 66692069, 92026919}
     assert r['null_false_alarms'] == 0
 
 
-def test_v3_replay_no_worse(D):
-    a, b = sreplay.replay(V2, D), sreplay.replay(V3, D)
-    assert b['null_false_alarms'] == 0 and b['fakes_pass'] >= a['fakes_pass']
+def test_v3_v4_replay_no_worse_than_v2(D):
+    a, b, c = sreplay.replay(V2, D), sreplay.replay(V3, D), sreplay.replay(V4, D)
+    assert b['null_false_alarms'] == 0 and c['null_false_alarms'] == 0
+    assert c['fakes_pass'] >= a['fakes_pass'] and b['fakes_pass'] >= c['fakes_pass']    # v4's higher floor costs a few
     assert b['cuts']['TTS-0072']['short'] == pytest.approx(23.04)
+    assert c['cuts']['TTS-0072']['short'] == pytest.approx(24.5)
+
+
+def test_v4_rules_equal_v3_except_the_pool():
+    for g3, g4 in zip(V3['gates'], V4['gates']):
+        if g3['id'] == 'SES':
+            assert {k: v for k, v in g3.items() if k != 'pool'} == {k: v for k, v in g4.items() if k != 'pool'}
+            assert [p['name'] for p in g4['pool']][:4] == [p['name'] for p in g3['pool']]
+        else:
+            assert g3 == g4
+    assert sgates.ses_floor(V4, 400, 'short') == pytest.approx(24.5)
+    assert sgates.ses_floor(V4, 12820, 'short') == pytest.approx(30.93)
 
 
 def test_go_red_without_own_null_the_replay_sees_false_alarms(D):
