@@ -1,0 +1,44 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "scripts/select_from_verdicts.py",
+  "scripts/stored_numbers_check.py",
+  "scripts/remeasure.py data/oot_only_rows.csv remeasured.jsonl 4",
+  "scripts/legacy.py",
+  "scripts/analyse.py",
+  "scripts/record_verdicts.py",
+  "scripts/supersede_old_rows.py",
+  "scripts/density_rule_outs.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "ff45f94ddbdcc0c469f2e19b9bc98c613bc46324",
+ "inputs": {
+  "searches/TTS-0088/data/by_search.csv": "e98155d0443e3c0ad191a3bc33b5b09c7a2a6704bd835fa95237ca230f438076",
+  "searches/TTS-0088/data/density_fails.csv": "449736a367ad57d9746c318122f1c4853ae44abffcbd4be73c5e030548506297",
+  "searches/TTS-0088/data/legacy_remeasured.jsonl.gz": "0f2a75a9356294fcc406ec941568503dbb18728291a2b6b9a88d92bf87009fa1",
+  "searches/TTS-0088/data/legacy_summary.csv": "41c918f4ecdc7b4420c16ece737ac84e65871944651097bb52a66a66b3c3a52e",
+  "searches/TTS-0088/data/numbers.json": "f2f0062ce19ed311c027d7a0dd76a9b01391468b1dfdda03e3bebbb2d323042a",
+  "searches/TTS-0088/data/oot_only_rows.csv": "70e308f90b09560f222fc548d011cfcf04014f11c447efc399bfb69e85107bc8",
+  "searches/TTS-0088/data/remeasured.jsonl.gz": "0103ddf2ee42b457003bc80fdc8028bbf8209b46080c210bffa071e5f207c840",
+  "searches/TTS-0088/data/remeasured_summary.csv": "f038a08e464bb113cee6e41338180e4b8950a3c9f0cf8ffc395e19119d6cce60"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "revet-flatness-v7",
+ "unmeasured": 9,
+ "utc": "2026-11-30T00:51:14Z"
+}

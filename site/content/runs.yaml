@@ -2252,3 +2252,29 @@
     n: 0
   completeness: 'Planted box-shaped second pairs above the all-data cutoff (412.9, set by brightness waves): 0.3% deep 2/15 (4-38%), 1% 4/15 (11-52%), 3% 4/15 (11-52%); search stage only. Known four-star TGV-87 found at score 544. Source: searches/TTS-0086/numbers.json'
   source: searches/TTS-0086/README.md
+- id: revet-flatness-v7-2026-11-30
+  number: TTS-0088
+  name: Re-checking signals thrown out by the old flatness test
+  date: 2026-11-30
+  kind: planets
+  sample: "Every stored signal from 27 earlier planet searches (25 with the shared toolkit, plus planet runs 2 and 3) that had been ruled out by the flatness test and nothing else: 327 real signals on 206 stars, and 371 from the upside-down copies"
+  result: "No lost candidate. Re-measured with today's code and judged with the fixed flatness test, none of the 327 real signals passes the cheap checks. One upside-down signal now passes them, a false alarm that shows the fixed test needs its upside-down check redone with today's code"
+  intro:
+    what: >-
+      Not a new hunt: a second look at old rejections. Many signals in earlier searches were thrown out by one
+      check, the flatness test, which asks whether the light is steady between dips.
+    why: >-
+      A blind test showed that this check threw out real planets about as often as false alarms, and it was
+      fixed on 29 November. Searches judged with the old check could have missed a planet, so their "nothing
+      found" needed checking again.
+    how: >-
+      We take every stored signal that failed only the flatness test, re-measure it on the saved light curve
+      with today's code, and judge it with the fixed test, without searching again. The upside-down copies of
+      the data get exactly the same treatment, so we can see how often the fixed test lets a false alarm through.
+  funnel:
+    - {label: Signals that failed only the flatness test, n: 327, note: "real, on 206 stars; plus 371 upside-down, treated the same way"}
+    - {label: Re-measured, n: 322, note: "5 not measured: no TESS-SPOC light curve"}
+    - {label: Flat enough under the fixed test, n: 33}
+    - {label: Passed every cheap vetting test, n: 0, note: "1 upside-down signal passed: a false alarm (TIC 30270183)"}
+  completeness: "Not a search. Sensitivity is that of each original search; this re-check only removes the old flatness test as a reason for rejection. Real signals passing: 0 of 322 (under 0.9%). Source: searches/TTS-0088/data/numbers.json"
+  source: searches/TTS-0088/README.md
