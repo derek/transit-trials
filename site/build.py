@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 import art as artlib  # noqa: E402
 import charts as chartlib  # noqa: E402
 import interest as interestlib  # noqa: E402
+import social  # noqa: E402
 
 OUT = os.path.join(HERE, '_site')
 # The typed schema for case.yaml (site/case.schema.json): every field, its type and its allowed values.
@@ -1932,6 +1933,18 @@ MOVED = {
 
 
 
+def share_meta(site, out, ctx):
+    """Where a page lives on the web and which share card it uses (cases and searches have their own)."""
+    url = site['url'].rstrip('/') + '/' + re.sub(r'index\.html$', '', out)
+    if 'case' in ctx:
+        card = f'social/cases/{ctx["case"]["slug"]}.png'
+    elif 'run' in ctx:
+        card = f'social/searches/{ctx["run"]["slug"]}.png'
+    else:
+        card = 'social/default.png'
+    return {'url': url, 'image': site['url'].rstrip('/') + '/' + card}
+
+
 def build():
     site = load_yaml(os.path.join(HERE, 'content', 'site.yaml'))
     tests = load_yaml(os.path.join(HERE, 'content', 'tests.yaml'))
@@ -2066,12 +2079,13 @@ def build():
         pages.append((f'searches/{r["slug"]}/index.html', 'search.html',
                       {'run': r, 'newer': runs_new[i - 1] if i else None,
                        'older': runs_new[i + 1] if i + 1 < len(runs_new) else None}))
+    social_n = social.make_all(OUT, site, cases, runs_new)
     for out, tpl, ctx in pages:
         depth = out.count('/')
         root = '../' * depth if out != '404.html' else site['base_path']
         path = os.path.join(OUT, out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        html = env.get_template(tpl).render(root=root, page=out, **ctx)
+        html = env.get_template(tpl).render(root=root, page=out, share=share_meta(site, out, ctx), **ctx)
         html = linkpaths(html, site['repo'])
         if out.startswith('learn/') and out != 'learn/index.html':
             words = len(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style|svg)\b.*?</\1>', ' ', html.split('<main', 1)[1].split('</main>', 1)[0], flags=re.S)).split())
@@ -2083,7 +2097,7 @@ def build():
               'headline': c['headline'], 'url': f'cases/{c["slug"]}/'} for c in cases]
     with open(os.path.join(OUT, 'cases.json'), 'w', encoding='utf-8') as fh:
         json.dump(index, fh, indent=1)
-    return {'pages': len(pages), 'cases': len(cases), 'out': OUT}
+    return {'pages': len(pages), 'cases': len(cases), 'out': OUT, 'cards': social_n}
 
 
 if __name__ == '__main__':

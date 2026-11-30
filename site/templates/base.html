@@ -6,6 +6,20 @@
 <title>{% block title %}{{ site.title }}{% endblock %}</title>
 <meta name="description" content="{% block desc %}{{ site.tagline }}{% endblock %}">
 <meta name="color-scheme" content="dark light">
+<link rel="canonical" href="{{ share.url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.title()|striptags|trim }}">
+<meta property="og:description" content="{{ self.desc()|striptags|trim }}">
+<meta property="og:url" content="{{ share.url }}">
+<meta property="og:image" content="{{ share.image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ self.title()|striptags|trim }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ self.title()|striptags|trim }}">
+<meta name="twitter:description" content="{{ self.desc()|striptags|trim }}">
+<meta name="twitter:image" content="{{ share.image }}">
 <script>try{var t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="{{ root }}{{ asset('style.css') }}">
 <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
