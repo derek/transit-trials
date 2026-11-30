@@ -2309,6 +2309,48 @@
   completeness: "Realistic fake planets at 0.5-50 days: 0.7-4 Earth radii 8/60 found (95% range 7-24%), 0 passed the gates (under 5%); 4-10 Earth radii 15/40 found (24-53%), 9 passed (12-38%); at 0.5-3 days 6/12 passed (25-75%). No known planet in the sample. Source: searches/TTS-0087/data/numbers.json, injections.json, injections_4-10Re.json"
   source: searches/TTS-0087/README.md
   folders: [searches/TTS-0087/]
+- id: single-transit-k-dwarfs-s4
+  number: TTS-0089
+  name: Single transits around K dwarfs (slice 4, next 400 brightest)
+  date: 2026-11-30
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff from the upside-down
+    copy of the search. Seven of the eight real dips that passed the tests are the shallow second eclipses of one
+    eclipsing binary star we already knew (TIC 307361219, a 23.83-day orbit). The search is weak for small planets:
+    about a quarter of fake 6-Earth-radius transits and none of the 2- or 3-Earth-radius ones were recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      fourth slice took the next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      the cooler ones and the least explored. On a smaller star, the same planet blocks a bigger share of the
+      light, so its dip is easier to see.
+    how: >-
+      We scan each star's light curve for a single dip lasting 2 to 15 hours. Each dip then goes through cheap
+      tests that throw out the usual impostors: known planets, camera glitches, asteroids, starspots and light
+      from a neighbouring star. We run the same search on an upside-down copy of every light curve. Nothing
+      real makes a bump, so the strongest bump that gets through tells us how strong a dip has to be before we
+      take it seriously. Fake planets planted in the data show what the search can actually find.
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 2551
+    note: score above 7; upside-down copy 2,197 bumps
+  - label: Passed every vetting test
+    n: 8
+    note: 'upside-down copy: 8; 7 of the real ones are second eclipses of the binary TIC 307361219'
+  - label: Above the upside-down cutoff
+    n: 0
+    note: cutoffs 30.93 under 6 h, 11.03 for 6 h and longer
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 0/100 (under 3.7%), 4 Re 8/100 (4-15%),
+    6 Re 24/100 (17-33%). Source: searches/TTS-0089/numbers.json'
+  source: searches/TTS-0089/README.md
 - id: etv-full-frame-2026-11-30
   number: TTS-0090
   name: Third-star timing from full-frame images (the sweep's leftover 600 pairs)
