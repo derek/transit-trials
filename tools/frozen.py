@@ -4,7 +4,8 @@ In plain words: once a set of cutoffs has been used for a run, it must never cha
 results can no longer be reproduced or trusted. calibration/REGISTRY.csv lists every cutoff
 file with its SHA-256 fingerprint. This check fails if a registered file was edited, if a
 calibration file is missing from the registry, or if the registry itself lost or changed a
-row (it is append-only: new versions are added, old rows stay).
+row (it is append-only: new versions are added, old rows stay). The project's DIPLO rule file and configs in
+rules/ (since DIPLO 0.2) are frozen the same way.
 
     python3 tools/frozen.py            # check
     python3 tools/frozen.py --add calibration/periodic_gates_v3.yaml "why this version exists"
@@ -44,7 +45,7 @@ def problems(base_ref='origin/main'):
             out.append(f"{r['file']} is registered but missing")
         elif sha256(p) != r['sha256']:
             out.append(f"{r['file']} CHANGED after it was frozen. Restore it and add a new version instead")
-    for p in sorted(glob.glob(os.path.join(ROOT, 'calibration', '*.yaml'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, 'calibration', '*.yaml')) + glob.glob(os.path.join(ROOT, 'rules', '*.yaml'))):
         rel = os.path.relpath(p, ROOT)
         if rel not in seen:
             out.append(f"{rel} is not registered (run tools/frozen.py --add {rel} 'note')")
