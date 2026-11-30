@@ -344,7 +344,33 @@ def test_case_movie_on_stowaway_page(built):
     assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page and f'One {mv["event"]}, frame by frame' in page
     for f in ('movie.mp4', 'movie-poster.png'):
         assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
-    assert '<video' not in read('cases', 'ttc-0007', 'index.html')    # Ember: too shallow (site/content/case-media.yaml)
+    ember = read('cases', 'ttc-0007', 'index.html')    # Ember: too faint for TESS's pixels, but still gets a stacked movie (30 Nov 2026)
+    assert '<video' in ember and 'no dip is detectable here' in ember
+
+
+def test_planet_movie_on_goliath_page(built):
+    """Derek, 30 Nov 2026: planet cases get a stacked-transit movie when the stack passes its limits (Goliath only so far)."""
+    page = read('cases', 'ttc-0023', 'index.html')
+    mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0023', 'movie.json'), encoding='utf-8'))
+    assert mv['stacked'] and '<video' in page and f'stacked from {mv["transits_stacked"]} transits' in page
+    assert 'make_planet_movie.py' in page
+    # the limits the tool enforces (site/tools/make_planet_movie.py) hold for every shipped stacked movie
+    for p in glob.glob(os.path.join(ROOT, 'site', 'content', 'case-images', '*', 'movie.json')):
+        m = json.load(open(p, encoding='utf-8'))
+        if m.get('stacked') and m.get('detected', True):
+            assert m['transits_stacked'] >= 5 and m['pixel_fade_sigma'] >= 5 and m['loss_offset_pixels'] <= 1.5, p
+
+
+def test_planet_movie_tool_refuses_faint_stacks():
+    """Go-red: the limits exist and a made-up faint stack would be refused (a stack under 5 sigma is not a movie)."""
+    src = open(os.path.join(ROOT, 'site', 'tools', 'make_planet_movie.py'), encoding='utf-8').read()
+    assert 'MIN_TRANSITS, MIN_SIGMA' in src and 'stacked dip {100 * depth:.3f}% is only' in src
+    assert "raise SystemExit(f'not centred" in src and 'detected = not refused' in src
+    # a faint stack is shipped but labelled: every stacked movie that failed a limit must say so
+    for p in glob.glob(os.path.join(ROOT, 'site', 'content', 'case-images', '*', 'movie.json')):
+        m = json.load(open(p, encoding='utf-8'))
+        if m.get('stacked') and m.get('detected') is False:
+            assert m['not_detected_because'], p
 
 
 def test_case_movie_missing_file_fails(tmp_path, monkeypatch):

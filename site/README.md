@@ -214,6 +214,8 @@ drifts and scattered light don't show as change. Eclipsing pairs and triples say
 noise, so only events you can see by eye get a movie. Run by hand (it needs MAST through the shared cache);
 the output is committed. The build refuses a `movie.json` whose files are missing.
 
+Planet-type cases (dip too small to see in one image) use `python3 site/tools/make_planet_movie.py <folder>` instead: it stacks every clean transit of one camera orientation and plays the stack with the brightness chart (`movie.json` has `stacked: true`, `detected`, `transits_stacked`, the pixel fade and its error). `--faint` ships the movie even when the stack misses its limits (the caption then says no dip is detectable); `--scan-t0` finds a transit time from the images when none is on file. Rules: docs/PROCESS_GUIDE.md, "Case media".
+
 Movies so far (28 Nov 2026; Derek asked for one wherever possible): Graze, Metronome, Stowaway, Jitter,
 Trinity, Carousel, Waltz, Anchor, Beacon. The commands are in each `movie.json`. Every other case's dip is
 too shallow in a single TESS pixel (Ember's 2.9% transit fades its pixel by about 1%, under the frame noise;

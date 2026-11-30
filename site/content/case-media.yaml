@@ -6,28 +6,10 @@
 #     listed under no_orbit_player.
 # Each entry needs a reason from the list in site/build.py (MEDIA_REASONS) and a note saying what was checked.
 # An entry for a case that has since got its movie or player fails the build, so the list stays true.
-# How to decide: docs/PROCESS_GUIDE.md, "Case media".
+# How to decide: docs/PROCESS_GUIDE.md, "Case media". Planet-type cases get the stacked-transit movie (site/tools/make_planet_movie.py,
+# 30 Nov 2026). Derek, 30 Nov 2026: every page gets a movie; where the stack is too faint (--faint) the page says no dip is detectable.
+# Only a case with no TESS full-frame images or no usable transit time belongs in no_movie.
 
-no_movie:
-  TTC-0007: {reason: too-shallow, note: "Ember: 2.9% dip, about 1% in its blended TESS pixel against 0.8% frame noise (checked 28 Nov 2026, PR #184)."}
-  TTC-0008: {reason: too-shallow, note: "Duet: 0.05% dip (case.yaml facts)."}
-  TTC-0009: {reason: too-shallow, note: "Marathon: 0.14% dip (case.yaml facts)."}
-  TTC-0010: {reason: too-shallow, note: "Swing: 0.77% dip (case.yaml facts)."}
-  TTC-0011: {reason: too-shallow, note: "Scorch: 0.04-0.05% dip (case.yaml facts)."}
-  TTC-0012: {reason: too-shallow, note: "Solo: one 0.68% dip (case.yaml facts)."}
-  TTC-0013: {reason: too-shallow, note: "Pebble: 0.06% dip (case.yaml facts)."}
-  TTC-0014: {reason: too-shallow, note: "Shadow: 0.15% dip (case.yaml facts)."}
-  TTC-0015: {reason: too-shallow, note: "Blaze: 0.26% dip (case.yaml facts)."}
-  TTC-0016: {reason: too-shallow, note: "Decoy: 0.15% dip in the target's light (case.yaml facts)."}
-  TTC-0017: {reason: too-shallow, note: "Coinflip: 0.06% dip (case.yaml facts)."}
-  TTC-0018: {reason: too-shallow, note: "Stray: 0.10% dip in the target's light (case.yaml facts)."}
-  TTC-0019: {reason: too-shallow, note: "Sway: 0.5% eclipses (case.yaml summary)."}
-  TTC-0020: {reason: too-shallow, note: "Mask: 1.4% fade in its TESS pixel (checked 28 Nov 2026, PR #184)."}
-  TTC-0021: {reason: too-shallow, note: "Dusk: 0.34% dip (case.yaml facts)."}
-  TTC-0022: {reason: too-shallow, note: "Outpost: 0.2% dip (case.yaml facts)."}
-  TTC-0023: {reason: too-shallow, note: "Goliath: 1.08% dip (case.yaml facts)."}
-  TTC-0024: {reason: too-shallow, note: "Sprint: 1.4% dip before removing neighbours' light (case.yaml facts)."}
-  TTC-0025: {reason: too-shallow, note: "Whisper: 0.05% dip (case.yaml facts)."}
-  TTC-0031: {reason: too-shallow, note: "Cinder: 1.9% fade in its TESS pixel against 0.5% frame noise, sector 97 (make_case_movie.py refused, 29 Nov 2026)."}
+no_movie: {}
 
 no_orbit_player: {}   # every star system has one (29 Nov 2026)
