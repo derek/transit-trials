@@ -1,0 +1,40 @@
+{
+ "calibration": {
+  "calibration/single_transit_gates_v2.yaml": "99e152674b6ec395284ba888b51ac51c56eaa03e63f0d714179f4520600941c4"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "70a7e7fb1116f4dffda39ec39707ab475532cf08",
+ "inputs": {
+  "searches/TTS-0094/data/events.csv": "6e3d95af5de496bf7f8e3b135b6807bf161bfc4e0715735204c99e4cc3eab9d0",
+  "searches/TTS-0094/data/inject.jsonl": "4cbdc10bfff106be51ef096c05c2cc0dc65e8cdb34ae64d9824eb56032af1af6",
+  "searches/TTS-0094/data/not_yet_searched.csv": "9803fec1a6d000e480ceff93907dd82c5a45550943fed0052f73b650740b496b",
+  "searches/TTS-0094/data/sample.csv": "7b8bd5fef346db6adb2ead6cca37b0aa11a6c28d24f3ebfb86cc04bfe599ecc8",
+  "searches/TTS-0094/data/search.jsonl.gz": "103b60b5af2667c1734d3b41f096296ec02402fd8ea3654d2e4ab7c8ff83cb9a"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_sample.py; s02_search.py (4 workers); s03_gates.py; s04_inject.py 100 94; s05_analyse.py; s06_verdicts.py",
+ "sample": "single-transit-k-dwarfs-s6",
+ "source_list": "searches/TTS-0093/data/not_yet_searched.csv",
+ "unmeasured": 0,
+ "utc": "2026-11-30T05:01:57Z",
+ "verdict_runs": [
+  "2026-11-30_single-transit-k-dwarfs-s6_15eb45",
+  "2026-11-30_single-transit-k-dwarfs-s6_198412"
+ ]
+}
