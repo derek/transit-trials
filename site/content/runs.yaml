@@ -2278,3 +2278,35 @@
     - {label: Passed every cheap vetting test, n: 0, note: "1 upside-down signal passed: a false alarm (TIC 30270183)"}
   completeness: "Not a search. Sensitivity is that of each original search; this re-check only removes the old flatness test as a reason for rejection. Real signals passing: 0 of 322 (under 0.9%). Source: searches/TTS-0088/data/numbers.json"
   source: searches/TTS-0088/README.md
+- id: etv-full-frame-2026-11-30
+  number: TTS-0090
+  name: Third-star timing from full-frame images (the sweep's leftover 600 pairs)
+  date: 2026-11-30
+  kind: stars
+  sample: "The 600 eclipsing pairs that the third-star sweep (TTS-0074) skipped because TESS saw them in fewer than 3 sectors of 2-minute data, timed from TESS's full-frame pictures instead (TESS-SPOC or QLP light curves, 30-, 10- and 3.3-minute exposures)"
+  result: "No new third-star candidate. 17 pairs show eclipse-timing changes more than 5 times larger than copies of their own eclipses, but none has enough separate seasons of data to pin down a third star's orbit; they are kept as leads for later TESS years and Gaia DR4. Carousel, timed from its full-frame data alone, gave the same wobble as its 2-minute data"
+  intro:
+    what: >-
+      Hidden third stars around eclipsing pairs, in the 600 pairs the third-star sweep had to skip because TESS
+      only recorded them in its wider, coarser full-frame pictures. A third star circling a pair tugs it nearer
+      to us and then farther away, so the eclipses arrive a few minutes early, then a few minutes late, in a slow
+      repeating pattern.
+    why: >-
+      Triple stars have been one of the project's strongest themes. Any orbit written down before Gaia's data
+      release on 2 Dec 2026 becomes a test made in advance: if the third star is real, Gaia should see the pair
+      wobble with the same period.
+    how: >-
+      We check each pair's true period, time every eclipse and look for a repeating early/late pattern. Copies
+      of each pair's own eclipse are planted in quiet parts of its light curve at a perfectly steady period and
+      timed the same way; a real signal has to beat its own copies by a wide margin. Survivors get an orbit fit
+      and planted fake wobbles.
+  funnel:
+    - {label: Stars searched, n: 600, note: "eclipsing pairs; 143 had fewer than 3 sectors of full-frame data"}
+    - {label: Eclipsing pairs timed, n: 431, note: "25 unmeasured; 1 period under 0.2 d"}
+    - {label: Enough sectors for a wobble score, n: 108}
+    - {label: Above the sample's null cutoff, n: 53}
+    - {label: Wobble 5x larger than the star's own fakes, n: 17, note: "6 unmeasured"}
+    - {label: Orbit pinned down and third-star-like, n: 0, note: "1 passed the sorting rules but a period re-scan found no single orbit"}
+  completeness: "Each shortlisted pair's noise ceiling comes from 12 copies of its own eclipse; for TIC 363933313 planted wobbles came back in 6 of 9 tries (35-88%). 323 of the 431 timed pairs had fewer than 5 sectors with timed eclipses and could not be scored. Source: searches/TTS-0090/data/ceiling_result.csv"
+  source: searches/TTS-0090/README.md
+  folders: [searches/TTS-0090/]
