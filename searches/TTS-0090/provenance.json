@@ -1,0 +1,47 @@
+{
+ "calibration": {},
+ "catalogue": "Prsa+2022 J/ApJS/258/16 rows from searches/TTS-0074/data/targets.csv",
+ "command": [
+  "scripts/fetch_ffi.py",
+  "scripts/known.py",
+  "scripts/batch.py",
+  "scripts/null_batch.py 1",
+  "scripts/null_batch.py 12",
+  "scripts/fit_pool.py",
+  "scripts/scan1.py 363933313",
+  "scripts/inject.py",
+  "scripts/record_verdicts.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "9180147e16355762c4941e21a784a95d07d7650e",
+ "inputs": {
+  "searches/TTS-0090/data/ceiling12.csv": "2e085f5f1dffd2c52691b819ff06e35f4dcc1937370e7f7667539b93fca5454a",
+  "searches/TTS-0090/data/etv_summary.csv": "7816677749b1061d18401b648e9460f2b77a032ef6c31f4588ced71fc1b82172",
+  "searches/TTS-0090/data/null_sample.csv": "6978746aa87cd290849bc61386652a8b17b2c2f1582ec8fe2e143717c2d7eb8b",
+  "searches/TTS-0090/data/sort17.csv": "490d8d442a3bacf349fbba0b3659c32f708bbebe7bb25e91b25eacf34a525965",
+  "searches/TTS-0090/data/targets.csv": "0be4b74a51348c1b17f237f9868bfca9915dca6bb10841629ee3f84026df1783"
+ },
+ "light_curves": "lccache tess-spoc (PDCSAP) else qlp (SAP) per sector",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "etv-ffi-2026-11-30",
+ "unmeasured": {
+  "ceiling_under_6_copies": 6,
+  "period_check": 9,
+  "timing_failed": 16
+ },
+ "utc": "2026-11-30T01:08:13Z",
+ "verdicts_run": "2026-11-30_etv-ffi-2026-11-30_2881e2 (supersedes _8dc468, written under the wrong search number)"
+}
