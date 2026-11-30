@@ -47,6 +47,10 @@ lost, restore the ledger from that copy (docs/RECOVERY.md).
   (what the cheap tests and the upside-down check do). Derek is not an astronomer; no jargon without a
   one-line explanation. This intro is the one message every run sends, even a run that ends as a clean
   negative; after it, section 4 below decides whether to write again.
+- **Save the intro with the search (Derek, 30 Nov 2026).** Put the same intro in the search's entry in
+  `site/content/runs.yaml` as `intro: {what, why, how}` (what it looks for / why it matters / how it works),
+  edited for the page: "we" rather than "I", no "I'll write again" line. The search's web page shows it under
+  "About this search", and the site build stops on a search without one (site/README.md, "Adding a search").
 
 ## 2. Work cheaply (Derek's standing rule: triage gates first)
 - **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). The
