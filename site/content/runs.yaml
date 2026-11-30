@@ -2441,3 +2441,46 @@
     - {label: Passed the deep tests, n: 0, note: "TIC 40893005: not seen again in the hold-out half; pixel and LEO-Vetter tests not measured"}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 8/20 (22-61%). Source: searches/TTS-0092/data/injections.json"
   source: searches/TTS-0092/README.md
+- id: single-transit-k-dwarfs-s5
+  number: TTS-0093
+  name: Single transits around K dwarfs (slice 5, next 400 brightest)
+  date: 2026-11-30
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff (the frozen value, which
+    is higher than the strongest bump in the upside-down copy of the search). Seven real dips passed every test, all below the cutoff (the strongest scored 10.44 against
+    11.03). The search is weak for small planets: about a quarter of fake 6-Earth-radius transits, 4 in 100 of the
+    3-Earth-radius ones and none of the 2-Earth-radius ones were recovered'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit (months to a year) crosses its star so rarely that TESS often catches only one dip. This
+      fifth slice took the next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. Long-orbit planets are
+      the ones most like the planets in our own Solar System, and the least well counted. On a smaller star,
+      the same planet blocks a bigger share of the light, so its dip is easier to see.
+    how: >-
+      We scan each star's light curve for a single dip lasting 2 to 15 hours. Each dip then goes through cheap
+      tests that throw out the usual impostors: known planets and NASA detections, moments when the whole camera
+      was disturbed, gaps and messy data, asteroids, starspots and light from a neighbouring star. We run the
+      same search on an upside-down copy of every light curve. Real stars do not make transit-shaped bumps, so
+      the strongest bump that gets through tells us how strong a dip has to be before we take it seriously.
+      Fake planets planted in the data show what the search can actually find.
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 2101
+    note: score above 7; upside-down copy 1,773 bumps
+  - label: Passed every vetting test
+    n: 7
+    note: 'upside-down copy: 6; all seven real dips are long and shallow (8-15 h, 0.10-0.23%)'
+  - label: Above the cutoff
+    n: 0
+    note: frozen cutoffs 30.93 under 6 h, 11.03 for 6 h and longer (both above the upside-down maxima 12.18 and 7.36); best real dip 10.44
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 4/100 (1.6-9.8%), 4 Re 15/100 (9.3-23.3%),
+    6 Re 24/100 (16.7-33.2%). Source: searches/TTS-0093/numbers.json'
+  source: searches/TTS-0093/README.md
