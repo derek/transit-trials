@@ -1,4 +1,4 @@
-# TTS-0092: long-lasting transits around bright subgiant stars, southern continuous-viewing zone, slice 3 (partial run: one signal waits for its deep tests)
+# TTS-0092: long-lasting transits around bright subgiant stars, southern continuous-viewing zone, slice 3 (one signal followed up with deep tests: not a candidate)
 
 **In plain words:** we searched the next 32 bright subgiants (stars a little heavier than the Sun that have used
 up the hydrogen in their cores and swollen to about twice its size) near the south ecliptic pole, where TESS
@@ -51,6 +51,39 @@ fraction of a day to a few days (so-called γ Doradus pulsations), and such a st
 once. So the most likely reading is one more pulsation period, not a planet; the deep tests decide.
 The upside-down copy of this star does not show the 0.5373 d period above the noise floor.
 
+### Deep tests on TIC 40893005 (follow-up run, 30 Nov 2026 02:50-03:35 UTC)
+
+**Result: not a candidate. The signal stays an unconfirmed signal: the deep tests could not confirm it, and the
+strongest clue says it is not a steady transit.** The dip does not show up again in the half of the data that did not
+set its timing (hold-out test: S/N 0.7 there, depth only 0.18 of the other half's; a steady dip should give S/N 3 or
+more and a similar depth). That hold-out test is recorded only and does not count toward the verdict, so the signal is
+not formally ruled out; but with two kill tests not measured it cannot pass either:
+
+| Test (`deep_tests_v7`) | Result | Source |
+|---|---|---|
+| Which star dims (pixel.host) | **not measured**: the dip is too weak in the pixels to locate | `data/deep_side_40893005.json` |
+| Centroid shift | information: 20.6" median offset, single-sector error 10" (no decision at this depth) | same |
+| Small/large circle photometry | not measured (score within 4 sigma of the cut) | same |
+| Neighbour circles | 8 neighbours bright enough to cause the dip measured; 1 not excluded | same |
+| LEO-Vetter | **not measured**: the `leo_vetter` package is not installed in this environment | same |
+| Hold-out (split half) | information: **not seen again** (S/N 0.7, depth ratio 0.18) | same |
+| Gaia flags (RUWE 0.65, no orbit, not a Gaia EB, RV scatter 1.2 km/s) | none raised | same |
+| NASA full-frame (TESS-SPOC FFI) report | no report for this star (MAST, fetched 2026-11-30T03:25:36Z) | same |
+| Star density and dip shape fit | did not finish in the time box (the shape step alone ran over 35 minutes on this many crossings) | not measured |
+| TRICERATOPS | not run: only for signals that clear the kill tests | |
+
+Verdict rows: run `2026-11-30_subgiants-south-cvz-s3_77e6cb` (final verdict `unmeasured`). The steps after the slow fit were run beside it by `scripts/side.py`, which calls the same toolkit functions with the
+same calibration (`deep_tests_v7`) as `deep_periodic`; it changes no result.
+
+**Literature** (`tools/literature.py`, 2026-11-30T03:15:53Z, `data/literature_40893005/`; 17 of 22 look-ups answered,
+SIMBAD and three VizieR tables did not answer, so this is incomplete): no paper about a planet or variable here, no VSX
+entry. Two catalogue papers list the star: Avallone et al. 2022 (2022ApJ...930....7A), a TESS spin-period study, which
+gives APOGEE values 6,131 K, log g 4.02, 1.99 Sun radii, 1.35 Sun masses, v sin i 8.3 km/s, and classes its spin
+period as a "suspect detection"; and Boettner et al. 2024 (2024A&A...692A.150B), a PLATO target-population list (thin/thick
+disk), which says nothing about variability. The APOGEE temperature is cooler than the TIC's 6,800 K, which puts the
+star at the cool edge of where gamma Doradus pulsations occur; the 0.71 d and 0.97 d rhythms could be pulsation or
+spots. Either way the 0.537 d signal does not behave like a steady transit in the hold-out test.
+
 ## How sensitive the search is (fake planets, `data/injections.json`)
 
 20 realistic fake planets (limb-darkened, random crossing point up to 0.9 of the star's radius, 3-12 Earth radii,
@@ -69,14 +102,17 @@ so this run alone does not show that the v7 fix keeps more long transits, althou
 ## Suggested test improvements
 
 None. (The flatness check on long transits is already in the ledger findings; this run's counts, 4 of 11 lost
-found fakes stopped first by G1_oot, are added to that line.)
+found fakes stopped first by G1_oot, are added to that line.) From the deep-test follow-up: none either. Two gaps are
+environment or run-time problems, not test weaknesses: LEO-Vetter is not installed in the run environment, and the
+density/shape fit on a signal with 1,368 crossings does not finish within an hourly run.
 
 ## Files
 
 - `scripts/`: `pick2.py` (sample), `srch.py` (real and upside-down search), `triage.py` (gates), `analyse.py`
   (cutoff, signals, verdict rows, `numbers.json`), `inject_run.py`, `record_inject.py` (fakes), `deep.py` (deep tests
-  on one survivor)
-- `data/`: sample, remaining stars, search and gate output (gzipped), fakes, list fetch times
+  on one survivor), `side.py` (the deep steps after the fit, run beside a slow fit; same code and calibration)
+- `data/`: sample, remaining stars, search and gate output (gzipped), fakes, list fetch times, deep-test output for
+  TIC 40893005 (`deep_side_40893005.json`) and its literature look-up (`literature_40893005/`)
 - `provenance.json`: code version, packages, input hashes
 
 To re-run: `cd` to a work folder holding TTS-0085's `not_yet_searched.csv`, `python3 pick2.py 32`, then
