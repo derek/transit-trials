@@ -29,6 +29,35 @@ Unchanged by the two corrections and the Gaia question: the result fails C1 ever
 both "not settled" for another reason anyway); the Gaia archive was down for maintenance during part of the run,
 but no test result was lost to it.
 
+## Re-score with the flatness fix (30 Nov 2026): not a fresh blind test
+
+**Result: the flatness fix changed no call on these 40 stars, so the pipeline still misses C1.** Re-judged with the
+method on main after the fix (commit `bb6319a`: `periodic_gates_v7`, notch cleaning for strongly variable stars,
+`deep_tests_v6`, PR #250): real planets kept 1 of 20 (5%, 95% range 1-24%), false positives kept 0 of 20, all 20
+ruled out; C1 +5 points (95% range -12 to +24), MISS; C2 pass. Full table: [RESCORE_v7.md](RESCORE_v7.md).
+
+This is **not a fresh blind test.** The fix was made after this test's result was known, although none of these 40
+stars or their labels were used to build or check it. Only a new blind sample can test the fixed method fairly.
+
+- **Why nothing changed.** Of the 8 real planets the flatness check (G1_oot) threw out, 6 are giant-sized, and
+  giant-sized signals are judged by `giant_gates_v1`, which still has the old flatness rule. The fix only changed the
+  small-planet gates. The 2 smaller planets still fail it under the new rule: BT-12's leftovers are 4.5% of the dip
+  (the cut is 3%), and BT-33's red-noise score is 9.4 (the cut is 3).
+- **One planet dropped from Vetted to Not settled for time, not for a test.** BT-28's false-positive check
+  (TRICERATOPS, 20 runs) took 3 h 40 min in the first run; this time it passed the 4-hour limit per star twice, so
+  it is "not settled". BT-11 timed out the same way (it was "not settled" before too, for an unmeasured shape test).
+  The Gaia archive was down for maintenance during much of the run, which slows that check.
+- **The only other difference:** BT-19 no longer fails the secondary-eclipse check, but still fails flatness.
+- **Looked at after the labels were known (not a result, and not to be used for tuning):** if the new flatness rule
+  also applied to giant-sized signals, it would let 4 real planets (BT-06, BT-19, BT-26, BT-36) and 1 false positive
+  (BT-05) past the flatness check, with no other cheap check failing; how they would fare in the deep tests is not
+  measured. Extending the fix to the giant gates would have to be scored on the deep scorecard and on fresh stars,
+  never on these 40.
+
+Per-star results: `/mnt/project-files/blind-test/TTS-0057/rescore-v7/stars/`; numbers in
+`data/numbers_rescore_v7.json` (both written by `scripts/run_blind.py` and `scripts/score.py` with the environment
+settings in [RESCORE_v7.md](RESCORE_v7.md)).
+
 ## In plain words
 
 We want to know whether our vetting really tells real planets from look-alikes, or only seems to. So we hand it
@@ -68,6 +97,7 @@ Two corrections were made after the draw and before any run; both are reported b
 | `scripts/run_tonight.sh` | sets up a fresh cloud machine and starts or resumes the run |
 | `scripts/score.py` | opens the key once all 40 are done and writes `RESULTS.md` |
 | `RESULTS.md`, `data/numbers.json` | the scored result (written by `score.py`) |
+| `RESCORE_v7.md`, `data/numbers_rescore_v7.json` | the 30 Nov re-score with the flatness fix (not a fresh blind test) |
 | `data/sample.csv` | the 40 blind signals (no labels) |
 
 Per-star results: `/mnt/project-files/blind-test/TTS-0057/run/stars/` (project folder, not the repo).

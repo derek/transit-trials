@@ -1405,7 +1405,7 @@
   date: 2026-11-29
   kind: planets
   sample: "40 settled NASA candidates that none of our cutoffs or scorecards had used: 20 confirmed or known planets and 20 false positives, drawn at random with a seed fixed by the pre-registered rules, labels sealed outside the repository until all 40 were judged"
-  result: "Did not pass. No false positive got through (0 of 20, all 20 ruled out), but 14 of the 20 real planets were ruled out too and only 2 were kept, so the pipeline did not keep clearly more planets than false positives. The cheap check that the light stays flat between dips threw out 8 real planets and 10 false positives alike"
+  result: "Did not pass. No false positive got through (0 of 20, all 20 ruled out), but 14 of the 20 real planets were ruled out too and only 2 were kept, so the pipeline did not keep clearly more planets than false positives. The cheap check that the light stays flat between dips threw out 8 real planets and 10 false positives alike. A later fix to that check (30 Nov) changed no call on these 40 stars, because 6 of the 8 planets are giant-sized and the giant-planet checks still use the old rule; that re-score is not a fresh blind test"
   intro:
     what: >-
       A blind test of our vetting: 40 settled NASA candidates whose answers were sealed away before any star
