@@ -1,0 +1,33 @@
+{
+ "file": "movie.mp4",
+ "poster": "movie-poster.png",
+ "width": 1100,
+ "height": 792,
+ "stacked": true,
+ "tic": 93622019,
+ "sector": "64",
+ "sectors": [
+  64
+ ],
+ "event": "dip",
+ "cadence_s": 200,
+ "transits_stacked": 13,
+ "images_used": 4842,
+ "ephemeris": {
+  "period_days": 2.123887657141224,
+  "t0_btjd": 1573.7036962571835,
+  "from": "cases/TTC-0023/predictions/timing.json"
+ },
+ "hours_shown": 16.8,
+ "seconds": 6.0,
+ "pixel_fade_percent": 0.54,
+ "pixel_fade_error_percent": 0.08,
+ "pixel_fade_sigma": 6.7,
+ "loss_offset_pixels": 1.0,
+ "own_depth": "10,760 \u00b1 190 ppm (1.08%) in QLP light curves over 760 days, 18 dips",
+ "detected": true,
+ "not_detected_because": [],
+ "source": "MAST TESScut 15x15 full-frame cut-out via the shared lccache",
+ "made_by": "python3 site/tools/make_planet_movie.py TTC-0023",
+ "fetched_utc": "2026-11-30T19:05:31Z"
+}
