@@ -1746,7 +1746,7 @@ NOT_A_SOURCE = {'www.ivoa.net',   # XML namespace addresses, never fetched
 def diplo_files():
     """The toolkit's files in the installed DIPLO package, by the repository path they had before the switch
     (30 Nov 2026, docs/SWITCH_TO_DIPLO.md): {'tools/transit/known.py': <installed file>, 'tools/lccache.py': ...}.
-    None when DIPLO is not installed (the website-only build); the test suite always has it."""
+    None when DIPLO is not installed; the build then refuses to check the data-sources page (fail closed)."""
     import importlib.util
     spec = importlib.util.find_spec('transit')
     if spec is None or not spec.origin:
@@ -1802,7 +1802,10 @@ def load_sources(tests, root=None):
         toolkit_code = s['code'].startswith(('tools/transit/', 'tools/gates.py', 'tools/vetting_gates.py', 'tools/lccache.py'))
         if toolkit_code and not os.path.exists(os.path.join(root, s['code'])):
             installed = diplo_files()                  # since 30 Nov 2026 the toolkit is the installed DIPLO package
-            if installed is not None and s['code'] not in installed:
+            if installed is None:
+                raise SchemaError('the toolkit (DIPLO) is not installed, so site/content/sources.yaml cannot be checked '
+                                  'against its code: pip install --require-hashes -r requirements.lock')
+            if s['code'] not in installed:
                 raise SchemaError(f'site/content/sources.yaml: source "{sid}" points at "{s["code"]}", which is not in '
                                   'the installed DIPLO toolkit')
         elif s['code'] and not os.path.exists(os.path.join(root, s['code'])):
