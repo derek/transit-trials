@@ -8,13 +8,12 @@
   "-c"
  ],
  "git_dirty": true,
- "git_sha": "98dc7a9bc88ccf21a49e68fe83d85d0f5cbee72d",
+ "git_sha": "a2a171b50dce727577471a12c17983a06234905c",
  "inputs": {
-  "searches/TTS-0011/data/answer_key.csv": "ff964292a188d27bf0b35489eaf0419bed1de33ed448a89447e1bd9b64ae04c2",
   "searches/TTS-0057/data/sample.csv": "af06f8b177c9480d607d26ecf325c6d3069c3ccc03baf2c9f141bf277c8ef937",
+  "searches/TTS-0057/prereg/HASHES.txt": "6874c3be9f8788200c890c11801008cfdabb65606360005cec270f96a3f3ede2",
   "searches/TTS-0057/prereg/PREREGISTRATION.md": "a733e32acd1be003b222b73994c8445ee9714f70c34f332f330e513ca33a13d2"
  },
- "method_commit": "98dc7a9",
  "model": "AI assistant (exact id recorded in the shared verdicts table for this run)",
  "packages": {
   "numpy": "2.5.3",
@@ -22,9 +21,9 @@
   "pyyaml": "6.0.3"
  },
  "python": "3.13.18",
- "run": "not started",
- "sealed_key": "/mnt/project-files/blind-test/TTS-0057/sealed/answer_key.json",
- "step": "draw and seal (pick_sample.py)",
- "toi_list_fetched_utc": "2026-11-28T04:12:21Z",
- "utc": "2026-11-28T08:37:43Z"
+ "results": "/mnt/project-files/blind-test/TTS-0057/run/stars/",
+ "run_window_utc": "2026-11-29T04:24Z to 16:57Z",
+ "sealed_key": "/mnt/project-files/blind-test/TTS-0057/sealed/answer_key.json (sha256 8deb214a..., matched before scoring)",
+ "step": "blind run (run_blind.py all, method commit 98dc7a9), verdict rows (sample blind-test-TTS-0057, data_kind control), scoring (score.py)",
+ "utc": "2026-11-29T17:08:03Z"
 }
