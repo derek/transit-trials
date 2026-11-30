@@ -25,6 +25,7 @@ How this project searches public data for new planets and stars, and how it trie
 | Gaia DR3 transit candidates | Gaia's 214 `vari_planetary_transit` stars | [`searches/TTS-0041/README.md`](../searches/TTS-0041/README.md) |
 | Gaia DR3 low-mass companions | 783 stars with a Gaia wobble companion under 80 Jupiter masses | [`searches/TTS-0042/README.md`](../searches/TTS-0042/README.md) |
 | Gaia DR4 black hole companions (pre-registered 28 Nov) | DR3 rehearsal: 1,902 heavy-wobble orbits, 7 known answers | [`docs/gaia_dr4_black_holes/README.md`](gaia_dr4_black_holes/README.md) |
+| Gaia DR4 wide-binary gravity test (pre-registered 30 Nov) | plan only; pairs within 130-300 pc, 120 analysis variants | [`docs/gaia_dr4_wide_binaries/README.md`](gaia_dr4_wide_binaries/README.md) |
 | Gaia DR4 snapshot windows for test N6 (28 Nov) | 24 periodic cases, 3,098 predicted Gaia looks | [`docs/gaia_dr4_n6_windows/README.md`](gaia_dr4_n6_windows/README.md) |
 | Heartbeat stars | 210 hot stars near the south ecliptic pole | [`searches/TTS-0046/README.md`](../searches/TTS-0046/README.md) |
 | Settle leads | TIC 167304040 (third star), TOI-7900, 7879, 7737, 7673, 7930.02 | [`searches/TTS-0029/PROCESS_NOTES.md`](../searches/TTS-0029/PROCESS_NOTES.md) |
@@ -371,6 +372,12 @@ From the stellar re-test:
 - Our own refit (GB5, `bh_gb5.py`, 28 Nov): fit DR4's per-transit along-scan positions from a periodogram plus 20 random starting periods, never from the Gaia team's orbit; the upside-down copies shuffle the single-star residuals among transits (scan geometry kept); go-red self-test: a planted orbit must pass, its time-shuffled copy and a no-orbit star must fail.
 - Day one (30 Nov): run the cheap gates on the whole orbit table first and fetch extra facts only for what is left; raise an alert for a new Weak candidate only after the recovery test passes, and stop if it fails ([dayone/DAY_ONE.md](gaia_dr4_black_holes/dayone/DAY_ONE.md)). Rehearse the whole run on live DR3 data and on stand-in data laid out like the new release (its table and column names, new ids, planted fakes) before release day.
 - The mass function is far below the partner's real mass when the visible star is Sun-like, so neutron-star partners (1.3-1.9 Suns) give mass functions of only ~0.3-0.9 Suns: don't expect them on a list cut on the mass function alone (TTS-0064).
+
+**Wide-binary gravity test** (Gaia DR4 Search 7, plan frozen 30 Nov before DR4; [docs/gaia_dr4_wide_binaries](gaia_dr4_wide_binaries/README.md)):
+- When published analyses of the same data disagree because of analysis choices, run every side's choices as a fixed variant grid, report all variants and the spread next to the statistical error, and decide the outcome rule before the data exist.
+- Blind the measured quantity (multiply DR4 speeds by a sealed secret factor) until the code and any DR3-tuned settings are hashed; check the control regime first after the reveal, and call the test bins unmeasured if it fails.
+- A variant that cannot be measured counts as not agreeing, never as support.
+- Reproduce each published camp on the old data release with its own settings before trusting the pipeline on the new one.
 
 **Self-lensing flashes** (brightenings from a white dwarf lensing its partner, 28 Nov, [`searches/TTS-0067/`](../searches/TTS-0067/README.md)):
 - Sample: Gaia DR3 orbits whose wobble is too big for any partner that shines (AMRF above the one-star and close-pair limits, Shahaf et al. 2019) and whose tilt is 80-100 degrees.
