@@ -69,5 +69,8 @@ Older photometry would test whether the eclipses really were absent before about
 - A table of the predicted time and depth of every eclipse from August 2026 to February 2031: `orbit-model/data/eclipse_forecast_2026-2031.csv` (allow a few minutes; the spread in the file is the fit's own, about 1 to 3 minutes).
 - Over about 1,050 years the pair's orbit should breathe between eccentricity 0.46 and 0.60 (a Kozai-Lidov cycle). Nobody will check this one.
 
+## Archived record
+The model, eclipse timings, test results and forecasts above were archived on Zenodo on 30 Nov 2026, two days before Gaia DR4: https://doi.org/10.5281/zenodo.24675348 (version 1.0). Derek Gathright published it.
+
 ## Files
 `orbit-model/` holds scripts, data and figures ([README](orbit-model/README.md)). Earlier work: [`searches/TTS-0002/`](../../searches/TTS-0002/), [`searches/TTS-0002/stellar-retest-2026-11-26/`](../../searches/TTS-0002/stellar-retest-2026-11-26/).
