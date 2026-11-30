@@ -14,7 +14,7 @@ sources:
     url: "https://ui.adsabs.harvard.edu/abs/2022A&A...663A.101P"
     fetched: 2026-11-27
     claim: "Gaia DR3 lists this star as a possible transiting-planet host: 24 points in transit, period 2.8317 days, depth 11.9 mmag."
-publication: {state: none}
+publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24694981)", date: 2026-11-30, go_ahead: 2026-11-30, url: "https://doi.org/10.5281/zenodo.24694981", note: "The light curve, transit fit, vetting-test results, false-positive scores and the 28 Nov predictions are archived there as a dated record, published two days before Gaia DR4 so the predictions are on record before the data. It credits Gaia DR3, which flagged the star first, and the TESS Ten Thousand Catalog listing. Nothing has been sent to ExoFOP, a journal or any catalogue."}
 headline: A giant-sized dip every 2.12 days on an F-type star that Gaia flagged. It passes every test we can run, including the giant-planet checks; only radial velocities can say whether it is a planet or a small star.
 summary: |
   **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
@@ -33,7 +33,7 @@ summary: |
   that matches the star's density and rules out a large eclipsing body, the dip on the right star in the pixels, no
   Gaia sign of a companion, and LEO-Vetter raises no flag. Something this big could be a hot Jupiter, a brown dwarf or
   a small star; only radial-velocity measurements can tell them apart.
-status_line: Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed, not submitted anywhere.
+status_line: Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed. Data archived on Zenodo (30 Nov 2026); not submitted to ExoFOP or a journal.
 facts:
   - {label: Period, value: "2.12390 days (Gaia listed 2.8317, an alias)", source: searches/TTS-0041/data/deep_info/93622019.json}
   - {label: Dip depth, value: "10,760 ± 190 ppm (1.08%) in QLP light curves over 760 days, 18 dips", source: searches/TTS-0041/data/deep_info/93622019.json}
@@ -74,6 +74,7 @@ next_steps:
 figures:
   - {src: figures/fold.png, alt: "The TESS light curve folded every 2.1239 days: a flat-bottomed dip about 11 parts per thousand deep lasting about 3 hours, and a flat line half-way between dips.", caption: "QLP light curves folded at the TESS period."}
 links:
+  - {label: "Data record on Zenodo (DOI 10.5281/zenodo.24694981)", href: "https://doi.org/10.5281/zenodo.24694981"}
   - {label: Short report, href: REPORT.md}
   - {label: The search, href: searches/TTS-0041/README.md}
   - {label: Deep-test details, href: searches/TTS-0041/data/deep_info/93622019.json}
@@ -113,7 +114,7 @@ literature:
     says: Lists TIC 93622019 among about 900,000 unvetted, unvalidated TESS targets where a neural network saw
       eclipse-like features; it gives no period or classification.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
-  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+  - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began.", doi: 10.5281/zenodo.24694981}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28

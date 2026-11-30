@@ -1,6 +1,6 @@
 # TIC 93622019.01 (Gaia DR3 5345417757181174144)
 
-**Status:** Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed, not submitted anywhere.
+**Status:** Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed. Data archived on Zenodo (30 Nov 2026); not submitted to ExoFOP or a journal.
 
 **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
 of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
@@ -63,5 +63,8 @@ a small star; only radial-velocity measurements can tell them apart.
 - Radial velocities: a hot Jupiter makes the star wobble by tens of metres per second, a small star by kilometres per second.
 - Re-run TRICERATOPS when new sectors arrive.
 - We send nothing to ExoFOP or anyone else without Derek's go-ahead.
+
+## Archived record
+The light curve, transit fit, vetting-test results, false-positive scores and the 28 Nov predictions were archived on Zenodo on 30 Nov 2026, two days before Gaia DR4: https://doi.org/10.5281/zenodo.24694981 (version 1.0). Derek Gathright published it.
 
 Found by the search `searches/TTS-0041/` (see its README for every step and how to re-run it).
