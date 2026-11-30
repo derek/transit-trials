@@ -1,4 +1,4 @@
-# TTS-0097: long-lasting transits around bright subgiant stars, southern continuous-viewing zone, slice 5 (no candidate)
+# TTS-0097: long-lasting transits around bright subgiant stars, southern continuous-viewing zone, slice 5 (no candidate; one signal followed up with deep tests)
 
 **In plain words:** we searched the next 32 bright subgiants (stars a little heavier than the Sun that have used up the
 hydrogen in their cores and swollen to about 1.7 to 3.3 times its size) near the south ecliptic pole, where TESS watches
@@ -6,8 +6,8 @@ most of the year. **No candidate.** Six new signals stood out from the noise. Fi
 tiny 13 ppm, 0.653-day signal on TIC 299943844, passed every cheap check, but the same star's light curve turned
 upside down shows the same 0.653-day period even more strongly (21.7 against 16.3). A real transit only makes a star
 fainter, so it should vanish when the data are flipped; a signal that is there either way up is a smooth wave in the
-star's light (most likely gentle pulsation, common in stars near 6,300 K), not a dip. It is written down as "passed
-the cheap checks, deep tests pending" and queued for the deep tests, which did not fit in this run's time box. Six more
+star's light (most likely gentle pulsation, common in stars near 6,300 K), not a dip. A follow-up run gave it the deep tests (below): it does not show up again in the
+half of the data held back, and it stays an unconfirmed signal, not a candidate. Six more
 signals are NASA detections already (TCEs).
 
 Run 30 November 2026 by Claude (model `claude-opus-5-5`) for Derek (hourly discovery search). Verdict rows: sample
@@ -47,8 +47,43 @@ the 0.6527-day signal is 13 ppm deep (about 1/77,000 of the star's light), lasts
 per season; there it fails only the flatness check, which is why it did not raise this slice's cutoff. A dip that is
 stronger upside down than right way up is the signature of a symmetric wave, the same pattern as TIC 55293484 in
 TTS-0096 and TIC 40893005 in TTS-0092. It is not a candidate. The guide still asks for deep tests on anything that
-passes the cheap gates, so it is queued for them (TTS-0092's deep run took over 45 minutes on a short-period signal,
-which does not fit an hourly run).
+passes the cheap gates, so a follow-up run gave it them (next section).
+
+### Deep tests on TIC 299943844 (follow-up run, 30 Nov 2026 08:48-09:45 UTC)
+
+**Result: not a candidate. The signal stays an unconfirmed signal.** No deep test ruled it out, but none could confirm
+it, and the strongest clue agrees with the upside-down result above: the dip does not show up again in the half of the
+data that did not set its timing (hold-out test: S/N 0.7 there and depth only 0.33 of the other half's; a steady dip
+should give S/N 3 or more and a similar depth). The hold-out test is recorded only and does not count toward the
+verdict, and with the pixel test and LEO-Vetter not measured the signal cannot pass either:
+
+| Test (`deep_tests_v7`) | Result | Source |
+|---|---|---|
+| Which star dims (pixel.host) | **not measured**: a fake dip planted on the target at this depth was not traced back to the target, so the test cannot locate a dip this small | `data/deep_side_299943844.json` |
+| Centroid shift | information: 19.6" median offset over 43 sectors, single-sector error 6.9" (no decision at this depth) | same |
+| Small/large circle photometry | not measured (score within 4 sigma of the cut) | same |
+| Neighbour circles | 8 neighbours bright enough to cause the dip measured; 2 not excluded | same |
+| LEO-Vetter | **not measured**: the `leo_vetter` package is not installed in this environment | same |
+| Hold-out (split half) | information: **not seen again** (S/N 0.7, depth ratio 0.33) | same |
+| Gaia flags (RUWE 1.11, no orbit or acceleration, not a Gaia EB, no Gaia EB within 2', RV scatter 0.50 km/s) | none raised | same |
+| NASA full-frame (TESS-SPOC FFI) report | no report for this star (MAST, fetched 2026-11-30T09:02:32Z) | same |
+| Star density and dip shape fit | did not finish in the time box (stopped after 44 minutes, like TTS-0092's; 1,154 crossings) | not measured |
+| TRICERATOPS | not run: only for signals that clear the kill tests | |
+
+Verdict rows: run `2026-11-30_subgiants-south-cvz-s5_e596eb` (final verdict `unmeasured`), written by `scripts/record_deep.py`. The steps after the
+slow fit were run beside it by `scripts/side.py` (copied from TTS-0096), which calls the same toolkit functions with the
+same calibration (`deep_tests_v7`) as `deep_periodic`; it changes no result.
+
+**Literature** (`tools/literature.py`, 2026-11-30T09:01:37Z, `data/literature_299943844/`; SIMBAD did not answer (HTTP
+504), so this look-up is incomplete): no paper about a planet, eclipse or pulsation on this star, no VSX entry, no ADS
+full-text hit for its TIC number. Two catalogue papers list it, both read (rows fetched from the Harvard VizieR mirror):
+Avallone et al. 2022 (2022ApJ...930....7A), a TESS/Kepler spin-period study, gives APOGEE values 6,045 K, log g 4.10,
+1.80 Sun radii, 1.28 Sun masses, v sin i 5.6 km/s, and classes its spin period as a "suspect detection" (no period
+given); Fetherolf et al. 2023 (2023ApJS..268....4F), the TESS prime-mission variability catalogue, lists a weak
+11.58 ± 2.05-day, 64 ppm sine wave in sector 5 only (periodogram power 0.011). Neither mentions a 0.65-day rhythm.
+At 6,045 K (APOGEE) the star is cooler than most gamma Doradus pulsators, so "pulsation" is a guess for what the
+0.65-day wave is; what the tests do show is that it behaves like a wave (equally strong upside down) and not like a
+steady dip (missing from the hold-out half).
 
 ## How sensitive the search is (fake planets, `data/injections.json`)
 
@@ -77,8 +112,10 @@ None new. This run adds numbers to two weaknesses already in the ledger findings
 ## Files
 
 - `scripts/`: `pick2.py` (sample), `srch.py` (real and upside-down search), `triage.py` (gates), `analyse.py`
-  (cutoff, signals, verdict rows, `numbers.json`), `inject_run.py`, `record_inject.py` (fakes)
-- `data/`: sample, remaining stars, search and gate output (gzipped), fakes, list fetch times
+  (cutoff, signals, verdict rows, `numbers.json`), `inject_run.py`, `record_inject.py` (fakes), `deep.py` (all deep tests on one survivor), `side.py` (the deep steps
+  after the slow fit, run beside it; same code and calibration), `record_deep.py` (deep-test verdict rows)
+- `data/`: sample, remaining stars, search and gate output (gzipped), fakes, list fetch times, deep-test output for
+  TIC 299943844 (`deep_side_299943844.json`) and its literature look-up (`literature_299943844/`)
 - `provenance.json`: code version, packages, input hashes
 
 To re-run: `cd` to a work folder holding TTS-0096's `not_yet_searched.csv`, `python3 pick2.py 32`, then
