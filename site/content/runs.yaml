@@ -2713,3 +2713,31 @@
     - {label: Passed every cheap vetting test, n: 0, note: "7 failed the flatness check (3 of them only that one, held for re-check), 1 the odd/even check"}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 7/20 (18-57%). Source: searches/TTS-0100/data/injections.json"
   source: searches/TTS-0100/README.md
+- id: subgiants-south-cvz-s9
+  number: TTS-0101
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 9, next 32)
+  date: 2026-11-30
+  kind: planets
+  sample: "The next 32 bright subgiants (stars a little heavier than the Sun that have swollen to about 1.7 to 3.3 times its size), 8.3-8.6 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 3 new signals on 3 stars stood out from the noise and every one failed the flatness check (2 also matched the star's spin). 3 more are NASA detections already. The search found 17 of 20 fake planets; the gates kept 4"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have used up the hydrogen in
+      their cores and swollen to about 2 to 3 times the Sun's size.
+    why: >-
+      Because the star is big, a planet takes a long time to cross it, 6 to 30 hours instead of the usual 2 to 4,
+      and some standard searches miss dips that long. Few planets are known around subgiants, and they show what
+      happens to planets as their star starts to age and grow.
+    how: >-
+      We search each star's TESS light curve for repeating dips, then run the same search on the light curve turned
+      upside down. A real dip only makes a star fainter, so whatever the flipped data shows is noise, and that sets
+      the bar a real signal has to clear. Signals that clear it face cheap checks first: already known to NASA?
+      flat between dips? a second, shallower dip from a companion star? odd and even dips the same depth? Fake
+      planets planted in the real data measure how many the search would catch. This is the ninth batch.
+  funnel:
+    - {label: Stars searched, n: 32, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 6, note: "cutoffs 13.30 per season (raised from 12.0 by an upside-down signal) / 14.86 all data"}
+    - {label: New signals, n: 3, note: "3 more match a NASA TCE"}
+    - {label: Passed every cheap vetting test, n: 0, note: "all 3 failed the flatness check (1 only that one, held for re-check)"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 17/20 (64-95%), also passed every cheap gate 4/20 (8-42%). Source: searches/TTS-0101/data/injections.json"
+  source: searches/TTS-0101/README.md
