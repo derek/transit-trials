@@ -65,7 +65,10 @@ or `import transit` fails, stop and say so in the ledger (never run on another v
   scorecard (AGENTS.md), which does not fit in an hour. Log any weakness you find under "Findings for the
   regression-gate baseline scorecard" in `LEDGER.md` instead, and list it in the final report (section 3b).
 - Clone derek/transit-trials (shallow) and follow its `AGENTS.md` and `docs/PROCESS_GUIDE.md`.
-  Use the shared toolkit in `tools/` (and the transit-search toolkit there once merged).
+  Use the installed DIPLO toolkit from step 0b (`import transit`, the `diplo` command) and the remaining shared
+  helpers in `tools/`. The scheduled task's own text still says "the shared toolkit in tools/": since 30 Nov 2026
+  that means the DIPLO pin (`tools/transit`, `gates.py`, `vetting_gates.py` and `lccache.py` now come from the
+  installed package).
 - Before testing any star, check the verdicts table (`import verdicts as vd`,
   `/mnt/project-files/shared-data/verdicts/`); skip stars already settled for that test.
   Get all data through the cache (`/mnt/project-files/shared-data/`, `import lccache`).

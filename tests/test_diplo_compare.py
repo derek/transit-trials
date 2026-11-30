@@ -53,3 +53,10 @@ def test_a_case_with_no_comparison_file_counts_as_not_measured(tmp_path, capsys)
     assert dc.main(['summary', str(p), '--expect', str(exp)]) == 1
     assert 'TTC-0002' in capsys.readouterr().out
     assert dc.main(['summary', '--expect', str(exp)]) == 1
+
+
+def test_summary_names_the_two_runs(tmp_path, capsys):
+    r = dc.compare(_res(), _res()); r.update(case='TTC-0001', name='a')
+    p = tmp_path / 'a.json'; p.write_text(json.dumps(r))
+    assert dc.main(['summary', str(p), '--names', 'DIPLO 0.1.0 (pinned)', 'DIPLO next-0.2']) == 0
+    assert '| Case | DIPLO 0.1.0 (pinned) | DIPLO next-0.2 |' in capsys.readouterr().out

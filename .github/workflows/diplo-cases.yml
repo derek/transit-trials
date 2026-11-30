@@ -1,17 +1,31 @@
 name: DIPLO case re-runs
 
-# The switch-over check (docs/DECISIONS.md, 28-29 Nov 2026): every existing periodic case
-# (tests/data/diplo_case_reruns.csv) is run through the Transit Trials toolkit and through one exact DIPLO
-# version from PyPI, on the same downloaded light curves, and compared test by test (tools/diplo_compare.py).
-# --quick: TRICERATOPS is left out (it is random by design and is compared separately). Stars with only 2-minute
-# light curves (no TESS-SPOC full-frame ones) give "no data" in both, because the toolkit reads TESS-SPOC only.
-# Run by hand from the Actions tab with the DIPLO version to check. Nothing goes to the verdicts table.
+# The DIPLO upgrade check. Before Transit Trials moves its pin (requirements.lock) to a newer DIPLO, every existing
+# periodic case (tests/data/diplo_case_reruns.csv) is run through the pinned DIPLO and through the newer one, on
+# the same downloaded light curves, and compared test by test (tools/diplo_compare.py). A missing run is not
+# measured, never the same. Until 30 Nov 2026 (PR #291) this compared the in-repo toolkit with DIPLO; since the
+# switch that would compare DIPLO with itself.
+#
+# Run by hand from the Actions tab. `new` is either an exact PyPI version (e.g. 0.2.0rc1) or a git ref of
+# derek/diplo (e.g. next-0.2), installed from source; with a git ref, DIPLO's source folder is $DIPLO_SRC, so
+# `new_args` can name a config file there (e.g. --config $DIPLO_SRC/tests/data/tt-quick.yaml, Transit Trials'
+# rules on 0.2). TRICERATOPS is left out by both arg defaults (it is random by design and is compared separately).
+# A release that is meant to change results (a science change) is expected to differ: the table then shows what
+# moved, case by case. Nothing goes to the verdicts table.
 on:
   workflow_dispatch:
     inputs:
-      diplo_version:
-        description: 'DIPLO version on PyPI, exactly (e.g. 0.1.0rc6)'
+      new:
+        description: 'Newer DIPLO: exact PyPI version (0.2.0rc1) or a derek/diplo branch/tag (next-0.2)'
         required: true
+      old_args:
+        description: 'Options for the pinned DIPLO (0.1.0: --quick)'
+        required: true
+        default: '--quick'
+      new_args:
+        description: 'Options for the newer DIPLO (0.2: --config quick, or --config $DIPLO_SRC/tests/data/tt-quick.yaml for the tiers)'
+        required: true
+        default: '--config $DIPLO_SRC/tests/data/tt-quick.yaml'
 
 permissions:
   contents: read
@@ -56,33 +70,49 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: requirements.lock
-      - name: Transit Trials toolkit (pinned dependencies, plus LEO-Vetter and TRICERATOPS as DIPLO has them)
+      - name: Pinned DIPLO (requirements.lock), in its own environment
         run: |
-          pip install --require-hashes -r requirements.lock
-          pip install leo-vetter "triceratops>=1.1"   # the same extras DIPLO pulls in (TRICERATOPS brings an older pandas)
-      # DIPLO gets the same pinned libraries first, so a difference can only come from the code, not from a newer
-      # numpy or scipy (rc6, 30 Nov 2026: pixel-test numbers differed in the 8th digit with different libraries).
-      - name: DIPLO ${{ inputs.diplo_version }} from PyPI, in its own environment, on the same libraries
+          python -m venv "$RUNNER_TEMP/old"
+          "$RUNNER_TEMP/old/bin/pip" install --require-hashes -r requirements.lock
+          "$RUNNER_TEMP/old/bin/diplo-setup"
+          "$RUNNER_TEMP/old/bin/python" -c "import transit; print('pinned DIPLO', transit.__version__)"
+      # The newer DIPLO gets the same pinned libraries first, so a difference can only come from DIPLO's code, not
+      # from a newer numpy or scipy (rc6, 30 Nov 2026: pixel-test numbers differed in the 8th digit otherwise).
+      - name: Newer DIPLO (${{ inputs.new }}), in its own environment, on the same libraries
+        env:
+          NEW: ${{ inputs.new }}
         run: |
-          python -m venv "$RUNNER_TEMP/dv"
-          "$RUNNER_TEMP/dv/bin/pip" install --require-hashes -r requirements.lock
-          "$RUNNER_TEMP/dv/bin/pip" install "diplo[leo]==${{ inputs.diplo_version }}"
-          "$RUNNER_TEMP/dv/bin/diplo-setup"
-      - name: Library versions that differ between the two (expected, only DIPLO's own extras)
+          python -m venv "$RUNNER_TEMP/new"
+          "$RUNNER_TEMP/new/bin/pip" install --require-hashes -r requirements.lock
+          if [[ "$NEW" =~ ^[0-9]+\.[0-9]+\.[0-9]+([a-z]+[0-9]+)?$ ]]; then
+            "$RUNNER_TEMP/new/bin/pip" install "diplo[leo]==$NEW"
+          else
+            git clone --depth 1 --branch "$NEW" https://github.com/derek/diplo "$RUNNER_TEMP/diplo-src"
+            "$RUNNER_TEMP/new/bin/pip" install "$RUNNER_TEMP/diplo-src[leo]"
+            echo "DIPLO_SRC=$RUNNER_TEMP/diplo-src" >> "$GITHUB_ENV"
+          fi
+          "$RUNNER_TEMP/new/bin/diplo-setup"
+          "$RUNNER_TEMP/new/bin/python" -c "import transit; print('newer DIPLO', transit.__version__)"
+      - name: Library versions that differ between the two (expected, only the newer DIPLO's own needs)
         run: |
-          pip freeze | sort > "$RUNNER_TEMP/tt-libs.txt"
-          "$RUNNER_TEMP/dv/bin/pip" freeze | sort > "$RUNNER_TEMP/dp-libs.txt"
-          diff "$RUNNER_TEMP/tt-libs.txt" "$RUNNER_TEMP/dp-libs.txt" || true
-      - name: Run the Transit Trials toolkit on ${{ matrix.case.case }} (${{ matrix.case.name }})
-        continue-on-error: true
-        run: |
-          python -c "import sys; sys.path.insert(0, 'tools'); from transit import cli; sys.exit(cli.main(sys.argv[1:]))" \
-            TIC${{ matrix.case.tic }} --period ${{ matrix.case.period_d }} --quick --quiet --out "$RUNNER_TEMP/tt"
-      - name: Run DIPLO on the same star (outside the repository, so it cannot import the repo's copy)
+          "$RUNNER_TEMP/old/bin/pip" freeze | grep -v '^diplo' | sort > "$RUNNER_TEMP/old-libs.txt"
+          "$RUNNER_TEMP/new/bin/pip" freeze | grep -v '^diplo' | sort > "$RUNNER_TEMP/new-libs.txt"
+          diff "$RUNNER_TEMP/old-libs.txt" "$RUNNER_TEMP/new-libs.txt" || true
+      # Both run outside the repository, so neither can import anything from the checkout.
+      - name: Pinned DIPLO on ${{ matrix.case.case }} (${{ matrix.case.name }})
         continue-on-error: true
         working-directory: ${{ runner.temp }}
+        env:
+          ARGS: ${{ inputs.old_args }}
         run: |
-          "$RUNNER_TEMP/dv/bin/diplo" TIC${{ matrix.case.tic }} --period ${{ matrix.case.period_d }} --quick --quiet --out "$RUNNER_TEMP/dp"
+          "$RUNNER_TEMP/old/bin/diplo" TIC${{ matrix.case.tic }} --period ${{ matrix.case.period_d }} $ARGS --quiet --out "$RUNNER_TEMP/tt"
+      - name: Newer DIPLO on the same star
+        continue-on-error: true
+        working-directory: ${{ runner.temp }}
+        env:
+          ARGS: ${{ inputs.new_args }}
+        run: |
+          "$RUNNER_TEMP/new/bin/diplo" TIC${{ matrix.case.tic }} --period ${{ matrix.case.period_d }} $(eval echo "$ARGS") --quiet --out "$RUNNER_TEMP/dp"
       - name: Compare
         run: |
           mkdir -p "$RUNNER_TEMP/cmp"
@@ -110,4 +140,6 @@ jobs:
           path: cmp
       - name: Every case the same?
         shell: bash          # with pipefail, so a difference fails the job through tee
-        run: python3 tools/diplo_compare.py summary $(find cmp -path '*/cmp/*.json') --expect tests/data/diplo_case_reruns.csv | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          NEW: ${{ inputs.new }}
+        run: python3 tools/diplo_compare.py summary $(find cmp -path '*/cmp/*.json') --expect tests/data/diplo_case_reruns.csv --names "pinned DIPLO" "DIPLO $NEW" | tee -a "$GITHUB_STEP_SUMMARY"
