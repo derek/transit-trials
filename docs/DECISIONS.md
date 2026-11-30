@@ -113,6 +113,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   (`.github/workflows/diplo-cases.yml`, started by hand with the exact DIPLO version) runs each periodic case in
   `tests/data/diplo_case_reruns.csv` through both on the same light curves and compares them test by test
   (`tools/diplo_compare.py`; a missing run is not measured, never the same).
+- **DIPLO's slow checks run nightly, not on every release candidate** (30 Nov 2026, Derek: "Yes, make it nightly
+  now"). Each release-candidate PR still installs fresh on Linux, Intel Mac and Apple-silicon Mac, runs the test
+  suite and one real star; Ember with all 20 TRICERATOPS runs and the ten known answers run every night on main
+  (derek/diplo `nightly.yml`). A release candidate does not merge while the latest nightly run failed; an
+  official version (0.1.0 and later) still runs everything on its own release PR before Derek merges it.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
