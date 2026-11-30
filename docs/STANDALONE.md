@@ -20,7 +20,7 @@ longer kept in this repository. DIPLO's own docs are the current ones: [derek/di
 pip install diplo==0.1.0rc1     # or the latest code: pip install "git+https://github.com/derek/transit-trials"
 diplo-setup                     # once: makes TRICERATOPS's pytransit import under numpy 2
 diplo TIC 38699429              # search a star, test its strongest signal, write diplo-TIC38699429/
-diplo TIC 278139343 --period 6.2016 --quick   # test a known signal; --quick skips TRICERATOPS
+diplo TIC 278139343 --period 6.2016 --config rules/tt-quick.yaml   # test a known signal with the project's tiers; the quick config skips TRICERATOPS
 ```
 
 The install brings in standard science libraries (numpy, scipy, astropy, numba, batman, TRICERATOPS and
