@@ -98,5 +98,5 @@ the end (pull first).
   ESA DataLink, ESA CDN bulk, AIP). Test names for GA0-GA8 and N6 are in verdicts/tests.csv (group
   gaia_lc; gaia_gates.GATE_TESTS maps gate labels to them; missing-input gate = 'unmeasured' row).
   Find DR4 ids via gaiadr4.dr3_neighbourhood (probable_match), NEVER by reusing the DR3 number; see
-  docs/gaia_dr4_release_day.md in the repo. Until lc.gaia_dr4_for_tic exists, do that look-up by hand
-  in the search script, following that doc's steps.
+  docs/gaia_dr4_release_day.md in the repo. Use lc.gaia_dr4_for_tic(tic) (merged 29 Nov, PR #164;
+  also in shared-data/lccache.py); record ambiguous matches as gaia.dr4_id_match unmeasured.
