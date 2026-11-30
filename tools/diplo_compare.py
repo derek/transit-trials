@@ -1,8 +1,10 @@
-"""Compare one star's result from the Transit Trials toolkit with DIPLO's, test by test.
+"""Compare one star's result from two runs (an older and a newer DIPLO), test by test.
 
-Part of the switch-over rule (docs/DECISIONS.md, 28-29 Nov 2026): every existing case re-run on both must get the
-same verdict before Transit Trials switches to DIPLO. The GitHub workflow .github/workflows/diplo-cases.yml runs
-both on each case in tests/data/diplo_case_reruns.csv and calls this script.
+Started as the switch-over rule (docs/DECISIONS.md, 28-29 Nov 2026: every existing case re-run on the Transit
+Trials toolkit and on DIPLO had to get the same verdict). Since the switch (30 Nov 2026, PR #291) it is the DIPLO
+upgrade check: the GitHub workflow .github/workflows/diplo-cases.yml runs the pinned DIPLO and a newer one on each
+case in tests/data/diplo_case_reruns.csv and calls this script. The first run is called "tt" in the files below
+(the old side), the second "dp" (the new side).
 
     python3 tools/diplo_compare.py one TT_FOLDER DIPLO_FOLDER --case TTC-0007 --out cmp.json
     python3 tools/diplo_compare.py summary cmp1.json cmp2.json ... --expect tests/data/diplo_case_reruns.csv
@@ -73,11 +75,11 @@ def compare(tt, dp):
                 outcome_diffs=outcome_diffs, number_diffs=number_diffs)
 
 
-def summary(rows):
+def summary(rows, names=('Transit Trials', 'DIPLO')):
     n = len(rows)
     same = sum(r['status'] == 'same' for r in rows)
     lines = [f'**{same} of {n} cases give the same verdict and the same outcome on every test.**', '',
-             '| Case | Transit Trials | DIPLO | Result | Tests that differ | Numbers that differ |',
+             f'| Case | {names[0]} | {names[1]} | Result | Tests that differ | Numbers that differ |',
              '| --- | --- | --- | --- | --- | --- |']
     for r in rows:
         od = ', '.join(f"`{d['test']}` {d['tt']}/{d['dp']}" for d in r['outcome_diffs']) or '-'
@@ -98,6 +100,8 @@ def main(argv=None):
     one.add_argument('--out', required=True)
     s = sub.add_parser('summary')
     s.add_argument('files', nargs='*')
+    s.add_argument('--names', nargs=2, default=('Transit Trials', 'DIPLO'), metavar=('OLD', 'NEW'),
+                   help='column names for the two runs (default: Transit Trials, DIPLO)')
     s.add_argument('--expect', help='CSV of every case that should be there (case,name columns); a missing one is not measured')
     a = ap.parse_args(argv)
     if a.cmd == 'one':
@@ -123,7 +127,7 @@ def main(argv=None):
     if not rows:
         print('nothing to compare: not measured')
         return 1
-    text, all_same = summary(rows)
+    text, all_same = summary(rows, tuple(a.names))
     print(text)
     return 0 if all_same else 1
 

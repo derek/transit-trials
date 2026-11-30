@@ -114,7 +114,10 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   on both" check runs on GitHub (Derek: not his Mac): the workflow `DIPLO case re-runs`
   (`.github/workflows/diplo-cases.yml`, started by hand with the exact DIPLO version) runs each periodic case in
   `tests/data/diplo_case_reruns.csv` through both on the same light curves and compares them test by test
-  (`tools/diplo_compare.py`; a missing run is not measured, never the same).
+  (`tools/diplo_compare.py`; a missing run is not measured, never the same). Since the switch (30 Nov 2026, PR #291) the same workflow is the
+  **DIPLO upgrade check**: it runs the pinned DIPLO and a newer one (an exact PyPI version, or a derek/diplo branch
+  such as `next-0.2`) on every case and shows, case by case, what a move of the pin would change. A release with no
+  science change must show every case the same; a science change shows what moved.
 - **DIPLO's slow checks run nightly, not on every release candidate** (30 Nov 2026, Derek: "Yes, make it nightly
   now"). Each release-candidate PR still installs fresh on Linux, Intel Mac and Apple-silicon Mac, runs the test
   suite and one real star; Ember with all 20 TRICERATOPS runs and the ten known answers run every night on main
