@@ -1,5 +1,7 @@
 # TTS-0103: long-lasting transits around bright subgiant stars, southern continuous-viewing zone, slice 11 (no candidate yet; 1 signal waits for deeper tests)
 
+**Update (TTS-0104, 30 Nov 2026 17Z):** the deep tests ruled out TIC 231071856's 0.7536-day signal: LEO-Vetter flags it as a false alarm (its separate dips do not add up like a steady dip), and the hold-out half shows it much weaker. See [TTS-0104](../TTS-0104/).
+
 **In plain words:** we searched the next 32 bright subgiants (stars a little heavier than the Sun that have used up the
 hydrogen in their cores and swollen to about 1.6 to 3 times its size) near the south ecliptic pole, where TESS watches
 most of the year. **No candidate yet.** Eight new signals on 6 stars stood out from the noise. Seven failed a cheap
