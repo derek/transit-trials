@@ -1,0 +1,35 @@
+{
+ "calibration": {
+  "calibration/deep_tests_v8.yaml": "f918079babb5b742c98845f7c870655fc2b234293ec82e40abed36042630e6c6"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "587bb02530c5039d839211fbaed0c06345ca727b",
+ "inputs": {
+  "searches/TTS-0115/data/deep_side_55525364.json": "9885f1331cea0757adb908818ea76a4e35778d8bb59c12dfb289ae285eb6475b",
+  "searches/TTS-0115/data/leo_55525364.json": "76a0fad1567fa85f9c9926c5a74d022da37a0cefe8921d2aa178638728161179",
+  "searches/TTS-0115/data/literature_55525364/literature_lookup.json": "7b6e532714b74973cccfd753e650d035b29ac3338caafac7317e9296b00e6054"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.1.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "toolkit": "diplo 0.1.0",
+ "triage_input": "searches/TTS-0106/data/triage.jsonl.gz",
+ "utc": "2026-12-01T04:09:15Z"
+}
