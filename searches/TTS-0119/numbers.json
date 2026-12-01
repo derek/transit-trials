@@ -1,0 +1,192 @@
+{
+ "stars_in_sample": 35,
+ "stars_measured": 30,
+ "stars_unmeasured": 5,
+ "null_measured": 30,
+ "null_cutoffs": {
+  "semi": 20.038326139566678,
+  "coherent": 33.81334445897738
+ },
+ "null_passers": 4,
+ "null_passer_stars": 3,
+ "real_signal_rows": 30,
+ "real_signal_stars": 15,
+ "real_pass_gates": 7,
+ "real_above_cutoff": 6,
+ "real_above": [
+  {
+   "tic": 299091036,
+   "P": 0.9776136075711198,
+   "mode": "semi",
+   "sde": 21.14575599062255,
+   "snr": 36.912777491088825,
+   "depth_ppm": 4723.853240824396,
+   "dur_h": 4.197405275382215,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  },
+  {
+   "tic": 233120979,
+   "P": 2.981618972035675,
+   "mode": "coherent",
+   "sde": 47.28685652747389,
+   "snr": 32.377903041735955,
+   "depth_ppm": 845.5860122871529,
+   "dur_h": 1.2358905805029199,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": true,
+   "fails": NaN
+  },
+  {
+   "tic": 233120979,
+   "P": 0.3138393019355016,
+   "mode": "coherent",
+   "sde": 42.7585603998695,
+   "snr": 18.392290524252182,
+   "depth_ppm": 111.8259380536476,
+   "dur_h": 1.7041697491863188,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  },
+  {
+   "tic": 235718636,
+   "P": 0.7502566057371248,
+   "mode": "coherent",
+   "sde": 52.20262001056412,
+   "snr": 15.315614841222947,
+   "depth_ppm": 277.2168932296538,
+   "dur_h": 1.283861074327823,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  },
+  {
+   "tic": 236714379,
+   "P": 0.3701918140726596,
+   "mode": "coherent",
+   "sde": 65.33901421745774,
+   "snr": 14.035144181538861,
+   "depth_ppm": 125.4720065103083,
+   "dur_h": 0.8223892432946891,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  },
+  {
+   "tic": 256516208,
+   "P": 39.29310498775838,
+   "mode": "coherent",
+   "sde": 75.59320713466086,
+   "snr": 24.607259954452772,
+   "depth_ppm": 2682.2724653287423,
+   "dur_h": 1.3323176763829117,
+   "gates_pass": true,
+   "above_cut": true,
+   "harmonic_after_refine": false,
+   "fails": NaN
+  }
+ ],
+ "strongest_below": [
+  {
+   "tic": 230017324,
+   "P": 9.692546639396626,
+   "mode": "coherent",
+   "sde": 27.442753281152875,
+   "snr": 29.61134147477396,
+   "depth_ppm": 848.4522294281943,
+   "dur_h": 2.649677258475316,
+   "gates_pass": true,
+   "above_cut": false,
+   "harmonic_after_refine": true,
+   "fails": NaN
+  }
+ ],
+ "unmeasured": [
+  {
+   "tic": 256368884,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 359552377,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 377192675,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 21126323,
+   "why": "unavailable: too little data after detrending"
+  },
+  {
+   "tic": 441804888,
+   "why": "unavailable: too little data after detrending"
+  }
+ ],
+ "injections": {
+  "0.003": {
+   "n": 10,
+   "errors": 0,
+   "floor": 6,
+   "floor_w": [
+    31,
+    83
+   ],
+   "above_coherent": 6,
+   "coh_w": [
+    31,
+    83
+   ],
+   "above_semi": 6,
+   "semi_w": [
+    31,
+    83
+   ]
+  },
+  "0.01": {
+   "n": 10,
+   "errors": 0,
+   "floor": 9,
+   "floor_w": [
+    60,
+    98
+   ],
+   "above_coherent": 9,
+   "coh_w": [
+    60,
+    98
+   ],
+   "above_semi": 9,
+   "semi_w": [
+    60,
+    98
+   ]
+  },
+  "0.03": {
+   "n": 10,
+   "errors": 0,
+   "floor": 10,
+   "floor_w": [
+    72,
+    100
+   ],
+   "above_coherent": 8,
+   "coh_w": [
+    49,
+    94
+   ],
+   "above_semi": 8,
+   "semi_w": [
+    49,
+    94
+   ]
+  }
+ }
+}
