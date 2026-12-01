@@ -1,0 +1,47 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "39585cf0292488938b69618471f8e83d0698b264",
+ "inputs": {
+  "searches/TTS-0116/data/inject.jsonl": "3f2a424a6ad74a572ea9b72804e2d66aef5b74b91808034a3d03fc217f093bdf",
+  "searches/TTS-0116/data/injections.json": "c9c9e35578373b04df7211d0539f4d2c78412f9d3e20b814fdb34b1de7796710",
+  "searches/TTS-0116/data/known_lists_fetched.json": "56668cddfd3af7abd2fa729646723402ac648a62a4779a8e2b91f12ede74f60a",
+  "searches/TTS-0116/data/not_yet_searched.csv": "cb45f95c0bbb5b6936db2163692e35c420e0a985306fcd4880ccba617bff36a5",
+  "searches/TTS-0116/data/sample.csv": "441121b24e58536c89f6db2690fa09243b6937dcd9a5df067bd21977ad41e295",
+  "searches/TTS-0116/data/search.jsonl.gz": "86c11e607544134c9d6f141d909e5fa64dfa1145684e2c35bc78f7c21bd8e216",
+  "searches/TTS-0116/data/search_inv.jsonl.gz": "e4ba5f7caaedd379f63d2fa9865bffbfa5de63e76d8f541a68bd9bfa5e445e2d",
+  "searches/TTS-0116/data/triage.jsonl.gz": "de9252f77dbfbe1fd7e8e8e296eeba2c93b9f30991aad472c4dca3e568f3cbdb",
+  "searches/TTS-0116/data/triage_inv.jsonl.gz": "0fa20693540f6b211ad88a63c4f775369c152f81638b88f83cf6a22a00863ebd",
+  "searches/TTS-0116/numbers.json": "2b9040a2e75a89ebcfb7301bc7f200e634a02afde1c7534c76a9f853eaca600e"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "mdwarfs-nep-rerun-s1",
+ "toolkit": "diplo==0.2.0 (requirements.lock)",
+ "utc": "2026-12-01T05:36:11Z",
+ "verdict_runs": [
+  "2026-12-01_mdwarfs-nep-rerun-s1_6ddef3",
+  "2026-12-01_mdwarfs-nep-rerun-s1_1d6ece",
+  "2026-12-01_mdwarfs-nep-rerun-s1_35ee38"
+ ]
+}
