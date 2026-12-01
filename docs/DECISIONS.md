@@ -151,7 +151,7 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 
 - **Cloud runs on Modal** (1 Dec 2026): DIPLO runs on Modal from this repository ([cloud/modal/](../cloud/modal/README.md));
   Modal is not part of DIPLO. The runner installs exactly `requirements.lock` and redeploys automatically when
-  the pin, `rules/` or the runner change on main. Budget: Modal's free monthly credit only, no extra spending.
+  the pin, `rules/` or the runner change on main. Budget: Modal's $30 monthly credit plus at most $15 a month in charges (Derek, 1 Dec 2026; a Modal spend limit of $15 stops all work past that).
   A report cache on diplodic.us (Cloudflare Worker + R2) is planned in derek/diplo `docs/REPORT_CACHE.md`.
   **Where each step runs** (Derek agreed, 1 Dec 2026): the search and the cheap gates run in the thread's own
   environment; only survivors that need the slow tests (pixel test, TRICERATOPS) are sent to the Modal runner
