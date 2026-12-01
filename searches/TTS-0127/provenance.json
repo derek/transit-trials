@@ -1,0 +1,49 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "181c31c8ecb85daa7860af70af98e85e4bf9e340",
+ "inputs": {
+  "searches/TTS-0126/data/not_yet_searched.csv": "1e80155e55e10e3934e1a9530487d55874eb652a3af969b321d7d2a5038bd51b",
+  "searches/TTS-0127/data/inject.jsonl": "25d3d50e3eaf853eb544ceca9680bbae157c1c20921a3b97b39834be8c9e8e12",
+  "searches/TTS-0127/data/injections.json": "3d51d88f629db0a3590307962fc8a4e38df5024b5dfe2ea815d107a4ade99c8d",
+  "searches/TTS-0127/data/known_lists_fetched.json": "dfb2bea933bd69bb48d615455af752d075ca9bec7f36ab6ec24c78480ad0814c",
+  "searches/TTS-0127/data/not_yet_searched.csv": "780b696ce8010ad7845c0b18547f68ef6a2c6d241186bc5a8108b3402e4e209c",
+  "searches/TTS-0127/data/sample.csv": "8f0536f6faaf702916dd87380ce0a9bd6b38bd9dc3ffe9bf4d16664d06a2ca6e",
+  "searches/TTS-0127/data/search.jsonl.gz": "fb1418860cc994673426935d16bd8674b15f5ad6fbf31e16e2345e105c46fe64",
+  "searches/TTS-0127/data/search_inv.jsonl.gz": "656e322812bc6e6936caf3fb37ccbcd7bb57402f434abb312e549f997091b796",
+  "searches/TTS-0127/data/toi_in_sample.csv": "df9886501d0c72481f8260f3339870e0fe967c299cd4e8f01d268f6a0e823030",
+  "searches/TTS-0127/data/toi_recovery.csv": "695cf72f9dab10eaff0733b1b5890d3e4f9e297b080d7ad26787fe0d59b35ac7",
+  "searches/TTS-0127/data/triage.jsonl.gz": "0be71b5e07475e28b5fe033438e5115d28df3deac38bee8e2affc41087a077cf",
+  "searches/TTS-0127/data/triage_inv.jsonl.gz": "ae93bd90164cf2c63eb6a24e9139acb522b5eaef5da4574993be0c46c6d0c8ac",
+  "searches/TTS-0127/numbers.json": "b6e02d6c86158819f432460680660810aae1c9bf99398bad092922e77e3226c2"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "usp-kmdwarfs-s5",
+ "utc": "2026-12-01T18:23:00Z",
+ "verdict_runs": [
+  "2026-12-01_usp-kmdwarfs-s5_aabffa",
+  "2026-12-01_usp-kmdwarfs-s5_bfbbea",
+  "2026-12-01_usp-kmdwarfs-s5_2f5ea9"
+ ]
+}
