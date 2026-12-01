@@ -1,0 +1,88 @@
+schema: 1
+id: TIC 358943696
+name: TIC 358943696.01
+aka: 2MASS J23582326+3819312
+kind: impostor
+verdict: convicted
+found: {date: 2026-12-01, run: exoplanet-watch-tic358943696-2026-12-01}
+origin: external
+sources:
+  - label: "Exoplanet Watch observing campaign (TESS candidate flyer, October 2026)"
+    url: https://exoplanets.nasa.gov/exoplanet-watch/
+    fetched: 2026-12-01
+    claim: "An observing-campaign flyer shared in Exoplanet Watch's Slack asks volunteers to observe a transit of 'a new exoplanet candidate', TIC 358943696.01, on 22-23 October 2026: a 14.38 ppt dip lasting about 8 h 51 min every 13.5627337 days (T0 2459858.234064 BJD TDB) on a V = 13.25 star, from TESS Sectors 17, 57 and 84. It calls the candidate unconfirmed."
+publication: {state: none}
+headline: "Someone else's 13.6-day candidate from an amateur observing campaign. The dip is real and on the right star, but it is too big and lasts too long to be a planet: most likely a small star."
+summary: |
+  This candidate reached us as a flyer from Exoplanet Watch, a NASA-backed project in which volunteers observe
+  transits with small telescopes. The flyer asked observers to catch a 1.4%, 8.9-hour dip on 22-23 October 2026. It is
+  not a NASA TOI, a community TOI or a NASA detection. We re-tested it independently with our own toolkit (DIPLO 0.1.0)
+  on MIT's QLP light curves of the same three TESS sectors, the only TESS light curves that exist for this star.
+
+  The signal itself holds up. All five dips are there at the flyer's times, odd and even dips match, nothing dims
+  halfway round the orbit, and the pixels put the dip on the target star, not a neighbour.
+
+  But it fails as a planet. The dip means an object about 18 to 21 Earth radii across (1.6 to 1.9 times Jupiter),
+  bigger than planets get this far from their star. And the dip lasts too long: on a circular orbit it implies a star
+  a third as dense as the one Gaia and LAMOST measured. The false-positive score (TRICERATOPS) agrees, at 72%, with an
+  eclipsing pair of stars as the most likely cause. The likeliest picture is a small, faint star orbiting a Sun-like
+  star. Only radial-velocity measurements could settle it.
+status_line: Ruled out as a planet; most likely a small star in orbit. Someone else's candidate. Not submitted anywhere.
+facts:
+  - {label: Period, value: "13.5627 days (flyer: 13.5627337)", source: searches/TTS-0114/data/deep_qlp.json}
+  - {label: Dip depth, value: "1.39% (13,922 ± 187 ppm, QLP; flyer: 14.38 ppt)", source: searches/TTS-0114/diplo-qlp/results.json}
+  - {label: Dip length, value: "8.7 hours from the fit (flyer: 8 h 51 min)", source: searches/TTS-0114/data/deep_qlp.json}
+  - {label: Size if on the star, value: "about 18 Earth radii with our star size (1.39 solar radii); about 21 with Gaia's (1.62)", note: "radius ratio 0.118 ± 0.003", source: searches/TTS-0114/data/deep_qlp.json}
+  - {label: Star, value: "Sun-like (5,930 K), 1.4 to 1.6 solar radii, about 680 parsecs, V 13.25", source: searches/TTS-0114/data/deep_qlp.json}
+  - {label: TRICERATOPS FPP, value: "mean 0.72 over 20 runs (range 0.32 to 0.98); NFPP 0. Most likely scenario: an eclipsing pair of stars on the target (62%)", source: searches/TTS-0114/data/deep_qlp.json}
+tests:
+  - {test: known, outcome: info, result: "Not a TOI, community TOI or NASA detection (2-minute or full-frame) at this period or any ratio up to 10; lists fetched 30 Nov-1 Dec 2026. The claim is the Exoplanet Watch campaign's."}
+  - {test: density, label: "Dip length fits the star?", outcome: fail, result: "The dip's length and shape imply a star of density 0.14 solar (3-sigma range 0.08 to 0.19), but the star measures 0.40 (TIC and LAMOST; Gaia's larger radius still gives about 0.25). An orbit oval enough (eccentricity at least 0.35) could explain the gap, so this alone would not be final, but it agrees with the size. (source: searches/TTS-0114/data/deep_qlp.json)"}
+  - {test: density, label: "Planet-sized?", outcome: fail, result: "The object would be about 18 to 21 Earth radii (1.6 to 1.9 Jupiters). A planet that big needs a much hotter orbit than this one (about 1,100 K); a small star of about 0.2 solar radii is this size. It also fails the toolkit's frozen size cutoff (under 8 Earth radii). (source: searches/TTS-0114/diplo-qlp/results.json)"}
+  - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.72 as the mean of 20 runs (range 0.32 to 0.98), NFPP 0; the most likely scenarios are an eclipsing pair of stars on the target (62%) or behind it (35%), a planet only 3%. Assumes the dip is real and a typical target. (source: searches/TTS-0114/data/deep_qlp.json)"}
+  - {test: odd_even, outcome: pass, result: "Odd and even dips agree (13,564 ± 266 vs 14,268 ± 262 ppm, within the toolkit's limit)."}
+  - {test: secondary, outcome: pass, result: "No dip halfway round the orbit (−411 ± 271 ppm). A dim red-dwarf companion would make one too faint to see here, so this does not argue for a planet."}
+  - {test: shape, outcome: pass, result: "The dip is flat-bottomed, not the V of a glancing eclipse (impact parameter 0.45 ± 0.18)."}
+  - {test: pixels, outcome: pass, result: "The target is the best host of the nearby stars; the light centre moves by 1.8 arcseconds against a 1.4-arcsecond error. Our own aperture photometry puts half the missing light inside one pixel, as for a fake dip planted on the target (0.52), not one pixel away (0.33)."}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags. It judges the light curve only, not the object's size."}
+  - {test: holdout, outcome: pass, result: "Seen again in held-out data in both directions (weaker direction S/N 38.9 over 3 predicted dips). Recorded only."}
+  - {test: seasons, outcome: pass, result: "Seen in every observing season on its own (each S/N above 2; the weakest 22.9)."}
+  - {test: null_run, outcome: pass, result: "Its search score (20.5) clears this star's cutoff from the same search on the upside-down light curve (14.9)."}
+  - {test: companion, outcome: info, result: "Gaia DR3 shows nothing odd (RUWE 0.94, no orbit, not in Gaia's eclipsing-binary list); Gaia has no repeated speed measurements of this faint star, so this cannot rule a companion in or out."}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 6.9 days, not the 13.56-day period, twice it or half of it."}
+caveats:
+  - "QLP light curves only: NASA made no 2-minute (SPOC) light curves for this star, and DIPLO 0.1.0 reads SPOC only, so we ran its unchanged tests on QLP light curves through a small loader (searches/TTS-0114/scripts/qlp_load.py)."
+  - "The toolkit's single-star run stops at the cheap size cutoff (under 8 Earth radii), which is built for small-planet hunts. As for Goliath, we ran the deep tests anyway."
+  - "The 2019 dip (Sector 17, 30-minute images) looks shallower in a quick by-hand measurement (12.5 ppt, 10 points in the dip); the toolkit's fit uses all sectors together."
+  - "The star's size is uncertain: 1.39 solar radii from our measurement, 1.56 in the TIC, 1.62 from Gaia. Every choice gives an object bigger than a planet at this orbit."
+  - "SIMBAD and VizieR were both down on 1 Dec 2026, so the literature look-up is not complete; ADS full text found nothing."
+next_steps:
+  - "Radial-velocity measurements would show the companion's mass directly: a small star would swing the target by several km/s."
+  - "Gaia DR4 (2 Dec 2026) may list repeated speeds or an orbit for this star."
+  - "We send nothing to Exoplanet Watch or anyone else without the project lead's approval."
+figures:
+  - {src: figures/fold.png, alt: "The QLP light curve folded on 13.56 days: a flat-bottomed dip about 1.4% deep and 8.7 hours long.", caption: "The dip, folded on its period (DIPLO 0.1.0, QLP light curves)."}
+  - {src: figures/odd_even.png, alt: "Odd and even dips side by side, with the same depth.", caption: "Odd and even dips match."}
+links:
+  - {label: Our run (DIPLO report), href: searches/TTS-0114/diplo-qlp/REPORT.md}
+  - {label: Search notes, href: searches/TTS-0114/README.md}
+  - {label: Exoplanet Watch, href: "https://exoplanets.nasa.gov/exoplanet-watch/"}
+triceratops: {runs: ["data/triceratops_20runs_2026-12-01.json"], adjusted: false, note: "Twenty runs on 1 Dec 2026 (UTC) with DIPLO 0.1.0's setup (deep_tests_v8): the final fit's depth, one exposure length (200 s) with its own noise level, and the neighbour the pixel test excluded left out (with every neighbour in, five runs gave FPP 0.66). Assumes the dip is real and a typical target."}
+scores_updated: 2026-12-01
+art:
+  scene: pair
+  stars: [{teff: 5930, radius: 1.39}, {mass: 0.17}]
+  source: searches/TTS-0114/README.md
+why_it_matters: "An amateur observing campaign asked volunteers to watch this dip. Our tests show the dip is real and on the right star, but it is too big and too long for a planet, so it is most likely a small star."
+lesson: "A deep dip on a faint star needs a size check first: at 1.4% on a star 1.5 times the Sun's size, the object is already bigger than almost any known planet at a 13-day orbit."
+number: TTC-0036
+code_name: Outsize
+code_name_why: "The dip is too big for a planet: the object would be about 1.6 to 1.9 times as wide as Jupiter, the size of a small star."
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-12-01, verdict: convicted, why: "First tested here: ruled out as a planet (star density mismatch, too big for a planet, TRICERATOPS FPP 0.72); most likely a small star."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-12-01, verdict: convicted, pipeline: v1.14, why: "First version of the case."}
+literature:
+  checked: '2026-12-01'
+  searched: "Scripted look-up tools/literature.py on 1 Dec 2026 (literature/literature_lookup.json): ADS full text on the TIC number and the star's other names found 0 papers, VSX 0 entries; SIMBAD (Harvard and Strasbourg) and VizieR were down, so those parts are not measured. ExoFOP lists no TOI, community TOI or follow-up for the star."
+  items: []

@@ -3095,3 +3095,28 @@
     - {label: Passed every cheap vetting test, n: 0, note: "2 held as unmeasured (failed only the flatness check), both beside a NASA detection on the same star"}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 6/20 (15-52%). Source: searches/TTS-0113/data/injections.json"
   source: searches/TTS-0113/README.md
+- id: exoplanet-watch-tic358943696-2026-12-01
+  number: TTS-0114
+  name: Checking an observing-campaign candidate
+  date: 2026-12-01
+  kind: planets
+  sample: "One star: TIC 358943696, whose 13.56-day, 1.4% dip an Exoplanet Watch observing-campaign flyer (October 2026) asked volunteers to observe. Not a NASA TOI, community TOI or NASA detection"
+  result: "Ruled out as a planet. The dip is real and on the target star, but the object would be 18 to 21 Earth radii and the dip lasts too long for this star; TRICERATOPS FPP 0.72 (20 runs), most likely an eclipsing pair of stars"
+  intro:
+    what: >-
+      A planet candidate from an amateur observing campaign: Exoplanet Watch, a NASA citizen-science project, asked
+      volunteers with small telescopes to catch one of its dips in October 2026.
+    why: >-
+      Campaigns like this spend many volunteers' telescope time on one target, so it is worth knowing whether the
+      target is likely to be a planet. Testing other people's candidates also tests our own method on signals it did
+      not pick.
+    how: >-
+      We ran our toolkit (DIPLO 0.1.0) on MIT's QLP light curves of the three TESS sectors, the only TESS light
+      curves of this star: the same search on the light curve and upside down, the cheap checks, then the deep tests
+      (star density, dip shape, pixels, LEO-Vetter) and 20 TRICERATOPS runs.
+  funnel:
+    - {label: Stars searched, n: 1, note: "QLP light curves, Sectors 17, 57, 84"}
+    - {label: Signals tested, n: 1, note: "the flyer's 13.56-day dip, found again by our search (score 20.5, cutoff 14.86)"}
+    - {label: Ruled out, n: 1, note: "star density mismatch; 18-21 Earth radii; TRICERATOPS FPP 0.72"}
+  completeness: Targeted check of one claim; not a search.
+  source: searches/TTS-0114/README.md
