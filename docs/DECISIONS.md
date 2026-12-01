@@ -149,6 +149,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   is. Rules: [FRESH_SCORECARD.md](FRESH_SCORECARD.md); first set FS-01 in
   [searches/TTS-0069](../searches/TTS-0069/README.md).
 
+- **Cloud runs on Modal** (1 Dec 2026): DIPLO runs on Modal from this repository ([cloud/modal/](../cloud/modal/README.md));
+  Modal is not part of DIPLO. The runner installs exactly `requirements.lock` and redeploys automatically when
+  the pin, `rules/` or the runner change on main. Budget: Modal's free monthly credit only, no extra spending.
+  A report cache on diplodic.us (Cloudflare Worker + R2) is planned in derek/diplo `docs/REPORT_CACHE.md`.
+
 ## Website and README
 
 - **Case pages open with real pictures** (27 Nov 2026): a sky photo and the TESS view of the star, then
