@@ -1,6 +1,12 @@
 # Gaia DR4 searches: plan (written 2026-11-26, before release)
 
-Release: 2 Dec 2026. A scheduled check fires 2 Dec 12:00 UTC (4 AM PT); if DR4 is not live,
+> **Release day: run things in the order in [dayone/DAY_ONE.md](dayone/DAY_ONE.md) (added 30 Nov 2026).** Setup and
+> `mirror_probe.py` first, then Search 4 (black holes: minutes, `dayone/dayone_bh.py`), then Searches 2-3 (orbit
+> tables) and 5-6 (wobble planets and brown dwarfs, `dayone/dayone_wobble.py`, added 30 Nov), then Search 1 (light curves: hours). Post every `ALERT` line to the project chat at once. ESA's release
+> time is ~12:00 CET = 11:00 UTC; the scheduled start was moved to 11:10 UTC (3:10 AM Pacific). Nothing in the
+> searches below changed.
+
+Release: 2 Dec 2026. A scheduled check fires 2 Dec 11:10 UTC (3:10 AM PT; was 12:00 UTC until 30 Nov); if DR4 is not live,
 it retries every 6 h up to 3 times, then tells Derek.
 
 ## Search 1: transits and eclipses in DR4 light curves
@@ -48,6 +54,9 @@ images, literature/ADS) as in the TESS runs.
 any new candidate is believed.
 
 ## Search 2: wobble planets and brown dwarfs (astrometric orbits)
+*(30 Nov 2026: the planet and brown dwarf part is now frozen as Searches 5 and 6 below; their gates replace the
+short gate list here.)*
+
 
 Gaia sees some stars move in a small ellipse because an unseen companion tugs on them. From
 the ellipse size, the period and the star's mass we get the companion's mass
@@ -79,6 +88,41 @@ Recovery test: BH1, BH2, BH3 must pass; 5 known impostors must fail. DR3 rehears
 BH1 + BH2 of 1,902 heavy DR3 orbits pass. Shares Search 2's download (one query, two mass ranges); the
 1-3 Msun "mass gap / neutron star" list is information only. TESS ellipsoidal (egg-shaped star, no eclipse)
 is a separate, noisier route and is NOT part of this search.
+
+## Searches 5 and 6: giant planets and brown dwarfs by wobble (added 2026-11-30, Derek; frozen before DR4)
+These make Search 2 concrete and frozen. Same orbit table as Search 4, other end: every orbit whose hidden partner could
+weigh under 80 Jupiter masses (fM < 0.02 Msun, cut at the archive; one download for both). The companion's true mass
+comes from the ellipse size, the period and the star's mass (FLAME, else an absolute-G table).
+- **Search 5, giant planets** (under 13 Jupiter masses), plan `giants/prereg_gp_v1.yaml`. Gaia is most sensitive to
+  giant planets on 1-5 year orbits around nearby small stars, especially M dwarfs. Extra step: for every survivor whose
+  orbit could be edge-on, predict when the planet would cross the star and look for a dip in TESS at exactly those
+  times (`scripts/wobble_transits.py`; a label, never a gate). A dip at a time fixed by Gaia alone would be a strong,
+  falsifiable result.
+- **Search 6, brown dwarfs** (13-80 Jupiter masses), plan `browndwarfs/prereg_bd_v1.yaml`. Close-in brown dwarfs are
+  rare (the "brown dwarf desert"), radial-velocity surveys give only minimum masses, and many past "brown dwarfs"
+  turned out to be small stars seen face-on. Gaia gives the true mass, and Gaia's own speeds already check it.
+Gates W0-W6 (`scripts/wobble_gates.py`, self-test `scripts/test_wobble_gates.py`): orbit significance and parallax;
+mass in range and measured to 25%; artefacts (e <= 0.9, not within 2% of a year, 10 d to the DR4 span); no hidden
+second star (not over-bright for its colour against `wobble/ms_locus_dr3_50pc.csv`, no double-lined solution); Gaia
+speeds no bigger than the companion allows; no blending neighbour; our own from-scratch refit of DR4 epoch astrometry
+with the Search 4 fitter unchanged (`scripts/wobble_refit.py`, self-test `wobble/w6_selftest.json`), against 200
+time-shuffled copies and with each year left out. Null run: 100 single stars with no Gaia orbit through the same refit.
+Recovery test (`wobble/known_answers_v1.yaml`): 2 known planets and 7 known brown dwarfs must be kept; 8 companions
+shown to be stars must not become candidates. DR3 rehearsal (`wobble_dr3_rehearsal/`): see the plans'
+`dr3_rehearsal_result`. Runner `dayone/dayone_wobble.py`; run order in `dayone/DAY_ONE.md` section 2b (after Search 4).
+Not part of these searches: planets around white dwarfs and Gaia-photometry single dips (ideas offered on 29 Nov, not
+planned).
+
+## Search 7: wide-binary gravity test, Newton vs MOND (added 2026-11-30, Derek; plan frozen before DR4)
+Do pairs of stars thousands of au apart orbit as Newton predicts, or about 20% faster (pull 1.4-1.6x Newton) as
+MOND predicts near the Sun? Statistical 2D test on pairs within 130-300 pc. Frozen plan:
+widebinaries/prereg_wb_v1.yaml (hash in widebinaries/HASHES.txt; public copy docs/gaia_dr4_wide_binaries/ in the
+repo). Measured number gamma = pull / Newton in bins of Newtonian acceleration; dividing line 1.20. All 120 variants
+(both published camps' choices: hidden-star fraction calibrated on close pairs or free, purity ladder P0-P4, distance,
+orbit shapes, masses) are reported with their spread. DR4 velocities stay blinded (secret factor k, sealed seed in
+widebinaries/sealed/) until code + DR3-tuned settings are hashed. Known answers: fake Newton/MOND catalogues, close
+pairs = Newton, DR3 rehearsal reproduces both Banik+2024 and Chae 2023. NOT a day-one run: no DR4 wide-binary query
+until the code is built and rehearsed on DR3. Scoping doc: https://claude.ai/artifact/RJHxzs1ZbHkyf6R3fKreHu.
 
 ## Process rules carried over
 Cheap gates first; every gate made to fail once on purpose; empty input or timeout is never
