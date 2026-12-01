@@ -130,9 +130,29 @@ def current_periodic_cal():
     return gates.load('periodic_gates', max(vs))
 
 
+def _giant_cal():
+    """The newest giant_gates version in calibration/: giant-sized signals are judged with it, as in real searches."""
+    global _GIANT
+    try:
+        return _GIANT
+    except NameError:
+        vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', 'giant_gates_v*.yaml'))]
+        _GIANT = gates.load('giant_gates', max(vs))
+        return _GIANT
+
+
 def quality_pass(V, star, cal):
+    """Quality gates (the "already known" gates ignored). Like a real search (docs/PROCESS_GUIDE.md), a signal whose
+    size on the target falls in the giant range (giant_gates G3_size, 8-22.4 Earth radii) is judged with the giant
+    set instead of the small-planet set; the two sets split signals by size, so none is judged by both (Derek,
+    1 Dec 2026: before, a planet measured at its true giant size counted as lost because only the small set was used)."""
     r = gates.evaluate(V, star, [], [], cal)
-    return all(o == 'pass' for g, o, _, _ in r.outcomes if g not in KNOWN_GATES), r
+    size = next((o[2] for o in r.outcomes if o[0] == 'G3_size'), None)
+    g = _giant_cal()
+    lo, hi = next(x['cut'] for x in g['gates'] if x['id'] == 'G3_size')
+    if isinstance(size, (int, float)) and size == size and lo <= size <= hi:
+        r = gates.evaluate(V, star, [], [], g)
+    return all(o == 'pass' for g_, o, _, _ in r.outcomes if g_ not in KNOWN_GATES), r
 
 
 def _match(P, Ptrue, ratios=(1,)):
@@ -729,10 +749,18 @@ def main(argv=None):
     ap.add_argument('--resume-dir', help='keep each finished deep job here so a killed run can pick up where it stopped '
                     '(use a fresh directory for each code version)')
     ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
+    ap.add_argument('--from-run', help='use the metrics of a finished run saved with --out (for example the artifact of '
+                    'the "Deep scorecard against a DIPLO branch" workflow) instead of running again; the same '
+                    'never-worse check applies')
     a = ap.parse_args(argv)
     t0 = time.time()
-    cur, info = fast(a.procs)
-    if a.deep:
+    if a.from_run:
+        saved = json.load(open(a.from_run))
+        cur, info = saved['metrics'], saved['info']
+        a.deep = 'deep' in info
+    else:
+        cur, info = fast(a.procs)
+    if a.deep and not a.from_run:
         dm, dinfo = deep(a.procs, resume_dir=a.resume_dir)
         cur.update(dm); info['deep'] = dinfo
     base = load_baseline()
