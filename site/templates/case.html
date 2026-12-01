@@ -196,7 +196,7 @@
         {% else %}{% for d in b.dots %}<span class="rdot" style="left:{{ d }}%"></span>{% endfor %}{% endif %}
       </div>
       <div class="rticks small" aria-hidden="true"><span style="left:0">0.01%</span><span style="left:25%">0.1%</span><span style="left:50%">1%</span><span style="left:75%">10%</span><span style="left:100%">100%</span></div>
-      <p class="small">Like a speed score that wobbles between runs, TRICERATOPS gives a slightly different answer each time, so we show the spread. Green is under the paper's 1.5% line. It assumes the dip is real and the star typical. <a href="#fpp" data-open="fpp">All runs</a></p>
+      <p class="small">TRICERATOPS gives a slightly different answer each time, so we show the spread. Green is under the paper's 1.5% line. It assumes the dip is real and the star typical. <a href="#fpp" data-open="fpp">All runs</a></p>
     </div>
     {% elif not out and c.kind in ('planet-candidate', 'single-transit') %}
     <p class="rtri small"><strong>TRICERATOPS: False-Positive Probability (FPP):</strong> not measured for this case. That is never counted as a pass.</p>
