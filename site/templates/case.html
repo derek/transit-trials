@@ -201,6 +201,27 @@
     {% elif not out and c.kind in ('planet-candidate', 'single-transit') %}
     <p class="rtri small"><strong>Chance something else made the dip (FPP):</strong> not measured for this case. That is never counted as a pass.</p>
     {% endif %}
+    {# ExoMiner++ is TRICERATOPS's peer (Derek, 1 Dec 2026): a trained model's planet-likeness score, information only. #}
+    {% if c.get('ml_opinion') %}{% set m = c.ml_opinion %}
+    <div class="rtri rml" id="ml-opinion">
+      {% if m.match == 'same' %}
+      {% set lo = [m.score - m.spread, 0]|max %}{% set hi = [m.score + m.spread, 1]|min %}
+      <p class="rtri-head"><strong>Trained-model opinion (NASA's ExoMiner++)</strong> <span class="rv">{{ '%.2f'|format(m.score) }} out of 1<small>its 10 sub-models spread ±{{ '%.2f'|format(m.spread) }}</small></span></p>
+      <div class="rbar rmlbar" role="img" aria-label="ExoMiner++ score {{ '%.2f'|format(m.score) }} on a scale from 0 (not a planet) to 1 (planet), sub-models ranging about {{ '%.2f'|format(lo) }} to {{ '%.2f'|format(hi) }}">
+        <span class="rhalf" style="left:50%"></span>
+        <span class="rrange" style="left:{{ (lo * 100)|round(1) }}%;width:{{ [(hi - lo) * 100, 1.2]|max|round(1) }}%"></span><span class="rmean" style="left:{{ (m.score * 100)|round(1) }}%"></span>
+      </div>
+      <div class="rticks small" aria-hidden="true"><span style="left:0">0 not a planet</span><span style="left:50%">0.5</span><span style="left:100%">1 planet</span></div>
+      <p class="small">A model trained on thousands of signals people had already judged, scoring NASA's own detection of this signal ({{ m.data }}). It learned its judgement rather than calculating it, so it is not a probability. For information, not used in the verdict.</p>
+      {% elif m.match == 'nasa_version' %}
+      <p class="small"><strong>Trained-model opinion (NASA's ExoMiner++):</strong> NASA's pipeline saw this signal differently from us, so its score{% if m.get('score') is not none %} of {{ '%.2f'|format(m.score) }}{% endif %} judges NASA's version, not ours. For information, not used in the verdict.</p>
+      {% elif m.match == 'none' %}
+      <p class="small"><strong>Trained-model opinion (NASA's ExoMiner++):</strong> not available. The model only scores signals NASA's own pipeline also flagged, and it never flagged this one. For information, not used in the verdict.</p>
+      {% else %}
+      <p class="small"><strong>Trained-model opinion (NASA's ExoMiner++):</strong> not measured this time. That is never counted as a pass.</p>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
   {% for q in pv.questions %}
   <details class="question m-{{ q.mark }}" id="q-{{ q.id }}">

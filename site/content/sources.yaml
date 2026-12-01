@@ -300,6 +300,23 @@ sources:
     hosts: []
     link: {label: Giacalone et al. 2021, url: "https://arxiv.org/abs/2002.00691"}
 
+  - id: exominer
+    group: tools
+    name: ExoMiner++
+    who: "NASA Ames (Valizadegan et al. 2025, AJ 170). A trained neural network, published as a ready-to-run container (version 2.4.0; model card Apache-2.0, code NASA Open Source Agreement)."
+    what: "A model trained on thousands of TESS signals that people had already judged. Shown NASA's own detection of a signal, it gives a 0 to 1 planet-likeness score, averaged over 10 sub-models; their spread says how sure it is."
+    used_for: "The peer of TRICERATOPS: a second opinion shown beside it in every case's test report. Run on every planet-type case by tools/ml_opinion.py."
+    role: info
+    tests: [ml_opinion]
+    limits:
+      - "It only scores signals NASA's pipeline also flagged, at NASA's period, so most of our own finds get no score (3 of 18 cases on 1 Dec 2026)."
+      - "Trained on NASA's 2-minute data, mostly brighter stars: less reliable on faint stars seen only in full-frame data."
+      - "Not a probability, and it cannot say why. It is never used to tune our tests."
+    access: "tools/ml_opinion.py (Docker image ghcr.io/nasa/exominer:2.4.0, reading NASA's detection reports at MAST)"
+    code: tools/ml_opinion.py
+    hosts: []
+    link: {label: Valizadegan et al. 2025, url: "https://arxiv.org/abs/2502.09790"}
+
   - id: leo-vetter
     group: tools
     name: LEO-Vetter

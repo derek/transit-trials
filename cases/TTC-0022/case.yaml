@@ -60,6 +60,7 @@ tests:
   - {test: aperture, outcome: pass, result: "The share of the missing light inside one pixel (0.47) matches a fake dip planted on the target (0.45 ± 0.01), not one planted a pixel away (0.30 ± 0.02) or two (0.08 ± 0.07). This rules out the stars 26 to 60 arcseconds away; it cannot speak to the one 2 to 3 arcseconds away. (source: searches/TTS-0023/data/apcal_402710280.json)"}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on our photometry or on QLP; injected odd/even, secondary, V-shaped and oversized fakes are all flagged."}
   - {test: fpp, outcome: pass, result: "TRICERATOPS FPP 0.0019 as the mean of 20 runs (range 0.00002 to 0.0047), NFPP about 0 (1e-23), both below the lines (0.015 and 0.001). Assumes the dip is real and a typical target. Re-run on 28 Nov 2026 (UTC); three earlier runs (0.0044, 0.0093, 0.0048) are replaced. Without a sharp image and peer review this is not validation."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: null_run, outcome: pass, result: "Its search score at 36.34 days (53.3) beats the best score that the upside-down light curve reaches at any period from 1 to 60 days (45.0)."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.00 (58th percentile of similar stars). Gaia radial velocities rule out any companion above about 14 Jupiter masses on this orbit."}
   - {test: old_photos, outcome: unmeasured, result: "The star has moved only 2-3 arcseconds since 1979, so old plates can't show what is behind it now."}
@@ -149,3 +150,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 5828441289812582400 and the case's period, depth and star mass (searches/TTS-0010/data/vet_A_tc.json, searches/TTS-0010/data/star.json); numbers in cases/TTC-0022/predictions/gaia_dr4.json"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

@@ -112,6 +112,14 @@ fpp:
   fail_looks_like: "Validation needs FPP under 1.5% and NFPP under 0.1% (Giacalone et al. 2021). Missing that means more evidence is needed, not that the candidate is ruled out; NFPP over 10% points to a nearby star."
   group: statistics
   applies_to: [planet-candidate, single-transit, impostor]
+ml_opinion:
+  name: Trained-model opinion
+  question: What does a model trained on people's judgements say?
+  impostor: All of the above, as a trained eye would see them
+  how: "NASA's ExoMiner++, a neural network trained on thousands of TESS signals that people had already judged, scores NASA's own detection of the signal from 0 to 1 (above 0.5 leans planet), averaged over 10 sub-models. The peer of the false-positive calculator: TRICERATOPS works from written-down physics, ExoMiner++ from what it learned. It can only score a signal that NASA's pipeline also flagged; for anything else it is not available."
+  fail_looks_like: "Never fails: information only, it cannot change a verdict. A low score, or a split between it and our tests, is a reason to look again, never a reason to tune a test."
+  group: statistics
+  applies_to: [planet-candidate, single-transit, impostor]
 second_vetter:
   name: Second opinion
   question: Does an independent, published vetting tool agree?

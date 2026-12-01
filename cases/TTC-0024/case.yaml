@@ -52,6 +52,7 @@ tests:
   - {test: aperture, outcome: pass, result: "The missing light sits on the target, not a pixel away (score 0.97 ± 0.07; recorded only)."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag."}
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.30 as the mean of 20 runs (range 0.23 to 0.37), NFPP 0, still far above the 0.015 validation line. Since 29 Nov 2026 the tool leaves out neighbours our pixel test clearly excludes (deep_tests_v7); here that is TIC 445886247 (12 arcsec) and TIC 445886248 (28 arcsec). With every neighbour in, the 28 Nov score was FPP 0.58 (0.52 to 0.63) and NFPP 0.41 (0.33 to 0.47). This case prompted the change (docs/MOTIVATED_BY.md), so the lower number is reported next to the old one. Both assume the dip is real and a typical target."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.01, no orbit, acceleration or eclipse solution."}
   - {test: gaia_rv_scatter, outcome: unmeasured, result: "Too faint for a Gaia speed measurement."}
   - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia eclipsing binary within 2 arcminutes."}
@@ -128,3 +129,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     blind: partial
     blind_note: "Gaia DR3 published this star's 2014-2017 snapshots (its own transit search flagged it), and those are inside DR4 too. The 2017-2020 snapshots are unseen."
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

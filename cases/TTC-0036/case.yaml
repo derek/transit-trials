@@ -40,6 +40,7 @@ tests:
   - {test: density, label: "Dip length fits the star?", outcome: fail, result: "The dip's length and shape imply a star of density 0.14 solar (3-sigma range 0.08 to 0.19), but the star measures 0.40 (TIC and LAMOST; Gaia's larger radius still gives about 0.25). An orbit oval enough (eccentricity at least 0.35) could explain the gap, so this alone would not be final, but it agrees with the size. (source: searches/TTS-0114/data/deep_qlp.json)"}
   - {test: density, label: "Planet-sized?", outcome: fail, result: "The object would be about 18 to 21 Earth radii (1.6 to 1.9 Jupiters). A planet that big needs a much hotter orbit than this one (about 1,100 K); a small star of about 0.2 solar radii is this size. It also fails the toolkit's frozen size cutoff (under 8 Earth radii). (source: searches/TTS-0114/diplo-qlp/results.json)"}
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.72 as the mean of 20 runs (range 0.32 to 0.98), NFPP 0; the most likely scenarios are an eclipsing pair of stars on the target (62%) or behind it (35%), a planet only 3%. Assumes the dip is real and a typical target. (source: searches/TTS-0114/data/deep_qlp.json)"}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: odd_even, outcome: pass, result: "Odd and even dips agree (13,564 ± 266 vs 14,268 ± 262 ppm, within the toolkit's limit)."}
   - {test: secondary, outcome: pass, result: "No dip halfway round the orbit (−411 ± 271 ppm). A dim red-dwarf companion would make one too faint to see here, so this does not argue for a planet."}
   - {test: shape, outcome: pass, result: "The dip is flat-bottomed, not the V of a glancing eclipse (impact parameter 0.45 ± 0.18)."}
@@ -86,3 +87,9 @@ literature:
   checked: '2026-12-01'
   searched: "Scripted look-up tools/literature.py on 1 Dec 2026 (literature/literature_lookup.json): ADS full text on the TIC number and the star's other names found 0 papers, VSX 0 entries; SIMBAD (Harvard and Strasbourg) and VizieR were down, so those parts are not measured. ExoFOP lists no TOI, community TOI or follow-up for the star."
   items: []
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

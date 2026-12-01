@@ -34,6 +34,7 @@ tests:
   - {test: companion, outcome: caveat, result: "Gaia RUWE 0.93 and small radial-velocity scatter disfavour a star or brown dwarf, but only roughly (three Gaia epochs)."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 0.2 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: aperture, outcome: pass, result: "The share of the missing light inside one pixel (0.48) matches a fake dip planted on the target at other times in the same sector (0.49 ± 0.05), not one planted two pixels away (0.12 ± 0.07). A source one pixel away (0.34 ± 0.04) is disfavoured but not excluded by this test alone; the earlier pixel fit covers it. (source: searches/TTS-0023/data/apcal_193980106.json)"}
+  - {test: ml_opinion, outcome: info, result: "NASA's pipeline folded this dip at a 10.07-day period, which our analysis does not support. ExoMiner++ scores that version 0.04 (TESS full-frame data, Sector 83), so the score does not judge our signal. For information only; it never changes the verdict."}
 caveats:
   - "Only one transit. The period is inferred, not measured."
   - "A brown dwarf or a faint companion star is not excluded."
@@ -86,3 +87,12 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 2083119714778755840 and the case's period, depth and star mass (cases/TTC-0012/data/fit.json (period 118 to 166 days)); numbers in cases/TTC-0012/predictions/gaia_dr4.json"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: nasa_version
+  source: data/ml_opinion.json
+  score: 0.041
+  spread: 0.078
+  data: "TESS full-frame data, Sector 83"

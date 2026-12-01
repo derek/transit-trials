@@ -49,6 +49,7 @@ tests:
   - {test: companion, outcome: info, result: "RUWE 1.31 (79th percentile of similar stars). A companion star of 0.4-1.0 solar masses hosting the dip fits as well as the target, with a body of 7-13 Earth radii; 0.3 or less is disfavoured."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on either pipeline."}
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.54-0.60 over three runs, mostly an eclipsing or transited companion star; nearby-star part 0.12-0.14. Validation needs under 0.015."}
+  - {test: ml_opinion, outcome: info, result: "ExoMiner++ scores NASA's own detection of this signal at 0.90 out of 1 (TESS full-frame data, Sectors 56-69; its 10 sub-models spread ±0.08). Above 0.5 leans planet. For information only; it never changes the verdict."}
   - {test: gaia_rv_scatter, outcome: unmeasured, result: "Not measured: the star is too faint for Gaia to have published a speed scatter (rv_method_used is not 1). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 4.97 days, not the 11.183-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -91,3 +92,12 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 4673166452341867136 and the case's period, depth and star mass (cases/TTC-0014/data/basic.json, data/star.json); numbers in cases/TTC-0014/predictions/gaia_dr4.json"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: same
+  source: data/ml_opinion.json
+  score: 0.895
+  spread: 0.079
+  data: "TESS full-frame data, Sectors 56-69"

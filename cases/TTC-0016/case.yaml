@@ -34,6 +34,7 @@ tests:
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 3.10 days, not the 6.202-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: seasons, outcome: pass, result: "Seen in all 4 observing seasons (signal-to-noise 8.3, 4.3, 7.3, 9.7; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: ml_opinion, outcome: info, result: "ExoMiner++ scores NASA's own detection of this signal at 0.45 out of 1 (TESS 2-minute data, Sectors 1-39; its 10 sub-models spread ±0.26; 2 NASA reports in all, scoring 0.45, 0.48). Above 0.5 leans planet. For information only; it never changes the verdict."}
 caveats:
   - "This search was less complete than run 1: it recovered 12 of 24 known TOIs, so its \"nothing found\" is weaker."
   - "The faint star's true period could be 6.2 or 12.4 days."
@@ -74,3 +75,12 @@ literature:
     says: Lists one NASA detection of this star at 6.2 days and labels it a false positive (not a planet).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: convicted, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: same
+  source: data/ml_opinion.json
+  score: 0.448
+  spread: 0.261
+  data: "TESS 2-minute data, Sectors 1-39"

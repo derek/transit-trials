@@ -58,6 +58,7 @@ tests:
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flags on our photometry, QLP or SPOC; injected fakes are all flagged."}
   - {test: null_run, outcome: fail, result: "Its search score (18.8) is below the best score that the upside-down light curve reaches at any period from 0.6 to 20 days (21.5). A second noise test, added 28 Nov for signals whose timing was published in advance, uses only Sector 110 (after the author's 6 Oct prediction): the dip at the predicted times has S/N 6.2, against 2.9 for the strongest of 76 fake dips at the same period. It would pass that test, but the test was prompted by this star, so the verdict does not move until the Sector 110 2-minute light curve agrees. (source: searches/TTS-0010/data/prereg/prereg_null.json)"}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.025-0.030 over three runs, above our 0.015 line for a Strong candidate (the author's own runs give 0.03-0.04). Almost all of it is a planet transiting an unseen companion star rather than the target; eclipsing-star scenarios add almost nothing, and nearby stars add zero (NFPP 0). Assumes the dip is real and a typical target. (Recorded as a failed test until 28 Nov; corrected to match how the same FPP is shown for other cases.)"}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.21 (55th percentile of similar stars). Gaia radial velocities rule out a companion above about 8 Jupiter masses on this orbit."}
   - {test: old_photos, outcome: info, result: "The star moved 5 arcseconds since the 1954 Palomar plates. Nothing clear is at its present position, but the test is weak."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 1.0 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -141,3 +142,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 3220388198192519424 and the case's period, depth and star mass (searches/TTS-0010/data/vet_B_tc.json, searches/TTS-0010/data/star.json); numbers in cases/TTC-0008/predictions/gaia_dr4.json"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

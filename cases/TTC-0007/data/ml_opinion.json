@@ -1,0 +1,46 @@
+{
+ "what": "NASA ExoMiner++ score for this case's signal (information only, never changes the verdict)",
+ "model": "ExoMiner++",
+ "image": "ghcr.io/nasa/exominer:2.4.0",
+ "image_digest": "ghcr.io/nasa/exominer@sha256:1b7ffac9db8afe1787ec9a0464ed8cc16ab91b7a280e6e824c27e3a121b0c6e9",
+ "ensemble": "cv_ensemble",
+ "task": "planet-validation",
+ "run_utc": "2026-12-01T07:54:43Z",
+ "tic": 38699429,
+ "our_period_days": 11.718161,
+ "our_event_btjd": null,
+ "dv_runs": {
+  "2min": [],
+  "ffi": [
+   "56-69"
+  ]
+ },
+ "ruwe": 1.0873411,
+ "rows": [
+  {
+   "uid": "38699429-1-S56-69",
+   "tic": 38699429,
+   "mode": "ffi",
+   "sector_run": "56-69",
+   "n_sectors": 14,
+   "tce_period": 11.718684196472168,
+   "tce_time0bk": 2970.064208984375,
+   "tce_depth_ppm": 31660.052734375,
+   "score": 0.49245363,
+   "score_std": 0.2780791
+  }
+ ],
+ "match": "same",
+ "chosen": [
+  "38699429-1-S56-69"
+ ],
+ "result": "ExoMiner++ scores NASA's own detection of this signal at 0.49 out of 1 (TESS full-frame data, Sectors 56-69; its 10 sub-models spread \u00b10.28). Above 0.5 leans planet. For information only; it never changes the verdict.",
+ "status": "done",
+ "headline": {
+  "score": 0.492,
+  "spread": 0.278,
+  "uid": "38699429-1-S56-69",
+  "data": "TESS full-frame data, Sectors 56-69"
+ },
+ "model_id": "claude-opus-5-5"
+}

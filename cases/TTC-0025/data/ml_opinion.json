@@ -1,0 +1,52 @@
+{
+ "what": "NASA ExoMiner++ score for this case's signal (information only, never changes the verdict)",
+ "model": "ExoMiner++",
+ "image": "ghcr.io/nasa/exominer:2.4.0",
+ "image_digest": "ghcr.io/nasa/exominer@sha256:1b7ffac9db8afe1787ec9a0464ed8cc16ab91b7a280e6e824c27e3a121b0c6e9",
+ "ensemble": "cv_ensemble",
+ "task": "planet-validation",
+ "run_utc": "2026-12-01T08:05:16Z",
+ "tic": 289623211,
+ "our_period_days": 2.30312,
+ "our_event_btjd": null,
+ "dv_runs": {
+  "2min": [
+   "14-55",
+   "14-60",
+   "14-86"
+  ],
+  "ffi": []
+ },
+ "ruwe": 1.139265,
+ "rows": [
+  {
+   "uid": "289623211-1-S14-60",
+   "tic": 289623211,
+   "mode": "2min",
+   "sector_run": "14-60",
+   "n_sectors": 47,
+   "tce_period": 884.9164428710938,
+   "tce_time0bk": 1826.5572509765625,
+   "tce_depth_ppm": 3783.650146484375,
+   "score": 0.000120438424,
+   "score_std": 0.00026474375
+  },
+  {
+   "uid": "289623211-1-S14-86",
+   "tic": 289623211,
+   "mode": "2min",
+   "sector_run": "14-86",
+   "n_sectors": 73,
+   "tce_period": 884.91455078125,
+   "tce_time0bk": 1826.560546875,
+   "tce_depth_ppm": 3848.08056640625,
+   "score": 0.00010890069,
+   "score_std": 0.00021629757
+  }
+ ],
+ "match": "none",
+ "chosen": [],
+ "result": "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict.",
+ "status": "done",
+ "model_id": "claude-opus-5-5"
+}

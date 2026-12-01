@@ -48,6 +48,7 @@ tests:
   - {test: companion, outcome: pass, result: "Gaia's speed scatter (3.4 km/s) excludes a companion over 63 Jupiter masses on the target. A companion star of 0.3 solar masses or less hosting the dip makes the shape worse by Δχ² 25 or more; a bigger one still gives a body under 7 Earth radii."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. Fake odd/even, secondary and oversized signals were flagged; a fake V-shaped one this shallow was not."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.084 as the mean of 20 runs (range 0.077 to 0.090), NFPP 0.018 (0.016 to 0.019). Both lines are missed (0.015 and 0.001), so it stays Vetted; not a rejection. Assumes the dip is real and a typical target. Re-run on 28 Nov 2026 (UTC); three earlier runs (0.058 to 0.066, made with a deeper dip and binned data) are replaced."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 3.4 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 1.61 days, not the 11.244-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -89,3 +90,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 5281932436819764736 and the case's period, depth and star mass (cases/TTC-0011/data/basic.json, data/star.json); numbers in cases/TTC-0011/predictions/gaia_dr4.json"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

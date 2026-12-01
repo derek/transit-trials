@@ -901,6 +901,7 @@ details.fold { margin-top: 8px; }
 .rbar .rmean { width: 3px; margin-left: -1.5px; background: var(--text); }
 .rbar .rdot { width: 10px; height: 10px; top: 4px; margin-left: -5px; border-radius: 50%; background: var(--text); }
 .rticks { position: relative; height: 1.3em; margin: 4px 0 6px; color: var(--faint); } .rticks span { position: absolute; transform: translateX(-50%); } .rticks span:first-child { transform: none; } .rticks span:last-child { transform: translateX(-100%); }
+.rml { margin-top: 10px; } .rml .rticks span { white-space: nowrap; } .rmlbar .rhalf { width: 1px; background: var(--faint); } .rmlbar { background: var(--line); }
 .qtests li { align-items: baseline; }
 .qtests .qtwhy { flex-basis: 100%; color: var(--muted); font-size: .88rem; }
 @media print { .rgauge { break-inside: avoid; } }

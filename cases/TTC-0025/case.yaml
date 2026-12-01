@@ -51,6 +51,7 @@ tests:
   - {test: holdout, outcome: pass, result: "Recorded only (a new check, not yet scored). With the schedule fixed from one half of the data, the other half shows the dip on time in both directions: signal-to-noise 8.0 and 7.5, at 0.91 and 0.98 of the fitted depth."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.095 as the mean of 20 runs (range 0.089 to 0.100), NFPP 0.00044 (0.00042 to 0.00047). The first is above the 0.015 line for a Strong candidate; the nearby-star part is below its 0.001 line. Nearly all of the 9.5% is one case: a planet circling an unseen companion star bound to the target (9.2%). Not a rejection. Assumes the dip is real and a typical target. Run on 28 Nov 2026 (UTC)."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 1.14, no orbit, acceleration or eclipse solution, and no sign of a blended second star."}
   - {test: gaia_rv_scatter, outcome: unmeasured, result: "Gaia publishes no usable speed measurement for this star."}
   - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia eclipsing binary within 2 arcminutes."}
@@ -95,3 +96,9 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-25, verdict: lead, why: "Flagged as a weak lead by the first planet search. The full vetting tests on 28 Nov 2026 ruled nothing out but left it short of a candidate."}
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case: the full vetting tests of 28 Nov, run with method v1.1."}
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

@@ -39,6 +39,7 @@ tests:
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: seasons, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
 caveats:
   - "The ESA Gaia archive was offline; Gaia DR3 was read from the ARI Heidelberg mirror."
 next_steps:
@@ -74,3 +75,9 @@ literature:
       checked in the paper itself.
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: convicted, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

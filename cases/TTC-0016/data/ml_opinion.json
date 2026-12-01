@@ -1,0 +1,61 @@
+{
+ "what": "NASA ExoMiner++ score for this case's signal (information only, never changes the verdict)",
+ "model": "ExoMiner++",
+ "image": "ghcr.io/nasa/exominer:2.4.0",
+ "image_digest": "ghcr.io/nasa/exominer@sha256:1b7ffac9db8afe1787ec9a0464ed8cc16ab91b7a280e6e824c27e3a121b0c6e9",
+ "ensemble": "cv_ensemble",
+ "task": "planet-validation",
+ "run_utc": "2026-12-01T08:00:31Z",
+ "tic": 278139343,
+ "our_period_days": 6.2016,
+ "our_event_btjd": null,
+ "dv_runs": {
+  "2min": [
+   "1-39"
+  ],
+  "ffi": [
+   "56-69"
+  ]
+ },
+ "ruwe": 1.0174185,
+ "rows": [
+  {
+   "uid": "278139343-1-S1-39",
+   "tic": 278139343,
+   "mode": "2min",
+   "sector_run": "1-39",
+   "n_sectors": 39,
+   "tce_period": 6.2017927169799805,
+   "tce_time0bk": 2038.6976318359373,
+   "tce_depth_ppm": 1819.294677734375,
+   "score": 0.44773182,
+   "score_std": 0.2608863
+  },
+  {
+   "uid": "278139343-1-S56-69",
+   "tic": 278139343,
+   "mode": "ffi",
+   "sector_run": "56-69",
+   "n_sectors": 14,
+   "tce_period": 6.200476169586182,
+   "tce_time0bk": 2968.965576171875,
+   "tce_depth_ppm": 2057.53173828125,
+   "score": 0.47555703,
+   "score_std": 0.25437248
+  }
+ ],
+ "match": "same",
+ "chosen": [
+  "278139343-1-S1-39",
+  "278139343-1-S56-69"
+ ],
+ "result": "ExoMiner++ scores NASA's own detection of this signal at 0.45 out of 1 (TESS 2-minute data, Sectors 1-39; its 10 sub-models spread \u00b10.26; 2 NASA reports in all, scoring 0.45, 0.48). Above 0.5 leans planet. For information only; it never changes the verdict.",
+ "status": "done",
+ "headline": {
+  "score": 0.448,
+  "spread": 0.261,
+  "uid": "278139343-1-S1-39",
+  "data": "TESS 2-minute data, Sectors 1-39"
+ },
+ "model_id": "claude-opus-5-5"
+}

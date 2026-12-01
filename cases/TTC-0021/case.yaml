@@ -45,6 +45,7 @@ tests:
   - {test: ellipsoidal, outcome: caveat, result: "No tidal stretching: 47 ± 40 ppm, so anything orbiting the target is under about 30 Jupiter masses. That rules out a star (a small one would give thousands of ppm) but not a brown dwarf. A fake 300 ppm signal came back at 341."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag. Fake odd/even, secondary, V-shaped and oversized signals were all flagged."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.223 as the mean of 20 runs (range 0.214 to 0.231), NFPP 0.17 (0.16 to 0.18). Without the nearby-star part (FPP minus NFPP, which our pixel test excludes) about 0.055 (0.048 to 0.063) is left; that subtraction is ours and does not count for the tier. Both lines are missed (0.015 and 0.001), so it stays Vetted; not a rejection. Assumes the dip is real and a typical target. Re-run on 28 Nov 2026 (UTC); three earlier runs (0.20 to 0.27) are replaced."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: gaia_rv_scatter, outcome: unmeasured, result: "Not measured: the star is too faint for Gaia to have published a speed scatter (rv_method_used is not 1). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -105,3 +106,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 5303882880811853312 and the case's period, depth and star mass (cases/TTC-0021/data/basic.json, data/star.json); numbers in cases/TTC-0021/predictions/gaia_dr4.json. The range is the TESS depth plus or minus two error bars, widened by 10% each way because Gaia sees bluer light than TESS; the snapshot noise is estimated from Gaia DR3's mean brightness error"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

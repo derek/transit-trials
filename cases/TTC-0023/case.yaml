@@ -57,6 +57,7 @@ tests:
   - {test: aperture, outcome: unmeasured, result: "The aperture-size test could not tell on-target from one pixel away (recorded only)."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag."}
   - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.025 as the mean of 20 runs (range 0.014 to 0.033), above the 0.015 validation line; chance of a nearby star causing it about zero (NFPP below 1e-40). Re-run on 28 Nov 2026 (UTC) with the final fit and the background-star scenarios included; three earlier runs (0.022, 0.036, 0.062) are replaced."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: companion, outcome: pass, result: "Gaia RUWE 0.90, no orbit, acceleration or eclipse solution."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 7.0 km/s; the cutoff is 8.4 km/s."}
   - {test: gaia_eb_neighbour, outcome: pass, result: "One Gaia eclipsing binary within 2 arcminutes, not at this period."}
@@ -147,3 +148,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     blind: partial
     blind_note: "Gaia DR3 published this star's 2014-2017 snapshots (its own transit search flagged it), and those are inside DR4 too. The 2017-2020 snapshots are unseen."
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json
