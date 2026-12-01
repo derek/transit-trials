@@ -130,9 +130,30 @@ def current_periodic_cal():
     return gates.load('periodic_gates', max(vs))
 
 
+GIANT_GATES = ('giant_gates', 1)            # giant-sized signals are judged with this set, as in real searches
+
+
+def _giant_cal():
+    global _GIANT
+    try:
+        return _GIANT
+    except NameError:
+        _GIANT = gates.load(*GIANT_GATES)
+        return _GIANT
+
+
 def quality_pass(V, star, cal):
+    """Quality gates (the "already known" gates ignored). Like a real search (docs/PROCESS_GUIDE.md), a signal whose
+    size on the target falls in the giant range (giant_gates G3_size, 8-22.4 Earth radii) is judged with the giant
+    set instead of the small-planet set; the two sets split signals by size, so none is judged by both (Derek,
+    1 Dec 2026: before, a planet measured at its true giant size counted as lost because only the small set was used)."""
     r = gates.evaluate(V, star, [], [], cal)
-    return all(o == 'pass' for g, o, _, _ in r.outcomes if g not in KNOWN_GATES), r
+    size = next((o[2] for o in r.outcomes if o[0] == 'G3_size'), None)
+    g = _giant_cal()
+    lo, hi = next(x['cut'] for x in g['gates'] if x['id'] == 'G3_size')
+    if isinstance(size, (int, float)) and size == size and lo <= size <= hi:
+        r = gates.evaluate(V, star, [], [], g)
+    return all(o == 'pass' for g_, o, _, _ in r.outcomes if g_ not in KNOWN_GATES), r
 
 
 def _match(P, Ptrue, ratios=(1,)):
