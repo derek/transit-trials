@@ -132,6 +132,24 @@
   }
   // Ask for frames only while playing and on screen (scrolled away, the player costs no CPU or battery).
   function go() { if (playing && visible && !running) { running = true; requestAnimationFrame(frame); } }
+  // Scrub by dragging (the project lead, 1 Dec 2026): a mouse or a finger on either picture moves the animation to that point.
+  // The chart maps its own time axis; the star picture maps its full width. Dragging pauses; Play carries on from there.
+  function seek(cv, ev) {
+    var r = cv.getBoundingClientRect(), x = ev.clientX - r.left;
+    var f = cv === bot ? (x - 46) / (r.width - 46 - 12) : x / r.width;
+    t = T0 + Math.min(1, Math.max(0, f)) * (T1 - T0);
+    draw();
+  }
+  [top, bot].forEach(function (cv) {
+    var dragging = false;
+    cv.addEventListener('pointerdown', function (ev) {
+      dragging = true; try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* no active pointer to capture */ }
+      playing = false; btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false');
+      seek(cv, ev);
+    });
+    cv.addEventListener('pointermove', function (ev) { if (dragging) seek(cv, ev); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { dragging = false; }); });
+  });
   btn.addEventListener('click', function () {
     playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', playing);
     go();
