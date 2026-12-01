@@ -7,9 +7,8 @@ name: DIPLO case re-runs
 # switch that would compare DIPLO with itself.
 #
 # Run by hand from the Actions tab. `new` is either an exact PyPI version (e.g. 0.2.0rc1) or a git ref of
-# derek/diplo (e.g. next-0.2), installed from source; with a git ref, DIPLO's source folder is $DIPLO_SRC, so
-# `new_args` can name a config file there (e.g. --config $DIPLO_SRC/tests/data/tt-quick.yaml, Transit Trials'
-# rules on 0.2). TRICERATOPS is left out by both arg defaults (it is random by design and is compared separately).
+# derek/diplo (e.g. next-0.2), installed from source (its folder is $DIPLO_SRC). From 0.2 on both sides take
+# Transit Trials' own config, rules/tt-quick.yaml (Transit Trials' tiers, no TRICERATOPS); 0.1.0 took --quick. TRICERATOPS is left out by both arg defaults (it is random by design and is compared separately).
 # A release that is meant to change results (a science change) is expected to differ: the table then shows what
 # moved, case by case. Nothing goes to the verdicts table.
 on:
@@ -19,13 +18,13 @@ on:
         description: 'Newer DIPLO: exact PyPI version (0.2.0rc1) or a derek/diplo branch/tag (next-0.2)'
         required: true
       old_args:
-        description: 'Options for the pinned DIPLO (0.1.0: --quick)'
+        description: 'Options for the pinned DIPLO (0.1.0: --quick; 0.2: --config $GITHUB_WORKSPACE/rules/tt-quick.yaml)'
         required: true
-        default: '--quick'
+        default: '--config $GITHUB_WORKSPACE/rules/tt-quick.yaml'
       new_args:
-        description: 'Options for the newer DIPLO (0.2: --config quick, or --config $DIPLO_SRC/tests/data/tt-quick.yaml for the tiers)'
+        description: 'Options for the newer DIPLO (0.2: --config $GITHUB_WORKSPACE/rules/tt-quick.yaml, the project tiers)'
         required: true
-        default: '--config $DIPLO_SRC/tests/data/tt-quick.yaml'
+        default: '--config $GITHUB_WORKSPACE/rules/tt-quick.yaml'
 
 permissions:
   contents: read
@@ -105,7 +104,7 @@ jobs:
         env:
           ARGS: ${{ inputs.old_args }}
         run: |
-          "$RUNNER_TEMP/old/bin/diplo" TIC${{ matrix.case.tic }} --period ${{ matrix.case.period_d }} $ARGS --quiet --out "$RUNNER_TEMP/tt"
+          "$RUNNER_TEMP/old/bin/diplo" TIC${{ matrix.case.tic }} --period ${{ matrix.case.period_d }} $(eval echo "$ARGS") --quiet --out "$RUNNER_TEMP/tt"
       - name: Newer DIPLO on the same star
         continue-on-error: true
         working-directory: ${{ runner.temp }}
