@@ -1,0 +1,599 @@
+{
+ "TTS-0093": {
+  "sample": "single-transit-k-dwarfs-s5",
+  "n_stars": 400,
+  "v2_cutoffs": {
+   "short_lt6h": 30.93,
+   "long_6h_plus": 11.03
+  },
+  "v4_floor": {
+   "short": 24.5,
+   "long": 15.82
+  },
+  "v4_cutoffs": {
+   "short": 24.5,
+   "long": 15.82
+  },
+  "events_c10_first_fail": {
+   "real": 49,
+   "null": 38
+  },
+  "regated_events": 87,
+  "regate_errors": [],
+  "var_ratio_now_below_2p5": 0,
+  "var_ratio_2p5_to_5": 63,
+  "var_ratio_5_plus": 24,
+  "rescued_pass_all_but_ses": [
+   {
+    "tic": 7899784,
+    "kind": "real",
+    "t": 2011.8355712538264,
+    "dur_h": 6.0,
+    "depth": 0.006444127308258181,
+    "ses": 7.42381665270192,
+    "sector": 26,
+    "rp_re": "6.886524111142297"
+   },
+   {
+    "tic": 7899784,
+    "kind": "real",
+    "t": 2012.85640458716,
+    "dur_h": 6.0,
+    "depth": 0.0062701669187768165,
+    "ses": 7.223409371069344,
+    "sector": 26,
+    "rp_re": "5.98734424305871"
+   },
+   {
+    "tic": 332366331,
+    "kind": "null",
+    "t": 3463.5880050387113,
+    "dur_h": 8.0,
+    "depth": 0.0021486905182959704,
+    "ses": 8.69196542098914,
+    "sector": 79,
+    "rp_re": "3.688927742735577"
+   },
+   {
+    "tic": 230086327,
+    "kind": "real",
+    "t": 3347.417139245293,
+    "dur_h": 8.0,
+    "depth": 0.0019349100009220313,
+    "ses": 8.434870839724166,
+    "sector": 75,
+    "rp_re": "3.2000267120959753"
+   },
+   {
+    "tic": 300514512,
+    "kind": "null",
+    "t": 3034.958997742239,
+    "dur_h": 15.0,
+    "depth": 0.0009609157269418577,
+    "ses": 8.041108375077595,
+    "sector": 63,
+    "rp_re": "2.9727257373445"
+   }
+  ],
+  "regated_still_fail_first": {
+   "C10": 24,
+   "C9": 57,
+   "A1": 1
+  },
+  "pass_all_but_ses": {
+   "real": 10,
+   "null": 8
+  },
+  "null_survivors": {
+   "short": [
+    7.373576279895892,
+    7.8558394203011455,
+    12.179112677739328,
+    8.815843634915126
+   ],
+   "long": [
+    7.362718338630291,
+    8.69196542098914,
+    7.01960782169121,
+    8.041108375077595
+   ]
+  },
+  "real_above_cutoff": [],
+  "best_real": {
+   "tic": 149625254,
+   "t": 3008.1966410358405,
+   "dur_h": 11.0,
+   "depth": 0.002289582857480851,
+   "ses": 10.439780318780635,
+   "rp_re": "3.2054170219714515"
+  },
+  "fakes_v2": {
+   "2_Re": {
+    "n": 100,
+    "found": 11,
+    "pass_gates": 5,
+    "recovered": 0,
+    "recovered_95": [
+     0,
+     0.037
+    ],
+    "median_depth_ppm": 589,
+    "median_dur_h": 6.2,
+    "first_fail": {
+     "C5": 2,
+     "C4": 2,
+     "C10": 1,
+     "C2": 1
+    }
+   },
+   "3_Re": {
+    "n": 100,
+    "found": 66,
+    "pass_gates": 40,
+    "recovered": 4,
+    "recovered_95": [
+     0.016,
+     0.098
+    ],
+    "median_depth_ppm": 1326,
+    "median_dur_h": 6.3,
+    "first_fail": {
+     "C2": 8,
+     "C5": 6,
+     "C9": 3,
+     "C3": 2
+    }
+   },
+   "4_Re": {
+    "n": 100,
+    "found": 90,
+    "pass_gates": 59,
+    "recovered": 15,
+    "recovered_95": [
+     0.093,
+     0.233
+    ],
+    "median_depth_ppm": 2357,
+    "median_dur_h": 6.0,
+    "first_fail": {
+     "C2": 9,
+     "C5": 8,
+     "C4": 5,
+     "C3": 3
+    }
+   },
+   "6_Re": {
+    "n": 100,
+    "found": 94,
+    "pass_gates": 57,
+    "recovered": 24,
+    "recovered_95": [
+     0.167,
+     0.332
+    ],
+    "median_depth_ppm": 5304,
+    "median_dur_h": 5.9,
+    "first_fail": {
+     "C10": 9,
+     "C2": 7,
+     "C4": 7,
+     "C8": 5
+    }
+   }
+  },
+  "fakes_v4": {
+   "2_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 0,
+    "at_least_95": [
+     0,
+     0.037
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 0
+   },
+   "3_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 0,
+    "at_least_95": [
+     0,
+     0.037
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 0
+   },
+   "4_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 7,
+    "at_least_95": [
+     0.034,
+     0.137
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 7
+   },
+   "6_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 31,
+    "at_least_95": [
+     0.228,
+     0.406
+    ],
+    "failed_only_C10_above_cut": 2,
+    "v4_recovered_at_most": 33
+   }
+  }
+ },
+ "TTS-0094": {
+  "sample": "single-transit-k-dwarfs-s6",
+  "n_stars": 400,
+  "v2_cutoffs": {
+   "short_lt6h": 30.93,
+   "long_6h_plus": 11.42
+  },
+  "v4_floor": {
+   "short": 24.5,
+   "long": 15.82
+  },
+  "v4_cutoffs": {
+   "short": 24.5,
+   "long": 15.82
+  },
+  "events_c10_first_fail": {
+   "real": 35,
+   "null": 22
+  },
+  "regated_events": 57,
+  "regate_errors": [],
+  "var_ratio_now_below_2p5": 0,
+  "var_ratio_2p5_to_5": 35,
+  "var_ratio_5_plus": 22,
+  "rescued_pass_all_but_ses": [
+   {
+    "tic": 278685791,
+    "kind": "null",
+    "t": 1523.8767293662147,
+    "dur_h": 6.0,
+    "depth": 0.0073100293228208066,
+    "ses": 7.631043724390007,
+    "sector": 8,
+    "rp_re": "6.366205965327622"
+   }
+  ],
+  "regated_still_fail_first": {
+   "C9": 34,
+   "C10": 22
+  },
+  "pass_all_but_ses": {
+   "null": 9,
+   "real": 7
+  },
+  "null_survivors": {
+   "short": [
+    10.04654311000482,
+    18.40101838639004,
+    7.403832688468124,
+    7.183428756555428
+   ],
+   "long": [
+    11.422021417986402,
+    7.4237699164176805,
+    8.652056302325613,
+    10.767280817668674,
+    7.631043724390007
+   ]
+  },
+  "real_above_cutoff": [],
+  "best_real": {
+   "tic": 229795064,
+   "t": 2417.3751290257546,
+   "dur_h": 11.0,
+   "depth": 0.001397477839590746,
+   "ses": 8.877157649407241,
+   "rp_re": "3.944598575212346"
+  },
+  "fakes_v2": {
+   "2_Re": {
+    "n": 100,
+    "found": 6,
+    "pass_gates": 1,
+    "recovered": 0,
+    "recovered_95": [
+     0,
+     0.037
+    ],
+    "median_depth_ppm": 613,
+    "median_dur_h": 5.9,
+    "first_fail": {
+     "C2": 4,
+     "C4": 1
+    }
+   },
+   "3_Re": {
+    "n": 100,
+    "found": 50,
+    "pass_gates": 27,
+    "recovered": 0,
+    "recovered_95": [
+     0,
+     0.037
+    ],
+    "median_depth_ppm": 1380,
+    "median_dur_h": 5.9,
+    "first_fail": {
+     "C5": 6,
+     "C4": 5,
+     "C2": 5,
+     "C3": 4
+    }
+   },
+   "4_Re": {
+    "n": 100,
+    "found": 79,
+    "pass_gates": 39,
+    "recovered": 11,
+    "recovered_95": [
+     0.063,
+     0.186
+    ],
+    "median_depth_ppm": 2454,
+    "median_dur_h": 6.0,
+    "first_fail": {
+     "C2": 8,
+     "C3": 7,
+     "C4": 7,
+     "C5": 6
+    }
+   },
+   "6_Re": {
+    "n": 100,
+    "found": 95,
+    "pass_gates": 50,
+    "recovered": 16,
+    "recovered_95": [
+     0.101,
+     0.244
+    ],
+    "median_depth_ppm": 5521,
+    "median_dur_h": 5.4,
+    "first_fail": {
+     "C10": 12,
+     "C2": 10,
+     "C4": 10,
+     "C8": 5
+    }
+   }
+  },
+  "fakes_v4": {
+   "2_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 0,
+    "at_least_95": [
+     0,
+     0.037
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 0
+   },
+   "3_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 0,
+    "at_least_95": [
+     0,
+     0.037
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 0
+   },
+   "4_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 3,
+    "at_least_95": [
+     0.01,
+     0.085
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 3
+   },
+   "6_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 25,
+    "at_least_95": [
+     0.175,
+     0.343
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 25
+   }
+  }
+ },
+ "TTS-0095": {
+  "sample": "single-transit-k-dwarfs-s7",
+  "n_stars": 400,
+  "v2_cutoffs": {
+   "short_lt6h": 30.93,
+   "long_6h_plus": 13.42
+  },
+  "v4_floor": {
+   "short": 24.5,
+   "long": 15.82
+  },
+  "v4_cutoffs": {
+   "short": 24.5,
+   "long": 15.82
+  },
+  "events_c10_first_fail": {
+   "real": 33,
+   "null": 32
+  },
+  "regated_events": 65,
+  "regate_errors": [],
+  "var_ratio_now_below_2p5": 0,
+  "var_ratio_2p5_to_5": 62,
+  "var_ratio_5_plus": 3,
+  "rescued_pass_all_but_ses": [
+   {
+    "tic": 307023938,
+    "kind": "null",
+    "t": 1593.7517458859752,
+    "dur_h": 6.0,
+    "depth": 0.0082419512507379,
+    "ses": 8.896479783325908,
+    "sector": 10,
+    "rp_re": "6.101640774046323"
+   }
+  ],
+  "regated_still_fail_first": {
+   "C9": 60,
+   "C10": 3,
+   "P2": 1
+  },
+  "pass_all_but_ses": {
+   "null": 14,
+   "real": 6
+  },
+  "null_survivors": {
+   "short": [
+    7.181204942103563,
+    10.66493251566405,
+    8.173407544077469,
+    7.4646085621587845,
+    12.279154054668782,
+    7.031753929442659,
+    8.061272510109653,
+    8.632744525430539
+   ],
+   "long": [
+    7.582953841384757,
+    7.669537490613724,
+    13.422713300310186,
+    8.896479783325908,
+    8.270642813125134,
+    7.536941124293087
+   ]
+  },
+  "real_above_cutoff": [],
+  "best_real": {
+   "tic": 229593785,
+   "t": 1792.1258687689046,
+   "dur_h": 15.0,
+   "depth": 0.005003243075701158,
+   "ses": 12.845679249156307,
+   "rp_re": "6.291864073589068"
+  },
+  "fakes_v2": {
+   "2_Re": {
+    "n": 100,
+    "found": 7,
+    "pass_gates": 3,
+    "recovered": 0,
+    "recovered_95": [
+     0,
+     0.037
+    ],
+    "median_depth_ppm": 643,
+    "median_dur_h": 6.2,
+    "first_fail": {
+     "C2": 3,
+     "C4": 1
+    }
+   },
+   "3_Re": {
+    "n": 100,
+    "found": 45,
+    "pass_gates": 23,
+    "recovered": 0,
+    "recovered_95": [
+     0,
+     0.037
+    ],
+    "median_depth_ppm": 1446,
+    "median_dur_h": 5.7,
+    "first_fail": {
+     "C5": 6,
+     "C4": 5,
+     "C2": 4,
+     "K0": 2
+    }
+   },
+   "4_Re": {
+    "n": 100,
+    "found": 86,
+    "pass_gates": 46,
+    "recovered": 7,
+    "recovered_95": [
+     0.034,
+     0.137
+    ],
+    "median_depth_ppm": 2571,
+    "median_dur_h": 5.6,
+    "first_fail": {
+     "C5": 10,
+     "C4": 8,
+     "C10": 6,
+     "C2": 6
+    }
+   },
+   "6_Re": {
+    "n": 100,
+    "found": 91,
+    "pass_gates": 51,
+    "recovered": 24,
+    "recovered_95": [
+     0.167,
+     0.332
+    ],
+    "median_depth_ppm": 5784,
+    "median_dur_h": 6.1,
+    "first_fail": {
+     "C4": 11,
+     "C2": 6,
+     "C5": 6,
+     "C10": 5
+    }
+   }
+  },
+  "fakes_v4": {
+   "2_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 0,
+    "at_least_95": [
+     0,
+     0.037
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 0
+   },
+   "3_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 0,
+    "at_least_95": [
+     0,
+     0.037
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 0
+   },
+   "4_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 3,
+    "at_least_95": [
+     0.01,
+     0.085
+    ],
+    "failed_only_C10_above_cut": 0,
+    "v4_recovered_at_most": 3
+   },
+   "6_Re": {
+    "n": 100,
+    "v4_recovered_at_least": 30,
+    "at_least_95": [
+     0.219,
+     0.396
+    ],
+    "failed_only_C10_above_cut": 1,
+    "v4_recovered_at_most": 31
+   }
+  }
+ }
+}

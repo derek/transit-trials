@@ -105,6 +105,7 @@ Every run writes one row per star and test to the shared verdicts table: the val
 - Before spending effort on a star, ask `vd.checked()` / `vd.explain(tic)` what is already known about it.
 - Null runs and injection runs go in the same table, marked with `data_kind`.
 - When a cutoff later turns out too loose, mark the old rows with `vd.supersede()`. Never edit them.
+- Re-judging saved events under a newer gate file (1 Dec 2026, TTS-0117): gates run in a fixed order and the event table keeps the first failure, so when a gate is only loosened, only events whose first failure is that gate need re-measuring (a tightened gate also needs every event that passed it); re-measure those for the real and upside-down runs alike, recompute the cutoff from the new own null, write new rows and supersede the old ones.
 - A search's "nothing found" carries its completeness: run 2's "not shortlisted" is marked superseded because that search was blind beyond about 28 days.
 
 ## Step 3. Choose a sample and search

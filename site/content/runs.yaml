@@ -3175,3 +3175,30 @@
     - {label: Passed every cheap vetting test, n: 0, note: "none held for re-check: each fails at least two checks"}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 10/10 (72-100%), also passed every cheap gate 9/10 (60-98%). Source: searches/TTS-0116/data/injections.json"
   source: searches/TTS-0116/README.md
+- id: single-transit-k-dwarfs-s5-s7-v4-regate
+  number: TTS-0117
+  name: K-dwarf single-dip slices 5-7 re-checked under the version 4 rules
+  date: 2026-12-01
+  kind: planets
+  sample: "Re-check, not a new search: the saved dips and upside-down bumps of the K-dwarf single-dip slices 5-7 (TTS-0093, TTS-0094, TTS-0095; 1,200 stars), first judged on the older version 2 rules"
+  result: "Still a clean negative. Re-measuring the 209 dips the old quiet-star test had thrown out let 3 more real dips and 3 more upside-down bumps pass every test, all far below the version 4 cutoff (strongest real 8.43 against 15.82). No real dip in the three slices stands above the cutoff"
+  intro:
+    what: >-
+      A re-check of three earlier hunts for single dips around K dwarfs, orange stars a little smaller than the
+      Sun. A lone dip is how a planet on a long orbit (months to years) shows up when TESS catches only one
+      transit.
+    why: >-
+      Those three hunts were judged on the older version 2 rules. Version 4 fixed a quiet-star test that was too
+      strict (it threw out dips on stars with ordinary flicker) and sized the cutoff to how many stars were
+      searched. A real dip removed only by the old rules could have been missed.
+    how: >-
+      No new search. We re-measured only the saved dips that the old quiet-star test removed, ran them through
+      every version 4 test, and did exactly the same to the upside-down copies (bumps), which show how strong a
+      noise dip can get and so set the cutoff. Dips that failed other tests fail them the same way under version 4.
+  funnel:
+    - {label: Dips re-measured, n: 209, note: "117 real dips and 92 upside-down bumps on 84 stars, the ones the old quiet-star test removed; 0 unmeasured"}
+    - {label: Passed the new quiet-star test, n: 160, note: "most then fail the depth re-measurement (C9)"}
+    - {label: Newly passed every vetting test, n: 3, note: "real dips on TIC 7899784 (two) and TIC 230086327; upside-down: 3 bumps of the same strength"}
+    - {label: Above the cutoff, n: 0, note: "version 4 cutoffs 24.50 under 6 h and 15.82 for 6 h and longer in all three slices; best real dip in the slices 12.85 (TIC 229593785)"}
+  completeness: "Version 2 fakes re-scored on the version 4 cutoffs, 300 per size over the three slices: 2 Re 0 (under 1%), 3 Re 0 (under 1%), 4 Re 13 (2.5-7.3%), 6 Re 86-89 (23.8-35.1%); under version 2: 0, 4, 33, 64. Source: searches/TTS-0117/numbers.json"
+  source: searches/TTS-0117/README.md
