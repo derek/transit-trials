@@ -27,6 +27,8 @@
 {# One card for every case (Derek, 28 Nov 2026: the list cards should match the Highlights cards).
    highlight=True: the Highlights section (no status badge: being there implies Vetted; anchored by the case slug).
    Otherwise: the full list, with its status badge and the data the filters read. #}
+{% macro info_icon() %}<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{% endmacro %}
+
 {% macro case_card(c, root, highlight=False, first=false) %}
     <li class="card hl hl2{% if not highlight %} casecard{% endif %}"{% if highlight %} id="{{ c.slug }}"{% else %} data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}"{% endif %}>
       {% set im = c.images %}{% set cu = root ~ 'cases/' ~ c.slug ~ '/' %}

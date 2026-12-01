@@ -1,0 +1,445 @@
+{
+ "tic": 358943696,
+ "ra": 359.596888977211,
+ "dec": 38.3253580294955,
+ "epoch": "J2000 (TIC v8.2)",
+ "pm_mas_yr": [
+  25.5732,
+  -11.3596
+ ],
+ "fetched_utc": "2026-12-01T03:27:39Z",
+ "made_by": "site/tools/fetch_case_images.py",
+ "neighbours_from": "TIC v8.2 cone search at MAST",
+ "sky": {
+  "file": "sky.jpg",
+  "survey": "DSS2 colour (CDS/P/DSS2/color)",
+  "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=600&height=600&fov=0.06666666666666667&projection=TAN&coordsys=icrs&ra=359.596888977211&dec=38.3253580294955&format=jpg",
+  "fov_arcmin": 4.0,
+  "px": 600,
+  "north_up": true
+ },
+ "tess": {
+  "file": "tess.png",
+  "sector": 84,
+  "camera": 2,
+  "ccd": 3,
+  "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=359.596888977211&dec=38.3253580294955&y=11&x=11&sector=84",
+  "pixels": 11,
+  "arcsec_per_pixel": 21,
+  "frames": 10555,
+  "north_deg": 121.4,
+  "east_deg": -147.8,
+  "turned": {
+   "quarter_turns_ccw": 0,
+   "mirrored": true
+  },
+  "note": "Median of the sector's good full-frame images, soft (asinh) brightness scale."
+ },
+ "stars": [
+  {
+   "dx": 0.0,
+   "dy": 0.0,
+   "mag": 12.55,
+   "band": "TESS",
+   "role": "target",
+   "sky": [
+    0.5,
+    0.5
+   ],
+   "tess": [
+    0.4906,
+    0.4354
+   ]
+  },
+  {
+   "dx": -4.74,
+   "dy": 21.55,
+   "mag": 16.47,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.5198,
+    0.4102
+   ],
+   "tess": [
+    0.4579,
+    0.3422
+   ]
+  },
+  {
+   "dx": 38.73,
+   "dy": 6.53,
+   "mag": 16.22,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.3386,
+    0.4728
+   ],
+   "tess": [
+    0.3318,
+    0.5007
+   ]
+  },
+  {
+   "dx": 57.27,
+   "dy": 34.32,
+   "mag": 15.61,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.2614,
+    0.357
+   ],
+   "tess": [
+    0.1984,
+    0.4379
+   ]
+  },
+  {
+   "dx": 66.46,
+   "dy": 41.87,
+   "mag": 16.42,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.2231,
+    0.3255
+   ],
+   "tess": [
+    0.1468,
+    0.4305
+   ]
+  },
+  {
+   "dx": 86.16,
+   "dy": 6.89,
+   "mag": 17.55,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.141,
+    0.4713
+   ],
+   "tess": [
+    0.1553,
+    0.6098
+   ]
+  },
+  {
+   "dx": 87.51,
+   "dy": 6.26,
+   "mag": 17.21,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.1354,
+    0.4739
+   ],
+   "tess": [
+    0.1517,
+    0.6154
+   ]
+  },
+  {
+   "dx": 89.95,
+   "dy": 22.0,
+   "mag": 15.6,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.1252,
+    0.4083
+   ],
+   "tess": [
+    0.106,
+    0.561
+   ]
+  },
+  {
+   "dx": 98.05,
+   "dy": 3.73,
+   "mag": 17.38,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.0915,
+    0.4845
+   ],
+   "tess": [
+    0.1186,
+    0.6496
+   ]
+  },
+  {
+   "dx": 33.41,
+   "dy": -93.14,
+   "mag": 16.06,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.3608,
+    0.8881
+   ],
+   "tess": [
+    0.5837,
+    0.8685
+   ]
+  },
+  {
+   "dx": -73.56,
+   "dy": 67.91,
+   "mag": 16.11,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.8065,
+    0.217
+   ],
+   "tess": [
+    0.6048,
+    0.005
+   ]
+  },
+  {
+   "dx": -90.98,
+   "dy": -43.19,
+   "mag": 17.54,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.8791,
+    0.68
+   ],
+   "tess": [
+    0.9283,
+    0.3881
+   ]
+  },
+  {
+   "dx": -101.57,
+   "dy": -11.71,
+   "mag": 12.66,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.9232,
+    0.5488
+   ],
+   "tess": [
+    0.8941,
+    0.2433
+   ]
+  },
+  {
+   "dx": -100.3,
+   "dy": -69.73,
+   "mag": 16.32,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.9179,
+    0.7905
+   ],
+   "tess": [
+    1.0247,
+    0.4675
+   ]
+  },
+  {
+   "dx": -94.55,
+   "dy": 88.4,
+   "mag": 17.18,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.894,
+    0.1317
+   ],
+   "tess": [
+    0.6347,
+    -0.1221
+   ]
+  },
+  {
+   "dx": -69.49,
+   "dy": -110.26,
+   "mag": 16.63,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.7895,
+    0.9594
+   ],
+   "tess": [
+    1.005,
+    0.694
+   ]
+  },
+  {
+   "dx": 57.76,
+   "dy": 117.56,
+   "mag": 15.32,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.2593,
+    0.0102
+   ],
+   "tess": [
+    0.0027,
+    0.1215
+   ]
+  },
+  {
+   "dx": -39.04,
+   "dy": -133.77,
+   "mag": 17.08,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.6627,
+    1.0574
+   ],
+   "tess": [
+    0.947,
+    0.8546
+   ]
+  },
+  {
+   "dx": 86.99,
+   "dy": 109.12,
+   "mag": 12.88,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.1375,
+    0.0453
+   ],
+   "tess": [
+    -0.0859,
+    0.2218
+   ]
+  },
+  {
+   "dx": -151.95,
+   "dy": 12.26,
+   "mag": 16.29,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    1.1331,
+    0.4489
+   ],
+   "tess": [
+    1.0248,
+    0.0345
+   ]
+  },
+  {
+   "dx": 31.88,
+   "dy": -149.99,
+   "mag": 13.83,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.3672,
+    1.125
+   ],
+   "tess": [
+    0.7219,
+    1.0818
+   ]
+  },
+  {
+   "dx": -114.35,
+   "dy": -109.3,
+   "mag": 17.2,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.9765,
+    0.9554
+   ],
+   "tess": [
+    1.169,
+    0.5857
+   ]
+  },
+  {
+   "dx": -157.95,
+   "dy": 16.91,
+   "mag": 17.16,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    1.1581,
+    0.4295
+   ],
+   "tess": [
+    1.0362,
+    0.0027
+   ]
+  },
+  {
+   "dx": -125.42,
+   "dy": 102.65,
+   "mag": 16.89,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    1.0226,
+    0.0723
+   ],
+   "tess": [
+    0.7158,
+    -0.2483
+   ]
+  },
+  {
+   "dx": 161.78,
+   "dy": -32.32,
+   "mag": 17.53,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    -0.1741,
+    0.6347
+   ],
+   "tess": [
+    -0.0337,
+    0.9355
+   ]
+  },
+  {
+   "dx": 163.06,
+   "dy": 30.93,
+   "mag": 16.7,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    -0.1794,
+    0.3711
+   ],
+   "tess": [
+    -0.1857,
+    0.6971
+   ]
+  },
+  {
+   "dx": 95.27,
+   "dy": 136.91,
+   "mag": 17.46,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.103,
+    -0.0705
+   ],
+   "tess": [
+    -0.1813,
+    0.135
+   ]
+  }
+ ]
+}

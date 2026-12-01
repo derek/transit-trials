@@ -15,7 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.dirname(HERE)
 SAMPLE = os.environ.get('TT_BLIND_SAMPLE', os.path.join(FOLDER, 'data', 'sample.csv'))   # override only for smoke tests
 RUN = os.environ.get('TT_BLIND_RUN', '/mnt/project-files/blind-test/TTS-0057/run')
-FROZEN = '98dc7a9'
+FROZEN = os.environ.get('TT_METHOD_COMMIT', '98dc7a9')   # pre-registered run; the 29 Nov re-score (RESCORE.md) uses bb6319a
+PGATES = int(os.environ.get('TT_PERIODIC_GATES', 6))    # periodic_gates version (prereg: 6)
+DEEP_FILE = os.environ.get('TT_DEEP_TESTS', 'deep_tests_v5')
 METHOD = os.environ.get('TT_METHOD_DIR')
 STAR_TIMEOUT_S = int(os.environ.get('TT_STAR_TIMEOUT_S', 4 * 3600))
 SKIP_GATES = ('G0_stat', 'G0b_known', 'G0b_tce')      # prereg: detection and "already known" gates left out
@@ -76,9 +78,9 @@ def one(bid):
     out = dict(blind_id=bid, tic=tic, method_commit=sha, started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
     secs = out['seconds'] = {}
     c = time.time()
-    PCAL = gates.load('periodic_gates', 6)
-    DCAL = yaml.safe_load(open(os.path.join(METHOD, 'calibration', 'deep_tests_v5.yaml')))
-    out['calibration'] = dict(periodic='periodic_gates_v6', giant='giant_gates_v1', deep='deep_tests_v5')
+    PCAL = gates.load('periodic_gates', PGATES)
+    DCAL = yaml.safe_load(open(os.path.join(METHOD, 'calibration', DEEP_FILE + '.yaml')))
+    out['calibration'] = dict(periodic=f'periodic_gates_v{PGATES}', giant='giant_gates_v1', deep=DEEP_FILE)
     try:
         L = data.load(tic); st = data.star(tic)
     except data.Unavailable as e:
@@ -112,7 +114,7 @@ def one(bid):
     rp = next((v for gid, o, v, _ in g6.outcomes if gid == 'G3_size'), None)
     giant = isinstance(rp, (int, float)) and np.isfinite(rp) and lo <= rp <= hi
     g = gates.evaluate(V, st, [], [], GCAL) if giant else g6
-    out['gate_set'] = 'giant_gates_v1' if giant else 'periodic_gates_v6'
+    out['gate_set'] = 'giant_gates_v1' if giant else f'periodic_gates_v{PGATES}'
     out['rp_re'] = rp
     cheap = [tuple(o) for o in g.outcomes if o[0] not in SKIP_GATES]
     cheap6 = [tuple(o) for o in g6.outcomes if o[0] not in SKIP_GATES]
@@ -193,7 +195,7 @@ def record():
     from transit.outcome import Check
     model = os.environ.get('TT_MODEL') or sys.exit('set TT_MODEL (docs/MODELS.md)')
     S = _sample()
-    R = rec_.Recorder(sample='blind-test-TTS-0057', threshold_version='periodic_gates_v6+deep_tests_v5', model=model,
+    R = rec_.Recorder(sample=os.environ.get('TT_RECORD_SAMPLE', 'blind-test-TTS-0057'), threshold_version=f'periodic_gates_v{PGATES}+{DEEP_FILE}', model=model,
                       data_kind='control', source='searches/TTS-0057')
     for s in S:
         d = json.load(open(os.path.join(RUN, 'stars', f"{s['blind_id']}.json")))

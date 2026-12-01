@@ -1159,7 +1159,7 @@ def test_code_names_show_next_to_the_catalogue_id(built):
     page = read('cases', 'ttc-0007', 'index.html')
     # The case page puts the code name in the heading and the catalogue id right under it (29 Nov 2026 layout).
     assert '<h1 class="casename"><span class="codename">Ember</span></h1>' in page
-    assert '<dt>Catalogue id</dt><dd><span class="catid">TIC 38699429.01</span>' in page
+    assert '<dt>Catalogue IDs</dt><dd><a class="catid" href="https://mast.stsci.edu/' in page and '>TIC 38699429.01</a>' in page
     assert '<title>Ember (TIC 38699429.01)' in page
     for listing in (('cases', 'index.html'), ('index.html',)):
         assert '<span class="codename">Goliath</span>' in read(*listing)
@@ -1174,7 +1174,7 @@ def test_every_case_explains_its_code_name(built):
         c = yaml.safe_load(open(f))
         assert str(c.get('code_name_why', '')).strip(), f'{f}: add code_name_why'
     page = read('cases', 'ttc-0003', 'index.html')
-    assert '<p class="codewhy">Why “Stowaway”? Its eclipses first showed up hidden' in page
+    assert '<dt>Behind the name</dt><dd>Its eclipses first showed up hidden' in page    # a table row since 1 Dec 2026
 
 
 def test_duplicate_code_name_is_rejected(monkeypatch):
@@ -1820,13 +1820,53 @@ def test_plain_language_file_is_checked(monkeypatch, change, message):
         load()
 
 
-def test_case_page_opens_with_pictures_ladder_and_id_table(built):
+def test_case_page_opens_with_a_facts_table_and_pictures(built):
+    # Derek, 1 Dec 2026: the top of a case page is one table of rows (type, description, planet probability, ids,
+    # status, searches, orbit, size, distance, star) beside the pictures; no ladder, no Updated row, no prev/next.
     page = read('cases', 'ttc-0007', 'index.html')
     hero = page[page.index('class="casehero"'):page.index('id="glance"')]
-    for s in ('<dt>Case</dt><dd>TTC-0007</dd>', 'Strong candidate', 'Data archived', '<dt>Updated</dt>',
-              'aria-current="step"', 'data-pic="sky"', 'data-pic="tess"'):
+    order = ['<dt>Type</dt><dd>Planet candidate', '<dt>Description</dt>', '<dt>Planet probability</dt>',
+             '<dt>Transit Trials Case ID</dt><dd>TTC-0007', '<dt>Behind the name</dt>', '<dt>Catalogue IDs</dt>',
+             '<dt>Status</dt>', '<dt>Origin</dt>', '<dt>Found by</dt>', '<dt>Orbit</dt><dd>11.7 days', '<dt>Size</dt>',
+             '<dt>Distance</dt>', '<dt>Star</dt><dd>M5 red dwarf']
+    at = [hero.index(s) for s in order]
+    assert at == sorted(at), order
+    for s in ('Strong candidate', 'Data archived', 'TIC 38699429.01', 'Gaia DR3 4676612253064169344',
+              'data-pic="sky"', 'data-pic="tess"', 'TRICERATOPS', 'What this status means'):
         assert s in hero, s
-    assert hero.count('aria-current="step"') == 1
+    for gone in ('<dt>Updated</dt>', 'How sure are we?', 'aria-current="step"', 'class="eyebrow"', 'class="codewhy"'):
+        assert gone not in hero, gone
+    assert 'aria-label="Other cases"' not in page and 'Page views are counted' not in page
+
+
+def test_case_page_table_rows_follow_the_case_kind(built):
+    # a star system names its own orbits; a ruled-out case has no planet probability
+    trinity = read('cases', 'ttc-0005', 'index.html')
+    assert '<dt>The pair circles every</dt>' in trinity and '<dt>Orbit</dt>' not in trinity
+    swing = read('cases', 'ttc-0010', 'index.html')
+    assert '<dt>Planet probability</dt>' not in swing and '<dt>Status</dt>' in swing
+
+
+def test_every_case_with_a_tic_has_its_gaia_dr3_id(built):
+    # the Catalogue IDs row; ids come from content/catalogue-ids.yaml (lc.gaia_for_tic, never the TIC's DR2 column)
+    ids = site_build.load_catalogue_ids()
+    for f in CASE_FILES:
+        c = yaml.safe_load(open(f, encoding='utf-8'))
+        if str(c['id']).startswith('TIC '):
+            assert c['number'] in ids, f'{c["number"]}: add its Gaia DR3 id to site/content/catalogue-ids.yaml'
+            assert f'Gaia DR3 {ids[c["number"]]}' in read('cases', c['number'].lower(), 'index.html')
+
+
+def test_bad_catalogue_id_is_rejected(tmp_path):
+    p = tmp_path / 'ids.yaml'
+    p.write_text('TTC-0007: not-a-number\n')
+    with pytest.raises(site_build.SchemaError):
+        site_build.load_catalogue_ids(str(p))
+
+
+def test_transit_player_can_be_scrubbed_by_dragging():
+    js = open(os.path.join(ROOT, 'site', 'static', 'transit.js'), encoding='utf-8').read()
+    assert "'pointerdown'" in js and "'pointermove'" in js and 'function seek' in js
 
 
 def test_case_page_keeps_every_old_section_address(built):
@@ -2125,3 +2165,9 @@ def test_missing_share_card_is_caught(built, tmp_path):
     shutil.copytree(site_build.OUT, tmp_path / 'o')
     os.remove(tmp_path / 'o' / 'social' / 'default.png')
     assert any('default.png' in why for _, why in _share_problems(str(tmp_path / 'o')))
+
+
+def test_stacked_movie_that_shows_the_dip_is_not_captioned_undetectable(built):
+    # Outsize (TTC-0036): a 0.83% fade at 46 sigma, centred on the star, from only 3 transits (the tool needs 5)
+    page = read('cases', 'ttc-0036', 'index.html')
+    assert 'so the dip shows here' in page and 'no dip is detectable here' not in page

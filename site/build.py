@@ -649,8 +649,10 @@ def load_cases(site, tests):
         check_strong(c, site['triceratops'])
         cases.append(c)
     plain = load_plain({c['number']: c for c in cases})
+    gaia_ids = load_catalogue_ids()
     for c in cases:
         c['pv'] = plain_view(c, plain[c['number']], site, tests)
+        c['hero'] = hero_rows(c, gaia_ids.get(c['number']))
     cases.sort(key=lambda c: (c.get('order', 999), c['tic']))
     return cases
 
@@ -1164,6 +1166,43 @@ def card_distance(c):
                 return {'label': f['label'], 'value': v, 'source': f['source'], 'card_label': 'Distance from Earth',
                         'card_value': text}
     return None
+
+
+def load_catalogue_ids(path=None):
+    """content/catalogue-ids.yaml: case number -> the star's Gaia DR3 source id (looked up with lc.gaia_for_tic)."""
+    data = load_yaml(path or os.path.join(HERE, 'content', 'catalogue-ids.yaml')) or {}
+    for k, v in data.items():
+        if not re.fullmatch(r'TTC-\d{4}', str(k)) or not re.fullmatch(r'\d{15,20}', str(v)):
+            raise SchemaError(f'site/content/catalogue-ids.yaml: "{k}: {v}" is not a case number and a Gaia DR3 id')
+    return {str(k): str(v) for k, v in data.items()}
+
+
+def hero_rows(c, gaia_dr3):
+    """What the case page's top table shows after its fixed rows (Derek, 1 Dec 2026): the catalogue ids, then the
+    case's own plain numbers (orbit, size, distance, star), in the same words the Highlights cards use."""
+    tic = re.match(r'TIC (\d+)', c['id'])
+    ids = {'tic': c['name'], 'tic_n': tic.group(1) if tic else None, 'aka': c.get('aka'), 'gaia': gaia_dr3}
+    rows = []
+    for f in c.get('card_facts') or []:
+        label, value = f['card_label'], f['card_value']
+        if re.match(r'distance', label, re.I):
+            continue
+        if c['kind'] not in MULTI_STAR_KINDS:
+            if re.match(r'period|orbital period', f['label'], re.I) or label == 'Orbital period':
+                label = 'Orbit'
+            elif re.match(r'size', f['label'], re.I):
+                label = 'Size' if f['label'] in ('Size', 'Size if a planet') else f['label']
+                value = re.sub(r'([\d.,]+) Earth radii', lambda m: f"{m.group(1)} × Earth’s width", value)
+        rows.append({'label': label, 'value': value})
+    if c['kind'] not in MULTI_STAR_KINDS:     # Orbit first, then Size
+        rows.sort(key=lambda r: 0 if r['label'] == 'Orbit' else 1)
+    d = card_distance(c)
+    if d:
+        rows.append({'label': 'Distance', 'value': d['card_value']})
+    star = next((r for r in (c.get('star') or {}).get('rows', []) if r['label'] == 'Type'), None)
+    if star:
+        rows.append({'label': 'Star', 'value': re.split(r', | \(', str(star['value']))[0]})
+    return {'ids': ids, 'rows': rows}
 
 
 def short_value(v):
