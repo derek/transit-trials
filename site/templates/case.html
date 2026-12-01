@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import verdict_badge, outcome_badge, figure, pred_table %}
+{% from "macros.html" import verdict_badge, outcome_badge, figure, pred_table, info_icon %}
 {% block title %}{% set c = case %}{{ c.code_name }} ({{ c.name }}), {{ c.number }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
@@ -16,29 +16,31 @@
   <div class="wrap casehero-grid">
     <div class="casehero-text">
       <p class="crumbs"><a href="{{ root }}cases/">Cases</a> / {{ c.number }}</p>
-      <p class="eyebrow">{{ c.kind_label }}</p>
       <h1 class="casename"><span class="codename">{{ c.code_name }}</span></h1>
+      {# The case's facts as one table of rows (Derek, 1 Dec 2026). #}
+      {% set h = c.hero %}
       <dl class="idtable">
-        <div><dt>Case</dt><dd>{{ c.number }}</dd></div>
-        <div><dt>Catalogue id</dt><dd><span class="catid">{{ c.name }}</span>{% if c.aka is defined %}<small>also {{ c.aka }}</small>{% endif %}</dd></div>
-        <div><dt>Status</dt><dd class="st v-{{ c.verdict }}">{{ c.verdict_info.label }}{% if c.publication.state == 'archived' and c.publication.url is defined %}<small><a href="{{ c.publication.url }}" rel="noopener">{{ c.publication_info.label }} {{ icon('ext') }}</a></small>{% elif c.publication.state != 'none' %}<small>{{ c.publication_info.label }}</small>{% endif %}</dd></div>
-        <div class="searchcell"><dt>{{ c.found_label }}</dt><dd><a class="searchid" href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a><small>{{ c.run.name }}{% if c.also_runs %}, <a href="#story">+{{ c.also_runs|length }} more</a>{% endif %}</small></dd></div>
-        <div><dt>Updated</dt><dd><time datetime="{{ pv.updated }}">{{ pv.updated_text }}</time></dd></div>
+        <div><dt>Type</dt><dd>{{ c.kind_label }}</dd></div>
+        <div class="desc"><dt>Description</dt><dd>{{ c.headline }}</dd></div>
+        {% if c.tri and c.tri.sets and not out %}{% set t = c.tri.head %}<div><dt>Planet probability</dt><dd>{{ t.planet_text }}
+          <details class="infotip"><summary aria-label="About this number">{{ info_icon() }}</summary>
+            <div class="tip">From TRICERATOPS, a published tool that weighs a planet against every kind of star that could make the same dip: 100% minus its false-positive probability{% if t.planet_range %}, averaged over {{ t.vals.fpp|length }} runs (they ranged from {{ t.planet_range }}){% endif %}. It assumes the dip is real and the star typical, so it is not a confirmation: only a mass measurement or sharp imaging can do that. Scored {{ c.scores_updated }}. <a href="#fpp">Full scores and how they are worked out</a></div>
+          </details></dd></div>{% endif %}
+        <div><dt>Transit Trials Case ID</dt><dd>{{ c.number }}</dd></div>
+        {% if c.code_name_why is defined %}<div><dt>Behind the name</dt><dd>{{ c.code_name_why }}</dd></div>{% endif %}
+        <div><dt>Catalogue IDs</dt><dd>{% if h.ids.tic_n %}<a class="catid" href="https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=TIC%20{{ h.ids.tic_n }}" rel="noopener">{{ h.ids.tic }}</a>{% else %}<span class="catid">{{ h.ids.tic }}</span>{% endif %}{% if h.ids.aka %}<small>also {{ h.ids.aka }}</small>{% endif %}{% if h.ids.gaia %}<small>Gaia DR3 {{ h.ids.gaia }}</small>{% endif %}</dd></div>
+        <div><dt>Status</dt><dd class="st v-{{ c.verdict }}">{{ c.verdict_info.label }}
+          <details class="infotip"><summary aria-label="What this status means">{{ info_icon() }}</summary>
+            <div class="tip">{{ pv.tier_text }} <a href="{{ root }}learn/tiers/{% if not pv.ladder %}#tier-established{% endif %}">How the levels work</a></div>
+          </details>{% if c.publication.state == 'archived' and c.publication.url is defined %}<small><a href="{{ c.publication.url }}" rel="noopener">{{ c.publication_info.label }} {{ icon('ext') }}</a></small>{% elif c.publication.state != 'none' %}<small>{{ c.publication_info.label }}</small>{% endif %}</dd></div>
+        <div><dt>Origin</dt><dd>{{ c.origin_info.label }}
+          <details class="infotip"><summary aria-label="What this origin means">{{ info_icon() }}</summary>
+            <div class="tip">{{ c.origin_info.text }} <a href="#origin">Sources and where it has gone</a></div>
+          </details></dd></div>
+        <div class="searchcell"><dt>{{ c.found_label }}</dt><dd><a class="searchid" href="{{ root }}searches/{{ c.run.slug }}/">{{ c.run.number }}</a>{% for r in c.also_runs %}<a class="searchid" href="{{ root }}searches/{{ r.slug }}/">{{ r.number }}</a>{% endfor %}</dd></div>
+        {% for r in h.rows %}<div><dt>{{ r.label }}</dt><dd>{{ r.value }}</dd></div>
+        {% endfor %}
       </dl>
-      {% if c.code_name_why is defined %}<p class="codewhy">Why “{{ c.code_name }}”? {{ c.code_name_why }}</p>{% endif %}
-      <p class="lede">{{ c.headline }}</p>
-      {% if not pv.ladder %}<div class="ladder known">
-        <p class="ladder-q">Where this stands</p>
-        <p class="ladder-text">{{ pv.tier_text }} <a href="{{ root }}learn/tiers/#tier-established">What "known system" means</a></p>
-      </div>
-      {% else %}<div class="ladder{% if out %} out{% endif %}">
-        <p class="ladder-q" id="ladder-q">How sure are we?</p>
-        <ol aria-labelledby="ladder-q">
-          {% for t in pv.ladder %}<li class="{% if t.on %}on{% elif t.past %}past{% endif %}"{% if t.on %} aria-current="step"{% endif %}><span>{{ t.label }}</span></li>{% endfor %}
-          <li class="goal"><span>{{ pv.confirmed }}</span></li>
-        </ol>
-        <p class="ladder-text">{{ pv.tier_text }} <a href="{{ root }}learn/tiers/">How the levels work</a></p>
-      </div>{% endif %}
     </div>
 
 {% if c.images %}{% set im = c.images %}
@@ -100,7 +102,7 @@
     <canvas data-t="sky" width="900" height="300" role="img" aria-label="{% if a.mode == 'blend' %}The target star next to a much fainter pair of stars that eclipse each other{% else %}A dark disc the measured size crossing the star{% endif %}"></canvas>
     <canvas data-t="curve" width="900" height="240" role="img" aria-labelledby="transit-readout"></canvas>
     <div class="animctl"><button type="button" class="btn primary" data-t="play" aria-pressed="false">Play</button><p class="readout" id="transit-readout" data-t="readout"></p></div>
-    <p class="small">{% if a.mode == 'blend' %}The dots are the real measurements, every orbit stacked. The pair is drawn magnified: it is {{ a.ratio }} times fainter than the target (from {{ a.band }}), so an eclipse of about {{ (a.pair_depth * 100)|round|int }}% in the pair shows up as a dip of only {{ '%.2f'|format(a.depth * 100) }}% in the combined light. The blue line is a simple model of a grazing eclipse scaled to the measured depth and length, not a fit.{% else %}The dots are the real measurements, every orbit stacked. The dark disc is drawn {{ '%.2f'|format(a.k) }} times the star's width, the size the measured dip implies, crossing the middle of the star in {{ a.dur }} hours. The blue line is a simple model scaled to the measured depth and length, not the fit; real transits may cross off-centre.{% endif %} {% if a.period %}In the sky this repeats every {{ a.period|round(3) }} days.{% endif %}</p>
+    <p class="small">Drag across either picture to scrub through it. {% if a.mode == 'blend' %}The dots are the real measurements, every orbit stacked. The pair is drawn magnified: it is {{ a.ratio }} times fainter than the target (from {{ a.band }}), so an eclipse of about {{ (a.pair_depth * 100)|round|int }}% in the pair shows up as a dip of only {{ '%.2f'|format(a.depth * 100) }}% in the combined light. The blue line is a simple model of a grazing eclipse scaled to the measured depth and length, not a fit.{% else %}The dots are the real measurements, every orbit stacked. The dark disc is drawn {{ '%.2f'|format(a.k) }} times the star's width, the size the measured dip implies, crossing the middle of the star in {{ a.dur }} hours. The blue line is a simple model scaled to the measured depth and length, not the fit; real transits may cross off-centre.{% endif %} {% if a.period %}In the sky this repeats every {{ a.period|round(3) }} days.{% endif %}</p>
   </div>
 {% endif %}
 {% if c.orbit_sim %}
@@ -453,9 +455,5 @@
 {% endif %}
 </section>
 
-<nav class="wrap pager" aria-label="Other cases">
-  {% if prev %}<a class="prev" href="{{ root }}cases/{{ prev.slug }}/"><span>Previous case</span>{{ prev.code_name }} · {{ prev.name }}</a>{% else %}<span></span>{% endif %}
-  {% if next %}<a class="next" href="{{ root }}cases/{{ next.slug }}/"><span>Next case</span>{{ next.code_name }} · {{ next.name }}</a>{% endif %}
-</nav>
 {% endblock %}
 {% block scripts %}<script src="{{ root }}{{ asset('casepage.js') }}" defer></script>{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% if case.quad_sim %}<script src="{{ root }}{{ asset('quad.js') }}" defer></script>{% endif %}{% if case.anim %}<script src="{{ root }}{{ asset('transit.js') }}" defer></script>{% endif %}{% endblock %}
