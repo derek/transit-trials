@@ -3392,3 +3392,31 @@
     - {label: Candidates, n: 0}
   completeness: "Not a search: no new stars. Sensitivity is that of TTS-0021 / TTS-0122. Sources: searches/TTS-0123/data/side_445501347.json, leo_445501347.json"
   source: searches/TTS-0123/README.md
+- id: usp-kmdwarfs-s3-2026-12-01
+  number: TTS-0124
+  name: Ultra-short-period planets, the next 400 nearest orange and red dwarfs (slice 3)
+  date: 2026-12-01
+  kind: planets
+  sample: "The next 400 nearest K and M dwarfs after slice 2 (16.8 to 19.0 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 393 reached in the time box, 360 have TESS light curves"
+  result: "Clean negative. One faint 6-hour signal on TIC 333680372 passed the cheap vetting tests, but LEO-Vetter flags it as a false alarm. The known ultra-short-period planet TOI-4527.01 was found. The tests kept 22 of 34 measured fake planets"
+  intro:
+    what: >-
+      Ultra-short-period planets: planets so close to their star that a full orbit takes less than a day, around
+      the next 400 nearest orange and red dwarfs (about 55 to 62 light years away).
+    why: >-
+      These scorched worlds are rare, and around small, nearby stars their dips are deep enough to spot even for
+      Earth-sized planets. Nearby stars are also the best targets for follow-up by big telescopes.
+    how: >-
+      We search each star's TESS brightness record for small dips repeating every 0.2 to 1 day. The same search
+      runs on the record flipped upside down, which can only find noise and sets the bar a real signal must clear.
+      Signals above the bar face cheap vetting tests (already known to NASA, flat light between dips, matching odd
+      and even dips, no second eclipse, not the star's spin), and anything that passes goes to deeper tests. Fake
+      planets planted in real light curves show what the search can and can't see.
+  funnel:
+    - {label: Stars searched, n: 360, note: "real and upside-down; 33 more have no TESS-SPOC light curve (unmeasured), 7 not reached go back to the queue"}
+    - {label: Signals above the cutoff, n: 34, note: "on 20 stars; frozen cutoffs 12.0 per season / 14.86 all data stand (upside-down best passing the other tests 12.25 all-data)"}
+    - {label: New signals, n: 19, note: "15 match NASA's lists, including TOI-4527.01"}
+    - {label: Passed every cheap vetting test, n: 1, note: "TIC 333680372 at 0.248 d; first failures of the rest: odd/even 9, wavy light between dips 4, secondary eclipse 3, too weak 2"}
+    - {label: Passed the deep tests, n: 0, note: "LEO-Vetter false alarm (MES 7.67, CHI 5.57 below 7.8)"}
+  completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 34 on stars with light curves: found above the cutoff 30/34 (73-95%), also passed every cheap test 22/34 (48-79%). TOI-4527.01 (0.40 d) found. Source: searches/TTS-0124/data/injections.json"
+  source: searches/TTS-0124/README.md
