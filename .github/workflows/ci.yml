@@ -174,3 +174,12 @@ jobs:
       - name: Make a release if the method changed
         # Same reason: start release.yml explicitly (tools/release.py, docs/VERSIONING.md).
         run: gh workflow run release.yml --ref main
+      - name: Redeploy the Modal runner if it changed
+        # Same reason: start modal-deploy.yml explicitly when the DIPLO pin, rules/ or the runner changed.
+        run: |
+          files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --paginate --jq '.[].filename')
+          if echo "$files" | grep -qE '^(requirements\.lock$|rules/|cloud/modal/|\.github/workflows/modal-deploy\.yml$)'; then
+            gh workflow run modal-deploy.yml --ref main
+          else
+            echo "Modal runner unchanged"
+          fi
