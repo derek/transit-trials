@@ -153,6 +153,10 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   Modal is not part of DIPLO. The runner installs exactly `requirements.lock` and redeploys automatically when
   the pin, `rules/` or the runner change on main. Budget: Modal's free monthly credit only, no extra spending.
   A report cache on diplodic.us (Cloudflare Worker + R2) is planned in derek/diplo `docs/REPORT_CACHE.md`.
+  **Where each step runs** (Derek agreed, 1 Dec 2026): the search and the cheap gates run in the thread's own
+  environment; only survivors that need the slow tests (pixel test, TRICERATOPS) are sent to the Modal runner
+  (`POST /jobs`, at most 8 at a time). A very large quick screen may also go to Modal if thread time limits
+  get in the way. Same rules, same results either way: a run that fails or times out on Modal is *not measured*.
 
 ## Website and README
 
