@@ -2165,3 +2165,9 @@ def test_missing_share_card_is_caught(built, tmp_path):
     shutil.copytree(site_build.OUT, tmp_path / 'o')
     os.remove(tmp_path / 'o' / 'social' / 'default.png')
     assert any('default.png' in why for _, why in _share_problems(str(tmp_path / 'o')))
+
+
+def test_stacked_movie_that_shows_the_dip_is_not_captioned_undetectable(built):
+    # Outsize (TTC-0036): a 0.83% fade at 46 sigma, centred on the star, from only 3 transits (the tool needs 5)
+    page = read('cases', 'ttc-0036', 'index.html')
+    assert 'so the dip shows here' in page and 'no dip is detectable here' not in page
