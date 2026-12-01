@@ -3420,3 +3420,31 @@
     - {label: Passed the deep tests, n: 0, note: "LEO-Vetter false alarm (MES 7.67, CHI 5.57 below 7.8)"}
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 34 on stars with light curves: found above the cutoff 30/34 (73-95%), also passed every cheap test 22/34 (48-79%). TOI-4527.01 (0.40 d) found. Source: searches/TTS-0124/data/injections.json"
   source: searches/TTS-0124/README.md
+- id: af-dwarfs-north-cvz-s3
+  number: TTS-0125
+  name: Planets around A and F stars, northern continuous-viewing zone (last 48, slice 3)
+  date: 2026-12-01
+  kind: planets
+  sample: "The last 48 hot, fast-spinning A and F type stars (6,500-9,600 K, T mag 8.7-9.0) within 8° of the north ecliptic pole on the list of TTS-0078; none searched for repeating dips before. This finishes the 144-star list"
+  result: "Clean negative. 44 new signals cleared the cutoff and none passed every cheap check. 34 of the 44 are just as strong in the upside-down copy of the light curve, the mark of the stars' own pulsation rather than a dip"
+  intro:
+    what: >-
+      Planets around A and F stars: hot, fast-spinning stars a bit bigger and brighter than the Sun, near the
+      north ecliptic pole where TESS watched them for about three years.
+    why: >-
+      Few small planets are known around hot stars, because these stars pulse and their light is busier than a
+      Sun-like star's, which hides small dips. Each one found tells us how planets form around heavier stars.
+    how: >-
+      We search each light curve for repeating dips, then put every signal that stands out through the cheap
+      vetting tests (already known to NASA, flat light between dips, matching odd and even dips, no second
+      eclipse). We also run the same search on an upside-down copy of each light curve, where no real dip can
+      exist, and the strongest signal found there sets how strong a real one must be to count. Fake planets
+      planted in the light curves show how much the search could catch on these pulsating stars. This third
+      slice took the last 48 stars of the list.
+  funnel:
+    - {label: Stars searched, n: 48, note: "real and upside-down; 0 not measured"}
+    - {label: Signals above the cutoff, n: 77, note: "on 28 stars; the upside-down copy set no higher cutoff than the frozen one"}
+    - {label: New signals, n: 44, note: "33 more match a period NASA's pipeline already lists"}
+    - {label: Passed every cheap test, n: 0, note: "first failures: wavy light between dips 30, second eclipse 11, odd/even 2, consistency 1"}
+  completeness: "Low. Of 24 realistic fake planets (1-6 Earth radii, 0.5-50 days) planted in these light curves, 9 were found (38%, 95% range 21-57%) and 3 passed the cheap checks (13%, 4-31%), all 4-6 Earth radii; 5 of the 6 rejected were lost to the light-wavy-between-dips check, which the stars' pulsations trip. Source: searches/TTS-0125/data/injections.json"
+  source: searches/TTS-0125/README.md
