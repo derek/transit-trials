@@ -111,3 +111,31 @@ G < 17, 1% deep: 15/50 DR3 (19-44%), 24/50 shift, 24/50 GOST (35-61%); 3%: 14/50
 G >= 17: 1% 0-1/50, 3% 4/50 DR3, 9-10/50 DR4. 0.3% dips: <= 6/50 anywhere. Shift stand-in == GOST within ranges,
 so Lesson 2's estimates stand; Search 1's known-planet recovery on release day should be compared with these.
 Sun-like vs M dwarf (GOST, G < 17, 1%): 18/25 vs 6/25. White noise only: real rates will be lower.
+
+## Searches 5-6 (giant planets, brown dwarfs by wobble) design, 2026-11-30
+- Plans: giants/prereg_gp_v1.yaml, browndwarfs/prereg_bd_v1.yaml; known answers wobble/known_answers_v1.yaml (Unger et al.
+  2023 joint Gaia+RV true masses, NASA archive). Training set: DR3 orbits with fM < 0.02 Msun (36,516 solutions, ARI TAP,
+  wobble_dr3_rehearsal/). Single-star main sequence for the over-brightness test: wobble/ms_locus_dr3_50pc.csv.
+- PITFALL: drawing the four Thiele-Innes elements independently (as the Search 4 rehearsal does, fine for huge orbits)
+  overstates a0 errors several-fold for small orbits, because it ignores their correlations (BD-17 63 b: a0/sigma 1.7 by
+  independent draws vs DPAC significance 9.5). Searches 5-6 use DPAC's significance (full covariance) for the a0 error.
+- Design changes on DR3 before freezing (all recorded in the plans' design_history_on_DR3):
+  (1) Halbwachs a0 and eccentricity precision cuts dropped: they removed GJ 876 b (61 d, a well-known planet) and only
+      1.7% of orbits; whether an orbit is real is tested by our own refit (W6) instead. Parallax cut kept.
+  (2) One-year artefact window narrowed from 5% to 2%: Gaia-5 b (358.6 d, confirmed with RVs) sits 2.1% from a year.
+  (3) Over-brightness: 0.6-1.5 mag over the single-star sequence fails only when also > 2x the single-star scatter at
+      that colour, else unmeasured: GJ 876 (metal-rich single M dwarf) is 0.67 mag over, inside the M-dwarf spread.
+  Each is motivated by a known star (motivated_by in the plans); DR4 is the test.
+- W6 self-test (wobble/w6_selftest.json): planted 3 MJ planet (a0 0.40 mas, 0.1 mas per transit, GOST look times) and
+  40 MJ brown dwarf pass; time-shuffled copy and no-orbit star fail. Note the shuffled planet star came close (dchi2 108
+  vs shuffled max 122): the W6 control (100 single stars) on DR4 measures how often noise passes.
+- TESS transit-window check self-test: planted 1% x 4 h dip in a predicted window found (SNR 41 vs null max 3.9);
+  no dip / dip outside window / no data -> no lead or unmeasured.
+  (4) Stars more than 1.0 mag under the single-star sequence (white dwarfs, subdwarfs) get no table mass and W3
+      unmeasured: the first DR3 pass gave white dwarfs M-dwarf masses.
+  (5) W3 part (c), the "twin star" check: a pair of ordinary stars can reproduce both the small wobble (their light
+      centres nearly cancel) and the small over-brightness, especially around M dwarfs. If such a pair fits, W3 stays
+      unmeasured unless Gaia's speeds agree (W4 pass). DR3 Weak candidates fell from 768 to 263 (brown dwarf range)
+      and 10 to 4 (planet range); recovery still passes.
+- DR3 rehearsal result (dr3_run/, 10:20Z, about 5.5 minutes including 594 neighbour cones): written into both plans'
+  dr3_rehearsal_result.
