@@ -3364,3 +3364,31 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak 29, wavy light between dips 21, secondary eclipse 16, odd/even 12, other 3; 5 failing only the flatness test held as unmeasured"}
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d): found above the cutoff 35/40 (74-95%), also passed every cheap test 29/40 (57-84%), against 15/60 in slice 1 on the older tests. LHS 3844 b (0.46 d) found and kept. Source: searches/TTS-0122/data/injections.json"
   source: searches/TTS-0122/README.md
+- id: deep-tests-tic445501347-2026-12-01
+  number: TTS-0123
+  name: Deep tests on the 0.617-day signal on TIC 445501347 (GJ 82)
+  date: 2026-12-01
+  kind: planets
+  sample: "Follow-up, not a new search: the one signal from the ultra-short-period search's first slice (TTS-0021, re-vetted in TTS-0122) that passed every cheap check, TIC 445501347 at 0.6167 days"
+  result: "Ruled out. LEO-Vetter flags it as a false alarm, and the dip is missing from the half of the data that did not set its timing, in both directions. The star, GJ 82 (V596 Cas), is a known flare star spinning every 1.38 days"
+  intro:
+    what: >-
+      A closer look at one promising signal: a tiny, regular dip every 14.8 hours around TIC 445501347 (GJ 82), a small
+      red dwarf about 43 light-years away. If real, it would be a planet about Earth's size on an extremely tight
+      orbit, where a year lasts less than a day.
+    why: >-
+      The signal passed every cheap screening test when the ultra-short-period search's first batch was re-checked
+      with today's tests, and NASA's lists do not mention it. Nearby, bright red dwarfs are the best places to follow
+      a small planet up with telescopes, so it deserved the full deep tests.
+    how: >-
+      LEO-Vetter (a published set of checks) asks whether a signal this faint is just noise. The hold-out test asks
+      whether the dip shows up again in the half of the data that was not used to find it. The pixel test asks which
+      star in the image actually dims. Gaia's notes on the star, NASA's own detection reports and a search of
+      published papers complete the checks. Any one of these can rule the signal out, and a missing measurement
+      never counts as a pass.
+  funnel:
+    - {label: Signals followed up, n: 1, note: "TIC 445501347 at 0.6167 days"}
+    - {label: Passed LEO-Vetter, n: 0, note: "flagged as a false alarm; the hold-out test also finds no dip"}
+    - {label: Candidates, n: 0}
+  completeness: "Not a search: no new stars. Sensitivity is that of TTS-0021 / TTS-0122. Sources: searches/TTS-0123/data/side_445501347.json, leo_445501347.json"
+  source: searches/TTS-0123/README.md
