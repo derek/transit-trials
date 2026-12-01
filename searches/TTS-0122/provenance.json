@@ -1,0 +1,42 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "6f54ecf2e0c3e2f856edbdce6a593a104d3a890b",
+ "inputs": {
+  "searches/TTS-0122/data/inject.jsonl": "73336e4f59c5fecb4cebbbf8a7ed2c279494bf37f201a32011173cfac8101baa",
+  "searches/TTS-0122/data/injections.json": "caf92621830ef5ad5ba963ebb4e8b1c8b6cebc634ecc71cd669252eeae7f5079",
+  "searches/TTS-0122/data/known_lists_fetched.json": "dfb2bea933bd69bb48d615455af752d075ca9bec7f36ab6ec24c78480ad0814c",
+  "searches/TTS-0122/data/not_yet_searched.csv": "0bd295e5b21b3d4c3db77680235f07f61a689d596b50682d24b173d32ac79a51",
+  "searches/TTS-0122/data/sample.csv": "a0860ac6886ef551b9c23fcd7a5693c5ce7cc6475bcddcf1364818ebb31154f3",
+  "searches/TTS-0122/data/search.jsonl.gz": "a4733dca9b21296ce59faa930b63161fbd10b655c827ffde3d7b7760ff55316a",
+  "searches/TTS-0122/data/search_inv.jsonl.gz": "b9dffaf700b9ef548e07bacdf92672c6efd02c861b1c76f7149987e743f948f4",
+  "searches/TTS-0122/data/toi_in_sample.csv": "5429e71c4d571aafabd611e4cb341f45174f41853e99559fdf3257b1bdea6929",
+  "searches/TTS-0122/data/toi_recovery.csv": "c64c79c67cbcbb244e621bedd9190e564e2b4b430ec5c941820ba6ea936cd1f1",
+  "searches/TTS-0122/data/triage.jsonl.gz": "db3ff92d19aa34242438eec89ed775dabdac1c655d7ce5f3412bcba5ec1e155f",
+  "searches/TTS-0122/data/triage_inv.jsonl.gz": "489ac29bc17dc1d7d210edba9f50cb9969f7ea7df68d9c854e211c5921b55763",
+  "searches/TTS-0122/numbers.json": "a3f3c0119c2d89468d7b85c9e625fed0e833bd06f30ed9beaa29855ae27b10f0"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-01T12:16:32Z"
+}

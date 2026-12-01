@@ -3336,3 +3336,31 @@
     - {label: Passed every cheap vetting test, n: 0, note: "dips differ in depth, one dip dominates, one season only"}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 10/10 (72-100%), also passed every cheap gate 9/10 (60-98%). Source: searches/TTS-0121/data/injections.json"
   source: searches/TTS-0121/README.md
+- id: usp-kmdwarfs-s2-2026-12-01
+  number: TTS-0122
+  name: Ultra-short-period planets, the next 400 nearest orange and red dwarfs (slice 2)
+  date: 2026-12-01
+  kind: planets
+  sample: "The next 400 nearest K and M dwarfs after slice 1 (14 to 16.8 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 371 have TESS light curves"
+  result: "Clean negative. No new signal passed the cheap vetting tests; the known ultra-short-period planet LHS 3844 b was found and passed every test except 'already known'. The tests kept 29 of 40 planted fake planets"
+  intro:
+    what: >-
+      Ultra-short-period planets: planets so close to their star that a full orbit takes less than a day, around
+      the next 400 nearest orange and red dwarfs (about 46 to 55 light years away).
+    why: >-
+      These scorched worlds are rare, and around small, nearby stars their dips are relatively deep and easy to
+      follow up. Most of our searches only look at orbits of half a day or longer, so the shortest orbits around
+      these stars have barely been checked.
+    how: >-
+      We search each star's TESS brightness record for small dips repeating every 0.2 to 1 day. The same search
+      runs on the record flipped upside down, which can only find noise and sets the bar a real signal must clear.
+      Signals above the bar face cheap vetting tests (already known to NASA, flat light between dips, matching odd
+      and even dips, no second eclipse, not the star's spin). Fake planets planted in real light curves show what
+      the search can and can't see.
+  funnel:
+    - {label: Stars searched, n: 371, note: "real and upside-down; 29 more have no TESS-SPOC light curve (unmeasured)"}
+    - {label: Signals above the cutoff, n: 101, note: "on 43 stars; frozen cutoffs 12.0 per season / 14.86 all data stand (upside-down best passing the other tests 12.22 all-data)"}
+    - {label: New signals, n: 81, note: "20 match NASA's lists, including LHS 3844 b"}
+    - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak 29, wavy light between dips 21, secondary eclipse 16, odd/even 12, other 3; 5 failing only the flatness test held as unmeasured"}
+  completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d): found above the cutoff 35/40 (74-95%), also passed every cheap test 29/40 (57-84%), against 15/60 in slice 1 on the older tests. LHS 3844 b (0.46 d) found and kept. Source: searches/TTS-0122/data/injections.json"
+  source: searches/TTS-0122/README.md
