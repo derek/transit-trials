@@ -158,6 +158,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   (`POST /jobs`, at most 8 at a time). A very large quick screen may also go to Modal if thread time limits
   get in the way. Same rules, same results either way: a run that fails or times out on Modal is *not measured*.
 
+- **A trained model's second opinion** (Derek, 1 Dec 2026): NASA's ExoMiner++ is shown as the peer of
+  TRICERATOPS in each case's test report, information only (`tools/ml_opinion.py`, `ml_opinion` in case.yaml).
+  It lives in Transit Trials for now and moves into DIPLO later as an optional extra (it needs Docker). It can
+  only score signals NASA's pipeline also flagged. We never tune a test to agree with it; it gets a vote only
+  after the deep scorecard and a blind test of its own. Trial report: project files `ml-second-opinion/`.
+
 ## Website and README
 
 - **Case pages open with real pictures** (27 Nov 2026): a sky photo and the TESS view of the star, then

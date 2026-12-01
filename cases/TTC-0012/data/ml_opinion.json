@@ -1,0 +1,46 @@
+{
+ "what": "NASA ExoMiner++ score for this case's signal (information only, never changes the verdict)",
+ "model": "ExoMiner++",
+ "image": "ghcr.io/nasa/exominer:2.4.0",
+ "image_digest": "ghcr.io/nasa/exominer@sha256:1b7ffac9db8afe1787ec9a0464ed8cc16ab91b7a280e6e824c27e3a121b0c6e9",
+ "ensemble": "cv_ensemble",
+ "task": "planet-validation",
+ "run_utc": "2026-12-01T07:57:13Z",
+ "tic": 193980106,
+ "our_period_days": null,
+ "our_event_btjd": 3575.8466,
+ "dv_runs": {
+  "2min": [],
+  "ffi": [
+   "83-83"
+  ]
+ },
+ "ruwe": 0.932372,
+ "rows": [
+  {
+   "uid": "193980106-1-S83",
+   "tic": 193980106,
+   "mode": "ffi",
+   "sector_run": "83",
+   "n_sectors": 1,
+   "tce_period": 10.07210922241211,
+   "tce_time0bk": 3565.774658203125,
+   "tce_depth_ppm": 3723.801025390625,
+   "score": 0.040810056,
+   "score_std": 0.07801248
+  }
+ ],
+ "match": "nasa_version",
+ "chosen": [
+  "193980106-1-S83"
+ ],
+ "result": "NASA's pipeline folded this dip at a 10.07-day period, which our analysis does not support. ExoMiner++ scores that version 0.04 (TESS full-frame data, Sector 83), so the score does not judge our signal. For information only; it never changes the verdict.",
+ "status": "done",
+ "headline": {
+  "score": 0.041,
+  "spread": 0.078,
+  "uid": "193980106-1-S83",
+  "data": "TESS full-frame data, Sector 83"
+ },
+ "model_id": "claude-opus-5-5"
+}

@@ -47,6 +47,7 @@ tests:
   - {test: companion, outcome: pass, result: "Gaia's speed scatter (2.3 km/s) excludes a companion over 86 Jupiter masses on the target. A companion star of 0.1-1.2 solar masses hosting the dip makes the shape worse by Δχ² 770 or more."}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no flag on all data; the 3 newest transits alone are too few to judge."}
   - {test: fpp, outcome: pass, result: "TRICERATOPS FPP under 0.0001 over three runs. It leans on the pixel test, which is unmeasured here, so this is not validation."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 2.3 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: unmeasured, result: "Not measured: these stars have only QLP light curves, and the shared toolkit reads SPOC light curves only. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -92,3 +93,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 4668849971552846720 and the case's period, depth and star mass (cases/TTC-0009/data/basic.json, data/star.json); numbers in cases/TTC-0009/predictions/gaia_dr4.json"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

@@ -1,0 +1,54 @@
+name: ExoMiner second opinion
+
+# NASA's ExoMiner++ score for each planet-type case (tools/ml_opinion.py): a trained model's second opinion, shown
+# beside TRICERATOPS in the case page's test report. Information only: it never changes a test, cutoff or verdict.
+#
+# Run by hand from the Actions tab, e.g. after NASA publishes new sectors. It writes nothing to the repository:
+# the updated case files come back as the run's artifact ("ml-opinion-cases") for a thread to review and commit
+# in a pull request. NASA's container is 6 GB packed and 16 GB unpacked, so the runner's unused toolchains are
+# removed first to make room.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'Case folders (cases/TTC-0014 cases/TTC-0007), or --all for every planet-type case'
+        required: true
+        default: '--all'
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ML_OPINION_MODEL_ID: human-ci
+      LCCACHE_DIR: /nonexistent
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room for NASA's container
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Transit Trials' pinned environment (for the Gaia look-up through lccache)
+        run: pip install --require-hashes -r requirements.lock
+      - name: NASA's ExoMiner container
+        run: docker pull "$(python3 -c "import sys; sys.path.insert(0, 'tools'); import ml_opinion; print(ml_opinion.IMAGE)")"
+      - name: Score
+        env:
+          CASES: ${{ inputs.cases }}
+        run: |
+          python3 tools/ml_opinion.py $CASES --write-case --work "$RUNNER_TEMP/exominer" | tee "$RUNNER_TEMP/summary.txt"
+          { echo '### ExoMiner++ (information only)'; echo '```'; cat "$RUNNER_TEMP/summary.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-opinion-cases
+          path: |
+            cases/*/case.yaml
+            cases/*/data/ml_opinion*

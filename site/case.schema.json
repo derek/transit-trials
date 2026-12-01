@@ -171,6 +171,20 @@
         "superseded_note": {"$ref": "#/$defs/text"}
       }
     },
+    "ml_opinion": {
+      "type": "object", "additionalProperties": false, "required": ["model", "image", "run", "match", "source"],
+      "description": "NASA's ExoMiner++ score, written by tools/ml_opinion.py. Information only; shown beside TRICERATOPS in the test report.",
+      "properties": {
+        "model": {"const": "ExoMiner++"},
+        "image": {"$ref": "#/$defs/text"},
+        "run": {"$ref": "#/$defs/date"},
+        "match": {"enum": ["same", "nasa_version", "none", "unmeasured"], "description": "same: NASA's detection is our signal; nasa_version: NASA found it at another period, so the score does not judge ours; none: no NASA detection, so no score; unmeasured: the look-up or run failed."},
+        "source": {"$ref": "#/$defs/text"},
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "spread": {"type": "number", "minimum": 0},
+        "data": {"$ref": "#/$defs/text"}
+      }
+    },
     "literature": {
       "type": "object", "additionalProperties": false, "required": ["checked", "searched", "items"],
       "properties": {

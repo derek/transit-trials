@@ -46,6 +46,7 @@ tests:
   - {test: companion, outcome: caveat, result: "A fainter companion star of 0.3-1.2 solar masses hosting the dip fits as well as the target. RUWE 1.75 is only the 84th percentile of 842 similar stars."}
   - {test: ellipsoidal, outcome: pass, result: "No egg-shape wiggle: 3.9 ± 7.4 ppm, where a 0.08-solar-mass star would give about 1,000 ppm. Anything orbiting the target is under about 3 Jupiter masses. A fake 200 ppm wiggle came back at 204 ppm."}
   - {test: fpp, outcome: fail, result: "TRICERATOPS FPP 0.87 (three runs 0.872-0.879), 0.84 after removing scenarios our tests exclude; mostly an eclipsing pair bound to the target. Validation needs under 0.015."}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
   - {test: asteroid, outcome: info, result: "Not relevant: 349 repeating dips over six years, 80 degrees from the ecliptic."}
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 6.2 km/s; the cutoff is 8.4 km/s, small enough for a planet. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
@@ -91,3 +92,9 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 5480434967561783936 and the case's period, depth and star mass (cases/TTC-0017/data/heldout.json, data/star.json); numbers in cases/TTC-0017/predictions/gaia_dr4.json"
     blind: full
     status: pending
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json

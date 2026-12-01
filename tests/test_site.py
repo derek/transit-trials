@@ -2181,7 +2181,10 @@ def test_case_pages_show_the_test_report(built):
     assert 'class="report"' in page and 'class="rbar"' in page and 'rmean' in page
     gauge = _re.search(r'class="rgauge m-caveat".*?</a>', page, _re.S).group(0)
     assert gauge.count('class="o-unmeasured"') == 2          # Ember has 2 tests that could not be run
-    assert _re.search(r'<b>6 of 10</b>', gauge)               # only real passes are counted
+    assert _re.search(r'<b>6 of 11</b>', gauge)               # only real passes are counted (the 11th is ExoMiner, info)
+    # ExoMiner++ sits under TRICERATOPS as its peer, information only (1 Dec 2026)
+    ml = page[page.index('id="tri-range"'):]
+    assert 'id="ml-opinion"' in ml and '0.49 out of 1' in ml and 'not used in the verdict' in ml
 
 
 def test_first_sentence_keeps_the_numbers():

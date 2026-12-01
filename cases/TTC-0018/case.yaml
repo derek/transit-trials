@@ -40,6 +40,7 @@ tests:
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists 0 eclipsing binaries within 2 arcminutes; none at this period and bright enough to make the dip. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 2.78 days, not the 2.840-day period, twice it or half of it. (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
   - {test: seasons, outcome: pass, result: "Seen in all 2 observing seasons (signal-to-noise 12.5, 14.6; each must be above 2). (source: searches/TTS-0011/case-backfill-2026-11-26/data/results.json)"}
+  - {test: ml_opinion, outcome: info, result: "Not available: NASA's pipeline has no detection of this signal, and the model can only score those. For information only; it never changes the verdict."}
 next_steps:
   - "None for this star: the pixels place the dip on the faint neighbour 12 arcseconds away. That neighbour (Gaia DR3 5221291067715631488) would have to be an eclipsing binary dimming by about 10%; we have not looked at it further."
 lesson: "A dip that passes every light-curve test can still be on the wrong star; the pixel test, with its fake-dip control, is what caught it."
@@ -59,3 +60,9 @@ literature:
   items: []
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: convicted, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
+ml_opinion:
+  model: ExoMiner++
+  image: ghcr.io/nasa/exominer:2.4.0
+  run: '2026-12-01'
+  match: none
+  source: data/ml_opinion.json
