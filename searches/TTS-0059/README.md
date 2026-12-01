@@ -8,6 +8,13 @@ but almost none fainter.** In a typical sector QLP lists 75-84% of the G 13.5-14
 images, as TTS-0058 recommended. This is preparation, not a search: no star was searched and nothing was found or
 ruled out.
 
+**Update, 1 December 2026 (second pass, hourly run):** the 7 catalogue patches that had timed out answered,
+so **57,165 of 57,165 stars now have a measured TIC look-up: 57,132 have a TIC id** and 33 have no catalogue star
+within 2" with a matching brightness. The same run downloaded the Quick-Look target list of **every** published
+sector (1-105), so each star's Quick-Look sector count is now a measured number, not a lower limit. The picture did
+not change: 9,028 stars (15.8%) have Quick-Look light curves, almost all of them brighter than G 14.5. Details in
+"Second pass" below.
+
 It also caught **three wrong TIC ids in TTS-0058's list**: its position match had paired three faint stars with a
 neighbour 0.9-1.9" away, so the "NASA light curve" listed for them is mostly a different star's light.
 
@@ -39,10 +46,10 @@ pipeline (a second, deeper set of ready-made TESS light curves) has processed.
 | | North pole patch | South pole patch |
 |---|---|---|
 | Stars on the list | 31,654 | 25,511 |
-| TIC look-up measured | 31,654 | 24,703 (808 unmeasured) |
-| ... TIC id found | 31,640 | 24,685 |
-| ... no TIC star within 2" with matching brightness | 14 | 18 |
-| ... TIC's Gaia DR2 id is not the star's DR3 id | 558 | 465 |
+| TIC look-up measured | 31,654 | 25,511 (24,703 on 28 Nov + 808 on 1 Dec) |
+| ... TIC id found | 31,640 | 25,492 |
+| ... no TIC star within 2" with matching brightness | 14 | 19 |
+| ... TIC's Gaia DR2 id is not the star's DR3 id | 558 | 474 |
 | G 13.5-14.0 in QLP, per sector (full-coverage sectors) | 3,589-3,916 of 4,643 (77-84%) | 2,580-2,784 of 3,429 (75-81%) |
 | G 13.5-14.0 in QLP in at least one sampled sector | 4,199 of 4,643 (90%) | 3,354 of 3,429 (98%) |
 | G 14.0-14.5 in QLP, per sector (full-coverage sectors) | 6.7-7.3% | 6.3-14.6% (14.5% in year 1, ~7% later) |
@@ -60,26 +67,67 @@ brighter). Use `tic_v82` from this run, not TTS-0058's `tic` column. The 1,023 s
 from their DR3 id are the case AGENTS.md warns about (DR2 and DR3 numbers are not always the same): matching by
 DR3 number alone would have lost them.
 
+The rows above for "in at least one sampled sector" include the 808 second-pass stars (same 9 south sectors).
+
+## Second pass (1 December 2026)
+
+**TIC ids for the last 808 stars** (`scripts/match_rest.py`). The 7 south cones that timed out on 28 Nov were found
+from the list itself (every cone within 0.5 deg of an unmeasured star; exactly 7) and fetched again with the same
+query; all answered (3,130-11,227 TIC rows each, about a minute each). The 808 stars were matched with exactly the
+rules above; rows measured on 28 Nov were left byte-for-byte as they were (checked). Result, from
+`data/match_rest_summary.json`:
+
+| The 808 stars | |
+|---|---|
+| TIC id found | 807 |
+| ... TIC row carries the star's own Gaia DR3 id | 798 |
+| ... TIC's Gaia id differs (the DR2/DR3 case) | 9 |
+| No TIC star within 2" with matching brightness | 1 (Gaia DR3 4658660492389887872, G 15.2) |
+| Within 2" of the edge of the cones fetched (true match could lie outside them) | 0 |
+| In a Quick-Look list in the 9 sampled south sectors | 141 (112 of 114 at G 13.5-14.0, 25 of 128 at G 14.0-14.5, 4 of 566 fainter) |
+
+The Quick-Look lists for the 9 sampled south sectors were downloaded again and reproduce the 28 Nov answer for all
+24,703 stars measured then, so the lists have not changed since.
+
+**Quick-Look coverage from every sector** (`scripts/qlp_all.py`, new columns `qlp_sectors_all` and `n_qlp_all`;
+-1 = no TIC id, so not measurable). MAST answered for all 105 published sectors this time (106-110 are not
+published yet). 43 sectors see the north patch and 45 the south patch. From `data/qlp_all_summary.json`:
+
+| Stars with a TIC id | North: in Quick-Look | North: median sectors | South: in Quick-Look | South: median sectors |
+|---|---|---|---|---|
+| G 13.5-14.0 | 4,210 of 4,639 (91%) | 38 | 3,466 of 3,540 (98%) | 38 |
+| G 14.0-14.5 | 443 of 5,195 (9%) | 38 | 720 of 4,082 (18%) | 13 |
+| G 14.5-15.0 | 23 of 5,458 | 25 | 51 of 4,402 | 22 |
+| G 15.0-16.5 | 64 of 16,348 | 26-27 | 51 of 13,467 | 20-22 |
+| All | 4,740 of 31,640 (15.0%) | | 4,288 of 25,492 (16.8%) | |
+
+The sampled sectors had already found nearly every star: the full lists add 19 north stars and no south stars. So
+the 28 Nov conclusion stands with measured numbers: ready-made Quick-Look light curves cover about one star in six,
+nearly all brighter than G 14.5; the south G 14.0-14.5 stars that have one mostly have only year-1 sectors (median
+13). All fractions come from thousands of stars, so their 95% ranges are within about 1-2 points.
+
 ## What it means for release day
 
 - **Ready-made light curves for the brightest ~14%.** For G 13.5-14.0 stars, QLP light curves (via
   `lc.lightcurve(tic, 'qlp')`) cover most stars; note the toolkit reads SPOC columns, so QLP goes through the QLP
   adapter or `source='qlp'` (project memory); QLP sector 91+ files use `DET_FLUX`.
 - **Everyone fainter needs TESScut**, run only on Search 1's Gaia survivors (TTS-0058's plan stands).
-- **TIC ids are now ready** for the whole list except 808 south stars, so release-day look-ups (TOI/TCE
-  cross-match, `known.ffi_check`) need no cone searches.
+- **TIC ids are now ready** for the whole list (since the 1 Dec second pass; 33 stars have no TIC match), so
+  release-day look-ups (TOI/TCE cross-match, `known.ffi_check`) need no cone searches.
+- **Which stars have Quick-Look light curves**, and in how many sectors, is in `n_qlp_all` / `qlp_sectors_all`.
 
 ## What was not measured
 
-- TIC ids for 808 south-patch stars (7 MAST cones did not answer in the time box; rerun `scripts/ticcones.py`, it
-  skips cones already saved).
-- QLP lists for the unsampled sectors, so per-star QLP sector counts are lower limits.
+- Nothing on the two CVZ lists any more (1 Dec): the 808 TIC ids and the unsampled Quick-Look sectors were
+  measured in the second pass. Quick-Look sectors 106 and later were not published yet.
 - The rest of the sky (still a long job, ledger line A4b).
 
 ## Files
 
 - `data/tier1_ncvz_tic_qlp.csv.gz`, `data/tier1_scvz_tic_qlp.csv.gz`: TTS-0058's columns plus `tic_v82`
   (-1 = no TIC match, -2 = unmeasured), `tic_sep_arcsec`, `tic_ambiguous`, `tic_gaia_id_equal`,
-  `qlp_sampled_sectors`, `n_qlp_sampled`. `data/match_summary.json`: the matcher's own summary.
+  `qlp_sampled_sectors`, `n_qlp_sampled` (the 14 sampled sectors), and since 1 Dec `qlp_sectors_all`, `n_qlp_all`
+  (every published sector). `data/match_summary.json`: the first pass's own summary (28 Nov, so it still shows 808
+  unmeasured); `data/match_rest_summary.json` and `data/qlp_all_summary.json`: the 1 Dec second pass.
 - The raw cone files (~80 MB) and QLP lists (~6 GB unfiltered) stay out of the repo; rerun the scripts to rebuild
   them (inputs: TTS-0058's `data/tier1_*.csv.gz`).

@@ -14,4 +14,7 @@ for n in ['ncvz', 'scvz']:
                   qlp_any_total=int((d.n_qlp_sampled > 0).sum()))
 s = json.load(open('data/match_summary.json'))
 for n in s: out[n]['qlp_sampled_sectors'] = s[n]['qlp_sampled_sectors']; out[n]['qlp_per_sector'] = s[n]['qlp_per_sector']; out[n]['spoc_check'] = s[n]['spoc_check']
+import os
+if os.path.exists('data/match_rest_summary.json'): out['second_pass_2026_12_01'] = json.load(open('data/match_rest_summary.json'))
+if os.path.exists('data/qlp_all_summary.json'): out['qlp_all_sectors_2026_12_01'] = json.load(open('data/qlp_all_summary.json'))
 json.dump(out, open('numbers.json', 'w'), indent=1); print(json.dumps(out, indent=1))
