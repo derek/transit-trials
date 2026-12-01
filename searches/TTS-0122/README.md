@@ -6,7 +6,8 @@ parsecs away (about 46 to 55 light years), and searched their TESS light curves 
 to 1 day. **No new planet candidate.** Every strong signal was either already on NASA's lists or failed the
 cheap vetting tests. The one known ultra-short-period planet in this slice, LHS 3844 b (11-hour orbit), was
 found very strongly and passed every vetting test except "already known", so a planet like it would have been
-kept. Planted fake planets show the tests now keep about 7 in 10 of the small ultra-short-period planets the
+kept. Re-checking slice 1's saved signals with today's tests turned up one signal that now passes every
+cheap test, TIC 445501347 at 0.617 d; deep tests are queued (see below). Planted fake planets show the tests now keep about 7 in 10 of the small ultra-short-period planets the
 search finds, against about 1 in 3 in slice 1 (which ran on older vetting rules).
 
 Run 1 December 2026 by Claude (model `claude-opus-5-5`) for Derek, as an hourly search.
@@ -65,6 +66,29 @@ Per-star results are in the shared verdicts table, sample `usp-kmdwarfs-s2` (run
 
 None. The secondary-eclipse test cost 3 of 35 found fakes (all at 0.2-0.5 d); with 3 events that is within
 the range already logged for ultra-short periods, so no new item.
+
+## Slice 1 re-checked with today's vetting tests
+
+The ledger asked for slice 1's signals ([TTS-0021](../TTS-0021/), 500 nearest stars, vetted on 26 Nov with the
+older `periodic_gates_v4`) to be re-vetted once the flatness and spin-period tests were fixed. This run re-vetted
+**every** saved slice-1 search peak above score 12, real (523) and upside-down (415) alike, with today's toolkit
+and `periodic_gates_v7` (`scripts/triage.py` on TTS-0021's saved search output, then
+`scripts/analyse_slice1.py`; output in `data/slice1_v7/`). The search itself was not re-run.
+
+- **Upside-down:** no upside-down signal passes the other tests, so the frozen cutoffs stand.
+- **Known planets:** GJ 367 b and GJ 806 b, which the old flatness test would have rejected, now pass every test
+  except "already known" (flatness 0.84 and 1.72 against a limit of 3).
+- **New:** 403 new signals on 86 stars above the cutoff. **One now passes every cheap test: TIC 445501347 at
+  0.6167 d** (14.8 hours), score 21.8, depth 341 ppm (about 0.8 Earth radii if it is on this star), 1.6-hour
+  dips, signal-to-noise 9.0. The star is a red dwarf (3,230 K, 0.39 solar radii, T 9.5) 13.1 pc away. It is not
+  a TOI, CTOI or SPOC TCE; NASA's full-frame detection reports were not checked (the MAST look-up timed out), so
+  this run does not say NASA missed it. The same star also shows a deeper signal at 6.90 d that fails the
+  one-event test (one dip dominates). It is an **Unconfirmed signal** until the deep tests run (pixel test,
+  hold-out halves, LEO-Vetter, Gaia neighbours, literature, then TRICERATOPS); they are queued in the ledger.
+- 11 signals on 10 stars fail only the flatness test and are held as unmeasured (`held_for_recheck_g1oot_only`
+  in `data/slice1_v7/numbers.json`).
+- The old verdict runs (`2026-11-26_usp-kmdwarfs-nearest500_398018`, `..._413402`) are marked superseded by the
+  new ones (`2026-12-01_usp-kmdwarfs-nearest500_16854b` real, `..._00bafe` upside-down).
 
 ## Reproduce
 
