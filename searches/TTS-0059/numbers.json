@@ -72,39 +72,39 @@
  },
  "scvz": {
   "stars": 25511,
-  "tic_measured": 24703,
-  "tic_unmeasured": 808,
-  "with_tic": 24685,
-  "no_tic_within_2as": 18,
+  "tic_measured": 25511,
+  "tic_unmeasured": 0,
+  "with_tic": 25492,
+  "no_tic_within_2as": 19,
   "tic_ambiguous": 1,
-  "tic_gaia_dr2_id_differs": 465,
+  "tic_gaia_dr2_id_differs": 474,
   "qlp_any_sampled": {
    "13.5-14.0": [
-    3354,
-    3429
+    3466,
+    3543
    ],
    "14.0-14.5": [
-    695,
-    3957
+    720,
+    4085
    ],
    "14.5-15.0": [
-    48,
-    4284
+    51,
+    4405
    ],
    "15.0-15.5": [
-    26,
-    4538
+    27,
+    4705
    ],
    "15.5-16.0": [
     23,
-    4334
+    4463
    ],
    "16.0-16.5": [
     1,
-    4160
+    4309
    ]
   },
-  "qlp_any_total": 4147,
+  "qlp_any_total": 4288,
   "qlp_sampled_sectors": [
    1,
    3,
@@ -164,5 +164,102 @@
    }
   },
   "spoc_check": "29/31"
+ },
+ "second_pass_2026_12_01": {
+  "stars": 808,
+  "cones": 7,
+  "tic_rows": 50127,
+  "covered": 808,
+  "with_tic": 807,
+  "no_tic_match": 1,
+  "still_unmeasured": 0,
+  "ambiguous": 0,
+  "gaia_id_equal": 798,
+  "near_cone_edge": 0,
+  "near_edge_source_ids": [],
+  "qlp_measured": true,
+  "qlp_any": 141
+ },
+ "qlp_all_sectors_2026_12_01": {
+  "qlp_sectors_published": [
+   1,
+   105
+  ],
+  "ncvz": {
+   "stars": 31654,
+   "measured": 31640,
+   "sectors_seeing_patch": 43,
+   "qlp_any": 4740,
+   "by_G": {
+    "13.5-14.0": {
+     "stars": 4639,
+     "qlp_any": 4210,
+     "median_sectors_if_any": 38.0
+    },
+    "14.0-14.5": {
+     "stars": 5195,
+     "qlp_any": 443,
+     "median_sectors_if_any": 38.0
+    },
+    "14.5-15.0": {
+     "stars": 5458,
+     "qlp_any": 23,
+     "median_sectors_if_any": 25.0
+    },
+    "15.0-15.5": {
+     "stars": 5651,
+     "qlp_any": 27,
+     "median_sectors_if_any": 27.0
+    },
+    "15.5-16.0": {
+     "stars": 5558,
+     "qlp_any": 36,
+     "median_sectors_if_any": 26.5
+    },
+    "16.0-16.5": {
+     "stars": 5139,
+     "qlp_any": 1,
+     "median_sectors_if_any": 27.0
+    }
+   }
+  },
+  "scvz": {
+   "stars": 25511,
+   "measured": 25492,
+   "sectors_seeing_patch": 45,
+   "qlp_any": 4288,
+   "by_G": {
+    "13.5-14.0": {
+     "stars": 3540,
+     "qlp_any": 3466,
+     "median_sectors_if_any": 38.0
+    },
+    "14.0-14.5": {
+     "stars": 4082,
+     "qlp_any": 720,
+     "median_sectors_if_any": 13.0
+    },
+    "14.5-15.0": {
+     "stars": 4402,
+     "qlp_any": 51,
+     "median_sectors_if_any": 22.0
+    },
+    "15.0-15.5": {
+     "stars": 4700,
+     "qlp_any": 27,
+     "median_sectors_if_any": 20.0
+    },
+    "15.5-16.0": {
+     "stars": 4461,
+     "qlp_any": 23,
+     "median_sectors_if_any": 20.0
+    },
+    "16.0-16.5": {
+     "stars": 4306,
+     "qlp_any": 1,
+     "median_sectors_if_any": 22.0
+    }
+   }
+  }
  }
 }

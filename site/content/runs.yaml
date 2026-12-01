@@ -1510,7 +1510,7 @@
   kind: planets
   status: prepared
   sample: "The 57,165 Sun-like and orange dwarfs of TTS-0058 (Gaia DR3 G 13.5-16.5, closer than about 1 kiloparsec, both TESS continuous-viewing zones)"
-  result: "Preparation, not a search. 56,325 of the 57,165 stars now have a TESS Input Catalog id. The MIT Quick-Look pipeline has light curves for most of the brightest stars (G 13.5-14.0: 75-84% in a typical sector) but under 1% of stars fainter than G 14.5, so ready-made TESS light curves cover only about the brightest 14% of the list. Three TIC ids in TTS-0058 were a neighbouring star's and are corrected here"
+  result: "Preparation, not a search. 57,132 of the 57,165 stars now have a TESS Input Catalog id (the last 808 added on 1 Dec, when the catalogue patches that had timed out answered). The MIT Quick-Look pipeline has light curves for most of the brightest stars (G 13.5-14.0: 91-98% in at least one sector) but under 1% of stars fainter than G 14.5, so ready-made TESS light curves cover only about one star in six (9,028, counted over every published sector on 1 Dec). Three TIC ids in TTS-0058 were a neighbouring star's and are corrected here"
   intro:
     what: >-
       TESS catalogue ids and MIT Quick-Look light-curve coverage for the Gaia DR4 dip-search star list.
@@ -1522,9 +1522,9 @@
       Quick-Look light curve. Preparation only: nothing was searched yet.
   funnel:
     - {label: Stars listed, n: 57165, note: "the TTS-0058 list; no star searched"}
-    - {label: TIC id found, n: 56325, note: "808 south stars unmeasured (MAST cones did not answer in time)"}
-    - {label: In a Quick-Look list in at least one sampled sector, n: 8868, note: "14 of the sectors that see the CVZs sampled"}
-  completeness: "Not a search. Quick-Look coverage measured on 14 sampled sectors, so per-star sector counts are lower limits. Source: searches/TTS-0059/numbers.json"
+    - {label: TIC id found, n: 57132, note: "33 stars have no catalogue star within 2 arcseconds with matching brightness; the last 808 ids were added on 1 Dec"}
+    - {label: In a Quick-Look list in at least one sector, n: 9028, note: "every published sector, 1-105 (checked 1 Dec)"}
+  completeness: "Not a search. Every star's TIC look-up and Quick-Look coverage measured (sectors 1-105). Source: searches/TTS-0059/numbers.json"
   source: searches/TTS-0059/README.md
 - id: etv-search-2
   number: TTS-0060
