@@ -2171,3 +2171,19 @@ def test_stacked_movie_that_shows_the_dip_is_not_captioned_undetectable(built):
     # Outsize (TTC-0036): a 0.83% fade at 46 sigma, centred on the star, from only 3 transits (the tool needs 5)
     page = read('cases', 'ttc-0036', 'index.html')
     assert 'so the dip shows here' in page and 'no dip is detectable here' not in page
+
+
+def test_case_pages_show_the_test_report(built):
+    """Lighthouse-style report (1 Dec 2026): a segment per test, a spread for TRICERATOPS, and no test that could
+    not be run drawn as a pass."""
+    import re as _re
+    page = read('cases', 'ttc-0007', 'index.html')
+    assert 'class="report"' in page and 'class="rbar"' in page and 'rmean' in page
+    gauge = _re.search(r'class="rgauge m-caveat".*?</a>', page, _re.S).group(0)
+    assert gauge.count('class="o-unmeasured"') == 2          # Ember has 2 tests that could not be run
+    assert _re.search(r'<b>6 of 10</b>', gauge)               # only real passes are counted
+
+
+def test_first_sentence_keeps_the_numbers():
+    assert site_build.first_sentence('Odd and even eclipses are equal. More text.') == 'Odd and even eclipses are equal.'
+    assert site_build.first_sentence('Depth 0.5 ± 0.1 ppt (source: a.csv)') == 'Depth 0.5 ± 0.1 ppt'

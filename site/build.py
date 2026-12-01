@@ -843,6 +843,26 @@ def planet_pct(fpp):
     return f'{v:.1f}%' if v >= 10 else f'{v:.2g}%'
 
 
+def first_sentence(text):
+    """The first sentence of a test result, for the one-line report; the full text stays in 'Every test, in full'."""
+    t = re.sub(r'\s*\(source:[^)]*\)', '', str(text)).strip()
+    m = re.match(r'(.+?[.!?])(\s|$)', t)
+    return m.group(1) if m else t
+
+
+def tri_bar(vals, cfg):
+    """Positions (percent along a log scale from 0.01% to 100%) for the case page's FPP range bar.
+    Many runs: the range and the mean. Fewer than five: each run is a dot and no range is claimed."""
+    def X(v):
+        v = min(max(v, 1e-4), 1.0)
+        return round((math.log10(v) + 4) / 4 * 100, 1)
+    v, l = cfg['validated']['fpp_below'], cfg['likely_planet']['fpp_below']
+    return {'zones': [{'cls': 'z-good', 'l': 0, 'w': X(v)}, {'cls': 'z-warn', 'l': X(v), 'w': round(X(l) - X(v), 1)},
+                      {'cls': 'z-bad', 'l': X(l), 'w': round(100 - X(l), 1)}],
+            'many': len(vals) >= 5, 'n': len(vals), 'dots': [X(x) for x in vals],
+            'lo': X(min(vals)), 'hi': X(max(vals)), 'mean': X(sum(vals) / len(vals))}
+
+
 def pct_range(xs):
     lo, hi = pct(min(xs)), pct(max(xs))
     return lo if lo == hi else f'{lo} to {hi}'
@@ -953,6 +973,7 @@ def load_triceratops(c, case_dir, cfg):
         sets.pop()      # removing those scenarios changed nothing visible; show the computed numbers once
     for s in sets:
         s['zone_info'] = cfg['zones'][s['zone']]
+        s['bar'] = tri_bar(s['vals']['fpp'], cfg)
     head = sets[-1] if sets else {'zone': 'unmeasured', 'zone_info': cfg['zones']['unmeasured']}
     history = []                                # earlier runs that a later run replaced: listed, never the headline
     for pat in spec.get('superseded', []):
@@ -2104,6 +2125,7 @@ def build():
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.filters['md'] = mdinline
     env.filters['thousands'] = lambda n: f'{n:,}'
+    env.filters['first_sentence'] = first_sentence
     icons = load_yaml(os.path.join(HERE, 'content', 'icons.yaml'))
     def asset(name):
         # The address changes whenever the file does, so a phone never shows a new page with an old stylesheet.

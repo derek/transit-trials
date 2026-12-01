@@ -175,6 +175,33 @@
 <section class="wrap block" id="else">
   <h2>{{ 'How it was ruled out' if out else 'Could it be something else?' }}</h2>
   <p class="intro">{% if out %}Most signals like this turn out to be something else. This one did.{% else %}Most signals like this turn out to be something else. We tried to prove this one wrong {{ c.tests|length }} different ways; here is what we asked.{% endif %}</p>
+  {# Lighthouse-style report (Derek, 1 Dec 2026): a score row per question, one segment per test, then each test with one line of why. A test that could not be run is amber and never counts as a pass. #}
+  <div class="report" role="group" aria-label="Test report">
+    <div class="rgauges">
+      {% for q in pv.questions if q.id != 'new' %}
+      <a class="rgauge m-{{ q.mark }}" href="#q-{{ q.id }}">
+        <span class="rsegs" aria-hidden="true">{% for t in q.tests %}<i class="o-{{ t.outcome }}"></i>{% endfor %}</span>
+        <b>{{ q.tests|selectattr('outcome', 'equalto', 'pass')|list|length }} of {{ q.n }}</b>
+        <span>{{ q.q }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="rlegend small"><span><i class="o-pass"></i>passed</span><span><i class="o-caveat"></i>passed with a catch</span><span><i class="o-unmeasured"></i>not measured (never counted as a pass)</span><span><i class="o-fail"></i>failed</span><span><i class="o-info"></i>for information</span></p>
+    {% if c.tri and c.tri.sets %}{% set h = c.tri.head %}{% set b = h.bar %}
+    <div class="rtri" id="tri-range">
+      <p class="rtri-head"><strong>Chance something else made the dip (FPP)</strong> <span class="rv">{{ h.fpp_text }}{% if h.get('fpp_range') %}<small>mean of {{ h.vals.fpp|length }} runs, ranging {{ h.fpp_range }}</small>{% elif h.vals.fpp|length > 1 %}<small>{{ h.vals.fpp|length }} runs: {{ h.fpp_text }}</small>{% else %}<small>one run, so no spread yet</small>{% endif %}</span></p>
+      <div class="rbar" role="img" aria-label="False-positive probability on a log scale from 0.01% to 100%{% if b.many %}: runs ranged {{ h.fpp_range }}, mean {{ h.fpp_text }}{% endif %}">
+        {% for z in b.zones %}<span class="{{ z.cls }}" style="left:{{ z.l }}%;width:{{ z.w }}%"></span>{% endfor %}
+        {% if b.many %}<span class="rrange" style="left:{{ b.lo }}%;width:{{ [b.hi - b.lo, 1.2]|max }}%"></span><span class="rmean" style="left:{{ b.mean }}%"></span>
+        {% else %}{% for d in b.dots %}<span class="rdot" style="left:{{ d }}%"></span>{% endfor %}{% endif %}
+      </div>
+      <div class="rticks small" aria-hidden="true"><span style="left:0">0.01%</span><span style="left:25%">0.1%</span><span style="left:50%">1%</span><span style="left:75%">10%</span><span style="left:100%">100%</span></div>
+      <p class="small">Like a speed score that wobbles between runs, TRICERATOPS gives a slightly different answer each time, so we show the spread. Green is under the paper's 1.5% line. It assumes the dip is real and the star typical. <a href="#fpp" data-open="fpp">All runs</a></p>
+    </div>
+    {% elif not out and c.kind in ('planet-candidate', 'single-transit') %}
+    <p class="rtri small"><strong>Chance something else made the dip (FPP):</strong> not measured for this case. That is never counted as a pass.</p>
+    {% endif %}
+  </div>
   {% for q in pv.questions %}
   <details class="question m-{{ q.mark }}" id="q-{{ q.id }}">
     <summary>
@@ -183,7 +210,7 @@
       <span class="qcount">{{ q.n }} check{{ 's' if q.n != 1 }}<small>{{ q.bits }}</small></span>
     </summary>
     <ul class="qtests">
-      {% for t in q.tests %}<li><span class="qtname">{{ t.info.name }}{% if t.label is defined %}<small>{{ t.label }}</small>{% endif %}</span> {{ outcome_badge(t.outcome) }}</li>{% endfor %}
+      {% for t in q.tests %}<li class="o-{{ t.outcome }}"><span class="qtname">{{ t.info.name }}{% if t.label is defined %}<small>{{ t.label }}</small>{% endif %}</span> {{ outcome_badge(t.outcome) }}<span class="qtwhy">{{ t.result|first_sentence }}</span></li>{% endfor %}
     </ul>
     <p class="qmore"><a href="#tests" data-open="tests">Read these tests in full</a></p>
   </details>
