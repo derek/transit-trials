@@ -76,3 +76,7 @@ light curve.
 
 none. (The one fake lost to the flatness test G1_oot adds 1 of 10 to the existing ledger finding on that gate, as in
 TTS-0121; a single loss is inside the 95% range and is not a new weakness.)
+
+*Correction (TTS-0131, 1 Dec 2026):* BTJD 1776.94 above is the 150.7-day signal's reference time, not the time
+of the dip; TESS has no data then. The single dip all three long-period signals rest on is at BTJD 3434.61, in the
+first hours of sector 78, and TTS-0131 shows it is a start-of-sector glitch (see `searches/TTS-0131/README.md`).

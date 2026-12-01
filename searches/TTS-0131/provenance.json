@@ -1,0 +1,36 @@
+{
+ "calibration": {
+  "calibration/single_transit_gates_v4.yaml": "5c94a19dc615dede459891c67953c768c3f3a5f41954bc816682219c2e3a47f9"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "119c464906124f66ff08ce6669227780117b462c",
+ "inputs": {
+  "searches/TTS-0128/data/search.jsonl.gz": "358df688b62cbf5200a1adf041074c3abfaebab8d054089e913bb426330f2756",
+  "searches/TTS-0131/data/gated.json": "7482af98af3add318c9a9204c59c5de2dfe84392668495c7a6bfd08bc57eb706",
+  "searches/TTS-0131/data/star.json": "0170d3357d9c0a2c4d9db903a6fcd72016354a51ece1617eabbe61b6996b3f58"
+ },
+ "model": "claude-opus-5-5",
+ "note": "C1 common-mode and A1 asteroid not run: every event fails a cheaper gate",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "single-dip-check-tic233683153",
+ "unmeasured": 0,
+ "utc": "2026-12-01T21:56:15Z"
+}
