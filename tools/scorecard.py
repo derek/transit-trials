@@ -130,15 +130,14 @@ def current_periodic_cal():
     return gates.load('periodic_gates', max(vs))
 
 
-GIANT_GATES = ('giant_gates', 1)            # giant-sized signals are judged with this set, as in real searches
-
-
 def _giant_cal():
+    """The newest giant_gates version in calibration/: giant-sized signals are judged with it, as in real searches."""
     global _GIANT
     try:
         return _GIANT
     except NameError:
-        _GIANT = gates.load(*GIANT_GATES)
+        vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', 'giant_gates_v*.yaml'))]
+        _GIANT = gates.load('giant_gates', max(vs))
         return _GIANT
 
 
