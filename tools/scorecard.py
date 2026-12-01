@@ -749,10 +749,18 @@ def main(argv=None):
     ap.add_argument('--resume-dir', help='keep each finished deep job here so a killed run can pick up where it stopped '
                     '(use a fresh directory for each code version)')
     ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
+    ap.add_argument('--from-run', help='use the metrics of a finished run saved with --out (for example the artifact of '
+                    'the "Deep scorecard against a DIPLO branch" workflow) instead of running again; the same '
+                    'never-worse check applies')
     a = ap.parse_args(argv)
     t0 = time.time()
-    cur, info = fast(a.procs)
-    if a.deep:
+    if a.from_run:
+        saved = json.load(open(a.from_run))
+        cur, info = saved['metrics'], saved['info']
+        a.deep = 'deep' in info
+    else:
+        cur, info = fast(a.procs)
+    if a.deep and not a.from_run:
         dm, dinfo = deep(a.procs, resume_dir=a.resume_dir)
         cur.update(dm); info['deep'] = dinfo
     base = load_baseline()
