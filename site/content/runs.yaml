@@ -3064,3 +3064,34 @@
     - {label: Passed every cheap vetting test, n: 0, note: "none held for re-check: each fails at least two checks"}
   completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 18/20 (70-97%), also passed every cheap gate 7/20 (18-57%). Source: searches/TTS-0112/data/injections.json"
   source: searches/TTS-0112/README.md
+- id: subgiants-south-cvz-s20-2026-12-01
+  number: TTS-0113
+  name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 20, the last 28)
+  date: 2026-12-01
+  kind: planets
+  sample: "The last 28 bright subgiants on the list (stars a little heavier than the Sun that have swollen to about 1.6 to 3 times its size), 11.75-12.0 degrees from the south ecliptic pole, which TESS watches most of the year. None had been searched for repeating dips before"
+  result: "No candidate. 15 signals on 8 stars stood out from the noise: 7 are NASA detections, and the 8 new ones all fail at least one cheap check. Two on TIC 32150270 fail only the flatness check and are held as unmeasured, but they sit either side of NASA's own 0.547-day detection on that star and very likely are the same rhythm. The search found 19 of 20 fake planets; the gates kept 6"
+  intro:
+    what: >-
+      Planets passing in front of subgiants: stars a little heavier than the Sun that have finished burning hydrogen
+      in their centres and swollen to about 1.6 to 3 times the Sun's size.
+    why: >-
+      Few planet hunts look at these swollen stars, because their dips are hard to see, and planets around them show
+      what happens to planetary systems as stars begin to age. Because the star is big, a planet takes many hours to
+      cross it and makes only a long, faint dip; TESS watches this patch of sky most of the year, so it has the long
+      records needed to stack enough dips.
+    how: >-
+      We search each star's TESS light curve for dips that repeat on a regular schedule, then run the same search on
+      the light curve flipped upside down. The flipped data can't contain real dips, so whatever scores highest there
+      sets the bar a real signal has to clear. Signals above that bar go through quick checks (is it a known NASA
+      detection, is the light flat between dips, do odd and even dips match, is there a second dip that would point to
+      two stars, is the period an echo of the star's own rhythm, is the dip planet-sized and not too long), and 20
+      planted fake planets measure how many real ones the search would catch. This is the twentieth and last batch,
+      28 stars.
+  funnel:
+    - {label: Stars searched, n: 28, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 15, note: "frozen cutoffs 12.0 per season / 14.86 all data; no upside-down signal passed the other gates"}
+    - {label: New signals, n: 8, note: "7 more are NASA detections; the 8 new ones are on 5 stars"}
+    - {label: Passed every cheap vetting test, n: 0, note: "2 held as unmeasured (failed only the flatness check), both beside a NASA detection on the same star"}
+  completeness: "Realistic fake planets (3-12 Earth radii, 3-80 days): found above the cutoff 19/20 (76-99%), also passed every cheap gate 6/20 (15-52%). Source: searches/TTS-0113/data/injections.json"
+  source: searches/TTS-0113/README.md
