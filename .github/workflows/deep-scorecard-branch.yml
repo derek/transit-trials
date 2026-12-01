@@ -4,7 +4,11 @@ name: Deep scorecard against a DIPLO branch
 # of the pinned version, optionally with draft cutoff files copied from that ref's calibration/ folder (a draft is
 # not registered yet, so it is not in the pinned package). Used to score a DIPLO science change before its release
 # when a cloud container cannot hold a 3-hour run. Nothing goes to the verdicts table.
+# workflow_dispatch only works once this file is on main; until then a push that changes this file runs the
+# before/after pair listed under `push_pair` (the released DIPLO main, and the DIPLO branch with its draft file).
 on:
+  push:
+    paths: ['.github/workflows/deep-scorecard-branch.yml']
   workflow_dispatch:
     inputs:
       diplo_ref:
@@ -20,6 +24,10 @@ permissions:
 
 jobs:
   scorecard:
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(github.event_name == 'push' && '[{"ref":"main","cal":"","name":"before"},{"ref":"claude/project-thread-dvs64l","cal":"periodic_gates_v8.yaml","name":"after"}]' || '[{"ref":"","cal":"","name":"dispatch"}]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -38,14 +46,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: derek/diplo
-          ref: ${{ inputs.diplo_ref }}
+          ref: ${{ inputs.diplo_ref || matrix.run.ref }}
           path: diplo-src
       - name: Install pinned dependencies, then DIPLO from the ref
         run: |
           pip install --require-hashes -r requirements.lock
           pip install --no-deps ./diplo-src
           diplo-setup
-          for f in ${{ inputs.cal_files }}; do cp "diplo-src/calibration/$f" calibration/; done
+          for f in ${{ inputs.cal_files || matrix.run.cal }}; do cp "diplo-src/calibration/$f" calibration/; done
           python3 -c "import transit; print('DIPLO', transit.__version__, transit.__file__)"
       - uses: actions/cache@v4
         with:
@@ -61,6 +69,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: scorecard-${{ github.run_id }}
+          name: scorecard-${{ matrix.run.name }}-${{ github.run_id }}
           path: ${{ runner.temp }}/out
           retention-days: 30
