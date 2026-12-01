@@ -202,6 +202,10 @@ Run `pytest tests` and `python3 tools/frozen.py` before trusting a change.
 
 ## Step 7. The expensive tests (survivors only)
 
+**Where these run (1 Dec 2026):** steps 1-6 run in the thread's own environment. Survivors that need these tests
+are sent to the Modal runner ([cloud/modal/](../cloud/modal/README.md), `POST /jobs`, 8 stars at a time, within
+the $15-a-month limit). A job that fails or times out there is *not measured*, never a pass.
+
 | Test | How | Rule |
 | --- | --- | --- |
 | SPOC's own centroid | if a TCE exists, read `tce_dicco_msky` first | an offset pointing at a neighbour is a cheap early kill |
