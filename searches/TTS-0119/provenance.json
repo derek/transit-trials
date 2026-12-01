@@ -1,0 +1,49 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v6.yaml": "6487c450297a7b5fdecefcf6c0eaff39bbb426bfbc72340f0fe2bc3c364692c6"
+ },
+ "command": [
+  "-"
+ ],
+ "diplo": "0.2.0",
+ "git_dirty": true,
+ "git_sha": "5539caf5ee17fcc5b1d62c6f25f07d8be003ebaa",
+ "inputs": {
+  "searches/TTS-0119/data/catalogue_fetched.json": "dfb2bea933bd69bb48d615455af752d075ca9bec7f36ab6ec24c78480ad0814c",
+  "searches/TTS-0119/data/catalogues.csv": "271be5c87b62188b1643a31cadfac6c32eb21101cb450c9081a4389748b36dae",
+  "searches/TTS-0119/data/cutoffs.json": "6704fe9ebaf57ec25a59efd35d2863b667420b84b66b316d5f73c38b5667f80f",
+  "searches/TTS-0119/data/inject.jsonl": "86ae9e66b98b96b8fdf8744f356eb41cf1d6c95504bd4f8de6507b5f4937e0e0",
+  "searches/TTS-0119/data/inject_summary.json": "03c1667912ca3f0d02fa14c501ecd3adfb58f145f9e76afba1eef9e31cf5d4e0",
+  "searches/TTS-0119/data/known_answer.json": "9844aefe12ba5f324a8fd8c74d06e64f34caa2e8e72d6c902fcaf2eb054fa238",
+  "searches/TTS-0119/data/not_yet_searched.csv": "40d05a260f85df7d8fa4d8bcebb0b288ed752aaddc96eef083ad0449fd5a8fb6",
+  "searches/TTS-0119/data/search_null.jsonl.gz": "935440f0a656827c2c038fb6e8dcdc1b2ebdeb5723c29ee5235a912aa03ab5b7",
+  "searches/TTS-0119/data/search_real.jsonl.gz": "b59ab657e996bb697326bc7ebe7df0a70865b6de7095b84005bfefec73a79d27",
+  "searches/TTS-0119/data/searched.csv": "f2b4d7715b12942dea68435ba6a60ca47a8b1406f2fd5ddf92b53d0025073e99",
+  "searches/TTS-0119/data/signals.csv": "ab3223912941bba5585a80d2299bb1ec53bb2f2ad5b352f0d58408d7849392c4",
+  "searches/TTS-0119/data/targets.csv": "55fb1a27ff99fa38cf9af988fdeb516d92135380dd2f24b158e8da66ada78a47",
+  "searches/TTS-0119/data/triage.jsonl.gz": "6404e3bfaf9881af6ca0deb9c3d5ee873c69dbc401a04991950c59455d6fca37",
+  "searches/TTS-0119/numbers.json": "deb1103e4aeb062c39f1ebe2f630e46e7ec2c33fb2d01ea303d5e8568dcc3464"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-01T09:20:26Z",
+ "verdict_runs": [
+  "2026-12-01_doubly-eclipsing-north-cvz-s2_3a9469",
+  "2026-12-01_doubly-eclipsing-north-cvz-s2_2090e6"
+ ]
+}
