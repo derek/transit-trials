@@ -3592,3 +3592,29 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failures: light not flat around the dip 1, second dip halfway 1, one dip carries the signal 1"}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 8/10 (49-94%), also passed every cheap gate 8/10 (49-94%). Source: searches/TTS-0130/data/injections.json"
   source: searches/TTS-0130/README.md
+- id: single-dip-check-tic233683153-2026-12-01
+  number: TTS-0131
+  name: One odd dip on the red dwarf TIC 233683153 (single-dip check)
+  date: 2026-12-01
+  kind: planets
+  sample: "One red dwarf (TIC 233683153, 0.38 Sun radii, 40 TESS sectors) whose lone 1-4% dip turned up below the cutoff in TTS-0128"
+  result: "Ruled out as a glitch. The dip sits in the first hours of a TESS sector, while the camera was still settling after scattered light: brightness, sky background and the star's position were all still drifting. It fails 5 of the frozen single-dip tests, and no other dip or upside-down bump on this star passes them either"
+  intro:
+    what: >-
+      A single dip in the light of a small red dwarf star: about 2% for a few hours, seen once. That is the size and
+      length a large planet or a small companion star would cause if it passed in front of the star.
+    why: >-
+      A lone dip can come from a planet on a long orbit, which is a rare find. It can also come from a glitch: the
+      telescope firing its thrusters, scattered sunlight or moonlight, or a nearby star. The earlier search that
+      saw it (TTS-0128) looks for repeating dips, so it could not judge a single one.
+    how: >-
+      We first ask cheap questions: was the spacecraft doing anything unusual at that moment, does the sky
+      background or the star's position on the camera change during the dip, is the dip too close to the start or
+      end of the data. Then the project's frozen single-dip tests run on the star's light and on the same light
+      turned upside down, so we know how often noise alone looks this convincing.
+  funnel:
+    - {label: Stars searched, n: 1, note: "all 40 TESS-SPOC sectors, real and upside-down; 0 unmeasured"}
+    - {label: Single dips stronger than SES 7, n: 17, note: "8 upside-down bumps on the same star"}
+    - {label: Passed every single-dip test, n: 0, note: "the TTS-0128 dip (BTJD 3434.61) fails edge of data, star moving, bump nearby, noisy star and strength; no upside-down bump passes either"}
+  completeness: "Not measured: no fake dips were planted (a one-star follow-up check, not a search)"
+  source: searches/TTS-0131/README.md
