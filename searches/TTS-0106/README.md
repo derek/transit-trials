@@ -43,7 +43,7 @@ Run 30 November 2026 by Claude (model `claude-opus-5-5`) for Derek (hourly disco
 TIC 55525364 is not on the TOI, CTOI or SPOC TCE lists. NASA's full-frame (TESS-SPOC FFI) report was not checked
 (the look-up timed out), so whether NASA saw it is *unmeasured*. It is a tiny (41 ppm), sub-day signal on a big star, like TIC 40893005,
 299943844 and 231071856, which all later failed LEO-Vetter's false-alarm check. It goes back in the ledger queue for the
-same deep tests (searches/TTS-0104/scripts).
+same deep tests (searches/TTS-0104/scripts). **Update 2026-12-01: ruled out in [TTS-0115](../TTS-0115/)** (LEO-Vetter false alarm; the pixel test puts the dimming on a faint neighbour).
 
 ## How sensitive the search is (fake planets, `data/injections.json`)
 

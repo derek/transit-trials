@@ -3120,3 +3120,29 @@
     - {label: Ruled out, n: 1, note: "star density mismatch; 18-21 Earth radii; TRICERATOPS FPP 0.72"}
   completeness: Targeted check of one claim; not a search.
   source: searches/TTS-0114/README.md
+- id: deep-tests-tic55525364-2026-12-01
+  number: TTS-0115
+  name: Deep tests on the faint 0.98-day signal on TIC 55525364
+  date: 2026-12-01
+  kind: planets
+  sample: "Follow-up, not a new search: the one signal from subgiants slice 13 (TTS-0106) held for a re-check, TIC 55525364 at 0.9767 days, which had failed only the flatness check"
+  result: "Ruled out. LEO-Vetter flags it as a false alarm (the separate dips do not add up the way a steady dip would), and the pixel test puts the dimming on a faint star 50 arcseconds away rather than the target. The dip is also much weaker in the half of the data that did not set its timing"
+  intro:
+    what: >-
+      A closer look at one leftover signal from an earlier search: the star TIC 55525364, a slightly swollen F-type
+      star (a subgiant), seemed to dim by about 0.004% every 0.98 days.
+    why: >-
+      The signal failed only one cheap check, the flatness check, which we know is too strict on some stars. Rather
+      than drop it on a technicality, we gave it the full deep tests to find out whether it could be a real
+      planet-like dip.
+    how: >-
+      LEO-Vetter (a published set of checks) asks whether a signal this faint is just noise. The hold-out test asks
+      whether the dip shows up again in the half of the data that was not used to find it. The pixel test asks which
+      star in the image actually dims. Gaia's notes on the star, NASA's own detection reports and a search of
+      published papers complete the checks.
+  funnel:
+    - {label: Signals followed up, n: 1, note: "TIC 55525364 at 0.9767 days"}
+    - {label: Passed LEO-Vetter, n: 0, note: "flagged as a false alarm"}
+    - {label: Candidates, n: 0}
+  completeness: "Not a search: no new stars. Sensitivity is that of TTS-0106. Sources: searches/TTS-0115/data/deep_side_55525364.json, leo_55525364.json"
+  source: searches/TTS-0115/README.md
