@@ -3308,3 +3308,31 @@
     n: 0
   completeness: 'Planted box-shaped second pairs above the all-data cutoff (195.8): 0.3% deep 5/10 (24-76%), 1% 6/10 (31-83%), 3% 6/10 (31-83%); above the per-season cutoff (12.0): 8/10, 9/10, 10/10; search stage only. Known four-star TGV-87 found by the search at score 543.8 but failed the spin test. Source: searches/TTS-0120/numbers.json'
   source: searches/TTS-0120/README.md
+- id: mdwarfs-nep-rerun-s3-2026-12-01
+  number: TTS-0121
+  name: Small planets around red dwarfs near the north ecliptic pole, re-searched (slice 3, the next 16)
+  date: 2026-12-01
+  kind: planets
+  sample: "The next 16 brightest of the red dwarfs near the north ecliptic pole that planet run 1 (TTS-0003) searched on 25 Nov with an early method; each has 20 or more TESS sectors. Searched again with the shared toolkit and today's vetting tests"
+  result: "No candidate. Four stars had signals above the noise bar; three are already on NASA's lists (one a known community planet candidate). The one new signal, on TIC 341839832 at 145 days, rests on three dips that do not match and fails three cheap checks. The search found all 10 fake planets and the tests kept 9"
+  intro:
+    what: >-
+      Small planets, Earth-sized up to a little bigger, passing in front of red dwarfs, the small, cool stars that
+      make up most of the galaxy. A passing planet dims its star by a tiny amount, on a regular beat.
+    why: >-
+      Red dwarfs are small, so even an Earth-sized planet blocks a noticeable share of their light. These stars sit
+      in a patch of sky TESS watched for 20 months or more, so the search can see the smallest planets here. They
+      were first searched on 25 November with an early method; this re-check uses today's toolkit and vetting tests.
+    how: >-
+      We scan each star's brightness record for repeating dips. The same search runs on the record flipped upside
+      down, which can only find noise; the strongest "dips" there set the bar a real signal must clear. Anything
+      above the bar faces cheap vetting tests (is the dip the same depth every time, is it seen in more than one
+      season, is it already a known planet or star pair). Ten fake planets planted in these stars' own data check
+      that the search would catch real ones. This is the third batch of 16 stars.
+  funnel:
+    - {label: Stars searched, n: 16, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 9, note: "on 4 stars; frozen cutoffs 12.0 per season / 14.86 all data; upside-down best 10.85"}
+    - {label: New signals, n: 1, note: "8 match NASA's lists; new: TIC 341839832 at 145 days"}
+    - {label: Passed every cheap vetting test, n: 0, note: "dips differ in depth, one dip dominates, one season only"}
+  completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 10/10 (72-100%), also passed every cheap gate 9/10 (60-98%). Source: searches/TTS-0121/data/injections.json"
+  source: searches/TTS-0121/README.md
