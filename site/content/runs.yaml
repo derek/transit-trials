@@ -3146,3 +3146,32 @@
     - {label: Candidates, n: 0}
   completeness: "Not a search: no new stars. Sensitivity is that of TTS-0106. Sources: searches/TTS-0115/data/deep_side_55525364.json, leo_55525364.json"
   source: searches/TTS-0115/README.md
+- id: mdwarfs-nep-rerun-s1-2026-12-01
+  number: TTS-0116
+  name: Small planets around red dwarfs near the north ecliptic pole, re-searched (slice 1, the 16 brightest)
+  date: 2026-12-01
+  kind: planets
+  sample: "The 16 brightest of the 348 red dwarfs near the north ecliptic pole that planet run 1 (TTS-0003) searched on 25 Nov with an early method; each has 20 or more TESS sectors. Searched again with the shared toolkit and today's vetting tests"
+  result: "No candidate. 6 signals on 3 stars stood out from the noise, none a NASA detection; all fail at least two cheap checks. Two are close to TESS's one-year cycle and rest on two or three dips; four on TIC 232618367 fail the flatness check. The search found all 10 fake planets; the tests kept 9"
+  intro:
+    what: >-
+      Small planets passing in front of red dwarfs, the small, cool stars that make up most of the galaxy. A passing
+      planet dims its star a tiny bit, on a regular beat.
+    why: >-
+      These stars sit in a patch of sky TESS watches almost all the time, so each has years of data. They were first
+      searched on 25 November with an early method (that run found Ember). The toolkit and its vetting tests have
+      improved a lot since, including the fixed flatness test, so a second look could catch something the first pass
+      missed.
+    how: >-
+      We scan each star's light curve for repeating dips, then run the cheap vetting tests (is the dip the right
+      shape, does it show up in every season, is it the star's own spin?). The same search also runs on each light
+      curve flipped upside down, where no real dips can exist; whatever the flipped data produce sets the bar a real
+      signal must clear. Fake planets planted in the real data measure what the search can find. This first batch
+      covers the 16 brightest stars; the rest follow in later runs.
+  funnel:
+    - {label: Stars searched, n: 16, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 6, note: "frozen cutoffs 12.0 per season / 14.86 all data; upside-down best 10.83"}
+    - {label: New signals, n: 6, note: "none on NASA's lists; on 3 stars"}
+    - {label: Passed every cheap vetting test, n: 0, note: "none held for re-check: each fails at least two checks"}
+  completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 10/10 (72-100%), also passed every cheap gate 9/10 (60-98%). Source: searches/TTS-0116/data/injections.json"
+  source: searches/TTS-0116/README.md
