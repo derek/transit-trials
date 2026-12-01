@@ -1,0 +1,63 @@
+{
+ "calibration": {
+  "calibration/single_transit_gates_v4.yaml": "5c94a19dc615dede459891c67953c768c3f3a5f41954bc816682219c2e3a47f9"
+ },
+ "command": [
+  "-"
+ ],
+ "diplo": "0.2.0",
+ "git_dirty": true,
+ "git_sha": "4c95ca33f82f74a02a5ad8c120acde442d49b26f",
+ "inputs": {
+  "searches/TTS-0093/data/events.csv": "fda6b9eb2c530a2d74b211cc336c6b7b8b8d8d536a9b9a619c7de85b6b648a9d",
+  "searches/TTS-0093/data/inject.jsonl": "71b92d01dc4b7065d7abbc11daff8ce0f438fbf5f5ab0dd2ab443b250bc9ae89",
+  "searches/TTS-0093/data/sample.csv": "50bf55f0cbbf569c01a48ae1bb6fefe2a8ed2ef5b0e2c55ea089bcedd5f8f498",
+  "searches/TTS-0093/data/search.jsonl.gz": "25bf5a9e5d46de083eff0b9f36178189fa501137e857a69e7066a992774a70f9",
+  "searches/TTS-0094/data/events.csv": "6e3d95af5de496bf7f8e3b135b6807bf161bfc4e0715735204c99e4cc3eab9d0",
+  "searches/TTS-0094/data/inject.jsonl": "4cbdc10bfff106be51ef096c05c2cc0dc65e8cdb34ae64d9824eb56032af1af6",
+  "searches/TTS-0094/data/sample.csv": "7b8bd5fef346db6adb2ead6cca37b0aa11a6c28d24f3ebfb86cc04bfe599ecc8",
+  "searches/TTS-0094/data/search.jsonl.gz": "103b60b5af2667c1734d3b41f096296ec02402fd8ea3654d2e4ab7c8ff83cb9a",
+  "searches/TTS-0095/data/events.csv": "1428787483958b5e05f759f0ff7fbd0f9ebb466d904acee0649734e0691d3dee",
+  "searches/TTS-0095/data/inject.jsonl": "15e502d3d9c4f085fa9b078136687bb90fa666e93f2f7626b672f2753eec04e1",
+  "searches/TTS-0095/data/sample.csv": "4cfd22ee1aafb2f813fb0623e9dac4b79171b878bd03b9b06452c7eed413fbed",
+  "searches/TTS-0095/data/search.jsonl.gz": "0b3003e5b9dd4cba8871c6dd1af702f42fa69dc1ec2d577b96d923e144c518fb",
+  "searches/TTS-0117/data/regated.jsonl.gz": "4690382d6a90fe319562382dffc96527dd1364c85b3f903d472a6995f23f1b95"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_regate.py (4 workers); s02_analyse.py; s03_verdicts.py",
+ "sample": "single-transit-k-dwarfs-s5/s6/s7 (re-gate)",
+ "superseded_search_ses_runs": [
+  "2026-11-30_single-transit-k-dwarfs-s5_e6f2fd",
+  "2026-11-30_single-transit-k-dwarfs-s5_4a0844",
+  "2026-11-30_single-transit-k-dwarfs-s6_15eb45",
+  "2026-11-30_single-transit-k-dwarfs-s6_198412",
+  "2026-11-30_single-transit-k-dwarfs-s7_4cb106",
+  "2026-11-30_single-transit-k-dwarfs-s7_edf913"
+ ],
+ "unmeasured": 0,
+ "utc": "2026-12-01T06:10:33Z",
+ "verdict_runs": [
+  "2026-12-01_single-transit-k-dwarfs-s5_b40ffa",
+  "2026-12-01_single-transit-k-dwarfs-s5_8a0398",
+  "2026-12-01_single-transit-k-dwarfs-s6_57fe39",
+  "2026-12-01_single-transit-k-dwarfs-s6_441d09",
+  "2026-12-01_single-transit-k-dwarfs-s7_e97598",
+  "2026-12-01_single-transit-k-dwarfs-s7_62841d"
+ ]
+}
