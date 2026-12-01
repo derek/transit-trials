@@ -3562,3 +3562,33 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak once measured 9, wavy light between dips 5, depth inconsistent 4, odd/even 3, secondary eclipse 3, single dip 1; at the normal cutoff only the four known TOIs pass"}
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 39 on stars with light curves: at this slice's raised cutoff found 29/39 (59-85%), also passed every cheap test 20/39 (36-66%); at the frozen cutoff 33/39 found (70-93%), 24/39 passed (46-75%). The known TOI at 0.2-1 d found. Source: searches/TTS-0129/data/injections.json"
   source: searches/TTS-0129/README.md
+- id: mdwarfs-nep-rerun-s5-2026-12-01
+  number: TTS-0130
+  name: Small planets around red dwarfs near the north ecliptic pole, re-searched (slice 5, the next 16)
+  date: 2026-12-01
+  kind: planets
+  sample: "The next 16 brightest of the red dwarfs near the north ecliptic pole that planet run 1 (TTS-0003) searched on 25 Nov with an early method; each has 20 or more TESS sectors. Searched again with the shared toolkit and today's vetting tests"
+  result: "No candidate. Three stars had signals above the noise bar; two of them already carry many short rhythms on NASA's signal lists, the mark of spotted, fast-spinning stars. The three new signals each fail at least one cheap check. The search found 8 of 10 fake planets and the tests kept all 8"
+  intro:
+    what: >-
+      Small planets, Earth-sized up to a little bigger, passing in front of red dwarfs, the small, cool stars that
+      make up most of the galaxy. A passing planet dims its star by a tiny amount, on a regular beat.
+    why: >-
+      Red dwarfs are small, so even an Earth-sized planet blocks a noticeable share of their light. These stars sit
+      in a patch of sky TESS watched for 20 months or more, so many repeat dips can be stacked. They were first
+      searched on 25 November with an early method; this re-check uses today's toolkit and stricter, better-tested
+      vetting tests.
+    how: >-
+      We scan each star's brightness record for repeating dips. The same search runs on the record flipped upside
+      down, which can only find noise; the strongest "dips" there set the bar a real signal must clear. Anything
+      above the bar faces cheap vetting tests (are odd and even dips alike, is there a second shallower eclipse, is
+      the light flat around the dip, is it seen in more than one season, is it already on NASA's lists). Ten fake
+      planets planted in these stars' own data check that the search would catch real ones. This is the fifth
+      batch of 16 stars.
+  funnel:
+    - {label: Stars searched, n: 16, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 12, note: "on 3 stars; frozen cutoffs 12.0 per season / 14.86 all data; upside-down best 10.71"}
+    - {label: New signals, n: 3, note: "the other 9 match NASA's SPOC signal lists (TIC 233574265 0.564 d; 7 sub-day periods on TIC 219807052)"}
+    - {label: Passed every cheap vetting test, n: 0, note: "first failures: light not flat around the dip 1, second dip halfway 1, one dip carries the signal 1"}
+  completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 8/10 (49-94%), also passed every cheap gate 8/10 (49-94%). Source: searches/TTS-0130/data/injections.json"
+  source: searches/TTS-0130/README.md
