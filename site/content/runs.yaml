@@ -3269,3 +3269,42 @@
     n: 0
   completeness: 'Planted box-shaped second pairs above the all-data cutoff (33.8): 0.3% deep 6/10 (31-83%), 1% 9/10 (60-98%), 3% 8/10 (49-94%); search stage only. Known four-star TGV-87 found at score 543.8. Source: searches/TTS-0119/numbers.json'
   source: searches/TTS-0119/README.md
+- id: doubly-eclipsing-north-cvz-s3-2026-12-01
+  number: TTS-0120
+  name: Doubly eclipsing systems, northern continuous-viewing zone (slice 3, the last 68 pairs)
+  date: 2026-12-01
+  kind: stars
+  intro:
+    what: >-
+      Eclipsing star pairs whose light also holds a second, unrelated set of dips. That usually means a second
+      eclipsing pair sits in the same spot: either a true four-star system (two pairs orbiting each other), or a
+      separate star that just lines up on the sky.
+    why: >-
+      Four-star systems are rare, and they help explain how stars form in groups. TESS stares at this patch of sky
+      near the north pole for a full year, so even shallow second beats can show. This run takes the last 68,
+      fainter pairs of the north-pole list. A known four-star system, TGV-87, is among them, so the search has to
+      find it.
+    how: >-
+      For each pair we fold the light on the known pair's beat, divide out its dips and search what is left for
+      another regular dip. The same steps on an upside-down copy, which cannot hold real dips, set the bar a real
+      signal must clear. Fake second pairs planted in the data show how much the search could catch. The rules are
+      frozen, the same as on the earlier slices.
+  sample: The last 68 eclipsing pairs of the TESS eclipsing-binary catalogue near the north ecliptic pole (T mag 10.6-16.5), searched for a second set of eclipses at an unrelated period
+  result: "Clean negative. Four signals on three stars cleared the cutoff from the upside-down copy, and all are explained without a second pair: fractions of a brightness wave NASA's pipeline already lists, a period NASA already lists that the upside-down copy shows too, and half the pair's own period. The search found the known four-star system TGV-87 again, but the spin test then threw it out (logged as a test weakness). 3 of the 68 pairs could not be measured; the north-pole list is finished"
+  funnel:
+  - label: Stars searched
+    n: 68
+    note: real and upside-down; 3 not measured (too little left after removing the pair's own eclipses)
+  - label: Second periods vetted
+    n: 69
+    note: on 35 stars; not a whole-number ratio (up to 10) of the pair's period, above the frozen floor
+  - label: Passed every vetting test
+    n: 18
+    note: 'upside-down copy: 11 on 6 stars'
+  - label: Above the upside-down cutoff
+    n: 4
+    note: 'on 3 stars: fractions of a wave NASA already lists, a NASA-listed period also seen upside down, and half the pair''s own period'
+  - label: New second eclipse periods
+    n: 0
+  completeness: 'Planted box-shaped second pairs above the all-data cutoff (195.8): 0.3% deep 5/10 (24-76%), 1% 6/10 (31-83%), 3% 6/10 (31-83%); above the per-season cutoff (12.0): 8/10, 9/10, 10/10; search stage only. Known four-star TGV-87 found by the search at score 543.8 but failed the spin test. Source: searches/TTS-0120/numbers.json'
+  source: searches/TTS-0120/README.md
