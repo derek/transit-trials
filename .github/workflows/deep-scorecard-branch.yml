@@ -5,7 +5,7 @@ name: Deep scorecard against a DIPLO branch
 # not registered yet, so it is not in the pinned package). Used to score a DIPLO science change before its release
 # when a cloud container cannot hold a 3-hour run. Nothing goes to the verdicts table.
 # workflow_dispatch only works once this file is on main; until then a push that changes this file runs the
-# before/after pair listed under `push_pair` (the released DIPLO main, and the DIPLO branch with its draft file).
+# DIPLO branch and draft files listed in the matrix below.
 on:
   push:
     paths: ['.github/workflows/deep-scorecard-branch.yml']
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run: ${{ fromJSON(github.event_name == 'push' && '[{"ref":"main","cal":"","name":"before"},{"ref":"claude/project-thread-dvs64l","cal":"periodic_gates_v8.yaml","name":"after"}]' || '[{"ref":"","cal":"","name":"dispatch"}]') }}
+        run: ${{ fromJSON(github.event_name == 'push' && '[{"ref":"claude/project-thread-dvs64l","cal":"periodic_gates_v8.yaml giant_gates_v2.yaml","name":"both-fixes"}]' || '[{"ref":"","cal":"","name":"dispatch"}]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
