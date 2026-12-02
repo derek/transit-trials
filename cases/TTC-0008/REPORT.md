@@ -25,3 +25,10 @@ We corrected three things in our own record:
 - The 11.13-day signal is now a Weak candidate, not an Unconfirmed signal. The old label was left over from before the tier ladder.
 
 We also missed the author's pre-registered Sector 110 test (https://zenodo.org/records/23175179, 6 Oct 2026), which fixed the transit times in advance. Our Sector 110 check confirms that prediction for both signals. The author's TESS program #100 had Sector 110 recorded every 2 minutes. That light curve was not yet at MAST on 28 Nov, and it is the best data for settling the pixel question. The author's announcement and the discussion that followed: https://www.reddit.com/r/ClaudeAI/comments/1wzw8zd/i_think_i_found_a_planet_nobody_knew_existed_i/
+
+## Update, 2 Dec 2026: Gaia DR4
+Still a **Weak candidate**. Gaia's fourth data release lists no orbit for this star, and its fit as a single star is clean (RUWE 0.97). Its 34 speed measurements agree with one steady value: a swing in step with the 3.18-day dip can be at most about 1.7 km/s (95%), while a companion star making the dip would cause 14.8 km/s or more. That was our dated prediction P2, and it held ([`gaia_dr4/kcap.txt`](gaia_dr4/kcap.txt), [`gaia_dr4/t_gaia_source.csv`](gaia_dr4/t_gaia_source.csv)). A planet would be too light for Gaia to notice, so this fits a planet without proving one.
+
+Gaia has 83 brightness snapshots of the star from 2014-2020. None falls surely inside a dip of either signal; one, on 21 Mar 2015, came about 50 minutes from the middle of a 3.18-day dip, too near its edge to count. So Gaia can't test the dips themselves ([`searches/TTS-0150/data/n6_results.json`](../../searches/TTS-0150/data/n6_results.json)).
+
+The next real test is the pixel check in the Sector 110 2-minute data from the author's TESS program (prediction P1).
