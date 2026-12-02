@@ -1,0 +1,46 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "-"
+ ],
+ "gaia_fast": true,
+ "git_dirty": true,
+ "git_sha": "5125f7a02df6b7783bd0e2e5d4056d5c8133d175",
+ "injection_seed": 2140,
+ "inputs": {
+  "searches/TTS-0154/data/inject.jsonl": "b67286b8c86e78f8aad2b79e61c49ac5fba6f47de16bdb32f249dd6f0233d4fb",
+  "searches/TTS-0154/data/injections.json": "48fc36fd35ca4f2c1d0d205ac176f1a4a1dd148788971e4c09d9debd85b6f226",
+  "searches/TTS-0154/data/known_lists_fetched.json": "eb19aca68b871c9e7a1e7a816324929103acdcfa950f987595410b564a06c58d",
+  "searches/TTS-0154/data/nasa_batch_1201_1600.json": "a52781346d85f6f7fe5aca57a404e240b2b29ad9fcdf30dec42939991a9c1a30",
+  "searches/TTS-0154/data/nasa_match.json": "09b1c79d53f9f02d652c5236f4ba08eae0663d8015c948f807daf88362e1f9cc",
+  "searches/TTS-0154/data/sample.csv": "f1b5e51995c761c40550445d974f4e31b348a184b1b6cc0aa64bcabc4e0e8f0d",
+  "searches/TTS-0154/data/search.jsonl.gz": "c2c408afcb63b82cba00cb2c542b8d71ce5eee7d12a04c0c85930adc42d92315",
+  "searches/TTS-0154/data/search_inv.jsonl.gz": "f1e9ad23926f03217a1c2320888c7d7f001e96caa97960536f12df65ce567044",
+  "searches/TTS-0154/data/triage.jsonl.gz": "e5b53394de732270f3cf8b1c191cb4298ef2f930ebecf9f2ba18c1150a3ff678",
+  "searches/TTS-0154/data/triage_inv.jsonl.gz": "0ed640a2d1c074d7e4ac932a3a513bbdbd390a9c7d00f586af0dba8f67aa879f",
+  "searches/TTS-0154/numbers.json": "09dad0e7558ac1258b7382773680dd6f3c6acfbda847443de9cf1f52d5dd3375"
+ },
+ "lccache_root": "local (LCCACHE_ROOT)",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.4.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "pool_rows": "1201-1600",
+ "python": "3.13.18",
+ "sample": "nasa-leftovers-b4",
+ "utc": "2026-12-02T21:06:08Z"
+}
