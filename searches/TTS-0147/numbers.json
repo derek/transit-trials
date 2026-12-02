@@ -1,0 +1,150 @@
+{
+ "stars_searched": 16,
+ "stars_null": 16,
+ "search_errors": 0,
+ "triage_errors": 0,
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "frozen_v6": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_passing_other_gates": [
+  {
+   "tic": 289572405,
+   "P": 2.5532,
+   "sde": 14.06,
+   "mode": "coherent"
+  },
+  {
+   "tic": 229781583,
+   "P": 1.4959,
+   "sde": 9.83,
+   "mode": "coherent"
+  },
+  {
+   "tic": 230091879,
+   "P": 6.0431,
+   "sde": 9.27,
+   "mode": "coherent"
+  }
+ ],
+ "null_peaks_vetted": 135,
+ "real_peaks_vetted": 152,
+ "real_rows_above_cut": 39,
+ "real_signals_above_cut": 9,
+ "stars_above_cut": 5,
+ "above_cut_known": 3,
+ "stars_known": [
+  229781583,
+  229783705,
+  311188656
+ ],
+ "above_cut_new": 6,
+ "stars_new": 3,
+ "new_first_fail": {
+  "G1_oe": 3,
+  "G1_sec": 2,
+  "null": 1
+ },
+ "new_first_fail_by_period": {
+  "100+ d: G1_oe": 3,
+  "<5 d: G1_sec": 2,
+  "5-20 d: None": 1
+ },
+ "held_for_recheck_g1oot_only": [],
+ "new_passed_all_cheap": [
+  {
+   "tic": 230396132,
+   "P": 16.037271840316116,
+   "sde": 14.96322608964643
+  }
+ ],
+ "real_long_best_below_cut": [
+  [
+   9.16,
+   219089688,
+   319.65
+  ]
+ ],
+ "null_long_best_passing_other_gates": [],
+ "new_detail": [
+  {
+   "tic": 219787707,
+   "P": 399.3609,
+   "sde": 23.8,
+   "mode": "coherent",
+   "depth_ppm": 3736,
+   "first_fail": "G1_oe"
+  },
+  {
+   "tic": 229781583,
+   "P": 343.8234,
+   "sde": 14.2,
+   "mode": "semi",
+   "depth_ppm": 13359,
+   "first_fail": "G1_oe"
+  },
+  {
+   "tic": 229781583,
+   "P": 230.0943,
+   "sde": 13.9,
+   "mode": "semi",
+   "depth_ppm": 7755,
+   "first_fail": "G1_oe"
+  },
+  {
+   "tic": 230396132,
+   "P": 16.0373,
+   "sde": 15.0,
+   "mode": "coherent",
+   "depth_ppm": 530,
+   "first_fail": null
+  },
+  {
+   "tic": 229781583,
+   "P": 0.8764,
+   "sde": 24.0,
+   "mode": "coherent",
+   "depth_ppm": 171,
+   "first_fail": "G1_sec"
+  },
+  {
+   "tic": 229781583,
+   "P": 0.7416,
+   "sde": 19.1,
+   "mode": "coherent",
+   "depth_ppm": 168,
+   "first_fail": "G1_sec"
+  }
+ ],
+ "known_detail": [
+  {
+   "tic": 229781583,
+   "P": 4.8204,
+   "sde": 210.2,
+   "gate": [
+    "G0b_known",
+    "G0b_tce"
+   ]
+  },
+  {
+   "tic": 229783705,
+   "P": 282.7434,
+   "sde": 20.0,
+   "gate": [
+    "G0b_tce"
+   ]
+  },
+  {
+   "tic": 311188656,
+   "P": 2.3945,
+   "sde": 67.9,
+   "gate": [
+    "G0b_tce"
+   ]
+  }
+ ]
+}
