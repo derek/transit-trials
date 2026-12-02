@@ -4377,3 +4377,31 @@
     - {label: Lone dips passing the single-dip tests, n: 0, note: "strongest real event (Sector 48, SES 10.6) sits at a data gap's edge"}
   completeness: "Information only, not a search for new planets. In the same plane, 201 of 231 tested matches (87%) would have shown their own dips (290 to 31,000 ppm) inside the TESS data and the light shows none; the 30 left all cross in data gaps. Source: searches/TTS-0157/data/cdips_all_six_0.94.json, data/summary_all_six_0.94.json"
   source: searches/TTS-0157/README.md
+- id: gaia-dr4-b10-period-disagreements-2026-12-02
+  number: TTS-0159
+  name: Two eclipsing-star puzzles settled with Gaia DR4 snapshots (TIC 306247349 and TIC 155486257)
+  date: 2026-12-02
+  kind: stars
+  sample: "Follow-up, not a new search: two eclipsing-star leads from our hot-subdwarf searches (TTS-0048, TTS-0049) where Gaia's period disagreed with TESS or the eclipsing star was unclear; Gaia DR4 snapshots of both stars and 10 neighbours"
+  result: "TIC 306247349: Gaia's own snapshots dim 5-8% exactly at the TESS eclipse times, so the eclipses are on this star and Gaia DR3's catalogued period (0.239 d) was wrong; the real orbit is 6.87 hours. TIC 155486257: the eclipses are not on the six neighbours Gaia measures cleanly; DR4 shows the target is itself two stars 0.45 arcsec apart, and the eclipses belong to that pair, but which of the two is not measured"
+  intro:
+    what: >-
+      Two stars that dim regularly because two stars take turns blocking each other (eclipsing binaries), where
+      telescopes disagreed: for one, TESS and Gaia gave different rhythms; for the other, we did not know which star in
+      TESS's blurry pixel was eclipsing.
+    why: >-
+      When two telescopes disagree, one is wrong or two stars are blended together. TIC 306247349 looks like a hot
+      subdwarf (the stripped core of a star) with a close partner, an interesting kind of system if real. Gaia's fourth
+      data release (2 December 2026) gives every individual brightness snapshot Gaia took over 5.5 years.
+    how: >-
+      Each Gaia snapshot is a sharp measurement of one star at one instant. We predicted when each eclipse happened
+      from the TESS timings, carried back years, and checked whether Gaia caught the star dimmer at those moments, for
+      the target and for each neighbour bright enough to be the real source. We also scanned the Gaia data on its own
+      for the best rhythm and searched the literature.
+  funnel:
+    - {label: Stars searched, n: 2, note: "TIC 306247349 and TIC 155486257, plus Gaia DR4 snapshots of 10 neighbours (2 did not arrive in time: not measured)"}
+    - {label: Eclipses seen in Gaia snapshots of the target, n: 1, note: "TIC 306247349: 5 of 6 deep snapshots fall in an eclipse at the TESS period"}
+    - {label: Neighbours ruled out as the eclipsing star, n: 6, note: "TIC 155486257: G 12.8-17.5 stars 22-59 arcsec away show no dip"}
+    - {label: Planet candidates, n: 0, note: "both were already ruled out as planets (TTS-0048, TTS-0049)"}
+  completeness: "Not a search, so no fake-dip test. Gaia snapshots of a star pair closer than about 1 arcsec are unusable here (blending): TIC 155486257's own pair is not measured. Source: searches/TTS-0159/data/fold306.json, data/fold155.json"
+  source: searches/TTS-0159/README.md

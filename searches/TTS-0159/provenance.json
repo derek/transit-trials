@@ -1,0 +1,50 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_epoch_photometry": "ESA DataLink https://gea.esac.esa.int/data-server/data (Gaia DR4 EPOCH_PHOTOMETRY), 2 Dec 2026 ~22:50-23:15 UTC",
+ "gaia_tap": "ARI Gaia mirror https://gaia.ari.uni-heidelberg.de/tap (gaiadr4.dr3_neighbourhood, gaia_source, vari_eclipsing_binary)",
+ "git_dirty": true,
+ "git_sha": "072aa4f7e7beff59434b22fbd31feed183064e9f",
+ "inputs": {
+  "data/epoch_photometry/epoch_photometry_5347227965647133184.csv.gz": "b1193dce6ada1a82dc9fa9684f77ef4db96f0bbde834515e4d6233c4445523b5",
+  "data/epoch_photometry/epoch_photometry_5694312553526311168.csv.gz": "52f07562e5109f61a349838b2ad244ed27b9737bc7e20d96fd969b8499398f7d",
+  "data/epoch_photometry/epoch_photometry_5694312587886041600.csv.gz": "6aa217504c67f0de519048f641078d9812aa313f0b9eca0a84b0bf13808facc1",
+  "data/epoch_photometry/epoch_photometry_5694312656605521536.csv.gz": "c5b8c1a36787f810b3e35f76d4581d385a40e11ed88d9bb36e37a66bb21ffdfb",
+  "data/epoch_photometry/epoch_photometry_5694312656605522688.csv.gz": "3bbe15204c63693910b6edc5fc4ec7cca445afb5b35afff51cd371cd6d2310ab",
+  "data/epoch_photometry/epoch_photometry_5694312656610691200.csv.gz": "19b249a52bb8927e5a40b46a53fdaa78c8f3e17ba71a7c8468dcfb4d36b1f8a9",
+  "data/epoch_photometry/epoch_photometry_5694312656610691328.csv.gz": "4a08af738f03b4050f4b7ebb1f6ecf6987fe8bbb9c120ec74ef4b376233d1827",
+  "data/epoch_photometry/epoch_photometry_5694312686655887104.csv.gz": "4e52efa918d0677bdc66fa6b5c678f4c71d18be666793065a8f29f06b593b15e",
+  "data/epoch_photometry/epoch_photometry_5694312690965243264.csv.gz": "b955d1aabe68252c6883540b52102a53221d82805540ddd51faee2052a2638f1",
+  "data/epoch_photometry/epoch_photometry_5694312690965249152.csv.gz": "71d046ef6d9b38c5ccc84a161af9a3f61b543def15f91b01311529f131da95ad",
+  "data/fold155.json": "e184372452b1c0c33adfc0003a01d04dc26bd0cf2942ba1d17798fddfd80e901",
+  "data/fold306.json": "018d82203c058dbf5954c6fc431ecaded1f0e573a130ba5e757d2ba4ec313989",
+  "data/scan155.json": "ffe118eb46eefa09074d7f47de80c26c421667ebe62dd8c1c08b50e876751696"
+ },
+ "light_curves": "MIT QLP via lccache (TIC 155486257)",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.4.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "ep.sh; fold306.py; depth306.py; scan155.py; tess155.py; record.py",
+ "sample": "gaia-dr4-b10-period-disagreements",
+ "unmeasured": 2,
+ "utc": "2026-12-02T23:14:43Z",
+ "verdict_runs": [
+  "2026-12-02_gaia-dr4-b10-period-disagreements_e8d8e0"
+ ]
+}
