@@ -1,4 +1,4 @@
-# TTS-0139: TOI-4505.01 (TIC 150299840) re-tested before Gaia DR4 (Unconfirmed signal)
+# TTS-0140: TOI-4505.01 (TIC 150299840) re-tested before Gaia DR4 (Unconfirmed signal)
 
 **In plain words:** TOI-4505.01 is a NASA planet candidate from 2021: a dip the size of a large Jupiter every
 19.47 days on a bright, hot (about 7,000 K), fast-spinning star that Gaia classes as pulsating, and that Gaia DR3
@@ -8,7 +8,7 @@ not be measured because NASA's archive stalled, and the companion Gaia sees is n
 Unconfirmed signal. Case page: [TTC-0041 (Tremor)](../../cases/TTC-0041/).
 
 Run 2 December 2026 (UTC) by Claude (model `claude-opus-5-5`) for the project lead, one of five well-studied NASA
-candidates taken through the full case process before Gaia DR4. Verdict rows: sample `TTS-0139_toi-4505` in the
+candidates taken through the full case process before Gaia DR4. Verdict rows: sample `TTS-0140_toi-4505` in the
 shared verdicts table.
 
 ## What was run
@@ -42,8 +42,8 @@ Size from the fit: radius ratio 0.0660 ± 0.0013 on 1.86 solar radii = 13.4 Eart
 
 ## Rerun
 
-TRICERATOPS should be re-run when MAST answers: `NUMBA_NUM_THREADS=1 python searches/TTS-0139/scripts/deep.py
-searches/TTS-0139/diplo/results.json OUT.json` (about 50 minutes: pixels 15, Kepler look-up up to 20, TRICERATOPS).
+TRICERATOPS should be re-run when MAST answers: `NUMBA_NUM_THREADS=1 python searches/TTS-0140/scripts/deep.py
+searches/TTS-0140/diplo/results.json OUT.json` (about 50 minutes: pixels 15, Kepler look-up up to 20, TRICERATOPS).
 Light curves come from MAST through `lccache`; nothing bulky is committed.
 
 ## Suggested test improvements
