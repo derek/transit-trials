@@ -3839,6 +3839,35 @@
     - {label: Passed every cheap vetting test, n: 1, note: "TIC 8676350 at 0.666 d (473 ppm), on a star spinning every 0.92 d that gives six other unrelated signals; unconfirmed signal, queued for deep tests. First failures of the other 44: wavy light between dips 16, too weak once measured 10, secondary eclipse 8, odd/even 7, one dip dominates 3"}
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 37 on stars with light curves: found 30/37 (66-91%), also passed every cheap test 22/37 (43-74%). The one TOI in range, TOI-4552.01 (0.301 d), was found. Source: searches/TTS-0139/data/injections.json, data/toi_recovery.csv"
   source: searches/TTS-0139/README.md
+- id: tic8676350-closer-look-2026-12-02
+  number: TTS-0140
+  name: Closer look at the 0.666-day signal on TIC 8676350 (GJ 3966)
+  date: 2026-12-02
+  kind: planets
+  sample: "Follow-up, not a new search: the one signal from the ultra-short-period search's slice 10 (TTS-0139) that passed every cheap vetting test, narrowly: TIC 8676350 at 0.666 days"
+  result: "Ruled out. LEO-Vetter flags the dip as a false alarm, too weak to tell apart from the noise of this star, which turns out to be GJ 3966, a known close pair of active, flaring red dwarfs with at least seven repeating wiggles in its light"
+  intro:
+    what: >-
+      A closer look at one lead: a faint dip of about 0.05% lasting 40 minutes every 16 hours in the light of TIC
+      8676350, a nearby red dwarf. If a planet caused it, the planet would be roughly Earth-sized and very close to
+      its star.
+    why: >-
+      The signal passed every cheap vetting test, but three of them only just. The star also spins once every 22
+      hours and shows several other repeating wiggles, so starspots were the most likely cause. A closer look
+      settles it either way.
+    how: >-
+      We ran the deep tests: the pixel test (which star in the image actually dims), LEO-Vetter (a published set of
+      false-alarm checks), a hold-out test that searches each half of the data on its own, Gaia's notes on the star,
+      NASA's full-frame detection reports and a search of published papers. We also compared the dip with the same
+      measurement at hundreds of random periods. Any one kill test can rule the signal out, and a missing
+      measurement never counts as a pass.
+  funnel:
+    - {label: Stars searched, n: 0, note: "follow-up of one signal; no new stars"}
+    - {label: Signals followed up, n: 1, note: "TIC 8676350 at 0.6655 days"}
+    - {label: Passed LEO-Vetter, n: 0, note: "false-alarm flag (MES 5.8)"}
+    - {label: Candidates, n: 0}
+  completeness: "Not a search: no new stars. Sensitivity is that of TTS-0139. Sources: searches/TTS-0140/data/side_8676350.json, look_8676350.json"
+  source: searches/TTS-0140/README.md
 - id: toi-4505-dr4-prep-2026-12-02
   number: TTS-0142
   name: Re-testing NASA candidate TOI-4505.01 before Gaia DR4
