@@ -3732,3 +3732,29 @@
     - {label: Candidates, n: 0}
   completeness: "Not a search: no new stars. Sensitivity is that of TTS-0134. Sources: searches/TTS-0135/data/side_116759515.json, look_116759515.json"
   source: searches/TTS-0135/README.md
+- id: toi-2670-dr4-prep-2026-12-02
+  number: TTS-0136
+  name: Re-testing NASA candidate TOI-2670.01 before Gaia DR4
+  date: 2026-12-02
+  kind: planets
+  sample: "One star: TIC 190721237 (TOI-2670), a NASA planet candidate since May 2021 with a 12.93-day, giant-planet-sized dip and a very large Gaia DR3 wobble (RUWE 15)"
+  result: "Unconfirmed signal. The dip is real and archival HARPS speeds rule out a star orbiting the bright star, but a companion star 0.19 arcseconds away could host it, and the density test, LEO-Vetter and TRICERATOPS could not run because the TESS catalogue gives the star no mass"
+  intro:
+    what: >-
+      A long-standing NASA planet candidate: a dip the size of a giant planet every 12.93 days on a bright Sun-like
+      star, followed up by many observers since 2021 but still unsettled.
+    why: >-
+      Gaia DR3 says this star wobbles far more than a single star should. Gaia's next data release (DR4, 2 December
+      2026) adds dated speed and position measurements that could show whether a hidden star makes the dip, so we
+      re-tested it first and wrote down what DR4 should show.
+    how: >-
+      We ran our toolkit (DIPLO 0.2.0) on NASA's 2-minute TESS light curves at the candidate's period: the search on
+      the light curve and upside down, the cheap checks, then the deep tests (dip shape, pixels, Gaia flags) and
+      TRICERATOPS. We also timed the dips in all six TESS sectors, read the sharp-imaging record on ExoFOP and fitted
+      eight archival HARPS speed measurements.
+  funnel:
+    - {label: Stars searched, n: 1, note: "SPOC and TESS-SPOC light curves, Sectors 35 and 62 (3 dips)"}
+    - {label: Signals tested, n: 1, note: "the TOI's 12.93-day dip, found again by our search (score 21.8, cutoff 14.86)"}
+    - {label: Unconfirmed signals, n: 1, note: "density test, LEO-Vetter and TRICERATOPS not measured; a companion 0.19 arcseconds away could host the dip"}
+  completeness: Targeted check of one NASA candidate; not a search.
+  source: searches/TTS-0136/README.md

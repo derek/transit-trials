@@ -617,6 +617,24 @@ TTC-0036:   # Outsize
     new: An Exoplanet Watch observing campaign called it a new candidate in October 2026. It is not on NASA's lists and we found no papers.
   settled: Its size and the dip's length. An object 1.6 to 1.9 times Jupiter's width on a 13.6-day orbit is too big for a planet, and the dip lasts longer than this star allows on a round orbit; the false-positive score agrees.
 
+TTC-0037:   # Sidecar
+  glance:
+    - ["12.9 days", "between dips"]
+    - ["9 to 11×", "wider than Earth", "Saturn-sized or a little bigger, if it is on the bright star"]
+    - ["0.19″", "to a second star", "too close for TESS to tell the two apart"]
+    - ["540", "light-years away"]
+  answers:
+    real: Our search finds the dip again well above the upside-down noise, and six dips from 2019 to 2025 arrive on one steady schedule.
+    here:
+      lead: Mostly
+      text: The dip sits on this spot in the sky, not on any catalogued neighbour, but a second star only 0.19 arcseconds away shares the same TESS pixels, so it could be on either.
+    what: Old speed measurements show the bright star barely moves, so no star orbits it every 12.9 days. Three of our standard tests could not run, because the star has no mass in the TESS catalogue.
+    new: NASA listed it as a candidate in 2021, and many observers have followed it up since; it is still unsettled.
+  change_mind: If Gaia DR4's speed measurements repeat every 12.9 days, the dip comes from a pair of stars hidden in the companion's light, and we would rule it out.
+  next:
+    - Check Gaia DR4's speed measurements, visit by visit, against the 12.9-day schedule.
+    - Spectra that separate the two stars would show whether the companion is itself a pair of stars.
+    - The ground-based light curves in different colours could show which of the two stars dims.
 TTC-0038:   # Mimic
   glance:
     - ["0.83 days", "between dips"]
