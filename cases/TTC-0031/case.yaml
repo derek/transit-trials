@@ -58,7 +58,10 @@ predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in s
     how: "Gaia DR4's orbit table. A single-star fit with RUWE below 1.4, or an orbit far from 612 days, would undercut the third-body reading."
     basis: "Gaia DR3 2559471861814060672 astrometric orbit (612.4 ± 5.6 days, eccentricity 0.38, RUWE 5.0) and our eclipse timing, which follows it (searches/TTS-0073/data/survivors.json)."
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 finds an orbit of 614.5 ± 0.7 days from the star's positions (613.2 ± 0.8 with speeds), inside 590-635."
+    outcome_source: cases/TTC-0031/gaia_dr4/t_nss_two_body_orbit.csv
   - id: P2
     made: 2026-11-29
     check_by: 2026-12-09
@@ -68,7 +71,10 @@ predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in s
     how: "Fold Gaia DR4's G-band epochs on our schedule. No dimming at all would mean the eclipses come from a star Gaia sees separately."
     basis: "TESS eclipse depths 2.1% and 1.4%, duration 0.8 hours, ephemeris from 276 timed eclipses (searches/TTS-0073/data/survivors.json)."
     blind: full
-    status: pending
+    status: unmeasured
+    checked: 2026-12-02
+    outcome: "Only 3 Gaia snapshots fall inside predicted eclipses; they are 1.3 ± 1.0% dimmer on average, too uncertain to compare with the 1% line."
+    outcome_source: cases/TTC-0031/gaia_dr4/p2_fold.json
   - id: P3
     made: 2026-11-29
     check_by: 2026-12-09
@@ -78,7 +84,10 @@ predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in s
     how: "Rerun searches/TTS-0073/scripts/s02_timing.py gaia_fit with the DR4 orbit row. A size near 0 would mean the eclipses do not follow DR4's orbit."
     basis: "With DR3's orbit: 1.32 ± 0.07 in size; leaving out each observing season: 1.17 to 1.65."
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Refitting our eclipse times with DR4's orbit gives a delay 1.32 ± 0.07 times its predicted size (sign aside), inside 1.0-1.8 and the same as with DR3; planted copies give at most 0.15. This was the new data the case was waiting for, since it passed only after a rule fixed after seeing it."
+    outcome_source: cases/TTC-0031/gaia_dr4/p3_timing_Cinder.json
 literature:
   checked: '2026-11-29'
   searched: "Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX; literature/literature_lookup.json), Czavalinga et al. 2023 table 1 matched by Gaia DR3 id (no match), Gaia DR3 eclipsing-binary table (no entry)."

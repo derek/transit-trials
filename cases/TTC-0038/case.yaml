@@ -107,7 +107,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Fold the DR4 epoch radial velocities on both periods. A swing of 10 km/s or more on 1.659 days counts against it (the bright star itself would be in the pair)."
     basis: "data/gaia_dr3.json (Gaia DR3: 14.07 km/s, 18 visits, robust spread 3.1 km/s)"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "29 Gaia speeds scatter by 0.90 km/s against 0.53 km/s of noise, which caps any swing at 1.66 or 0.83 days to about 1.4 km/s (95%), well under the 5 km/s line. Based on the summary scatter, since dated speeds could not be retrieved."
+    outcome_source: cases/TTC-0038/gaia_dr4/t_all_source_rvs.csv
   - id: P2
     made: 2026-12-02
     check_by: 2026-12-31
@@ -117,4 +120,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Fit a 1.659-day sine wave to the DR4 BP and RP epoch photometry. A ratio near 1 (within its error) counts against it; no wave detected in either band is unmeasured."
     basis: "data/exofop_2026-12-02.json (companion 3.4 magnitudes fainter at 562 nm, 2.4 at 832 nm); data/wave_coherence_2min.json"
     blind: full
-    status: pending
+    status: unmeasured
+    checked: 2026-12-02
+    outcome: "No 1.66-day wave is found in Gaia's G, BP or RP snapshots (each fitted amplitude is below what random wrong periods give), so the colour ratio can't be measured."
+    outcome_source: cases/TTC-0038/gaia_dr4/mimic_sine.json

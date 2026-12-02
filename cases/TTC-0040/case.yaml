@@ -181,7 +181,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's two-body orbit and acceleration tables for Gaia DR3 1056698985748238720. An orbit at 29.87 or 59.74 days counts against the planet. No orbit does not prove a planet. A slower orbit or acceleration, from a heavier body further out, would not count against it and could be the source of the timing shifts."
     basis: "cases/TTC-0040/predictions/gaia_dr4.json (wobble from the period, star mass 0.85-0.95 and parallax 26.44 mas); Gaia DR3 row searches/TTS-0138/data/gaia_dr3_row.json"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "RUWE 0.98 and no orbit or acceleration solution in DR4."
+    outcome_source: cases/TTC-0040/gaia_dr4/t_gaia_source.csv
   - id: P2
     made: 2026-12-02
     check_by: 2026-12-09
@@ -192,4 +195,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "cases/TTC-0040/predictions/gaia_dr4.json; Gaia DR3 row searches/TTS-0138/data/gaia_dr3_row.json"
     blind: partial
     blind_note: "We have seen Gaia DR3's summary of the 2014-2017 speeds (their spread, not the dated values). The dated speeds, and everything from 2017-2020, are unseen."
-    status: pending
+    status: unmeasured
+    checked: 2026-12-02
+    outcome: "Dated speeds could not be retrieved, so under the written rule this is unmeasured. The 37 speeds scatter by 0.25 km/s against 0.29 km/s of noise, which caps any swing at 0.2 to 0.45 km/s (95%), below the 0.87 km/s a 13-Jupiter-mass companion would cause at 29.87 days."
+    outcome_source: cases/TTC-0040/gaia_dr4/t_all_source_rvs.csv

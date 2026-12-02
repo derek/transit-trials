@@ -180,7 +180,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 row (cases/TTC-0039/data/gaia_dr3_row.json), the speed simulation (cases/TTC-0039/data/gaia_rv_check.json) and the toolkit fit's period (cases/TTC-0039/data/deep_spoc.json); numbers in cases/TTC-0039/predictions/gaia_dr4.json"
     blind: partial
     blind_note: "We have seen Gaia DR3's summary of the 2014-2017 speeds (their spread, not the dated values). The dated speeds, and everything from 2017-2020, are unseen."
-    status: pending
+    status: unmeasured
+    checked: 2026-12-02
+    outcome: "Dated speeds could not be retrieved, so under the written rule this is unmeasured. The summary numbers are reassuring: 19 speeds scatter by 0.70 km/s, exactly their noise, which caps any swing at about 0.9 to 1.2 km/s (95%), well under the 4 km/s a companion star would cause."
+    outcome_source: cases/TTC-0039/gaia_dr4/t_all_source_rvs.csv
   - id: P2
     made: 2026-12-02
     check_by: 2026-12-09
@@ -190,7 +193,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's two-body orbit and acceleration tables for Gaia DR3 4631997507182253184. An orbit at 29.75 or 59.5 days counts against the planet. No orbit does not prove a planet. A long-period acceleration from the wide companion (25.6 arcseconds away, an orbit of many thousands of years) would not count either way."
     basis: "cases/TTC-0039/predictions/gaia_dr4.json (wobble from the period, star mass 1.13-1.41 and parallax 6.66 mas)"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "RUWE 1.00 and no orbit or acceleration solution in DR4."
+    outcome_source: cases/TTC-0039/gaia_dr4/t_gaia_source.csv
   - id: P3
     made: 2026-12-02
     check_by: 2026-12-09
@@ -201,4 +207,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "cases/TTC-0039/predictions/gaia_dr4.json (snapshot noise from Gaia DR3's mean brightness error; depth range from the uncleaned per-dip depths, widened 10% each way for Gaia's bluer band)"
     blind: full
     blind_note: "Gaia DR3 did not publish this star's snapshots, so none of them has been seen."
-    status: pending
+    status: unmeasured
+    checked: 2026-12-02
+    outcome: "None of DR4's 77 snapshots falls inside a predicted dip (the nearest is 5.0 hours from mid-dip, just outside the 8-hour dip), as the forecast's 0.7 expected snapshots made likely."
+    outcome_source: cases/TTC-0039/gaia_dr4/limbo_snap.json
