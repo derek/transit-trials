@@ -25,10 +25,10 @@ sources:
     fetched: 2026-11-28
     claim: "The author describes the search and the held-out-year test, calls it a candidate, not a confirmed planet, and notes the approved TESS 2-minute program. An exoplanet researcher in the thread re-ran LEO-Vetter and TRICERATOPS and called it a reasonable candidate; another commenter flagged a faint background eclipsing star as the scenario to rule out, ideally with sharp imaging."
 publication: {state: none}
-headline: Someone else's small-planet signals on a nearby K dwarf. Both dips arrived on time in brand-new TESS data, but the smaller one fails two of our tests.
+headline: An independent researcher's two small-planet signals on a nearby K dwarf. Both dips arrived on time in brand-new TESS data, and Gaia DR4 sees no companion star, but the smaller one still fails two of our tests.
 summary: |
-  An independent researcher posted two signals on this star in September 2026, and in October published in advance
-  when the dips should appear in the next TESS sector. In November NASA's own search found both and listed them as
+  An independent researcher, P. Rabtsevich, found two signals on this star and posted them in September 2026, then in
+  October published in advance when the dips should appear in the next TESS sector. In November NASA's own search found both and listed them as
   planet candidates (TOI-7930): real and worth following up, not confirmed. Sector 110 shows both dips at the
   predicted times. That is a genuine forward test, and both signals pass it.
 
@@ -37,6 +37,10 @@ summary: |
   a little below what pure noise reaches in our upside-down test, a strict test built for blind searches. Its
   false-positive chance (2.5-3%, mostly "a planet around an unseen companion star") is above our 1.5% bar for a
   Strong candidate. The 11.13-day signal, which the author called tentative, is in fact the stronger one.
+
+  Gaia DR4 (2 Dec 2026) agrees with the planet idea so far. It finds no orbit for the star, and its speed measurements
+  are steady to about 1.7 km/s, while a companion star making the 3.18-day dip would swing it by 14.8 km/s or more.
+  None of Gaia's 83 brightness snapshots landed inside a dip, so Gaia can't check the dips themselves.
 status_line: "Someone else's signals, now also NASA candidates. A weak candidate: a planet is still favoured, but it fails some tests. We have submitted nothing."
 facts:
   - {label: Period, value: "3.182785 days (TOI-7930.02)", source: searches/TTS-0010/data/vet_B_tc.json}
@@ -70,6 +74,7 @@ related:
 caveats:
   - "Our Sector 110 check uses only the first half of the sector's full-frame images. The author's program had the star recorded every 2 minutes; that light curve was not yet at MAST on 28 Nov 2026."
   - "The off-target pull comes from one long sector (98) and may be a systematic; it is unexplained, so the pixel test is recorded as failed."
+  - "Gaia DR4 has 83 brightness snapshots of this star, and none falls surely inside a dip of either signal (one on 21 Mar 2015 came about 50 minutes from the middle of a 3.18-day dip, too near its edge to count). So Gaia's snapshot test is not measured for this star. (source: searches/TTS-0150/data/n6_results.json)"
 next_steps:
   - "Re-check the pixels when Sector 110's 2-minute light curve and second half are released, and compare our timing with the author's pre-registered predictions."
   - "High-resolution imaging and radial velocities, as the author also suggests."
