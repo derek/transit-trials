@@ -4213,3 +4213,30 @@
     - {label: In no list we checked, n: 15, note: "15 known eclipsing binaries and 10 in NASA's lists removed; leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 2,840 decoy periods (3.4%, 95% range 2.8-4.1%). Gaia DR3 eclipsing-binary list not checked (query service down on DR4 day). Source: searches/TTS-0152/numbers.json"
   source: searches/TTS-0152/README.md
+- id: self-lensing-gaia-dr4-dark-companions-s1
+  number: TTS-0153
+  name: Self-lensing flashes from dark partners in Gaia DR4 binaries (slice 1)
+  date: 2026-12-02
+  kind: stars
+  sample: "250 stars that Gaia DR4 sees wobbling around an unseen partner of 0.5-4.7 Suns (likely white dwarfs) on 10-1000-day orbits tilted close to edge-on, with TESS full-frame light curves; the brightest of 523 such stars not searched before"
+  result: "No brightening flash found, and none was expected. Gaia DR4's precise orbit tilts show that about 12 flashes should fall inside the TESS data, but almost all on stars where the flash would be far too faint (0.03-0.05%) to see; the expected number of detections was about 0.05. Fake flashes of 0.3% were found 36 of 250 times (11-19%). Clean negative, not a strong limit"
+  intro:
+    what: >-
+      Self-lensing flashes: when a white dwarf passes in front of its partner star, its gravity bends and briefly
+      brightens the partner's light, the opposite of a dip.
+    why: >-
+      A flash measures the dark partner's mass directly, and only a handful of such systems are known. Gaia's fourth
+      data release (2 December 2026) has a much bigger list of stars wobbling around unseen partners than the one we
+      searched on 28 November.
+    how: >-
+      We picked Gaia DR4 orbits seen nearly edge-on whose wobble is too big for any partner that shines, turned each
+      TESS light curve upside down so a brightening looks like a dip, and ran our dip finder. The unflipped light
+      curves set the cutoff, fake flashes measured what we could catch, and each star's measured orbit tilt told us
+      how many flashes to expect.
+  funnel:
+    - {label: Stars searched, n: 250, note: "flattened light curves searched both ways up; 0 unmeasured"}
+    - {label: Brightenings found, n: 349, note: "up to 5 per star"}
+    - {label: Passed quality checks, n: 11, note: "most sat at data gaps or sector edges"}
+    - {label: Above the upside-down cutoff, n: 0}
+  completeness: "Fake flashes found: 0.1% 1/250 (0.1-2.2%), 0.3% 36/250 (11-19%), 1% 81/250 (27-38%). Expected detections from each star's DR4 orbit tilt: 0.05. Source: searches/TTS-0153/numbers.json, scripts/s06_lineup.py"
+  source: searches/TTS-0153/README.md
