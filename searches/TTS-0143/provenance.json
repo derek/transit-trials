@@ -1,0 +1,51 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "-"
+ ],
+ "fake_seed": 3011,
+ "git_dirty": true,
+ "git_sha": "037463a4bcab68407781c1717a39a7df8e682fec",
+ "inputs": {
+  "searches/TTS-0139/data/not_yet_searched.csv": "d18e67a0109c1f838e98d689ea6a219005b7cedfbde2c5bf52e12e492e935e89",
+  "searches/TTS-0143/data/inject.jsonl": "809c210cbf9ce10efb30ca7c8a3e4319394bcdad34076eba85e93dfc0135f9c6",
+  "searches/TTS-0143/data/injections.json": "5e0d0ec4220b2b74a03d950dd0069b648996ef86f2f2dc85b9239c1be0ce9c3a",
+  "searches/TTS-0143/data/known_lists_fetched.json": "56d40e41c22c7843512445cf100cad5168119c68d0b56772cb321d6d92b02dba",
+  "searches/TTS-0143/data/not_yet_searched.csv": "c193dedcb316c0c9d6d1e42f55ffc36043facb7d4c0d937a8984ab26fb3c57a8",
+  "searches/TTS-0143/data/sample.csv": "b3fbdfdf053bc7c2c15fbb7f4510a95fb5fcfe5e04b1d5e474154ff207b21a72",
+  "searches/TTS-0143/data/search.jsonl.gz": "459abaff30c5bbe2f97d964fef434ddd9611f855f2396ed26342f0da629b6e3a",
+  "searches/TTS-0143/data/search_inv.jsonl.gz": "d5ad8851b0c2d1ad4dd149a90a798bd2d4287fe6846d3638c6ca1983c61478eb",
+  "searches/TTS-0143/data/toi_in_sample.csv": "ac81c1e2fc13b6c8e5ac1cc2e4ed9e54a84b7ad78f9c79228213094ee8b9f974",
+  "searches/TTS-0143/data/toi_recovery.csv": "bc2cce6f4f88216ae1f255bd7c1f97d3a74ca3f1c1e70816b479ed8805c597c0",
+  "searches/TTS-0143/data/triage.jsonl.gz": "dd51ecf7b512964ed6f30a62c7058795cdd1876147a666d05dc4b838889fef18",
+  "searches/TTS-0143/data/triage_inv.jsonl.gz": "3c37c48b6408ab63efdd9406ac04a775d8a317cd9da2a9f1d2a989cd7b8778ee"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.3.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "usp-kmdwarfs-s11",
+ "unmeasured": 29,
+ "utc": "2026-12-02T07:37:43Z",
+ "verdict_runs": [
+  "2026-12-02_usp-kmdwarfs-s11_f0815e (real)",
+  "2026-12-02_usp-kmdwarfs-s11_8835a2 (upside-down)",
+  "2026-12-02_usp-kmdwarfs-s11_d9dc46 (fake planets)"
+ ],
+ "verdict_source_note": "verdict rows were written with source searches/TTS-0142 before the folder was renumbered TTS-0143"
+}

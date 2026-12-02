@@ -3924,3 +3924,32 @@
     - {label: Unconfirmed signals, n: 1, note: "flatness and LEO-Vetter outside their cutoffs because of pulsations; TRICERATOPS FPP 7%"}
   completeness: Targeted check of one NASA candidate; not a search.
   source: searches/TTS-0142/README.md
+- id: usp-kmdwarfs-s11-2026-12-02
+  number: TTS-0143
+  name: Ultra-short-period planets, the next 400 nearest orange and red dwarfs (slice 11)
+  date: 2026-12-02
+  kind: planets
+  sample: "The next 400 nearest K and M dwarfs after slice 10 (28.2 to 29.1 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 371 have TESS light curves"
+  result: "No candidate. No new signal passed every cheap vetting test and the upside-down check let nothing through. The one confirmed planet in range, TOI-5747.01 (0.573 days), was missed: the search saw it only at half its period, below the bar. The tests kept 23 of 36 measured fake planets"
+  intro:
+    what: >-
+      Ultra-short-period planets: small worlds so close to their star that a full orbit takes less than a day,
+      around the next 400 nearest orange and red dwarfs (about 92 to 95 light years away).
+    why: >-
+      These planets are the easiest small worlds to catch, because they cross their star many times in each TESS
+      sector, and around small, cool stars even an Earth-sized one makes a dip big enough to see. They also test
+      ideas about how planets end up so close in. No earlier project search covered the shortest orbits around
+      these stars.
+    how: >-
+      We search each star's TESS brightness record for small dips repeating every 0.2 to 1 day. The same search
+      runs on the record flipped upside down, which can only find noise and sets the bar a real signal must clear.
+      Signals above the bar face cheap vetting tests that weed out look-alikes such as starspots, eclipsing double
+      stars and noise, and anything that passes goes to deeper tests. Forty fake planets planted in these stars'
+      own light curves show what fraction the search would catch.
+  funnel:
+    - {label: Stars searched, n: 371, note: "real and upside-down; 29 more have no TESS-SPOC light curve (unmeasured)"}
+    - {label: Signals above the cutoff, n: 56, note: "on 26 stars; no upside-down signal passed the other tests, so the frozen cutoffs (12.0 per season / 14.86 all data) stand"}
+    - {label: New signals, n: 40, note: "on 20 stars, not on NASA's lists; a further 16 signals match them, including the known planet TOI-2427.01 (1.306 d, outside the range)"}
+    - {label: Passed every cheap vetting test, n: 0, note: "first failures: wavy light between dips 13, too weak once measured 12, odd/even 7, secondary eclipse 7, inconsistent seasons 1"}
+  completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 36 on stars with light curves: found 30/36 (68-92%), also passed every cheap test 23/36 (48-78%). The one TOI in range, TOI-5747.01 (0.573 d), was missed (found only at half its period, score 9.1, below 12). Source: searches/TTS-0143/data/injections.json, data/toi_recovery.csv"
+  source: searches/TTS-0143/README.md
