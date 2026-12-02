@@ -131,6 +131,7 @@ literature:
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
   - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.1, why: "Four extra tests before archiving: the predict-the-future test redone from scratch (1.4 and 1.6 minutes), a wider period scan, sensitivity fits that moved, and the Gaia loop forecast recalculated for Gaia's band (6.6 to 7.5 milliarcseconds).", doi: 10.5281/zenodo.24675348}
+  - {version: "1.2", date: 2026-12-02, verdict: survives, pipeline: v1.17, why: "Gaia DR4 checked on release day (2 Dec 2026): Gaia's orbit for the third star matches the archived forecast in period, loop size and shape (tilt about 1 degree outside the range); the forecast speed swing (11.1 to 11.9 km/s) missed, Gaia measures 8.5 km/s."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28
@@ -180,6 +181,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "the 1,960 posterior samples of the three-star fit, with the bright star's share of Gaia's light calculated from the stars' colours: 85.5%, range 84 to 87% (cases/TTC-0006/orbit-model/data/gaia_band_share.json). Replaces P1, whose range was 6.2 to 7.1"
     blind: full
     blind_note: "The model never saw Gaia's dated positions; Gaia DR3 published only a summary of the curved path. Written four days before the release."
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 publishes an orbit for this star. Its combined position-and-speed solution gives 5.85 plus or minus 0.07 years (forecast 5.79 to 5.85), eccentricity 0.093 (forecast 0.080 to 0.094) and closest approach in mid-2016 one orbit before the forecast's mid-2022 date, within 0.7 sigma. The position-only orbit gives 5.67 plus or minus 0.15 years and a loop of 6.88 plus or minus 0.29 milliarcseconds (forecast 6.6 to 7.5). The tilt, 109.1 plus or minus 0.2 degrees (109.6 plus or minus 0.4 position-only), is about 1 degree beyond the forecast 108.0 to 108.9, a 2.2 to 2.5 sigma difference."
+    outcome_source: cases/TTC-0006/gaia_dr4/carousel_compare.txt
   - id: P5
     made: 2026-11-28
     check_by: 2027-12-31
@@ -190,3 +195,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "the posterior samples of the three-star fit (cases/TTC-0006/orbit-model/data/predictions.json), widened to include the fit made without the dwarf-star assumption (cases/TTC-0006/orbit-model/data/sens_moved_forecasts.json). Replaces P2, whose range was 11.1 to 11.8"
     blind: partial
     blind_note: "Gaia DR3's velocity scatter (a 15 km/s spread, against 16 predicted for its dates) was already compared with the model. Dated velocities from DR4 or new spectra are unseen."
+    status: missed
+    checked: 2026-12-02
+    outcome: "Gaia DR4's orbit gives the bright star's swing as 8.5 plus or minus 0.6 km/s (8.0 plus or minus 0.8 from speeds alone), below the forecast 11.1 to 11.9 km/s by more than 4 sigma, at the same 5.8-year period. One possible reason, not yet tested: the two eclipsing stars' own spectral lines blend into Gaia's speed measurement and pull the swing down. As it stands, the masses in the model are probably too high."
+    outcome_source: cases/TTC-0006/gaia_dr4/t_rvs_two_body_orbit.csv

@@ -24,9 +24,9 @@ Each line starts with the catalog ID, then our own name for the case (linked to 
 A companion *star* in the same orbit would swing the main star's speed by the amount shown, so seeing that swing would rule the planet idea out. A planet is too light for Gaia to notice, so a clean result fits a planet but doesn't prove one. Numbers are the swing that would count against us.
 
 - **TIC 38699429** ([Ember](https://derek.io/transit-trials/cases/ttc-0007/) · [Zenodo](https://doi.org/10.5281/zenodo.24621292)): one steady single star, no hidden companion.
-  - Status: unverified
+  - Status: confirmed (2026-12-02, Gaia DR4 RUWE 1.04, no orbit or non-single-star solution; zenodo-dr4-checks/data/t_gaia_source.csv)
 - **TIC 93622019** ([Goliath](https://derek.io/transit-trials/cases/ttc-0023/) · [Zenodo](https://doi.org/10.5281/zenodo.24694981)): dip every 2.124 days; a swing of 11.2 km/s or more rules it out.
-  - Status: unverified
+  - Status: confirmed (2026-12-02, no DR4 orbit; 48 velocities cap the swing at about 7.7 km/s (95%), below 11.2; a brown dwarf is not excluded; zenodo-dr4-checks/data/rvstats.csv)
 - **TIC 402710280** ([Outpost](https://derek.io/transit-trials/cases/ttc-0022/)): dip every 36.34 days; 5.4 km/s or more rules it out. A Strong candidate in our ladder; no Zenodo record yet.
   - Status: unverified
 - **TOI-173.01** ([Limbo](https://derek.io/transit-trials/cases/ttc-0039/)): every 29.75 days; 4 km/s or more rules it out.
@@ -65,9 +65,9 @@ A companion *star* in the same orbit would swing the main star's speed by the am
 If a dip really is on that star, Gaia's snapshots taken during it should show it dimmer. A snapshot that stays at normal brightness would point at another star nearby.
 
 - **TIC 38699429** (Ember): the one snapshot on 11 March 2018 (09:57 UTC) should be about 2.6% dimmer.
-  - Status: unverified
+  - Status: confirmed (2026-12-02, snapshot 2.87 ± 0.71% dimmer, frozen test N6 pass; zenodo-dr4-checks/data/ember_n6.json)
 - **TIC 93622019** (Goliath): snapshots in a dip about 0.9 to 1.2% dimmer.
-  - Status: unverified
+  - Status: missed (2026-12-02, all 7 in-dip snapshots dimmer, but by 1.31 ± 0.02%, deeper than 0.9 to 1.2%; frozen test N6 pass; zenodo-dr4-checks/data/goliath_n6.json)
 - **TOI-173.01** (Limbo): about 0.4 to 0.6% dimmer.
   - Status: unverified
 - **TOI-7737.01** (Blaze): about 0.2 to 0.3% dimmer (a weak test).
@@ -90,7 +90,7 @@ If a dip really is on that star, Gaia's snapshots taken during it should show it
 ## 3. Eclipsing stars with a hidden third star: Gaia should see a wobble or speed swing
 
 - **TIC 300560295** ([Carousel](https://derek.io/transit-trials/cases/ttc-0006/) · [Zenodo](https://doi.org/10.5281/zenodo.24675348)): a loop of 6.6 to 7.5 mas (most likely 7.0) every 5.79 to 5.85 years, tilted 108° (or its mirror image, 72°). Speed swing of 11.1 to 11.9 km/s. We archived this on 30 Nov, before the data.
-  - Status: unverified
+  - Status: missed (2026-12-02, DR4 orbit matches period 5.85 ± 0.07 yr, loop 6.9 ± 0.3 mas and eccentricity, but tilt 109.1 ± 0.2° is about 1° past 108.9 and the swing is 8.5 ± 0.6 km/s, below 11.1; zenodo-dr4-checks/data/carousel_compare.txt)
 - **HD 34001** ([Metronome](https://derek.io/transit-trials/cases/ttc-0002/)): a loop of 1.2 to 2.2 mas (most likely 1.6) every 622 to 624 days, with a speed swing of 11.2 to 11.9 km/s. A loop of 1.0 or less would mean the third star shines like a Sun.
   - Status: unverified
 - **EBLM J0629-67** ([Jitter](https://derek.io/transit-trials/cases/ttc-0004/)): the 18.3-day pair orbit seen again, not fit as a single star, plus a loop of 0.85 to 1.1 mas every 905 to 908 days and a swing of 9.5 to 10.5 km/s.
