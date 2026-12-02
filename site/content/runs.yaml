@@ -3674,6 +3674,34 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak once measured 15, wavy light between dips 6, secondary eclipse 6, single dip 2, odd/even 1; the 2 flatness-only fails are on two spotted stars that each give several unrelated periods"}
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 34 on stars with light curves: found 27/34 (63-90%), also passed every cheap test 22/34 (48-79%). No TOI on these stars has a period of 0.2-1 d. Source: searches/TTS-0133/data/injections.json"
   source: searches/TTS-0133/README.md
+- id: usp-kmdwarfs-s9-2026-12-02
+  number: TTS-0134
+  name: Ultra-short-period planets, the next 400 nearest orange and red dwarfs (slice 9)
+  date: 2026-12-02
+  kind: planets
+  sample: "The next 400 nearest K and M dwarfs after slice 8 (25.9 to 27.1 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 372 have TESS light curves"
+  result: "No candidate. No new signal passed every cheap vetting test, and the upside-down check let nothing through, so the normal bar held. One Earth-sized dip every 0.688 days on the red dwarf TIC 116759515 failed only the flatness test, narrowly, and is held for a closer look as an unconfirmed lead. The tests kept 25 of 35 measured fake planets"
+  intro:
+    what: >-
+      Ultra-short-period planets: planets so close to their star that a full orbit takes less than a day, around
+      the next 400 nearest orange and red dwarfs (about 85 to 88 light years away).
+    why: >-
+      These scorched worlds are rare. Around small stars a planet blocks a larger share of the light, so even
+      Earth-sized ones can show up, and each one found helps explain how planets end up so close to their star.
+      No earlier project search covered the shortest orbits around these stars.
+    how: >-
+      We search each star's TESS brightness record for small dips repeating every 0.2 to 1 day. The same search
+      runs on the record flipped upside down, which can only find noise and sets the bar a real signal must clear.
+      Signals above the bar face cheap vetting tests that weed out look-alikes such as starspots, eclipsing double
+      stars and noise, and anything that passes goes to deeper tests. Forty fake planets planted in these stars'
+      own light curves show what fraction the search would catch.
+  funnel:
+    - {label: Stars searched, n: 372, note: "real and upside-down; 28 more have no TESS-SPOC light curve (unmeasured)"}
+    - {label: Signals above the cutoff, n: 43, note: "on 21 stars; no upside-down signal passed the other tests, so the frozen cutoffs (12.0 per season / 14.86 all data) stand"}
+    - {label: New signals, n: 36, note: "7 match NASA's lists, including confirmed planet TOI-912.01 (4.68 d) found outside the period range"}
+    - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak once measured 14, odd/even 12, secondary eclipse 7, wavy light between dips 3; the one flatness-only fail (TIC 116759515, 0.688 d, 445 ppm) is held for re-check"}
+  completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 35 on stars with light curves: found 29/35 (67-92%), also passed every cheap test 25/35 (55-84%). No TOI on these stars has a period of 0.2-1 d. Source: searches/TTS-0134/data/injections.json"
+  source: searches/TTS-0134/README.md
 - id: closer-look-tic116759515-2026-12-02
   number: TTS-0135
   name: Closer look at the 0.688-day signal on TIC 116759515 (LHS 1495)
