@@ -1,0 +1,52 @@
+{
+ "case": "TTC-0037",
+ "tic": 190721237,
+ "gaia_dr3": "5622175382330504320",
+ "P_days": 12.926710370884821,
+ "Mstar_range": [
+  1.1,
+  1.35
+ ],
+ "plx_mas": 6.036159714770542,
+ "dist_pc": 165.6682472388844,
+ "G": 10.094473,
+ "dr3": {
+  "ruwe": 15.032579,
+  "ipd_frac_multi_peak": 62,
+  "non_single_star": 0,
+  "astrometric_excess_noise_mas": 3.9333258,
+  "rv_nb_transits": 14,
+  "rv_amplitude_robust_kms": 9.914986,
+  "rv_chisq_pvalue": 0.0,
+  "rv_renormalised_gof": 9.222135,
+  "radial_velocity": 40.125202,
+  "radial_velocity_error": 1.0311772,
+  "has_epoch_photometry": 0
+ },
+ "inputs_source": "searches/TTS-0136/data/gaia_dr3_row.json; searches/TTS-0136/data/deep.json (fit); star mass 1.1-1.35 (see docstring)",
+ "M1_1.1": {
+  "K_13MJ_kms": 1.048407726873174,
+  "K_0p08_kms": 6.498215019566404,
+  "wobble_13MJ_uas": 7.520799935381889,
+  "wobble_0p08_uas": 46.61523741818497
+ },
+ "M1_1.35": {
+  "K_13MJ_kms": 0.915872223980453,
+  "K_0p08_kms": 5.7168665896616755,
+  "wobble_13MJ_uas": 6.570050550346155,
+  "wobble_0p08_uas": 41.01019934901298
+ },
+ "companion": {
+  "sep_arcsec": 0.19,
+  "dmag": [
+   1.18,
+   1.39
+  ],
+  "projected_au": 31.476966975388034,
+  "period_yr_if_circular_face_on": 121.86519008807954,
+  "note": "projected separation; total mass about 2.1 solar masses assumed; the true orbit is at least this long"
+ },
+ "snapshot_noise_ppm": 40348.28938134278,
+ "depth_ppm": 3713.072376672469,
+ "method": "K edge-on circular; wobble = a*m2/(M1+m2)*parallax; snapshot noise = DR3 phot_g_mean_flux_error/flux*sqrt(n_obs)/3 (inflated by the unresolved companion); companion period = sqrt(a^3/Mtot) at the projected separation"
+}
