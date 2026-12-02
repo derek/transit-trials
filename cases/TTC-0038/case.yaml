@@ -1,0 +1,120 @@
+schema: 1
+id: TIC 310231275
+name: TOI-2265.01
+aka: BD+32 2655
+kind: impostor
+verdict: convicted
+found: {date: 2026-12-02, run: toi-revet}
+origin: toi
+sources:
+  - label: "ExoFOP-TESS: TIC 310231275 (TOI-2265.01)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=310231275
+    fetched: 2026-12-02
+    claim: "A planet candidate from NASA's 2-minute search of sectors 24 and 25, alerted 30 September 2020: a 255 ppm dip lasting 0.56 hours every 0.8294 days, about 2.5 Earth radii, signal-to-noise 7.3. Still listed as a planet candidate. The team's note: 'phase curve modulation synced with transits'. Follow-up on record: 3 ground light curves (no dip seen; the predicted dip is below their precision), 17 spectra, and sharp imaging that shows a companion star 0.58 arcseconds away."
+publication: {state: none}
+headline: "A NASA candidate from 2020 whose tiny dip keeps time with a strong 1.66-day brightness rhythm, exactly twice the dip's period. The dip is also far too short for a planet crossing this star. Most likely a pair of stars, probably the faint companion 0.6 arcseconds away."
+summary: |
+  NASA flagged a very shallow dip (about 0.02%) every 0.83 days on this bright Sun-like star in 2020. It has
+  stayed a planet candidate for six years, with ground photometry, 17 spectra and sharp images on record but no
+  decision. We took it through our full case process before Gaia's fourth data release.
+
+  Our toolkit (DIPLO 0.2.0) does not find the dip on its own: in the 10-minute light curves it reads, the dip is
+  too weak. In NASA's 2-minute light curves it is there, about 200 ppm, in all three sectors, with odd and even
+  dips the same and nothing halfway round the orbit.
+
+  Two of the toolkit's quick tests fail. First, the star's light rises and falls by about 0.1 to 0.15% every
+  1.66 days, exactly twice the dip period, in 2020 and again in 2022, and a smaller wave every 0.83 days has its
+  low points at the dips. That is the pattern of a close pair of stars on a 1.66-day orbit: the stars are
+  stretched into egg shapes, and each orbit has two eclipses, which look like one dip every 0.83 days. Second,
+  the dip lasts about 28 minutes, a fifth of the 2.3 hours a planet crossing this star's middle would take.
+
+  The bright star itself is not that pair: Gaia measured its speed 18 times and it barely changes (3 km/s), far
+  too little for a star circling it every 1.66 days. Sharp images show a fainter, redder star 0.58 arcseconds
+  away that gives about a tenth of the light. A pair of stars there, eclipsing each other, would make exactly
+  this kind of small, short dip once diluted by the bright star. That is our most likely reading; we cannot see
+  the two stars apart in TESS's pixels.
+status_line: Ruled out as a planet on the bright star; most likely a pair of stars, probably the close companion. NASA's candidate, not submitted anywhere.
+facts:
+  - {label: Time between dips, value: "0.82959 days (ours, 2-minute data; other cycle counts across the 2020-2022 gap, 0.82935 to 0.82971, fit almost as well); NASA 0.829408", source: data/phase_2min.json}
+  - {label: Dip depth, value: "about 200 ppm (201 ± 26, 2-minute data); NASA 255 ± 37; 131 ± 23 in the 10-minute light curves", source: data/phase_2min.json}
+  - {label: Dip length, value: "about 0.46 hours (28 minutes) from the fit; a central crossing of this star would take about 2.3 hours", source: data/forced_2min.json}
+  - {label: Brightness rhythm, value: "1.66 days (2 x the dip period), 1,480 ± 40 ppm in 2020 and 1,030 ± 80 ppm in 2022; plus a 0.83-day wave of 410-600 ppm with its low points at the dips", source: data/wave_coherence_2min.json}
+  - {label: Likely orbital period of the pair, value: "1.659 days, if each orbit has two equal eclipses (twice the time between dips; the brightness rhythm is 1.656 days)", note: "our reading, not measured directly", source: data/wave_coherence_2min.json}
+  - {label: Close companion, value: "0.58 arcseconds away, 2.4 magnitudes fainter at 832 nm and 1.3 at 2.2 microns (redder and cooler); about a tenth of the light in TESS's band", source: data/exofop_2026-12-02.json}
+  - {label: Star, value: "Sun-like (5,950 K, FIES spectra), about 1.5 solar radii, 152 parsecs (Gaia DR3), TESS magnitude 9.1", source: data/gaia_dr3.json}
+  - {label: Size if on the bright star, value: "about 2.3 Earth radii (radius ratio 0.014 ± 0.002)", source: data/forced_2min.json}
+tests:
+  - {test: known, outcome: info, result: "TOI-2265.01, a planet candidate since September 2020 (TESS and TFOP dispositions both PC). No other TOI, community TOI or SPOC detection at a related period; no NASA full-frame detection report. Lists fetched 1-2 Dec 2026."}
+  - {test: null_run, outcome: unmeasured, result: "Our toolkit's own search (DIPLO 0.2.0, 10-minute TESS-SPOC light curves of sectors 24, 25 and 51) does not find a dip within 1% of 0.8294 days: the dip is too weak there (131 ± 23 ppm), so how it compares with the star's upside-down light curve is not measured. Every other test on this page was run at NASA's period on the 2-minute light curves. (source: diplo-run/REPORT.md)"}
+  - {test: rotation, outcome: fail, result: "The star's strongest brightness cycle is 1.656 days, twice the dip period (toolkit quick test G1_rot, periodic_gates_v7). The 1.66-day wave is about 0.15% in 2020 and 0.10% in 2022 and stays lined up with the dips across the two years, so the two are linked. (source: data/forced_2min.json)"}
+  - {test: density, label: "Dip length fits the star?", outcome: fail, result: "The dip lasts about 0.46 hours, 0.20 of the 2.3 hours a crossing of this star's middle would take (toolkit quick test G4_dur needs 0.25 to 2). Only a glancing crossing could be this short. (source: data/forced_2min.json)"}
+  - {test: ellipsoidal, outcome: info, result: "Besides the 1.66-day wave, the light dips gently twice per 1.66 days, with its low points at the dips (410 ± 20 ppm in 2020, 600 ± 40 ppm in 2022): the egg-shape signal of a close pair of stars whose two eclipses per orbit fall at those low points. A planet this size could make a wave of at most a few tens of ppm. Our own measurement, not a toolkit test. (source: data/wave_coherence_2min.json)"}
+  - {test: companion, outcome: info, result: "Sharp imaging (Palomar, Shane, WIYN, SAI; 2021-2026) shows a star 0.58 arcseconds away, 2.4 magnitudes fainter at 832 nm and 1.3 at 2.2 microns: cooler than the target, and probably bound to it (Gaia DR3 RUWE 5.8; 68% of Gaia's scans saw a double image). It gives about a tenth of the light in TESS's band, so a 0.2% eclipse on it would look like the 200 ppm dip. (source: data/exofop_2026-12-02.json)"}
+  - {test: gaia_rv_scatter, outcome: info, result: "Gaia DR3 measured the bright star's speed 18 times over 2.5 years: 14.1 km/s, changing by about 3 km/s at most. A star circling it every 1.66 days would swing it by tens of km/s, so the 1.66-day pair is not the bright star with a star partner. (source: data/gaia_dr3.json)"}
+  - {test: odd_even, outcome: pass, result: "Odd and even dips match once the brightness waves are removed: 197 ± 37 and 200 ± 37 ppm (toolkit G1_oe 2.1, cutoff 3). Two equal eclipses per orbit, as for two similar stars, would look the same."}
+  - {test: secondary, outcome: pass, result: "No dip halfway round the 0.83-day cycle (−42 ± 25 ppm)."}
+  - {test: seasons, outcome: pass, result: "Seen in each sector: 244 ± 42 (sector 24), 165 ± 38 (25) and 204 ± 63 ppm (51)."}
+  - {test: holdout, outcome: info, result: "Recorded only: seen again in held-out data in both directions (weaker direction S/N 3.9 over 34 predicted dips)."}
+  - {test: shape, outcome: unmeasured, result: "The light curve is too noisy to tell a flat-bottomed dip from a V-shaped, glancing one."}
+  - {test: pixels, outcome: unmeasured, result: "The dip is too weak in the TESS pixels to locate, and a companion 0.58 arcseconds away sits inside one pixel anyway. Ground photometry (LCO, 2021) could not clear the neighbours either."}
+  - {test: second_vetter, outcome: unmeasured, result: "LEO-Vetter needs the star's mass, which the TESS catalogue does not list for this star."}
+  - {test: fpp, outcome: unmeasured, result: "Not measured. TRICERATOPS ran 20 times (2 Dec 2026, DIPLO 0.2.0 setup, deep_tests_v8) and gave exactly the same answer every time, FPP 0.857 and NFPP 0.286, with every one of its 21 scenarios equally likely: the sign of a calculation that had nothing to work with (the TESS catalogue lists no mass for this star). An earlier attempt the same day stopped on an archive error. Neither counts. (source: data/forced_2min.json)"}
+caveats:
+  - "Our toolkit's search does not find this dip in the 10-minute light curves it reads. The tests here were run by hand with the toolkit's own functions and frozen cutoffs (periodic_gates_v7, deep_tests_v8), fixed at NASA's period and on NASA's 2-minute light curves (scripts/forced.py). The toolkit itself would stop at 'not found'."
+  - "The period is not unique: across the two-year gap between 2020 and 2022, several cycle counts (0.82935 to 0.82971 days) fit almost as well as our best 0.82959. The brightness rhythm's own period (1.656 days in the toolkit's measurement, 1.648 to 1.660 per sector) agrees with twice any of them."
+  - "Which star dims is not measured: TESS cannot separate stars 0.58 arcseconds apart. The companion is the most likely host because the bright star's speed hardly changes, but a glancing crossing of the bright star by something small is not excluded by the light curve alone."
+  - "The star's mass is missing from the TESS catalogue, so the toolkit's star-size test and LEO-Vetter could not run."
+  - "The TESS catalogue's distance (88 parsecs, from Gaia DR2) disagrees with Gaia DR3 (152 parsecs); the close companion probably upset the older measurement. We use DR3."
+next_steps:
+  - "Gaia DR4 (December 2026) may list the bright star's speeds epoch by epoch and its brightness scan by scan; see the report's Gaia DR4 section for what would change the reading."
+  - "Spectra on record (17, NOT/FIES and TRES) could show the companion's lines moving every 1.66 days; they are not published."
+  - "We send nothing to ExoFOP or anyone else without the project lead's approval."
+figures:
+  - {src: figures/fold_and_wave.png, alt: "Left: the 2-minute light curve folded on 0.8296 days, with a dip of about 200 ppm lasting under half an hour. Right: the light curve without detrending, folded on the same period with the dips cut out, showing a smooth wave of about 400 ppm.", caption: "Left: the dip, folded on its period (2-minute data, sectors 24, 25 and 51). Right: the brightness wave folded on the dip period; most of the star's variation repeats every 1.66 days, twice this period."}
+links:
+  - {label: Full report, href: REPORT.md}
+  - {label: Our toolkit run (DIPLO 0.2.0), href: diplo-run/REPORT.md}
+  - {label: ExoFOP page, href: "https://exofop.ipac.caltech.edu/tess/target.php?id=310231275"}
+art:
+  scene: pair
+  stars: [{teff: 4500, radius: 0.7, mass: 0.7}, {teff: 4500, radius: 0.7, mass: 0.7}]
+  source: REPORT.md
+  note: "A guess at the companion pair: two cool stars of similar size (equal odd and even dips). Their temperatures and sizes are not measured."
+why_it_matters: "A six-year-old NASA candidate on a bright star. Its dip keeps time with the star's own 1.66-day rhythm, which points to a pair of stars rather than a planet."
+lesson: "Before trusting a dip on a star that varies, compare the dip period with the star's own rhythm at 1x, 2x and 1/2x: here the rhythm is exactly twice the dip period, the signature of a pair of stars with two eclipses per orbit."
+literature:
+  checked: '2026-12-02'
+  searched: "Scripted look-up tools/literature.py on 2 Dec 2026 (literature/literature_lookup.json): SIMBAD names and linked papers, ADS full text on the TIC number and every other name (none found; 'SAO 65003' is too common a phrase to search), VizieR cones in 17 variable-star and eclipsing-binary tables, VSX (no entry). The all-catalogue VizieR cone timed out (not measured). ADS full text for 'TOI-2265' and 'TOI 2265' also found nothing. ExoFOP read the same day."
+  items:
+    - {label: "Fetherolf et al. 2023, ApJS 268, 4", url: "https://ui.adsabs.harvard.edu/abs/2023ApJS..268....4F", id: 2023ApJS..268....4F, says: "Lists the star as a single-sine variable in TESS sector 25: a 0.826 ± 0.011-day brightness wave of 411 ± 8 ppm (VizieR J/ApJS/268/4/table1). That matches the 0.83-day wave we measure; their search did not cover the stronger 1.66-day wave beside it."}
+    - {label: "Howard 2022, MNRAS 512, L60", url: "https://ui.adsabs.harvard.edu/abs/2022MNRAS.512L..60H", id: 2022MNRAS.512L..60H, says: "Flare rates for every 2-minute TESS planet candidate; SIMBAD links the star to it as one row of its tables. Its full text does not name the star, and it says nothing about this signal."}
+    - {label: "Bourgès et al. 2014 (JSDC v2), ASPC 485, 223", url: "https://ui.adsabs.harvard.edu/abs/2014ASPC..485..223B", id: 2014ASPC..485..223B, says: "A catalogue of predicted star sizes on the sky; the star is one row. Nothing about the signal."}
+    - {label: "Cruzalebes et al. 2019, MNRAS 490, 3158", url: "https://ui.adsabs.harvard.edu/abs/2019MNRAS.490.3158C", id: 2019MNRAS.490.3158C, says: "A catalogue of star sizes and infrared brightness for interferometry; the star is one row. Nothing about the signal."}
+number: TTC-0038
+code_name: Mimic
+code_name_why: "Its tiny dip looks like a small planet's, but it keeps time with a 1.66-day rhythm in the light, the way a pair of stars would: a mimic."
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-12-02, verdict: convicted, why: "First tested here (TOI from 2020): ruled out as a planet on the bright star. The star's brightness rhythm runs at exactly twice the dip period and the dip is a fifth of the length a planet crossing this star would make; most likely a pair of stars, probably the close companion."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-12-02, verdict: convicted, pipeline: v1.15, why: "First version of the case."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-12-02
+    check_by: 2026-12-31
+    when: "December 2026 (Gaia DR4)"
+    claim: "Gaia DR4's visit-by-visit speeds of the bright star, folded on 1.659 or 0.8296 days, show no swing larger than about 5 km/s from end to end."
+    who: data
+    how: "Fold the DR4 epoch radial velocities on both periods. A swing of 10 km/s or more on 1.659 days counts against it (the bright star itself would be in the pair)."
+    basis: "data/gaia_dr3.json (Gaia DR3: 14.07 km/s, 18 visits, robust spread 3.1 km/s)"
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-12-02
+    check_by: 2026-12-31
+    when: "December 2026 (Gaia DR4)"
+    claim: "If DR4's scan-by-scan brightness shows the 1.66-day wave, it is at least 1.5 times stronger in the red (RP) band than in the blue (BP) band, because it comes from the cooler companion."
+    who: data
+    how: "Fit a 1.659-day sine wave to the DR4 BP and RP epoch photometry. A ratio near 1 (within its error) counts against it; no wave detected in either band is unmeasured."
+    basis: "data/exofop_2026-12-02.json (companion 3.4 magnitudes fainter at 562 nm, 2.4 at 832 nm); data/wave_coherence_2min.json"
+    blind: full
+    status: pending

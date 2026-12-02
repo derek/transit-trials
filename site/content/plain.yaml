@@ -616,3 +616,16 @@ TTC-0036:   # Outsize
     what: The object would be 18 to 21 times Earth's width, and the dip lasts too long for a star this dense on a round orbit. Both point to a small star, not a planet.
     new: An Exoplanet Watch observing campaign called it a new candidate in October 2026. It is not on NASA's lists and we found no papers.
   settled: Its size and the dip's length. An object 1.6 to 1.9 times Jupiter's width on a 13.6-day orbit is too big for a planet, and the dip lasts longer than this star allows on a round orbit; the false-positive score agrees.
+
+TTC-0038:   # Mimic
+  glance:
+    - ["0.83 days", "between dips"]
+    - ["1.66 days", "the star's own brightness rhythm", "exactly twice the time between dips"]
+    - ["28 minutes", "how long each dip lasts", "a planet crossing this star would take about 2.3 hours"]
+    - ["500", "light-years away"]
+  answers:
+    real: A dip of about 0.02% shows in NASA's 2-minute light curves in every sector, but our own search, on the 10-minute light curves, does not find it.
+    here: Not settled. TESS cannot separate the bright star from a fainter, redder companion only 0.58 arcseconds away.
+    what: The star's light swings every 1.66 days, exactly twice the dip period, and dips gently at each dip. That is how a close pair of stars with two eclipses per orbit looks; the dip is also far too short for a planet crossing this star.
+    new: NASA has listed it as a planet candidate since 2020, with ground photometry, spectra and sharp images on record but no decision and no paper.
+  settled: The rhythm and the dip's length. The light repeats every 1.66 days, twice the dip period, and the dip lasts a fifth of the time a planet crossing this star would take. Gaia shows the bright star's speed barely changes, so the likely culprit is a pair of stars in the close companion.

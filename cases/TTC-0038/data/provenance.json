@@ -1,0 +1,49 @@
+{
+ "calibration": {
+  "/root/venv/lib/python3.13/site-packages/transit/_calibration/deep_tests_v8.yaml": "f918079babb5b742c98845f7c870655fc2b234293ec82e40abed36042630e6c6",
+  "/root/venv/lib/python3.13/site-packages/transit/_calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "-c"
+ ],
+ "commands": [
+  "python scripts/phase.py OUT spoc2min",
+  "python scripts/phase.py OUT tess-spoc",
+  "python scripts/coherence.py OUT/phase.json OUT",
+  "python scripts/forced.py OUT/phase.json OUT --deep --tri"
+ ],
+ "git_dirty": true,
+ "git_sha": "d9b02a0657318c7a5b0fed59cf61000a30a0f688",
+ "inputs": {
+  "cases/TTC-0038/scripts/coherence.py": "07abe68f9567b1007d525c10a6d86d778fceb36fcd6b55edad675c8c6880f5c7",
+  "cases/TTC-0038/scripts/forced.py": "66bb2f83bd1163a468434aafd3e74f0473260a4893363bfb8d6abe6ba64e6aed",
+  "cases/TTC-0038/scripts/phase.py": "5ba8db7b2f86c768eef1832efead1492374d963f43699c41323dfd0cf8b53910"
+ },
+ "light_curves": "SPOC 2-min (spoc2min) and TESS-SPOC 10-min via lccache",
+ "model": "claude-opus-5-5",
+ "note": "DIPLO 0.2.0 search did not find the dip (diplo-run/); tests forced at the 2-min ephemeris",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sectors": [
+  24,
+  25,
+  51
+ ],
+ "tic": 310231275,
+ "toi": "TOI-2265.01",
+ "utc": "2026-12-02T02:12:18Z"
+}

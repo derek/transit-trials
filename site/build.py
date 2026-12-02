@@ -1388,7 +1388,7 @@ def transit_anim(c, d):
 PKG_EXT = ('.json', '.csv', '.md', '.yaml', '.txt', '.tsv')
 PKG_MAX_FILE = 1_000_000            # bigger files stay in the repository; the package's README says how to get them
 PKG_SKIP_DIRS = ('paper', 'scripts', 'figures')     # paper drafts are never published this way; code is linked
-EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
+EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b')   # a letter domain ending, so package versions such as transit@0.2.0 are not emails
 
 
 def starter_package(c, site):

@@ -1,0 +1,66 @@
+{
+ "tic": 310231275,
+ "diplo_version": "0.2.0",
+ "period_asked": 0.8294,
+ "config": {
+  "name": "transit-trials-full",
+  "version": 1,
+  "sha256": "5d8f65650b65141182b1696e04804b44932a34f6fcd07ee61dbae955b0d6c6ea",
+  "shipped": false,
+  "extends": "full@1",
+  "steps": [
+   "search",
+   "quick_tests",
+   "deep_tests",
+   "triceratops"
+  ],
+  "cutoffs": {
+   "periodic": "periodic_gates_v7.yaml",
+   "deep": "deep_tests_v8.yaml"
+  },
+  "rules": {
+   "name": "gauntlet",
+   "version": 1,
+   "sha256": "ddb39bfc24396e5b7460121b9818c4565a9fc116b89ad5b9465cd7324ebc289f",
+   "file": "gauntlet.yaml",
+   "path": "/home/user/transit-trials/rules/gauntlet.yaml"
+  },
+  "reporters": [
+   "plain-english",
+   "json",
+   "case-yaml"
+  ],
+  "files": [
+   "/home/user/transit-trials/rules/tt-full.yaml",
+   "shipped: full_v1.yaml",
+   "shipped: quick_v1.yaml",
+   "/home/user/transit-trials/rules/gauntlet.yaml"
+  ]
+ },
+ "sectors_without_light_curve": [],
+ "sectors": [
+  24,
+  25,
+  51
+ ],
+ "source": "TESS-SPOC and SPOC light curves (QLP-only stars are not covered yet)",
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_signals_passing_other_gates": 0,
+ "seconds_search": 23,
+ "result": "not found",
+ "others": [
+  {
+   "P": 18.218445952199254,
+   "sde": 8.420612525726037,
+   "why": "not the period asked for"
+  },
+  {
+   "P": 1.5841389558986834,
+   "sde": 8.19629099380399,
+   "why": "not the period asked for"
+  }
+ ]
+}
