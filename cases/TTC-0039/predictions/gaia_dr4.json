@@ -1,0 +1,57 @@
+{
+ "case": "TTC-0039",
+ "tic": 270341214,
+ "gaia_dr3": "4631997507182253184",
+ "P_days": 29.753784781996863,
+ "Mstar_range": [
+  1.13,
+  1.41
+ ],
+ "plx_mas": 6.663720465457371,
+ "dist_pc": 150.06631883550415,
+ "G": 9.1999445,
+ "dr3": {
+  "ruwe": 1.0329843,
+  "ipd_frac_multi_peak": 0,
+  "non_single_star": 0,
+  "rv_nb_transits": 7,
+  "rv_amplitude_robust_kms": 1.6321678,
+  "rv_chisq_pvalue": 0.35878554,
+  "radial_velocity": 11.074217,
+  "radial_velocity_error": 0.30746162,
+  "has_epoch_photometry": 0
+ },
+ "undetrended_depth_ppm": {
+  "median": 5624.5,
+  "min": 3958.0,
+  "max": 5798.0,
+  "dips": 6,
+  "source": "data/per_dip.json (whole dips only)"
+ },
+ "inputs_source": "data/gaia_dr3_row.json; data/deep_spoc.json (fit period); data/per_dip.json; star mass 1.13-1.41",
+ "M1_1.13": {
+  "K_13MJ_kms": 0.7800828574872838,
+  "K_0p08_kms": 4.839945106012004,
+  "wobble_13MJ_uas": 14.21951567242212,
+  "wobble_0p08_uas": 88.22354526579538
+ },
+ "M1_1.41": {
+  "K_13MJ_kms": 0.6740190422023146,
+  "K_0p08_kms": 4.2128225902405205,
+  "wobble_13MJ_uas": 12.286161966151125,
+  "wobble_0p08_uas": 76.79222312360007
+ },
+ "snapshot_noise_ppm": 1270.9506685103486,
+ "gaia_depth_range_ppm": [
+  3562.2000000000003,
+  6377.8
+ ],
+ "snr_one_snapshot": 4.425427468866549,
+ "fraction_of_time_in_dip": 0.011172999509409717,
+ "expected_in_dip_snapshots_of_dr4": {
+  "note": "DR4 covers about 66 months; DR3 had phot_g_n_obs CCD looks over 34 months (~9 per snapshot)",
+  "snapshots_dr4_est": 65.13725490196079,
+  "in_dip_est": 0.7277785170639035
+ },
+ "method": "K edge-on circular; wobble = a*m2/(M1+m2)*parallax; snapshot noise = DR3 phot_g_mean_flux_error/flux*sqrt(n_obs)/3 (about 9 CCD looks per snapshot); Gaia depth range = undetrended TESS per-dip range, widened 10% each way for the G-band vs TESS-band difference; expected in-dip snapshots = snapshots x time fraction in dip"
+}
