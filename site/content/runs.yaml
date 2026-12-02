@@ -4013,3 +4013,27 @@
     - {label: Passed LEO-Vetter, n: 0, note: "TIC 210170166 fails at 0.97916 d (false-positive flag) and at its exact period 0.98053 d (false-alarm flag)"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): found 12/40 (18-45%), also passed every cheap test 2/40 (1-17%), close to batch 1 (8/40, 2/40): short full-frame data, and stars chosen for already having a strong signal. 8 of the 16 NASA signals were found again. Source: searches/TTS-0145/data/injections.json, data/nasa_match.json"
   source: searches/TTS-0145/README.md
+- id: usp-kmdwarfs-s12-2026-12-02
+  number: TTS-0146
+  name: Ultra-short-period planets, the next nearest orange and red dwarfs (slice 12, partial)
+  date: 2026-12-02
+  kind: planets
+  sample: "210 of the next 300 nearest K and M dwarfs after slice 11 (29.2 to 29.7 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 184 have TESS light curves. The other 90 went back in the queue"
+  result: "Partial run, no result yet. The search ran, but the cheap vetting tests could not finish within the hour because the Gaia star catalogue they look up kept dropping connections. Nothing is a candidate and nothing is ruled out; the saved search output is queued for vetting in the next run"
+  intro:
+    what: >-
+      Ultra-short-period planets: small worlds so close to their star that a full orbit takes less than a day,
+      around the next nearest orange and red dwarfs (about 95 to 97 light years away).
+    why: >-
+      These planets are the easiest small worlds to catch, because they cross their star many times in each TESS
+      sector, and around small, cool stars even an Earth-sized one makes a dip big enough to see.
+    how: >-
+      We search each star's TESS brightness record for small dips repeating every 0.2 to 1 day. The same search
+      runs on the record flipped upside down, which can only find noise and sets the bar a real signal must clear.
+      Signals above the bar face cheap vetting tests that weed out look-alikes such as starspots, eclipsing double
+      stars and noise. Forty fake planets planted in these stars' own light curves show what fraction the search
+      would catch.
+  funnel:
+    - {label: Stars searched, n: 184, note: "real and upside-down; 26 more returned no TESS-SPOC light curve (unmeasured). Vetting tests not yet run (Gaia look-ups failing), queued"}
+  completeness: "Unmeasured so far: 40 fake planets were planted and searched (data/inject.jsonl), but they are scored only once the vetting step sets the cutoff. Source: searches/TTS-0146/README.md"
+  source: searches/TTS-0146/README.md
