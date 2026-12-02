@@ -139,3 +139,32 @@ Sun-like vs M dwarf (GOST, G < 17, 1%): 18/25 vs 6/25. White noise only: real ra
       and 10 to 4 (planet range); recovery still passes.
 - DR3 rehearsal result (dr3_run/, 10:20Z, about 5.5 minutes including 594 neighbour cones): written into both plans'
   dr3_rehearsal_result.
+
+## GA8 written and frozen, 2026-12-01 (thread "Write the DR4 TESS check (GA8)")
+GA8 ("does TESS show the dip Gaia found, at a period Gaia allows?") had a name but no code. Written before DR4,
+while no DR4 data exist: rule `ga8/ga8_v1.yaml`, code `scripts/ga8_tess.py`, self-test `scripts/test_ga8_tess.py`
+(18 tests: every outcome and every pass condition made to happen on purpose), known answers
+`scripts/ga8_known_answers.py` -> `ga8/known_answers_v1.csv/.json`; hashes in `ga8/HASHES.txt`.
+- Light curve: TESS-SPOC, else QLP (KSPSAP, DET_FLUX where missing), else our own from 15x15 TESScut cutouts with
+  the TTS-0041/0051 recipe (differences: a broken or all-blank sector is skipped, non-positive flux is NaN).
+- Cleaning: DIPLO prep (pinned) with its 20-sigma down-clip removed, real and upside-down alike.
+- Box search within +-0.5% of each of Gaia's top 10 peaks x (1, 2, 1/2, 3, 1/3).
+- PASS: SNR >= 7.1, >= the run's highest upside-down SNR (event-checked; stars worse upside down set aside),
+  >= own upside-down SNR + 3, dip present in most single crossings (median >= half the folded depth, >= 3),
+  depth >= 1/4 of Gaia's depth diluted by TIC contratio (3 if missing). FAIL: 3-sigma limit below 1/4 of that
+  expected depth at every allowed period (needs contratio). Anything else, or no data: unmeasured (cannot pass).
+- Two rule changes came from the first known-answer run (both before DR4, on DR3 test stars): (1) DIPLO prep had
+  removed every in-transit point of known planet TIC 367366318 (deep dips > 20 sigma are dropped as wild points),
+  so GA8 keeps them; (2) a plain run maximum let one broken TESScut light curve (TIC 341299943, upside-down SNR 338)
+  block every planet, so stars worse upside down than right-way-up no longer set the bar (motivated_by
+  TIC 341299943). The event check and depth check were added after the self-test showed a strong dip at another
+  period can score high at a Gaia-allowed one.
+- Known answers (DR3 Gaia transit candidates, final rule): 12 of 12 known planets whose Gaia period is the true one
+  or a harmonic PASS (95% range 76-100%); 3 of 4 pushed through our own TESScut light curve PASS (the 4th,
+  TIC 341299943, has a broken cutout light curve: unmeasured, not fail); of 14 stars TTS-0041 found TESS rules
+  out, 0 pass (under 3/14), 8 fail, 6 unmeasured; of 4 planets whose Gaia period is a non-harmonic ratio,
+  2 pass via a harmonic, 2 unmeasured, 0 fail. Run cutoff 11.7. Each star takes 1-20 s once its light curve is
+  loaded (TESScut download ~10-40 s more).
+- Limits: the known planets are bright (G ~12-13); DR4 Search 1 stars are G 13.5-16.5, mostly TESScut-only and
+  often without a TIC contratio, so expect more 'unmeasured' there. A planet whose true period is not among
+  Gaia's allowed periods cannot pass GA8 (by design of the plan). ZTF is not built: no ZTF route = unmeasured.
