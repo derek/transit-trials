@@ -1,0 +1,1596 @@
+{
+ "note": "Step 4 of the timing follow-up: which orbits do the six dip times allow?\n\nReads data/times.json (fit_times.py). Fits (a) a straight-line schedule (no timing shifts) and\n(b) a straight line plus one sine wave, the usual shape of timing shifts caused by a second planet\nnear an orbital resonance, over a grid of sine periods (\"super-periods\"). For each super-period that\nfits, lists the second-planet periods near the common resonances that would give it.\nWrites data/timing_model.json.",
+ "runs": {
+  "all_six": {
+   "linear": {
+    "T0": 1703.472778806406,
+    "P": 29.87136090597421,
+    "chi2": 4991.518490361134,
+    "dof": 4,
+    "p_value": 0.0,
+    "residuals_min": [
+     -111.4,
+     -71.0,
+     161.8,
+     96.2,
+     -65.8,
+     98.5
+    ],
+    "err_min": [
+     3.0,
+     9.6,
+     3.2,
+     4.3,
+     3.0,
+     20.2
+    ],
+    "sigma_equiv": null
+   },
+   "sine_windows": [
+    {
+     "super_period_d": [
+      65.5,
+      65.7
+     ],
+     "best": 65.5,
+     "chi2_best": 0.71,
+     "amplitude_min": 197.0,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "5:4 inner",
+       "P2": 26.3
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 21.9
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.72
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.42
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      66.5,
+      66.5
+     ],
+     "best": 66.5,
+     "chi2_best": 5.53,
+     "amplitude_min": 224.3,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "5:4 inner",
+       "P2": 26.26
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 21.93
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.69
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.45
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      215.4,
+      216.3
+     ],
+     "best": 215.9,
+     "chi2_best": 1.28,
+     "amplitude_min": 442.4,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 inner",
+       "P2": 16.05
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 13.97
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 48.14
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.88
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 41.91
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.04
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 41.75
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 23.21
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 38.07
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.65
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 38.68
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.58
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.09
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.25
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.44
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.52
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 52.19
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.43
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 47.59
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.44
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      310.9,
+      318.8
+     ],
+     "best": 314.8,
+     "chi2_best": 1.13,
+     "amplitude_min": 142.1,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.68
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 54.57
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.26
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 47.04
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.56
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 42.78
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.3
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 41.13
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.95
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 38.61
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.88
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 38.25
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.36
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.47
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.45
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.28
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 81.85
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.65
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 51.41
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.27
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 48.26
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.59
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      448.2,
+      462.1
+     ],
+     "best": 455.4,
+     "chi2_best": 0.35,
+     "amplitude_min": 148.2,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 outer",
+       "P2": 63.94
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.44
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 56.07
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.46
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 46.33
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.36
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 43.38
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.49
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 40.72
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.78
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 38.98
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.04
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 37.96
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.21
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.74
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.59
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 95.9
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.18
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 84.1
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.74
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 50.9
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.16
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 48.72
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.69
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      900.9,
+      922.9
+     ],
+     "best": 912.3,
+     "chi2_best": 4.11,
+     "amplitude_min": 313.1,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 outer",
+       "P2": 61.77
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.18
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 57.85
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.7
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 45.55
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.13
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 44.09
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.7
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 40.27
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.59
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 39.4
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.22
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 37.65
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.05
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 37.04
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.74
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 92.65
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.07
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 86.77
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.85
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 50.33
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.04
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 49.25
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.81
+      }
+     ]
+    }
+   ],
+   "n_grid": 4000,
+   "fraction_of_grid_that_fits": 0.02225,
+   "chi2_cut_95": 5.991464547107983
+  },
+  "without_s75": {
+   "linear": {
+    "T0": 1703.4610163573261,
+    "P": 29.871702183421462,
+    "chi2": 5256.002133288125,
+    "dof": 3,
+    "p_value": 0.0,
+    "residuals_min": [
+     -94.6,
+     -54.6,
+     175.8,
+     101.5,
+     -63.9
+    ],
+    "err_min": [
+     2.6,
+     9.5,
+     3.3,
+     4.2,
+     2.9
+    ],
+    "sigma_equiv": null
+   },
+   "sine_windows": [
+    {
+     "super_period_d": [
+      65.5,
+      65.7
+     ],
+     "best": 65.5,
+     "chi2_best": 0.0,
+     "amplitude_min": 197.3,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "5:4 inner",
+       "P2": 26.3
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 21.9
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.72
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.42
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      66.5,
+      66.6
+     ],
+     "best": 66.6,
+     "chi2_best": 0.13,
+     "amplitude_min": 231.7,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "5:4 inner",
+       "P2": 26.25
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 21.93
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.69
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.45
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      76.9,
+      76.9
+     ],
+     "best": 76.9,
+     "chi2_best": 0.14,
+     "amplitude_min": 846.9,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "4:3 inner",
+       "P2": 24.81
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 20.42
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 25.91
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 34.03
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 22.17
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.43
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.63
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      80.0,
+      80.1
+     ],
+     "best": 80.0,
+     "chi2_best": 0.92,
+     "amplitude_min": 316.0,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "4:3 inner",
+       "P2": 24.71
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 20.49
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 25.83
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 34.15
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 22.24
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.37
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.68
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      85.3,
+      85.3
+     ],
+     "best": 85.3,
+     "chi2_best": 2.04,
+     "amplitude_min": 424.5,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "4:3 inner",
+       "P2": 24.55
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 20.6
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 40.92
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 25.7
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 34.33
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 22.33
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.27
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.75
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      95.1,
+      95.1
+     ],
+     "best": 95.1,
+     "chi2_best": 0.63,
+     "amplitude_min": 657.6,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "4:3 inner",
+       "P2": 24.31
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 36.05
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 20.77
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 40.52
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 25.5
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 34.62
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 22.48
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 19.12
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 45.07
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 16.86
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      125.2,
+      125.8
+     ],
+     "best": 125.4,
+     "chi2_best": 0.11,
+     "amplitude_min": 239.2,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "3:2 inner",
+       "P2": 21.63
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 18.45
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 43.26
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 23.82
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 36.9
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.14
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 39.7
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 25.09
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 35.24
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 22.81
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.82
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.22
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 54.08
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.82
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 46.12
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.11
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      134.1,
+      134.2
+     ],
+     "best": 134.2,
+     "chi2_best": 1.58,
+     "amplitude_min": 387.1,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "3:2 inner",
+       "P2": 21.51
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 18.54
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 43.02
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 23.72
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 37.08
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.22
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 39.54
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 25.01
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 35.37
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 22.88
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.76
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.27
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 53.78
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.76
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 46.35
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.16
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      163.7,
+      163.9
+     ],
+     "best": 163.9,
+     "chi2_best": 0.59,
+     "amplitude_min": 522.5,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 inner",
+       "P2": 16.43
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 13.69
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 21.2
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 41.07
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 18.77
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 42.41
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 23.47
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 37.55
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.43
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 39.12
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.8
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 35.71
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.06
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.6
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.39
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 53.01
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.6
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 46.93
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.29
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      215.2,
+      218.6
+     ],
+     "best": 216.8,
+     "chi2_best": 0.01,
+     "amplitude_min": 429.0,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 inner",
+       "P2": 16.04
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 13.97
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 48.12
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.87
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 41.92
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.04
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 41.75
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 23.2
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 38.08
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.66
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 38.67
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.57
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.1
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.26
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.44
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.52
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 52.18
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.43
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 47.6
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.44
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      279.3,
+      281.7
+     ],
+     "best": 280.5,
+     "chi2_best": 0.02,
+     "amplitude_min": 195.6,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.78
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 53.99
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.18
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 47.33
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.65
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 42.54
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.23
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 41.29
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 23.02
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 38.46
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.82
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 38.36
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.42
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.37
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.4
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.32
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 80.99
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.62
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 51.62
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.31
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 48.08
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.55
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      311.6,
+      323.6
+     ],
+     "best": 317.5,
+     "chi2_best": 0.0,
+     "amplitude_min": 146.2,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.67
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 54.61
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.26
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 47.02
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.56
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 42.79
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.31
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 41.12
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.94
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 38.62
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 21.89
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 38.24
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.36
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.48
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.46
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.28
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 81.91
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.65
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 51.4
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.27
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 48.27
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.59
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      436.2,
+      464.5
+     ],
+     "best": 451.5,
+     "chi2_best": 0.0,
+     "amplitude_min": 145.4,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 outer",
+       "P2": 63.98
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.45
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 56.04
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.46
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 46.34
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.36
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 43.37
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.48
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 40.73
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.78
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 38.97
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.04
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 37.97
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.22
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.73
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.59
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 95.96
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.18
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 84.05
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.74
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 50.91
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.16
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 48.71
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.69
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      537.6,
+      591.6
+     ],
+     "best": 559.6,
+     "chi2_best": 0.0,
+     "amplitude_min": 171.3,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 outer",
+       "P2": 63.11
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.35
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 56.72
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.55
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 46.04
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.28
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 43.64
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.57
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 40.55
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.71
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 39.13
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.11
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 37.84
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.16
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 36.85
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.64
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 94.67
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.14
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 85.07
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.78
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 50.69
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.12
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 48.92
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.73
+      }
+     ]
+    },
+    {
+     "super_period_d": [
+      916.2,
+      4000.0
+     ],
+     "best": 1109.3,
+     "chi2_best": 0.0,
+     "amplitude_min": 257.3,
+     "companion_periods_near_resonance": [
+      {
+       "resonance": "2:1 outer",
+       "P2": 61.4
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 15.14
+      },
+      {
+       "resonance": "2:1 outer",
+       "P2": 58.18
+      },
+      {
+       "resonance": "2:1 inner",
+       "P2": 14.74
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 45.42
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 20.09
+      },
+      {
+       "resonance": "3:2 outer",
+       "P2": 44.21
+      },
+      {
+       "resonance": "3:2 inner",
+       "P2": 19.74
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 40.19
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.56
+      },
+      {
+       "resonance": "4:3 outer",
+       "P2": 39.47
+      },
+      {
+       "resonance": "4:3 inner",
+       "P2": 22.25
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 37.59
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 24.03
+      },
+      {
+       "resonance": "5:4 outer",
+       "P2": 37.09
+      },
+      {
+       "resonance": "5:4 inner",
+       "P2": 23.77
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 92.1
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 10.05
+      },
+      {
+       "resonance": "3:1 outer",
+       "P2": 87.27
+      },
+      {
+       "resonance": "3:1 inner",
+       "P2": 9.87
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 50.24
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 18.02
+      },
+      {
+       "resonance": "5:3 outer",
+       "P2": 49.34
+      },
+      {
+       "resonance": "5:3 inner",
+       "P2": 17.83
+      }
+     ]
+    }
+   ],
+   "n_grid": 4000,
+   "fraction_of_grid_that_fits": 0.40975,
+   "chi2_cut_95": 3.8414588206941285
+  }
+ }
+}

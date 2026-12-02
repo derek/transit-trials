@@ -25,7 +25,7 @@ summary: |
   no companion star, and Gaia sees a steady, single star.
 
   The catch is the timing. Three dips land on NASA's schedule, but the dips in 2020 (Sector 21) and 2021 (Sector 41)
-  arrive about 4.3 and 2.9 hours late. NASA's own note raised the same possibility. Our toolkit folds all the dips on
+  arrive about 4.2 and 2.9 hours late. NASA's own note raised the same possibility. Our toolkit folds all the dips on
   one fixed schedule, so the late dips get smeared out and the scattered-light stretch dominates. It ruled the
   signal out automatically ("one dip carries 56% of the signal", "not flat outside the dips"), and at NASA's
   schedule the star-density test, LEO-Vetter and our held-out check also failed. Each of those failures is what
@@ -34,26 +34,32 @@ summary: |
 
   That leaves it an **Unconfirmed signal**: the dips are real, but the tests that would say what makes them could
   not work properly. The automatic tier from DIPLO's rules is Ruled out; both are shown here.
+
+  **Timing follow-up (2 Dec 2026):** fitting each dip with its own time confirms the shifts (up to 4 hours 10
+  minutes, with errors of 3 to 4 minutes; no steady schedule fits). NASA's second signal on this star, at 31.6 days,
+  turns out to be the same late dips, not a second object. With each dip at its own time the dip's length fits the
+  star. All of that is what another planet tugging on this one would do, but six dips can't say where that planet
+  is, and we found no dips of its own.
 status_line: Unconfirmed signal. A NASA candidate (TOI-1434.01), not our find. Not confirmed, not submitted anywhere.
 facts:
   - {label: Period, value: "29.8719 days (NASA's schedule); our fold 29.8705", source: searches/TTS-0138/diplo/results.json}
   - {label: Dip depth, value: "570 to 900 ppm in each of five clean dips (each 13 to 21 times its noise); 410 ppm in our fold, which smears the late dips", note: "NASA: 713 ± 54 ppm", source: searches/TTS-0138/data/timing_scan.json}
-  - {label: Dip timing, value: "Sectors 14, 15 and 48 on NASA's schedule; Sector 21 about 4.3 hours late, Sector 41 about 2.9 hours late", source: searches/TTS-0138/data/timing_scan.json}
+  - {label: Dip timing, value: "Sectors 14, 15 and 48 within 21 minutes of NASA's schedule; Sector 21 4 h 10 min late, Sector 41 2 h 52 min late (errors 3-4 minutes); no steady schedule fits", source: searches/TTS-0138/timing/data/times.json}
   - {label: Size if on the target, value: "about 2.1 Earth radii (from the clean dips' average depth, about 720 ppm, and the star's 0.73 solar radii)", note: "NASA lists 2.4", source: searches/TTS-0138/data/timing_scan.json}
   - {label: Star, value: "HD 102121: a G-type dwarf (catalogued G5), 5,230-5,390 K, 0.73 solar radii, about 0.94 solar masses, 37.8 parsecs (123 light-years), TESS magnitude 8.1", source: searches/TTS-0138/data/gaia_dr3_row.json}
   - {label: Gaia DR3, value: "RUWE 0.99 (a well-behaved single star); speeds from 21 visits steady (spread 1.2 km/s, p-value 0.08)", source: searches/TTS-0138/data/gaia_dr3_row.json}
   - {label: TRICERATOPS FPP, value: "mean 0.041 over 20 runs (range 0.00002 to 0.31); NFPP 0. Information only: the fold it used smears the late dips", source: searches/TTS-0138/data/deep_at_toi_ephemeris.json}
 tests:
-  - {test: known, outcome: info, result: "NASA's candidate TOI-1434.01 (alerted 14 Nov 2019) and NASA 2-minute detections (SPOC TCEs) at this period; SPOC also reported a 31.63-day signal on this star in two searches, which we did not test. No TESS-SPOC full-frame report. Lists fetched 26 Nov-2 Dec 2026 (searches/TTS-0138/diplo/REPORT.md)."}
+  - {test: known, outcome: info, result: "NASA's candidate TOI-1434.01 (alerted 14 Nov 2019) and NASA 2-minute detections (SPOC TCEs) at this period; SPOC also reported a 31.63-day signal on this star in two searches: our timing follow-up shows it is the same object's two late dips (searches/TTS-0138/timing/data/check_31d.json). No TESS-SPOC full-frame report. Lists fetched 26 Nov-2 Dec 2026 (searches/TTS-0138/diplo/REPORT.md)."}
   - {test: null_run, label: "Above chance level?", outcome: fail, result: "Our search finds it, but folded on one fixed schedule it scores 10.1, under this star's cutoff of 12.0 from the same search on the upside-down light curve. The late dips are smeared out by the fold."}
   - {test: null_run, label: "Not one glitch?", outcome: fail, result: "One dip carries 56% of the folded signal (cutoff under 30%); 35% at NASA's schedule. The heaviest dip is the Sector 75 one, which sits in a stretch of scattered light and flagged frames."}
   - {test: null_run, label: "Flat outside the dips?", outcome: fail, result: "The light outside the folded dips scatters more than its noise (3.75 against a cutoff of 3; 2.93 at NASA's schedule). The late dips land outside the fold's window and count as unexplained wiggles."}
-  - {test: retime, outcome: info, result: "Each dip measured on its own in the 2-minute light curve: Sectors 14, 15 and 48 on schedule (639 ± 39, 897 ± 44, 570 ± 37 ppm); Sector 21 best 4.3 hours late (807 ppm, 19 times its noise; nothing at the scheduled time), Sector 41 best 2.9 hours late (683 ppm, 13 times; only 166 ± 53 at the scheduled time). The late times come from sliding a box over ±1.5 days, so take them as approximate. Sector 75: disturbed by scattered light."}
+  - {test: retime, outcome: info, result: "Each dip measured on its own in the 2-minute light curve: Sectors 14, 15 and 48 on schedule (639 ± 39, 897 ± 44, 570 ± 37 ppm); Sector 21 about 4.2 hours late (807 ppm, 19 times its noise; nothing at the scheduled time), Sector 41 about 2.9 hours late (683 ppm, 13 times; only 166 ± 53 at the scheduled time). Timing fit with error bars (each dip its own time, one shared shape): −18.6 ± 3.0, +21.1 ± 9.6, +250.3 ± 3.2, +172.0 ± 4.3, +5.0 ± 3.0 and +152 ± 20 minutes from NASA's schedule (Sectors 14, 15, 21, 41, 48, 75; Sector 75's time is shaky). No straight-line schedule fits (χ² 4,992 for 4 degrees of freedom). At the steady schedule's times in Sectors 21 and 41 the light dips only 104 ± 48 and 91 ± 61 ppm, so the late dips are this object, not a second one (searches/TTS-0138/timing/)."}
   - {test: odd_even, outcome: pass, result: "In DIPLO's fold odd and even dips match within 1.3σ. At NASA's schedule they differ by 2.4σ, because both late dips are even-numbered."}
   - {test: secondary, outcome: pass, result: "Nothing dims halfway round the orbit (5 ± 19 ppm)."}
   - {test: seasons, outcome: pass, result: "Seen in every observing season on its own (weakest signal-to-noise 5.0; each must be above 2)."}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 10.2 days, not the dip period, twice it or half of it."}
-  - {test: density, outcome: fail, result: "At NASA's schedule (information only, the automatic run stopped earlier): the folded dip lasts 7.2 hours, which reads the star as 0.35 times the Sun's density against 2.4 measured. Smeared late dips lengthen the fold; an oval orbit (eccentricity 0.56 or more) would also explain it."}
+  - {test: density, outcome: fail, result: "At NASA's schedule (information only, the automatic run stopped earlier): the folded dip lasts 7.2 hours, which reads the star as 0.35 times the Sun's density against 2.4 measured. Smeared late dips lengthen the fold; an oval orbit (eccentricity 0.56 or more) would also explain it. Information only: with each dip fitted at its own time the dip's length reads 2.2 solar (68% range 1.1-2.8), matching the star (searches/TTS-0138/timing/data/times.json). The frozen test's result stands."}
   - {test: shape, outcome: pass, result: "At NASA's schedule: a large eclipsing body fits worse by Δχ² 9.6 and a V shape worse by 20: the dip is flat-bottomed and small."}
   - {test: pixels, outcome: pass, result: "At NASA's schedule, over 6 sectors of TESS images, the target is the best source of the dip; the next-best catalogued star fits worse by Δχ² 17."}
   - {test: faint_neighbour, outcome: pass, result: "One catalogued star is bright enough to make the dip if eclipsed, and the pixels exclude it."}
@@ -76,11 +82,13 @@ star:
 caveats:
   - "Our toolkit folds every dip on one fixed schedule. With dips shifting by hours, every test built on that fold is unreliable here: the search score, the glitch and flatness checks, the density test, LEO-Vetter, the held-out check and TRICERATOPS. A planet with timing shifts and a false alarm can look alike to those tests, so they neither rule it out nor support it."
   - "DIPLO's automatic tier is Ruled out. We call it an Unconfirmed signal because the individual dips are each clearly real and the failures follow from the timing shifts; that is a judgement on top of the rules, not a rule change."
-  - "The late dip times come from sliding a box over three days round each predicted time. The Sector 21 and 41 dips are strong (19 and 13 times their noise), but their exact times are rough."
-  - "TESS also imaged the star in Sector 74, which has no SPOC light curve and DIPLO 0.2.0 does not read."
+  - "The dip times come from our own timing fit (one shared shape, limb darkening fixed, red noise allowed for), not a frozen toolkit test. Sector 75's dip sits in scattered light; its time is shaky."
+  - "TESS also imaged the star in Sector 74, which has no SPOC light curve; in that sector the star falls on the detector's non-sky edge columns, so it is not measured."
+  - "The timing points to another planet tugging on this one, but six dips cannot pin its period or mass, and other causes were not tested."
 next_steps:
   - "Gaia DR4 (2 Dec 2026): see the predictions below."
-  - "A timing-aware fit (each dip with its own time) would let the density, shape and false-positive tests run properly."
+  - "A timing-aware fit (each dip with its own time) inside the toolkit would let the density, shape and false-positive tests run properly. Our own timing fit (2 Dec 2026) is a first step, information only."
+  - "Time more dips (later TESS sectors, or from the ground) to see the timing swing and find the second planet's period."
   - "We send nothing to ExoFOP or anyone else without the project lead's approval."
 figures:
   - {src: figures/each_dip.png, alt: "Six panels, one per TESS dip. In Sectors 14, 15 and 48 the dip sits in the blue band where NASA's schedule expects it; in Sectors 21 and 41 it comes a few hours later, in an orange band; Sector 75 is disturbed by scattered light.", caption: "Each dip on its own: three on schedule, two a few hours late (2-minute light curve)."}
@@ -96,7 +104,7 @@ lesson: "Fold-based tests assume a steady beat. When one sector's dip goes missi
 follow_up:
   - {who: data, what: "Gaia DR4: no orbit and no 29.87-day speed swing on this star (see the predictions)."}
   - {who: project, what: "Fit each dip with its own time (a timing-aware fit), then re-run the density, shape and false-positive tests on that fit."}
-  - {who: professional, what: "Time new dips from the ground or space, to confirm the timing shifts and look for the second planet that would cause them."}
+  - {who: professional, what: "Time new dips from the ground or space: the shifts are confirmed in TESS data (up to 4 hours 10 minutes), and the next dips would show the swing's rhythm and so the second planet's period and mass."}
 literature:
   checked: '2026-12-02'
   searched: "Scripted look-up tools/literature.py on 2 Dec 2026 (literature/literature_lookup.json): SIMBAD names and references, ADS full text on the TIC number, HD 102121, HIP 57350, Gaia, Tycho, 2MASS names and TOI-1434 (16 names; SAO 15624 too common to search), VizieR by position across all catalogues (159 tables, 22 worth reading), VSX (0 entries). We read the VizieR rows of each table listed below, and the ExoFOP TOI list row (fetched 1 Dec 2026)"
@@ -160,6 +168,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-12-02, verdict: lead, why: "First tested here: the dips are real, but two arrive hours late and the tests that assume a steady schedule could not work properly."}
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-12-02, verdict: lead, pipeline: v1.16, why: "First version of the case."}
+  - {version: "1.1", date: 2026-12-02, verdict: lead, pipeline: v1.16, why: "Timing follow-up: dip times fitted with error bars, NASA's 31.6-day signal shown to be the same late dips, masked search for a second planet. Verdict unchanged."}
 scores_updated: 2026-12-02   # date of the newest TRICERATOPS run shown
 triceratops: {runs: ["data/triceratops_20runs_2026-12-02.json"], adjusted: false, note: "Twenty runs on 2 Dec 2026 (UTC) at NASA's TOI schedule, information only (the automatic run stopped before TRICERATOPS). Assumes the dip is real and a typical target. The fold it used smears the two late dips and includes the scattered-light Sector 75 dip (TESS-SPOC Sectors 41, 48, 75), so the wide range (0.002% to 31%) is expected and the score should not be read as support for a planet."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
