@@ -3840,12 +3840,12 @@
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 37 on stars with light curves: found 30/37 (66-91%), also passed every cheap test 22/37 (43-74%). The one TOI in range, TOI-4552.01 (0.301 d), was found. Source: searches/TTS-0139/data/injections.json, data/toi_recovery.csv"
   source: searches/TTS-0139/README.md
 - id: toi-4505-dr4-prep-2026-12-02
-  number: TTS-0140
+  number: TTS-0142
   name: Re-testing NASA candidate TOI-4505.01 before Gaia DR4
   date: 2026-12-02
   kind: planets
   sample: "One star: TIC 150299840 (TOI-4505), a NASA planet candidate since 2021 with a 19.47-day, giant-planet-sized dip on a hot, pulsating star that Gaia DR3 sees tugged by an unseen companion (RUWE 2.48, acceleration solution)"
-  result: "Unconfirmed signal. The dip is real, sits on the target and fits the star's size, but pulsations put two tests (flatness, LEO-Vetter's secondary-eclipse flag) outside their cutoffs, TRICERATOPS could not be measured (NASA's archive stalled), and Gaia shows a companion"
+  result: "Unconfirmed signal. The dip is real, sits on the target and fits the star's size, but pulsations put two tests (flatness, LEO-Vetter's secondary-eclipse flag) outside their cutoffs, TRICERATOPS gives FPP 7% (not under the 1.5% line), and Gaia shows a companion"
   intro:
     what: >-
       A long-standing NASA planet candidate: a dip the size of a giant planet every 19.47 days on a bright, hot,
@@ -3862,6 +3862,6 @@
   funnel:
     - {label: Stars searched, n: 1, note: "TESS-SPOC and SPOC light curves, 33 sectors (38 dips)"}
     - {label: Signals tested, n: 1, note: "the TOI's 19.47-day dip, found again by our search (score 37.8, cutoff 14.9)"}
-    - {label: Unconfirmed signals, n: 1, note: "flatness and LEO-Vetter outside their cutoffs because of pulsations; TRICERATOPS not measured"}
+    - {label: Unconfirmed signals, n: 1, note: "flatness and LEO-Vetter outside their cutoffs because of pulsations; TRICERATOPS FPP 7%"}
   completeness: Targeted check of one NASA candidate; not a search.
-  source: searches/TTS-0140/README.md
+  source: searches/TTS-0142/README.md

@@ -1,6 +1,6 @@
 """What Gaia DR4 would need to show for TOI-4505.01 (TIC 150299840): the numbers behind the case's DR4 prediction.
 
-Inputs: the deep tests' star (searches/TTS-0140/data/deep.json: our mass and radius), the fitted period, and Gaia DR3 for the star
+Inputs: the deep tests' star (searches/TTS-0142/data/deep.json: our mass and radius), the fitted period, and Gaia DR3 for the star
 (lccache.gaia_for_tic, which maps the TIC's DR2 id to DR3). Writes cases/TTC-0041/predictions/gaia_dr4.json.
 
 - Speed swing K (edge-on, circular) that a companion of a given mass on the 19.47-day orbit would cause, for a
@@ -12,7 +12,7 @@ Inputs: the deep tests' star (searches/TTS-0140/data/deep.json: our mass and rad
 import json, math, os, sys
 import lccache as lc
 
-here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # searches/TTS-0140
+here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # searches/TTS-0142
 CASE = os.path.join(here, '..', '..', 'cases', 'TTC-0041')
 deep = json.load(open(os.path.join(here, 'data/deep.json')))
 sm = deep['details']['star']
@@ -38,7 +38,7 @@ sig1 = float(g['radial_velocity_error']) * math.sqrt(2 * N3 / math.pi)
 N4 = round(N3 * 66 / 34)            # DR4 covers 66 months against DR3's 34
 out = dict(
     case='TTC-0041', tic=150299840, gaia_dr3=str(g['source_id']), P_days=P, M1_msun=M1,
-    inputs_source='searches/TTS-0140/data/deep.json (star mass), lccache.gaia_for_tic (Gaia DR3)',
+    inputs_source='searches/TTS-0142/data/deep.json (star mass), lccache.gaia_for_tic (Gaia DR3)',
     ruwe_dr3=float(g['ruwe']), non_single_star_dr3=int(g['non_single_star']), nss_solution_dr3='Acceleration9 (I/357/acc9, significance 20.8)',
     vbroad_kms=float(g['vbroad']), rv_nb_transits_dr3=N3, rv_error_dr3_kms=float(g['radial_velocity_error']),
     rv_amplitude_robust_dr3_kms=float(g['rv_amplitude_robust']), rv_chisq_pvalue_dr3=float(g['rv_chisq_pvalue']),

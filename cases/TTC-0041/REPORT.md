@@ -2,8 +2,7 @@
 
 **Result:** an Unconfirmed signal. The dip every 19.47 days is real and comes from the target star, and its size
 and length fit a giant planet. But two of our vetting tests fail, both because the light in TESS's pixels is
-disturbed by pulsations; the false-positive score (TRICERATOPS) could not be measured because NASA's archive
-stalled; and Gaia shows that the star has an unseen companion. Our tests cannot say what makes the dip. Gaia DR4
+disturbed by pulsations; the false-positive score (TRICERATOPS, 7%) is not under the 1.5% line; and Gaia shows that the star has an unseen companion. Our tests cannot say what makes the dip. Gaia DR4
 (2 Dec 2026) could narrow it down; what it would need to show is at the end.
 
 This is someone else's candidate (NASA TOI-4505.01). We re-tested it as one of five long-standing NASA candidates
@@ -28,10 +27,10 @@ taken through the full case process before Gaia DR4. Nothing has been sent anywh
 ## How we tested it
 
 DIPLO 0.2.0, the project's toolkit, config `full` (`diplo TIC150299840 --period 19.472 --config full`, output in
-[searches/TTS-0140/diplo/](../../searches/TTS-0140/diplo/REPORT.md)), on NASA's TESS-SPOC and SPOC light curves. That run stops after the quick tests,
+[searches/TTS-0142/diplo/](../../searches/TTS-0142/diplo/REPORT.md)), on NASA's TESS-SPOC and SPOC light curves. That run stops after the quick tests,
 because two of them are outside their cutoffs (see below). This case asks whether a giant-sized dip is a planet
 or a star, so, as for Goliath and Outsize, we then ran the toolkit's unchanged deep tests and TRICERATOPS anyway
-([scripts/deep.py](../../searches/TTS-0140/scripts/deep.py), output [data/deep.json](../../searches/TTS-0140/data/deep.json), in search folder [TTS-0140](../../searches/TTS-0140/README.md)). No test or cutoff was changed.
+([scripts/deep.py](../../searches/TTS-0142/scripts/deep.py), output [data/deep.json](../../searches/TTS-0142/data/deep.json), in search folder [TTS-0142](../../searches/TTS-0142/README.md)). No test or cutoff was changed.
 
 ## What passed
 
@@ -59,7 +58,7 @@ star as a pulsator, and Gomes et al. (2024) find gamma Doradus-type pulsations i
 mostly to two neighbouring stars (TIC 150299832 and 150300832) that share TESS's 21-arcsecond pixels.
 
 **LEO-Vetter: flags a possible false positive ("significant secondary eclipse").** We looked at which part of the
-rule fired ([scripts/leo_why.py](../../searches/TTS-0140/scripts/leo_why.py), [data/leo_metrics.json](../../searches/TTS-0140/data/leo_metrics.json)). The rule
+rule fired ([scripts/leo_why.py](../../searches/TTS-0142/scripts/leo_why.py), [data/leo_metrics.json](../../searches/TTS-0142/data/leo_metrics.json)). The rule
 fires whenever the light curve's correlated noise is more than 1.8 times its white noise; here it is 3.8. The
 "secondary" bump it finds sits a quarter of the way round the orbit, not halfway, has S/N 4.1 (about 1 once the
 correlated noise is allowed for), and is smaller than an upward bump it also finds (S/N 5.9). Our own test at
@@ -72,12 +71,17 @@ We report all three as they are. DIPLO 0.2.0 is known to struggle with pulsating
 DIPLO 0.6 and will be judged on the deep scorecard, not on this star. Until then the two pulsation-driven failures
 keep this case from being Vetted, and we do not overrule them.
 
-## Not measured
+## False-positive score
 
-- **TRICERATOPS (false-positive probability):** not measured. The step that lists nearby stars stalled on NASA's
-  MAST archive ("max retries exceeded"), and the same night MAST also failed the Kepler/K2 look-up. A stalled
-  archive is never a pass. It should be re-run.
-- **Kepler/K2:** not measured (archive error); the star is not in a Kepler or K2 field in any case.
+- **TRICERATOPS:** FPP 0.072 as the mean of 20 runs (range 0.0001 to 0.20), NFPP 0
+  ([data/triceratops_20runs_2026-12-02.json](data/triceratops_20runs_2026-12-02.json)). Its most likely pictures are a
+  planet on the target (61%), a planet on an unseen companion star (30%) and a planet on a star behind it (8%).
+  That is above the 1.5% line and not a rejection. It assumes the dip is real and a typical target; this star
+  pulsates and Gaia sees a companion, so it is not typical. With every neighbour left in (5 runs) it gives 0.092.
+- The first attempt (1-2 Dec) was not measured: NASA's MAST archive stalled ("max retries exceeded"). The second
+  attempt, a few hours later, ran normally; both are kept in the search folder (`data/deep_attempt1.json`,
+  `data/deep.json`).
+- **Kepler/K2:** Kepler and K2 never watched this star.
 
 ## What Gaia already tells us
 
@@ -110,7 +114,7 @@ answered).
 
 Gaia DR4 (2 Dec 2026, about 5.5 years of data against DR3's 2.8) should publish this star's dated speed
 measurements, about 40 visits, and orbit fits for stars that need them. Numbers:
-[predictions/gaia_dr4.json](predictions/gaia_dr4.json) ([scripts/dr4_numbers.py](../../searches/TTS-0140/scripts/dr4_numbers.py)).
+[predictions/gaia_dr4.json](predictions/gaia_dr4.json) ([scripts/dr4_numbers.py](../../searches/TTS-0142/scripts/dr4_numbers.py)).
 
 1. **A speed swing in step with the dip would rule it out.** If a star makes the dip, the target must swing back
    and forth every 19.47 days (or 38.9 days, if the "dip" is really two equal eclipses). A companion star of
@@ -139,9 +143,9 @@ detectable in it; the page says so.
 - [case.yaml](case.yaml): the website card, tests and predictions
 - [predictions/gaia_dr4.json](predictions/gaia_dr4.json): the DR4 numbers
 - [literature/](literature/literature_lookup.json): the scripted literature look-up
-- Search folder [TTS-0140](../../searches/TTS-0140/README.md): the DIPLO 0.2.0 run ([diplo/](../../searches/TTS-0140/diplo/REPORT.md)), the deep tests
-  ([data/deep.json](../../searches/TTS-0140/data/deep.json)), LEO-Vetter's numbers ([data/leo_metrics.json](../../searches/TTS-0140/data/leo_metrics.json)), the
-  trimmed ExoFOP record ([data/exofop_150299840.json](../../searches/TTS-0140/data/exofop_150299840.json)) and the scripts
+- Search folder [TTS-0142](../../searches/TTS-0142/README.md): the DIPLO 0.2.0 run ([diplo/](../../searches/TTS-0142/diplo/REPORT.md)), the deep tests
+  ([data/deep.json](../../searches/TTS-0142/data/deep.json)), LEO-Vetter's numbers ([data/leo_metrics.json](../../searches/TTS-0142/data/leo_metrics.json)), the
+  trimmed ExoFOP record ([data/exofop_150299840.json](../../searches/TTS-0142/data/exofop_150299840.json)) and the scripts
 
 Model: claude-opus-5-5. Toolkit: DIPLO 0.2.0, the version pinned when the run started (release v1.15; main moved to DIPLO 0.3.0 during the run); cutoffs `periodic_gates_v7.yaml`,
 `deep_tests_v8.yaml`.

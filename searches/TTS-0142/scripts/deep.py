@@ -6,7 +6,7 @@ quick tests: the planet-size triage cutoff (under 8 Earth radii, built for small
 for Goliath (TTS-0041) and Outsize (TTS-0114), the unchanged deep tests are run anyway: pipeline.deep_periodic with
 deep_tests_v8 and TRICERATOPS always on. The two quick-test results are reported as they are.
 
-    NUMBA_NUM_THREADS=1 python searches/TTS-0140/scripts/deep.py searches/TTS-0140/diplo/results.json searches/TTS-0140/data/deep.json
+    NUMBA_NUM_THREADS=1 python searches/TTS-0142/scripts/deep.py searches/TTS-0142/diplo/results.json searches/TTS-0142/data/deep.json
 """
 import json, sys
 import yaml
