@@ -14,7 +14,7 @@ summary: |
 
   It survives every test so far. NASA's own pipeline flagged the same signal on a bright neighbour,
   and its position test then pointed back at this star.
-status_line: New eclipsing binary. Survives every test. Not in any eclipsing-binary catalogue; it appears only, without a period, in an unvetted machine-made list.
+status_line: New eclipsing binary. Survives every test. Before Gaia DR4 it was in no eclipsing-binary catalogue and appeared only, without a period, in an unvetted machine-made list; Gaia DR4 (2 Dec 2026, after our find) now lists it at the same period.
 facts:
   - {label: Period, value: "4.992027 days", source: searches/TTS-0001/README.md}
   - {label: Eclipse depth, value: "about 4%", source: REPORT.md}
@@ -31,6 +31,7 @@ tests:
   - {test: luminosity, outcome: pass, result: "Star sizes from the eclipse fit predict 2.5 (1.9 to 2.8) Sun luminosities; Gaia measures 2.9."}
   - {test: independent, label: "Ground survey (ZTF)", outcome: info, result: "ZTF, a ground-based survey, caught the star in primary eclipse 4 times: on average 0.035 ± 0.015 magnitudes fainter, where 0.05 is expected. That points the right way but is too thin to count as confirmation. (source: searches/TTS-0023/data/ztf_53820968_g.csv)"}
   - {test: known, label: "Second look by position", outcome: pass, result: "Second look by position, 26 Nov 2026: SIMBAD has no papers on this star and no variable star within 3 arcminutes; the three catalogued variables nearby are spotted stars, not eclipsing ones. (source: searches/TTS-0023/data/catalogue_check.log)"}
+  - {test: known, label: "Gaia DR4 lists", outcome: info, result: "Gaia DR4, released 2 Dec 2026 (after our find of 24 Nov), lists this star in its eclipsing-binary table at 4.99204 days, the same period as ours, with two eclipses of similar depth. An independent listing of the same binary, not an earlier one; it has no orbit for a third star. (source: searches/TTS-0148/data/summary.csv)"}
 caveats:
   - "The eclipses are grazing, so the two stars' individual sizes are uncertain. Their combined size is well measured."
   - "Older ground data (ASAS-3, 2000-09) are too noisy to show a 4% dip, and ZTF has only 4 exposures in eclipse: no contradiction, but no firm independent confirmation yet."

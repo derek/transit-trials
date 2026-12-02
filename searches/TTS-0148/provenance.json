@@ -1,0 +1,40 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "f3ace57533a492fdd9f330207baa0052c4a83052",
+ "inputs": {
+  "searches/TTS-0148/data/dr3_neighbourhood.csv": "06768b0df0537a9ca51c1a1c9ed5b3065f36b3da7e6cf702e0ae1a1ffb317b1f",
+  "searches/TTS-0148/data/dr4_ids.csv": "ded5917112cb5923da080bd5b3b37128c6e5b6310f21a0ff384e50ffc8490f32",
+  "searches/TTS-0148/data/meta.json": "f3a955e9b8cedc96c6ff603e366f55b3c944e0d06a73b21eed04952c3ebe7361",
+  "searches/TTS-0148/data/nss_two_body_orbit.csv": "24b4c72cf4055726d42b1ef094f5e2d5288b282a7d9fe199e83c8b268a48d2ef",
+  "searches/TTS-0148/data/queries.log": "47622f157b96195d0db1b3a8a9471a9c114e2efc5537d747adb0bf7ea25a57a8",
+  "searches/TTS-0148/data/summary.csv": "49f1ed884f4497160b4ab93aef7baa46dd2ad803db2b1af5628ddea62a5ca8d5",
+  "searches/TTS-0148/data/vari_eclipsing_binary.csv": "fc8a7459f64727327e90cd00d4ccceeec175f460d3b692fe6df4e6eeb90dca21",
+  "searches/TTS-0148/data/vari_planetary_transit.csv": "2cb41962a75fe96cd8f3851586e9eaf2b2f4f220c42afd9f216623d6899be887"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.4.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-novelty-cases",
+ "tables_fetched_utc": "2026-12-02T13:54-13:56Z",
+ "tap": "https://gaia.ari.uni-heidelberg.de/tap",
+ "unmeasured": 0,
+ "utc": "2026-12-02T14:01:03Z"
+}

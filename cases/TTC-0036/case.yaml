@@ -49,7 +49,8 @@ tests:
   - {test: holdout, outcome: pass, result: "Seen again in held-out data in both directions (weaker direction S/N 38.9 over 3 predicted dips). Recorded only."}
   - {test: seasons, outcome: pass, result: "Seen in every observing season on its own (each S/N above 2; the weakest 22.9)."}
   - {test: null_run, outcome: pass, result: "Its search score (20.5) clears this star's cutoff from the same search on the upside-down light curve (14.9)."}
-  - {test: companion, outcome: info, result: "Gaia DR3 shows nothing odd (RUWE 0.94, no orbit, not in Gaia's eclipsing-binary list); Gaia has no repeated speed measurements of this faint star, so this cannot rule a companion in or out."}
+  - {test: companion, label: "Gaia DR3", outcome: info, result: "Gaia DR3 shows nothing odd (RUWE 0.94, no orbit, not in Gaia's eclipsing-binary list); Gaia has no repeated speed measurements of this faint star, so this cannot rule a companion in or out."}
+  - {test: companion, label: "Gaia DR4 speeds", outcome: info, result: "Gaia DR4 (2 Dec 2026) fits the star's repeated speed measurements with an orbit of 13.5686 days (significance 12), the dip's period within 0.05%, its speed swinging by ±13.5 km/s: a second star on the dip's orbit, which agrees with the case being ruled out. (source: searches/TTS-0148/data/summary.csv)"}
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 6.9 days, not the 13.56-day period, twice it or half of it."}
 caveats:
   - "QLP light curves only: NASA made no 2-minute (SPOC) light curves for this star, and DIPLO 0.1.0 reads SPOC only, so we ran its unchanged tests on QLP light curves through a small loader (searches/TTS-0114/scripts/qlp_load.py)."

@@ -4069,3 +4069,31 @@
     - {label: Passed every cheap vetting test, n: 1, note: "TIC 230396132, 16.04 d, score 14.96 against a bar of 14.86; deep tests queued"}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 9/10 (60-98%), also passed every cheap gate 9/10 (60-98%). Source: searches/TTS-0147/data/injections.json"
   source: searches/TTS-0147/README.md
+- id: gaia-dr4-case-novelty-2026-12-02
+  number: TTS-0148
+  name: Did Gaia DR4 list any of our cases? (Gaia release-day check of all 41 cases)
+  date: 2026-12-02
+  kind: stars
+  sample: "Every case on the site (TTC-0001 to TTC-0041), matched to its Gaia DR4 number and looked up in Gaia DR4's own transit, eclipsing-binary and orbit lists on release day"
+  result: "None of our cases was listed by Gaia before we found it; 23 of 41 now appear in Gaia DR4's lists, mostly at our period. Gaia's new orbits match the third-star orbits we worked out from eclipse timing for Metronome, Glare, Huddle, Anchor and Jitter, and roughly for Chorus, Waltz, Beacon, Carousel and Quartet. Graze, which was in no eclipsing-binary catalogue, is now in Gaia's at the same period; Goliath is in Gaia's transit list at our period. 18 cases, Ember and Outpost among them, are in none of the lists"
+  intro:
+    what: >-
+      A check of whether Gaia got there first on any of our cases. Gaia's fourth data release (DR4), out on
+      2 December 2026, includes the Gaia team's own lists: about 1,000 stars that seem to have a planet passing in
+      front, millions of pairs of stars eclipsing each other, and millions of stars seen wobbling around an unseen
+      partner.
+    why: >-
+      We only call a find new if nobody listed it before us. If the Gaia team flagged one of our stars first, the
+      case page has to name them as a source. Gaia's orbits are also an independent check on the third-star orbits
+      we worked out from eclipse timing and wrote down before the release.
+    how: >-
+      We look up each case star by its Gaia DR4 number in the three lists and compare periods. A listing at the
+      same period, or a simple multiple of it, means Gaia saw the same thing; a listing at a different period is
+      still noted. No listing only means Gaia did not list the star, not that nothing is there.
+  funnel:
+    - {label: Stars searched, n: 41, note: "every case star, looked up in Gaia DR4's lists; no light curves searched; 0 unmeasured"}
+    - {label: Matched to a Gaia DR4 star, n: 41, note: "39 through Gaia's DR3-to-DR4 table, 2 by position"}
+    - {label: In at least one Gaia DR4 list, n: 23, note: "transit list 1, eclipsing-binary list 8, orbit list 20"}
+    - {label: Listed by Gaia before our find, n: 0, note: "DR4 became public on 2 Dec 2026, after every find"}
+  completeness: "All 41 cases looked up; lists fetched from the ARI Heidelberg Gaia mirror 2026-12-02 13:54-13:56 UTC (searches/TTS-0148/data/meta.json). A star missing from Gaia's lists is not evidence of anything: Gaia sees each star only about 70 times in 5.5 years"
+  source: searches/TTS-0148/README.md
