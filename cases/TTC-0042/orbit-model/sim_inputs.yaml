@@ -1,0 +1,22 @@
+# Inputs for the orbit player (python3 site/tools/make_orbit_sim.py TTC-0042). Written 2 Dec 2026.
+stars:   # the eclipsing pair: Gaia DR4's 2.39 Suns split in two; sizes typical, not measured (case.yaml art block)
+  - {mass: 1.2, radius: 1.25}
+  - {mass: 1.19, radius: 1.2}
+outer: {file: cases/TTC-0042/orbit-model/data/outer_from_gaia_dr4.json}   # Gaia DR4 orbit, as the pair's light-delay swing (scripts/s8_orbit_inputs.py)
+outer_tilt_deg: gaia        # Gaia DR4's tilt (84 degrees)
+inner:
+  period: 4.151084          # straight line through the timed eclipses (data/sign_check/271924412.npz)
+  t_deep: 3702.60479        # BTJD, deeper eclipse measured in the TESS movie (site/content/case-images/TTC-0042/movie.json)
+  depths: [0.0293, 0.0225]  # data/timing.json secondary_depth (deeper), primary_depth
+  second_phase: 0.4975      # data/timing.json: the deeper eclipse sits 0.5025 of a turn after the shallower one, so the shallower one follows the deeper at 0.4975
+third_light: 0.93           # the bright star's share of TESS's light: Gaia DR4 gives the partner 3.8% (0.9-6.8%) of the bright star's light in its own band; TESS's redder band and the eclipse depths (which need at least 5.2%) put it near 7%
+limb: [0.32, 0.24]          # typical TESS-band values for a 6,300 K star (not fitted)
+names: [larger star of the pair, smaller star of the pair, bright hot star]
+measured_years: [2019, 2026]
+start_year: 2021
+caveat: >
+  The bright star (drawn as the third star) weighs about {m3:.1f} Suns and gives about {l3:.0f}% of the light; its
+  path and the pair's come from Gaia DR4's 113-day orbit. The two Sun-like stars of the pair are not measured: their
+  masses and sizes are typical values for a pair of 2.4 Suns, and the pair's tilt is set so the drawn eclipses are
+  as deep as TESS measured. The two orbits are drawn as fixed ellipses; in reality the bright star's pull shifts
+  the eclipses by up to about 13 minutes, which the player does not show.
