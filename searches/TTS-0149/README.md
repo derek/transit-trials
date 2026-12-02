@@ -25,7 +25,7 @@ leftovers slot, ops/hourly/RUNBOOK.md).
 | Known-object lists | TOI and CTOI 2026-12-02T07:32Z / 07:31Z, SPOC TCEs (file date 2026-11-26), TESS-SPOC full-frame TCE list T16 (2026-11-26T20:49Z), Planetary Systems table (2026-12-01T22:49Z) (`data/known_lists_fetched.json`); period ratios n/m up to 10 |
 
 Search about 5 minutes on 4 cores, 40 fake planets alongside; vetting tests about 17 minutes (slowed by the Gaia
-outage below). Whole run about 50 minutes.
+outage below). Whole run about 45 minutes.
 
 **Gaia outage.** On Gaia DR4 release day the Gaia mirror the toolkit uses (ARI Heidelberg) reset every connection
 from about 15:00 UTC, and ESA's own Gaia archive returned a web page instead of data. The first vetting attempt hung
