@@ -4015,11 +4015,11 @@
   source: searches/TTS-0145/README.md
 - id: usp-kmdwarfs-s12-2026-12-02
   number: TTS-0146
-  name: Ultra-short-period planets, the next nearest orange and red dwarfs (slice 12, partial)
+  name: Ultra-short-period planets, the next nearest orange and red dwarfs (slice 12)
   date: 2026-12-02
   kind: planets
   sample: "210 of the next 300 nearest K and M dwarfs after slice 11 (29.2 to 29.7 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 184 have TESS light curves. The other 90 went back in the queue"
-  result: "Partial run, no result yet. The search ran, but the cheap vetting tests could not finish within the hour because the Gaia star catalogue they look up kept dropping connections. Nothing is a candidate and nothing is ruled out; the saved search output is queued for vetting in the next run"
+  result: "No candidate. No new signal passed every cheap vetting test and the upside-down check let nothing through above the bar. No known planet on these stars orbits inside 0.2-1 day. The tests kept 19 of 34 measured fake planets. The search ran first; a second hourly run vetted its saved output"
   intro:
     what: >-
       Ultra-short-period planets: small worlds so close to their star that a full orbit takes less than a day,
@@ -4034,6 +4034,9 @@
       stars and noise. Forty fake planets planted in these stars' own light curves show what fraction the search
       would catch.
   funnel:
-    - {label: Stars searched, n: 184, note: "real and upside-down; 26 more returned no TESS-SPOC light curve (unmeasured). Vetting tests not yet run (Gaia look-ups failing), queued"}
-  completeness: "Unmeasured so far: 40 fake planets were planted and searched (data/inject.jsonl), but they are scored only once the vetting step sets the cutoff. Source: searches/TTS-0146/README.md"
+    - {label: Stars searched, n: 184, note: "real and upside-down; 26 more returned no TESS-SPOC light curve (unmeasured); the other 90 picked stars went back in the queue"}
+    - {label: Signals above the cutoff, n: 34, note: "on 10 stars; one upside-down signal passed the other tests but scored below the bar, so the frozen cutoffs (12.0 per season / 14.86 all data) stand"}
+    - {label: New signals, n: 26, note: "on 7 stars, not on NASA's lists; a further 8 signals match them, including the known planets TOI-4517.01 (1.209 d) and TOI-5094.01 (3.337 d), both outside the range"}
+    - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak once measured 12, wavy light between dips 8, secondary eclipse 3, inconsistent dips 2, odd/even 1"}
+  completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 34 on stars with light curves: found 27/34 (63-90%), also passed every cheap test 19/34 (39-71%). No TOI on these stars has a period in range. Source: searches/TTS-0146/data/injections.json, data/toi_recovery.csv"
   source: searches/TTS-0146/README.md
