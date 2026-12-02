@@ -1,0 +1,50 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "8b3d648a53abdbf094706eaef8836d7010c354c0",
+ "injection_seed": 2138,
+ "inputs": {
+  "searches/TTS-0145/data/inject.jsonl": "c482f1b63b8f6fbe8a146492fbbd165b81876d6c616e66a9fd4cd5439acae66a",
+  "searches/TTS-0145/data/injections.json": "190f313a07fb977e9d61121b66c99b8189b39bb46d3705e147001275e95b5239",
+  "searches/TTS-0145/data/known_lists_fetched.json": "6468e889fe9a9491724d668ec85d932927f101b196f51c00d50ba65568964583",
+  "searches/TTS-0145/data/leo_210170166_P0.97916.json": "f08b17621bd76f6d531c72261e12b03d797c1a99b58dbcde246eaa42e2002bbd",
+  "searches/TTS-0145/data/leo_210170166_P0.98053.json": "c9133c03b7aecbfc3fb0398b433806369b6ca9fa1c70712158ddfb134c62dd7e",
+  "searches/TTS-0145/data/nasa_batch_401_800.json": "4ab72fff836adf06e50e45c44a8e0befff6dbc73aa1eb19e950636391e8ef564",
+  "searches/TTS-0145/data/nasa_match.json": "e24eab215a104704527c2f9867d0c4707e6d6160efc7160887844fc320b36dd9",
+  "searches/TTS-0145/data/sample.csv": "4a7b8d0d8a8e69082fb45b9156929a928c063049644245e6e32de7a8f2bd5363",
+  "searches/TTS-0145/data/search.jsonl.gz": "73878167d07d48c5a428d92ac833fee816c86568beb71dae5a4f858ad2ab3d36",
+  "searches/TTS-0145/data/search_inv.jsonl.gz": "6408f8804e1755c896226475fcdb533ddf4a0007784188b3a80985ae75f91ff4",
+  "searches/TTS-0145/data/triage.jsonl.gz": "d691b30b2acb277701102ebf88c1f751ad41340767e1cbea0552cdbbf927842a",
+  "searches/TTS-0145/data/triage_inv.jsonl.gz": "e39b8d57969f741c921a981af71cef869151102e76b0330b38a92fafe4a8232a",
+  "searches/TTS-0145/numbers.json": "a18ee8796bdb5b19085c79c48385c43f9765da31a52aa579403b91726a7e6f2e"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.4.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "pool_rows": [
+  401,
+  800
+ ],
+ "python": "3.13.18",
+ "sample": "nasa-leftovers-b2",
+ "unmeasured": 0,
+ "utc": "2026-12-02T09:12:14Z"
+}

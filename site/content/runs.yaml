@@ -3982,3 +3982,34 @@
     - {label: Passed every cheap vetting test, n: 0}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 7/10 (40-89%), also passed every cheap gate 7/10 (40-89%). Source: searches/TTS-0144/data/injections.json"
   source: searches/TTS-0144/README.md
+- id: nasa-leftovers-b2-2026-12-02
+  number: TTS-0145
+  name: NASA leftovers, batch 2 (16 stars NASA's full-frame search flagged but never listed)
+  date: 2026-12-02
+  kind: planets
+  sample: "Pool rows 401-800 of the stars with a NASA TESS-SPOC full-frame detection report that are not TOIs or CTOIs (fixed random order); 16 had a planet-like signal on NASA's own numbers and were searched from scratch over 0.5-400 days"
+  result: "No candidate. 13 signals cleared the bar: 5 are on NASA's detection lists (TCEs), 7 failed cheap vetting tests (mostly a hidden second eclipse), and one, a shallow 0.98-day dip on TIC 210170166, passed every cheap test but then failed LEO-Vetter at both versions of its period, so it is ruled out. Only 2 of 40 planted fake planets got through the search and tests, so this negative is weak"
+  intro:
+    what: >-
+      Stars where NASA's own automatic search of the TESS full-frame pictures (TESS-SPOC) found a repeating dip, but
+      which never became official planet candidates (TOIs or CTOIs). About 108,700 stars sit in this leftover pile.
+    why: >-
+      Ember, one of the project's strongest candidates, came from this pile, so planets can slip through it. A real
+      small planet can be missed when nobody follows up an automatic detection; we check whether an independent
+      search agrees.
+    how: >-
+      We take the next 400 stars from the pile in a fixed random order and read NASA's report for each. Stars whose
+      NASA signal looks planet-sized are searched again from scratch with our toolkit; NASA's numbers only choose the
+      stars. The same search runs on each light curve flipped upside down, which can only find noise and sets the bar
+      a real signal must clear. Signals above the bar face cheap vetting tests (is there a hidden second eclipse, is
+      the light flat between dips, do odd and even dips match); anything that passes them goes on to LEO-Vetter, an
+      independent vetting tool. Forty fake planets planted in these stars' own light curves show what fraction the
+      search would catch. This is the second batch of 400.
+  funnel:
+    - {label: Stars searched, n: 16, note: "real and upside-down, chosen from 400 pool rows by NASA's own numbers (384 not planet-like, 0 unreadable)"}
+    - {label: Signals above the cutoff, n: 13, note: "on 9 stars; no upside-down signal passed the other tests, so the frozen cutoffs (12.0 per season / 14.86 all data) stand"}
+    - {label: New signals, n: 8, note: "the other 5 match NASA's detection lists (TCEs)"}
+    - {label: Passed every cheap vetting test, n: 1, note: "TIC 210170166, 0.979 d, about 170 ppm; the other 7 failed: secondary eclipse 4, odd/even 2, flatness 1"}
+    - {label: Passed LEO-Vetter, n: 0, note: "TIC 210170166 fails at 0.97916 d (false-positive flag) and at its exact period 0.98053 d (false-alarm flag)"}
+  completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): found 12/40 (18-45%), also passed every cheap test 2/40 (1-17%), close to batch 1 (8/40, 2/40): short full-frame data, and stars chosen for already having a strong signal. 8 of the 16 NASA signals were found again. Source: searches/TTS-0145/data/injections.json, data/nasa_match.json"
+  source: searches/TTS-0145/README.md
