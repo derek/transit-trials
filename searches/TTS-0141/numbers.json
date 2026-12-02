@@ -1,0 +1,100 @@
+{
+ "stars_searched": 16,
+ "stars_null": 16,
+ "search_errors": 0,
+ "triage_errors": 0,
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "frozen_v6": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_passing_other_gates": [
+  {
+   "tic": 219868662,
+   "P": 6.75,
+   "sde": 9.98,
+   "mode": "coherent"
+  },
+  {
+   "tic": 219868662,
+   "P": 26.1489,
+   "sde": 9.01,
+   "mode": "coherent"
+  }
+ ],
+ "null_peaks_vetted": 145,
+ "real_peaks_vetted": 133,
+ "real_rows_above_cut": 25,
+ "real_signals_above_cut": 5,
+ "stars_above_cut": 2,
+ "above_cut_known": 4,
+ "stars_known": [
+  219790149,
+  230120143
+ ],
+ "above_cut_new": 1,
+ "stars_new": 1,
+ "new_first_fail": {
+  "G1_oot": 1
+ },
+ "new_first_fail_by_period": {
+  "<5 d: G1_oot": 1
+ },
+ "held_for_recheck_g1oot_only": [],
+ "new_passed_all_cheap": [],
+ "real_long_best_below_cut": [],
+ "null_long_best_passing_other_gates": [
+  [
+   9.01,
+   219868662,
+   26.15
+  ]
+ ],
+ "new_detail": [
+  {
+   "tic": 230120143,
+   "P": 4.1604,
+   "sde": 23.7,
+   "mode": "semi",
+   "depth_ppm": 1273,
+   "first_fail": "G1_oot"
+  }
+ ],
+ "known_detail": [
+  {
+   "tic": 230120143,
+   "P": 0.7564,
+   "sde": 28.1,
+   "gate": [
+    "G0b_tce"
+   ]
+  },
+  {
+   "tic": 230120143,
+   "P": 6.4294,
+   "sde": 21.6,
+   "gate": [
+    "G0b_tce"
+   ]
+  },
+  {
+   "tic": 219790149,
+   "P": 0.5255,
+   "sde": 61.9,
+   "gate": [
+    "G0b_tce"
+   ]
+  },
+  {
+   "tic": 219790149,
+   "P": 0.5265,
+   "sde": 16.6,
+   "gate": [
+    "G0b_tce"
+   ]
+  }
+ ]
+}
