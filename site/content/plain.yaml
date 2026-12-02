@@ -635,3 +635,15 @@ TTC-0037:   # Sidecar
     - Check Gaia DR4's speed measurements, visit by visit, against the 12.9-day schedule.
     - Spectra that separate the two stars would show whether the companion is itself a pair of stars.
     - The ground-based light curves in different colours could show which of the two stars dims.
+TTC-0038:   # Mimic
+  glance:
+    - ["0.83 days", "between dips"]
+    - ["1.66 days", "the star's own brightness rhythm", "exactly twice the time between dips"]
+    - ["28 minutes", "how long each dip lasts", "a planet crossing this star would take about 2.3 hours"]
+    - ["500", "light-years away"]
+  answers:
+    real: A dip of about 0.02% shows in NASA's 2-minute light curves in every sector, but our own search, on the 10-minute light curves, does not find it.
+    here: Not settled. TESS cannot separate the bright star from a fainter, redder companion only 0.58 arcseconds away.
+    what: The star's light swings every 1.66 days, exactly twice the dip period, and dips gently at each dip. That is how a close pair of stars with two eclipses per orbit looks; the dip is also far too short for a planet crossing this star.
+    new: NASA has listed it as a planet candidate since 2020, with ground photometry, spectra and sharp images on record but no decision and no paper.
+  settled: The rhythm and the dip's length. The light repeats every 1.66 days, twice the dip period, and the dip lasts a fifth of the time a planet crossing this star would take. Gaia shows the bright star's speed barely changes, so the likely culprit is a pair of stars in the close companion.

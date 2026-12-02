@@ -2190,3 +2190,10 @@ def test_case_pages_show_the_test_report(built):
 def test_first_sentence_keeps_the_numbers():
     assert site_build.first_sentence('Odd and even eclipses are equal. More text.') == 'Odd and even eclipses are equal.'
     assert site_build.first_sentence('Depth 0.5 ± 0.1 ppt (source: a.csv)') == 'Depth 0.5 ± 0.1 ppt'
+
+
+def test_email_pattern_skips_package_versions():
+    # a DIPLO provenance file says "transit@0.2.0"; that is a package version, not an email address
+    assert not site_build.EMAIL.search('"code_version": "transit@0.2.0"')
+    assert site_build.EMAIL.search('contact someone@example.org')
+    assert site_build.EMAIL.search('a.b+c@mail.example.co.uk')

@@ -1,0 +1,70 @@
+{
+ "tic": 310231275,
+ "ra": 239.787552404303,
+ "dec": 32.3964163935465,
+ "epoch": "J2000 (TIC v8.2)",
+ "pm_mas_yr": [
+  42.28,
+  -102.94
+ ],
+ "fetched_utc": "2026-12-02T02:07:29Z",
+ "made_by": "site/tools/fetch_case_images.py",
+ "neighbours_from": "TIC v8.2 cone search at MAST",
+ "sky": {
+  "file": "sky.jpg",
+  "survey": "DSS2 colour (CDS/P/DSS2/color)",
+  "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=600&height=600&fov=0.06666666666666667&projection=TAN&coordsys=icrs&ra=239.787552404303&dec=32.3964163935465&format=jpg",
+  "fov_arcmin": 4.0,
+  "px": 600,
+  "north_up": true
+ },
+ "tess": {
+  "file": "tess.png",
+  "sector": 51,
+  "camera": 2,
+  "ccd": 1,
+  "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=239.787552404303&dec=32.3964163935465&y=11&x=11&sector=51",
+  "pixels": 11,
+  "arcsec_per_pixel": 21,
+  "frames": 1770,
+  "north_deg": 70.3,
+  "east_deg": 159.0,
+  "turned": {
+   "quarter_turns_ccw": 2,
+   "mirrored": true
+  },
+  "note": "Median of the sector's good full-frame images, soft (asinh) brightness scale."
+ },
+ "stars": [
+  {
+   "dx": 0.0,
+   "dy": 0.0,
+   "mag": 9.1,
+   "band": "TESS",
+   "role": "target",
+   "sky": [
+    0.5,
+    0.5
+   ],
+   "tess": [
+    0.5148,
+    0.5539
+   ]
+  },
+  {
+   "dx": -51.97,
+   "dy": 48.4,
+   "mag": 13.95,
+   "band": "TESS",
+   "role": "neighbour",
+   "sky": [
+    0.7165,
+    0.2983
+   ],
+   "tess": [
+    0.8016,
+    0.4319
+   ]
+  }
+ ]
+}
