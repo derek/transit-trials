@@ -4351,3 +4351,29 @@
     - {label: Transit-shaped dips, n: 0}
   completeness: "If the companion transits, TESS covered a crossing in 65-67% of Gaia-allowed timings (TESS-SPOC) or 78-84% (with QLP sectors 89-90). Planted dips found: 0.7% deep 37/40 (80-97%) and 24/25 (80-99%); 0.45% deep 21/25 (65-94%). Transit chance from Gaia alone 5.6-8.8%. Source: searches/TTS-0158/numbers.json"
   source: searches/TTS-0158/README.md
+- id: stutter-companion-2026-12-02
+  number: TTS-0157
+  name: Looking for Stutter's hidden second planet (TOI-1434.01)
+  date: 2026-12-02
+  kind: planets
+  sample: "One star: TIC 138588540 (HD 102121), home of Stutter (TTC-0040, TOI-1434.01), whose 29.87-day dips arrive up to 4 hours off schedule"
+  result: "No second planet identified. A second planet can explain the timing shifts, but six dip times allow it at many orbits (about 10 to 400 days), mostly Neptune- to Jupiter-mass. In the same plane most of those would have shown their own dips, and none are there, so it probably orbits at a slight tilt. Published speeds rule out only the heaviest matches (above about 1.3 Jupiter masses) and Gaia DR4 only companions of several Jupiter masses or more. No lone dip passes the single-dip tests"
+  intro:
+    what: >-
+      Stutter is a NASA planet candidate about twice Earth's size whose dips keep a 30-day beat, except that two of
+      six arrive 3 to 4 hours late. A second, unseen planet tugging on it is the usual cause of such shifts.
+    why: >-
+      The pattern of the dip times carries the second planet's period and mass. Finding it would turn a stuck
+      candidate into a two-planet system worth following up.
+    how: >-
+      We simulated both planets' orbits in full for second planets of 5 to 400 days and kept those whose tugging
+      matches the six measured dip times. For each match we checked whether it would have crossed the star in the
+      TESS data, searched the light curve for any lone dip (real and upside down), compared the matches with Gaia
+      DR4 and published speed measurements, and predicted when the next dips should come.
+  funnel:
+    - {label: Stars searched, n: 1, note: "SPOC 2-minute light curve, Sectors 14, 15, 21, 41, 48, 75, with Stutter's own dips blanked; real and upside down"}
+    - {label: Second-planet orbits that match the dip times, n: 1287, note: "in 41 of 120 period slices from 5 to 400 days (the optimiser is not complete: a re-run changed the answer in 4 of 6 slices)"}
+    - {label: Allowed by the star's speed measurements, n: 1096, note: "191 heavier than about 1.3 Jupiter masses ruled out (ground-based speeds, scatter 26 m/s)"}
+    - {label: Lone dips passing the single-dip tests, n: 0, note: "strongest real event (Sector 48, SES 10.6) sits at a data gap's edge"}
+  completeness: "Information only, not a search for new planets. In the same plane, 201 of 231 tested matches (87%) would have shown their own dips (290 to 31,000 ppm) inside the TESS data and the light shows none; the 30 left all cross in data gaps. Source: searches/TTS-0157/data/cdips_all_six_0.94.json, data/summary_all_six_0.94.json"
+  source: searches/TTS-0157/README.md
