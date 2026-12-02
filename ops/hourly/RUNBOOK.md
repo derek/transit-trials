@@ -35,6 +35,17 @@ or `import transit` fails, stop and say so in the ledger (never run on another v
 `/mnt/project-files/shared-data/`, set by the same `LCCACHE_*` variables as before.
 
 ## 1. Pick a fresh target
+- **NASA leftovers batch (Derek, 2 Dec 2026).** Runs that start in the 02, 08, 14 or 20 UTC hour (6 PM, midnight,
+  6 AM and noon Pacific) take a NASA leftovers batch instead of anything below, Gaia focus included. These are stars
+  NASA's full-frame search (TESS-SPOC) flagged that never became a TOI or CTOI; Ember was one. Steps:
+  `python3 tools/nasa_leftovers.py claim --session <your session id>` prints the batch's pool rows, then
+  `python3 tools/nasa_leftovers.py screen START END` reads NASA's report for each star and writes
+  `/mnt/project-files/hourly-searches/nasa-leftovers/batch_START_END.json` with its planet-like stars (about 12 of
+  400). Search those stars with DIPLO from scratch, upside-down run included, like any other hunt; NASA's numbers
+  only chose them. Every survivor's NASA lists check will say NASA logged the dip: that is expected, so write
+  "NASA's automatic search logged it, but it was never listed as a candidate", never "new detection". Record the
+  pool rows in the ledger "Done" line and the search README. If `pool.csv` is missing, rebuild it with
+  `python3 tools/nasa_leftovers.py build` (about 5 minutes) before claiming.
 - Read `/mnt/project-files/hourly-searches/LEDGER.md`, project memory, `searches/README.md` and `site/content/runs.yaml`
   in derek/transit-trials. Never repeat a search already listed there (same method on the
   same kind of star in the same region/sample).
