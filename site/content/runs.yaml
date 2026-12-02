@@ -4270,3 +4270,30 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failure: odd/even 4, secondary eclipse 3"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): found 9/40 (12-38%), also passed every cheap test 2/40 (1-17%); none of 20 planted 1-2 Earth-radius planets was found (under 15%). 7 of the 11 NASA signals were found again. Source: searches/TTS-0154/data/injections.json, data/nasa_match.json"
   source: searches/TTS-0154/README.md
+- id: gaia-dr4-lowmass-companions-qlp-s1-2026-12-02
+  number: TTS-0155
+  name: Brown-dwarf and giant-planet companions from Gaia, part 2 (the stars without NASA light curves, timed with Gaia DR4)
+  date: 2026-12-02
+  kind: stars
+  sample: "The 271 Gaia DR3 hosts of companions under 80 Jupiter masses that TTS-0042 could not measure (no TESS-SPOC light curve); MIT QLP light curves for 241 of them, with transit times predicted from Gaia DR4 orbits for 257"
+  result: "No transit found, and almost none was expected: about 0.2 transits should fall in the data even if every check were perfect, because the orbits are long and Gaia DR4's tilts are not yet precise enough to pick out the edge-on ones. No dip passed the quality tests and beat the upside-down bar. Clean negative, not a strong limit"
+  intro:
+    what: >-
+      Brown dwarfs (failed stars, 13 to 80 times Jupiter's mass) and giant planets that Gaia found by the wobble they
+      cause in their star, checked for a dip when the companion passes in front.
+    why: >-
+      A transiting brown dwarf gives both its size and its mass, and few are known. Our first look (TTS-0042) skipped
+      271 of these stars because NASA's standard TESS light curves don't cover them, and Gaia's fourth data release
+      (2 December 2026) now says when each companion would have to cross its star.
+    how: >-
+      We used MIT's Quick-Look Pipeline light curves for these stars, ran our single-dip finder on them and on the same
+      light curves flipped upside down (which sets the bar a real dip must clear), applied the frozen quality tests, and
+      checked whether any dip fell where Gaia DR4's orbit predicts a crossing. Fake Jupiter- and Saturn-size dips planted
+      in every light curve measured what we could catch.
+  funnel:
+    - {label: Stars searched, n: 241, note: "QLP light curves, real and upside-down; 30 of the 271 have no usable QLP light curve (not measured)"}
+    - {label: Dips found, n: 1257, note: "strength above 5; most at the edge of a data gap"}
+    - {label: Passed quality checks, n: 39, note: "29 inside a predicted DR4 crossing window (39 upside-down dips also were: chance, the windows are wide)"}
+    - {label: Above the upside-down bar, n: 0}
+  completeness: "Fakes found and passed: Jupiter-size 116/241 (42-54%), Saturn-size 78/241 (27-39%). Expected transits in the data from each star's DR4 tilt: 0.21. Source: searches/TTS-0155/numbers.json"
+  source: searches/TTS-0155/README.md
