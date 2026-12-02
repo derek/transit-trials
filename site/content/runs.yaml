@@ -4270,3 +4270,30 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failure: odd/even 4, secondary eclipse 3"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): found 9/40 (12-38%), also passed every cheap test 2/40 (1-17%); none of 20 planted 1-2 Earth-radius planets was found (under 15%). 7 of the 11 NASA signals were found again. Source: searches/TTS-0154/data/injections.json, data/nasa_match.json"
   source: searches/TTS-0154/README.md
+- id: gj82-dr4-companion-check-2026-12-02
+  number: TTS-0156
+  name: Does Gaia DR4 see the giant planet suggested for GJ 82?
+  date: 2026-12-02
+  kind: planets
+  sample: "Follow-up, not a new search: one star, GJ 82 (TIC 445501347), which Destriez et al. 2026 list as a possible giant planet on a wide orbit from its Gaia DR3 wobble; compared with 1,021 stars of similar brightness in the same patch of sky"
+  result: "Gaia DR4 shows no sign of a companion: no orbit, no acceleration, and the extra wobble seen in DR3 is gone (RUWE 1.31 to 1.07). Next to similar stars, GJ 82's wobble and its change in motion between DR3 and DR4 look ordinary, while stars with known DR4 companions stand out on the same measures. Not ruled out: a light planet or a very wide orbit could still hide"
+  intro:
+    what: >-
+      A check of someone else's suggestion: a 2026 paper listed GJ 82, a flaring red dwarf about 43 light-years away,
+      as a possible giant planet on a wide orbit, because the star seemed to wobble slightly in Gaia's third data
+      release.
+    why: >-
+      Gaia's fourth data release (2 December 2026) watched the star for twice as long. A real planet's wobble should
+      show up more clearly with more data, so DR4 is a direct test of the hint. The star came up in our own deep
+      tests of a 14.8-hour dip signal on it (ruled out, TTS-0123).
+    how: >-
+      We looked GJ 82 up in every DR4 table that lists companions, then compared two signs of a hidden partner (how
+      badly a straight-line path fits the star's positions, and how much its measured motion changed between the two
+      releases) with about 1,000 similar stars nearby. As a control, the stars that DR4 does give a companion should
+      stand out on the same two measures, and they do.
+  funnel:
+    - {label: Stars checked, n: 1, note: "GJ 82; 1,021 comparison stars (same DR3 bulk file, within 1 mag, same id in DR4)"}
+    - {label: DR4 companion solutions, n: 0, note: "no orbit, acceleration or other non-single-star row; not on Gaia's own exoplanet candidate list"}
+    - {label: Unusual next to similar stars, n: 0, note: "RUWE higher than 66% of them; motion change 1.2 sigma after calibration, 44% change as much"}
+  completeness: "No formal limit: we did not refit DR4's individual positions or plant fake wobbles (not measured). Rough estimate only: a Jupiter-mass planet would move the star 0.19 mas at 1 au and 0.38 mas at 2 au, several times DR4's remaining excess noise (0.046 mas). Control: stars with DR4 companion solutions sit at the 81st (RUWE) and 85th (motion change) percentiles, the rest at the 40th and 41st. Source: searches/TTS-0156/data/numbers.json"
+  source: searches/TTS-0156/README.md
