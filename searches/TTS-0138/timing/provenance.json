@@ -1,0 +1,45 @@
+{
+ "calibration": {},
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "eb0145785d24743b90d145d0f8cc8b13cb03eb5c",
+ "inputs": {
+  "searches/TTS-0138/timing/data/check_31d.json": "d66db9673138e96bbaf51a2b4673bed3f1f6feb53f32d9c6e756525017ffdae0",
+  "searches/TTS-0138/timing/data/inject_masked.json": "8f904a253ae620cfa2255b698d7423c44567c973126c6c269a70c72030411754",
+  "searches/TTS-0138/timing/data/on_schedule_check.json": "149f5ef0dba419b1f9e209c3a1166be1a43f36db98c7e87084ba5698fe28cfe4",
+  "searches/TTS-0138/timing/data/s74_unmeasured.json": "3baa1cd03979770f451f5fb680da62fca57885ee886de99eac68e578fc557fb4",
+  "searches/TTS-0138/timing/data/search_masked.json": "9ad3051b32a29fbb5f68345e5bc41ae3caa397e81dc436745bcfc6d6e82d1ea9",
+  "searches/TTS-0138/timing/data/times.json": "3d386e1833f82f26538c70ce4246b41368984dafc4d19d258ec2055dd45d6f99",
+  "searches/TTS-0138/timing/data/timing_model.json": "58e97c63da20cf00113b409ffcd575c0f6e4acee6974df2db8b3a3fcdd15cc9d",
+  "searches/TTS-0138/timing/data/two_objects.json": "a78f9083acc5bd0d4d81d32aba3d5c0ff0927c1c105e236b83582f148a2b44d7",
+  "searches/TTS-0138/timing/scripts/check_31d.py": "e71595e87c66e70078191fea363ae06a6506be4ff14432beee27e30d1c9641f5",
+  "searches/TTS-0138/timing/scripts/fit_times.py": "5a1346602a61c5234927259e610892988c2b0c7d184006d31e680a53857d7353",
+  "searches/TTS-0138/timing/scripts/inject_masked.py": "d40563d6a737391fbe062e82dcaea9a45f6fb7cce59b04a92f83a3f8a70914b7",
+  "searches/TTS-0138/timing/scripts/on_schedule_check.py": "f309dadd8066ee3f9970b4fc3678329d02142a925b3c45f823abf3386e301abf",
+  "searches/TTS-0138/timing/scripts/s74_photometry.py": "f57685a228ccd18b0589dc9a3c07e2218d9e7c105cbb8e8cb9e5e8bdc8b9f677",
+  "searches/TTS-0138/timing/scripts/search_masked.py": "4dcf514f5300a4067587cf67f8c8b14d7d187402bdc4897c305ad7027ae803b4",
+  "searches/TTS-0138/timing/scripts/timing_model.py": "892af3f508c7ad3d5f2d35f2330fc90048c2386b2560e3bd7e92a39379403c1f",
+  "searches/TTS-0138/timing/scripts/two_objects.py": "c4d8b4971dbbc7ef21cdee1cffd26eb6446ed465d5e4f0813f2b9812a56e0f86"
+ },
+ "model": "claude-opus-5-5",
+ "note": "Timing follow-up for TOI-1434.01 (TTC-0040), 2 Dec 2026: scripts in timing/scripts run from the repository root in README order; DIPLO 0.2.0 data loader (transit.data) and periodic.search",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-02T04:18:42Z"
+}
