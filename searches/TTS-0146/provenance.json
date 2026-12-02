@@ -1,0 +1,44 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "-"
+ ],
+ "fake_seed": 3012,
+ "git_dirty": true,
+ "git_sha": "4bd4baef5c9cbdb49176410137c37ef96025c523",
+ "inputs": {
+  "searches/TTS-0143/data/not_yet_searched.csv": "c193dedcb316c0c9d6d1e42f55ffc36043facb7d4c0d937a8984ab26fb3c57a8",
+  "searches/TTS-0146/data/inject.jsonl": "b1625d31f107fb72f8d2c2fbcc6df70600cb4ab03c407793f5c8c020e261e33f",
+  "searches/TTS-0146/data/known_lists_fetched.json": "6468e889fe9a9491724d668ec85d932927f101b196f51c00d50ba65568964583",
+  "searches/TTS-0146/data/not_yet_searched.csv": "44a47a4e242f02ffa067576ffd39e7f4e8e8a1d0d349ca377b3dad70877487a3",
+  "searches/TTS-0146/data/picked.csv": "d7e392f57e78d86f238b639edf9c638c587f3b001ce5b437de89ae19d805e597",
+  "searches/TTS-0146/data/sample.csv": "d24f3b2bce53dc7c1d0ee713b6e84244e69296678f71aa1bdd52d17cfe98ebda",
+  "searches/TTS-0146/data/search.jsonl.gz": "797b6e65e062d774c806a6ab10d7bb32899acd6572d3a22146d3446aadd7ea48",
+  "searches/TTS-0146/data/search_inv.jsonl.gz": "3e91729bb666f37247fc5db11db65d2be660bbc2411d7825c44060751757afdb",
+  "searches/TTS-0146/data/toi_in_sample.csv": "9e220c1cae6f431a2a94298bc18ccca4dbf89044fc52a80ab5f2a440dcc17891"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.4.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "partial": "search done for 210 of 300 picked; vetting not run (Gaia look-ups failing), queued",
+ "python": "3.13.18",
+ "sample": "usp-kmdwarfs-s12",
+ "unmeasured": 26,
+ "utc": "2026-12-02T10:31:47Z",
+ "verdict_runs": []
+}
