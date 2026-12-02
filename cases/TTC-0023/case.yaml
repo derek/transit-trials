@@ -14,16 +14,23 @@ sources:
     url: "https://ui.adsabs.harvard.edu/abs/2022A&A...663A.101P"
     fetched: 2026-11-27
     claim: "Gaia DR3 lists this star as a possible transiting-planet host: 24 points in transit, period 2.8317 days, depth 11.9 mmag."
-publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24694981)", date: 2026-11-30, go_ahead: 2026-11-30, url: "https://doi.org/10.5281/zenodo.24694981", note: "The light curve, transit fit, vetting-test results, false-positive scores and the 28 Nov predictions are archived there as a dated record, published two days before Gaia DR4 so the predictions are on record before the data. It credits Gaia DR3, which flagged the star first, and the TESS Ten Thousand Catalog listing. Nothing has been sent to ExoFOP, a journal or any catalogue."}
+  - label: "DTARPS-S Analysis List, which first listed the TESS dips (Melton et al. 2024, AJ 167, 202, Table 3)"
+    url: "https://ui.adsabs.harvard.edu/abs/2024AJ....167..202M/abstract"
+    fetched: 2026-12-02
+    claim: "An automated search of TESS's first year lists this star among 7,377 unvetted signals, with a period of 2.11555 days, depth 0.50% and a classifier score of 0.82. The star is not in the vetted catalogue of the follow-up paper (Melton et al. 2024, AJ 167, 203), which does not say why."
+publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24694981)", date: 2026-11-30, go_ahead: 2026-11-30, url: "https://doi.org/10.5281/zenodo.24694981", note: "The light curve, transit fit, vetting-test results, false-positive scores and the 28 Nov predictions are archived there as a dated record, published two days before Gaia DR4 so the predictions are on record before the data. It credits Gaia DR3, which flagged the star first, and the TESS Ten Thousand Catalog listing; it does not mention the DTARPS-S listing of the TESS dips, which we found on 2 Dec 2026. Nothing has been sent to ExoFOP, a journal or any catalogue."}
 headline: A giant-sized dip every 2.12 days on an F-type star that Gaia flagged. It passes every test we can run, including the giant-planet checks; only radial velocities can say whether it is a planet or a small star.
 summary: |
   **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
-  of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
-  found (ADS, 27 Nov 2026), it has not been published as a planet candidate.
+  of Gaia candidates, not a planet paper). An automated search of TESS's first year, DTARPS-S, had also already seen
+  the TESS dips: it lists the star at 2.1156 days among 7,377 unvetted signals (Melton et al. 2024, AJ 167, 202).
+  That team's own vetting did not keep it in their catalogue of 462 candidates (AJ 167, 203), and the paper does not
+  say which check removed it. What this project adds is the period from six TESS sectors and the vetting tests. As far
+  as we found (checked again 2 Dec 2026), no paper has put it forward as a vetted planet candidate.
 
   Gaia flagged this star as dipping every 2.83 days. TESS shows the dip clearly, 1.08% deep, but every 2.1239 days:
-  Gaia's sparse sampling picked a wrong alias (2.83 is 4/3 of 2.12). It is not a NASA candidate, not on SPOC's own
-  list, and we found no paper that names it.
+  Gaia's sparse sampling picked a wrong alias (2.83 is 4/3 of 2.12). It is not a NASA candidate and not on SPOC's own
+  list.
 
   If the dip is on this star, the body crossing it is about 13-16 Earth radii (1.2-1.4 times Jupiter). That is too
   big for our small-planet gates, which reject anything over 8 Earth radii. Judged with the giant-planet gate set
@@ -43,7 +50,7 @@ facts:
   - {label: TRICERATOPS FPP, value: "mean 0.025 over 20 runs (range 0.014 to 0.033); NFPP about 0", source: searches/TTS-0041/data/deep_info/93622019_triceratops_20runs_2026-11-28.json}
   - {label: Search score, value: "SDE 145 (cutoff 12.0; best upside-down signal 10.1)", source: searches/TTS-0041/numbers.json}
 tests:
-  - {test: known, outcome: info, result: "Not a TOI or CTOI, not a NASA confirmed planet, not in T16, no SPOC detection (lists fetched 26-27 Nov 2026). MAST holds no TESS-SPOC full-frame light curve or detection report for this star, so NASA's full-frame search never ran on it (searches/TTS-0041/data/ffi_tce_check.json, 27 Nov). Listed by Gaia DR3 as a transit candidate. No paper names it (ADS, 27 Nov)."}
+  - {test: known, outcome: info, result: "Not a TOI or CTOI, not a NASA confirmed planet, not in T16, no SPOC detection (lists fetched 26-27 Nov 2026). MAST holds no TESS-SPOC full-frame light curve or detection report for this star, so NASA's full-frame search never ran on it (searches/TTS-0041/data/ffi_tce_check.json, 27 Nov). Listed by Gaia DR3 as a transit candidate. Listed at 2.1156 days among the 7,377 unvetted DTARPS-S signals (Melton et al. 2024, AJ 167, 202, Table 3), but not in that team's vetted catalogue (AJ 167, 203); found 2 Dec 2026, after the first look-up missed it because the table is not in ADS full text or VizieR."}
   - {test: null_run, outcome: pass, result: "Search score 145 against a cutoff of 12.0; no upside-down light curve in this sample passed the other gates above 10.1."}
   - {test: independent, outcome: pass, result: "Gaia saw the same dips with a different instrument (11.9 mmag, at an alias of the TESS period)."}
   - {test: odd_even, outcome: pass, result: "Odd dips 10,810 ± 270 ppm, even dips 11,130 ± 280 ppm: 0.3 sigma apart."}
@@ -91,8 +98,8 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-27, verdict: survives, why: "Passed the new giant-planet tests and every deep test."}
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
 literature:
-  checked: '2026-11-28'
-  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json)
+  checked: '2026-12-02'
+  searched: ADS full text on the TIC number, TOI number and the star's other names, SIMBAD, VizieR, ExoFOP and MAST; repeated by the scripted look-up tools/literature.py on 28 Nov (literature/literature_lookup.json). On 2 Dec 2026 the DTARPS-S tables were checked by hand (the Paper I machine-readable table from the journal, and VizieR J/AJ/167/203 for Paper II), which the scripted look-up does not reach.
   items:
   - label: Panahi et al. 2022, The detection of transiting exoplanets by Gaia (method behind the Gaia DR3 transit
       list)
@@ -114,6 +121,19 @@ literature:
     id: 2025ApJS..279...50K
     says: Lists TIC 93622019 among about 900,000 unvetted, unvalidated TESS targets where a neural network saw
       eclipse-like features; it gives no period or classification.
+  - label: Melton et al. 2024, AJ 167, 202 (DTARPS I, DTARPS-S Analysis List, Table 3)
+    url: https://ui.adsabs.harvard.edu/abs/2024AJ....167..202M/abstract
+    id: 2024AJ....167..202M; doi:10.3847/1538-3881/ad29f0; arXiv:2302.06700
+    says: Lists TIC 93622019 among 7,377 unvetted TESS signals from the first year (period 2.11555 days, depth 0.0050,
+      signal-to-noise 54, classifier score 0.82). The paper says this list is dominated by false alarms and false
+      positives. It gives no DTARPS-S candidate number for this star.
+  - label: Melton et al. 2024, AJ 167, 203 (DTARPS II, 462 vetted candidates and 310 Galactic-plane objects)
+    url: https://ui.adsabs.harvard.edu/abs/2024AJ....167..203M/abstract
+    id: 2024AJ....167..203M; doi:10.3847/1538-3881/ad29f1; arXiv:2302.06724
+    says: The star is in neither of its two tables (VizieR J/AJ/167/203, checked 2 Dec 2026), so this team's vetting
+      did not keep it. The paper gives reasons only in aggregate; its first step, a crowding and centroid check, removed
+      about three quarters of the list and nearly all stars near the Milky Way's plane (this star is 8.8 degrees from
+      it).
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began.", doi: 10.5281/zenodo.24694981}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
