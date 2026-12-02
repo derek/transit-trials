@@ -4154,3 +4154,32 @@
     - {label: Dip seen by Gaia (test N6 pass), n: 10, note: "no case failed; 4 more were too shallow for Gaia's snapshots (unmeasured)"}
   completeness: "Gaia DR4 epoch photometry from ESA's DataLink service, 2 Dec 2026 15:52-16:05 UTC (5 stars reused from earlier 2 Dec downloads); 2,135 of 2,409 forecast looks found in DR4. The 3 ruled-out control cases were all unmeasured, so this run cannot tell how often the test would pass a dip that is really on another star. Cases TTC-0026 on have no look-time list yet. Source: searches/TTS-0150/data/n6_results.json"
   source: searches/TTS-0150/README.md
+- id: gaia-dr4-star-sizes-cases-2026-12-02
+  number: TTS-0151
+  name: Do Gaia DR4's new star sizes change our planet sizes? (Gaia DR4 check of every case)
+  date: 2026-12-02
+  kind: stars
+  sample: "All 41 case stars (TTC-0001 to TTC-0041), by their Gaia DR4 ids; 22 cases quote a star size to compare"
+  result: "No headline number changes. Gaia DR4 gives a star size for all 41 case stars; for the 22 cases that quote one, the two agree within 5% for 11 and within 10% for 18, with DR4 slightly larger overall (median ratio 1.03). Only Duet differs by more than the flag rule allows, and there DR4's own fit looks wrong (it treats a 4,000 K K dwarf as a 6,000 K star). Ember (+11%), Whisper (+13%) and Goliath (+15%, already shown on its page) differ by more than 10% but within DR4's error range. Information only"
+  intro:
+    what: >-
+      A check of every case's star size against the new sizes in Gaia's fourth data release (DR4, out 2 December 2026).
+      A planet's size is not measured directly: TESS sees what fraction of the starlight is blocked, and the planet's
+      size follows from that fraction and the size of the star.
+    why: >-
+      If a star is 10% bigger than we assumed, its planet is 10% bigger too. Gaia DR4 works out star sizes from each
+      star's distance, brightness and colours, so it is a second opinion on the number behind every planet size we
+      quote.
+    how: >-
+      Gaia's query services were overloaded on release day, so we read the star sizes straight from Gaia's bulk
+      download files, fetching only the small part of each file that holds a case star. We compared each case's star
+      size with Gaia's, rescaled the planet size by the same ratio, and flagged differences larger than 10% and larger
+      than three times Gaia's own error. Where Gaia's fit is itself doubtful (no mass given, or a temperature far from
+      the star's known one) we say so.
+  funnel:
+    - {label: Stars searched, n: 41, note: "every case star, looked up in Gaia DR4's star-parameter table; no light curves searched; 0 unmeasured"}
+    - {label: With a DR4 star size, n: 41, note: "FLAME radius for all 41"}
+    - {label: Case quotes a star size to compare, n: 22, note: "the other 19 are mostly multiple-star systems"}
+    - {label: Flagged (over 10% and 3x DR4's error), n: 1, note: "Duet, where DR4's temperature looks wrong; no headline number changed"}
+  completeness: "Gaia DR4 ap_xp read from ESA's bulk Parquet files (cdn.gea.esac.esa.int) on 2 Dec 2026 17:55 UTC, because ESA, Heidelberg and Potsdam query services were all refusing or down. Our own error bars were not used, so the flag rule is looser than the frozen DR3 check. Source: searches/TTS-0151/data/b6_result.csv"
+  source: searches/TTS-0151/README.md

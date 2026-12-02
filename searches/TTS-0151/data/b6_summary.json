@@ -1,0 +1,24 @@
+{
+ "cases": 41,
+ "dr4_radius": 41,
+ "with_case_radius": 22,
+ "median_ratio": 1.0312512779661018,
+ "ratio_16_84": [
+  0.9969249052304884,
+  1.1027611437288725
+ ],
+ "within_5pct": 11,
+ "within_10pct": 18,
+ "flagged": [
+  {
+   "number": "TTC-0008",
+   "code_name": "Duet",
+   "rstar_case": 0.62,
+   "rstar_dr4": 0.777,
+   "ratio": 1.253,
+   "rp_case_re": 1.45,
+   "rp_dr4_re": 1.816,
+   "dr4_caution": "DR4 temperature 6007 K vs 4010 K used by the case"
+  }
+ ]
+}
