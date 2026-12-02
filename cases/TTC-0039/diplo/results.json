@@ -1,0 +1,245 @@
+{
+ "tic": 270341214,
+ "diplo_version": "0.2.0",
+ "period_asked": 29.754,
+ "config": {
+  "name": "full",
+  "version": 1,
+  "sha256": "5c2349839889ce9ece00933f4e568533aaa30f14eaabaeb8b13169875f9fcdda",
+  "shipped": true,
+  "extends": "quick@1",
+  "steps": [
+   "search",
+   "quick_tests",
+   "deep_tests",
+   "triceratops"
+  ],
+  "cutoffs": {
+   "periodic": "periodic_gates_v7.yaml",
+   "deep": "deep_tests_v8.yaml"
+  },
+  "rules": null,
+  "reporters": [
+   "plain-english",
+   "json"
+  ],
+  "files": [
+   "shipped: full_v1.yaml",
+   "shipped: quick_v1.yaml"
+  ]
+ },
+ "sectors_without_light_curve": [
+  67,
+  93,
+  94,
+  95
+ ],
+ "sectors": [
+  1,
+  13,
+  27,
+  28,
+  39,
+  66,
+  68
+ ],
+ "source": "TESS-SPOC and SPOC light curves (QLP-only stars are not covered yet)",
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_signals_passing_other_gates": 0,
+ "seconds_search": 39,
+ "result": "measured",
+ "why": "10 tests within their cutoffs, 3 outside (Flat outside the dips, Not one glitch and Planet-sized)",
+ "summary": {
+  "within": 10,
+  "outside": 3,
+  "not_measured": 0,
+  "info": 2
+ },
+ "signals": [
+  {
+   "vet": {
+    "P": 29.75364346425027,
+    "t0": 1333.430179983622,
+    "dur_h": 8.783151964005876,
+    "depth_ppm": 2423.1374128181474,
+    "snr": 87.78168794440579,
+    "sd": 0.00025659915062561337,
+    "sde": 22.015257800961567,
+    "search_mode": "coherent",
+    "search_iter": 0,
+    "depth": 0.0030321184030640547,
+    "depth_e": 2.783208561054631e-05,
+    "odd": 0.002861835658759082,
+    "odd_e": 4.40063912810622e-05,
+    "even": 0.003145640232600333,
+    "even_e": 3.593106801995498e-05,
+    "sec05": -9.221115384905332e-05,
+    "sec05_e": 2.1383262552134447e-05,
+    "ntr": 7,
+    "max_ev_frac": 0.46793884841378225,
+    "depth_med_over_mean": 0.879027947699991,
+    "oe_sig_scatter": 0.41807303982332006,
+    "season_snr": [
+     16.78,
+     76.68,
+     61.96,
+     44.54
+    ],
+    "oot_chi2": 7.055724141480199,
+    "red_beta": 2.6290783496645878,
+    "oot_chi2_red": 1.0207856006683158,
+    "rotP": 3.87580831458179,
+    "rotPow": 0.04130062327933249
+   },
+   "cut": 14.86,
+   "above_cut": true,
+   "why": "10 tests within their cutoffs, 3 outside (Flat outside the dips, Not one glitch and Planet-sized)",
+   "checks": [
+    {
+     "test": "search.sde",
+     "outcome": "pass",
+     "value": 22.015257800961567,
+     "cut": "> 14.86",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "novelty.known_object",
+     "outcome": "info",
+     "value": 29.75364346425027,
+     "cut": "no period match",
+     "reason": "already known: matches a catalogued signal",
+     "extra": {}
+    },
+    {
+     "test": "novelty.spoc_tce",
+     "outcome": "info",
+     "value": 29.75364346425027,
+     "cut": "no period match",
+     "reason": "already known: matches a catalogued signal",
+     "extra": {}
+    },
+    {
+     "test": "vet.depth_positive",
+     "outcome": "pass",
+     "value": 0.0030321184030640547,
+     "cut": "> 0",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.snr",
+     "outcome": "pass",
+     "value": 87.78168794440579,
+     "cut": "> 7",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.odd_even",
+     "outcome": "pass",
+     "value": 0.41807303982332006,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.secondary",
+     "outcome": "pass",
+     "value": -4.31230517907329,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.oot_chi2",
+     "outcome": "fail",
+     "value": 7.055724141480199,
+     "cut": "< 3, or red-noise version < 3 and leftovers < 3% of the dip",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.rotation_alias",
+     "outcome": "pass",
+     "value": 3.87580831458179,
+     "cut": "not P,2P,P/2 with power>0.05",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.spot_echo",
+     "outcome": "pass",
+     "value": 7.67676,
+     "cut": "P not n x or 1/n x spin (n 3-25, 1/n 3-4) within 0.0005 with power>0.05",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.single_event",
+     "outcome": "fail",
+     "value": 0.46793884841378225,
+     "cut": "< 0.3",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.consistency",
+     "outcome": "pass",
+     "value": 0.879027947699991,
+     "cut": "> 0.5",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.season_snr",
+     "outcome": "pass",
+     "value": 16.78,
+     "cut": "each > 2",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.transit_count",
+     "outcome": "pass",
+     "value": 7.0,
+     "cut": ">= 3",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.size",
+     "outcome": "fail",
+     "value": 8.822876987352927,
+     "cut": "< 8",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.duration",
+     "outcome": "pass",
+     "value": 1.1898318100350556,
+     "cut": "between [0.25, 2.0]",
+     "reason": "",
+     "extra": {}
+    }
+   ],
+   "size_earth": null,
+   "plots": [
+    "fold.png",
+    "odd_even.png"
+   ]
+  }
+ ],
+ "lists_fetched_utc": {
+  "toi": "2026-12-01T07:17:51.029348+00:00",
+  "ctoi": "2026-12-01T07:17:52.538526+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z",
+  "t16": "2026-11-26T20:49:44Z",
+  "nasa_ps": "2026-12-01T22:49:30.415886+00:00"
+ },
+ "seconds_total": 40
+}

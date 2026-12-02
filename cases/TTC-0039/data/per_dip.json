@@ -1,0 +1,110 @@
+{
+ "P": 29.75364346425027,
+ "t0": 1333.430179983622,
+ "dur_h": 8.783151964005876,
+ "method": [
+  "For each predicted dip: a straight line is fitted to the light curve 0.6-2.5 dip-lengths either side of the",
+  "middle; depth = mean shortfall below that line in the middle 80% of the dip; error from the scatter outside.",
+  "A dip is listed as partial when fewer than half the expected points inside it exist."
+ ],
+ "dips": [
+  {
+   "epoch": 0,
+   "t_btjd": 1333.4302,
+   "sector": 1,
+   "cadence_min": 30.0,
+   "n_in": 14,
+   "n_out": 65,
+   "coverage_in": 1.0,
+   "depth_ppm": 5620,
+   "err_ppm": 50,
+   "snr": 113.0,
+   "partial": false,
+   "share_of_signal": 0.163
+  },
+  {
+   "epoch": 11,
+   "t_btjd": 1660.7203,
+   "sector": 13,
+   "cadence_min": 30.0,
+   "n_in": 10,
+   "n_out": 66,
+   "coverage_in": 0.71,
+   "depth_ppm": 5629,
+   "err_ppm": 68,
+   "snr": 82.3,
+   "partial": false,
+   "share_of_signal": 0.086
+  },
+  {
+   "epoch": 24,
+   "t_btjd": 2047.5176,
+   "sector": 27,
+   "cadence_min": 10.0,
+   "n_in": 40,
+   "n_out": 86,
+   "coverage_in": 0.95,
+   "depth_ppm": 3958,
+   "err_ppm": 120,
+   "snr": 32.9,
+   "partial": false,
+   "share_of_signal": 0.014
+  },
+  {
+   "epoch": 25,
+   "t_btjd": 2077.2713,
+   "sector": 28,
+   "cadence_min": 10.0,
+   "n_in": 42,
+   "n_out": 201,
+   "coverage_in": 1.0,
+   "depth_ppm": 5798,
+   "err_ppm": 38,
+   "snr": 150.6,
+   "partial": false,
+   "share_of_signal": 0.289
+  },
+  {
+   "epoch": 35,
+   "t_btjd": 2374.8077,
+   "sector": 39,
+   "cadence_min": 10.0,
+   "n_in": 28,
+   "n_out": 100,
+   "coverage_in": 0.66,
+   "depth_ppm": 4210,
+   "err_ppm": 70,
+   "snr": 60.0,
+   "partial": true,
+   "share_of_signal": 0.046
+  },
+  {
+   "epoch": 60,
+   "t_btjd": 3118.6488,
+   "sector": 66,
+   "cadence_min": 3.3,
+   "n_in": 117,
+   "n_out": 518,
+   "coverage_in": 0.93,
+   "depth_ppm": 5657,
+   "err_ppm": 49,
+   "snr": 116.2,
+   "partial": false,
+   "share_of_signal": 0.172
+  },
+  {
+   "epoch": 62,
+   "t_btjd": 3178.1561,
+   "sector": 68,
+   "cadence_min": 3.3,
+   "n_in": 125,
+   "n_out": 600,
+   "coverage_in": 0.99,
+   "depth_ppm": 5475,
+   "err_ppm": 41,
+   "snr": 134.0,
+   "partial": false,
+   "share_of_signal": 0.229
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "P_days": 29.7537,
+ "gaia_visits": 7,
+ "gaia_rv_amplitude_robust_kms": 1.6321678,
+ "gaia_rv_chisq_pvalue": 0.35878554,
+ "per_visit_noise_kms": 0.649,
+ "star_mass_range": [
+  1.13,
+  1.41
+ ],
+ "rows": [
+  {
+   "M1": 1.13,
+   "companion": "13 Jupiter masses",
+   "e": 0.0,
+   "K_kms": 0.78,
+   "p_spread_as_small_as_gaia": 0.16325
+  },
+  {
+   "M1": 1.13,
+   "companion": "13 Jupiter masses",
+   "e": 0.2,
+   "K_kms": 0.8,
+   "p_spread_as_small_as_gaia": 0.16155
+  },
+  {
+   "M1": 1.13,
+   "companion": "0.08 solar masses",
+   "e": 0.0,
+   "K_kms": 4.84,
+   "p_spread_as_small_as_gaia": 0.0
+  },
+  {
+   "M1": 1.13,
+   "companion": "0.08 solar masses",
+   "e": 0.2,
+   "K_kms": 4.94,
+   "p_spread_as_small_as_gaia": 0.0002
+  },
+  {
+   "M1": 1.13,
+   "companion": "0.2 solar masses",
+   "e": 0.0,
+   "K_kms": 11.36,
+   "p_spread_as_small_as_gaia": 0.0
+  },
+  {
+   "M1": 1.13,
+   "companion": "0.2 solar masses",
+   "e": 0.2,
+   "K_kms": 11.59,
+   "p_spread_as_small_as_gaia": 0.0
+  },
+  {
+   "M1": 1.41,
+   "companion": "13 Jupiter masses",
+   "e": 0.0,
+   "K_kms": 0.67,
+   "p_spread_as_small_as_gaia": 0.2066
+  },
+  {
+   "M1": 1.41,
+   "companion": "13 Jupiter masses",
+   "e": 0.2,
+   "K_kms": 0.69,
+   "p_spread_as_small_as_gaia": 0.20815
+  },
+  {
+   "M1": 1.41,
+   "companion": "0.08 solar masses",
+   "e": 0.0,
+   "K_kms": 4.21,
+   "p_spread_as_small_as_gaia": 0.0002
+  },
+  {
+   "M1": 1.41,
+   "companion": "0.08 solar masses",
+   "e": 0.2,
+   "K_kms": 4.3,
+   "p_spread_as_small_as_gaia": 0.00045
+  },
+  {
+   "M1": 1.41,
+   "companion": "0.2 solar masses",
+   "e": 0.0,
+   "K_kms": 10.0,
+   "p_spread_as_small_as_gaia": 0.0
+  },
+  {
+   "M1": 1.41,
+   "companion": "0.2 solar masses",
+   "e": 0.2,
+   "K_kms": 10.21,
+   "p_spread_as_small_as_gaia": 0.0
+  }
+ ],
+ "method": [
+  "Gaia DR3 measured this star's speed on 7 visits (rv_nb_transits) and reports their robust peak-to-peak spread",
+  "(rv_amplitude_robust) and the chance that a constant speed gives that much scatter (rv_chisq_pvalue). We draw 7",
+  "random visit times over Gaia DR3's 34 months, put a companion on the 29.75-day orbit (edge-on, because it",
+  "transits; circular, and also eccentricity 0.2 at random orientation), add Gaia's per-visit noise, and count how",
+  "often the spread comes out as small as Gaia's. Archival analysis; it assumes the dip is on this star."
+ ]
+}

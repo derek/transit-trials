@@ -649,6 +649,25 @@ TTC-0038:   # Mimic
     new: NASA has listed it as a planet candidate since 2020, with ground photometry, spectra and sharp images on record but no decision and no paper.
   settled: The rhythm and the dip's length. The light repeats every 1.66 days, twice the dip period, and the dip lasts a fifth of the time a planet crossing this star would take. Gaia shows the bright star's speed barely changes, so the likely culprit is a pair of stars in the close companion.
 
+TTC-0039:   # Limbo
+  glance:
+    - ["29.75 days", "between dips"]
+    - ["11 to 12×", "wider than Earth", "about Jupiter's size, if it is on this star"]
+    - ["8 hours", "how long each dip lasts"]
+    - ["490", "light-years away"]
+  answers:
+    real: The dip shows up in all seven TESS sectors from 2018 to 2023, far above what the star's upside-down light curve produces by chance.
+    here: The TESS pixels put the dip on this star, and sharp images rule out any neighbour bright enough to fake it, except one hiding within about 0.15 arcseconds.
+    what:
+      lead: Probably
+      text: Gaia's speed measurements show the star is steady, so no small star orbits it every 29.75 days; the false-positive score is 0.19%. But our toolkit's cleaning erases about half of this long dip, and on that cleaned light curve three quick tests and LEO-Vetter fail.
+    new: NASA listed it as a candidate in August 2018, among the very first; many observers have followed it up since, but nobody has published a mass or a decision.
+  change_mind: If Gaia DR4's speed measurements swing by several km/s every 29.75 days, or DR4 finds an orbit at that period, a star or brown dwarf makes the dip and we would rule it out.
+  next:
+    - Check Gaia DR4's dated speeds and orbit tables against the 29.75-day schedule.
+    - Precise speed measurements could weigh the object directly.
+    - Re-run our tests once the toolkit keeps long dips whole.
+
 TTC-0040:   # Stutter
   glance:
     - ["29.9 days", "between dips"]
@@ -669,4 +688,3 @@ TTC-0040:   # Stutter
     - Check Gaia DR4 for an orbit or a speed swing at the dip's period.
     - Fit each dip with its own time, then re-run the density, shape and false-positive tests.
     - New, well-timed dips would show whether the timing shifts are real.
-
