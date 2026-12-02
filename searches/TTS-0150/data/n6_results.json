@@ -1,0 +1,1253 @@
+{
+ "TTC-0001": {
+  "case": "TTC-0001",
+  "code_name": "Graze",
+  "verdict_case": "survives",
+  "kind": "eclipsing-binary",
+  "dr4_source_id": "5608963852462065664",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "primary": {
+    "predicted_looks": 120,
+    "matched": 110,
+    "in_dip_predicted": 4,
+    "in_dip_in_dr4": 4,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": 0.028153425,
+    "in_depths": [
+     0.04209,
+     0.04053,
+     0.01564,
+     0.00635
+    ],
+    "in_utc": [
+     "2015-10-09T19:27:16.998",
+     "2016-10-23T04:13:22.718",
+     "2017-11-06T12:36:45.974",
+     "2019-10-06T09:41:27.957"
+    ],
+    "in_offset_h": [
+     0.442,
+     -0.211,
+     -1.244,
+     -1.397
+    ],
+    "depth_meas": 0.0261512475130401,
+    "depth_err": 0.0022517838456893144,
+    "snr": 11.613569198971982,
+    "frac_of_tess": 0.9288833423656304,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.025742235419402126,
+     "depth_err": 0.0025304947108664815,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.0052
+    ]
+   },
+   "secondary": {
+    "predicted_looks": 120,
+    "matched": 110,
+    "in_dip_predicted": 7,
+    "in_dip_in_dr4": 7,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": 0.0243473,
+    "in_depths": [
+     0.02104,
+     0.01574,
+     0.02311,
+     0.03725,
+     0.03138,
+     0.02767,
+     0.01713
+    ],
+    "in_utc": [
+     "2014-09-22T20:51:34.794",
+     "2014-09-22T22:38:09.004",
+     "2014-12-06T17:31:13.581",
+     "2014-12-06T19:17:47.805",
+     "2016-01-10T02:38:18.014",
+     "2016-04-24T00:06:08.110",
+     "2019-04-02T05:20:16.463"
+    ],
+    "in_offset_h": [
+     -0.79,
+     0.987,
+     -1.157,
+     0.619,
+     -0.71,
+     0.665,
+     -0.911
+    ],
+    "depth_meas": 0.02475928535989269,
+    "depth_err": 0.001727039372095794,
+    "snr": 14.3362599370545,
+    "frac_of_tess": 1.0169211928999393,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.024358747757619925,
+     "depth_err": 0.0019164829816600512,
+     "N6": "pass"
+    }
+   }
+  },
+  "dr4_rows": 110,
+  "dr4_g_points": 110,
+  "looks_predicted": 120,
+  "looks_in_dr4": 110,
+  "baseline_n": 98,
+  "baseline_scatter_frac": 0.004414379301716648,
+  "baseline_median_err_frac": 0.0004026492268822527
+ },
+ "TTC-0002": {
+  "case": "TTC-0002",
+  "code_name": "Metronome",
+  "verdict_case": "survives",
+  "kind": "triple-star",
+  "dr4_source_id": "4760746504864058112",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "primary": {
+    "predicted_looks": 86,
+    "matched": 72,
+    "in_dip_predicted": 6,
+    "in_dip_in_dr4": 3,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": 0.04271533333333333,
+    "in_depths": [
+     0.06927,
+     0.02678,
+     0.04424
+    ],
+    "in_utc": [
+     "2015-03-11T16:41:47.854",
+     "2018-03-12T09:54:59.719",
+     "2018-07-17T02:05:22.737"
+    ],
+    "in_offset_h": [
+     0.225,
+     1.325,
+     0.916
+    ],
+    "depth_meas": 0.04676424029908277,
+    "depth_err": 0.0006557817390846632,
+    "snr": 71.31067779404175,
+    "frac_of_tess": 1.0947881392883767,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.04669888339268746,
+     "depth_err": 0.0007081422856167706,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.0022
+    ]
+   },
+   "secondary": {
+    "predicted_looks": 86,
+    "matched": 72,
+    "in_dip_predicted": 2,
+    "in_dip_in_dr4": 2,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": 0.0394228,
+    "in_depths": [
+     0.03555,
+     0.04658
+    ],
+    "in_utc": [
+     "2017-11-11T13:13:50.245",
+     "2019-07-02T09:20:18.053"
+    ],
+    "in_offset_h": [
+     -1.265,
+     -0.976
+    ],
+    "depth_meas": 0.04106681086906905,
+    "depth_err": 0.0007973240418335948,
+    "snr": 51.505797786591614,
+    "frac_of_tess": 1.041702032049196,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.040933709407011354,
+     "depth_err": 0.0008994140796924185,
+     "N6": "pass"
+    }
+   }
+  },
+  "dr4_rows": 76,
+  "dr4_g_points": 76,
+  "looks_predicted": 86,
+  "looks_in_dr4": 72,
+  "baseline_n": 66,
+  "baseline_scatter_frac": 0.0011108805652336026,
+  "baseline_median_err_frac": 0.0005727303115797902
+ },
+ "TTC-0003": {
+  "case": "TTC-0003",
+  "code_name": "Stowaway",
+  "verdict_case": "survives",
+  "kind": "eclipsing-binary",
+  "dr4_source_id": "5610556224480072448",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "primary": {
+    "predicted_looks": 133,
+    "matched": 125,
+    "in_dip_predicted": 3,
+    "in_dip_in_dr4": 2,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": 0.05702996666666667,
+    "in_depths": [
+     0.31983,
+     0.05554
+    ],
+    "in_utc": [
+     "2017-01-07T07:50:40.725",
+     "2017-01-07T09:37:14.917"
+    ],
+    "in_offset_h": [
+     0.635,
+     2.411
+    ],
+    "depth_meas": 0.1876830262481638,
+    "depth_err": 0.0035891468378196584,
+    "snr": 52.291821630284105,
+    "frac_of_tess": 3.290954514231941,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.1876062571220276,
+     "depth_err": 0.0036720079571867692,
+     "N6": "pass"
+    }
+   },
+   "secondary": {
+    "predicted_looks": 133,
+    "matched": 125,
+    "in_dip_predicted": 5,
+    "in_dip_in_dr4": 4,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": 0.0403187,
+    "in_depths": [
+     0.19421,
+     0.21057,
+     0.20734,
+     0.10943
+    ],
+    "in_utc": [
+     "2015-02-15T17:19:17.931",
+     "2015-09-15T13:33:20.916",
+     "2019-05-08T04:42:42.405",
+     "2019-10-07T07:56:12.771"
+    ],
+    "in_offset_h": [
+     1.227,
+     1.14,
+     1.174,
+     -1.847
+    ],
+    "depth_meas": 0.18038619128971545,
+    "depth_err": 0.0025587985687065824,
+    "snr": 70.49644059356216,
+    "frac_of_tess": 4.474008122526655,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.18038256928158825,
+     "depth_err": 0.002650409468552089,
+     "N6": "pass"
+    }
+   }
+  },
+  "dr4_rows": 128,
+  "dr4_g_points": 128,
+  "looks_predicted": 133,
+  "looks_in_dr4": 125,
+  "baseline_n": 119,
+  "baseline_scatter_frac": 0.0050336964184249326,
+  "baseline_median_err_frac": 0.0006117318688158639
+ },
+ "TTC-0004": {
+  "case": "TTC-0004",
+  "code_name": "Jitter",
+  "verdict_case": "survives",
+  "kind": "triple-star",
+  "dr4_source_id": "5283302527088185344",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "primary": {
+    "predicted_looks": 96,
+    "matched": 80,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4"
+   },
+   "secondary": {
+    "predicted_looks": 96,
+    "matched": 80,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4"
+   }
+  },
+  "dr4_rows": 84,
+  "dr4_g_points": 84,
+  "looks_predicted": 96,
+  "looks_in_dr4": 80,
+  "baseline_n": 77,
+  "baseline_scatter_frac": 0.0012961183893021254,
+  "baseline_median_err_frac": 0.00042573814250112716
+ },
+ "TTC-0005": {
+  "case": "TTC-0005",
+  "code_name": "Trinity",
+  "verdict_case": "survives",
+  "kind": "triple-star",
+  "dr4_source_id": "5280249737354083200",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "primary": {
+    "predicted_looks": 88,
+    "matched": 75,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 2,
+    "tess_depth_expected": 0.18666970000000002,
+    "in_depths": [
+     0.19486
+    ],
+    "in_utc": [
+     "2014-12-04T00:06:33.864"
+    ],
+    "in_offset_h": [
+     -0.435
+    ],
+    "depth_meas": 0.19486338705624273,
+    "depth_err": 0.0011405115624556238,
+    "snr": 170.85612585696578,
+    "frac_of_tess": 1.0438940388088838,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.19457705503883682,
+     "depth_err": 0.0016535562055738728,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.02132,
+     0.00183
+    ]
+   },
+   "secondary": {
+    "predicted_looks": 88,
+    "matched": 75,
+    "in_dip_predicted": 10,
+    "in_dip_in_dr4": 8,
+    "unsure_in_dr4": 6,
+    "tess_depth_expected": 0.13965201000000002,
+    "in_depths": [
+     0.15367,
+     0.06452,
+     0.1786,
+     0.16659,
+     0.11788,
+     0.09198,
+     0.1831,
+     0.17529
+    ],
+    "in_utc": [
+     "2016-02-16T00:15:30.959",
+     "2016-02-16T02:02:05.173",
+     "2016-06-22T22:42:55.060",
+     "2016-06-23T00:29:29.256",
+     "2017-07-06T02:56:11.720",
+     "2018-07-19T08:13:56.862",
+     "2018-10-26T08:31:38.418",
+     "2019-09-28T21:59:35.938"
+    ],
+    "in_offset_h": [
+     0.992,
+     2.768,
+     -0.998,
+     0.778,
+     -2.461,
+     -2.85,
+     -0.727,
+     0.653
+    ],
+    "depth_meas": 0.14145308301012016,
+    "depth_err": 0.00042648195560182546,
+    "snr": 331.67425057998094,
+    "frac_of_tess": 1.0128968642135558,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.1413175027428517,
+     "depth_err": 0.0004798631918776442,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.0346,
+     0.0261,
+     0.00119,
+     0.05881,
+     0.02002,
+     -0.00073
+    ]
+   }
+  },
+  "dr4_rows": 77,
+  "dr4_g_points": 77,
+  "looks_predicted": 88,
+  "looks_in_dr4": 75,
+  "baseline_n": 58,
+  "baseline_scatter_frac": 0.0011308049045530158,
+  "baseline_median_err_frac": 0.0005479047020484971
+ },
+ "TTC-0006": {
+  "case": "TTC-0006",
+  "code_name": "Carousel",
+  "verdict_case": "survives",
+  "kind": "triple-star",
+  "dr4_source_id": "5268829762908402560",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "primary": {
+    "predicted_looks": 85,
+    "matched": 72,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": 0.0158597,
+    "in_depths": [
+     0.01491
+    ],
+    "in_utc": [
+     "2015-09-20T10:00:13.432"
+    ],
+    "in_offset_h": [
+     -0.036
+    ],
+    "depth_meas": 0.014910142797203263,
+    "depth_err": 0.0046447156309907265,
+    "snr": 3.2101303894083397,
+    "frac_of_tess": 0.9401276693256028,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.01490260100542784,
+     "depth_err": 0.004731454286859163,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.01011
+    ]
+   },
+   "secondary": {
+    "predicted_looks": 85,
+    "matched": 72,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 2,
+    "tess_depth_expected": 0.0,
+    "in_depths": [
+     0.00998
+    ],
+    "in_utc": [
+     "2014-08-23T06:00:23.742"
+    ],
+    "in_offset_h": [
+     -0.027
+    ],
+    "depth_meas": 0.009979049276439778,
+    "depth_err": 0.0046447156309907265,
+    "snr": 2.1484736783145597,
+    "frac_of_tess": NaN,
+    "N6": "unmeasured",
+    "why": "dip too shallow for Gaia snapshots: neither 2/3 of the depth at >3 sigma nor under 1/3 at 3 sigma",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.00996389007248899,
+     "depth_err": 0.004682957141940399,
+     "N6": "unmeasured"
+    },
+    "unsure_depths_info_only": [
+     0.0095,
+     -0.00338
+    ]
+   }
+  },
+  "dr4_rows": 76,
+  "dr4_g_points": 76,
+  "looks_predicted": 85,
+  "looks_in_dr4": 72,
+  "baseline_n": 67,
+  "baseline_scatter_frac": 0.004610436818362356,
+  "baseline_median_err_frac": 0.00047381536537662787
+ },
+ "TTC-0007": {
+  "case": "TTC-0007",
+  "code_name": "Ember",
+  "verdict_case": "strong",
+  "kind": "planet-candidate",
+  "dr4_source_id": "4676612253064169344",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 116,
+    "matched": 96,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": 0.0256201,
+    "in_depths": [
+     0.02875
+    ],
+    "in_utc": [
+     "2018-03-11T09:56:57.714"
+    ],
+    "in_offset_h": [
+     0.072
+    ],
+    "depth_meas": 0.028745710146161563,
+    "depth_err": 0.007079225541475066,
+    "snr": 4.060572724763329,
+    "frac_of_tess": 1.1219983585607223,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.028745710146161563,
+     "depth_err": 0.007079225541475066,
+     "N6": "pass"
+    }
+   }
+  },
+  "dr4_rows": 100,
+  "dr4_g_points": 100,
+  "looks_predicted": 116,
+  "looks_in_dr4": 96,
+  "baseline_n": 95,
+  "baseline_scatter_frac": 0.007042258053597411,
+  "baseline_median_err_frac": 0.0036004164682012386
+ },
+ "TTC-0008": {
+  "case": "TTC-0008",
+  "code_name": "Duet",
+  "verdict_case": "weak",
+  "kind": "planet-candidate",
+  "dr4_source_id": "3220388198192519424",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "TOI-7930.01": {
+    "predicted_looks": 81,
+    "matched": 75,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4"
+   },
+   "TOI-7930.02": {
+    "predicted_looks": 81,
+    "matched": 75,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4"
+   }
+  },
+  "dr4_rows": 83,
+  "dr4_g_points": 83,
+  "looks_predicted": 81,
+  "looks_in_dr4": 75,
+  "baseline_n": 75,
+  "baseline_scatter_frac": 0.0029741550789904748,
+  "baseline_median_err_frac": 0.000469194600224145
+ },
+ "TTC-0009": {
+  "case": "TTC-0009",
+  "code_name": "Marathon",
+  "verdict_case": "weak",
+  "kind": "planet-candidate",
+  "dr4_source_id": "4668849971552846720",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 93,
+    "matched": 84,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4",
+    "unsure_depths_info_only": [
+     0.00195
+    ]
+   }
+  },
+  "dr4_rows": 85,
+  "dr4_g_points": 85,
+  "looks_predicted": 93,
+  "looks_in_dr4": 84,
+  "baseline_n": 83,
+  "baseline_scatter_frac": 0.006637919125915012,
+  "baseline_median_err_frac": 0.0004417128643390924
+ },
+ "TTC-0010": {
+  "case": "TTC-0010",
+  "code_name": "Swing",
+  "verdict_case": "convicted",
+  "kind": "impostor",
+  "dr4_source_id": "5302862568373150208",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 102,
+    "matched": 91,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4"
+   }
+  },
+  "dr4_rows": 95,
+  "dr4_g_points": 95,
+  "looks_predicted": 102,
+  "looks_in_dr4": 91,
+  "baseline_n": 91,
+  "baseline_scatter_frac": 0.0026093609307483,
+  "baseline_median_err_frac": 0.0004046985074746367
+ },
+ "TTC-0011": {
+  "case": "TTC-0011",
+  "code_name": "Scorch",
+  "verdict_case": "survives",
+  "kind": "planet-candidate",
+  "dr4_source_id": "5281932436819764736",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 149,
+    "matched": 133,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 5,
+    "tess_depth_expected": 0.0004422,
+    "in_depths": [
+     0.00101
+    ],
+    "in_utc": [
+     "2018-07-19T04:02:34.659"
+    ],
+    "in_offset_h": [
+     -0.959
+    ],
+    "depth_meas": 0.0010136689209530036,
+    "depth_err": 0.0005270766606371097,
+    "snr": 1.9231906791845426,
+    "frac_of_tess": 2.2923313454387237,
+    "N6": "unmeasured",
+    "why": "dip too shallow for Gaia snapshots: neither 2/3 of the depth at >3 sigma nor under 1/3 at 3 sigma",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.0010136689209530036,
+     "depth_err": 0.0005270766606371097,
+     "N6": "unmeasured"
+    },
+    "unsure_depths_info_only": [
+     -0.00122,
+     0.00975,
+     -0.0,
+     -0.00073,
+     0.00089
+    ]
+   }
+  },
+  "dr4_rows": 136,
+  "dr4_g_points": 136,
+  "looks_predicted": 149,
+  "looks_in_dr4": 133,
+  "baseline_n": 127,
+  "baseline_scatter_frac": 0.0005250137303704736,
+  "baseline_median_err_frac": 0.00044167187147028345
+ },
+ "TTC-0013": {
+  "case": "TTC-0013",
+  "code_name": "Pebble",
+  "verdict_case": "survives",
+  "kind": "planet-candidate",
+  "dr4_source_id": "4768586087193321088",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 79,
+    "matched": 73,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4",
+    "unsure_depths_info_only": [
+     -0.0013
+    ]
+   }
+  },
+  "dr4_rows": 74,
+  "dr4_g_points": 74,
+  "looks_predicted": 79,
+  "looks_in_dr4": 73,
+  "baseline_n": 72,
+  "baseline_scatter_frac": 0.005125410555080894,
+  "baseline_median_err_frac": 0.0003875369836926795
+ },
+ "TTC-0014": {
+  "case": "TTC-0014",
+  "code_name": "Shadow",
+  "verdict_case": "lead",
+  "kind": "planet-candidate",
+  "dr4_source_id": "4673166452341867136",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 109,
+    "matched": 97,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4"
+   }
+  },
+  "dr4_rows": 102,
+  "dr4_g_points": 102,
+  "looks_predicted": 109,
+  "looks_in_dr4": 97,
+  "baseline_n": 97,
+  "baseline_scatter_frac": 0.0010142937320805658,
+  "baseline_median_err_frac": 0.0005377067660663866
+ },
+ "TTC-0015": {
+  "case": "TTC-0015",
+  "code_name": "Blaze",
+  "verdict_case": "lead",
+  "kind": "planet-candidate",
+  "dr4_source_id": "5514505018980256896",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 91,
+    "matched": 81,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 3,
+    "tess_depth_expected": 0.0011201,
+    "in_depths": [
+     0.00315
+    ],
+    "in_utc": [
+     "2016-06-23T06:51:22.306"
+    ],
+    "in_offset_h": [
+     0.658
+    ],
+    "depth_meas": 0.003146093718158438,
+    "depth_err": 0.0006742942441973263,
+    "snr": 4.665757931692743,
+    "frac_of_tess": 2.8087614660819913,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.003146093718158438,
+     "depth_err": 0.0006742942441973263,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.00253,
+     0.00249,
+     0.0022
+    ]
+   }
+  },
+  "dr4_rows": 82,
+  "dr4_g_points": 81,
+  "looks_predicted": 91,
+  "looks_in_dr4": 81,
+  "baseline_n": 77,
+  "baseline_scatter_frac": 0.0006699579018283829,
+  "baseline_median_err_frac": 0.0004921610400010143
+ },
+ "TTC-0016": {
+  "case": "TTC-0016",
+  "code_name": "Decoy",
+  "verdict_case": "convicted",
+  "kind": "impostor",
+  "dr4_source_id": "5208248046606743168",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 88,
+    "matched": 80,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": 0.001985,
+    "in_depths": [
+     -0.00091
+    ],
+    "in_utc": [
+     "2019-09-26T22:06:54.233"
+    ],
+    "in_offset_h": [
+     -0.143
+    ],
+    "depth_meas": -0.0009128434135008412,
+    "depth_err": 0.0021831796741488183,
+    "snr": -0.41812564687638093,
+    "frac_of_tess": -0.4598707372800208,
+    "N6": "unmeasured",
+    "why": "dip too shallow for Gaia snapshots: neither 2/3 of the depth at >3 sigma nor under 1/3 at 3 sigma",
+    "n6_per_signal_baseline": {
+     "depth_meas": -0.0009128434135008412,
+     "depth_err": 0.0021831796741488183,
+     "N6": "unmeasured"
+    },
+    "unsure_depths_info_only": [
+     0.0
+    ]
+   }
+  },
+  "dr4_rows": 82,
+  "dr4_g_points": 82,
+  "looks_predicted": 88,
+  "looks_in_dr4": 80,
+  "baseline_n": 78,
+  "baseline_scatter_frac": 0.0021693180757552844,
+  "baseline_median_err_frac": 0.0009602178291877382
+ },
+ "TTC-0017": {
+  "case": "TTC-0017",
+  "code_name": "Coinflip",
+  "verdict_case": "lead",
+  "kind": "planet-candidate",
+  "dr4_source_id": "5480434967563601536",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 84,
+    "matched": 77,
+    "in_dip_predicted": 2,
+    "in_dip_in_dr4": 2,
+    "unsure_in_dr4": 2,
+    "tess_depth_expected": 0.0006284,
+    "in_depths": [
+     -0.00163,
+     -0.00273
+    ],
+    "in_utc": [
+     "2016-05-26T06:47:46.689",
+     "2016-10-26T02:57:22.194"
+    ],
+    "in_offset_h": [
+     -0.234,
+     0.029
+    ],
+    "depth_meas": -0.0021785499792021934,
+    "depth_err": 0.002573537415998881,
+    "snr": -0.8465196447733094,
+    "frac_of_tess": -3.466820463402599,
+    "N6": "unmeasured",
+    "why": "dip too shallow for Gaia snapshots: neither 2/3 of the depth at >3 sigma nor under 1/3 at 3 sigma",
+    "n6_per_signal_baseline": {
+     "depth_meas": -0.0021785499792021934,
+     "depth_err": 0.002573537415998881,
+     "N6": "unmeasured"
+    },
+    "unsure_depths_info_only": [
+     0.00032,
+     -0.00027
+    ]
+   }
+  },
+  "dr4_rows": 81,
+  "dr4_g_points": 81,
+  "looks_predicted": 84,
+  "looks_in_dr4": 77,
+  "baseline_n": 73,
+  "baseline_scatter_frac": 0.0035906765293943236,
+  "baseline_median_err_frac": 0.0005442449791549958
+ },
+ "TTC-0018": {
+  "case": "TTC-0018",
+  "code_name": "Stray",
+  "verdict_case": "convicted",
+  "kind": "impostor",
+  "dr4_source_id": "5221290900213530112",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 89,
+    "matched": 80,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 4,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4",
+    "unsure_depths_info_only": [
+     0.0006,
+     0.0032,
+     -0.00018,
+     0.0006
+    ]
+   }
+  },
+  "dr4_rows": 81,
+  "dr4_g_points": 81,
+  "looks_predicted": 89,
+  "looks_in_dr4": 80,
+  "baseline_n": 76,
+  "baseline_scatter_frac": 0.0007842762378467858,
+  "baseline_median_err_frac": 0.0005535237344655222
+ },
+ "TTC-0019": {
+  "case": "TTC-0019",
+  "code_name": "Sway",
+  "verdict_case": "lead",
+  "kind": "triple-star",
+  "dr4_source_id": "2223379435271205248",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "primary": {
+    "predicted_looks": 93,
+    "matched": 86,
+    "in_dip_predicted": 5,
+    "in_dip_in_dr4": 4,
+    "unsure_in_dr4": 4,
+    "tess_depth_expected": 0.00456408,
+    "in_depths": [
+     0.00415,
+     0.00971,
+     6e-05,
+     0.00584
+    ],
+    "in_utc": [
+     "2014-11-29T16:51:41.310",
+     "2015-01-31T15:42:01.949",
+     "2015-11-21T17:53:04.661",
+     "2019-02-20T07:54:35.132"
+    ],
+    "in_offset_h": [
+     -0.414,
+     -0.215,
+     0.343,
+     -0.053
+    ],
+    "depth_meas": 0.004943405996837624,
+    "depth_err": 0.0012555148000643758,
+    "snr": 3.9373538221804747,
+    "frac_of_tess": 1.0831111630027572,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.004943405996837624,
+     "depth_err": 0.0012555148000643758,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.00834,
+     -0.00028,
+     -5e-05,
+     -0.00099
+    ]
+   }
+  },
+  "dr4_rows": 93,
+  "dr4_g_points": 93,
+  "looks_predicted": 93,
+  "looks_in_dr4": 86,
+  "baseline_n": 78,
+  "baseline_scatter_frac": 0.002449019298274648,
+  "baseline_median_err_frac": 0.000563122655577109
+ },
+ "TTC-0020": {
+  "case": "TTC-0020",
+  "code_name": "Mask",
+  "verdict_case": "lead",
+  "kind": "triple-star",
+  "dr4_source_id": "4769649280577737728",
+  "dr4_match": "position",
+  "signals": {
+   "primary": {
+    "predicted_looks": 89,
+    "matched": 78,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 0,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4"
+   }
+  },
+  "dr4_rows": 80,
+  "dr4_g_points": 80,
+  "looks_predicted": 89,
+  "looks_in_dr4": 78,
+  "baseline_n": 78,
+  "baseline_scatter_frac": 0.000643765331045034,
+  "baseline_median_err_frac": 0.00040256317731828266
+ },
+ "TTC-0021": {
+  "case": "TTC-0021",
+  "code_name": "Dusk",
+  "verdict_case": "survives",
+  "kind": "planet-candidate",
+  "dr4_source_id": "5303882880811853312",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 104,
+    "matched": 90,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 3,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4",
+    "unsure_depths_info_only": [
+     0.003,
+     0.00296,
+     -0.00127
+    ]
+   }
+  },
+  "dr4_rows": 94,
+  "dr4_g_points": 93,
+  "looks_predicted": 104,
+  "looks_in_dr4": 90,
+  "baseline_n": 87,
+  "baseline_scatter_frac": 0.0014964652674491806,
+  "baseline_median_err_frac": 0.000559227820610355
+ },
+ "TTC-0022": {
+  "case": "TTC-0022",
+  "code_name": "Outpost",
+  "verdict_case": "strong",
+  "kind": "planet-candidate",
+  "dr4_source_id": "5828441289812582400",
+  "dr4_match": "position",
+  "signals": {
+   "transit": {
+    "predicted_looks": 117,
+    "matched": 105,
+    "in_dip_predicted": 1,
+    "in_dip_in_dr4": 1,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": 0.001466,
+    "in_depths": [
+     0.00324
+    ],
+    "in_utc": [
+     "2015-06-30T17:23:08.019"
+    ],
+    "in_offset_h": [
+     0.24
+    ],
+    "depth_meas": 0.003241776683821862,
+    "depth_err": 0.002137106596412813,
+    "snr": 1.5168998538787282,
+    "frac_of_tess": 2.211307424162252,
+    "N6": "unmeasured",
+    "why": "dip too shallow for Gaia snapshots: neither 2/3 of the depth at >3 sigma nor under 1/3 at 3 sigma",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.003241776683821862,
+     "depth_err": 0.002137106596412813,
+     "N6": "unmeasured"
+    },
+    "unsure_depths_info_only": [
+     0.00181
+    ]
+   }
+  },
+  "dr4_rows": 110,
+  "dr4_g_points": 110,
+  "looks_predicted": 117,
+  "looks_in_dr4": 105,
+  "baseline_n": 103,
+  "baseline_scatter_frac": 0.002126807227567817,
+  "baseline_median_err_frac": 0.0005353291996398814
+ },
+ "TTC-0023": {
+  "case": "TTC-0023",
+  "code_name": "Goliath",
+  "verdict_case": "survives",
+  "kind": "planet-candidate",
+  "dr4_source_id": "5345417757181174144",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 135,
+    "matched": 115,
+    "in_dip_predicted": 7,
+    "in_dip_in_dr4": 7,
+    "unsure_in_dr4": 6,
+    "tess_depth_expected": 0.0113448,
+    "in_depths": [
+     0.01354,
+     0.0132,
+     0.01279,
+     0.0124,
+     0.01308,
+     0.01408,
+     0.01227
+    ],
+    "in_utc": [
+     "2015-07-23T15:38:42.057",
+     "2015-09-29T14:15:58.461",
+     "2015-10-08T02:22:04.384",
+     "2018-06-23T21:06:41.931",
+     "2019-07-08T23:54:14.730",
+     "2019-10-08T08:53:23.312",
+     "2019-12-11T00:49:28.950"
+    ],
+    "in_offset_h": [
+     -0.026,
+     -0.634,
+     -0.429,
+     0.825,
+     -0.649,
+     0.374,
+     -0.856
+    ],
+    "depth_meas": 0.0130504365114954,
+    "depth_err": 0.00022251459640942826,
+    "snr": 58.649799707892036,
+    "frac_of_tess": 1.1503452252569812,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.0130504365114954,
+     "depth_err": 0.00022251459640942826,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     0.01206,
+     0.00777,
+     0.00989,
+     0.00038,
+     0.00104,
+     0.00685
+    ]
+   }
+  },
+  "dr4_rows": 123,
+  "dr4_g_points": 123,
+  "looks_predicted": 135,
+  "looks_in_dr4": 115,
+  "baseline_n": 102,
+  "baseline_scatter_frac": 0.0005695008305951127,
+  "baseline_median_err_frac": 0.00045914042389692974
+ },
+ "TTC-0024": {
+  "case": "TTC-0024",
+  "code_name": "Sprint",
+  "verdict_case": "lead",
+  "kind": "planet-candidate",
+  "dr4_source_id": "1218568950151657216",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 110,
+    "matched": 100,
+    "in_dip_predicted": 8,
+    "in_dip_in_dr4": 7,
+    "unsure_in_dr4": 5,
+    "tess_depth_expected": 0.012082237499999999,
+    "in_depths": [
+     0.01881,
+     0.02229,
+     0.02489,
+     0.01907,
+     0.01482,
+     0.00961,
+     0.00721
+    ],
+    "in_utc": [
+     "2014-10-20T23:09:58.523",
+     "2015-04-04T02:09:27.741",
+     "2016-08-18T19:54:40.223",
+     "2017-04-17T13:04:40.456",
+     "2017-04-21T23:22:08.206",
+     "2017-11-29T02:24:43.677",
+     "2017-11-29T04:11:17.867"
+    ],
+    "in_offset_h": [
+     -0.667,
+     -0.186,
+     0.501,
+     -0.733,
+     -0.582,
+     -0.907,
+     0.869
+    ],
+    "depth_meas": 0.016670744621973488,
+    "depth_err": 0.0014310757683190201,
+    "snr": 11.649099922609542,
+    "frac_of_tess": 1.3797729619181456,
+    "N6": "pass",
+    "n6_per_signal_baseline": {
+     "depth_meas": 0.016670744621973488,
+     "depth_err": 0.0014310757683190201,
+     "N6": "pass"
+    },
+    "unsure_depths_info_only": [
+     -0.00264,
+     0.0077,
+     -0.0037,
+     -0.00208,
+     0.00171
+    ]
+   }
+  },
+  "dr4_rows": 106,
+  "dr4_g_points": 106,
+  "looks_predicted": 110,
+  "looks_in_dr4": 100,
+  "baseline_n": 88,
+  "baseline_scatter_frac": 0.0036441075125347253,
+  "baseline_median_err_frac": 0.001216081986648215
+ },
+ "TTC-0025": {
+  "case": "TTC-0025",
+  "code_name": "Whisper",
+  "verdict_case": "lead",
+  "kind": "planet-candidate",
+  "dr4_source_id": "1631611866198792448",
+  "dr4_match": "dr3_neighbourhood",
+  "signals": {
+   "transit": {
+    "predicted_looks": 72,
+    "matched": 60,
+    "in_dip_predicted": 0,
+    "in_dip_in_dr4": 0,
+    "unsure_in_dr4": 1,
+    "tess_depth_expected": NaN,
+    "N6": "unmeasured",
+    "why": "no look surely inside a dip in DR4",
+    "unsure_depths_info_only": [
+     -0.0009
+    ]
+   }
+  },
+  "dr4_rows": 64,
+  "dr4_g_points": 64,
+  "looks_predicted": 72,
+  "looks_in_dr4": 60,
+  "baseline_n": 58,
+  "baseline_scatter_frac": 0.0070810220620022134,
+  "baseline_median_err_frac": 0.000828551424524183
+ }
+}
