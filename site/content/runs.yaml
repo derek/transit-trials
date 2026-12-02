@@ -3811,6 +3811,34 @@
     - {label: Unconfirmed signals, n: 1, note: "two dips arrive 3-4 hours late; the fold-based tests fail (automatic tier: Ruled out)"}
   completeness: Targeted check of one NASA candidate; not a search.
   source: searches/TTS-0138/README.md
+- id: usp-kmdwarfs-s10-2026-12-02
+  number: TTS-0139
+  name: Ultra-short-period planets, the next 400 nearest orange and red dwarfs (slice 10)
+  date: 2026-12-02
+  kind: planets
+  sample: "The next 400 nearest K and M dwarfs after slice 9 (27.1 to 28.2 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 363 have TESS light curves"
+  result: "No candidate. One new signal passed every cheap vetting test, a shallow dip every 0.666 days on the fast-spinning red dwarf TIC 8676350, but that star gives six other signals at unrelated periods and passes three tests only just, so it is most likely the star's own activity; it is an unconfirmed signal queued for deep tests. The upside-down check let nothing through, and the search found the one known planet in range, TOI-4552.01. The tests kept 22 of 37 measured fake planets"
+  intro:
+    what: >-
+      Ultra-short-period planets: planets so close to their star that a full orbit takes less than a day, around
+      the next 400 nearest orange and red dwarfs (about 88 to 92 light years away).
+    why: >-
+      These scorched, mostly rocky worlds are rare. Around small stars a planet blocks a larger share of the light,
+      so even Earth-sized ones can show up, and nearby stars are the best ones for follow-up with bigger
+      telescopes. No earlier project search covered the shortest orbits around these stars.
+    how: >-
+      We search each star's TESS brightness record for small dips repeating every 0.2 to 1 day. The same search
+      runs on the record flipped upside down, which can only find noise and sets the bar a real signal must clear.
+      Signals above the bar face cheap vetting tests that weed out look-alikes such as starspots, eclipsing double
+      stars and noise, and anything that passes goes to deeper tests. Forty fake planets planted in these stars'
+      own light curves show what fraction the search would catch.
+  funnel:
+    - {label: Stars searched, n: 363, note: "real and upside-down; 37 more have no TESS-SPOC light curve (unmeasured)"}
+    - {label: Signals above the cutoff, n: 70, note: "on 30 stars; no upside-down signal passed the other tests, so the frozen cutoffs (12.0 per season / 14.86 all data) stand"}
+    - {label: New signals, n: 45, note: "not on NASA's lists; a further 25 signals do match them, including known planets TOI-4552.01 (0.301 d, in range), TOI-488.01, TOI-4616.01, TOI-5097.01 and TOI-2018.01"}
+    - {label: Passed every cheap vetting test, n: 1, note: "TIC 8676350 at 0.666 d (473 ppm), on a star spinning every 0.92 d that gives six other unrelated signals; unconfirmed signal, queued for deep tests. First failures of the other 44: wavy light between dips 16, too weak once measured 10, secondary eclipse 8, odd/even 7, one dip dominates 3"}
+  completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 37 on stars with light curves: found 30/37 (66-91%), also passed every cheap test 22/37 (43-74%). The one TOI in range, TOI-4552.01 (0.301 d), was found. Source: searches/TTS-0139/data/injections.json, data/toi_recovery.csv"
+  source: searches/TTS-0139/README.md
 - id: toi-4505-dr4-prep-2026-12-02
   number: TTS-0140
   name: Re-testing NASA candidate TOI-4505.01 before Gaia DR4
