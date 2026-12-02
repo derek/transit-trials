@@ -1800,7 +1800,8 @@ def search_pace(runs):
 
 SOURCE_FIELDS = ('id', 'group', 'name', 'who', 'what', 'used_for', 'role', 'tests', 'limits', 'access', 'code', 'hosts', 'link')
 NOT_A_SOURCE = {'www.ivoa.net',   # XML namespace addresses, never fetched
-                'github.com'}    # DIPLO's credit line (cli.CITE) names its repository; nothing is downloaded from it
+                'github.com',    # DIPLO's credit line (cli.CITE) names its repository; nothing is downloaded from it
+                'pypi.org'}      # tools/diplo_pin_bump.py reads DIPLO's list of releases; no science data
 
 
 def diplo_files():

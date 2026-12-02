@@ -1,0 +1,109 @@
+name: DIPLO pin bump
+
+# Opens the pull request that moves Transit Trials to a new official DIPLO release (Derek, 2 Dec 2026: DIPLO releases
+# itself, derek/diplo docs/RELEASING.md). Once a day, or by hand with a version. It does what PR #355 did by hand:
+# new cutoff files copied and registered, the pin moved and re-locked, the deep scorecard record copied from DIPLO's
+# release pull request (not run again), the baseline raised if a number improved. tools/diplo_pin_bump.py does the
+# file work. Then CI runs the full suite on the branch and merges it when green, like any pull request. It is
+# labelled `hold` (a person decides) when a number got worse or was not measured, the scorecard record is missing,
+# or a new cutoff file names the star that prompted it and docs/MOTIVATED_BY.md has no row for it yet.
+on:
+  schedule:
+    - cron: '37 16 * * *'        # 8:37 AM Pacific
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'DIPLO version to move to (empty: the newest official release above the pin)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: diplo-pin-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LCCACHE_DIR: /nonexistent
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Which version
+        id: v
+        run: |
+          v="${{ inputs.version }}"
+          [ -n "$v" ] || v=$(python3 tools/diplo_pin_bump.py check)
+          if [ -z "$v" ]; then echo "Pinned DIPLO is the newest official release: nothing to do"; exit 0; fi
+          if git ls-remote --exit-code origin "refs/heads/diplo-pin/$v" > /dev/null; then
+            echo "Branch diplo-pin/$v already exists: its pull request is open or done"; exit 0
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Moving to DIPLO $v"
+      - name: DIPLO at the release tag
+        if: steps.v.outputs.version
+        run: git clone --quiet --depth 1 --branch "v${{ steps.v.outputs.version }}" https://github.com/derek/diplo diplo-src
+      - name: The deep scorecard record from DIPLO's release pull request
+        if: steps.v.outputs.version
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          mkdir -p "$RUNNER_TEMP/sc"
+          sha=$(gh api "repos/derek/diplo/pulls?state=closed&per_page=100" \
+                --jq "[.[] | select(.title == \"chore(main): release $v\" and .merged_at != null)][0].head.sha // empty")
+          [ -n "$sha" ] || { echo "::warning::no merged release pull request for $v found"; exit 0; }
+          run=$(gh api "repos/derek/diplo/actions/workflows/scorecard.yml/runs?head_sha=$sha&status=completed&per_page=5" \
+                --jq '.workflow_runs[0].id // empty')
+          [ -n "$run" ] || { echo "::warning::no deep scorecard run on $sha"; exit 0; }
+          art=$(gh api "repos/derek/diplo/actions/runs/$run/artifacts" --jq '[.artifacts[] | select(.name == "deep-scorecard")][0].id // empty')
+          [ -n "$art" ] || { echo "::warning::run $run kept no deep-scorecard artifact"; exit 0; }
+          gh api "repos/derek/diplo/actions/artifacts/$art/zip" > "$RUNNER_TEMP/sc.zip"
+          unzip -o -q "$RUNNER_TEMP/sc.zip" -d "$RUNNER_TEMP/sc"
+          ls -l "$RUNNER_TEMP/sc"
+      - name: Install the current dependencies (the scorecard tool imports DIPLO to read the record)
+        if: steps.v.outputs.version
+        run: pip install --require-hashes -r requirements.lock
+      - name: Cutoff files, pin, scorecard record, pull request text
+        if: steps.v.outputs.version
+        id: apply
+        run: python3 tools/diplo_pin_bump.py apply --version "${{ steps.v.outputs.version }}" --diplo-src diplo-src --scorecard "$RUNNER_TEMP/sc" --body "$RUNNER_TEMP/body.md"
+      - name: Re-lock (only DIPLO moves)
+        if: steps.v.outputs.version
+        run: |
+          pip install uv
+          uv pip compile requirements.in --generate-hashes --allow-unsafe --python-version 3.13 -o requirements.lock --upgrade-package diplo
+          rm -rf diplo-src
+          git status --short
+      - name: Branch, pull request, full CI
+        if: steps.v.outputs.version
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          b="diplo-pin/$v"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$b"
+          git add -A
+          git commit -q -m "Move to DIPLO $v (pin-bump bot)" -m "Cutoff files: ${{ steps.apply.outputs.new_cal }}. Deep scorecard copied from DIPLO's release pull request, not run again. See the pull request."
+          git push -q origin "$b"
+          n=$(gh api repos/${{ github.repository }}/pulls -f title="Move to DIPLO $v" -f head="$b" -f base=main \
+                -F body=@"$RUNNER_TEMP/body.md" --jq .number)
+          echo "Opened #$n"
+          if [ "${{ steps.apply.outputs.hold }}" = "true" ]; then
+            gh api "repos/${{ github.repository }}/issues/$n/labels" -f "labels[]=hold" > /dev/null
+          fi
+          gh api "repos/${{ github.repository }}/issues/$n/assignees" -f "assignees[]=derek" > /dev/null || true
+          # a pull request opened by this workflow's token starts no workflow by itself: start CI on the branch;
+          # ci.yml merges it when "tests" passes (input pr), unless it is labelled hold
+          gh workflow run ci.yml --repo "${{ github.repository }}" --ref "$b" -f pr="$n"

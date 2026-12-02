@@ -82,7 +82,9 @@ The detailed notes stay where they are. This page is the version to follow.
 `pip install --require-hashes -r requirements.lock && diplo-setup`) instead of a copy in `tools/`. DIPLO 0.1.0
 matched the in-repo toolkit on the deep scorecard (28 of 28 lines) and on all 16 case re-runs, so no result changes.
 Toolkit changes are now made in [derek/diplo](https://github.com/derek/diplo) and arrive as a pin bump
-([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)).
+([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)). Since 2 Dec 2026 both ends are automatic: DIPLO releases a change once
+this project's deep scorecard shows nothing worse (derek/diplo docs/RELEASING.md), and `diplo-pin-bump.yml` opens the
+pin bump here with that scorecard record ([DECISIONS.md](DECISIONS.md)).
 
 ## Step 1. Getting the data
 

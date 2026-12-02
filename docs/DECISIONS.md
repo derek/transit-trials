@@ -122,7 +122,8 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   now"). Each release-candidate PR still installs fresh on Linux, Intel Mac and Apple-silicon Mac, runs the test
   suite and one real star; Ember with all 20 TRICERATOPS runs and the ten known answers run every night on main
   (derek/diplo `nightly.yml`). A release candidate does not merge while the latest nightly run failed; an
-  official version (0.1.0 and later) still runs everything on its own release PR before Derek merges it.
+  official version (0.1.0 and later) still runs everything on its own release PR before it merges (by Derek until
+  2 Dec 2026, then by the release bot below 1.0: see "DIPLO releases itself" below).
 - **Toolkit freeze until the switch to DIPLO** (30 Nov 2026, Derek: "We need to prioritize getting diplo
   integrated, so let's wind down any toolkit improvements"). Only the shape-test fix (with the shape-fit crash
   fix found on TTC-0014 Shadow) and the single-dip fix finish. Nothing else changes `tools/transit`,
@@ -134,6 +135,20 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   and `tools/lccache.py`. From now on every change to how a signal is found, measured or judged is made in
   derek/diplo (with the deep scorecard run here against the new version, nothing worse) and reaches this project as a
   pin bump, its own testing-flow PR. The way back is reverting the switch merge ([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)).
+- **DIPLO releases itself; the pin bump opens itself** (2 Dec 2026, Derek: "Can you make the diplo release process
+  more automated? That's going to require updating the rules, which I'm fine with", then "Yes, all of it"). This
+  replaces "Derek merges every DIPLO pull request and official version". The idea is Lighthouse CI with a budget:
+  what stays inside the budget ships by itself, and what breaks it waits for Derek. The budget is the deep
+  scorecard's never-get-worse rule. In derek/diplo, the release bot (`scripts/release_bot.py`, docs/RELEASING.md)
+  merges a pull request when its checks pass. Changes to `tools/`, `calibration/` or `pyproject.toml` also need the
+  deep scorecard (run in DIPLO's CI against this repository's scorecard) with nothing worse. Only one science change
+  (new cutoff file or shipped config) may land per release. Release candidates become official after a nightly
+  run that includes them passes. The official release pull request runs the deep scorecard once more, and that
+  run is the version's record. Here, `diplo-pin-bump.yml` (`tools/diplo_pin_bump.py`) opens the pin bump from that
+  record (no second 3-hour run) and CI merges it when green. Still Derek's: 1.0 and later, Zenodo, any trade-off
+  where a number gets worse (it waits red, or the pin bump is labelled `hold`), and a missing MOTIVATED_BY row.
+  The Mac test is now for 1.0 only. The outside-archive check retries and only warns. Off switch: the derek/diplo
+  repository variable `RELEASE_BOT=off`, or `hold`/draft on one pull request.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
