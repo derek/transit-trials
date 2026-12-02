@@ -1,0 +1,43 @@
+{
+ "archive": "Gaia DR4 (ARI Heidelberg TAP; ESA DataLink epoch photometry)",
+ "calibration": {
+  "/mnt/project-files/discovery-gaia-dr4/n6_windows.csv": "60915979ba88d527194462dce4e2df13ad7054556421946371f333fd7ad58255"
+ },
+ "command": [
+  "-"
+ ],
+ "gaia_dr4_source_id": "5345417757181174144",
+ "git_dirty": true,
+ "git_sha": "b74c19d7de2b7538489c1984bdbda36a2795809e",
+ "inputs": {
+  "/mnt/project-files/zenodo-dr4-checks/data/carousel_backcast_matches.csv": "25474c86cc4f03623968a146bad9562afee02b763ba4725856fb291b3fc041f0",
+  "/mnt/project-files/zenodo-dr4-checks/data/carousel_compare.txt": "a5ad5838fd6b46b574f20318fefed10b2b9c5b08ae09832173966344289736d3",
+  "/mnt/project-files/zenodo-dr4-checks/data/dl/ep_5345417757181174144.csv": "319df23a979ae781553391f87a0a24e2e50944b718c116f72176ca2c702b49e3",
+  "/mnt/project-files/zenodo-dr4-checks/data/ember_n6.json": "56639854293705abb570fd56043f4567801f3584e714924ef07082dce58731f3",
+  "/mnt/project-files/zenodo-dr4-checks/data/goliath_n6.json": "08c218585484821f100c4d87003bc048a43636078d0fd9eda21f2738ac69274e",
+  "/mnt/project-files/zenodo-dr4-checks/data/rvstats.csv": "df4718ea3fef3acc98b395f2bdcebde924b778cf27d1de56a6addceedc01cc5f",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_gaia_source.csv": "54b0a68a420ddee39f9080cf27385556f9a099646fa53125cb0b6a4058ff2874",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_nss_masses.csv": "d3ed325e83ec81ebc1dc297a700e53ae535ad75a3c243c86040c2af9aad98e26",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_nss_multiple_orbits.csv": "94e2a20035df8543768f61dbebf7eca83d0478a7f8cabdce48e515526bef2bb7",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_nss_non_linear_spectro.csv": "89ed338bc1dc3d8734fc1a86f63dfc4d58ae62061407d3f1cc8f4d8e3b6873a3",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_nss_two_body_orbit.csv": "21b6cb96c8b9152bd6eb66545e2e0579eeb74ec39b0451b8c439a42c03cba691",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_rvs_two_body_orbit.csv": "76cf4b52f2572e11185cb22ac927cf7b0715a286a4d02526d4e31e17a34144a4",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_vari_eclipsing_binary.csv": "ce1f2e4be74fa36cad995237779bbc3800fd00917a3056e1296a48b0bc580e64",
+  "/mnt/project-files/zenodo-dr4-checks/data/t_vari_planetary_transit.csv": "2cb41962a75fe96cd8f3851586e9eaf2b2f4f220c42afd9f216623d6899be887",
+  "/mnt/project-files/zenodo-dr4-checks/scripts/backcast.py": "b370a3d60e507ad21c950cc232170b61761e87975fdcf311ff233dced2eea731",
+  "/mnt/project-files/zenodo-dr4-checks/scripts/fetch.sh": "cc89ffc37cd74a39ec60d2ec1957f8b2d22a4d98efe9761d0dfda912325f2d74",
+  "/mnt/project-files/zenodo-dr4-checks/scripts/n6.py": "ca2a87cf15dcea0b1fbb4df428eef4114a4b8e20818a1aec6cd74babd6f5d55c",
+  "/mnt/project-files/zenodo-dr4-checks/scripts/q.sh": "d30a3ecb4498e8d726517ac19f0cb6cc0d0e4bce821d01891232b0fbd8396042"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "retrieved": "2026-12-02",
+ "utc": "2026-12-02T12:33:12Z"
+}

@@ -156,7 +156,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 0.90."
     basis: "Gaia DR3 5345417757181174144 and the case's period, depth and star mass (searches/TTS-0041/data/deep_info/93622019.json (star mass from its 1.22 solar radii, F type)); numbers in cases/TTC-0023/predictions/gaia_dr4.json"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 lists no orbit for this star. Its 48 velocity measurements scatter by 5.95 km/s against 4.29 km/s of measurement noise, which caps the swing at about 7.7 km/s (95%), below the 11.2 km/s a companion star would cause. A brown dwarf lighter than about 55 Jupiter masses (swing under 7.7 km/s) is not excluded. RUWE 1.01."
+    outcome_source: cases/TTC-0023/gaia_dr4/rvstats.csv
   - id: P3
     made: 2026-11-28
     check_by: 2026-12-09
@@ -167,7 +170,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 5345417757181174144 and the case's period, depth and star mass (searches/TTS-0041/data/deep_info/93622019.json (star mass from its 1.22 solar radii, F type)); numbers in cases/TTC-0023/predictions/gaia_dr4.json. The range is the TESS depth plus or minus two error bars, widened by 10% each way because Gaia sees bluer light than TESS; the snapshot noise is estimated from Gaia DR3's mean brightness error"
     blind: partial
     blind_note: "Gaia DR3 published this star's 2014-2017 snapshots (its own transit search flagged it), and those are inside DR4 too. The 2017-2020 snapshots are unseen."
-    status: pending
+    status: missed
+    checked: 2026-12-02
+    outcome: "The dip is there in all 7 Gaia snapshots that fall inside a predicted dip, but deeper than forecast: 1.31% plus or minus 0.02%, against 0.93% to 1.23%. Gaia's own transit search also lists the star, at the right period (2.12386 days, 12.5 millimagnitudes). A deeper dip in Gaia's sharper images could mean that light from nearby stars made the TESS dip look shallower; not yet checked."
+    outcome_source: cases/TTC-0023/gaia_dr4/goliath_n6.json
 ml_opinion:
   model: ExoMiner++
   image: ghcr.io/nasa/exominer:2.4.0
