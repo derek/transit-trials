@@ -3702,3 +3702,33 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak once measured 14, odd/even 12, secondary eclipse 7, wavy light between dips 3; the one flatness-only fail (TIC 116759515, 0.688 d, 445 ppm) is held for re-check"}
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 35 on stars with light curves: found 29/35 (67-92%), also passed every cheap test 25/35 (55-84%). No TOI on these stars has a period of 0.2-1 d. Source: searches/TTS-0134/data/injections.json"
   source: searches/TTS-0134/README.md
+- id: closer-look-tic116759515-2026-12-02
+  number: TTS-0135
+  name: Closer look at the 0.688-day signal on TIC 116759515 (LHS 1495)
+  date: 2026-12-02
+  kind: planets
+  sample: "Follow-up, not a new search: the one signal from the ultra-short-period search's slice 9 (TTS-0134) that failed only the flatness test, narrowly: TIC 116759515 at 0.6884 days"
+  result: "Ruled out. The dip is real and steady, but the pixel test puts it on a much fainter star 41 arcseconds away (likely a background eclipsing binary), and LEO-Vetter raises its false-alarm flag"
+  intro:
+    what: >-
+      A closer look at one lead: a tiny, repeating dip every 16.5 hours in the light of TIC 116759515 (LHS 1495), a
+      small red dwarf about 85 light years away. If a planet caused it, the planet would be roughly Earth-sized,
+      circling very close to its star.
+    why: >-
+      The signal passed every cheap vetting test except the flatness test, and failed that one only narrowly. That
+      test checks that the star's light is calm between dips: a spotted or flaring star can make it fail even when
+      the dip is real, but so can a dip that is not what it seems.
+    how: >-
+      We folded the light curve and compared the light between dips with the same measure taken at hundreds of
+      random periods, to see whether the star's own activity explains the failure. Because it did not, we ran the
+      deep tests: the pixel test (which star in the image actually dims), LEO-Vetter (a published set of false-alarm
+      checks), a hold-out test on unseen data, Gaia's notes on the star, NASA's full-frame detection reports and a
+      search of published papers. Any one of these can rule the signal out, and a missing measurement never counts
+      as a pass.
+  funnel:
+    - {label: Stars searched, n: 0, note: "follow-up of one signal; no new stars"}
+    - {label: Signals followed up, n: 1, note: "TIC 116759515 at 0.6884 days"}
+    - {label: Dip on the target star, n: 0, note: "pixel test puts it on Gaia DR3 439801490016216832, G 17.5, 40.8 arcsec away"}
+    - {label: Candidates, n: 0}
+  completeness: "Not a search: no new stars. Sensitivity is that of TTS-0134. Sources: searches/TTS-0135/data/side_116759515.json, look_116759515.json"
+  source: searches/TTS-0135/README.md
