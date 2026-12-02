@@ -12,7 +12,8 @@ merges the companion in when it reads them (tools/scorecard.py `_jsonl`).
   `sde` is a stand-in (99) because no search was run. The mirror test compares against the signal's own strength, so
   this tool measures both the own strength and the mirror at the TOI period, the same way, for both scores, and keeps
   the score where the own strength is larger (`sde`, `search_mode`, `mirror_sde` in the companion). The stand-in is
-  only used by G0_stat, which the answer key leaves out.
+  only used by G0_stat, which the answer key leaves out. These are measured at the TOI period even when it is longer
+  than a search of that star could try (one-sector stars).
 - Light curves: TESS-SPOC, or QLP for stars that have no TESS-SPOC curve (TTS-0019, TTS-0022 searched QLP).
 - Both ways up are prepared with today's cleaning (DIPLO `transit.periodic.prep`); the period range starts at 0.5 d
   as the searches did, or just below a shorter TOI period.
@@ -32,10 +33,10 @@ def companion(path):
     return path[:-len('.jsonl.gz')] + '.mirror.jsonl.gz'
 
 
-def _strength(prepped, star, P, mode):
+def _strength(prepped, star, P, mode, **kw):
     from transit import periodic
     t, f, sd, _ = prepped
-    return periodic.mirror_strength(t, f, sd, periodic.ref_duration(star or {}), P, mode, pmin=min(0.5, 0.8 * P))
+    return periodic.mirror_strength(t, f, sd, periodic.ref_duration(star or {}), P, mode, pmin=min(0.5, 0.8 * P), **kw)
 
 
 def _load_qlp(tic):
@@ -85,8 +86,9 @@ def one_star(job):
                 own, mir = prep(False, star), prep(True, star)
                 best = None
                 for mode in ('semi', 'coherent'):
-                    s = _strength(own, star, P, mode) if own else math.nan
-                    m = _strength(mir, star, P, mode) if mir else math.nan
+                    # measured at the TOI period even where a search could not reach it (one-sector stars)
+                    s = _strength(own, star, P, mode, span_limit=False) if own else math.nan
+                    m = _strength(mir, star, P, mode, span_limit=False) if mir else math.nan
                     if s == s and (best is None or s > best[0]):
                         best = (s, mode, m)
                 out.append((i, dict(sde=best[0], search_mode=best[1], mirror_sde=best[2]) if best else {}))
