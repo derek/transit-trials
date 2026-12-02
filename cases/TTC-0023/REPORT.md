@@ -3,12 +3,15 @@
 **Status:** Survives every test we can run. A candidate from Gaia's own list, not a NASA candidate, not confirmed. Data archived on Zenodo (30 Nov 2026); not submitted to ExoFOP or a journal.
 
 **Who found what:** Gaia DR3 first listed this star as a possible transit host (Panahi et al. 2022, a catalogue
-of Gaia candidates, not a planet paper). What this project adds is the TESS recovery and the vetting. As far as we
-found (ADS, 27 Nov 2026), it has not been published as a planet candidate.
+of Gaia candidates, not a planet paper). An automated search of TESS's first year, DTARPS-S, had also already seen
+the TESS dips: it lists the star at 2.1156 days among 7,377 unvetted signals (Melton et al. 2024, AJ 167, 202).
+That team's own vetting did not keep it in their catalogue of 462 candidates (AJ 167, 203), and the paper does not
+say which check removed it. What this project adds is the period from six TESS sectors and the vetting tests. As far
+as we found (checked again 2 Dec 2026), no paper has put it forward as a vetted planet candidate.
 
 Gaia flagged this star as dipping every 2.83 days. TESS shows the dip clearly, 1.08% deep, but every 2.1239 days:
-Gaia's sparse sampling picked a wrong alias (2.83 is 4/3 of 2.12). It is not a NASA candidate, not on SPOC's own
-list, and we found no paper that names it.
+Gaia's sparse sampling picked a wrong alias (2.83 is 4/3 of 2.12). It is not a NASA candidate and not on SPOC's own
+list.
 
 If the dip is on this star, the body crossing it is about 13-16 Earth radii (1.2-1.4 times Jupiter). That is too
 big for our small-planet gates, which reject anything over 8 Earth radii. Judged with the giant-planet gate set
@@ -32,7 +35,7 @@ a small star; only radial-velocity measurements can tell them apart.
 
 | Test | Outcome | What was measured |
 | --- | --- | --- |
-| known | info | Not a TOI or CTOI, not a NASA confirmed planet, not in T16, no SPOC detection (lists fetched 26-27 Nov 2026). Listed by Gaia DR3 as a transit candidate. No paper names it (ADS, 27 Nov). |
+| known | info | Not a TOI or CTOI, not a NASA confirmed planet, not in T16, no SPOC detection (lists fetched 26-27 Nov 2026). Listed by Gaia DR3 as a transit candidate. Listed at 2.1156 days among the 7,377 unvetted DTARPS-S signals (Melton et al. 2024, AJ 167, 202), but not in that team's vetted catalogue (AJ 167, 203); found 2 Dec 2026. |
 | null_run | pass | Search score 145 against a cutoff of 12.0; no upside-down light curve in this sample passed the other gates above 10.1. |
 | independent | pass | Gaia saw the same dips with a different instrument (11.9 mmag, at an alias of the TESS period). |
 | odd_even | pass | Odd dips 10,810 ± 270 ppm, even dips 11,130 ± 280 ppm: 0.3 sigma apart. |
