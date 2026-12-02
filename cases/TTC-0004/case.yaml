@@ -109,7 +109,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's orbit table and astrometric solution. A plain single-star fit with RUWE below 1.4 would weaken the case for the third star; a speed orbit far from 18.3 days would mean Gaia measured something else. When this was written (26 Nov) the outer orbit had not been measured, so it is not part of this claim; it is forecast separately in P2 (28 Nov)."
     basis: "Gaia DR3 5283302527088185344 (RUWE 3.17, parallax 1.38 mas), Gaia DR3's 18.33-day speed orbit and our 18.32-day eclipses (cases/TTC-0004/REPORT.md); numbers in cases/TTC-0004/predictions/gaia_dr4.json"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 again finds the pair's speed orbit, 18.3198 ± 0.0049 days, and fits the star's path with an orbit, not as a single star."
+    outcome_source: cases/TTC-0004/gaia_dr4/t_nss_two_body_orbit.csv
   - id: P2
     made: 2026-11-28
     check_by: 2026-12-09
@@ -120,7 +123,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "800 posterior samples of the eclipse-timing gravity fit (cases/TTC-0004/orbit-model/data/forecast.json), widened to include the sensitivity fits (orbit-model/data/variant_forecasts.csv); parallax 1.482 ± 0.016 mas (Gaia DR3 acceleration solution)"
     blind: full
     blind_note: "The model saw only TESS eclipse times and depths. Gaia DR3 published a summary of the curved path, not dated positions; it was compared afterwards and matches in direction and rough size only (orbit-model/README.md). Written four days before the release."
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4's orbit of the light centre: 903.8 ± 2.5 days (forecast 905-908, about 1 sigma short), eccentricity 0.525 ± 0.024 (0.51-0.54), loop 0.980 ± 0.015 milliarcseconds (0.85-1.1), tilt 115.9 ± 0.8 degrees (110-115, about 1 degree past), closest pass 29 Jan 2018 ± 4 days (forecast 31 Jan to 5 Feb 2018) and one orbit earlier 10 Aug 2015 (forecast 8-14 Aug). Closest-pass dates assume DR4 counts them from its 2017.5 reference date."
+    outcome_source: cases/TTC-0004/gaia_dr4/t_nss_two_body_orbit.csv
   - id: P3
     made: 2026-11-28
     check_by: 2026-12-09
@@ -131,4 +137,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "the same posterior samples and sensitivity fits (cases/TTC-0004/orbit-model/data/forecast.json, variant_forecasts.csv)"
     blind: full
     blind_note: "No dated velocities were used. The 2017 CORALIE velocities are not public in machine-readable form; their published summary was compared afterwards (orbit-model/README.md)."
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4's combined position-and-speed orbit gives a swing of 11.4 ± 1.2 km/s over 903 days, within 1 sigma of the forecast 9.5-10.5 and well inside the 7-13 km/s range the claim allowed."
+    outcome_source: cases/TTC-0004/gaia_dr4/t_rvs_two_body_orbit.csv

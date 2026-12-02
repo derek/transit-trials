@@ -149,7 +149,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 1.00."
     basis: "Gaia DR3 5828441289812582400 and the case's period, depth and star mass (searches/TTS-0010/data/vet_A_tc.json, searches/TTS-0010/data/star.json); numbers in cases/TTC-0022/predictions/gaia_dr4.json"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 lists no orbit at 36.34 days or twice that. Its 23 speeds scatter by 0.52 km/s against 0.56 km/s of noise, which caps any swing at about 0.6 to 0.9 km/s (95%), far below the 5.4 km/s a companion star would cause. New: DR4 uses an acceleration solution for this star's path, the sign of a wider, unseen companion on an orbit of years; its size is not yet readable (the acceleration table was not reachable on release day)."
+    outcome_source: cases/TTC-0022/gaia_dr4/t_all_source_rvs.csv
 ml_opinion:
   model: ExoMiner++
   image: ghcr.io/nasa/exominer:2.4.0

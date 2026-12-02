@@ -1,0 +1,72 @@
+{
+ "Cinder": {
+  "dr3": [
+   {
+    "type": "Orbital",
+    "c": -1.3191771652994693,
+    "c_err": 0.07414325587447697
+   }
+  ],
+  "dr4": [
+   {
+    "c": -1.3185172973996153,
+    "c_err": 0.07231029197175927,
+    "chi2_line": 58043.33692157929,
+    "chi2_gaia": 26117.76986948441,
+    "n": 276,
+    "dof": 272,
+    "err_scale": 9.799041420233788,
+    "rms_line_min": 4.720420126168416,
+    "rms_gaia_min": 3.3572509089947205,
+    "predicted_ptp_min": 7.726802639765012,
+    "span_d": 2601.638826339038,
+    "orbit_phase_coverage": 0.9900149120272865,
+    "n_orbit_phase_bins": 5,
+    "type": "Orbital",
+    "P": 614.524871705095,
+    "e": 0.3845215406603079,
+    "w": 39.32216700812208,
+    "A_s": 307.88964328893286,
+    "sign_known": false,
+    "what": "DR4 Orbital"
+   },
+   {
+    "c": -1.3185172980805744,
+    "c_err": 0.0723102919823715,
+    "chi2_line": 58043.33692157929,
+    "chi2_gaia": 26117.769859135406,
+    "n": 276,
+    "dof": 272,
+    "err_scale": 9.799041418292383,
+    "rms_line_min": 4.720420126168416,
+    "rms_gaia_min": 3.3572509084576474,
+    "predicted_ptp_min": 7.726802632048012,
+    "span_d": 2601.638826339038,
+    "orbit_phase_coverage": 0.990014912028653,
+    "n_orbit_phase_bins": 5,
+    "type": "OrbitalAlternative",
+    "P": 614.5248717891822,
+    "e": 0.3845215404303581,
+    "w": 39.32216700532566,
+    "A_s": 307.8896434198735,
+    "sign_known": false,
+    "what": "DR4 OrbitalAlternative"
+   }
+  ],
+  "gaia_timing": "follows_gaia_orbit",
+  "why": "c = -1.32 +- 0.07, fakes up to 0.15",
+  "fake_c_max": 0.1465974541698095,
+  "injected_c1": 0.9980390247383262,
+  "n_main": 139,
+  "n_second": 137,
+  "sectors": [
+   3,
+   30,
+   42,
+   43,
+   70,
+   97
+  ],
+  "unmeasured": null
+ }
+}

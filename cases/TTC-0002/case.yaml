@@ -125,6 +125,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's orbit solution for this star. A period that misses ours by more than three times the combined error bars counts against the third star; if Gaia gives no orbit, this is recorded as not checkable. Gaia DR3 already saw the star's path curving."
     basis: "a fit to 30 sectors of eclipse timings (cases/TTC-0002/predictions/orbit_period.json)"
     blind: full
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 finds an orbit of 621.8 ± 1.2 days, 0.9 combined sigma from our 623.1 ± 0.7 days (our 95% range 622-624). Eccentricity 0.27 ± 0.02."
+    outcome_source: cases/TTC-0002/gaia_dr4/t_nss_two_body_orbit.csv
   - id: P2
     made: 2026-11-28
     check_by: 2026-12-09
@@ -135,7 +139,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 4760746504864058112, the TESS schedule and eclipse shapes from 30 sectors, and Gaia's predicted look times (docs/gaia_dr4_n6_windows/n6_windows.csv); numbers in cases/TTC-0002/predictions/gaia_dr4_snapshots.json. The noise is estimated from Gaia DR3's mean brightness error, which the eclipses (and any pulsation) inflate, so it is if anything too large"
     blind: partial
     blind_note: "Gaia DR3 published this star's snapshots up to May 2017, and those are inside DR4 too: 3 of the 8 in-eclipse snapshots are among them. The other 5 (November 2017 to September 2019) are unseen."
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia's snapshots inside predicted eclipses are dimmer as forecast: 4.7% on average for the 3 deep-eclipse snapshots DR4 has (forecast 4.3%) and 4.1% for the 2 shallow-eclipse ones (forecast 3.9%), each over 45 times the noise. Frozen test N6 passes for both eclipses."
+    outcome_source: cases/TTC-0002/gaia_dr4/metronome_n6.json
   - id: P3
     made: 2026-11-28
     check_by: 2027-12-31
@@ -156,7 +163,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "the three-star fit run through Gaia DR3's predicted viewing times and directions (cases/TTC-0002/orbit-model/data/gaia_scan.json: light share 0.07, 95% range 0 to 0.13, loop 1.18 to 2.13; the counter-rotating version gives up to 2.17)"
     blind: partial
     blind_note: "Gaia DR3's acceleration summary of the same years was used to estimate the light share, so the loop size is not fully independent of Gaia. Gaia's dated positions have never been seen."
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4's orbit: loop 1.204 ± 0.011 milliarcseconds, at the low edge of the 1.2-2.2 range, tilted 82 degrees (nearly edge-on), period 621.8 ± 1.2 days. The small loop means the third star adds a good share of the light (the top of what Gaia DR3 allowed)."
+    outcome_source: cases/TTC-0002/gaia_dr4/t_nss_two_body_orbit.csv
   - id: P5
     made: 2026-11-28
     check_by: 2028-06-30

@@ -151,7 +151,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 5280249737354083200, the TESS schedule and eclipse shapes from its sectors, the timing swing from searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json, and Gaia's predicted look times (docs/gaia_dr4_n6_windows/n6_windows.csv); numbers in cases/TTC-0005/predictions/gaia_dr4_snapshots.json. The noise is estimated from Gaia DR3's mean brightness error, which the eclipses themselves inflate, so it is if anything too large"
     blind: partial
     blind_note: "Gaia DR3 published this star's snapshots up to May 2017, and those are inside DR4 too: 7 of the 11 in-eclipse snapshots are among them. The other 4 (July 2017 to September 2019) are unseen."
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia's snapshots inside predicted eclipses are dimmer as forecast: 19.5% for the one deep-eclipse snapshot (forecast about 19%) and 14.1% on average for the 8 shallow-eclipse snapshots DR4 has (forecast about 14%), far above the noise. Frozen test N6 passes for both."
+    outcome_source: cases/TTC-0005/gaia_dr4/trinity_n6.json
   - id: P3
     made: 2026-12-02
     check_by: 2026-12-09
@@ -161,4 +164,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Read DR4's non-single-star tables for Gaia DR3 5280249737354083200. The outer orbit is 15.9 years, three times longer than DR4's 5.5 years of data, so an acceleration (a curved path) is the expected form, not a full orbit. No loop size is forecast: how much light the third star adds is not known well enough (30% from the eclipse fit, 47-94% from Gaia's brightness), so the loop could be anywhere from almost zero to about 2 milliarcseconds."
     basis: "the 15.9-year timing orbit (cases/TTC-0005/predictions/timing_forecast.json), Gaia DR3's acceleration solution for this star, and docs/gaia_dr4_expectations/SUPERSEDED.md (this replaces the 26 Nov 2026 note of a roughly 3.4 milliarcsecond wobble, which assumed a 9-year cycle)"
     blind: full
-    status: pending
+    status: missed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 fits this star as a single star (5 parameters, no acceleration or orbit), with RUWE 1.30: a little high, but below the usual 1.4 flag. DR3 had listed an acceleration. The 15.9-year outer orbit may simply curve too gently over 5.5 years for DR4's stricter acceptance rules."
+    outcome_source: cases/TTC-0005/gaia_dr4/t_all_source_astrometry.csv

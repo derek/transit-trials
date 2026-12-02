@@ -61,7 +61,10 @@ predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in s
     how: "Gaia DR4's orbit table. A single-star fit with RUWE below 1.4, or an orbit far from 288 days, would undercut the third-body reading; the eclipse timing would then need another cause."
     basis: "Gaia DR3 5444579584143402624 astrometric orbit (287.6 ± 0.8 days, eccentricity 0.24, RUWE 5.8) and our eclipse timing, which follows it (searches/TTS-0073/data/survivors.json)."
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Gaia DR4 finds an orbit of 288.90 ± 0.15 days from the star's positions (and 288.97 ± 0.66 from its speeds), inside 284-291."
+    outcome_source: cases/TTC-0029/gaia_dr4/t_nss_two_body_orbit.csv
   - id: P2
     made: 2026-11-29
     check_by: 2026-12-09
@@ -71,7 +74,10 @@ predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in s
     how: "Fold Gaia DR4's G-band epochs on our schedule. Gaia separates stars 0.4 arcseconds apart, so eclipses at full depth would confirm the TESS pixel test far more sharply; no dimming at all would mean the eclipses come from a star Gaia sees separately."
     basis: "TESS eclipse depths 5.3% and 4.3%, duration 2.15 hours, ephemeris from 135 timed eclipses (searches/TTS-0073/data/survivors.json)."
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "The 5 Gaia snapshots inside predicted eclipses are 4.1 ± 0.3% dimmer on average (forecast 4-5%, line 2%)."
+    outcome_source: cases/TTC-0029/gaia_dr4/p2_fold.json
   - id: P3
     made: 2026-11-29
     check_by: 2026-12-09
@@ -81,7 +87,10 @@ predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in s
     how: "Rerun searches/TTS-0073/scripts/s02_timing.py gaia_fit with the DR4 orbit row. A size near 0 would mean the eclipses do not follow DR4's orbit."
     basis: "With DR3's orbit: 1.16 ± 0.03; leaving out each observing season: 0.84 to 1.19."
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "Our eclipse times refitted with DR4's orbit follow it at 0.96 ± 0.03 times its predicted size using the speed orbit, and 1.31 ± 0.04 using the position orbit (range 0.8-1.5; planted copies at quiet phases give at most 0.06). With the speed orbit the sign is reversed from the simplest reading, which would fit Gaia measuring the speed of the brighter third star rather than the eclipsing pair; worth a closer look."
+    outcome_source: cases/TTC-0029/gaia_dr4/p3_timing_Tandem.json
 literature:
   checked: '2026-11-29'
   searched: "Scripted look-up tools/literature.py (ADS full text on the TIC number and other names, SIMBAD, VizieR, VSX; literature/literature_lookup.json), Czavalinga et al. 2023 table 1 matched by Gaia DR3 id (no match), Gaia DR3 eclipsing-binary and variability tables (no entry)."

@@ -1,0 +1,51 @@
+{
+ "Pendulum": {
+  "dr3": [
+   {
+    "type": "AstroSpectroSB1",
+    "c": -0.4529633389703499,
+    "c_err": 0.04313558404136071
+   }
+  ],
+  "dr4": [
+   {
+    "c": -0.49840181555597884,
+    "c_err": 0.042262566260462445,
+    "chi2_line": 2189.077614533123,
+    "chi2_gaia": 1486.0926264352624,
+    "n": 298,
+    "dof": 294,
+    "err_scale": 2.248274188040626,
+    "rms_line_min": 1.482869668324994,
+    "rms_gaia_min": 1.2445512853255485,
+    "predicted_ptp_min": 7.799706012330317,
+    "span_d": 2254.0108534894525,
+    "orbit_phase_coverage": 0.8229893728645581,
+    "n_orbit_phase_bins": 9,
+    "type": "AstroSpectroSB1",
+    "P": 262.67312384117827,
+    "e": 0.5990670694173775,
+    "w": 331.47706569663325,
+    "A_s": 276.22553739082497,
+    "sign_known": true,
+    "what": "DR4 AstroSpectroSB1"
+   }
+  ],
+  "gaia_timing": "undecided",
+  "why": "c = -0.50 +- 0.04, fakes up to 0.15",
+  "fake_c_max": 0.14543048298621442,
+  "injected_c1": 0.9653057208744833,
+  "n_main": 148,
+  "n_second": 150,
+  "sectors": [
+   11,
+   13,
+   38,
+   39,
+   65,
+   66,
+   93
+  ],
+  "unmeasured": null
+ }
+}

@@ -146,7 +146,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "Gaia DR3 row (searches/TTS-0136/data/gaia_dr3_row.json), HARPS fit (searches/TTS-0136/data/harps/harps_rv_fit.json) and the DIPLO period (searches/TTS-0136/data/deep.json); numbers in cases/TTC-0037/predictions/gaia_dr4.json"
     blind: partial
     blind_note: "We have seen Gaia DR3's summary of the 2014-2017 speeds (their spread, not the dated values). The dated speeds, and everything from 2017-2020, are unseen."
-    status: pending
+    status: unmeasured
+    checked: 2026-12-02
+    outcome: "Gaia DR4's dated speeds could not be retrieved (no epoch-velocity product found on release day), so the fold on 12.927 d can't be done. The summary numbers: 38 speeds scatter by 3.6 km/s against 1.05 km/s of noise, and the scatter follows Gaia's scan direction (significance 13), the sign of the companion's light leaking into the measurements. That scatter allows a 12.93-day swing of up to about 5.6 km/s, so the 1 km/s line can't be tested."
+    outcome_source: cases/TTC-0037/gaia_dr4/t_all_source_rvs.csv
   - id: P2
     made: 2026-12-02
     check_by: 2026-12-09
@@ -156,4 +159,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's two-body orbit and acceleration tables for Gaia DR3 5622175382330504320. An orbit at 12.93 or 25.85 days counts against the planet. No orbit does not prove a planet. If the companion's blending makes Gaia reject the star from those tables, the result is unmeasured."
     basis: "cases/TTC-0037/predictions/gaia_dr4.json (wobble from the period, star mass 1.1-1.35 and parallax 6.04 mas); companion from ExoFOP (searches/TTS-0136/data/exofop_190721237.json)"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "No orbit at 12.93 or 25.85 days. DR4's only orbit for the star is a weak alternative fit (significance 0.6) at 392 days, about a year, as expected from the companion; RUWE is not given because that fit replaced the single-star one."
+    outcome_source: cases/TTC-0037/gaia_dr4/t_nss_two_body_orbit.csv

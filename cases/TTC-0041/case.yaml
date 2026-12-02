@@ -143,7 +143,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Fold DR4's dated speeds (expected about 40 visits) on 19.4723 and 38.9446 days, and read DR4's orbit tables. A swing at or above 7.8 km/s (5 times Gaia's noise for this star) at either period means a star makes the dip, and counts against the planet. No swing rules out only companions heavier than about 0.14 solar masses: the smallest stars (0.08 solar masses, 4.7 km/s) could still hide in the noise of a fast-spinning, pulsating star. If DR4 gives no dated speeds for this star, the claim is not checkable."
     basis: "Gaia DR3 5481734177988936576: 21 speed visits, 1.93 km/s error on the mean, so about 7.1 km/s per visit; our star mass 1.48 solar masses; the case's period (searches/TTS-0142/data/deep.json). Numbers in cases/TTC-0041/predictions/gaia_dr4.json."
     blind: full
-    status: pending
+    status: unmeasured
+    checked: 2026-12-02
+    outcome: "DR4 lists no orbit at 19.47 or 38.94 days, but dated speeds could not be retrieved, and the 36 speeds scatter by 7.7 km/s against 3.2 km/s of noise (this fast-spinning, pulsating star is hard to measure). After allowing for the 634-day orbit below, a 19.47-day swing of 7.8 km/s can't be excluded."
+    outcome_source: cases/TTC-0041/gaia_dr4/t_all_source_rvs.csv
   - id: P2
     made: 2026-12-02
     check_by: 2026-12-09
@@ -153,4 +156,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Read DR4's non-single-star tables for Gaia DR3 5481734177988936576. An orbit of a year or longer (or a repeated acceleration) confirms the DR3 hint of a wide companion; it would also give that companion's mass, which says how much of its light could be diluting the dip. A single-star fit in DR4 would count against this prediction."
     basis: "Gaia DR3 acceleration solution (I/357/acc9, 9 parameters, significance 20.8) and RUWE 2.48 (cases/TTC-0041/predictions/gaia_dr4.json)."
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-02
+    outcome: "DR4 finds an orbit of 636.4 ± 1.6 days (eccentricity 0.27; significance 51-56) from the star's positions, and 633.7 ± 1.9 days with a 3.4 ± 0.5 km/s swing from positions and speeds together. Gaia's mass estimate for the companion is 0.23 (0.19-0.27) solar masses, and it adds essentially no light (flux ratio -0.01, upper limit 0.013), so it does not dilute the dip noticeably."
+    outcome_source: cases/TTC-0041/gaia_dr4/t_nss_two_body_orbit.csv
