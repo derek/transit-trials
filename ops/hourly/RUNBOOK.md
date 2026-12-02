@@ -33,6 +33,9 @@ Before searching, in the repository checkout: `pip install --require-hashes -r r
 `python3 -c "import transit; print(transit.__version__)"` must print the pinned version (0.1.0); if it does not,
 or `import transit` fails, stop and say so in the ledger (never run on another version). The shared cache stays
 `/mnt/project-files/shared-data/`, set by the same `LCCACHE_*` variables as before.
+Before any run, also `export LCCACHE_INDEX_GZIP=1` (from DIPLO 0.4.0, Derek's choice of 2 Dec 2026): the merged
+shared index is written gzipped, about 15x smaller, so it fits under the 0.5 GB shared cap. Every reader on
+0.4.0 takes both formats, so nothing is lost if a merge writes plain CSV instead.
 
 ## 1. Pick a fresh target
 - **NASA leftovers batch (Derek, 2 Dec 2026).** Runs that start in the 02, 08, 14 or 20 UTC hour (6 PM, midnight,
