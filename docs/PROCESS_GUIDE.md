@@ -308,6 +308,8 @@ From the stellar re-test:
 
 **Pixel test when the target control wobbles** (settle-leads run): inject fakes of the real lost light on the target *and* on the named neighbour at 3-5 other phases (five or more is better) and compare the real dip's score with both sets. The neighbour is excluded only if the real dip sits more than 3 scatters from the neighbour fakes and less than 3 from the target fakes; if the two sets overlap the test has no power (*unmeasured*). Use every sector, not a sub-sample. This is a case script (`searches/TTS-0029/scripts/pixel/`), not a toolkit gate yet; promoting it is a testing-flow PR.
 
+**Eclipses on Gaia orbits at a known period** (TTS-0152, 2 Dec 2026, Gaia DR4 orbits under 30 days seen edge-on): when the period is given in advance, search the TESS light curve (toolkit periodic search, real and upside down, frozen search cutoffs) and count a star only if a peak lands on the given period or half of it, within 1% or 3x the catalogue period error. Measure the chance rate the same way on ~20 seeded decoy periods per star (away from simple ratios of the real period), on both real and upside-down light curves, and quote it next to the match count. Matches that are known eclipsing binaries or in NASA lists are the check that the test works. Gaia DR4 tables can be read from ESA's bulk Parquet files when the query services are down (memory note gaia-dr4-bulk-files; TTS-0151 scripts).
+
 ## Step 8b. Special searches
 
 **White dwarfs** (white-dwarf search):
