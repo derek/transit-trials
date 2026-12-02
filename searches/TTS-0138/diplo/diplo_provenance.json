@@ -1,0 +1,68 @@
+{
+ "tool": "diplo",
+ "version": "0.2.0",
+ "code_version": "transit@0.2.0",
+ "command": "diplo TIC138588540 --period 29.872 --config /home/user/transit-trials/rules/tt-full.yaml --out /tmp/claude-0/run/diplo-TIC138588540 --quiet",
+ "config": {
+  "name": "transit-trials-full",
+  "version": 1,
+  "sha256": "5d8f65650b65141182b1696e04804b44932a34f6fcd07ee61dbae955b0d6c6ea",
+  "shipped": false,
+  "extends": "full@1",
+  "steps": [
+   "search",
+   "quick_tests",
+   "deep_tests",
+   "triceratops"
+  ],
+  "cutoffs": {
+   "periodic": "periodic_gates_v7.yaml",
+   "deep": "deep_tests_v8.yaml"
+  },
+  "rules": {
+   "name": "gauntlet",
+   "version": 1,
+   "sha256": "ddb39bfc24396e5b7460121b9818c4565a9fc116b89ad5b9465cd7324ebc289f",
+   "file": "gauntlet.yaml",
+   "path": "/home/user/transit-trials/rules/gauntlet.yaml"
+  },
+  "reporters": [
+   "plain-english",
+   "json",
+   "case-yaml"
+  ],
+  "files": [
+   "/home/user/transit-trials/rules/tt-full.yaml",
+   "shipped: full_v1.yaml",
+   "shipped: quick_v1.yaml",
+   "/home/user/transit-trials/rules/gauntlet.yaml"
+  ]
+ },
+ "started_utc": "2026-12-02T02:39:53+00:00",
+ "finished_utc": "2026-12-02T02:41:13+00:00",
+ "calibration": {
+  "periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c",
+  "deep_tests_v8.yaml": "f918079babb5b742c98845f7c870655fc2b234293ec82e40abed36042630e6c6"
+ },
+ "calibration_dir": "/root/venv/lib/python3.13/site-packages/transit/_calibration",
+ "lists_fetched_utc": {
+  "toi": "2026-12-01T07:17:51.029348+00:00",
+  "ctoi": "2026-12-01T07:17:52.538526+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z",
+  "t16": "2026-11-26T20:49:44Z",
+  "nasa_ps": "2026-12-01T22:49:30.415886+00:00"
+ },
+ "python": "3.13.18",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "astropy": "8.0.3",
+  "numba": "0.68.1",
+  "batman-package": "2.5.3",
+  "triceratops": "1.1.0",
+  "leo-vetter": "1.2.0",
+  "wotan": "2.1.1",
+  "pandas": "3.1.1"
+ },
+ "cite": "Made with DIPLO 0.2.0 (Gathright, https://github.com/derek/diplo; how to cite: CITATION.cff there). Please also credit what DIPLO relies on: TESS data from MAST, Gaia (ESA), TRICERATOPS (Giacalone et al. 2021) and LEO-Vetter (Kunimoto et al. 2025)."
+}

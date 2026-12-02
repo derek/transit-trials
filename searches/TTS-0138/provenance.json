@@ -1,0 +1,28 @@
+{
+ "calibration": {
+  "calibration/deep_tests_v8.yaml": "f918079babb5b742c98845f7c870655fc2b234293ec82e40abed36042630e6c6",
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c",
+  "rules/gauntlet.yaml": "ddb39bfc24396e5b7460121b9818c4565a9fc116b89ad5b9465cd7324ebc289f",
+  "rules/tt-full.yaml": "2855d0ca1fcbf5093494a8088068cd6f2938bfa128543cddc72243eb197c950f"
+ },
+ "command": "diplo TIC138588540 --period 29.872 --config rules/tt-full.yaml; then scripts/ in README order",
+ "git_dirty": true,
+ "git_sha": "a6dc55caa0278505685e5b665ac1fa023eb2ccef",
+ "inputs": {
+  "searches/TTS-0138/data/deep_at_toi_ephemeris.json": "a2eb5b97a62bc10137fc3f8e459a2d10dd980a91fbe8d9665dea5b2393bfb67c",
+  "searches/TTS-0138/data/gaia_dr3_row.json": "d1d2640d0df9424c1679684f78258653ab84b1faffffd9c8b1562088df2dc4de",
+  "searches/TTS-0138/data/per_dip_depths.json": "2844723a57695f05fa41cea09176db54380e42c9c1ee0a83627682d21d891076",
+  "searches/TTS-0138/data/timing_scan.json": "269e16127c9ff9165e15a4b84ee54180241e392e53ca59cc39db48c9db927053",
+  "searches/TTS-0138/diplo/results.json": "2842e6d8e2e225424f786641ef0ad8e79f3c09c2492b3fc8bf53040eb4783f5b"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "TTS-0138_toi-1434",
+ "tic": 138588540,
+ "utc": "2026-12-02T03:12:20Z"
+}
