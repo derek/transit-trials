@@ -1,0 +1,138 @@
+schema: 1
+id: TIC 271924412
+name: HD 71143
+aka: TIC 271924412
+number: TTC-0042
+code_name: Escort
+code_name_why: "A bright, hot star travels round a 113-day orbit with an escort: a faint pair of stars that eclipse each other every four days along the way."
+kind: triple-star
+verdict: survives
+found: {date: 2026-11-30, run: etv-full-frame-2026-11-30}
+origin: known   # known eclipsing pair (Prsa et al. 2022) and a Gaia DR4 catalogue orbit; our measurement is the eclipse timing that ties the two together
+sources:
+  - label: "Gaia DR4 (ESA), two-body orbit table, source 5645198846577841792"
+    url: https://www.cosmos.esa.int/web/gaia/dr4
+    fetched: 2026-12-02
+    claim: "The star moves round a 112.92 ± 0.08-day orbit (eccentricity 0.25), seen both in its position on the sky and in its speed (swing 36.3 ± 1.5 km/s); the partner weighs about 2.4 Suns but gives about 4% of the bright star's light."
+  - label: "Prsa et al. 2022, ApJS 258, 16 (TESS eclipsing binaries)"
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    fetched: 2026-12-02
+    claim: "Lists the star as an eclipsing binary with a 4.1506-day period and two eclipses of similar depth."
+publication: {state: none}
+headline: A bright, hot star circled every 113 days by a faint pair of stars that eclipse each other every 4.15 days, whose eclipses run up to 13 minutes early and late in step with that orbit.
+summary: |
+  HD 71143 is a bright, hot star (about 9,450 K, spectral type A0) some 4,500 light-years away. TESS sees it dim
+  by 2.9% and 2.2% in turn every 4.151 days: two stars eclipsing each other. It was already known as an eclipsing
+  pair, and our full-frame timing search (TTS-0090) flagged its eclipses for arriving early and late by more than
+  anything its own noise could make.
+
+  Gaia's fourth data release (2 Dec 2026) adds the missing piece. Gaia sees the bright star swing round an
+  orbit every 112.9 days, both on the sky and in its speed, around a partner of about 2.4 Suns that gives only
+  about 4% of its light. One star that heavy would shine far brighter; two lighter Sun-like stars would not. So the
+  simplest reading is a triple: the faint, heavy partner is itself the eclipsing pair, and the pair and the bright
+  star circle each other every 113 days.
+
+  The eclipse times agree. Searched on their own, without Gaia, they swing early and late with a period of
+  112.9 days, the same as Gaia's. The swing (about 26 minutes from earliest to latest) is mostly the bright
+  star's gravity tugging on the pair; its size is close to what Gaia's masses predict. The pixel test and Gaia's own
+  brightness snapshots both put the eclipses on this star.
+status_line: Vetted triple-star candidate. Gaia's 113-day orbit and the eclipse timing tell the same story, but the timing test we had written in advance came back undecided because it modelled only the light-travel delay; the closer match uses a model chosen after seeing the data.
+why_it_matters: "A hidden eclipsing pair inside a bright star's light, found by joining a TESS timing signal to a brand-new Gaia DR4 orbit."
+facts:
+  - {label: Eclipses, value: "every 4.15101 days, two eclipses 2.9% and 2.2% deep", source: data/timing.json}
+  - {label: Gaia DR4 orbit, value: "112.92 ± 0.08 days, eccentricity 0.25, speed swing 36.3 ± 1.5 km/s (position and speed orbit)", source: gaia_dr4/nss_two_body_orbit.csv}
+  - {label: The partner, value: "about 2.4 Suns (2.25-2.53) but about 3.8% of the bright star's light (0.9-6.8%), from Gaia DR4", source: gaia_dr4/nss_masses.csv}
+  - {label: Timing swing, value: "about 26 minutes from earliest to latest; 63 eclipses timed in 6 TESS sectors, 2019-2026", source: data/dynamical_fit.json}
+  - {label: Timing period, value: "112.86 days (112.73-112.93) from the eclipse times alone", source: data/period_scan.json}
+  - {label: The bright star, value: "spectral type A0 IV (Houk 1982); Gaia DR4 temperature 9,450 K, spinning fast (line width 176 km/s)", source: gaia_dr4/gaia_source.csv}
+  - {label: Distance, value: "about 4,500 light-years (Gaia DR4 parallax 0.732 ± 0.011 mas)", source: gaia_dr4/gaia_source.csv}
+tests:
+  - {test: null_run, outcome: pass, result: "In the full-frame timing search that flagged it (TTS-0090), its timing score (86) was above the 95th percentile of the search's own null sample (60)."}
+  - {test: odd_even, outcome: info, result: "Alternate eclipses match at 4.151 days (0.02 sigma apart) and the two eclipses of each turn differ (2.9% and 2.2%): two different stars, eclipsing each other twice per 4.151-day turn. NASA's pipeline listed it at half that period."}
+  - {test: independent, outcome: caveat, result: "The timing test written in advance (TTS-0073) fits only the light-travel delay of Gaia's orbit, size free: -1.40 ± 0.56 times Gaia's prediction, 10 times larger than its own fakes but only 2.5 sigma, so its verdict is undecided. The minus sign puts the pair on the far side of the orbit from the bright star, as expected if the pair is Gaia's faint partner (expected -1.16). The light delay alone is only about 6 minutes from end to end, a quarter of the swing seen."}
+  - {test: physics, label: "Timing period", outcome: pass, result: "Without using Gaia, a period search of the 63 eclipse times finds 112.86 days (112.73-112.93), against Gaia's 112.92 ± 0.08. A cycle there removes 97% of the timing scatter; the same search on 200 shuffles of the times never removes more than 42%. A second valley at 270 days fits a little worse. Exploratory: chosen after seeing the data."}
+  - {test: physics, label: "Third star's pull", outcome: info, result: "With Gaia's period, shape and timing fixed, the light delay plus the bright star's pull on the pair explains most of the swing (scatter 8.5 down to 1.9 minutes). The pull's size, 17.9 ± 0.7 minutes, is close to the 20.7 that Gaia's masses predict, and the eclipse times put the orbit's closest approach 11 days after Gaia's (range -7 to +14). The model is incomplete: the light-delay part comes out 2.5 times too big and the scatter left is 4 times the timing errors. Exploratory: chosen after seeing the data."}
+  - {test: holdout, outcome: pass, result: "Fitted from scratch on the first 70% of the eclipse times (2019 to mid-2025), the Gaia-fixed model forecast the last 19 (2025-2026) with a scatter of 1.7 minutes, against 7.9 minutes for a steady schedule; 18 of 19 (95% range 75-99%) fell inside the forecast's 95% band. Pass rule written before the run (data/holdout_rule.json)."}
+  - {test: pri_sec, outcome: pass, result: "Both eclipses run early and late together, by the same amount, as a third body causes; a slowly turning oval orbit would move them in opposite directions."}
+  - {test: noise_ceiling, outcome: pass, result: "The star's own eclipse copied into 12 quiet parts of its own light curve and timed the same way: their light-delay sizes stay below 0.14, so the copies' times do not wander."}
+  - {test: wobble_recovery, outcome: pass, result: "A Gaia-sized light delay planted on those copies came back at 0.99 times its true size (0.86-1.07)."}
+  - {test: seasons, outcome: info, result: "6 sectors in 5 observing seasons (2019, 2021, 2023, 2025, 2026). The two 2021 sectors cover 50 days in a row, almost half an outer orbit, so the cycle shows inside a single visit."}
+  - {test: pixels, outcome: pass, result: "On target in all 6 sectors of TESS images: every other Gaia star within 60 arcseconds fits the lost light far worse."}
+  - {test: faint_neighbour, outcome: pass, result: "No other Gaia star within 60 arcseconds is bright enough to fake eclipses this deep (it would need to be within 4.0 magnitudes; the nearest are 6.6 or more magnitudes fainter)."}
+  - {test: physics, label: "Gaia's own snapshots", outcome: pass, result: "The 6 Gaia DR4 brightness snapshots taken during an eclipse (2014-2019, 5 eclipses) are 2.2 ± 0.4% dimmer than the rest (typical scatter 0.15%). Gaia separates stars 0.4 arcseconds apart, so the eclipses are on this Gaia source."}
+  - {test: physics, label: "Weight and light", outcome: pass, result: "Gaia's partner weighs 2.4 Suns but gives about 3.8% of the bright star's light (0.9-6.8%). One star that heavy would give roughly 15-20% (estimate from typical stars); two Sun-like stars of about 1.2 Suns give a few percent. The eclipse depths need the pair to give at least 5.2% of TESS's light, which fits: TESS sees redder light, where the cooler pair is relatively brighter."}
+  - {test: gaia_rv_scatter, outcome: info, result: "Gaia DR3's speeds already varied by 86 km/s from lowest to highest (35 passes), about what the 113-day orbit gives (73 km/s) plus the scatter of a fast-spinning star's broad lines."}
+  - {test: known, outcome: pass, result: "No earlier report of a third star or of these timing changes: scripted look-up of ADS, SIMBAD, VizieR and VSX (2 Dec 2026). The eclipsing pair itself is catalogued (Prsa et al. 2022; Justesen & Albrecht 2021). Not a TOI or CTOI; NASA's 2-minute search filed it three times at half the period (2.075-2.079 d). No TESS-SPOC full-frame report."}
+caveats:
+  - "The timing test we wrote in advance came back undecided: it models only the light-travel delay, which is a small part of this swing. The closer match (period, timing of the orbit, size of the pull) comes from analyses chosen after seeing the data, which is why they are reported separately."
+  - "The simple model of the third star's pull leaves timing scatter 4 times the measurement errors and wants a light-delay part 2.5 times bigger than Gaia's masses give, so it is a first sketch, not a full fit."
+  - "A period search of the eclipse times alone also has a valley at 270 days that fits only a little worse; Gaia's 113 days decides between them."
+  - "The two eclipsing stars are not measured: their masses, sizes and temperatures on this page are typical values for a pair weighing 2.4 Suns in total."
+  - "Gaia DR4's masses use a model of the bright star's brightness and colour (isochrone), not a direct weighing."
+next_steps:
+  - "Spectra to see the faint pair's own lines (prediction below)."
+  - "A full three-body fit to the eclipse times, with the pair's own tilt and the angle between the two orbits free."
+  - "Future TESS visits: each one adds a stretch of the 113-day cycle to test the model."
+figures:
+  - {src: figures/oc_271924412.png, alt: "Eclipse times minus a steady schedule, in minutes, in five TESS visits from 2019 to 2026: the points rise and fall by about 26 minutes, following a curve drawn from Gaia's 112.9-day orbit; a dotted curve for the light delay alone moves only about 6 minutes.", caption: "Eclipse timing. How early or late each eclipse came (blue the shallower, orange the deeper eclipse), with the curve from Gaia DR4's orbit (period, shape and timing fixed; sizes fitted) and, dotted, the light-travel delay alone at the size Gaia's masses give."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search that flagged the timing, href: ../../searches/TTS-0090/README.md}
+  - {label: The timing test used, href: ../../searches/TTS-0073/README.md}
+follow_up:
+  - {who: professional, what: "High-resolution spectra over a few nights, to see the faint pair's lines move every 4.15 days and weigh the three stars."}
+  - {who: data, what: "Each new TESS visit: compare the eclipse times with the 113-day model."}
+predictions:   # written 2 Dec 2026, before any spectrum of the pair; numbers from gaia_dr4/nss_two_body_orbit.csv and gaia_dr4/nss_masses.csv
+  - id: P1
+    made: 2026-12-02
+    check_by: 2027-12-31
+    when: "Whenever spectra are taken"
+    claim: "High-resolution spectra show faint lines from two stars cooler than the bright star that swing in opposite directions every 4.151 days, each by about 75-100 km/s, while their average speed moves opposite to the bright star's on the 113-day cycle, by 42 ± 3 km/s."
+    who: professional
+    how: "Spectra spread over a few nights and over the 113-day cycle. Only one set of moving faint lines, lines that do not repeat every 4.151 days, or a pair whose average speed follows the bright star instead of opposing it, would count against the triple reading."
+    basis: "Gaia DR4: bright star's swing 36.3 ± 1.5 km/s and masses 2.77 and 2.39 Suns (pair's swing = 36.3 x 2.77 / 2.39); pair orbit from Kepler's law for 2.39 Suns at 4.151 days, nearly edge-on because it eclipses."
+    blind: full
+    status: pending
+literature:
+  checked: '2026-12-02'
+  searched: "Scripted look-up tools/literature.py (ADS full text on the TIC number, HD 71143 and its other names, SIMBAD, VizieR, VSX; literature/literature_lookup.json); the VizieR rows of each catalogue hit read by hand (Harvard mirror, 2 Dec 2026); NASA TOI, CTOI and SPOC lists (data/known.json)"
+  items:
+  - label: Prsa et al. 2022, ApJS 258, 16 (TESS eclipsing binaries)
+    url: https://ui.adsabs.harvard.edu/abs/2022ApJS..258...16P/abstract
+    id: 2022ApJS..258...16P
+    says: "Catalogues the eclipsing pair: period 4.1506 days, two eclipses of similar depth half a turn apart."
+  - label: Justesen & Albrecht 2021, ApJ 912, 123 (tidal circularisation in eclipsing binaries)
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJ...912..123J/abstract
+    id: 2021ApJ...912..123J
+    says: "Lists the pair with period 4.15187 days and an almost circular orbit (e cos w = 0.0007); no mention of a third star."
+  - label: Fetherolf et al. 2023, ApJS 268, 4 (TESS variability catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2023ApJS..268....4F/abstract
+    id: 2023ApJS..268....4F
+    says: "Fits sector 8 with a single 1.04-day wave (amplitude 0.12%), a quarter of the eclipse period; no eclipse or third-star analysis."
+  - label: Gao et al. 2025, ApJS 276, 57 (classification of TESS periodic variables)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..276...57G/abstract
+    id: 2025ApJS..276...57G
+    says: "Classifies the star as an Algol-type eclipsing binary with a 4.163-day period."
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: "Scores NASA's signals on this star at 2.075-2.079 days (half the eclipse period) as not a planet."
+  - label: Houk 1982, Michigan Spectral Catalogue vol. 3
+    url: https://ui.adsabs.harvard.edu/abs/1982MSS...C03....0H/abstract
+    id: 1982MSS...C03....0H
+    says: "Spectral type A0 IV for HD 71143."
+  - label: Gontcharov 2012, Astronomy Letters 38, 694 (OB stars)
+    url: https://ui.adsabs.harvard.edu/abs/2012AstL...38..694G/abstract
+    id: 2012AstL...38..694G
+    says: "Includes HD 71143 in a study of where hot stars sit and move in the Galaxy; nothing on its companions."
+art:
+  scene: triple
+  stars:
+    - {teff: 6400, mass: 1.2, radius: 1.25}
+    - {teff: 6200, mass: 1.19, radius: 1.2}
+    - {teff: 9450, mass: 2.77, radius: 5.0}
+  source: "Bright star: Gaia DR4 temperature 9,450 K and mass 2.77 Suns (gaia_dr4/gaia_source.csv, nss_masses.csv), size from its gravity (log g 3.5); the pair: Gaia DR4's 2.39 Suns split in two, sizes and temperatures typical for those masses (REPORT.md)"
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-12-02, verdict: survives, why: "Gaia DR4's 113-day orbit and the eclipse timing agree, the pixel test and Gaia's snapshots put the eclipses on this star, and no vetting test failed; the timing test written in advance was undecided."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-12-02, verdict: survives, pipeline: v1.17, why: "First version of the case."}

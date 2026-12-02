@@ -1,0 +1,8 @@
+{
+ "written_utc": "2026-12-02T17:29:49Z",
+ "test": "etv.holdout_forecast",
+ "what": "Fit the Gaia-fixed timing model of scripts/s3_dynamical_fit.py (zero points, period, light-delay size, three pull terms; Gaia DR4 period, eccentricity, periastron time and w fixed) from scratch on the first 70% of eclipse times in time order, then forecast the remaining 30%.",
+ "pass_rule": "PASS if both: (1) the rms of the held-out residuals is at most 3 times the rms of the fitted 70% and (2) it is at most one third of the rms of a straight-line (no third star) forecast made from the same 70%. FAIL if the held-out rms is larger than the straight-line forecast's. Otherwise CAVEAT. Fewer than 10 held-out eclipses: UNMEASURED.",
+ "also_reported": "fraction of held-out eclipses inside the forecast's 95% range (parameter errors scaled to chi2r = 1, plus the fitted part's rms as extra scatter); not part of the rule.",
+ "note": "Written before running scripts/s9_holdout.py. The model itself was chosen after seeing all the eclipse times (exploratory), so this checks that the model forecasts, not that it was chosen blind."
+}

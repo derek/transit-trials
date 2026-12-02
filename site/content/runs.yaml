@@ -4324,6 +4324,33 @@
     - {label: Unusual next to similar stars, n: 0, note: "RUWE higher than 66% of them; motion change 1.2 sigma after calibration, 44% change as much"}
   completeness: "No formal limit: we did not refit DR4's individual positions or plant fake wobbles (not measured). Rough estimate only: a Jupiter-mass planet would move the star 0.19 mas at 1 au and 0.38 mas at 2 au, several times DR4's remaining excess noise (0.046 mas). Control: stars with DR4 companion solutions sit at the 81st (RUWE) and 85th (motion change) percentiles, the rest at the 40th and 41st. Source: searches/TTS-0156/data/numbers.json"
   source: searches/TTS-0156/README.md
+- id: gaia-dr4-wobble-transit-hd78082-2026-12-02
+  number: TTS-0158
+  name: Does Gaia's new brown dwarf around HD 78082 pass in front of its star?
+  date: 2026-12-02
+  kind: stars
+  sample: "One star: HD 78082 (TIC 401789773, Gaia DR4 5324213984677157760), chosen from 191 low-mass Gaia DR4 wobble orbits as the best chance of a transit TESS could have caught: a ~19 Jupiter-mass companion on a 167-day orbit tilted 94 ± 6 degrees, round a bright single Sun-like star watched by TESS in 8 sectors"
+  result: "No transit. TESS shows no dip from the companion. If it crosses the star, TESS would have caught a crossing in about 80% of the timings Gaia allows, and planted fake dips of the expected size were found 21-24 of 25 times, so the chance it transits falls from about 7% to about 2%. Every dip that cleared the upside-down bar was the star's own 1.9-day starspot flicker, a model overshoot or a data-gap artefact"
+  intro:
+    what: >-
+      Gaia's fourth data release measured tiny wobbles of stars pulled by unseen companions. HD 78082 wobbles every
+      167 days because of a companion of about 19 Jupiter masses: a brown dwarf, heavier than a planet but too light
+      to shine like a star.
+    why: >-
+      The wobble also gives the orbit's tilt, and this one is almost edge-on, so the brown dwarf might pass in front
+      of its star. A crossing would measure its size, which is almost never known for brown dwarfs found by wobble.
+    how: >-
+      We worked out from Gaia's orbit how likely a crossing is, how long and deep it would be (about 11 hours, 0.7%)
+      and how many possible crossing times fall in TESS's data, then searched all 8 TESS sectors two ways: after
+      removing the star's own flicker, and by looking for the two sharp edges a crossing must have. Each search was
+      also run on the light curve turned upside down to set the bar, and fake dips planted in the same data showed
+      what we would catch.
+  funnel:
+    - {label: Stars searched, n: 1, note: "picked from 191 low-mass, well-measured DR4 orbits; most nearly edge-on 'brown dwarfs' were pairs of ordinary stars"}
+    - {label: Dips above the upside-down bar, n: 13, note: "both methods together: 7 starspot troughs in sector 9 and 1 in sector 62, 4 flicker-model overshoots (2021-2023), 1 data-gap artefact (2025)"}
+    - {label: Transit-shaped dips, n: 0}
+  completeness: "If the companion transits, TESS covered a crossing in 65-67% of Gaia-allowed timings (TESS-SPOC) or 78-84% (with QLP sectors 89-90). Planted dips found: 0.7% deep 37/40 (80-97%) and 24/25 (80-99%); 0.45% deep 21/25 (65-94%). Transit chance from Gaia alone 5.6-8.8%. Source: searches/TTS-0158/numbers.json"
+  source: searches/TTS-0158/README.md
 - id: stutter-companion-2026-12-02
   number: TTS-0157
   name: Looking for Stutter's hidden second planet (TOI-1434.01)
