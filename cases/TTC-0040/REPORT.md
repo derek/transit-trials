@@ -1,0 +1,84 @@
+# TOI-1434.01 (TIC 138588540, case TTC-0040, "Stutter"): an Unconfirmed signal
+
+**Result:** the dips are real, but two of the six arrive 3 to 4 hours late. Every test that folds the dips on one
+steady schedule stumbles on that, so our toolkit ruled it out automatically, and we can't vet it properly yet. We call
+it an **Unconfirmed signal**: something real is there, but our tests can't yet say what makes it. DIPLO's automatic
+tier is Ruled out; both are recorded.
+
+This is a NASA candidate (TOI-1434.01, listed 14 November 2019), not our find. Nothing has been sent anywhere.
+
+## What it is
+
+HD 102121 is a bright star a little smaller and cooler than the Sun, 123 light-years away. Every 29.87 days it dims by
+about 0.07% for roughly 4 to 5 hours. If a planet is crossing it, the planet is about 2.1 times Earth's width: between
+Earth and Neptune in size. NASA's TESS team flagged it in 2019. Observers have since taken 22 follow-up observations
+(1 light curve, 14 spectra, 7 sharp images; ExoFOP), but it is still listed as a planet candidate. NASA's own note
+says some dips sit near moments when TESS fires its thrusters, and that timing shifts might explain why the dips in
+Sectors 21 and 41 seemed to be missing.
+
+## What we found
+
+1. **Our standard run ruled it out automatically.** DIPLO 0.2.0, with the project's full settings, folds every dip on
+   one fixed schedule. Folded that way the signal scores 10.1, under this star's chance level of 12.0. One dip carries
+   56% of the folded signal (the limit is 30%), and the light outside the dips scatters more than it should (3.75
+   against a limit of 3). Those two checks gave the automatic tier Ruled out.
+2. **Each dip on its own is clear.** We measured each of the six dips separately in NASA's 2-minute light curve.
+   Sectors 14 (2019), 15 (2019) and 48 (2022) show dips of 640, 900 and 570 ppm right where NASA's schedule puts them,
+   each 15 to 21 times their noise.
+3. **Two dips are late.** At the scheduled times in Sectors 21 (2020) and 41 (2021) there is almost nothing. A few
+   hours later there is: 810 ppm about 4.3 hours late in Sector 21, and 680 ppm about 2.9 hours late in Sector 41,
+   19 and 13 times their noise. The Sector 75 dip (2024) sits in a stretch spoiled by scattered light and flagged
+   frames, and that is the one carrying 56% of the fold. See `figures/each_dip.png`.
+4. **The failures follow from the timing.** At NASA's schedule we also ran the deep tests and TRICERATOPS, for
+   information only. The dip is flat-bottomed and small (shape test passes), the pixels put it on this star, and Gaia
+   sees a single, steady star (RUWE 0.99, speeds steady to 1.2 km/s over 21 visits). But the density test fails (the
+   smeared fold lasts 7.2 hours, too long for this star), LEO-Vetter flags a possible false alarm, and the held-out
+   check fails (a schedule fitted to 2019-2020 finds nothing at the predicted times in 2021-2024). Each of those is
+   what dips arriving hours off schedule would cause. TRICERATOPS gives a false-positive chance of 4.1% (mean of 20
+   runs, range 0.002% to 31%; assumes the dip is real and a typical target), using that same smeared fold.
+5. **No companion star.** Sharp images from 2020 (Gemini speckle and AstraLux) show no other star nearby, Gaia shows
+   no wobble, and the star's motion is the same in Hipparcos (1991) and Gaia (2016). Gaia's catalogue of speed-standard stars (Soubiran et al.
+   2018) lists 7 ground-based speeds of this star over almost four years, steady to 26 m/s. A small star on the
+   29.87-day orbit would swing it by thousands of m/s, so the dip is not a star orbiting this one (archival reading
+   of a published table; a faint star far behind it is not covered by this).
+
+## Why "Unconfirmed signal" and not "Ruled out"
+
+Our rules say Ruled out, and we keep that on the record. But every failing test assumes the dips keep a steady beat,
+and two of the dips demonstrably don't. A planet whose timing is pulled around by another planet would fail these
+tests in exactly this way. So would some false alarms; the tests can't tell the two apart here. That is the honest
+middle: the dips are real, and we don't yet know what makes them. This is a judgement on top of the rules, not a rule
+change, and the project lead can overrule it.
+
+If the timing shifts are real, they are large (hours, on a 30-day orbit), which usually means another planet nearby
+is tugging on this one. NASA's pipeline also reported a second signal near 31.6 days on this star; we did not test it.
+
+## What Gaia DR4 would need to show
+
+Gaia DR4 (2 December 2026) adds Gaia's dated position and speed measurements. For this star:
+
+- **No orbit at the dip's period.** A brown dwarf (13 Jupiter masses) on the 29.87-day orbit would move the star in
+  the sky by 63-68 micro-arcseconds, which Gaia can probably see for a star this bright and close. A planet of the
+  expected size (about 6 Earth masses) moves it by about 0.1, far too little. An orbit at 29.87 days (or 59.74)
+  would count against the planet.
+- **No 29.87-day swing in the speeds.** A 13-Jupiter-mass companion would swing the speed by 0.87-0.94 km/s; a small
+  star by 5.4-5.8 km/s. Gaia DR3's 21 speeds already vary by only 1.2 km/s, so a star on this orbit is already very
+  unlikely. DR4's dated speeds would make that firm.
+- **A slow orbit or a drift would be interesting, not bad news.** A heavier body further out could be what pulls the
+  dips off schedule.
+
+DR4 can't settle the main question, which is whether the timing shifts are real. That needs new, well-timed dips.
+Numbers: `predictions/gaia_dr4.json`; the case's predictions P1-P2.
+
+## Suggested test improvements
+
+One, a hunch from one star: our fold-based tests have no way to handle dips that shift by hours. A timing-aware fit
+(each dip with its own time) would let the density, shape and false-positive tests run on such signals. It is not
+proposed as a change: one case is not a pattern (it would need a second case, a measured cost and the deep
+scorecard). Motivated by TIC 138588540.
+
+## Files
+
+- Our run: [searches/TTS-0138/](../../searches/TTS-0138/README.md) (DIPLO report, per-dip measurements, deep tests at
+  NASA's schedule, scripts).
+- Literature: `literature/literature_lookup.json` (2 Dec 2026).

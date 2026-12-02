@@ -1,0 +1,21 @@
+stats {"P": 29.871852972519793, "t0": 1703.4083270002156, "dur_h": 4.696053457029553, "depth_ppm": 351.2969023522014, "snr": 19.971130724983517, "sd": 0.0001834011495654562, "sde": 10.102193526709268, "search_mode": "semi", "search_iter": 0, "depth": 0.00038832053380155607, "depth_e": 2.2575120947335605e-05, "odd": 0.0006051466232184222, "odd_e": 3.3484315563126384e-05, "even": 0.00020763212595431568, "even_e": 3.056685826090937e-05, "sec05": -3.871119386822386e-06, "sec05_e": 2.3106372948264707e-05, "ntr": 6.0, "max_ev_frac": 0.35055596770365227, "depth_med_over_mean": 1.3076711230126363, "oe_sig_scatter": 2.389595720439121, "oot_chi2": 2.9316491942691196, "red_beta": 1.3589554667091854, "oot_chi2_red": 1.5874554663169806, "rotP": 10.234109141225973, "rotPow": 0.16719970118098562}
+/root/venv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/root/venv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+done star_fit_shape
+done pixels
+done aperture
+/root/venv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/root/venv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+done leo
+done holdout
+done gaia_flags
+done kepler
+done ffi_tce
+/root/venv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+done triceratops
+WROTE

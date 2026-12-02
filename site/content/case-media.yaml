@@ -10,6 +10,10 @@
 # 30 Nov 2026). Derek, 30 Nov 2026: every page gets a movie; where the stack is too faint (--faint) the page says no dip is detectable.
 # Only a case with no TESS full-frame images or no usable transit time belongs in no_movie.
 
-no_movie: {}
+no_movie:
+  TTC-0040:
+    reason: too-shallow
+    note: "Checked 2 Dec 2026: the stacked-transit movie (make_planet_movie.py, NASA's schedule) found only 1 clean full-frame transit (Sector 41), and even with --faint some phase bins were empty (Sectors 41 and 48 have gaps in the dip); the single-dip movie (make_case_movie.py, Sector 48) measured a 0.20% fade against 0.09% frame noise, too small to see. The dip is about 0.07% deep on a bright star, and its timing shifts by hours, so no single schedule lines the dips up."
+
 
 no_orbit_player: {}   # every star system has one (29 Nov 2026)

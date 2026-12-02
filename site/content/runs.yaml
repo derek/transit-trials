@@ -3758,3 +3758,27 @@
     - {label: Unconfirmed signals, n: 1, note: "density test, LEO-Vetter and TRICERATOPS not measured; a companion 0.19 arcseconds away could host the dip"}
   completeness: Targeted check of one NASA candidate; not a search.
   source: searches/TTS-0136/README.md
+- id: toi-1434-dr4-prep-2026-12-02
+  number: TTS-0138
+  name: Re-testing NASA candidate TOI-1434.01 before Gaia DR4
+  date: 2026-12-02
+  kind: planets
+  sample: "One star: TIC 138588540 (TOI-1434, HD 102121), a NASA planet candidate since November 2019 with a 29.87-day dip about twice Earth's size, 123 light-years away"
+  result: "Unconfirmed signal (DIPLO's automatic tier: Ruled out). The dips are real, but two of six arrive 3-4 hours late, so every test that folds the dips on one steady schedule stumbles; no companion star, and Gaia sees a steady single star"
+  intro:
+    what: >-
+      A long-standing NASA planet candidate: a dip every 29.87 days on a bright, nearby star a little cooler than the
+      Sun, about twice Earth's size if it is a planet, followed up by observers since 2019 but still unsettled.
+    why: >-
+      Gaia's next data release (DR4, 2 December 2026) adds dated position and speed measurements that can rule out a
+      heavy companion on the dip's orbit, so we re-tested it first and wrote down what DR4 should show.
+    how: >-
+      We ran our toolkit (DIPLO 0.2.0) on NASA's TESS light curves at the candidate's period: the search on the light
+      curve and upside down, then the cheap checks. Because those failed, we also measured each dip on its own, and
+      ran the deep tests (dip shape, pixels, Gaia flags) and TRICERATOPS at NASA's schedule for information.
+  funnel:
+    - {label: Stars searched, n: 1, note: "SPOC 2-minute and TESS-SPOC light curves, Sectors 14, 15, 21, 41, 48, 75 (6 dips)"}
+    - {label: Signals tested, n: 1, note: "the TOI's 29.87-day dip, found by our search but scoring 10.1 under this star's cutoff of 12.0"}
+    - {label: Unconfirmed signals, n: 1, note: "two dips arrive 3-4 hours late; the fold-based tests fail (automatic tier: Ruled out)"}
+  completeness: Targeted check of one NASA candidate; not a search.
+  source: searches/TTS-0138/README.md

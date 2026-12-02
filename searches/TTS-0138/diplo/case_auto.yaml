@@ -1,0 +1,50 @@
+schema: 1
+id: TIC 138588540
+name: TIC 138588540
+kind: impostor
+verdict: convicted
+found:
+  date: '2026-12-02'
+  run: diplo-0.2.0
+headline: 'Ruled out (automatic tier): it failed Flat outside the dips and Not one glitch.'
+summary: it failed Flat outside the dips and Not one glitch.
+status_line: Ruled out on DIPLO's automatic tests. Not confirmed, not validated, not submitted anywhere.
+facts:
+- label: Period
+  value: 29.87054 days
+  source: results.json
+- label: Dip depth
+  value: 410 ppm
+  source: results.json
+- label: Dip length
+  value: 7.20 hours
+  source: results.json
+tests:
+- test: known
+  outcome: info
+  result: 'already known: matches a catalogued signal'
+- test: odd_even
+  outcome: pass
+  result: 'Odd = even: 1.269 (cutoff < 3)'
+- test: secondary
+  outcome: pass
+  result: 'No secondary eclipse: 0.2918 (cutoff < 3)'
+- test: rotation
+  outcome: pass
+  result: 'Not the star spinning: 10.23 (cutoff not P,2P,P/2 with power>0.05)'
+- test: seasons
+  outcome: pass
+  result: 'Seen every season: 5 (cutoff each > 2)'
+links:
+- label: Full report
+  href: REPORT.md
+history:
+- date: '2026-12-02'
+  verdict: convicted
+  why: 'DIPLO 0.2.0 automatic tier: it failed Flat outside the dips and Not one glitch.'
+versions:
+- version: '1.0'
+  date: '2026-12-02'
+  verdict: convicted
+  pipeline: v0.2.0
+  why: First automatic run.

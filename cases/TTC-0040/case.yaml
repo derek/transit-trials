@@ -1,0 +1,186 @@
+schema: 1
+id: TIC 138588540
+name: TOI-1434.01
+aka: HD 102121
+kind: planet-candidate
+verdict: lead
+found: {date: 2026-12-02, run: toi-1434-dr4-prep-2026-12-02}
+origin: toi
+sources:
+  - label: "ExoFOP-TESS: TIC 138588540 (TOI-1434.01)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=138588540
+    fetched: 2026-12-02
+    claim: "NASA's TESS team listed TOI-1434.01 on 14 November 2019: a 713 ppm dip every 29.872 days, about 2.4 Earth radii, still a planet candidate (PC) with both TESS and the follow-up working group, with 22 follow-up observations on file (1 light curve, 14 spectra, 7 sharp images). NASA's note: 'some transits near momentum dumps; possible TTVs causing transits in s21 + s41 to be missed but does match s48 transit'."
+publication: {state: none}
+headline: "A NASA candidate about twice Earth's size on a 30-day orbit round a nearby Sun-like star. The dips are real, but two of them arrive 3 to 4 hours late, and every test that assumes a steady schedule stumbles on that."
+summary: |
+  **Who found what:** NASA's TESS team found this signal and listed it as TOI-1434.01 in November 2019. The star,
+  HD 102121, is a bright, nearby star a little cooler than the Sun (123 light-years away). Observers have followed it
+  up since (ExoFOP lists 22 observations), but it is still only a planet candidate. We re-tested it with our own
+  toolkit (DIPLO 0.2.0) ahead of Gaia's fourth data release (DR4, 2 Dec 2026).
+
+  Looked at one by one, the dips are clear. TESS caught six of them from 2019 to 2024. Five are each 570 to 900 ppm
+  deep and stand out at 13 to 21 times their noise; the sixth falls in a stretch spoiled by scattered light. That
+  depth means a body about 2.1 times Earth's width. The pixels put the dip on this star, sharp images from 2020 show
+  no companion star, and Gaia sees a steady, single star.
+
+  The catch is the timing. Three dips land on NASA's schedule, but the dips in 2020 (Sector 21) and 2021 (Sector 41)
+  arrive about 4.3 and 2.9 hours late. NASA's own note raised the same possibility. Our toolkit folds all the dips on
+  one fixed schedule, so the late dips get smeared out and the scattered-light stretch dominates. It ruled the
+  signal out automatically ("one dip carries 56% of the signal", "not flat outside the dips"), and at NASA's
+  schedule the star-density test, LEO-Vetter and our held-out check also failed. Each of those failures is what
+  late-arriving dips would cause, so we don't read them as evidence against a planet. But our tools can't yet
+  test a signal whose timing wanders, so we can't vet it either.
+
+  That leaves it an **Unconfirmed signal**: the dips are real, but the tests that would say what makes them could
+  not work properly. The automatic tier from DIPLO's rules is Ruled out; both are shown here.
+status_line: Unconfirmed signal. A NASA candidate (TOI-1434.01), not our find. Not confirmed, not submitted anywhere.
+facts:
+  - {label: Period, value: "29.8719 days (NASA's schedule); our fold 29.8705", source: searches/TTS-0138/diplo/results.json}
+  - {label: Dip depth, value: "570 to 900 ppm in each of five clean dips (each 13 to 21 times its noise); 410 ppm in our fold, which smears the late dips", note: "NASA: 713 ± 54 ppm", source: searches/TTS-0138/data/timing_scan.json}
+  - {label: Dip timing, value: "Sectors 14, 15 and 48 on NASA's schedule; Sector 21 about 4.3 hours late, Sector 41 about 2.9 hours late", source: searches/TTS-0138/data/timing_scan.json}
+  - {label: Size if on the target, value: "about 2.1 Earth radii (from the clean dips' average depth, about 720 ppm, and the star's 0.73 solar radii)", note: "NASA lists 2.4", source: searches/TTS-0138/data/timing_scan.json}
+  - {label: Star, value: "HD 102121: a G-type dwarf (catalogued G5), 5,230-5,390 K, 0.73 solar radii, about 0.94 solar masses, 37.8 parsecs (123 light-years), TESS magnitude 8.1", source: searches/TTS-0138/data/gaia_dr3_row.json}
+  - {label: Gaia DR3, value: "RUWE 0.99 (a well-behaved single star); speeds from 21 visits steady (spread 1.2 km/s, p-value 0.08)", source: searches/TTS-0138/data/gaia_dr3_row.json}
+  - {label: TRICERATOPS FPP, value: "mean 0.041 over 20 runs (range 0.00002 to 0.31); NFPP 0. Information only: the fold it used smears the late dips", source: searches/TTS-0138/data/deep_at_toi_ephemeris.json}
+tests:
+  - {test: known, outcome: info, result: "NASA's candidate TOI-1434.01 (alerted 14 Nov 2019) and NASA 2-minute detections (SPOC TCEs) at this period; SPOC also reported a 31.63-day signal on this star in two searches, which we did not test. No TESS-SPOC full-frame report. Lists fetched 26 Nov-2 Dec 2026 (searches/TTS-0138/diplo/REPORT.md)."}
+  - {test: null_run, label: "Above chance level?", outcome: fail, result: "Our search finds it, but folded on one fixed schedule it scores 10.1, under this star's cutoff of 12.0 from the same search on the upside-down light curve. The late dips are smeared out by the fold."}
+  - {test: null_run, label: "Not one glitch?", outcome: fail, result: "One dip carries 56% of the folded signal (cutoff under 30%); 35% at NASA's schedule. The heaviest dip is the Sector 75 one, which sits in a stretch of scattered light and flagged frames."}
+  - {test: null_run, label: "Flat outside the dips?", outcome: fail, result: "The light outside the folded dips scatters more than its noise (3.75 against a cutoff of 3; 2.93 at NASA's schedule). The late dips land outside the fold's window and count as unexplained wiggles."}
+  - {test: retime, outcome: info, result: "Each dip measured on its own in the 2-minute light curve: Sectors 14, 15 and 48 on schedule (639 ± 39, 897 ± 44, 570 ± 37 ppm); Sector 21 best 4.3 hours late (807 ppm, 19 times its noise; nothing at the scheduled time), Sector 41 best 2.9 hours late (683 ppm, 13 times; only 166 ± 53 at the scheduled time). The late times come from sliding a box over ±1.5 days, so take them as approximate. Sector 75: disturbed by scattered light."}
+  - {test: odd_even, outcome: pass, result: "In DIPLO's fold odd and even dips match within 1.3σ. At NASA's schedule they differ by 2.4σ, because both late dips are even-numbered."}
+  - {test: secondary, outcome: pass, result: "Nothing dims halfway round the orbit (5 ± 19 ppm)."}
+  - {test: seasons, outcome: pass, result: "Seen in every observing season on its own (weakest signal-to-noise 5.0; each must be above 2)."}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 10.2 days, not the dip period, twice it or half of it."}
+  - {test: density, outcome: fail, result: "At NASA's schedule (information only, the automatic run stopped earlier): the folded dip lasts 7.2 hours, which reads the star as 0.35 times the Sun's density against 2.4 measured. Smeared late dips lengthen the fold; an oval orbit (eccentricity 0.56 or more) would also explain it."}
+  - {test: shape, outcome: pass, result: "At NASA's schedule: a large eclipsing body fits worse by Δχ² 9.6 and a V shape worse by 20: the dip is flat-bottomed and small."}
+  - {test: pixels, outcome: pass, result: "At NASA's schedule, over 6 sectors of TESS images, the target is the best source of the dip; the next-best catalogued star fits worse by Δχ² 17."}
+  - {test: faint_neighbour, outcome: pass, result: "One catalogued star is bright enough to make the dip if eclipsed, and the pixels exclude it."}
+  - {test: aperture, outcome: info, result: "Recorded only: 58% of the missing light is within one pixel of the target, between a dip planted on the target (51%) and one pixel away (34%): too close to call."}
+  - {test: second_vetter, outcome: fail, result: "At NASA's schedule LEO-Vetter flags a possible false alarm (its noise check scores 10.9). That check also reacts to dips that don't line up on one schedule."}
+  - {test: holdout, outcome: fail, result: "Recorded only: the schedule fitted to 2019-2020 predicts dips in 2021-2024 at S/N 13.8 and finds none at the predicted times (−0.7), and the reverse also fails. That is what timing shifts of hours do to a fixed schedule."}
+  - {test: companion, outcome: pass, result: "Gaia DR3 RUWE 0.99, no double image, no orbit or acceleration; no change in the star's motion between Hipparcos and Gaia (S/N 0.82). Sharp images (Gemini speckle 2020, AstraLux 2020) found no companion: 5 magnitudes fainter ruled out at 0.2 arcseconds."}
+  - {test: physics, label: "A star orbiting this star?", outcome: pass, result: "Not on this star: Gaia's catalogue of speed-standard stars (Soubiran et al. 2018) lists 7 ground-based speeds of this star over 1,420 days, scattering by only 26 m/s, and classes it as steady. A star of 0.08 solar masses on the 29.87-day orbit would swing it by 5.4-5.8 km/s, a 13-Jupiter-mass brown dwarf by about 0.9 km/s. Archival reading of a published table; it says nothing about a faint star in the background."}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's speed scatters by 0.52 km/s; the cutoff is 8.4 km/s. A star of 0.08 solar masses on this orbit would swing it by 5.4-5.8 km/s."}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia eclipsing binary within 2 arcminutes."}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.041 as the mean of 20 runs (range 0.00002 to 0.31), NFPP 0 (0 to 0), at NASA's schedule. Information only: it used a fold that smears the late dips (TESS-SPOC Sectors 41, 48 and 75). Assumes the dip is real and a typical target. Giacalone et al. (2021) found FPP 0.03 from the first two sectors."}
+  - {test: ml_opinion, outcome: info, result: "Not run by us. NASA's published ExoMiner++ catalogue (Valizadegan et al. 2025) scores the Sectors 14-23 detection 0.993 (spread 0.003 over 10 models) and labels it a planet candidate. For information only; it never changes the verdict."}
+star:
+  intro: "A bright, nearby star a little smaller and cooler than the Sun, about 123 light-years away."
+  rows:
+    - {label: Temperature, value: "5,390 K (TESS catalogue); 5,230 K (Gaia)", source: searches/TTS-0138/data/deep_at_toi_ephemeris.json}
+    - {label: Size, value: "0.73 solar radii (ours, from Gaia's brightness and distance); Gaia's own 0.78", source: searches/TTS-0138/data/deep_at_toi_ephemeris.json}
+    - {label: Spin, value: "brightness cycle 10.2 days (TESS)", source: searches/TTS-0138/diplo/results.json}
+    - {label: Distance, value: "37.8 parsecs (123 light-years)", source: searches/TTS-0138/data/gaia_dr3_row.json}
+caveats:
+  - "Our toolkit folds every dip on one fixed schedule. With dips shifting by hours, every test built on that fold is unreliable here: the search score, the glitch and flatness checks, the density test, LEO-Vetter, the held-out check and TRICERATOPS. A planet with timing shifts and a false alarm can look alike to those tests, so they neither rule it out nor support it."
+  - "DIPLO's automatic tier is Ruled out. We call it an Unconfirmed signal because the individual dips are each clearly real and the failures follow from the timing shifts; that is a judgement on top of the rules, not a rule change."
+  - "The late dip times come from sliding a box over three days round each predicted time. The Sector 21 and 41 dips are strong (19 and 13 times their noise), but their exact times are rough."
+  - "TESS also imaged the star in Sector 74, which has no SPOC light curve and DIPLO 0.2.0 does not read."
+next_steps:
+  - "Gaia DR4 (2 Dec 2026): see the predictions below."
+  - "A timing-aware fit (each dip with its own time) would let the density, shape and false-positive tests run properly."
+  - "We send nothing to ExoFOP or anyone else without the project lead's approval."
+figures:
+  - {src: figures/each_dip.png, alt: "Six panels, one per TESS dip. In Sectors 14, 15 and 48 the dip sits in the blue band where NASA's schedule expects it; in Sectors 21 and 41 it comes a few hours later, in an orange band; Sector 75 is disturbed by scattered light.", caption: "Each dip on its own: three on schedule, two a few hours late (2-minute light curve)."}
+  - {src: figures/fold.png, alt: "The light curve folded every 29.87 days: a shallow, wide dip, smeared by the late dips.", caption: "DIPLO's fold on one fixed schedule (DIPLO 0.2.0)."}
+  - {src: figures/odd_even.png, alt: "Odd and even dips side by side in DIPLO's fold.", caption: "Odd and even dips in DIPLO's fold."}
+links:
+  - {label: Short report, href: REPORT.md}
+  - {label: Our run (DIPLO report), href: searches/TTS-0138/diplo/REPORT.md}
+  - {label: Search notes, href: searches/TTS-0138/README.md}
+  - {label: ExoFOP page, href: "https://exofop.ipac.caltech.edu/tess/target.php?id=138588540"}
+why_it_matters: "A seven-year-old NASA candidate round one of the brightest, closest stars in its list, possibly with large timing shifts that would point to another planet tugging on it. It also shows a blind spot in our tools: they can't yet test a planet whose dips don't keep a steady beat."
+lesson: "Fold-based tests assume a steady beat. When one sector's dip goes missing, look for it a few hours away before reading the failures as a false alarm."
+follow_up:
+  - {who: data, what: "Gaia DR4: no orbit and no 29.87-day speed swing on this star (see the predictions)."}
+  - {who: project, what: "Fit each dip with its own time (a timing-aware fit), then re-run the density, shape and false-positive tests on that fit."}
+  - {who: professional, what: "Time new dips from the ground or space, to confirm the timing shifts and look for the second planet that would cause them."}
+literature:
+  checked: '2026-12-02'
+  searched: "Scripted look-up tools/literature.py on 2 Dec 2026 (literature/literature_lookup.json): SIMBAD names and references, ADS full text on the TIC number, HD 102121, HIP 57350, Gaia, Tycho, 2MASS names and TOI-1434 (16 names; SAO 15624 too common to search), VizieR by position across all catalogues (159 tables, 22 worth reading), VSX (0 entries). We read the VizieR rows of each table listed below, and the ExoFOP TOI list row (fetched 1 Dec 2026)"
+  items:
+    - label: "Giacalone et al. 2021, TRICERATOPS vetting of 384 TOIs (AJ 161, 24)"
+      url: https://ui.adsabs.harvard.edu/abs/2021AJ....161...24G/abstract
+      id: 2021AJ....161...24G
+      says: "Scores TOI-1434.01 FPP 0.03 and NFPP 4e-8 and classes it 'Likely Planet' (period 29.89 d, 2.2 Earth radii)."
+    - label: "Cacciapuoti et al. 2022, TESS Triple-9 catalogue (MNRAS 513, 102)"
+      url: https://ui.adsabs.harvard.edu/abs/2022MNRAS.513..102C/abstract
+      id: 2022MNRAS.513..102C
+      says: "Re-vets the Sectors 14-15 signal and keeps it a planet candidate (761 ppm, 3.7 hours, 29.889 d)."
+    - label: "Lester et al. 2021, speckle imaging of TESS hosts II (AJ 162, 75)"
+      url: https://ui.adsabs.harvard.edu/abs/2021AJ....162...75L/abstract
+      id: 2021AJ....162...75L
+      says: "Gemini North speckle images of TOI-1434 in February 2020 find no companion, ruling out stars 5.1 magnitudes fainter at 0.2 arcseconds and 7.8 at 1 arcsecond (832 nm)."
+    - label: "Lillo-Box et al. 2024, AstraLux-TESS high-resolution imaging (A&A 686, A232)"
+      url: https://ui.adsabs.harvard.edu/abs/2024A%26A...686A.232L/abstract
+      id: 2024A&A...686A.232L
+      says: "Imaged TOI-1434 on 25 February 2020 and lists no companion; contrast 3.5 magnitudes at 0.5 arcseconds, and a blended-source chance listed as 0.046."
+    - label: "Zhang et al. 2024, S-type planets in binaries I (AJ 167, 89)"
+      url: https://ui.adsabs.harvard.edu/abs/2024AJ....167...89Z/abstract
+      id: 2024AJ....167...89Z
+      says: "Lists TOI-1434 among TOIs whose Hipparcos-Gaia motion change is not significant (S/N 1.52)."
+    - label: "Kervella et al. 2022, companions from Gaia EDR3 motion anomaly (A&A 657, A7)"
+      url: https://ui.adsabs.harvard.edu/abs/2022A%26A...657A...7K/abstract
+      id: 2022A&A...657A...7K
+      says: "Finds no motion anomaly for HD 102121 (S/N 0.82, RUWE 0.99) and no common-motion companion; sensitive to about 0.5 Jupiter masses at 3-10 au."
+    - label: "Brandt 2021, Hipparcos-Gaia Catalog of Accelerations EDR3 (ApJS 254, 42)"
+      url: https://ui.adsabs.harvard.edu/abs/2021ApJS..254...42B/abstract
+      id: 2021ApJS..254...42B
+      says: "HIP 57350's motion is consistent with constant (χ² 2.2 for 2 degrees of freedom): no sign of a heavy companion."
+    - label: "Soubiran et al. 2018, Gaia DR2 radial-velocity standard stars (A&A 616, A7)"
+      url: https://ui.adsabs.harvard.edu/abs/2018A%26A...616A...7S/abstract
+      id: 2018A&A...616A...7S
+      says: "Lists HIP 57350 as a steady speed-standard star: 7 ground-based speeds over 1,420 days with a scatter of 26 m/s (mean 19.31 km/s)."
+    - label: "Canto Martins et al. 2020, rotation periods of TOIs (ApJS 250, 20)"
+      url: https://ui.adsabs.harvard.edu/abs/2020ApJS..250...20C/abstract
+      id: 2020ApJS..250...20C
+      says: "Measures a rotation period of 9.2 ± 0.9 days for TOI-1434 from Sectors 14-15."
+    - label: "Valizadegan et al. 2025, ExoMiner++ (AJ 170, 287)"
+      url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+      id: 2025AJ....170..287V
+      says: "Scores TOI-1434.01's Sectors 14-23 detection 0.993 and labels it a planet candidate."
+    - label: "Howard 2022, flare rates of TESS planet candidates (MNRAS 512, L60)"
+      url: https://ui.adsabs.harvard.edu/abs/2022MNRAS.512L..60H/abstract
+      id: 2022MNRAS.512L..60H
+      says: "Searched TOI-1434's 2-minute light curve for flares and found none."
+    - label: "Pinoliya et al. 2025, radius valley among low-mass stars (A&A 703, A8)"
+      url: https://ui.adsabs.harvard.edu/abs/2025A%26A...703A...8P/abstract
+      id: 2025A&A...703A...8P
+      says: "Includes TOI-1434.01 in its sample as a 2.04 Earth-radius candidate round a 0.74 solar-radius star."
+    - label: "Berger et al. 2026, Gaia-Kepler-TESS host properties (AJ 171, 23)"
+      url: https://ui.adsabs.harvard.edu/abs/2026AJ....171...23B/abstract
+      id: 2026AJ....171...23B
+      says: "Gives the candidate 2.06 ± 0.97 Earth radii and the star [Fe/H] −0.41, about 40% of the Sun's metals."
+code_name: Stutter
+code_name_why: "Its dips keep a 30-day beat but two of them arrive hours late, as if the rhythm stutters."
+number: TTC-0040
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-12-02, verdict: lead, why: "First tested here: the dips are real, but two arrive hours late and the tests that assume a steady schedule could not work properly."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-12-02, verdict: lead, pipeline: v1.16, why: "First version of the case."}
+scores_updated: 2026-12-02   # date of the newest TRICERATOPS run shown
+triceratops: {runs: ["data/triceratops_20runs_2026-12-02.json"], adjusted: false, note: "Twenty runs on 2 Dec 2026 (UTC) at NASA's TOI schedule, information only (the automatic run stopped before TRICERATOPS). Assumes the dip is real and a typical target. The fold it used smears the two late dips and includes the scattered-light Sector 75 dip (TESS-SPOC Sectors 41, 48, 75), so the wide range (0.002% to 31%) is expected and the score should not be read as support for a planet."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-12-02
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 publishes no orbit for this star at 29.87 days or twice that. A brown dwarf of 13 Jupiter masses on the dip's orbit would move the star by 63-68 micro-arcseconds; a planet of the expected size (about 6 Earth masses) by about 0.1."
+    who: data
+    how: "Gaia DR4's two-body orbit and acceleration tables for Gaia DR3 1056698985748238720. An orbit at 29.87 or 59.74 days counts against the planet. No orbit does not prove a planet. A slower orbit or acceleration, from a heavier body further out, would not count against it and could be the source of the timing shifts."
+    basis: "cases/TTC-0040/predictions/gaia_dr4.json (wobble from the period, star mass 0.85-0.95 and parallax 26.44 mas); Gaia DR3 row searches/TTS-0138/data/gaia_dr3_row.json"
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-12-02
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4's dated speeds of this star do not repeat every 29.87 days with a swing of 0.87 km/s or more (a 13-Jupiter-mass companion; a star of 0.08 solar masses would give 5.4-5.8 km/s). A planet of the expected size gives about 1.4 m/s, far below what Gaia can see."
+    who: data
+    how: "Gaia DR4 epoch radial velocities: fold them on 29.87 days and look for that period in a periodogram. Gaia DR3's 21 speeds already varied by only 1.2 km/s from lowest to highest (p-value 0.08). Fewer than 10 dated speeds, or none published, is unmeasured."
+    basis: "cases/TTC-0040/predictions/gaia_dr4.json; Gaia DR3 row searches/TTS-0138/data/gaia_dr3_row.json"
+    blind: partial
+    blind_note: "We have seen Gaia DR3's summary of the 2014-2017 speeds (their spread, not the dated values). The dated speeds, and everything from 2017-2020, are unseen."
+    status: pending

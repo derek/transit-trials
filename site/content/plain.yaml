@@ -635,6 +635,7 @@ TTC-0037:   # Sidecar
     - Check Gaia DR4's speed measurements, visit by visit, against the 12.9-day schedule.
     - Spectra that separate the two stars would show whether the companion is itself a pair of stars.
     - The ground-based light curves in different colours could show which of the two stars dims.
+
 TTC-0038:   # Mimic
   glance:
     - ["0.83 days", "between dips"]
@@ -647,3 +648,25 @@ TTC-0038:   # Mimic
     what: The star's light swings every 1.66 days, exactly twice the dip period, and dips gently at each dip. That is how a close pair of stars with two eclipses per orbit looks; the dip is also far too short for a planet crossing this star.
     new: NASA has listed it as a planet candidate since 2020, with ground photometry, spectra and sharp images on record but no decision and no paper.
   settled: The rhythm and the dip's length. The light repeats every 1.66 days, twice the dip period, and the dip lasts a fifth of the time a planet crossing this star would take. Gaia shows the bright star's speed barely changes, so the likely culprit is a pair of stars in the close companion.
+
+TTC-0040:   # Stutter
+  glance:
+    - ["29.9 days", "between dips"]
+    - ["2×", "wider than Earth", "if it is a planet on this star"]
+    - ["4 hours", "how late some dips arrive"]
+    - ["123", "light-years away"]
+  answers:
+    real:
+      lead: Unclear
+      text: Each dip stands out clearly on its own, but folded on one steady schedule the signal scores below this star's chance level, because two dips arrive hours late.
+    here: The pixels put the dip on this star, and sharp images from 2020 show no other star beside it.
+    what:
+      lead: Can't tell yet
+      text: The dip is small and flat-bottomed and Gaia sees a steady single star, but the density test, LEO-Vetter and the held-out check fail on the smeared fold.
+    new: NASA listed it as a candidate in 2019 and observers have followed it up since; it is still unsettled.
+  change_mind: If Gaia DR4 finds an orbit or a speed swing every 29.87 days, a heavy companion makes the dip and we would rule it out; if new dips keep a steady beat and still fail the tests, we would rule it out too.
+  next:
+    - Check Gaia DR4 for an orbit or a speed swing at the dip's period.
+    - Fit each dip with its own time, then re-run the density, shape and false-positive tests.
+    - New, well-timed dips would show whether the timing shifts are real.
+
