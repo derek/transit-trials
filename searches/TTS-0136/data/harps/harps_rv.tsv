@@ -1,0 +1,101 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T01:56:26 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T01:56:26	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/683/A125/table4&-c=133.75539+-37.34166&-c.rs=10&-out.all&-out.max=50	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=133.755390-37.341660,rs=10.	
+#Constraint -out.max=50
+
+#RESOURCE=yCat_36830125
+#Name: J/A+A/683/A125
+#Title: HARPS radial velocity database (Perdelwitz+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	creator=Perdelwitz V.	    First author or institution
+#INFO	cites=bibcode:2024A&A...683A.125P	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/683/A125	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36830125	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-04-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_683_A125_table4:
+#Name: J/A+A/683/A125/table4
+#Title: Individual radial velocity measurements and auxiliary data for all targets (corrected version, 20-Apr-2026)
+#Column	_r	(F6.3)	Distance from center (133.755390-37.341660)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Target	(a14)	Target name (target)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	? Righ ascension (J2000) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	? Declination (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	BJD	(F15.7)	Barycentric Lunian date (BJD)	[ucd=time.epoch]
+#Column	DRVmlcnzp	(D12.5)	? Differential RV from SERVAL corrected for BERV, SA, drift, NZP, NZPdrift, -pre and -post calculated separately) (RV_mlc_nzp)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcnzp	(F10.6)	? Differential radial velocity error (e_RV_mlc_nzp)	[ucd=stat.error]
+#Column	RVdrsnzp	(D21.14)	? Radial velocity from DRS corrected for BERV, SA, drift, NZP, NZPdrift, corrected, -pre and -post calculated separately) (RV_drs_nzp)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrsnzp	(F9.6)	? Radial velocity error error (e_RV_drs_nzp)	[ucd=stat.error]
+#Column	DRVmlc	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately (RV_mlc)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlc	(F9.1)	? Differential SERVAL radial velocity error (e_RV_mlc)	[ucd=stat.error]
+#Column	RVdrs	(F12.2)	? RV from DRS corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately) (RV_drs)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrs	(F9.1)	? DRS radial velocity error error (e_RV_drs)	[ucd=stat.error]
+#Column	DRVmlcj	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected, joint RV calculation with -pre and -post fibre upgrade data) (RV_mlc_j)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcj	(F9.1)	? Differential radial velocity error (e_RV_mlc_j)	[ucd=stat.error]
+#Column	CRX	(F12.2)	Chromatic index from SERVAL (CRX)	[ucd=spect.index]
+#Column	e_CRX	(F9.1)	Chromatic index error (e_CRX)	[ucd=stat.error]
+#Column	dLW	(F12.2)	Differential line width from SERVAL (dLW)	[ucd=spect.line.width]
+#Column	e_dLW	(F9.1)	Differential line width error (e_dLW)	[ucd=stat.error]
+#Column	Halpha	(F8.5)	Halpha index from SERVAL (Halpha)	[ucd=spect.index]
+#Column	e_Halpha	(F7.4)	Halpha index error (e_Halpha)	[ucd=stat.error;spect.line]
+#Column	NaD1	(F8.5)	NaD1 index (NaD1)	[ucd=spect.index]
+#Column	e_NaD1	(F7.4)	[] NaD1 index error (e_NaD1)	[ucd=stat.error]
+#Column	NaD2	(F8.5)	NaD2 index (NaD2)	[ucd=spect.index]
+#Column	e_NaD2	(F7.4)	[] NaD2 index error (e_NaD2)	[ucd=stat.error]
+#Column	Flag	(F5.1)	[0/128] SERVAL flag bitwise flag (f_RV) (1)	[ucd=meta.code.error]
+#Column	FWHMDRS	(F14.5)	? Full width half maximum from DRS (FWHM_DRS)	[ucd=spect.line.width]
+#Column	Contrast	(F14.5)	? Constrast from DRS (CONTRAST_DRS)	[ucd=phot.flux;arith.ratio]
+#Column	BIS	(F12.2)	? Bisector span measurement from DRS (BIS)	[ucd=phys.veloc]
+#Column	RVguess	(F10.3)	? User guess for absolute RV from DRS (RVGUESS)	[ucd=phys.veloc]
+#Column	SNRDRS	(F5.1)	Signal-to-noise ratio in order 55 from DRS (SNR_DRS)	[ucd=stat.snr]
+#Column	BJDDRS	(F13.5)	Barycentric Julian date from DRS (BJD_DRS)	[ucd=time.epoch]
+#Column	BERV	(F9.5)	Barycentric Earth radial velocity (BERV)	[ucd=spect.dopplerVeloc;pos.eop;pos.earth]
+#Column	BERVDRS	(F9.5)	Barycentric Earth radial velocity from DRS (BERV_DRS)	[ucd=phys.veloc;pos.barycenter]
+#Column	DRIFT	(F7.3)	? Drift measure (DRIFT)	[ucd=stat.fit.param]
+#Column	e_DRIFT	(F4.1)	? Drift measure error (e_DRIFT)	[ucd=stat.error]
+#Column	SA	(D12.5)	? Contribution from secular acceleration (SA)	[ucd=stat.fit.param]
+#Column	NZPmlc	(D12.5)	? NZP for BJD (NZP_mlc)	[ucd=stat.fit.param]
+#Column	dNZPmlc	(F9.6)	? Contribution from intra-night systematics (dNZP_mlc)	[ucd=stat.fit.param]
+#Column	NZPdrs	(D12.5)	? NZP for DRS (NZP_drs)	[ucd=stat.fit.param]
+#Column	dNZPdrs	(F9.6)	? Contribution from intra-night systematics (dNZP_drs)	[ucd=stat.fit.param]
+#Column	TMmean	(F5.2)	Flux weighted mean point (TMMEAN)	[ucd=stat.fit.param]
+#Column	ExpTime	(F9.4)	Exposure time (EXPTIME)	[ucd=time.duration;obs.exposure]
+#Column	MLCRX	(F11.2)	ML Chromatic index (Slope over logarithmic wavelength) (MLCRX)	[ucd=spect.index]
+#Column	e_MLCRX	(F10.2)	? ML Chromatic index error (E_MLCRX)	[ucd=stat.error]
+#Column	TimeId	(A19)	Identifier for file (TIMEID)	[ucd=time.epoch]
+#Column	Mask	(A3)	DRS MASK for CCF (MASK)	[ucd=stat.fit.param]
+#Column	ProgID	(A14)	Program ID (PROGID)	[ucd=meta.id;obs]
+#Column	ProgPI	(a16)	Program PI name (PROGPI)	[ucd=obs.observer]
+#Column	OBHAB	(A17)	HARPS template (OBHAB)	[ucd=meta.code]
+#Column	THARFP	(a24)	THAR False alarm (THAR_FP)	[ucd=stat.fit.param]
+#Column	DPRTYPE	(a23)	DPR type (DPR_TYPE)	[ucd=stat.fit.param]
+#Column	RHKp	(D25.18)	? Relative chromospheric emission in the CaII H&K lines (RHKp)	[ucd=phot.flux;arith.ratio]
+#Column	e_RHKp	(D25.18)	[]? Relative chromospheric emission in the CaII H&K lines error (dRHKp)	[ucd=stat.error]
+#Column	vsinflag	(I1)	[0/2]? vsini flag (sourceflag) (G1)	[ucd=meta.code]
+#Column	metflag	(I1)	[0/1]? Metallicity flag (vsinflag) (G2)	[ucd=meta.code]
+_r	recno	Target	RAJ2000	DEJ2000	BJD	DRVmlcnzp	e_DRVmlcnzp	RVdrsnzp	e_RVdrsnzp	DRVmlc	e_DRVmlc	RVdrs	e_RVdrs	DRVmlcj	e_DRVmlcj	CRX	e_CRX	dLW	e_dLW	Halpha	e_Halpha	NaD1	e_NaD1	NaD2	e_NaD2	Flag	FWHMDRS	Contrast	BIS	RVguess	SNRDRS	BJDDRS	BERV	BERVDRS	DRIFT	e_DRIFT	SA	NZPmlc	dNZPmlc	NZPdrs	dNZPdrs	TMmean	ExpTime	MLCRX	e_MLCRX	TimeId	Mask	ProgID	ProgPI	OBHAB	THARFP	DPRTYPE	RHKp	e_RHKp	vsinflag	metflag
+arcsec	 	 	deg	deg	d	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s.km/s	m/s.km/s	 	 	 	 	 	 	 	km/s	 	km/s	km/s	 	d	km/s	km/s	m/s	m/s	m/s	m/s	m/s	 	 	 	s	m/s	m/s	s	 	 	 	 	 	 	 	 	 	
+------	--------	--------------	----------	----------	---------------	------------	----------	---------------------	---------	------------	---------	------------	---------	------------	---------	------------	---------	------------	---------	--------	-------	--------	-------	--------	-------	-----	--------------	--------------	------------	----------	-----	-------------	---------	---------	-------	----	------------	------------	---------	------------	---------	-----	---------	-----------	----------	-------------------	---	--------------	----------------	-----------------	------------------------	-----------------------	-------------------------	-------------------------	-	-
+ 0.089	  252156	TYC7150-787-1 	133.755365	-37.341645	2459358.4777619	-4.71880e+00	  2.079895	 4.04711505010000e+04	 1.810882	        2.42	      1.7	    40468.54	      1.6	        2.42	      1.7	       -7.95	      9.3	        2.48	      0.8	 0.39820	 0.0013	 0.48006	 0.0019	 0.60846	 0.0023	  0.0	      10.14468	      20.53230	       -0.17	    40.450	 67.2	2459358.47775	-18.37084	-18.37084	 -0.493	    	 0.00000e+00	 6.37230e-02	 1.233555	-2.60722e+00	 0.788259	 0.47	 899.9966	     -10.35	     20.68	2021-05-23T23:20:54	G2 	105.20L0.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_G2           	                         	                         	 	
+ 0.089	  252157	TYC7150-787-1 	133.755365	-37.341645	2459360.5469036	-1.80329e+01	  2.362965	 4.04606140820000e+04	 1.955486	       -9.80	      2.1	    40460.76	      1.8	       -9.80	      2.1	       17.56	     15.5	        3.89	      0.8	 0.40333	 0.0014	 0.47875	 0.0021	 0.60678	 0.0026	  0.0	      10.10491	      20.54490	       -0.17	    40.450	 59.0	2459360.54690	-18.46718	-18.46719	 -0.193	    	 2.83000e-04	 1.16494e+00	 1.165115	 1.45070e-01	 0.665142	 0.50	 899.9965	      19.77	     22.22	2021-05-26T01:00:12	G2 	105.20L0.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_G2           	                         	                         	 	
+ 0.089	  252158	TYC7150-787-1 	133.755365	-37.341645	2459361.4688424	-2.31723e+01	  2.353976	 4.04633212770000e+04	 2.024489	      -16.30	      2.0	    40460.66	      1.9	      -16.30	      2.0	       -8.80	     12.3	        1.30	      1.0	 0.39672	 0.0015	 0.48729	 0.0022	 0.60710	 0.0027	  0.0	      10.04459	      20.75746	       -0.17	    40.450	 57.2	2459361.46884	-18.34242	-18.34244	  0.040	    	 4.09000e-04	-1.98419e-01	 1.233569	-2.66561e+00	 0.765217	 0.49	 899.9965	     -12.53	     23.32	2021-05-26T23:08:01	G2 	105.20L0.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_G2           	                         	                         	 	
+ 0.089	  252159	TYC7150-787-1 	133.755365	-37.341645	2459377.4767510	 1.70618e+01	  2.763002	 4.04435027700000e+04	 2.580913	       24.20	      2.5	    40444.43	      2.2	       24.20	      2.5	       46.37	     14.3	        2.40	      1.0	 0.40010	 0.0017	 0.48634	 0.0026	 0.61042	 0.0032	  0.0	       9.98487	      20.82688	       -0.18	    40.450	 48.9	2459377.47674	-17.52078	-17.52081	 -0.032	    	 2.59800e-03	 6.38640e-02	 1.233557	 9.21174e-01	 1.346130	 0.51	 899.9966	      51.30	     23.07	2021-06-11T23:20:29	G2 	105.20L0.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_G2           	                         	                         	 	
+ 0.089	  252160	TYC7150-787-1 	133.755365	-37.341645	2459520.8453602	-1.20049e+01	  2.459443	 4.04861858100000e+04	 2.359455	       -5.61	      2.1	    40485.10	      1.9	       -5.61	      2.1	       -9.61	     13.0	       -0.22	      0.8	 0.40054	 0.0016	 0.48816	 0.0023	 0.61749	 0.0029	  0.0	       9.77888	      21.52858	       -0.16	    40.450	 54.4	2459520.84535	 17.46208	 17.46202	  0.099	    	 2.22010e-02	-6.71434e-01	 1.233458	-1.11293e+00	 1.346008	 0.52	 899.9965	      -9.10	     17.76	2021-11-02T08:11:27	G2 	108.22L8.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_F8           	                         	                         	 	
+ 0.089	  252161	TYC7150-787-1 	133.755365	-37.341645	2459528.8496087	-3.07104e+00	  2.555757	 4.04918657710000e+04	 2.380357	        3.21	      2.2	    40491.49	      2.0	        3.21	      2.2	      -35.05	     17.6	       -3.26	      0.9	 0.40150	 0.0016	 0.48431	 0.0024	 0.61443	 0.0029	  0.0	       9.78099	      21.51748	       -0.15	    40.450	 53.3	2459528.84961	 18.24667	 18.24663	  0.281	    	 2.32950e-02	-7.87684e-01	 1.233463	-3.95479e-01	 1.346013	 0.49	 899.9965	     -32.72	     19.80	2021-11-10T08:17:20	G2 	108.22L8.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_F8           	                         	                         	 	
+ 0.089	  252162	TYC7150-787-1 	133.755365	-37.341645	2459531.8104461	 2.60940e-01	  2.772558	 4.04881765690000e+04	 2.513612	        6.82	      2.5	    40488.48	      2.1	        6.82	      2.5	      -31.34	     15.8	       -5.06	      1.0	 0.40460	 0.0018	 0.48984	 0.0026	 0.60140	 0.0032	  0.0	       9.62478	      21.91954	       -0.15	    40.450	 49.2	2459531.81044	 18.51316	 18.51312	 -0.345	    	 2.37000e-02	-5.14336e-01	 1.233428	 2.78177e-01	 1.345970	 0.50	 899.9963	     -32.59	     21.28	2021-11-13T07:20:32	G2 	108.22L8.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_F8           	                         	                         	 	
+ 0.089	  252163	TYC7150-787-1 	133.755365	-37.341645	2459538.8623257	 3.84620e+01	  2.104024	 4.05102781850000e+04	 1.977051	       44.48	      1.7	    40509.45	      1.6	       44.48	      1.7	        2.13	     12.2	       -0.96	      0.6	 0.40279	 0.0013	 0.48399	 0.0019	 0.60848	 0.0024	  0.0	       9.75204	      21.49601	       -0.15	    40.450	 64.6	2459538.86232	 18.70572	 18.70570	  0.135	    	 2.46640e-02	-1.05334e+00	 1.233476	-8.54996e-01	 1.123158	 0.51	 899.9965	      -1.41	     18.56	2021-11-20T08:34:28	G2 	108.22L8.001  	UNKNOWN         	HARPS_ech_obs_all	HARPS_ech_obs_wavesimult	STAR_WAVE_F8           	                         	                         	 	
+

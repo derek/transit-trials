@@ -1,0 +1,37 @@
+Wed Dec  2 01:54:50 UTC 2026
+/root/venv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/root/venv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+star_fit_shape stellar.density_match unmeasured None transit fit or star parameters missing
+star_fit_shape stellar.density_eccentric info None not measured: transit fit or star parameters missing
+star_fit_shape shape.radius_ratio pass 16.653642957149856 large body ruled out (large-k dchi2 16.7, V-minus-flat 132.6)
+pixels pixel.host pass 332.6516980454935 target is the best host
+pixels pixel.centroid info 4.546908264455259 median offset over 5 sectors; median single-sector error 1.6"
+aperture pixel.aperture_growth info 1.2960086071502297 Recorded only, not part of the verdict. Result: pass. 0.53 of the missing light is inside 1.0 px; a planted dip gives 0.48 on the target and 0.33 one pixel away (score 1.30 +- 0.15, 5 sectors)
+aperture pixel.neighbour_aperture info 0 5 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them
+leo pixel.faint_neighbour info 0 5 catalogued stars within dmag 6.0; 0 not excluded by the pixels
+leo vet.leo unmeasured None star parameters missing
+holdout holdout.split_half info 3 Recorded only, not part of the verdict. Result: not measured. only 3 dips observed: at least 4 are needed to hold half back
+gaia_flags gaia.ruwe info 15.032579 FLAGGED: ruwe = 15.03
+gaia_flags gaia.ipd_multi_peak info 62.0 FLAGGED: ipd_frac_multi_peak = 62
+gaia_flags gaia.ipd_harmonic info 0.18673186 FLAGGED: ipd_gof_harmonic_amplitude = 0.1867
+gaia_flags gaia.companion info 0 not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info 3.0784874059723513 not flagged: epoch scatter 3.08 km/s vs cut 8.4157
+gaia_flags gaia.variability info None not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info None not measured: our star radius was not measured
+gaia_flags stellar.gaia_teff info None not measured: Gaia DR3 publishes no usable temperature for this star
+gaia_flags stellar.lamost_teff info None not measured: outside the LAMOST sky (dec -37.3)
+gaia_flags stellar.lamost_logg info None not measured: outside the LAMOST sky (dec -37.3)
+gaia_flags stellar.lamost_rv info None not measured: outside the LAMOST sky (dec -37.3)
+kepler kepler.transit info None not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None not measured: Kepler and K2 never watched this star
+ffi_tce known.ffi_tce info 0 no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-02T01:57:16Z)
+/root/venv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+triceratops fpp.triceratops unmeasured None not measured: an archive the tool needs was down ("connection reset"); IndexError: list index out of range
+OVERALL unmeasured not measured: stellar.density_match, vet.leo
