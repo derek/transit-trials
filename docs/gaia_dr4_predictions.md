@@ -71,19 +71,19 @@ If a dip really is on that star, Gaia's snapshots taken during it should show it
 - **TOI-173.01** (Limbo): about 0.4 to 0.6% dimmer.
   - Status: unmeasured (2026-12-02, none of 77 snapshots falls inside a dip; cases/TTC-0039/gaia_dr4/limbo_snap.json)
 - **TOI-7737.01** (Blaze): about 0.2 to 0.3% dimmer (a weak test).
-  - Status: unverified
+  - Status: missed (2026-12-02, narrowly: the one snapshot surely in a dip is 0.31 ± 0.07% dimmer, just above 0.3% and inside its error; frozen test N6 pass; searches/TTS-0150/data/n6_results.json)
 - **TOI-7766.01** (Dusk): about 0.3 to 0.4% dimmer.
-  - Status: unverified
+  - Status: unmeasured (2026-12-02, none of 90 DR4 snapshots is surely inside a dip; searches/TTS-0150/data/n6_results.json)
 - **TIC 445886244.01** (Sprint): about 1.2 to 1.6% dimmer.
-  - Status: unverified
+  - Status: missed (2026-12-02, narrowly: 7 in-dip snapshots 1.67 ± 0.14% dimmer, just above 1.6% and inside its error; frozen test N6 pass; searches/TTS-0150/data/n6_results.json)
 - **HD 34001** (Metronome): about 4% dimmer in eclipse.
   - Status: confirmed (2026-12-02, deep eclipse 4.7% (3 snapshots), shallow 4.1% (2); frozen test N6 pass; cases/TTC-0002/gaia_dr4/metronome_n6.json)
 - **TIC 167304040** (Trinity): about 14 to 19% dimmer in eclipse.
   - Status: confirmed (2026-12-02, deep eclipse 19.5% (1 snapshot), shallow 14.1% (8); frozen test N6 pass; cases/TTC-0005/gaia_dr4/trinity_n6.json)
 - **TIC 53820968** (Graze): about 2.4 to 2.8% dimmer in eclipse.
-  - Status: unverified
+  - Status: confirmed (2026-12-02, deep eclipse 2.6 ± 0.2% (4 snapshots), shallow 2.5 ± 0.2% (7); frozen test N6 pass; searches/TTS-0150/data/n6_results.json)
 - **TIC 64143368** (Stowaway): 0.38 to 0.50 magnitudes fainter in the deep eclipse.
-  - Status: unverified
+  - Status: confirmed (2026-12-02, the snapshot 0.6 h from the middle of the deep eclipse is 0.42 mag fainter (32%); frozen test N6 pass; searches/TTS-0150/data/n6_results.json)
 - **TIC 54041318** (Tandem), **TIC 324115214** (Pendulum), **TIC 399694500** (Cinder): eclipses visible in Gaia's brightness. Tandem about 4 to 5%.
   - Status: confirmed (2026-12-02, Tandem 4.1 ± 0.3% dimmer; Pendulum 1.4 ± 0.6% and Cinder 1.3 ± 1.0% too few snapshots to settle; cases/TTC-0029/gaia_dr4/p2_fold.json)
 
