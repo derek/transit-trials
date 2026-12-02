@@ -3868,6 +3868,36 @@
     - {label: Candidates, n: 0}
   completeness: "Not a search: no new stars. Sensitivity is that of TTS-0139. Sources: searches/TTS-0140/data/side_8676350.json, look_8676350.json"
   source: searches/TTS-0140/README.md
+- id: mdwarfs-nep-rerun-s6-2026-12-02
+  number: TTS-0141
+  name: Small planets around red dwarfs near the north ecliptic pole, re-searched (slice 6, the next 16)
+  date: 2026-12-02
+  kind: planets
+  sample: "The next 16 brightest of the red dwarfs near the north ecliptic pole that planet run 1 (TTS-0003) searched on 25 Nov with an early method; each has 20 or more TESS sectors. Searched again with the shared toolkit (DIPLO 0.3.0) and today's vetting tests"
+  result: "No candidate. Two stars had signals above the noise bar, and both already carry short rhythms on NASA's signal lists (0.526 and 0.756 days), the mark of spotted, fast-spinning stars or close star pairs. The one new signal, 4.16 days, is an echo of one star's own rhythm and fails the cheap checks. The search found 9 of 10 fake planets and the tests kept 8"
+  intro:
+    what: >-
+      Small planets, Earth-sized up to a little bigger, passing in front of red dwarfs, the small, cool stars that
+      make up most of the galaxy. A passing planet dims its star by a tiny amount, on a regular beat.
+    why: >-
+      Red dwarfs are small, so even an Earth-sized planet blocks a noticeable share of their light. These stars sit
+      in a patch of sky TESS watched for 20 months or more, so many repeat dips can be stacked. They were first
+      searched on 25 November with an early method; this re-check uses today's toolkit and its improved vetting
+      tests. Ember, the project's strongest candidate, orbits a red dwarf.
+    how: >-
+      We scan each star's brightness record for repeating dips. The same search runs on the record flipped upside
+      down, which can only find noise; the strongest "dips" there set the bar a real signal must clear. Anything
+      above the bar faces cheap vetting tests (is there a second dip halfway that would mean two stars eclipsing,
+      is the light flat around the dip, does it line up with the star's spin, is it seen in more than one season,
+      is it already on NASA's lists). Ten fake planets planted in these stars' own data check that the search would
+      catch real ones. This is the sixth batch of 16 stars.
+  funnel:
+    - {label: Stars searched, n: 16, note: "real and upside-down; 0 unmeasured"}
+    - {label: Signals above the cutoff, n: 5, note: "on 2 stars; frozen cutoffs 12.0 per season / 14.86 all data; upside-down best 9.98"}
+    - {label: New signals, n: 1, note: "the other 4 match NASA's SPOC signal lists (TIC 219790149 0.526 d; TIC 230120143 0.756 d and 6.43 d)"}
+    - {label: Passed every cheap vetting test, n: 0, note: "TIC 230120143 at 4.16 d: an echo of the star's spin, light not flat around the dip"}
+  completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 9/10 (60-98%), also passed every cheap gate 8/10 (49-94%). Source: searches/TTS-0141/data/injections.json"
+  source: searches/TTS-0141/README.md
 - id: toi-4505-dr4-prep-2026-12-02
   number: TTS-0142
   name: Re-testing NASA candidate TOI-4505.01 before Gaia DR4
