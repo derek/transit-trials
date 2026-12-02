@@ -1,0 +1,37 @@
+{
+ "file": "movie.mp4",
+ "poster": "movie-poster.png",
+ "width": 1100,
+ "height": 792,
+ "stacked": true,
+ "tic": 150299840,
+ "sector": "97",
+ "sectors": [
+  97
+ ],
+ "event": "dip",
+ "cadence_s": 200,
+ "transits_stacked": 3,
+ "images_used": 1166,
+ "ephemeris": {
+  "period_days": 19.472189339,
+  "t0_btjd": 1328.3243563,
+  "from": "command line"
+ },
+ "hours_shown": 16.8,
+ "seconds": 6.0,
+ "pixel_fade_percent": 2.89,
+ "pixel_fade_error_percent": 1.983,
+ "pixel_fade_sigma": 1.5,
+ "loss_offset_pixels": 7.3,
+ "own_depth": "about 0.5%",
+ "detected": false,
+ "not_detected_because": [
+  "only 3 clean transits (need 5)",
+  "stacked dip 2.888% is only 1.5 sigma (need 5)",
+  "the biggest loss is 7.3 px from the target"
+ ],
+ "source": "MAST TESScut 15x15 full-frame cut-out via the shared lccache",
+ "made_by": "python3 site/tools/make_planet_movie.py TTC-0037 --period 19.472189339 --t0 1328.3243563 --own-depth 'about 0.5%' --faint",
+ "fetched_utc": "2026-12-02T02:07:49Z"
+}
