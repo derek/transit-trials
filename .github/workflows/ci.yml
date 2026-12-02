@@ -20,6 +20,11 @@ on:
   schedule:
     - cron: '41 10 * * *'        # nightly full suite on main (about 2:41 AM Pacific): catches any file the PR shortcuts wrongly treat as safe
   workflow_dispatch:
+    inputs:
+      pr:
+        description: 'Pull request to merge if "tests" passes (only branches diplo-pin/*, opened by the DIPLO pin-bump bot)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -149,10 +154,11 @@ jobs:
     if: >-
       !cancelled() &&
       needs.tests.result == 'success' &&
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      !contains(github.event.pull_request.labels.*.name, 'hold')
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.draft == false &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        !contains(github.event.pull_request.labels.*.name, 'hold')) ||
+       (github.event_name == 'workflow_dispatch' && inputs.pr != '' && startsWith(github.ref_name, 'diplo-pin/')))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -161,20 +167,34 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number }}
-      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR: ${{ github.event.pull_request.number || inputs.pr }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
+      - name: A pin-bump pull request started by the bot must be open, this branch, not draft and not held
+        # A pull request opened by a workflow's token starts no CI by itself, so the DIPLO pin-bump bot
+        # (diplo-pin-bump.yml) starts this workflow on its branch with the pull request's number.
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          gh api "repos/$GH_REPO/pulls/$PR" --jq '[.state, .head.ref, .head.sha, .draft, ([.labels[].name] | index("hold") != null)] | @tsv' > pr.tsv
+          read -r state ref sha draft held < pr.tsv
+          echo "state=$state ref=$ref sha=$sha draft=$draft held=$held"
+          [ "$state" = open ] && [ "$ref" = "${{ github.ref_name }}" ] && [ "$sha" = "$HEAD_SHA" ] && [ "$draft" = false ] && [ "$held" = false ] \
+            || { echo "not merging: see above (a person removes hold, which runs CI again)"; echo "SKIP=true" >> "$GITHUB_ENV"; }
       - name: Merge the pull request
+        if: env.SKIP != 'true'
         # --match-head-commit: only merge the exact commit that was tested.
         run: gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"
       - name: Deploy the website
+        if: env.SKIP != 'true'
         # A merge made by this job does not start other workflows by itself,
         # so start the website deploy explicitly.
         run: gh workflow run site.yml --ref main
       - name: Make a release if the method changed
+        if: env.SKIP != 'true'
         # Same reason: start release.yml explicitly (tools/release.py, docs/VERSIONING.md).
         run: gh workflow run release.yml --ref main
       - name: Redeploy the Modal runner if it changed
+        if: env.SKIP != 'true'
         # Same reason: start modal-deploy.yml explicitly when the DIPLO pin, rules/ or the runner changed.
         run: |
           files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --paginate --jq '.[].filename')
