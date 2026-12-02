@@ -28,7 +28,7 @@ A companion *star* in the same orbit would swing the main star's speed by the am
 - **TIC 93622019** ([Goliath](https://derek.io/transit-trials/cases/ttc-0023/) · [Zenodo](https://doi.org/10.5281/zenodo.24694981)): dip every 2.124 days; a swing of 11.2 km/s or more rules it out.
   - Status: confirmed (2026-12-02, no DR4 orbit; 48 velocities cap the swing at about 7.7 km/s (95%), below 11.2; a brown dwarf is not excluded; zenodo-dr4-checks/data/rvstats.csv)
 - **TIC 402710280** ([Outpost](https://derek.io/transit-trials/cases/ttc-0022/)): dip every 36.34 days; 5.4 km/s or more rules it out. A Strong candidate in our ladder; no Zenodo record yet.
-  - Status: confirmed (2026-12-02, no DR4 orbit at 36.34 d; 23 speeds cap any swing at 0.6-0.9 km/s; DR4 fits an acceleration, a sign of a wider companion; cases/TTC-0022/gaia_dr4/)
+  - Status: confirmed (2026-12-02, no DR4 orbit at 36.34 d; 23 speeds cap any swing at 0.6-0.9 km/s; DR4 fits an acceleration and jerk (significance 11.2), a sign of a wider companion; cases/TTC-0022/gaia_dr4/)
 - **TOI-173.01** ([Limbo](https://derek.io/transit-trials/cases/ttc-0039/)): every 29.75 days; 4 km/s or more rules it out.
   - Status: unmeasured (2026-12-02, no dated speeds retrievable; the speed scatter caps any swing at 0.9-1.2 km/s, below 4; no DR4 orbit, RUWE 1.00; cases/TTC-0039/gaia_dr4/)
 - **TOI-1434.01** ([Stutter](https://derek.io/transit-trials/cases/ttc-0040/)): every 29.87 days; no orbit and no swing of 0.87 km/s or more.
@@ -96,7 +96,7 @@ If a dip really is on that star, Gaia's snapshots taken during it should show it
 - **EBLM J0629-67** ([Jitter](https://derek.io/transit-trials/cases/ttc-0004/)): the 18.3-day pair orbit seen again, not fit as a single star, plus a loop of 0.85 to 1.1 mas every 905 to 908 days and a swing of 9.5 to 10.5 km/s.
   - Status: confirmed (2026-12-02, 18.32-d pair orbit again; outer orbit 903.8 ± 2.5 d, e 0.53, loop 0.98 mas, closest pass 29 Jan 2018; swing 11.4 ± 1.2 km/s; tilt 115.9° about 1° past; cases/TTC-0004/gaia_dr4/)
 - **TIC 167304040** ([Trinity](https://derek.io/transit-trials/cases/ttc-0005/)): Gaia should again list an acceleration or a long orbit. We can't forecast a loop size, because we don't know how much light the third star adds. Its 16-year orbit is longer than DR4's 5.5 years.
-  - Status: missed (2026-12-02, DR4 fits a single star, RUWE 1.30, no acceleration or orbit; cases/TTC-0005/gaia_dr4/)
+  - Status: confirmed (2026-12-02, DR4 acceleration-and-jerk solution, significance 11.0, RUWE 1.20; first scored missed from the 5-parameter fit during the TAP outage; cases/TTC-0005/gaia_dr4/t_nss_acceleration_astro.csv)
 - **TIC 237290473** ([Waltz](https://derek.io/transit-trials/cases/ttc-0026/)): a loop of 0.7 to 1.3 mas every 1,329 to 1,347 days. An earlier hold-out test of ours missed; the case page shows it.
   - Status: unverified
 - **HD 160861** ([Beacon](https://derek.io/transit-trials/cases/ttc-0028/)): a long, oval path every 2,650 to 3,460 days, with a speed swing of 8.6 to 9.2 km/s.

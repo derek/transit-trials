@@ -151,7 +151,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     blind: full
     status: confirmed
     checked: 2026-12-02
-    outcome: "Gaia DR4 lists no orbit at 36.34 days or twice that. Its 23 speeds scatter by 0.52 km/s against 0.56 km/s of noise, which caps any swing at about 0.6 to 0.9 km/s (95%), far below the 5.4 km/s a companion star would cause. New: DR4 uses an acceleration solution for this star's path, the sign of a wider, unseen companion on an orbit of years; its size is not yet readable (the acceleration table was not reachable on release day)."
+    outcome: "Gaia DR4 lists no orbit at 36.34 days or twice that. Its 23 speeds scatter by 0.52 km/s against 0.56 km/s of noise, which caps any swing at about 0.6 to 0.9 km/s (95%), far below the 5.4 km/s a companion star would cause. New: DR4 fits the star's path with an acceleration and jerk (significance 11.2; acceleration −0.066 ± 0.006 and 0.041 ± 0.007 milliarcseconds per year squared), the sign of a wider, unseen companion on an orbit of years, not the dip's 36 days."
     outcome_source: cases/TTC-0022/gaia_dr4/t_all_source_rvs.csv
 ml_opinion:
   model: ExoMiner++

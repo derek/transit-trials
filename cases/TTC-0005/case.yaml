@@ -164,7 +164,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Read DR4's non-single-star tables for Gaia DR3 5280249737354083200. The outer orbit is 15.9 years, three times longer than DR4's 5.5 years of data, so an acceleration (a curved path) is the expected form, not a full orbit. No loop size is forecast: how much light the third star adds is not known well enough (30% from the eclipse fit, 47-94% from Gaia's brightness), so the loop could be anywhere from almost zero to about 2 milliarcseconds."
     basis: "the 15.9-year timing orbit (cases/TTC-0005/predictions/timing_forecast.json), Gaia DR3's acceleration solution for this star, and docs/gaia_dr4_expectations/SUPERSEDED.md (this replaces the 26 Nov 2026 note of a roughly 3.4 milliarcsecond wobble, which assumed a 9-year cycle)"
     blind: full
-    status: missed
+    status: confirmed
     checked: 2026-12-02
-    outcome: "Gaia DR4 fits this star as a single star (5 parameters, no acceleration or orbit), with RUWE 1.30: a little high, but below the usual 1.4 flag. DR3 had listed an acceleration. The 15.9-year outer orbit may simply curve too gently over 5.5 years for DR4's stricter acceptance rules."
-    outcome_source: cases/TTC-0005/gaia_dr4/t_all_source_astrometry.csv
+    outcome: "Gaia DR4 again finds the star's path curving: an acceleration solution with a jerk term (significance 11.0; acceleration −0.087 ± 0.008 and −0.028 ± 0.007 milliarcseconds per year squared, jerk −0.084 ± 0.016), with RUWE 1.20 for that fit. (First scored as missed on 2 Dec from the plain 5-parameter fit, RUWE 1.30, because the acceleration table could not be reached during the release-day outage; corrected the same day from Gaia's bulk files.)"
+    outcome_source: cases/TTC-0005/gaia_dr4/t_nss_acceleration_astro.csv
