@@ -1,0 +1,41 @@
+{
+ "note": "If the late dips in Sectors 21 and 41 were a separate object, TOI-1434.01 should also have dipped on its own\nsteady schedule in those sectors. Measure the light right at the scheduled time (the central +-0.64 h, which stays\nclear of the late dip's start) against a straight-line baseline well outside both. Writes timing/data/on_schedule_check.json.",
+ "rows": [
+  {
+   "sector": 14,
+   "offset_min": -18.6,
+   "depth_at_schedule_ppm": 685,
+   "err_ppm": 47
+  },
+  {
+   "sector": 15,
+   "offset_min": 21.1,
+   "depth_at_schedule_ppm": 1007,
+   "err_ppm": 52
+  },
+  {
+   "sector": 21,
+   "offset_min": 250.3,
+   "depth_at_schedule_ppm": 104,
+   "err_ppm": 48
+  },
+  {
+   "sector": 41,
+   "offset_min": 172.0,
+   "depth_at_schedule_ppm": 91,
+   "err_ppm": 61
+  },
+  {
+   "sector": 48,
+   "offset_min": 5.0,
+   "depth_at_schedule_ppm": 558,
+   "err_ppm": 47
+  },
+  {
+   "sector": 75,
+   "offset_min": 152.3,
+   "depth_at_schedule_ppm": 1212,
+   "err_ppm": 176
+  }
+ ]
+}

@@ -38,7 +38,7 @@ shared verdicts table (written twice before the final run while the search and c
 | TRICERATOPS (information only) | FPP 0.041 mean of 20 runs (range 2.1e-5 to 0.315, sd 0.073), NFPP 0 (0 to 0); TESS-SPOC Sectors 41, 48, 75 at 600 s; fit depth 362 ppm. Assumes the dip is real and a typical target |
 | Archival speeds | Soubiran et al. 2018 (VizieR J/A+A/616/A7): HIP 57350, 7 speeds over 1,420 d, scatter 25.6 m/s, class VC (steady); 0.08 solar masses on this orbit gives K 5.4-5.8 km/s |
 | Gaia DR3 | RUWE 0.99, ipd_frac_multi_peak 0, no orbit/acceleration/eclipse, RV epoch scatter 0.52 km/s (cut 8.42), rv_amplitude_robust 1.21 km/s over 21 visits (p 0.08), Hipparcos-Gaia motion change S/N 0.82 |
-| NASA full-frame report | none for this star (MAST, 2 Dec 2026); 2-minute SPOC TCEs at this period, and at 31.63 d in two searches (not tested) |
+| NASA full-frame report | none for this star (MAST, 2 Dec 2026); 2-minute SPOC TCEs at this period, and at 31.63 d in two searches (tested in the timing follow-up below: it is the two late dips) |
 
 Overall: DIPLO automatic tier **Ruled out**; case tier **Unconfirmed signal** (`lead`), a judgement explained in the
 [case report](../../cases/TTC-0040/REPORT.md#why-unconfirmed-signal-and-not-ruled-out).
@@ -57,6 +57,48 @@ One, a hunch (seen once): the fold-based tests (search score, glitch and flatnes
 check, TRICERATOPS input) cannot handle dips that shift by hours. A timing-aware fit would let them run on such
 signals. Not proposed as a change from one star (motivated by TIC 138588540); it would need a second case, a measured
 cost and the deep scorecard.
+
+## Timing follow-up: could a second planet be tugging on it? (2 Dec 2026)
+
+Asked by Derek after the first run. Everything is in `timing/` (scripts run from the repository root in this order;
+`timing/provenance.json`). Same 2-minute SPOC light curve, DIPLO 0.2.0's loader.
+
+1. **Each dip's time with an error bar** (`fit_times.py` -> `data/times.json`). One shared dip shape (batman, limb
+   darkening fixed at 0.45/0.20), each dip with its own mid-time and straight-line baseline, red-noise factors from
+   binned residuals, then emcee (4,000 steps). Offsets from NASA's schedule: Sector 14 −18.6 ± 3.0 min, 15 +21.1 ±
+   9.6, 21 +250.3 ± 3.2, 41 +172.0 ± 4.3, 48 +5.0 ± 3.0, 75 +152 ± 20 (its red-noise factor is 5.1, so this time is
+   shaky). Sector 74 is **not measured**: the star falls on the detector's non-sky edge columns in that sector
+   (`s74_photometry.py`, `data/s74_unmeasured.json`).
+2. **A steady schedule does not fit** (`timing_model.py` -> `data/timing_model.json`). Best straight line through the
+   six times: χ² 4,992 for 4 degrees of freedom (5,256 for 3 without Sector 75); leftovers −111 to +176 minutes
+   against errors of 3 to 20. Even without the two late dips the other four miss a straight line (χ² 54 for 2;
+   Sector 15 is 37 minutes off at 3.9σ, Sector 75 122 minutes at 6σ).
+3. **The late dips are this object, not a second one** (`check_31d.py`, `two_objects.py`, `on_schedule_check.py`).
+   NASA's 31.63-day signal is made of exactly the Sector 21 and 41 late dips (836 and 681 ppm at its times); at the
+   one other dip time it predicts that has data (Sector 14) there is only 236 ± 46 ppm. Two dips 537.6 days apart fit
+   any period 537.6/k; for k = 1 to 60 (9 to 538 days), every period that puts another dip in the data finds it
+   missing, leaving only 67.2, 134.4, 268.8 and 537.6 days, each untestable. And at the steady 29.87-day times in
+   Sectors 21 and 41 the light dips only 104 ± 48 and 91 ± 61 ppm, against about 700 expected: on a steady orbit
+   those dips would have to be missing. So the 29.87-day dips really do arrive hours late.
+4. **With each dip at its own time, the dip length fits the star** (information only). The timing fit reads the
+   star's density as 2.2 solar (68% range 1.1-2.8; 2.35 without Sector 75) against 2.38 measured. In the fold it was
+   0.35: the density failure came from smearing.
+5. **No second planet's own dips** (`search_masked.py`, `inject_masked.py`). With ±0.4 days round each dip blanked,
+   the search's best is 3.34 days at SDE 10.0 (about 100 ppm, under 1 Earth radius): above the upside-down run's best
+   (9.2) but below this star's cutoff of 12.0, so not followed. Fake planets planted in the same blanked light curve:
+   2.5 Earth radii found at 14.9 and 19.9 days, missed at 44.8 and 59.7 (few dips); 1.5 Earth radii missed at all
+   four (2 of 8 found; 95% range 7-59%).
+6. **Which orbits the timing allows** (`timing_model.py`). A straight line plus one sine wave (the usual shape of
+   tugging by a planet near a resonance) fits the five reliable times for 41% of the wave periods tried (60 to
+   4,000 days): five points cannot pin it. With the shaky Sector 75 time included only 2% fit (waves near 66, 216,
+   315, 455 and 912 days), but that narrowing rests on one poor point. The best-fitting waves swing the dip times by 2.4 to 14 hours.
+   Second-planet periods that could give such waves include about 14-16 days (2:1 inside), 19-21 (3:2 inside),
+   42-48 (3:2 outside) and 54-64 (2:1 outside). Inside ones of 2.5 Earth radii or more would probably have shown
+   their own dips (point 5); outside or non-transiting ones are open.
+
+**Summary:** the timing shifts are real and large, and the second NASA signal is the same object. That is what a
+second planet tugging on this one would do, but the timing alone can't say where that planet is or how heavy. It
+needs more dips timed: TESS sectors with this star after 2024, or ground-based timing of the next dips.
 
 ## Regenerating the data
 
