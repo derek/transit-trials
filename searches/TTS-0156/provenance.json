@@ -1,0 +1,32 @@
+{
+ "calibration": {},
+ "command": [
+  "-c"
+ ],
+ "gaia_dr3": "ESA bulk CSV https://cdn.gea.esac.esa.int/Gaia/gdr3/gaia_source/GaiaSource_057431-057578.csv.gz (ESA TAP refused 429)",
+ "gaia_dr4": "ESA bulk Parquet, https://cdn.gea.esac.esa.int/Gaia/gdr4/ (range reads, 2026-12-02 ~21:53 UTC)",
+ "git_dirty": true,
+ "git_sha": "3aa0ee8e37c82289d4729fa4573927bd558a9e9b",
+ "inputs": {
+  "searches/TTS-0156/data/comparison_dr4_companion_solutions.csv": "da7638e32540a205c9005e78653a82daf0470afd33782763245e293ea2ed126d",
+  "searches/TTS-0156/data/comparison_stars.csv": "7f80446a9e2e0b0a56d86fe36e13adec829225be71ba153bb273aabb213c0bbb",
+  "searches/TTS-0156/data/gj82_dr3_gaia_source.csv": "ae266a9473f7cdf1cf1061dafbbb71068461245db83899df4ca4c45a7f950e8e",
+  "searches/TTS-0156/data/gj82_dr3_neighbourhood.csv": "dfe6c5ac6246372965bc2020636c95d89f2a4f19668b37ffc7f5f4ff4e20e58c",
+  "searches/TTS-0156/data/gj82_dr4_AllSourceAstrometry.csv": "61bd061a2c1ddacb7c5116b83381d0463ebcda9a3a0351441dd0ab5f706ae16f",
+  "searches/TTS-0156/data/gj82_dr4_GaiaSource.csv": "473bb3c00056389a5cd291f62214f773d975e78701f5497031a27e0f2ea418a0",
+  "searches/TTS-0156/data/gj82_dr4_tables.json": "d8fe08c08ac413193cdf294edcd83fdadb0b0f29bf1996c5863e04bea090fa1d"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "run_command": "fetch.py <GaiaSource_057431-057578.csv.gz> ../data; analyse.py; record.py",
+ "sample": "gj82-dr4-companion-check",
+ "unmeasured": 0,
+ "utc": "2026-12-02T22:03:24Z",
+ "verdicts_run": "2026-12-02_gj82-dr4-companion-check_bebb36"
+}
