@@ -1,0 +1,4846 @@
+{
+ "cal": "/tmp/claude-0/-home-user/4c6f231f-63fd-5648-b0ca-0706d2607326/scratchpad/venv/lib/python3.13/site-packages/transit/_calibration/single_transit_gates_v4.yaml",
+ "ses_cutoffs": {
+  "short": 15.0,
+  "long": 10.0
+ },
+ "own_null": {
+  "short": [],
+  "long": []
+ },
+ "rows": [
+  {
+   "sign": 1,
+   "event": [
+    2898.501497876762,
+    2.0,
+    0.007035539975079497,
+    15.08311487673861,
+    58
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.4285714072216902,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 0.8738836780939891,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": -7.102593836171986,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 28.26333576736594,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "fail",
+     "value": 15.642914776063959,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.270554067086273,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 20.230611703576695,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 3.735532672648564,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 8.805286344557402,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 15.08311487673861,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3434.610156698075,
+    2.0,
+    0.035135915369769094,
+    13.430447078036536,
+    78
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.4285696523542617,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.2071752592910343,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -1.0012166615983724,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 12.579970214390729,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "fail",
+     "value": 5.124588706916768,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 23.533093346421904,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 4.912620581854743,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 8.805286344557402,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 13.430447078036536,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C3",
+    "C6",
+    "C8",
+    "C10",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    2433.7503926536338,
+    2.0,
+    0.006179756288327454,
+    12.721055638043376,
+    41
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.0,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.003293846888027474,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 1.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": 0.7943590240690472,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 2.7984135514391184,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 3",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.1004943873809558,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "fail",
+     "value": 4.002334067385633,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 24",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 8.805286344557402,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 12.721055638043376,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C4",
+    "C8",
+    "C9",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "C7",
+    "P1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    2581.5203621142227,
+    6.0,
+    0.006289264565104378,
+    11.36455067513112,
+    47
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.428588993502282,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.4895755068100698,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": -50.06920358667351,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 0.3882719958849018,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 2.019170439694118,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 20.735911402506588,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.8825090509373763,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 237.74273130304982,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 11.36455067513112,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C3",
+    "C5",
+    "C8"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    2912.415825543334,
+    15.0,
+    0.002295069090098119,
+    11.075437545709402,
+    59
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.03703727899119258,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.35301192951465055,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": 6.2025148815928155,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 0.5111036735338818,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "fail",
+     "value": 4.997718576864975,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.3876718350023258,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 5.670016410033387,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 1.5334709216965015,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "fail",
+     "value": 3714.730176610152,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 11.075437545709402,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C5",
+    "C7",
+    "P2"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3562.0581337184803,
+    2.0,
+    0.004654928231235367,
+    10.872742476557784,
+    83
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.0714162854115525,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 2.6192132034798306,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 2.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -2.0649325745707374,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 30.965516979697917,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 1.7942033617327597,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.2063002273700991,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 11.438647491592945,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.743392429346974,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 8.805286344557402,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 10.872742476557784,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C4",
+    "C6",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    2895.5431645434287,
+    15.0,
+    0.002003972581319069,
+    10.728436617758282,
+    58
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.25102880283278256,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.4733458780656292,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": -10.358108273717683,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 0.5100359352810186,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.8682193133776395,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 5.97303759543474,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 1.9945906293927103,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "fail",
+     "value": 3714.730176610152,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 10.728436617758282,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C5",
+    "P2"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3315.3904266689474,
+    2.0,
+    0.00615553773574351,
+    10.073166831546022,
+    74
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.0,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.003488310761440516,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": 12.361620815361178,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 6.1190145039946175,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 3",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.543093499900494,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "fail",
+     "value": -0.7207655540259588,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 24",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 8.805286344557402,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 10.073166831546022,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C8",
+    "C9",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "C7",
+    "P1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    2940.096521373635,
+    11.0,
+    0.002817161526747405,
+    9.169771057029696,
+    60
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.07295259818475285,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.2789204666887599,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": 7.981560751874911,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 0.20661021682535494,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 2.4695614407295245,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 5.0719317614071,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 1.8517213625119917,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 1464.9795155757377,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 9.169771057029696,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C5",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3325.8279266689474,
+    4.0,
+    0.004622814209129818,
+    9.098689133220693,
+    74
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.3968303949347631,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 1.6031634934279282,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 2.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -0.14757893722685972,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 20.69263260406803,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 3",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.6747847560990368,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 8.810088374506135,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 24",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 70.44229075645922,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 9.098689133220693,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C4",
+    "C6",
+    "C8",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "C7",
+    "P1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3417.680751914243,
+    11.0,
+    0.004664054034912445,
+    8.909075929183514,
+    77
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.7182993478790829,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 0.5625723594203009,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -0.0800843085023303,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 2.5398930241996434,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "fail",
+     "value": 3.267138738961563,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 2.253098367914525,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 5.932198013603108,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.8804730550597966,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 1464.9795155757377,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 8.909075929183514,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C7",
+    "C8",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    1882.8959126563302,
+    4.0,
+    0.004830549019862046,
+    8.891049178172558,
+    21
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.4285901355911588,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 1.0175312647190822,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 1.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": 0.44308908074926945,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 10.757697231850273,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 2.155438355737035,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 9.587536154962525,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.7675096294839405,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 70.44229075645922,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 8.891049178172558,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C4",
+    "C6",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3641.5784533294814,
+    2.0,
+    0.003907491420755027,
+    8.66568981529027,
+    86
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.24691528558226614,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.11921526113701475,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 86.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -3.5909252650780203,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 3.775097613970634,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 1.7421334495693337,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.3555513667375763,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 8.467782286731424,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.56519042919835,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 8.805286344557402,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 8.66568981529027,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C4",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3485.9572375822736,
+    2.0,
+    0.0041782709771248094,
+    8.31197445004321,
+    80
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "fail",
+     "value": true,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.3491921081679592,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 3.547360384111471,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 3.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -2.163585467393668,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 79.49384278540577,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 2.9853841271326047,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.3959249697097313,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 10.624250951390787,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.5902835454603688,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 8.805286344557402,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 8.31197445004321,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "K1",
+    "C4",
+    "C6",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    2596.541195447556,
+    15.0,
+    0.0032206905085795934,
+    7.399059282022651,
+    47
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.6172915404022206,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 0.6769186188416825,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": -37.42145147870049,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 0.758686524804966,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.5436303457931424,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 7.792070658211301,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.6225621682554574,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "fail",
+     "value": 3714.730176610152,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 7.399059282022651,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C5",
+    "P2",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    1876.6042459896635,
+    4.0,
+    0.003961477860726079,
+    7.291447480014036,
+    21
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.4285901355911588,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 5.878469881160527,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 1.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -0.5189417273144143,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 6.478331801971904,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.29383934990652044,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 2.2418561423839445,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 7.45530564770053,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 1.90908000689988,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 70.44229075645922,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 7.291447480014036,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C4",
+    "C6",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": 1,
+   "event": [
+    3595.6573868688124,
+    11.0,
+    0.00141034203081572,
+    7.055586480277392,
+    84
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.7720008683331386,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "pass",
+     "value": 2.4223402107791117,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "fail",
+     "value": 85.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -0.017980751250895866,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 5.383941197389337,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 2.022244841334234,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 7.303414958788831,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 1.659377800006276,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 1464.9795155757377,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 7.055586480277392,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C4",
+    "C6",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    2391.084049608014,
+    4.0,
+    0.007037842129576005,
+    15.28892205883971,
+    40
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.4285563029573367,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.4131945360750251,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": 1.9700817482153548,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 2.4193724000916186,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.2784499319504665,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 18.94059557313849,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 3.2254035778839363,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 70.44229075645922,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 15.28892205883971,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C3",
+    "C8"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    1915.6254467846888,
+    15.0,
+    0.001853266185328117,
+    14.876973986148537,
+    22
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.0,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.0032747426444075245,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": 28.46620931820769,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 1.5021701158685317,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 3",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.0396526480417325,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "fail",
+     "value": 2.1389706521106917,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 24",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "fail",
+     "value": 3714.730176610152,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 14.876973986148537,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C5",
+    "C9",
+    "P2"
+   ],
+   "unmeasured": [
+    "C1",
+    "C7",
+    "P1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    1840.374643079519,
+    4.0,
+    0.005240586344903708,
+    14.441121920303445,
+    19
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.1111169932822427,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.26749139500998353,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": -81.71602905618485,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 1.3357832701254424,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.0751123904879818,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 22.2028205865612,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.98882742580945,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 70.44229075645922,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 14.441121920303445,
+     "cut": "> 15.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C3",
+    "C5",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    3313.2029266689474,
+    6.0,
+    0.006047623151718547,
+    13.620176501752322,
+    74
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.7819028522418295,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.322916620034448,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "fail",
+     "value": -17.179249791046832,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "fail",
+     "value": 20.64868356982897,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 2.1653125279918335,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 8.257387356429422,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.687813350917696,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 237.74273130304982,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 13.620176501752322,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C5",
+    "C6"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    3585.0323868688124,
+    15.0,
+    0.0020381504702999607,
+    11.798017747134535,
+    84
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.0,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.003466808425855561,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": 0.3480854516116359,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 2.3657697905049457,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 1.2899956307458869,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.7238939714314667,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "fail",
+     "value": -4.29030250131168,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 1.5787835386343494,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "fail",
+     "value": 3714.730176610152,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 11.798017747134535,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "C9",
+    "P2"
+   ],
+   "unmeasured": [
+    "C1",
+    "C8",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    3533.8779236284354,
+    15.0,
+    0.004946796726226843,
+    10.119327235009367,
+    82
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.23867980990164347,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.4664353251155262,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -0.07688655608194264,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 3.5776932767377385,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 3.492887471871553,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 5.678641532984838,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 3.0582183555403257,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "fail",
+     "value": 3714.730176610152,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "pass",
+     "value": 10.119327235009367,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "P2"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    2432.1878926536338,
+    15.0,
+    0.0018893678527381293,
+    8.833113571881842,
+    41
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "fail",
+     "value": 0.18518286444304977,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.43386773682004787,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": 0.4488285933790281,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 0.5006105736927425,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "pass",
+     "value": 0,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.7807088026683764,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 6.213292760312841,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 1.7469009975233705,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "fail",
+     "value": 3714.730176610152,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 8.833113571881842,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C2",
+    "C3",
+    "P2",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  },
+  {
+   "sign": -1,
+   "event": [
+    2418.4382162746806,
+    6.0,
+    0.0032064030579734095,
+    7.471402554074878,
+    40
+   ],
+   "checks": [
+    {
+     "test": "K0",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.known_object"
+     }
+    },
+    {
+     "test": "K1",
+     "outcome": "pass",
+     "value": false,
+     "cut": "not known",
+     "reason": "",
+     "extra": {
+      "test": "novelty.spoc_tce"
+     }
+    },
+    {
+     "test": "C0",
+     "outcome": "pass",
+     "value": null,
+     "cut": "metrics computed",
+     "reason": "",
+     "extra": {
+      "test": "single.metrics"
+     }
+    },
+    {
+     "test": "C1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": ">= 0.01",
+     "reason": "value missing or not finite",
+     "extra": {
+      "test": "single.common_mode"
+     }
+    },
+    {
+     "test": "C2",
+     "outcome": "pass",
+     "value": 1.4285563029573367,
+     "cut": ">= 1.0",
+     "reason": "",
+     "extra": {
+      "test": "single.coverage"
+     }
+    },
+    {
+     "test": "C3",
+     "outcome": "fail",
+     "value": 0.47538925193566683,
+     "cut": ">= 0.5",
+     "reason": "",
+     "extra": {
+      "test": "single.edge"
+     }
+    },
+    {
+     "test": "C4",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "== 0",
+     "reason": "",
+     "extra": {
+      "test": "single.quality_flags"
+     }
+    },
+    {
+     "test": "C5",
+     "outcome": "pass",
+     "value": -0.0011274922672122314,
+     "cut": "abs< 4",
+     "reason": "",
+     "extra": {
+      "test": "single.background"
+     }
+    },
+    {
+     "test": "C6",
+     "outcome": "pass",
+     "value": 3.87657648756062,
+     "cut": "< 5",
+     "reason": "",
+     "extra": {
+      "test": "single.centroid"
+     }
+    },
+    {
+     "test": "C7",
+     "outcome": "pass",
+     "value": 0.0,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {
+      "test": "single.symmetry"
+     }
+    },
+    {
+     "test": "C8",
+     "outcome": "fail",
+     "value": 1,
+     "cut": "no bump (2 bins >4 sig or 1 >6 sig) within 1 d",
+     "reason": "",
+     "extra": {
+      "test": "single.bump"
+     }
+    },
+    {
+     "test": "C10",
+     "outcome": "pass",
+     "value": 1.4623572953850148,
+     "cut": "< 5.0",
+     "reason": "",
+     "extra": {
+      "test": "single.quiet_star"
+     }
+    },
+    {
+     "test": "C9",
+     "outcome": "pass",
+     "value": 12.235402446314861,
+     "cut": ">= 5",
+     "reason": "",
+     "extra": {
+      "test": "single.local_depth"
+     }
+    },
+    {
+     "test": "P1",
+     "outcome": "pass",
+     "value": 2.5170866191520957,
+     "cut": "< 24",
+     "reason": "",
+     "extra": {
+      "test": "vet.size"
+     }
+    },
+    {
+     "test": "P2",
+     "outcome": "pass",
+     "value": 237.74273130304982,
+     "cut": "< 3000",
+     "reason": "",
+     "extra": {
+      "test": "vet.duration"
+     }
+    },
+    {
+     "test": "A1",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "no known asteroid V<=19 within 3' (SkyBoT VOTable, C57; geocentric 20' fallback)",
+     "reason": "SkyBoT not queried or unavailable",
+     "extra": {
+      "test": "single.asteroid"
+     }
+    },
+    {
+     "test": "SES",
+     "outcome": "fail",
+     "value": 7.471402554074878,
+     "cut": "> 10.0",
+     "reason": "",
+     "extra": {
+      "test": "search.ses"
+     }
+    }
+   ],
+   "fails": [
+    "C3",
+    "C8",
+    "SES"
+   ],
+   "unmeasured": [
+    "C1",
+    "A1"
+   ],
+   "passes_other": false
+  }
+ ]
+}

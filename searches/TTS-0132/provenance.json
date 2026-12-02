@@ -1,0 +1,43 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v7.yaml": "9e773da8c59bb7eea181f1cee4488b848520ea5f669cff1f63c91ac328b54e0c"
+ },
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "0007a2690e389956be2c555888b0a9cab09c5fc4",
+ "inputs": {
+  "searches/TTS-0129/data/not_yet_searched.csv": "16697d14640cfeea665ecc878f0293f1add6d96a29464831b145fd85a7d3b204",
+  "searches/TTS-0132/data/inject.jsonl": "5dc59834b7f682946b89b8755645a068ab3911fb836335731c43273e01db6e59",
+  "searches/TTS-0132/data/injections.json": "cd9e40ff39682394bf5d8ad0024ca48ba18158607c5d5a607b593afaccd79213",
+  "searches/TTS-0132/data/known_lists_fetched.json": "56d40e41c22c7843512445cf100cad5168119c68d0b56772cb321d6d92b02dba",
+  "searches/TTS-0132/data/not_yet_searched.csv": "45fd863bce9be71baf0ee3937ba1475304c4b16750d37c875020f17697bd65b3",
+  "searches/TTS-0132/data/sample.csv": "c28d2af75af09ebdbe3d4848345ff3d6acab41ad8bbc45e343233e7c2a22a2db",
+  "searches/TTS-0132/data/search.jsonl.gz": "f36bb19088293d1269aaf777248f518408b65bd15d301cae5662a9710c6ab1e1",
+  "searches/TTS-0132/data/search_inv.jsonl.gz": "08cae55ef523276b80bde5fa4380e8921bd96877a6fe662af35f080f2afb4c20",
+  "searches/TTS-0132/data/toi_in_sample.csv": "f330d72b622119238b97980e9e8a39b2bb46b4c562d8e8792a6435ce6ae84840",
+  "searches/TTS-0132/data/toi_recovery.csv": "9797bdebf76f723a39ade9b5de8cfbda7237206a12d2250f97f9dc82331168a9",
+  "searches/TTS-0132/data/triage.jsonl.gz": "bb07351629193e5c0e7f8ec8928442fa9d69369e6058716252dc41a03e6d910f",
+  "searches/TTS-0132/data/triage_inv.jsonl.gz": "6b77a482dcc96f1af3ae2733e71514e6922901e2043bdcb9f022533f21878149",
+  "searches/TTS-0132/numbers.json": "ce1981487bed5da7e59f48678e635756ad84b50ec3e24410ba23bb5c45aefdd8"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.2.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-01T23:23:22Z"
+}
