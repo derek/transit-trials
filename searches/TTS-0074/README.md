@@ -98,6 +98,8 @@ If each third star is real, Gaia DR4's per-scan positions should show the pair m
 | HD 228426 | 517 ± 5 d | at least ~0.9 mas | RUWE 6.8 |
 | V919 Cep | 682 ± 11 d | at least ~0.8 mas | RUWE 1.9 |
 
+**How to read the sizes (added 2 Dec 2026):** the "at least" column is for a *dark* third star. The case pages for Chorus, Glare and Huddle give smaller ranges for a third star that shines, so a case-page range can sit below this table without a conflict; see [docs/gaia_dr4_expectations/SUPERSEDED.md](../../docs/gaia_dr4_expectations/SUPERSEDED.md). The five stars without a case page (BD+81 47, HD 210055, TIC 366972961, HD 228426, V919 Cep) are scored on this table alone.
+
 The wobble is a12 sin i (from the timing amplitude) times the Gaia DR3 parallax; numbers in [`data/new8.csv`](data/new8.csv). NLTT 51361's row was corrected on 29 Nov 2026 (322-day orbit, [`data/final_fit.json`](data/final_fit.json)). The three case pages carry fuller forecasts of the light centre's loop for a third star that shines ([`data/dr4_forecast.json`](data/dr4_forecast.json)): TIC 470124714 2.2-7.2 mas, HD 22220 2.8-4.4 mas, NLTT 51361 1.7-3.6 mas.
 
 ## Case follow-up (29 Nov 2026)

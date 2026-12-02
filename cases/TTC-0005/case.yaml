@@ -152,3 +152,13 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     blind: partial
     blind_note: "Gaia DR3 published this star's snapshots up to May 2017, and those are inside DR4 too: 7 of the 11 in-eclipse snapshots are among them. The other 4 (July 2017 to September 2019) are unseen."
     status: pending
+  - id: P3
+    made: 2026-12-02
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 again does not treat this star as a single star: it lists an acceleration or a long orbit for it, as DR3 did (DR3 flagged an acceleration with a fit-quality score, RUWE, of 1.12). A clean single-star fit with RUWE near 1 would count against the third star."
+    who: data
+    how: "Read DR4's non-single-star tables for Gaia DR3 5280249737354083200. The outer orbit is 15.9 years, three times longer than DR4's 5.5 years of data, so an acceleration (a curved path) is the expected form, not a full orbit. No loop size is forecast: how much light the third star adds is not known well enough (30% from the eclipse fit, 47-94% from Gaia's brightness), so the loop could be anywhere from almost zero to about 2 milliarcseconds."
+    basis: "the 15.9-year timing orbit (cases/TTC-0005/predictions/timing_forecast.json), Gaia DR3's acceleration solution for this star, and docs/gaia_dr4_expectations/SUPERSEDED.md (this replaces the 26 Nov 2026 note of a roughly 3.4 milliarcsecond wobble, which assumed a 9-year cycle)"
+    blind: full
+    status: pending
