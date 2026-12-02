@@ -131,6 +131,7 @@ literature:
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "First numbered version: the case as it stood when versioning began."}
   - {version: "1.1", date: 2026-11-28, verdict: survives, pipeline: v1.1, why: "Four extra tests before archiving: the predict-the-future test redone from scratch (1.4 and 1.6 minutes), a wider period scan, sensitivity fits that moved, and the Gaia loop forecast recalculated for Gaia's band (6.6 to 7.5 milliarcseconds).", doi: 10.5281/zenodo.24675348}
+  - {version: "1.2", date: 2026-12-02, verdict: survives, pipeline: v1.17, why: "Gaia DR4 checked on release day (2 Dec 2026): Gaia's orbit for the third star matches the archived forecast in period, loop size and shape (tilt about 1 degree outside the range); the forecast speed swing (11.1 to 11.9 km/s) missed, Gaia measures 8.5 km/s."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28
