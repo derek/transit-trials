@@ -704,3 +704,19 @@ TTC-0041:   # Tremor
   next:
     - Gaia DR4's dated speed measurements and orbit tables (2 Dec 2026).
     - Precise speed measurements from a large telescope that can cope with a fast-spinning, pulsating star.
+TTC-0042:   # Escort
+  glance:
+    - ["4.15 days", "two faint stars eclipse each other"]
+    - ["113 days", "Gaia's orbit, which the eclipses keep time with"]
+    - ["26 minutes", "how far apart the earliest and latest eclipses run"]
+    - ["4,500", "light-years away"]
+  answers:
+    real: The eclipses run early and late on a 112.9-day cycle found from the eclipse times alone, the same period as Gaia's new orbit, and a model fitted to the first 70% of them forecast the rest.
+    here: The eclipses sit on this star in TESS's pixels and in Gaia's own snapshots; no neighbour is bright enough to fake them.
+    what: A bright, hot star and a faint pair of Sun-like stars circling each other every 113 days. Gaia weighs the faint partner at 2.4 Suns but sees only about 4% of the bright star's light from it, which fits two lighter stars, not one heavy one.
+    new: The eclipsing pair was already catalogued and Gaia DR4 published the 113-day orbit; we found no earlier report tying the two together or of the eclipses' timing changes.
+  change_mind: If spectra show no faint pair of stars moving every 4.15 days, or the next TESS eclipses stop following the 113-day model, the three-star reading is wrong.
+  next:
+    - Spectra over a few nights should show the faint pair's own lines moving every 4.15 days.
+    - Each new TESS visit adds eclipse times to test the 113-day model.
+  finish: Spectra showing the faint pair's own lines moving every 4.15 days would confirm the three-star system and weigh it.

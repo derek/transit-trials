@@ -1,0 +1,65 @@
+{
+ "P": 4.151011399560471,
+ "lists": {
+  "fetched": {
+   "toi": "2026-12-02T07:32:40.340087+00:00",
+   "ctoi": "2026-12-02T07:31:10.202461+00:00",
+   "tce": "file date 2026-11-26T02:54:23Z",
+   "t16": "2026-11-26T20:49:44Z",
+   "nasa_ps": "2026-12-01T22:49:30.415886+00:00"
+  },
+  "known_periods": [],
+  "host": false,
+  "names": [],
+  "tce_periods": [
+   2.07506,
+   2.07632,
+   2.07851
+  ],
+  "tce_epochs": [
+   [
+    2.07851,
+    1519.13
+   ],
+   [
+    2.07506,
+    1519.14
+   ],
+   [
+    2.07632,
+    2963.7
+   ]
+  ],
+  "tce_dicco_msky": [
+   1.16526198387146,
+   1.153941035270691,
+   0.9593988060951233
+  ]
+ },
+ "tce_period_ratio_n_m": {
+  "2.07506": [
+   1,
+   2
+  ],
+  "2.07632": [
+   1,
+   2
+  ],
+  "2.07851": [
+   1,
+   2
+  ]
+ },
+ "ffi": {
+  "test": "known.ffi_tce",
+  "outcome": "info",
+  "value": 0,
+  "cut": "information only",
+  "reason": "no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-02T17:16:22Z)",
+  "extra": {
+   "flag": false,
+   "fetched_utc": "2026-12-02T17:16:22Z",
+   "n_products": 0
+  }
+ }
+}
