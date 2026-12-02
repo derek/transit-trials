@@ -37,7 +37,7 @@ caveats:
   - "A 2025 study lists this star as a possible pulsating star of two kinds (gamma Doradus / delta Scuti hybrid). Pulsations repeat in hours to days and should not make a 2.8-year cycle, but they add scatter to each eclipse time."
 next_steps:
   - "Fit the eclipses with a third-light term."
-  - "Gaia DR4 (December 2026) should show the 2.8-year orbit in the star's position."
+  - "Gaia DR4 (December 2026) should show the 2.8-year orbit in the star's position (now written as dated prediction P1)."
 figures:
   - {src: figures/oc_255921197.png, alt: "Eclipse times minus a constant schedule, in minutes, swinging between about minus 10 and plus 10 minutes from 2019 to 2024.", caption: "Eclipse timing. Top: how early or late each eclipse came (large dots are sector averages). Bottom: eclipse depth."}
 links:
@@ -66,3 +66,14 @@ history:   # verdict history, oldest first; the last entry is the current verdic
   - {date: 2026-11-28, verdict: lead, why: "First result of the tests: a third star is the likely cause and its timing orbit is measured, but the pixel test has not been run."}
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: lead, pipeline: v1.1, why: "First version of the case."}
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-12-02
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 finds the star's light centre moving on an orbit of 1,028 to 1,052 days (most likely 1,040) with eccentricity 0.3 to 0.5. If the third star were dark the loop would be about 4.3 milliarcseconds across (half the long axis); a third star that shines makes it smaller, and DR4 listing no orbit or acceleration at all would count against this reading."
+    who: data
+    how: "Read DR4's non-single-star tables for Gaia DR3 2274766275128228352 (DR3 had an acceleration solution and a fit-quality score, RUWE, of 4.5). DR4 spans 5.5 years, about 1.9 orbits, so a full orbit is possible. Loop size = the timing swing (10.3 minutes of light travel = 1.24 AU) times Gaia's parallax (3.44 mas), a minimum for a dark third star."
+    basis: "the light-travel orbit 1,040 ± 6 days, e 0.38, swing 10.3 ± 0.1 minutes (searches/TTS-0060/data/fits/255921197.json); parallax from searches/TTS-0060/data/gaia_shortlist.csv. Replaces the undated 'December 2026' line in follow_up."
+    blind: full
+    status: pending

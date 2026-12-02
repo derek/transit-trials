@@ -22,10 +22,10 @@ What was added (each case's `predictions:` block in `case.yaml`; numbers in `cas
   Graze, Stowaway, Jitter and Solo repeat what `discovery-gaia-dr4/companion_predictions.md` (project files)
   already said on 26 Nov; those carry `first_stated`.
 
-Not added: **Trinity**. Its third star is about as bright per unit mass as the eclipsing pair, so the light
-centre's wobble can be anywhere from almost zero to about 2 milliarcseconds depending on how much light the
-third star gives (30% from the eclipse fit, 47-94% from Gaia's brightness). No Gaia result could count against
-it, so no prediction is written. Metronome, Carousel and Ember already had their Gaia predictions.
+Trinity: the 28 Nov note said no wobble prediction was possible, because the third star's light is not known well
+enough to forecast a loop size. On 2 Dec 2026 (before the release) a weaker, checkable one was added as case P3: DR4
+again lists an acceleration or long orbit for the star. Metronome, Carousel and Ember already had their Gaia
+predictions. Older forecasts that a later one replaced are listed in [SUPERSEDED.md](SUPERSEDED.md).
 
 ## How the numbers were made
 
