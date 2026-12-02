@@ -38,7 +38,7 @@ A companion *star* in the same orbit would swing the main star's speed by the am
 - **TOI-4505.01** ([Tremor](https://derek.io/transit-trials/cases/ttc-0041/)): every 19.47 days; 7.8 km/s or more rules it out. A quiet result only excludes companions above about 0.14 Suns, so it proves less here. Gaia should also still see a distant companion with an orbit of years.
   - Status: unmeasured (2026-12-02, no dated speeds retrievable and too much scatter to rule out 7.8 km/s; the distant companion is confirmed: DR4 orbit 636 d, about 0.23 Suns, adding almost no light; cases/TTC-0041/gaia_dr4/)
 - **TOI-7930.02** ([Duet](https://derek.io/transit-trials/cases/ttc-0008/)): every 3.18 days; 14.8 km/s.
-  - Status: unverified
+  - Status: confirmed (2026-12-02, no DR4 orbit, RUWE 0.97, speeds steady: swing at most about 1.7 km/s; cases/TTC-0008/gaia_dr4/)
 - **TOI-7673.01** ([Marathon](https://derek.io/transit-trials/cases/ttc-0009/)): every 27.48 days; 3.8 km/s.
   - Status: unverified
 - **TOI-7900.01** ([Scorch](https://derek.io/transit-trials/cases/ttc-0011/)): every 11.24 days; 7.2 km/s.
