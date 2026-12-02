@@ -240,3 +240,11 @@ aperture:
   fail_looks_like: The missing light keeps growing as the circle widens, or is largest in a circle centred on a neighbour.
   group: pixels
   applies_to: [planet-candidate, single-transit, impostor]
+flatness:
+  name: Flat between dips
+  question: Is the light steady between the dips?
+  impostor: Pulsations, starspots or an eclipsing binary's own wave
+  how: Fold the light curve on the period and check that, away from the dips, it stays within the noise, also once slow, correlated noise is allowed for. Pulsating stars (and pulsating neighbours in the same TESS pixels) often fail it without saying anything about the dip itself.
+  fail_looks_like: A wave or bumps in the folded light outside the dips.
+  group: light-curve
+  applies_to: [planet-candidate, impostor]

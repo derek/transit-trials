@@ -1,0 +1,40 @@
+/root/venv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/root/venv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+star_fit_shape stellar.density_match pass 1.4697223494607736 fit rho 0.33, star rho 0.23 (solar), b 0.30; the dip allows 0.08-0.39 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.12111437465717645 the transit reads the star as 1.44 times its measured density (denser); an orbit with eccentricity of at least 0.12 would explain that (1-sigma range 0.03 to 0.19). The density test assumes a circle.
+star_fit_shape shape.radius_ratio pass 100.8235690780075 large body ruled out (large-k dchi2 100.8, V-minus-flat 628.8)
+pixels pixel.host pass 13163.780200732712 target is the best host
+pixels pixel.centroid info 2.654993458469413 median offset over 40 sectors; median single-sector error 1.5"
+aperture pixel.aperture_growth info 1.1005650770806663 Recorded only, not part of the verdict. Result: pass. 0.57 of the missing light is inside 1.0 px; a planted dip gives 0.55 on the target and 0.34 one pixel away (score 1.10 +- 0.15, 39 sectors)
+aperture pixel.neighbour_aperture info 0 2 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them
+/root/venv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/root/venv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+leo pixel.faint_neighbour info 0 2 catalogued stars within dmag 5.7; 0 not excluded by the pixels
+leo vet.leo fail 44.461948205026005 FA=False FP=True
+holdout holdout.split_half info 18.92 Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 18.9 over 19 predicted dips, depth 0.97 of the fitted half
+gaia_flags gaia.ruwe info 2.4763412 FLAGGED: ruwe = 2.476
+gaia_flags gaia.ipd_multi_peak info 0.0 not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.028794996 not flagged: ipd_gof_harmonic_amplitude = 0.02879
+gaia_flags gaia.companion info 1.0 FLAGGED: non_single_star = 1 (Acceleration9)
+gaia_flags gaia.eb_target info 0 not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info 7.055889505781203 not flagged: epoch scatter 7.06 km/s vs cut 8.4157
+gaia_flags gaia.variability info 0.56907636 FLAGGED: VARIABLE; Gaia best class DSCT|GDOR|SXPHE (score 0.57)
+gaia_flags gaia.pm_anomaly info None not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 1.8485453 not flagged: our radius 1.86 vs Gaia FLAME 1.85 solar radii (1% apart, 0.2 sigma)
+gaia_flags stellar.gaia_teff info 7233.382 FLAGGED: TIC 6832 K vs Gaia GSP-Phot 7233 K (402 K apart)
+gaia_flags stellar.lamost_teff info None not measured: outside the LAMOST sky (dec -61.0)
+gaia_flags stellar.lamost_logg info None not measured: outside the LAMOST sky (dec -61.0)
+gaia_flags stellar.lamost_rv info None not measured: outside the LAMOST sky (dec -61.0)
+kepler kepler.transit info None not measured: Kepler/K2 look-up failed (FetchError)
+kepler kepler.secondary info None not measured: Kepler/K2 look-up failed (FetchError)
+kepler kepler.odd_even info None not measured: Kepler/K2 look-up failed (FetchError)
+ffi_tce known.ffi_tce info 1 NASA's full-frame search already flagged this signal (P=19.47151 d, MES 35.4, spoc_tess_phot_0000000150299840-s0056-s0069); the detection is not new (MAST, fetched 2026-12-02T02:32:58Z)
+/root/venv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+triceratops fpp.triceratops unmeasured None not measured: an archive the tool needs was down ("max retries exceeded"); IndexError: list index out of range
+OVERALL fail FA=False FP=True

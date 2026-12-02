@@ -1,0 +1,378 @@
+{
+ "fetched_utc": "2026-12-02T01:50Z",
+ "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=150299840&json",
+ "note": "Trimmed copy of the ExoFOP record: observer and uploader names and contact notes removed; counts and dates kept.",
+ "basic_info": {
+  "tic_id": "150299840",
+  "star_names": "TIC 150299840, 2MASS J06205803-6057213, APASS 29868711, Gaia DR2 5481734177988936576, Gaia DR3 5481734177988936576, TOI-4505, TYC 8894-00472-1, UCAC4 146-007333, WISE J062058.02-605720.9",
+  "tic_contamination_ratio": "0.022979"
+ },
+ "tois": [
+  {
+   "toi": "TOI 4505.01",
+   "disp_tess": "PC",
+   "disp_tfop": "PC",
+   "source": "spoc-s01-s69-b0A-PC",
+   "sector": "28,29,30,31,32,33,34,35,36,38,39,61,62,63,64,65,66,67,68,69",
+   "notes": "Gaia DR2 RV error 3.76 km/s; strong stellar pulsations; large PC for period",
+   "date": "2025-07-31 12:59:22",
+   "toidate1": "2021-10-21",
+   "toidate2": "2024-02-15"
+  }
+ ],
+ "ctois": [
+  {
+   "ctoi": "TIC 150299840.01 (now TOI 4505.01)",
+   "cdisp": "PC",
+   "tdisp": "PC",
+   "cnotes": "newCTOI",
+   "cdate": "2021-10-23",
+   "ctoi_created": "2021-04-16"
+  }
+ ],
+ "planet_parameters": [
+  {
+   "prov": null,
+   "name": "TIC 150299840.01",
+   "epoch": "2459068.264739",
+   "per": "19.4723789394542",
+   "per_e": ".000013876849",
+   "dep_p": "7062.88060634197",
+   "dur": "7.73094042050877",
+   "rad": "17.3337286027257",
+   "eqt": "1052.10085339588",
+   "snr": "53.69349",
+   "pnotes": "",
+   "pdate": "2024-02-16 10:08:02"
+  },
+  {
+   "prov": null,
+   "name": "TIC 150299840.01",
+   "epoch": "2459204.57686",
+   "per": "19.47475",
+   "per_e": "0.0018",
+   "dep_p": "7627",
+   "dur": "7.487",
+   "rad": "18",
+   "eqt": null,
+   "snr": "",
+   "pnotes": "newCTOI",
+   "pdate": "2021-04-16 20:54:53"
+  }
+ ],
+ "stellar_parameters": [
+  {
+   "tel": "",
+   "inst": "",
+   "teff": "6831.5",
+   "logg": "4.02051",
+   "srad": "1.96748",
+   "mass": "1.48",
+   "dist": "421.749",
+   "vsini": "",
+   "snotes": "TIC v8.2",
+   "sdate": "2019-04-15"
+  },
+  {
+   "tel": "",
+   "inst": "",
+   "teff": "7182.7",
+   "logg": "4.24",
+   "srad": "1.96747994422913",
+   "mass": "",
+   "dist": "",
+   "vsini": "",
+   "snotes": "TOI 4505",
+   "sdate": "2024-02-16 10:08:02"
+  },
+  {
+   "tel": "SMARTS (1.5 m)",
+   "inst": "CHIRON",
+   "teff": null,
+   "logg": null,
+   "srad": null,
+   "mass": null,
+   "dist": null,
+   "vsini": "71.53873346066067",
+   "snotes": "See uploaded document at https://exofop.ipac.caltech.edu/tess/CHIRONnote.pdf for details and contact information",
+   "sdate": "2023-12-14 13:17:58"
+  }
+ ],
+ "imaging": [
+  {
+   "itel": "Gemini (8 m)",
+   "iinst": "Zorro",
+   "ifilt": "562: 562.0 (54.0) nm",
+   "itype": "Speckle",
+   "icont": "delta 4.85 mag @ 0.5\"",
+   "idate": "2026-04-28"
+  },
+  {
+   "itel": "Gemini (8 m)",
+   "iinst": "Zorro",
+   "ifilt": "832: 832.0 (40.0) nm",
+   "itype": "Speckle",
+   "icont": "delta 6.92 mag @ 0.5\"",
+   "idate": "2026-04-28"
+  },
+  {
+   "itel": "SOAR (4.1 m)",
+   "iinst": "HRCam",
+   "ifilt": "I: 879 (289) nm",
+   "itype": "Speckle",
+   "icont": "delta 6.9 mag @ 1\"",
+   "idate": "2021-11-20"
+  }
+ ],
+ "spectroscopy": [
+  {
+   "stel": "MinervaAus (0.7 m)",
+   "sinst": "MinervaAus",
+   "ssres": "80000",
+   "sdate": "2021-03-27 "
+  },
+  {
+   "stel": "MinervaAus (0.7 m)",
+   "sinst": "MinervaAus",
+   "ssres": "80000",
+   "sdate": "2021-04-12 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "27400",
+   "sdate": "2021-04-24 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "79000",
+   "sdate": "2021-03-13 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "79000",
+   "sdate": "2021-03-18 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "79000",
+   "sdate": "2021-04-01 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "79000",
+   "sdate": "2021-04-08 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "79000",
+   "sdate": "2021-04-13 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "27400",
+   "sdate": "2021-04-18 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "27400",
+   "sdate": "2021-04-23 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "27400",
+   "sdate": "2021-04-19 "
+  },
+  {
+   "stel": "SMARTS (1.5 m)",
+   "sinst": "CHIRON",
+   "ssres": "79000",
+   "sdate": "2021-03-23 "
+  }
+ ],
+ "time_series": [
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "R-ASTEP+: 850 (138) nm",
+   "tstcov": "Full",
+   "tsdate": "2025-06-13"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "B-ASTEP+: 555 (146) nm",
+   "tstcov": "Full",
+   "tsdate": "2025-06-13"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "LCO-SSO-1m0 (1.0 m)",
+   "tsfilt": "B-zs",
+   "tstcov": "Egress",
+   "tsdate": "2023-12-16"
+  },
+  {
+   "tsplname": "",
+   "tstel": "MoanaES (0.6 m)",
+   "tsfilt": "r",
+   "tstcov": "",
+   "tsdate": "2023-03-18"
+  },
+  {
+   "tsplname": "",
+   "tstel": "MoanaES (0.6 m)",
+   "tsfilt": "r",
+   "tstcov": "",
+   "tsdate": "2022-12-30"
+  },
+  {
+   "tsplname": "",
+   "tstel": "MoanaES (0.6 m)",
+   "tsfilt": "i",
+   "tstcov": "",
+   "tsdate": "2022-11-21"
+  },
+  {
+   "tsplname": "",
+   "tstel": "MoanaES (0.6 m)",
+   "tsfilt": "r",
+   "tstcov": "",
+   "tsdate": "2022-04-21"
+  },
+  {
+   "tsplname": "",
+   "tstel": "MoanaES (0.6 m)",
+   "tsfilt": "r",
+   "tstcov": "",
+   "tsdate": "2022-03-13"
+  },
+  {
+   "tsplname": "",
+   "tstel": "MoanaES (0.6 m)",
+   "tsfilt": "r",
+   "tstcov": "",
+   "tsdate": "2022-02-02"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "R-ASTEP+: 850 (138) nm",
+   "tstcov": "Egress",
+   "tsdate": "2023-06-24"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "B-ASTEP+: 555 (146) nm",
+   "tstcov": "Egress",
+   "tsdate": "2023-06-24"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "R-ASTEP+: 850 (138) nm",
+   "tstcov": "Ingress",
+   "tsdate": "2023-04-26"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "B-ASTEP+: 555 (146) nm",
+   "tstcov": "Ingress",
+   "tsdate": "2023-04-26"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "R-ASTEP+: 850 (138) nm",
+   "tstcov": "Full",
+   "tsdate": "2022-07-08"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "R-ASTEP+: 850 (138) nm",
+   "tstcov": "Full",
+   "tsdate": "2022-07-08"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "R-ASTEP+: 850 (138) nm",
+   "tstcov": "Full",
+   "tsdate": "2022-07-08"
+  },
+  {
+   "tsplname": "TIC 150299840.01",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "R-ASTEP+: 850 (138) nm",
+   "tstcov": "Full",
+   "tsdate": "2022-08-16"
+  },
+  {
+   "tsplname": "",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "Rc",
+   "tstcov": "Full",
+   "tsdate": "2021-08-11"
+  },
+  {
+   "tsplname": "",
+   "tstel": "ASTEP-ANTARCTICA (0.4 m)",
+   "tsfilt": "Rc",
+   "tstcov": "Egress",
+   "tsdate": "2021-05-06"
+  },
+  {
+   "tsplname": "",
+   "tstel": "LCO-CTIO-1m0 (1.0 m)",
+   "tsfilt": "zs",
+   "tstcov": "Egress",
+   "tsdate": "2021-01-29"
+  },
+  {
+   "tsplname": "",
+   "tstel": "LCO-SAAO-1m0 (1.0 m)",
+   "tsfilt": "zs",
+   "tstcov": "Ingress",
+   "tsdate": "2021-01-28"
+  },
+  {
+   "tsplname": "",
+   "tstel": "LCO-SSO-1m0 (1.0 m)",
+   "tsfilt": "zs",
+   "tstcov": "Egress",
+   "tsdate": "2020-12-01"
+  },
+  {
+   "tsplname": "",
+   "tstel": "Hwd (0.32 m)",
+   "tsfilt": "ip",
+   "tstcov": "Egress",
+   "tsdate": "2021-01-09"
+  },
+  {
+   "tsplname": "",
+   "tstel": "PEST (0.305 m)",
+   "tsfilt": "Rc",
+   "tstcov": "Egress",
+   "tsdate": "2020-12-01"
+  },
+  {
+   "tsplname": "",
+   "tstel": "Planewave CDK14 (0.36 m)",
+   "tsfilt": "I",
+   "tstcov": "Ingress",
+   "tsdate": "2020-12-01"
+  }
+ ]
+}

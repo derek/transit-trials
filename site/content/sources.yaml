@@ -34,7 +34,7 @@ sources:
     what: "A star's brightness every 2 minutes, 10 minutes or 30 minutes (200 seconds since 2022), for about 27 days per 'sector'. TESS has now covered most of the sky, some of it many times."
     used_for: "The search itself: every candidate is a repeating dip in these. Most of the cheap checks (odd against even dips, a second eclipse, every season, upside-down null runs, starspots) and the shape and timing tests are measured on them. Comparing SPOC's version with QLP's is a test of its own."
     role: rule_out
-    tests: [null_run, odd_even, secondary, shape, density, holdout, seasons, rotation, second_pipeline, injection, retime, noise_ceiling, wobble_recovery, pri_sec, ellipsoidal, luminosity, physics, asteroid]
+    tests: [null_run, odd_even, secondary, flatness, shape, density, holdout, seasons, rotation, second_pipeline, injection, retime, noise_ceiling, wobble_recovery, pri_sec, ellipsoidal, luminosity, physics, asteroid]
     limits:
       - "One pixel covers 21 arcseconds of sky, so the light of nearby stars is mixed in."
       - "Most stars get only one or two 27-day sectors at a time, so orbits longer than a few weeks show few dips."

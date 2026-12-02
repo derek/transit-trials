@@ -3898,3 +3898,29 @@
     - {label: Passed every cheap vetting test, n: 0, note: "TIC 230120143 at 4.16 d: an echo of the star's spin, light not flat around the dip"}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 9/10 (60-98%), also passed every cheap gate 8/10 (49-94%). Source: searches/TTS-0141/data/injections.json"
   source: searches/TTS-0141/README.md
+- id: toi-4505-dr4-prep-2026-12-02
+  number: TTS-0142
+  name: Re-testing NASA candidate TOI-4505.01 before Gaia DR4
+  date: 2026-12-02
+  kind: planets
+  sample: "One star: TIC 150299840 (TOI-4505), a NASA planet candidate since 2021 with a 19.47-day, giant-planet-sized dip on a hot, pulsating star that Gaia DR3 sees tugged by an unseen companion (RUWE 2.48, acceleration solution)"
+  result: "Unconfirmed signal. The dip is real, sits on the target and fits the star's size, but pulsations put two tests (flatness, LEO-Vetter's secondary-eclipse flag) outside their cutoffs, TRICERATOPS gives FPP 7% (not under the 1.5% line), and Gaia shows a companion"
+  intro:
+    what: >-
+      A long-standing NASA planet candidate: a dip the size of a giant planet every 19.47 days on a bright, hot,
+      fast-spinning star, followed up by many observers since 2021 but still unsettled.
+    why: >-
+      Gaia DR3 says something unseen tugs on this star. Gaia's next data release (DR4, 2 December 2026) adds dated
+      speed measurements that could show whether a star makes the dip, so we re-tested it first and wrote down what
+      DR4 should show.
+    how: >-
+      We ran our toolkit (DIPLO 0.2.0) on NASA's TESS light curves at the candidate's period: the search on the light
+      curve and upside down, the cheap checks, then the deep tests (dip shape, star density, pixels, LEO-Vetter, Gaia
+      flags) and TRICERATOPS. We also broke down which part of LEO-Vetter's rule fired, and read the literature and
+      the ExoFOP follow-up record.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TESS-SPOC and SPOC light curves, 33 sectors (38 dips)"}
+    - {label: Signals tested, n: 1, note: "the TOI's 19.47-day dip, found again by our search (score 37.8, cutoff 14.9)"}
+    - {label: Unconfirmed signals, n: 1, note: "flatness and LEO-Vetter outside their cutoffs because of pulsations; TRICERATOPS FPP 7%"}
+  completeness: Targeted check of one NASA candidate; not a search.
+  source: searches/TTS-0142/README.md

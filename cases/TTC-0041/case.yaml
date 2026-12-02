@@ -1,0 +1,156 @@
+schema: 1
+id: TIC 150299840
+name: TOI-4505.01
+number: TTC-0041
+code_name: Tremor
+code_name_why: "The light trembles: Gaia classes the star as a pulsating star, its neighbours pulsate too, and that constant quiver in TESS's pixels is what keeps two of our tests from giving a clean answer on the giant-sized dip."
+aka: TIC 150299840.01
+kind: planet-candidate
+verdict: lead
+found: {date: 2026-12-02, run: toi-4505-dr4-prep-2026-12-02}
+origin: toi
+sources:
+  - label: "ExoFOP-TESS: TIC 150299840 (TOI-4505.01)"
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=150299840
+    fetched: 2026-12-02
+    claim: "First posted as a community candidate (CTOI) on 16 April 2021 from a search of TESS full-frame images for warm Jupiters, and made TOI-4505.01 on 21 October 2021: a 0.7% dip every 19.47 days, about 17 Earth radii. Still a planet candidate (PC) on 2 Dec 2026, with the note 'Gaia DR2 RV error 3.76 km/s; strong stellar pulsations; large PC for period'. ExoFOP lists 25 ground-based light curves (2020-2025), 12 spectra (CHIRON and MINERVA-Australis, 2021) and three sharp (speckle) images (SOAR 2021, Gemini 2026), but no published result from them."
+publication: {state: none}
+headline: "A NASA candidate the size of a large Jupiter on a 19.5-day orbit round a pulsating star. The dip is real and on the right star, but pulsations upset two of our tests and Gaia sees a hidden companion, so we can't yet say what makes it."
+summary: |
+  NASA has listed this signal since 2021: a dip of about half a percent every 19.47 days on a bright, hot (about
+  7,000 K) star some 1,360 light-years away. It has stayed a "planet candidate" for five years, although many
+  observers have watched its dips from the ground and taken its spectrum.
+
+  We re-tested it from scratch with our own toolkit (DIPLO 0.2.0) on 33 sectors of NASA's TESS light curves. Much of
+  it holds up. The dip is strong (38 dips seen), every dip looks alike, odd and even dips match, nothing dims halfway
+  round the orbit, the pixels put the dip on the target star, and the dip's length fits the star's size. The object
+  would be about 13 Earth radii across, a little bigger than Jupiter, which a warm giant planet can be.
+
+  Two tests do not pass, and both trace back to pulsations rather than to the dip. Gaia classes the star as a
+  pulsating star (its brightness varies by about 2%), and a 2024 study traces most of the pulsation seen in TESS's
+  big pixels to two neighbouring stars. Either way the light between the dips is not flat, and a second vetting
+  program (LEO-Vetter) flags a "secondary eclipse" mainly because that noise is strong, not because of a clear
+  second dip. We report both results as they are; a fix for pulsating stars is planned for a
+  later toolkit version. The false-positive calculator (TRICERATOPS) gives about a 7% chance that it is not a
+  planet (mean of 20 runs, range 0.01% to 20%), with a planet on the target star the most likely picture, but it
+  assumes a typical, single star, and this one is neither.
+
+  Gaia adds a second puzzle. Its Data Release 3 had to fit this star's motion across the sky with a curving path,
+  which means something unseen is tugging on it, most likely a companion star on an orbit of years. That
+  companion is not the 19.5-day object, but it shows this is not a single star. Gaia DR4 (2 Dec 2026) may settle
+  both questions; the predictions below say what it would need to show.
+status_line: Unconfirmed signal. Real dip on the target; two tests disturbed by pulsations; false-positive score 7% (not under the 1.5% line). Someone else's candidate (NASA TOI). Not submitted anywhere.
+facts:
+  - {label: Period, value: "19.47231 days (NASA: 19.47238)", source: searches/TTS-0142/data/deep.json}
+  - {label: Dip depth, value: "0.44% from the transit fit (4,350 ppm; the search's box depth is 5,036 ppm, NASA's 7,063 ppm)", source: searches/TTS-0142/data/deep.json}
+  - {label: Dip length, value: "7.3 hours", source: searches/TTS-0142/data/deep.json}
+  - {label: Size if on the star, value: "about 13.4 Earth radii (1.2 Jupiter radii), with our star size of 1.86 solar radii", note: "radius ratio 0.0660 ± 0.0013", source: searches/TTS-0142/data/deep.json}
+  - {label: Star, value: "hot F-type star, classed by Gaia as pulsating: 6,800-7,200 K, 1.86 solar radii, about 1.5 solar masses, about 416 parsecs (1,360 light-years), TESS magnitude 10.4, spinning fast (about 70 km/s at its equator)", source: searches/TTS-0142/data/deep.json}
+  - {label: Gaia DR3, value: "RUWE 2.48; motion fitted with an acceleration (a curving path); speed measured 21 times, scatter 7.1 km/s per visit", source: predictions/gaia_dr4.json}
+  - {label: TRICERATOPS FPP, value: "mean 0.072 over 20 runs (range 0.0001 to 0.20); NFPP 0. Most likely: a planet on the target (61%), a planet on an unseen companion star (30%)", source: data/triceratops_20runs_2026-12-02.json}
+tests:
+  - {test: known, outcome: info, result: "NASA TOI-4505.01 (first a community candidate, April 2021), still a planet candidate. NASA's 2-minute pipeline and its full-frame pipeline both detect it (full-frame report sectors 56-69: P 19.4715 d, MES 35.4). No other TOI at a related period. Lists fetched 1-2 Dec 2026. (source: searches/TTS-0142/diplo/results.json, searches/TTS-0142/data/deep.json)"}
+  - {test: null_run, outcome: pass, result: "Its search score (37.8) clears this star's cutoff from the same search on the upside-down light curve (14.9). (source: searches/TTS-0142/diplo/results.json)"}
+  - {test: odd_even, outcome: pass, result: "Odd and even dips agree (4,876 ± 47 vs 5,153 ± 40 ppm on the search's box; 0.7 of the toolkit's scatter measure, limit 3). (source: searches/TTS-0142/diplo/results.json)"}
+  - {test: secondary, outcome: pass, result: "Nothing dims halfway round the orbit (−4 ± 30 ppm). (source: searches/TTS-0142/diplo/results.json)"}
+  - {test: seasons, outcome: pass, result: "Seen in every observing season on its own (each S/N above 2). (source: searches/TTS-0142/diplo/results.json)"}
+  - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 0.80 days, not the 19.47-day period, twice it or half of it. (source: searches/TTS-0142/diplo/results.json)"}
+  - {test: flatness, label: "Flat outside the dips?", outcome: fail, result: "No. The folded light curve away from the dips scatters 23 times more than the noise allows (limit 3); allowing for slow, correlated noise it is 2.99, just under 3, but the leftover pattern is larger than 3% of the dip. Pulsations are what this test sees: Gaia classes the star as a delta Scuti / gamma Doradus pulsator, and Gomes et al. (2024) trace most of the gamma Doradus-type pulsation in TESS's pixels to two neighbouring stars (TIC 150299832 and 150300832). A known weakness of the toolkit on pulsating stars, planned for DIPLO 0.6; the frozen cutoff is not changed. (source: searches/TTS-0142/diplo/results.json)"}
+  - {test: density, label: "Planet-sized?", outcome: caveat, result: "About 13 to 15 Earth radii, depending on the star size used (1.86 or 1.97 solar radii): over the toolkit's frozen triage cutoff of 8 Earth radii, which is built for small-planet hunts, but a size giant planets reach. A giant planet, a brown dwarf and a small star are all about this size; only their masses tell them apart. (source: searches/TTS-0142/diplo/results.json, searches/TTS-0142/data/deep.json)"}
+  - {test: density, label: "Dip length fits the star?", outcome: pass, result: "The dip's shape implies a star density of 0.33 ± 0.06 solar; the star measures 0.23 ± 0.03 (the dip allows 0.08 to 0.39 at 3 sigma). A slightly oval orbit (eccentricity 0.12 or more) would close the small gap; Dong et al. (2021) also fitted an eccentricity of about 0.27. (source: searches/TTS-0142/data/deep.json)"}
+  - {test: shape, outcome: pass, result: "Flat-bottomed, not V-shaped: a large eclipsing body (radius ratio 0.3 or more) fits worse by Δχ² 101, and a V shape worse by 629. Impact parameter 0.30 ± 0.21. (source: searches/TTS-0142/data/deep.json)"}
+  - {test: pixels, outcome: pass, result: "The target is the best source of the dip in the TESS images (40 sectors). Our own aperture photometry puts 0.57 of the missing light inside one pixel, like a fake dip planted on the target (0.55) and unlike one a pixel away (0.34). (source: searches/TTS-0142/data/deep.json)"}
+  - {test: faint_neighbour, outcome: pass, result: "Two catalogued stars are bright enough to make the dip if they were eclipsed; the pixels exclude both. Sharp speckle images (SOAR 2021, Gemini 2026, on ExoFOP) show no companion brighter than about 5 to 7 magnitudes fainter beyond 0.5 to 1 arcsecond. (source: searches/TTS-0142/data/deep.json, searches/TTS-0142/data/exofop_150299840.json)"}
+  - {test: second_vetter, outcome: fail, result: "LEO-Vetter flags it as a possible false positive for a 'significant secondary eclipse'. The flag fires mainly because the light curve's correlated noise is 3.8 times the white noise (its rule flags any value above 1.8); the bump it finds is at a quarter of the orbit, not half, is only about 1 sigma once that noise is allowed for, and is smaller than a brightening it also finds (S/N 4.1 against 5.9). We record the flag as it is and do not overrule it. (source: searches/TTS-0142/data/deep.json, searches/TTS-0142/data/leo_metrics.json)"}
+  - {test: holdout, outcome: pass, result: "Seen again in held-out data in both directions (weaker direction S/N 18.9 over 19 predicted dips, depth 0.97 of the fitted half). Recorded only. (source: searches/TTS-0142/data/deep.json)"}
+  - {test: fpp, outcome: caveat, result: "TRICERATOPS FPP 0.072 as the mean of 20 runs (range 0.0001 to 0.20, scatter 0.06), NFPP 0; above the 0.015 line; that is not a rejection. Its most likely pictures: a planet on the target (61%), a planet on an unseen companion star (30%), a planet on a star behind it (8%). The two neighbours the pixel test excluded are left out (with them in, 5 runs: 0.092). Assumes the dip is real and a typical target; this star pulsates and Gaia sees a companion, so it is not typical. A first attempt on 2 Dec was not measured because NASA's MAST archive stalled. (source: data/triceratops_20runs_2026-12-02.json)"}
+  - {test: ml_opinion, outcome: info, result: "Not run here. NASA's published ExoMiner++ catalogue (Valizadegan et al. 2025) scores this TOI 0.41 (spread 0.12) and labels it a false positive on its 0.5 line. For information only; it never changes the verdict."}
+  - {test: companion, outcome: caveat, result: "Gaia DR3 fitted the star's motion with an acceleration (a 9-parameter curving path, significance 20.8) and its RUWE is 2.48: something unseen tugs on the star, most likely a companion on an orbit of years. That is not the 19.5-day object, but the system is not a single star. (source: predictions/gaia_dr4.json)"}
+  - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 7.1 km/s per visit; the cutoff is 8.4 km/s. Gaia also flags the speeds as more variable than its noise model (p = 7e-7), but its speeds for hot, fast-spinning, pulsating stars are noisy. (source: searches/TTS-0142/data/deep.json, predictions/gaia_dr4.json)"}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia eclipsing binary within 2 arcminutes; the star itself is not in Gaia's eclipsing-binary list. (source: searches/TTS-0142/data/deep.json)"}
+caveats:
+  - "The toolkit's single-star run stops after its quick tests here (size over 8 Earth radii, light not flat between dips). As for Goliath and Outsize, we ran the unchanged deep tests anyway (searches/TTS-0142/scripts/deep.py)."
+  - "Both failed tests are driven by pulsations (the star's own, and its neighbours' in TESS's 21-arcsecond pixels), a known weakness of DIPLO 0.2.0 on pulsating stars. We have not changed any test or cutoff for this star; the fix is planned for DIPLO 0.6 and will be judged on the deep scorecard, not on this star."
+  - "The TRICERATOPS score (FPP 0.072, mean of 20 runs) is above the 1.5% line and scatters widely between runs (0.0001 to 0.20). About 30% of its weight is a planet orbiting an unseen companion star, which would make the object bigger than 13 Earth radii."
+  - "Gaia's acceleration solution means a second star (or more) is present. Its light could make the dip look shallower than it is, so the object could be somewhat larger than 13 Earth radii. Speckle images exclude bright companions beyond about 0.5 arcseconds only."
+  - "The ground-based light curves and spectra listed on ExoFOP (2020-2025) are not public results; we have not seen what they show."
+next_steps:
+  - "Read Gaia DR4 (2 Dec 2026): its dated speeds and any orbit for this star (see the predictions below and the Gaia DR4 section of the full report)."
+  - "Re-test with the pulsating-star fix (planned for DIPLO 0.6)."
+  - "We send nothing to ExoFOP or anyone else without the project lead's approval."
+follow_up:   # worth following up: the specific next step
+  - {who: data, what: "Gaia DR4's dated speeds and orbit table: a 19.47-day (or 38.9-day) orbit with a swing of about 8 km/s or more would mean a star makes the dip."}
+  - {who: professional, what: "Precise radial velocities able to cope with a fast-spinning, pulsating star (Doppler tomography during a transit would show whether the dark object crosses the spinning star)."}
+figures:
+  - {src: figures/fold.png, alt: "The TESS light curve folded on 19.47 days: a flat-bottomed dip about half a percent deep and about 7 hours long, with pulsations as scatter around it.", caption: "The dip, folded on its period (DIPLO 0.2.0, TESS-SPOC and SPOC light curves, 33 sectors)."}
+  - {src: figures/odd_even.png, alt: "Odd and even dips side by side, with the same depth.", caption: "Odd and even dips match."}
+links:
+  - {label: Full report, href: REPORT.md}
+  - {label: Our run (DIPLO report), href: searches/TTS-0142/diplo/REPORT.md}
+  - {label: Search notes, href: searches/TTS-0142/README.md}
+  - {label: ExoFOP page, href: "https://exofop.ipac.caltech.edu/tess/target.php?id=150299840"}
+why_it_matters: "A five-year-old NASA candidate on a pulsating star with a hidden companion. Gaia DR4 is the first new data that could tell whether a star or a giant planet makes the dip."
+lesson: "On a pulsating star, a failed flatness or secondary-eclipse flag can be pulsation noise (the star's or a neighbour's), not a companion. Read which part of a test fired before calling it either way, and never move the cutoff for one star."
+triceratops: {runs: ["data/triceratops_20runs_2026-12-02.json"], adjusted: false, note: "Twenty runs on 2 Dec 2026 (UTC) with DIPLO 0.2.0's setup (deep_tests_v8): the final fit's depth, one exposure length (600 s, sectors 67-69) with its own noise level, and the two neighbours the pixel test excluded left out (with every neighbour in, five runs gave FPP 0.092). Assumes the dip is real and a typical target."}
+scores_updated: 2026-12-02
+history:   # verdict history, oldest first; the last entry is the current verdict
+  - {date: 2026-12-02, verdict: lead, why: "First tested here: the dip is real and on the target, but pulsations disturb two tests, TRICERATOPS gives FPP 0.072, and Gaia shows an unseen companion."}
+versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
+  - {version: "1.0", date: 2026-12-02, verdict: lead, pipeline: v1.15, why: "First version of the case."}
+literature:
+  checked: '2026-12-02'
+  searched: "Scripted look-up tools/literature.py on 2 Dec 2026 01:53 UTC (literature/literature_lookup.json): SIMBAD names and references (13 papers), ADS full text on the TIC number, TOI-4505 and the Gaia id, VizieR by position (97 tables with a row, 11 that may say what the star is) and VSX; all 29 look-ups answered. Each hit read through ADS text snippets or its VizieR row; ExoFOP page read the same night."
+  items:
+  - label: Dong et al. 2021, ApJS 255, 6 (warm Jupiters in TESS full-frame images)
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJS..255....6D/abstract
+    id: 2021ApJS..255....6D
+    says: "Lists TIC 150299840 as a warm Jupiter candidate from TESS year 1: period 19.473 days, about 14.7 Earth radii, eccentricity about 0.27 from the transit shape. Its text names TIC 150299840 first among a few systems whose transit times may vary in a sinusoidal pattern 'worth exploring further'. This is the source of the 2021 community candidate."
+  - label: Gomes et al. 2024, ApJ 961, 55 (pulsation in TESS Objects of Interest)
+    url: https://ui.adsabs.harvard.edu/abs/2024ApJ...961...55G/abstract
+    id: 2024ApJ...961...55G
+    says: "Lists TIC 150299840 among TOI stars with a pulsation signature (section 3.2.6): its TESS light varies like a gamma Doradus star, but the TESS-Localize analysis puts the source on two neighbours (TIC 150299832 and TIC 150300832) in most sectors; in sectors 38 and 62 it points at this star, though the pixel analysis shows the source displaced from it."
+  - label: Valizadegan et al. 2025, AJ 170, 287 (ExoMiner++ vetting catalogue)
+    url: https://ui.adsabs.harvard.edu/abs/2025AJ....170..287V/abstract
+    id: 2025AJ....170..287V
+    says: "Scores TOI-4505.01 (NASA's sectors 1-65 detection) 0.41 with a spread of 0.12 over its sub-models and labels it a false positive (below 0.5); other NASA detections of it at this period score 0.002 to 0.46. A trained model's opinion, information only."
+  - label: Umetani et al. 2025, PASJ 77, 86 (search for planetary rings with TESS)
+    url: https://ui.adsabs.harvard.edu/abs/2025PASJ...77...86U/abstract
+    id: 2025PASJ...77...86U
+    says: "Lists TOI-4505.01 among the candidates left out of its ring search because of variations in the star's brightness."
+  - label: Gaia DR3 non-single-star catalogue (I/357, acceleration solutions)
+    url: https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=I/357/acc9
+    id: Gaia DR3 5481734177988936576 (nss_acceleration_astro, Acceleration9)
+    says: "Gaia fitted the star's motion with a 9-parameter acceleration model (significance 20.8), the sign of an unseen companion on an orbit longer than Gaia's 34-month window."
+  - label: Gaia DR3 variability classification (I/358/vclassre) and VSX
+    url: https://www.aavso.org/vsx/
+    id: Gaia DR3 5481734177988936576 (vari_classifier_result; VSX OID 4476516)
+    says: "Classed as a pulsating star of the delta Scuti / gamma Doradus / SX Phoenicis kind (score 0.57); VSX carries the same class, G 10.66-10.68."
+  - label: Gao et al. 2025, ApJS 276, 57 (TESS periodic variable stars)
+    url: https://ui.adsabs.harvard.edu/abs/2025ApJS..276...57G/abstract
+    id: 2025ApJS..276...57G
+    says: "Lists the star with a 0.796-day period and 0.002-mag amplitude, classed as rotation (ROT, probability 0.31); the same 0.80-day cycle our rotation test finds."
+  - label: Almenara et al. 2026, arXiv:2603.05720 (TOI-4504)
+    url: https://arxiv.org/abs/2603.05720
+    id: arXiv:2603.05720
+    says: "Matches 'TOI-4505' in its text only as a typing slip for TOI-4504, a different star; it says nothing about this one."
+predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
+  - id: P1
+    made: 2026-12-02
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4's dated speeds for this star show no swing in step with the dip's period (19.4723 days) or twice it with a half-amplitude of 7.8 km/s or more, and DR4 lists no two-body orbit at those periods. A companion star of 0.14 solar masses or more on the dip's orbit would cause such a swing; a planet or brown dwarf (up to 13 Jupiter masses) would swing the speed by at most 0.75 km/s."
+    who: data
+    how: "Fold DR4's dated speeds (expected about 40 visits) on 19.4723 and 38.9446 days, and read DR4's orbit tables. A swing at or above 7.8 km/s (5 times Gaia's noise for this star) at either period means a star makes the dip, and counts against the planet. No swing rules out only companions heavier than about 0.14 solar masses: the smallest stars (0.08 solar masses, 4.7 km/s) could still hide in the noise of a fast-spinning, pulsating star. If DR4 gives no dated speeds for this star, the claim is not checkable."
+    basis: "Gaia DR3 5481734177988936576: 21 speed visits, 1.93 km/s error on the mean, so about 7.1 km/s per visit; our star mass 1.48 solar masses; the case's period (searches/TTS-0142/data/deep.json). Numbers in cases/TTC-0041/predictions/gaia_dr4.json."
+    blind: full
+    status: pending
+  - id: P2
+    made: 2026-12-02
+    check_by: 2026-12-09
+    when: "2 Dec 2026, Gaia DR4"
+    claim: "Gaia DR4 again finds an unseen companion: an acceleration or an orbit for this star with a period of years, not 19.47 days."
+    who: data
+    how: "Read DR4's non-single-star tables for Gaia DR3 5481734177988936576. An orbit of a year or longer (or a repeated acceleration) confirms the DR3 hint of a wide companion; it would also give that companion's mass, which says how much of its light could be diluting the dip. A single-star fit in DR4 would count against this prediction."
+    basis: "Gaia DR3 acceleration solution (I/357/acc9, 9 parameters, significance 20.8) and RUWE 2.48 (cases/TTC-0041/predictions/gaia_dr4.json)."
+    blind: full
+    status: pending
