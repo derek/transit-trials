@@ -1,4 +1,4 @@
-# TTS-0155: looking for Stutter's hidden second planet (TOI-1434.01, 2 Dec 2026)
+# TTS-0157: looking for Stutter's hidden second planet (TOI-1434.01, 2 Dec 2026)
 
 **Result: no second planet identified.** The six dip times of Stutter (TTC-0040, TOI-1434.01, TIC 138588540,
 HD 102121) can be matched by an unseen second planet, but at many different orbits, so the timing alone cannot say
@@ -114,11 +114,16 @@ more dip times (TESS in 2027, or ground-based timing) and precise speed measurem
 - **Report unstable fits.** When the toolkit or a case fits timing shifts with simulated orbits, run each match
   forward a few years and drop those that fall apart; here 1,750 of 2,289 five-dip fits did.
 
+## Note on the number
+
+This search was first numbered TTS-0155 and renumbered TTS-0157 before merging (another search took 0155). Its two
+verdicts-table rows (run `stutter-companion-tts0155`) keep the old path in `code_version`, as rows are never edited.
+
 ## Regenerating the data
 
 Install the pinned DIPLO (`pip install --require-hashes -r requirements.lock && diplo-setup`) and `pip install ttvfast`.
-Then, from the repository root: `python searches/TTS-0155/scripts/ttvgrid.py searches/TTS-0138/timing/data/times.json all_six 0.94`
+Then, from the repository root: `python searches/TTS-0157/scripts/ttvgrid.py searches/TTS-0138/timing/data/times.json all_six 0.94`
 (and `without_s75`), then `analyze.py`, `predict.py`, `cdips.py` and `fam.py` with `<which> 0.94`
-(`fam.py` takes the `pred_` file path), `single_check.py`, `reseed.py`, and `fig.py all_six 0.94 searches/TTS-0155/figures/companions_fit.png`.
+(`fam.py` takes the `pred_` file path), `single_check.py`, `reseed.py`, and `fig.py all_six 0.94 searches/TTS-0157/figures/companions_fit.png`.
 The light curve comes through `lccache`. `data/pred_without_s75_0.94.json` is 6.8 MB, so it is not stored;
 `predict.py without_s75 0.94` writes it again. Differential evolution is seeded, so a re-run gives the same fits.

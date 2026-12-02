@@ -41,7 +41,7 @@ summary: |
   star. All of that is what another planet tugging on this one would do, but six dips can't say where that planet
   is, and we found no dips of its own.
 
-  **Second-planet hunt (2 Dec 2026, search TTS-0155):** we simulated both planets' orbits in full for second
+  **Second-planet hunt (2 Dec 2026, search TTS-0157):** we simulated both planets' orbits in full for second
   planets of 5 to 400 days. Many fit the six dip times, at periods from about 10 to 400 days, mostly between
   Neptune's and twice Jupiter's mass, so the timing alone can't say where it is. If it orbited in the same plane
   as Stutter, 87% of those would have crossed the star inside the TESS data, and no such dips are there: the
@@ -91,23 +91,23 @@ caveats:
   - "DIPLO's automatic tier is Ruled out. We call it an Unconfirmed signal because the individual dips are each clearly real and the failures follow from the timing shifts; that is a judgement on top of the rules, not a rule change."
   - "The dip times come from our own timing fit (one shared shape, limb darkening fixed, red noise allowed for), not a frozen toolkit test. Sector 75's dip sits in scattered light; its time is shaky."
   - "TESS also imaged the star in Sector 74, which has no SPOC light curve; in that sector the star falls on the detector's non-sky edge columns, so it is not measured."
-  - "The timing points to another planet tugging on this one, but six dips cannot pin its period or mass (searches/TTS-0155: matches from about 10 to 400 days; the optimiser that found them is not complete), and other causes were not tested."
+  - "The timing points to another planet tugging on this one, but six dips cannot pin its period or mass (searches/TTS-0157: matches from about 10 to 400 days; the optimiser that found them is not complete), and other causes were not tested."
 next_steps:
   - "Gaia DR4 (2 Dec 2026): see the predictions below."
   - "A timing-aware fit (each dip with its own time) inside the toolkit would let the density, shape and false-positive tests run properly. Our own timing fit (2 Dec 2026) is a first step, information only."
   - "Time more dips (later TESS sectors, or from the ground) to see the timing swing and find the second planet's period."
-  - "TESS is expected back in Sectors 120 (about June 2027) and 126-127 (about December 2027 to January 2028; dates approximate). For the dip due around 14 June 2027 the second-planet matches predict anything from 6 hours early to 3.5 days late; a Saturn-like planet near 55-58 days says 2-4 hours late, a small planet near 39.8 days 3-3.5 days late (searches/TTS-0155/data/families_all_six_0.94.json)."
+  - "TESS is expected back in Sectors 120 (about June 2027) and 126-127 (about December 2027 to January 2028; dates approximate). For the dip due around 14 June 2027 the second-planet matches predict anything from 6 hours early to 3.5 days late; a Saturn-like planet near 55-58 days says 2-4 hours late, a small planet near 39.8 days 3-3.5 days late (searches/TTS-0157/data/families_all_six_0.94.json)."
   - "We send nothing to ExoFOP or anyone else without the project lead's approval."
 figures:
   - {src: figures/each_dip.png, alt: "Six panels, one per TESS dip. In Sectors 14, 15 and 48 the dip sits in the blue band where NASA's schedule expects it; in Sectors 21 and 41 it comes a few hours later, in an orange band; Sector 75 is disturbed by scattered light.", caption: "Each dip on its own: three on schedule, two a few hours late (2-minute light curve)."}
   - {src: figures/fold.png, alt: "The light curve folded every 29.87 days: a shallow, wide dip, smeared by the late dips.", caption: "DIPLO's fold on one fixed schedule (DIPLO 0.2.0)."}
   - {src: figures/odd_even.png, alt: "Odd and even dips side by side in DIPLO's fold.", caption: "Odd and even dips in DIPLO's fold."}
-  - {src: figures/companions_fit.png, alt: "Dip arrival time against year, 2019 to 2028. Black points are the six measured TESS dips. Coloured lines are second-planet orbits that match them: inside near 13-17 days (blue), outside near 39.8 days (green), near 55-58 days (red), and 80-400 days (purple). They agree on the past dips but spread apart by up to days in 2027, when TESS returns (orange bands).", caption: "Second planets that fit the six dip times, and where they put the next dips (searches/TTS-0155)."}
+  - {src: figures/companions_fit.png, alt: "Dip arrival time against year, 2019 to 2028. Black points are the six measured TESS dips. Coloured lines are second-planet orbits that match them: inside near 13-17 days (blue), outside near 39.8 days (green), near 55-58 days (red), and 80-400 days (purple). They agree on the past dips but spread apart by up to days in 2027, when TESS returns (orange bands).", caption: "Second planets that fit the six dip times, and where they put the next dips (searches/TTS-0157)."}
 links:
   - {label: Short report, href: REPORT.md}
   - {label: Our run (DIPLO report), href: searches/TTS-0138/diplo/REPORT.md}
   - {label: Search notes, href: searches/TTS-0138/README.md}
-  - {label: Second-planet hunt, href: searches/TTS-0155/README.md}
+  - {label: Second-planet hunt, href: searches/TTS-0157/README.md}
   - {label: ExoFOP page, href: "https://exofop.ipac.caltech.edu/tess/target.php?id=138588540"}
 why_it_matters: "A seven-year-old NASA candidate round one of the brightest, closest stars in its list, possibly with large timing shifts that would point to another planet tugging on it. It also shows a blind spot in our tools: they can't yet test a planet whose dips don't keep a steady beat."
 lesson: "Fold-based tests assume a steady beat. When one sector's dip goes missing, look for it a few hours away before reading the failures as a false alarm."
@@ -115,7 +115,7 @@ follow_up:
   - {who: data, what: "Gaia DR4: no orbit and no 29.87-day speed swing on this star (see the predictions)."}
   - {who: project, what: "Fit each dip with its own time (a timing-aware fit), then re-run the density, shape and false-positive tests on that fit."}
   - {who: professional, what: "Time new dips from the ground or space: the shifts are confirmed in TESS data (up to 4 hours 10 minutes), and the next dips would show the swing's rhythm and so the second planet's period and mass."}
-  - {who: professional, what: "Precise speed measurements of the star (a few m/s): many second-planet matches would swing it by 10-40 m/s, for example the Saturn-like ones near 55-58 days by 20-40 m/s (searches/TTS-0155)."}
+  - {who: professional, what: "Precise speed measurements of the star (a few m/s): many second-planet matches would swing it by 10-40 m/s, for example the Saturn-like ones near 55-58 days by 20-40 m/s (searches/TTS-0157)."}
 literature:
   checked: '2026-12-02'
   searched: "Scripted look-up tools/literature.py on 2 Dec 2026 (literature/literature_lookup.json): SIMBAD names and references, ADS full text on the TIC number, HD 102121, HIP 57350, Gaia, Tycho, 2MASS names and TOI-1434 (16 names; SAO 15624 too common to search), VizieR by position across all catalogues (159 tables, 22 worth reading), VSX (0 entries). We read the VizieR rows of each table listed below, and the ExoFOP TOI list row (fetched 1 Dec 2026)"
@@ -180,7 +180,7 @@ history:   # verdict history, oldest first; the last entry is the current verdic
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-12-02, verdict: lead, pipeline: v1.16, why: "First version of the case."}
   - {version: "1.1", date: 2026-12-02, verdict: lead, pipeline: v1.16, why: "Timing follow-up: dip times fitted with error bars, NASA's 31.6-day signal shown to be the same late dips, masked search for a second planet. Verdict unchanged."}
-  - {version: "1.2", date: 2026-12-02, verdict: lead, pipeline: v1.17, why: "Second-planet hunt (TTS-0155): orbit simulations of companions against the dip times, companion-dip checks, single-dip search, Gaia DR4 and speed limits. No second planet identified; verdict unchanged."}
+  - {version: "1.2", date: 2026-12-02, verdict: lead, pipeline: v1.17, why: "Second-planet hunt (TTS-0157): orbit simulations of companions against the dip times, companion-dip checks, single-dip search, Gaia DR4 and speed limits. No second planet identified; verdict unchanged."}
 scores_updated: 2026-12-02   # date of the newest TRICERATOPS run shown
 triceratops: {runs: ["data/triceratops_20runs_2026-12-02.json"], adjusted: false, note: "Twenty runs on 2 Dec 2026 (UTC) at NASA's TOI schedule, information only (the automatic run stopped before TRICERATOPS). Assumes the dip is real and a typical target. The fold it used smears the two late dips and includes the scattered-light Sector 75 dip (TESS-SPOC Sectors 41, 48, 75), so the wide range (0.002% to 31%) is expected and the score should not be read as support for a planet."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")

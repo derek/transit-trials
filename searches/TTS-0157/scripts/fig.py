@@ -3,7 +3,7 @@ sys.argv=[sys.argv[0],'searches/TTS-0138/timing/data/times.json']+sys.argv[1:]
 import ttvgrid as g
 yr = lambda btjd: 2019.0 + (np.asarray(btjd) - 1484.5) / 365.25   # BTJD 1484.5 = 1 Jan 2019
 which, out = sys.argv[2], sys.argv[4]
-d = json.load(open(f'searches/TTS-0155/data/pred_{which}_0.94.json')); S = d['solutions']
+d = json.load(open(f'searches/TTS-0157/data/pred_{which}_0.94.json')); S = d['solutions']
 ep, tc, er = g.load('all_six')
 T0, P = 1703.472778806406, 29.87136090597421
 fams = [('inside, near 2:1 (13-17 d)', 13, 17, '#1f77b4'), ('outside, near 4:3 (38-41 d)', 38, 41, '#2ca02c'), ('outside, near 2:1 (53-61 d)', 53, 61, '#d62728'), ('outside, 80-400 d', 80, 401, '#9467bd')]

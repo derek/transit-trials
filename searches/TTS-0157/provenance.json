@@ -1,0 +1,59 @@
+{
+ "calibration": {
+  "calibration/single_transit_gates_v4.yaml": "5c94a19dc615dede459891c67953c768c3f3a5f41954bc816682219c2e3a47f9"
+ },
+ "command": [
+  "-"
+ ],
+ "diplo": "0.4.0",
+ "extra_packages": {
+  "scipy": "1.18.1",
+  "ttvfast": "0.3.0"
+ },
+ "first_run_utc": "2026-12-02T21:59:42Z",
+ "gaia_dr4_epoch_astrometry": "ESA DataLink EPOCH_ASTROMETRY (DATAMODEL_STANDARD) fetched 2026-12-02 ~21:45 UTC for Gaia DR4 1056698985748238720: 105 transits, 895 CCD measurements (741 used), median AL error 0.107 mas; not fitted here",
+ "git_dirty": true,
+ "git_sha": "3d6741551e290769a2ed5676f6691aa78f5cef85",
+ "inputs": {
+  "searches/TTS-0138/timing/data/times.json": "3d386e1833f82f26538c70ce4246b41368984dafc4d19d258ec2055dd45d6f99",
+  "searches/TTS-0157/data/cdips_all_six_0.94.json": "6abccf359d1ed5c9e375ad75eacb3ff41d4791e9c668c1b47735c8b7c6e30eb9",
+  "searches/TTS-0157/data/cdips_without_s75_0.94.json": "65a15be3080f9b36254e523104df45614e3654f15646bb211c41c22321a3bcc9",
+  "searches/TTS-0157/data/families_all_six_0.94.json": "d7a1237204a797b3fc0a0fe6b6fba6e1824e165a80a382e5d57f3e7f1635eaf6",
+  "searches/TTS-0157/data/families_without_s75_0.94.json": "0afd4afee1a9abd5c2f4da07b85d9ad61f9385f35b2ce7bb2e652ee906cd12b5",
+  "searches/TTS-0157/data/grid_all_six_0.94.json": "09a6d05d6288348a5b113ec6f8ec625c47ec1018e814da9ad7bc21fa476c58c3",
+  "searches/TTS-0157/data/grid_without_s75_0.94.json": "9fd3363b1d23eba1e24c06fbe0a8896914a6eb94c6e9154a201cdda645885ab6",
+  "searches/TTS-0157/data/pred_all_six_0.94.json": "0dac27bdb553f4b7b3370b3a4bb0d28f0c52053563de0702bd48eda17d7a3cea",
+  "searches/TTS-0157/data/reseed_check.json": "5f8b39ff28729bb23fc92ee84599b366344a7b072a6de22d3dff07f11e519ce7",
+  "searches/TTS-0157/data/single_dips.json": "5014d652a043bf6138c59e439b537b4abe7fe01176e72148f468389babc4395a",
+  "searches/TTS-0157/data/summary_all_six_0.94.json": "f648765fe3df6894c376b3b76ae933ac0ec57e7d83a8bc17bd174d717767e922",
+  "searches/TTS-0157/data/summary_without_s75_0.94.json": "264d18a3c7629371a678af56dc3900e8f006f06dcc940cb09a7e01702e9a4e8d",
+  "searches/TTS-0157/scripts/analyze.py": "2a06f845fd983122984360840cc488e2d370adfd406f6a1c713d65754cd7d02d",
+  "searches/TTS-0157/scripts/cdips.py": "1a49245163b32e91bc3b677b00d5bfd0bb199d6cb9dac552af08cc5532ea8bbd",
+  "searches/TTS-0157/scripts/fam.py": "641d04d7f014285a2ffdcab084d1b96b4967397ca78fc39ad04a8d62814cbab0",
+  "searches/TTS-0157/scripts/fig.py": "cdbc335f4bf24136479ce52a6defc146d20b8afff00744f94e492c0beedbb098",
+  "searches/TTS-0157/scripts/pred_summary.py": "114041f6747863be9b34a17d21d2fd8d5e61be56e9e722a7790f6b96b3b20540",
+  "searches/TTS-0157/scripts/predict.py": "8d10be483fdb0e839f7914a70e614178ac84e97fca4409880b1aa4da173c1081",
+  "searches/TTS-0157/scripts/reseed.py": "77ad7ad50b7c7814cbab5c378fed4582169a7b8059370eef220c5a0d2b4f27bb",
+  "searches/TTS-0157/scripts/single_check.py": "dac9202c06d20ae0ea66f73f57aa6a9137d966705d348b9560146a13a493f666",
+  "searches/TTS-0157/scripts/ttvgrid.py": "3806f6a2e8c7f97235c2a169c899daa960ee815fc06bc1fb320bdb4a587f83a0"
+ },
+ "model": "claude-opus-5-5",
+ "note": "Stutter (TOI-1434.01, TTC-0040) companion hunt, 2 Dec 2026: N-body (TTVFast) fits of the six dip times, companion-dip checks, single-dip search; scripts run from the repository root in README order with the pinned DIPLO installed (pip install --require-hashes -r requirements.lock) plus ttvfast",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.4.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-02T22:21:25Z"
+}

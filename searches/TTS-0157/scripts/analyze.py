@@ -6,7 +6,7 @@ import ttvgrid as g
 from ttvfast import models
 import ttvfast
 which, MS = sys.argv[2], float(sys.argv[3])
-G = json.load(open(f'searches/TTS-0155/data/grid_{which}_{MS}.json'))
+G = json.load(open(f'searches/TTS-0157/data/grid_{which}_{MS}.json'))
 THR = 9.49   # chi2 for 4 degrees of freedom at p = 0.05 (six times, two straight-line numbers)
 ME, MJ = g.ME, g.MJ
 def K(m_earth, P, e):  # m/s, edge-on
@@ -26,5 +26,5 @@ for b in G['bins']:
                  K_ms_range=[round(float(k.min()), 2), round(float(k.max()), 1)],
                  n_ok_rv=int(np.sum(k < 78)), n_ok_gaia_rv=int(np.sum(k < 450)))
     rows.append(r)
-json.dump(dict(which=which, M_star=MS, chi2_threshold=THR, rv_limit_ms=78, rows=rows), open(f'searches/TTS-0155/data/summary_{which}_{MS}.json', 'w'), indent=1)
+json.dump(dict(which=which, M_star=MS, chi2_threshold=THR, rv_limit_ms=78, rows=rows), open(f'searches/TTS-0157/data/summary_{which}_{MS}.json', 'w'), indent=1)
 for r in rows: print(r)

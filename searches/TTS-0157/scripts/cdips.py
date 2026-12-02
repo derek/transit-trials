@@ -6,7 +6,7 @@ from ttvfast import models
 sys.argv = [sys.argv[0], 'searches/TTS-0138/timing/data/times.json'] + sys.argv[1:]
 import ttvgrid as g
 which, MS = sys.argv[2], float(sys.argv[3])
-G = json.load(open(f'searches/TTS-0155/data/grid_{which}_{MS}.json'))
+G = json.load(open(f'searches/TTS-0157/data/grid_{which}_{MS}.json'))
 import transit.data as _d
 _L = _d.load(138588540); t = np.asarray(_L['t']); f = np.asarray(_L['f'], float); ok = np.isfinite(f); t, f = t[ok], f[ok] / np.nanmedian(f[ok])
 P_B, DUR_B = 29.8714, 3.7 / 24
@@ -55,7 +55,7 @@ for b in G['bins']:
         _, dep_pl, _ = stack(tcc, dur, plant=exp * 1e-6)
         res.append(dict(Pc=Pc, m_earth=m, K=K, n_crossings_with_data=n, measured_ppm=None if n == 0 else 1e6 * dep, err_ppm=None if n == 0 else 1e6 * sd,
                         expected_ppm=exp, planted_recovered_ppm=None if n == 0 else 1e6 * dep_pl, excluded_if_same_plane=bool(n > 0 and (exp - 1e6 * dep) > 3 * 1e6 * sd)))
-json.dump(dict(which=which, note=__doc__, solutions=res), open(f'searches/TTS-0155/data/cdips_{which}_{MS}.json', 'w'), indent=1)
+json.dump(dict(which=which, note=__doc__, solutions=res), open(f'searches/TTS-0157/data/cdips_{which}_{MS}.json', 'w'), indent=1)
 R = res; ex = sum(r['excluded_if_same_plane'] for r in R); nd = sum(r['n_crossings_with_data'] == 0 for r in R)
 rec=[r['planted_recovered_ppm']-r['measured_ppm'] for r in R if r['n_crossings_with_data']]; ex_=[r['expected_ppm'] for r in R if r['n_crossings_with_data']]
 print('planted check: recovered/expected median %.2f min %.2f' % (np.median(np.array(rec)/np.array(ex_)), np.min(np.array(rec)/np.array(ex_))))

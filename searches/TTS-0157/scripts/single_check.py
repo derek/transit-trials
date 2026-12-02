@@ -16,4 +16,4 @@ for sign in (1,-1):
        vals={k:m.get(k) for k in ('n_badflag','bkg_z','cen_z','asym_z','flare_n','var_ratio','dep_z','edge_d')}))
     print(sign,'t %.2f %dh %.0fppm SES %.1f S%d fails %s'%(e[0],e[1],e[2]*1e6,e[3],e[4],fails))
   out['real' if sign==1 else 'upside_down']=rows
-json.dump(out,open('searches/TTS-0155/data/single_dips.json','w'),indent=1,default=float)
+json.dump(out,open('searches/TTS-0157/data/single_dips.json','w'),indent=1,default=float)

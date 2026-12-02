@@ -6,7 +6,7 @@ from ttvfast import models
 sys.argv = [sys.argv[0], 'searches/TTS-0138/timing/data/times.json'] + sys.argv[1:]
 import ttvgrid as g
 which, MS = sys.argv[2], float(sys.argv[3])
-G = json.load(open(f'searches/TTS-0155/data/grid_{which}_{MS}.json'))
+G = json.load(open(f'searches/TTS-0157/data/grid_{which}_{MS}.json'))
 import transit.data as _d
 _L = _d.load(138588540); tdata = np.sort(np.asarray(_L['t'])[np.isfinite(np.asarray(_L['f'], float))])
 RSTAR_RE = 0.7355 * 109.1
@@ -43,5 +43,5 @@ for b in G['bins']:
         out.append(dict(Pc=Pc, m_earth=m, e_c=ec, K=K, chi2=chk, n_c_transits_in_data=ncov,
                         depth_ppm=float(1e6 * (radius_re(m) / RSTAR_RE) ** 2),
                         b_times=[float(v) for v in pred[k0 + 56:k0 + 110]], b_all=[float(v) for v in pred[k0:k0 + 110]], family_P=Pc, ttv_amp_min=float(1440 * (ttv.max() - ttv.min()) / 2)))
-json.dump(dict(which=which, M_star=MS, solutions=out), open(f'searches/TTS-0155/data/pred_{which}_{MS}.json', 'w'))
+json.dump(dict(which=which, M_star=MS, solutions=out), open(f'searches/TTS-0157/data/pred_{which}_{MS}.json', 'w'))
 print(len(out), 'solutions; chi2 recheck max', max(o['chi2'] for o in out))

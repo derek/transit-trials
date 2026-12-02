@@ -65,5 +65,5 @@ if __name__ == '__main__':
     jobs = [(which, float(edges[i]), float(edges[i + 1]), 1000 + i) for i in range(len(edges) - 1)]
     t0 = time.time()
     with Pool(4) as p: out = p.map(run_bin, jobs, chunksize=1)
-    json.dump(dict(which=which, M_star=MS, m_b_earth=MB / ME, P_b=PB, seconds=time.time() - t0, bins=out), open(f'searches/TTS-0155/data/grid_{which}_{MS}.json', 'w'))
+    json.dump(dict(which=which, M_star=MS, m_b_earth=MB / ME, P_b=PB, seconds=time.time() - t0, bins=out), open(f'searches/TTS-0157/data/grid_{which}_{MS}.json', 'w'))
     print('done', time.time() - t0)
