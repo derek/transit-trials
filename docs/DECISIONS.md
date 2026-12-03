@@ -86,6 +86,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **A blind test of the vetting** (TTS-0057, 28 Nov 2026): its answer key is sealed in the project folder
   and must not enter the repo before every star is run; only the fingerprint
   ([searches/TTS-0057/prereg/HASHES.txt](../searches/TTS-0057/prereg/HASHES.txt)) is public.
+- **Blind tests follow docs/BLIND_TESTS.md** (Derek asked for better DR4 blind tests, 3 Dec 2026): read only
+  allow-listed tables with `tools/blindkit.py` (the 2 Dec single-star test had read ESA's candidate list and a
+  Hipparcos spectral type), seal the prediction with a SHA-256 posted in chat before the go and registered in
+  `docs/blind_tests/SEALS.csv`, name the DR4 column each prediction is checked against, score by the fixed rule,
+  and log stated probabilities in `docs/blind_tests/CALIBRATION.csv`. Never open an answer key.
 - **Stand-alone toolkit first, Kepler/K2 after** (28 Nov 2026): the toolkit becomes a download anyone can
   run (working name DIPLO, Dip Investigation Pipeline for Light-curve Observations; plan in the thread
   "Make the toolkit a stand-alone download"). Derek asked to hold off on the Kepler/K2 integration until
