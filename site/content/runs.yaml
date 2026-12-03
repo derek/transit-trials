@@ -4461,3 +4461,32 @@
     - {label: New dips, n: 0, note: "about 3-4 expected if every companion is real (hunch)"}
   completeness: "Planted Jupiter-sized fakes found 34 of 40 (85%, 95% range 71-93%); misses were long orbits, very bright tau Boo and one shallow fake. Chance match rate from 800 decoy periods: 1.1% (0.6-2.1%) real, 0.5% (0.2-1.3%) upside down. Source: searches/TTS-0161/numbers.json, data/inject.csv"
   source: searches/TTS-0161/README.md
+- id: tts0162-gaia-dr4-sb1-lowmass-2026-12-03
+  number: TTS-0162
+  name: "Gaia DR4's light speed-only companions, wider list (Gaia B15b), partial run"
+  date: 2026-12-03
+  kind: planets
+  sample: "Gaia DR4 speed-only (SB1) orbits of 0.5-30 days whose companion weighs under about 80 Jupiter masses for a Sun-like star, not on Gaia's own planet list: 28,903 stars. None could be matched to TESS this run"
+  result: "Partial run, no TESS search. NASA's star catalogue service (MAST) was down for the whole run, so no star could be matched to its TESS light curve (not measured). Inside Gaia's own tables, 3 of the 28,903 stars also show eclipses at exactly the orbit period; their host stars look heavier than the Sun, so the companions are most likely very small stars. Queued as leads, not candidates"
+  intro:
+    what: >-
+      The start of a search for dips in TESS on stars that Gaia DR4 caught swinging toward and away from us every
+      0.5 to 30 days, where the unseen companion weighs under about 80 Jupiter masses: a big planet, a brown dwarf or
+      a very small star. Last run covered the 61 stars the Gaia team listed as possible planets; this is the wider list.
+    why: >-
+      If a companion also passes in front of its star, TESS sees a dip at exactly Gaia's period. The dip gives its
+      size and Gaia gives its mass, which together tell what it is. Last run found no new dips where about 3-4 were
+      expected, so a bigger sample also tests whether some short Gaia orbits are not real.
+    how: >-
+      We read Gaia's whole DR4 orbit table and picked the short orbits with light companions. The plan is the same as
+      last run: search each star's TESS light curve the right way up and upside down, count a dip only at Gaia's
+      period, plant fake dips to see what could be found, and check hits against NASA and eclipsing-star lists. This
+      run only got as far as the sample and a cross-check with Gaia's own eclipse list, because NASA's catalogue
+      service was down.
+  funnel:
+    - {label: Stars searched, n: 0, note: "TESS search not run: no star could be matched to the TESS Input Catalog (MAST down, not measured)"}
+    - {label: Gaia DR4 short speed-only orbits with a light companion, n: 28903, note: "0.5-30 d, minimum mass under ~80 Jupiter masses for a 1-solar-mass star, swing at least 5 times its error, not on Gaia's planet list"}
+    - {label: Also on Gaia's own eclipse list, n: 16}
+    - {label: Eclipses at exactly the orbit period, n: 3, note: "leads; host stars look heavier than the Sun, so most likely very small stars; not checked against other lists (outage)"}
+  completeness: "Nothing searched, so no fake-dip test. Source: searches/TTS-0162/README.md, data/b15b_sb1_with_gaia_eb.csv"
+  source: searches/TTS-0162/README.md
