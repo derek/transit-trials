@@ -1,9 +1,11 @@
 # Hourly search runbook
 
-Derek asked (2026-11-26) for a new search every hour, each on a fresh target; on 2026-11-29 he slowed it
-to every 3 hours, and on 2026-11-30 (29 Nov 4:44 PM PT) set it back to **every hour** at 47 past. A scheduled
-task ("Discovery search every hour", docs/SCHEDULE.md) starts a fresh session every hour and points it at
-this file. Runs often overlap now, so the lock-file skip in step 0 matters. The folder and file names still say "hourly"; "hourly run" below means one of these runs.
+Derek asked (2026-11-26) for a new search on a fresh target each time; on 2026-11-29 he slowed it
+to every 3 hours, on 2026-11-30 (29 Nov 4:44 PM PT) set it back to hourly at 47 past, and on 2026-12-03 he set it to
+**every 4 hours** at 47 past (00:47, 04:47, 08:47, 12:47, 16:47 and 20:47 UTC: 4:47 PM, 8:47 PM, 12:47 AM, 4:47 AM,
+8:47 AM and 12:47 PM Pacific). A scheduled task ("Discovery search every 4 hours", docs/SCHEDULE.md) starts a fresh
+session at each of those times and points it at this file. The skip in step 0 still matters, because a run can
+overlap a busy hunt or scorecard. The folder and file names still say "hourly"; "hourly run" below means one of these runs.
 
 **This file (`ops/hourly/RUNBOOK.md` in derek/transit-trials, main branch) is the one true copy
 since 28 Nov 2026.** `/mnt/project-files/hourly-searches/RUNBOOK.md` is only a pointer here. To
@@ -41,9 +43,10 @@ shared index is written gzipped, about 15x smaller, so it fits under the 0.5 GB 
 - **NASA leftovers batches are PAUSED (Derek, 3 Dec 2026).** Four batches in a row (TTS-0137, 0145, 0149, 0154) found
   only 2-12 of 40 planted planets, so a clean negative there says little. Until a thread finds out why (ledger
   "Thread work") and Derek resumes them, runs in the 02, 08, 14 and 20 UTC hours pick a target like any other run
-  (below). Do not claim a batch. The steps below are kept for when they resume.
-- *(Paused)* **NASA leftovers batch (Derek, 2 Dec 2026).** Runs that start in the 02, 08, 14 or 20 UTC hour (6 PM, midnight,
-  6 AM and noon Pacific) take a NASA leftovers batch instead of anything below, Gaia focus included. These are stars
+  (below). Do not claim a batch. The steps below are kept for when they resume. When they resume, they run at most
+  2 a day, in the 08 and 20 UTC runs (every-4-hours schedule from 3 Dec 2026), not 4.
+- *(Paused)* **NASA leftovers batch (Derek, 2 Dec 2026).** Once resumed, runs that start in the 08 or 20 UTC hour
+  (midnight and noon Pacific) take a NASA leftovers batch instead of anything below, Gaia focus included. These are stars
   NASA's full-frame search (TESS-SPOC) flagged that never became a TOI or CTOI; Ember was one. Steps:
   `python3 tools/nasa_leftovers.py claim --session <your session id>` prints the batch's pool rows, then
   `python3 tools/nasa_leftovers.py screen START END` reads NASA's report for each star and writes

@@ -58,7 +58,8 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **Regular searches, every hour** (26 Nov 2026 hourly; paused 27 Nov; back on 28 Nov 6:32 AM PT; slowed to
   every 3 hours 28 Nov 9:47 PM PT, because runs take 20-40 minutes and hourly mostly added overlap and noise in
   the queue; back to hourly at 47 past on 29 Nov 4:44 PM PT, Derek: "update the three hour check to instead be
-  hourly"): a new search on a fresh target, never repeating an earlier one, up to 24 a day. A run is skipped if
+  hourly"; on 3 Dec 2026 Derek asked for every 4 hours at 47 past, so runs start at 00:47, 04:47, 08:47, 12:47,
+  16:47 and 20:47 UTC): a new search on a fresh target, never repeating an earlier one, up to 6 a day. A run is skipped if
   the previous one is still going (lock file under 100 minutes old), which matters while the machine is busy
   with hunts and scorecards. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md); the
   folder and file names keep the word "hourly".
