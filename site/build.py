@@ -1999,6 +1999,8 @@ LEARN = [
          'blurb': 'Frozen cutoffs, known-answer stars, and why "no answer" never counts as a pass.'},
         {'slug': 'limits', 'template': 'limits.html', 'title': 'Limits and known issues',
          'blurb': 'What the project cannot see, and what its searches miss.'},
+        {'slug': 'ai-disclosure', 'template': 'ai_disclosure.html', 'title': 'AI disclosure',
+         'blurb': 'Which AI tool did what, who is accountable, and how its work is checked.'},
         {'slug': 'sharing', 'template': 'sharing.html', 'title': 'How sharing works',
          'blurb': 'Who would be told about a Strong candidate, and the rules until then.'},
         {'slug': 'guide', 'href': 'https://github.com/derek/transit-trials/blob/main/docs/PROCESS_GUIDE.md', 'title': 'Full process guide',
@@ -2023,6 +2025,22 @@ MOVED = {
     'guide': ('https://github.com/derek/transit-trials/blob/main/docs/PROCESS_GUIDE.md', 'The process guide', None),
 }
 
+
+
+def ai_models_used():
+    """Which Claude models the recorded runs name, read from every searches/*/provenance.json (count, first and last date)."""
+    found = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'searches', '*', 'provenance.json'))):
+        try:
+            j = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        m, d = j.get('model'), str(j.get('utc', ''))[:10]
+        if isinstance(m, str) and re.fullmatch(r'claude-[a-z0-9-]+', m):
+            e = found.setdefault(m, {'id': m, 'runs': 0, 'first': d, 'last': d})
+            e['runs'] += 1
+            e['first'], e['last'] = min(e['first'], d), max(e['last'], d)
+    return sorted(found.values(), key=lambda e: -e['runs'])
 
 
 def share_meta(site, out, ctx):
@@ -2152,6 +2170,7 @@ def build():
     ]
     extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},
              'vetting-tests': {'used_tests': env_used}, 'test-grid': {'matrix': matrix}, 'data': {'src': sources},
+             'ai-disclosure': {'models': ai_models_used()},
              'sharing': {'pubstates': pubstates}, 'spot-the-planet': {'game': load_spot_game(tests)}}
     learn = copy.deepcopy(LEARN)
     topics = [t for g in learn for t in g['topics'] if not t.get('href')]

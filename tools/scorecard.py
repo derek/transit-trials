@@ -160,8 +160,21 @@ def _match(P, Ptrue, ratios=(1,)):
 
 
 def _jsonl(path):
+    """Stored rows; a companion `<name>.mirror.jsonl.gz` (tools/mirror_fill.py, one line per stored line) adds the
+    mirror value that periodic_gates_v9 (G1_mirror) needs to the row's measurements. The stored file is not changed."""
     with gzip.open(path, 'rt') as fh:
-        return [json.loads(l) for l in fh if l.strip()]
+        rows = [json.loads(l) for l in fh if l.strip()]
+    comp = path[:-len('.jsonl.gz')] + '.mirror.jsonl.gz' if path.endswith('.jsonl.gz') else None
+    if comp and os.path.exists(comp):
+        with gzip.open(comp, 'rt') as fh:
+            extra = [json.loads(l) for l in fh if l.strip()]
+        if len(extra) != len(rows):
+            raise ValueError(f'{comp}: {len(extra)} lines for {len(rows)} stored rows')
+        for r, x in zip(rows, extra):
+            V = r.get('vet') if 'vet' in r else r.get('V')
+            if isinstance(V, dict):
+                V.update({k: v for k, v in x.items() if k in ('mirror_sde', 'sde', 'search_mode')})
+    return rows
 
 
 def _tois(path=TOI_RECOVERY):

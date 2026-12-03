@@ -1,0 +1,49 @@
+{% extends "learn_base.html" %}
+{% block title %}AI disclosure · Transit Trials{% endblock %}
+{% block desc %}Which AI tool did the work here, what it did, who is accountable for it, and how its output is checked.{% endblock %}
+{% block learn %}
+<section class="wrap pagehead">
+  <h1>AI disclosure</h1>
+  <p class="lede">An AI system did the analysis on this site, and a person is responsible for what is published. This page says which tool, what it did, and how its work is checked.</p>
+</section>
+<section class="wrap section prose">
+  <h2>The statement</h2>
+  <p>The analysis code, the searches, the vetting runs, the write-ups and this website were produced by Claude, an AI system made by Anthropic, working under the direction of the project lead. Work began on 24 November 2026. The exact Claude model that did each run is recorded in that run's provenance file. The project lead set the questions and the rules, reviewed the results and is accountable for everything published. Nothing is sent outside the project without the project lead's approval.</p>
+  <p>The AI is a tool, not an author. Every result is a candidate until astronomers confirm it in a refereed paper, and none is called confirmed or validated here.</p>
+</section>
+<section class="wrap section prose">
+  <h2>The tool and its version</h2>
+  <p>Claude, by Anthropic. Several model versions have been used, and each run records which one in <code>provenance.json</code>. Runs recorded so far in this repository:</p>
+  <table class="plain">
+    <thead><tr><th>Model id</th><th>Recorded runs</th><th>First</th><th>Latest</th></tr></thead>
+    <tbody>{% for m in models %}<tr><td><code>{{ m.id }}</code></td><td>{{ m.runs }}</td><td>{{ m.first }}</td><td>{{ m.last }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="small">Read from the <code>provenance.json</code> file of every search when this page is built. Other work (case follow-ups, website changes, reviews) also used Claude models; <a href="{{ site.repo }}/blob/main/docs/MODELS.md">which model for which task</a> is on GitHub. The analysis toolkit is DIPLO, whose version is also recorded with each result.</p>
+</section>
+<section class="wrap section prose">
+  <h2>What the AI did</h2>
+  <ul>
+    <li>Wrote and ran the code that downloads public data, searches light curves and astrometry, and runs the vetting tests.</li>
+    <li>Wrote the case pages, search reports and this website, including the plain-language explanations.</li>
+    <li>Reviewed earlier work, including a second model given the data without the conclusion and asked to find the flaw.</li>
+  </ul>
+  <h2>What people did</h2>
+  <ul>
+    <li>The project lead chose the goals, the rules (see the <a href="{{ root }}learn/safeguards/">safeguards</a>) and which results to pursue, and approves anything shared outside the project.</li>
+    <li>The project lead is not a professional astronomer, and no professional team has reviewed the results. That is why every find is labelled a candidate.</li>
+  </ul>
+</section>
+<section class="wrap section prose">
+  <h2>How the output is checked</h2>
+  <ul>
+    <li><strong>Vetting tests with frozen cutoffs.</strong> Pass marks are set from upside-down (null) runs and never loosened to let a candidate through. A missing answer counts as not measured, never as a pass. See <a href="{{ root }}learn/vetting-tests/">the vetting tests</a>.</li>
+    <li><strong>Blind tests.</strong> The search code is run on sets with sealed answers, scored by fixed rules, and failures are reported (<a href="{{ site.repo }}/blob/main/docs/BLIND_TESTS.md">protocol</a>).</li>
+    <li><strong>The deep scorecard.</strong> Any change to how signals are found or judged must keep known planets, planted fakes and false-alarm counts the same or better before it is accepted.</li>
+    <li><strong>Release checks.</strong> Toolkit releases run the scorecard and a benchmark of fixed stars before they are used here.</li>
+    <li><strong>Published catalogues.</strong> Each case is compared with NASA's lists and the literature before it is called new, and a failed look-up is never treated as proof that a find is new.</li>
+  </ul>
+  <h2>Limits</h2>
+  <p>AI can make mistakes that look convincing, in code and in prose. These checks reduce that risk but do not remove it, and some earlier pages have been corrected after review (see <a href="{{ root }}learn/limits/">limits and known issues</a>). Every number links back to the code and data that produced it so anyone can re-check it.</p>
+  <p>Using this text in a record or paper: <a href="{{ site.repo }}/blob/main/docs/AI_DISCLOSURE.md">docs/AI_DISCLOSURE.md</a> has a short version to paste.</p>
+</section>
+{% endblock %}
