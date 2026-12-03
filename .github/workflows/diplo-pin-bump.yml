@@ -67,8 +67,9 @@ jobs:
           sha=$(gh api "repos/derek/diplo/pulls?state=closed&per_page=100" \
                 --jq "[.[] | select(.title == \"chore(main): release $v\" and .merged_at != null)][0].head.sha // empty")
           [ -n "$sha" ] || { echo "::warning::no merged release pull request for $v found"; exit 0; }
-          run=$(gh api "repos/derek/diplo/actions/workflows/scorecard.yml/runs?head_sha=$sha&status=completed&per_page=5" \
-                --jq '.workflow_runs[0].id // empty' 2>/dev/null)
+          # DIPLO's scorecard runs from main with the commit to score in its name (derek/diplo #54)
+          run=$(gh api "repos/derek/diplo/actions/workflows/scorecard.yml/runs?status=completed&per_page=100" \
+                --jq "[.workflow_runs[] | select(.display_title == \"deep scorecard $sha\")][0].id // empty" 2>/dev/null)
           [ -n "$run" ] || { echo "::warning::no deep scorecard run on $sha"; exit 0; }
           art=$(gh api "repos/derek/diplo/actions/runs/$run/artifacts" --jq '[.artifacts[] | select(.name == "deep-scorecard")][0].id // empty' 2>/dev/null)
           [ -n "$art" ] || { echo "::warning::run $run kept no deep-scorecard artifact"; exit 0; }
