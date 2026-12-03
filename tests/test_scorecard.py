@@ -125,3 +125,17 @@ def test_realistic_fake_is_limb_darkened_and_grazing_ones_are_shallower_and_shor
     assert 0 < 1 - graze.min() < 0.5 * (1 - mid.min()) and (graze < 1).sum() < (mid < 1).sum()
     kw, info = inject.physical_draw(np.random.default_rng(1), 0.45, 0.45)
     assert 1 <= kw['P'] <= 50 and 0 <= kw['b'] <= 1 and 1 <= info['rp_re'] <= 4
+
+
+def test_shards_cover_every_deep_job_exactly_once():
+    jobs = [(i, False, None) for i in range(103)]
+    for n in (1, 3, 8):
+        parts = [sc.shard_jobs(jobs, k, n) for k in range(n)]
+        assert sorted(j for p in parts for j in p) == sorted(jobs)       # none dropped, none run twice
+        assert max(map(len, parts)) - min(map(len, parts)) <= 1          # evenly spread
+
+
+def test_go_red_invalid_shard_is_refused():
+    for k, n in ((3, 3), (-1, 4), (0, 0)):
+        with pytest.raises(ValueError):
+            sc.shard_jobs([1, 2, 3], k, n)

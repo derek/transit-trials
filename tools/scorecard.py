@@ -609,8 +609,18 @@ def _map_resumable(jobs, procs, resume_dir=None):
     return res
 
 
-def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None):
-    """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass)."""
+def shard_jobs(jobs, k, n):
+    """The jobs shard k (0-based) of n runs: every n-th job, so each shard gets a mix of the cheap and the slow kinds.
+    Together the n shards cover every job exactly once."""
+    if not (n >= 1 and 0 <= k < n):
+        raise ValueError(f'shard {k}/{n} is not valid')
+    return [j for i, j in enumerate(jobs) if i % n == k]
+
+
+def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None, shard=None):
+    """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass).
+    With shard=(k, n) only that slice of the jobs is run and saved to resume_dir (nothing is scored): the workflow runs
+    the n slices on n machines, merges their resume directories, and a normal run then scores from the saved results."""
     import csv
     from transit import data
     cal = current_periodic_cal()
@@ -640,6 +650,10 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
     hard_tics = sorted({t['tic'] for t in hard})              # one search per star, however many planets it has
     jobs = ([(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
             + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj + [(t, False, None) for t in hard_tics])
+    if shard:
+        mine = shard_jobs(jobs, *shard)
+        out = _map_resumable(mine, procs, resume_dir)
+        return {}, dict(shard=list(shard), jobs=len(mine), unmeasured=sum('error' in r for r in out))
     res = _map_resumable(jobs, procs, resume_dir)
     rhard = dict(zip(hard_tics, res[len(res) - len(hard_tics):]))
     res = res[:len(res) - len(hard_tics)]
@@ -761,12 +775,21 @@ def main(argv=None):
                     help='also print the locked half of the small-TOI answer key (weekly check; never tune on it)')
     ap.add_argument('--resume-dir', help='keep each finished deep job here so a killed run can pick up where it stopped '
                     '(use a fresh directory for each code version)')
+    ap.add_argument('--shard', metavar='K/N', help='deep tier only: run slice K (from 0) of N and save it to --resume-dir, '
+                    'without scoring (used by the deep scorecard workflow to run the slices on N machines)')
     ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
     ap.add_argument('--from-run', help='use the metrics of a finished run saved with --out (for example the artifact of '
                     'the "Deep scorecard against a DIPLO branch" workflow) instead of running again; the same '
                     'never-worse check applies')
     a = ap.parse_args(argv)
     t0 = time.time()
+    if a.shard:
+        if not a.resume_dir:
+            ap.error('--shard needs --resume-dir')
+        k, n = (int(x) for x in a.shard.split('/'))
+        _, sinfo = deep(a.procs, resume_dir=a.resume_dir, shard=(k, n))
+        print(f"shard {k}/{n}: {sinfo['jobs']} jobs, {sinfo['unmeasured']} could not be measured (tried again in the merge step)")
+        return 0
     if a.from_run:
         saved = json.load(open(a.from_run))
         cur, info = saved['metrics'], saved['info']
