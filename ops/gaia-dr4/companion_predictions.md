@@ -23,3 +23,19 @@ is a weak hint against a massive companion (random phases could miss the swing),
 
 Numbers: parallaxes are DR3 (data/companion_targets_gaia_dr3.csv). Timing amplitudes from
 discovery-third-bodies (report linked in project memory). TIC 38699429 is handled by the planet thread.
+
+## DR4 outcome (first look, 2 Dec 2026 ~16:00 UTC; data/pred_orb.csv)
+Looked up by DR3 source_id in gaiadr4.nss_two_body_orbit. The id map (dr3_neighbourhood), RUWE and acceleration
+tables could not be fetched (archive outage), so "no orbit" below is UNMEASURED until the ids are confirmed.
+Update 2 Dec 20:25Z: the last 4 rows were measured from the DR4 bulk files (dr3_neighbourhood probable match, all_source_astrometry, all_source_rvs, nss_two_body_orbit, nss_acceleration_astro). All 4 DR3 ids map to the same DR4 id.
+
+| Star | Prediction | DR4 | Outcome |
+|---|---|---|---|
+| HD 34001 | orbit ~623 d, wobble up to ~2.1 mas | Orbital 621.8 +- 1.2 d, a0 1.20 mas, e 0.27 | confirmed |
+| TIC 300560295 | acceleration or long orbit (>~5 yr), wobble up to ~8.5 mas | Orbital 2,071 +- 53 d (5.7 yr), a0 6.9 mas; SB1 2,125 d | confirmed |
+| EBLM J0629-67 | acceleration or orbit, period vs timing | Orbital 903.8 d, a0 0.98 mas; SB1 18.32 d (the pair) | consistent (no sharp prediction) |
+| TIC 64143368 | no orbit with P < ~5 yr | no astrometric orbit; SB1 at 6.6195 d = our eclipse period 6.62005 d | confirmed; the SB1 independently shows the eclipsing pair is on this star |
+| TIC 167304040 | acceleration | nss_acceleration_astro JerkColour, significance 11.0: acceleration RA -0.087 +- 0.008, Dec -0.028 +- 0.007 mas/yr^2; jerk RA -0.084 +- 0.016 mas/yr^3; RUWE 1.20 (DR4 id = DR3 id, probable match 0.24 mas) | **confirmed** (2 Dec 20:25Z, bulk files). The colour term means the photocentre shift depends on colour, which fits a light-emitting third star |
+| TIC 53820968 | no orbit / acceleration | no orbit, no acceleration solution; RUWE 0.99, ipd 0; RV amplitude 153 km/s over 56 transits (the eclipsing pair itself) | **confirmed** |
+| TIC 193980106 | planet: no orbit, flat RVs | no orbit, no acceleration; RUWE 1.03; 11 RV transits over 1,511 d: std 1.13 km/s vs mean error 1.09, chi2 p 0.86, RV UWE 0.74 | **confirmed** (planet-like). Constant RVs at the ~1 km/s level weakly disfavour a 50 MJ brown dwarf (K ~1.9 km/s) without excluding it |
+| TIC 66692069 | SB1/SB2 orbit fitting the dip | no orbit solution of any kind; RUWE 2.16; RVs vary strongly (62.5 km/s range over 21 transits, chi2 p 0, RV UWE 28); RV scan-angle signal significance 5.6 (amplitude 26 km/s) | **missed** (no orbit to compare with the dip). It is clearly an RV-variable star, and the scan-angle signal hints that a neighbour contaminates the RV window |
