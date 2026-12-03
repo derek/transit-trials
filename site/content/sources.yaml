@@ -110,6 +110,21 @@ sources:
     hosts: [gaia.ari.uni-heidelberg.de]
     link: {label: Gaia DR3, url: "https://www.cosmos.esa.int/web/gaia/dr3"}
 
+  - id: gaia-bulk-files
+    group: star
+    name: "Gaia bulk files and DataLink (blind-test kit)"
+    who: "The European Space Agency's Gaia archive (DPAC). Whole-release files on ESA's download server, and per-star epoch data from its DataLink service."
+    what: "Gaia DR4, DR3 and DR2 tables as downloadable files (orbits, masses, accelerations, astrometry), and the individual measurements of one star over time."
+    used_for: "Blind tests of our own judgement (docs/BLIND_TESTS.md). The kit reads only a short list of tables, so a test that is meant to be blind cannot see ESA's own candidate lists. Also the fall-back when ESA's query service is down."
+    role: info
+    tests: []
+    limits:
+      - "Epoch radial velocities were not available from DataLink on 2 Dec 2026."
+    access: "tools/blindkit.py"
+    code: tools/blindkit.py
+    hosts: [cdn.gea.esac.esa.int, gea.esac.esa.int]
+    link: {label: Gaia archive, url: "https://www.cosmos.esa.int/web/gaia/data-access"}
+
   - id: lamost
     group: star
     name: LAMOST spectra
