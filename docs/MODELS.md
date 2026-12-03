@@ -15,6 +15,8 @@
 - **Fable 5.2** also wrote the method audit ([METHOD_AUDIT.md](METHOD_AUDIT.md)) and the referee-style review of both paper drafts (kept outside the public repo with the drafts) on 27 Nov. The review found two things earlier runs had missed: NASA's full-frame report had already detected TIC 38699429.01 (our pages said it never had), and one sensitivity test of the TIC 300560295 orbit had not moved at all. Both led to rule changes (lessons 8 and 32-34 of the process guide). Commits that day were split between Fable 5.2 (reviews, papers, case follow-ups, website art) and Opus 5.5.
 - Still a handful of runs. They say nothing yet about which model is better at which step; the comparison waits for model ids in the verdicts table.
 
+(Disclosure text for the website and Zenodo: [AI_DISCLOSURE.md](AI_DISCLOSURE.md).)
+
 ## Rule: record the model
 
 So this guidance can be tested later, every run records the model that did the work:
