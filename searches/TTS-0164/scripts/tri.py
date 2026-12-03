@@ -5,7 +5,7 @@ curve: the same tool and version (triceratops 1.1.0 through DIPLO 0.5.0's vetter
 settings: one cadence, 20 runs, parallel), the same last three sectors for the apertures, no neighbours removed
 by hand. Period, mid-time and depth (k^2) come from this recheck's own GP fit (results.json). The cadence is the
 native 200-second data of sectors 61-69 (the most points near transit), with its own out-of-transit scatter.
-Usage: python3 tri.py [n_runs]
+Usage: python3 tri.py [n_runs] [native200|gp_binned|diplo_binned]
 """
 import json, sys, os, time
 import numpy as np
@@ -74,22 +74,63 @@ R = json.load(open(os.path.join(OUT, 'results.json')))
 fit = R['fits']['gp']
 P, t0, depth = fit['P'][0], fit['t0'][0], fit['depth_k2'][0]
 dur = fit['T14_h'][0] / 24
+MODE = sys.argv[2] if len(sys.argv) > 2 else 'native200'
 z = np.load(os.path.join(OUT, 'lc_gp_for_triceratops.npz'))
 t, f, s, te = z['t'], z['f'], z['s'], z['texp']
+
+
+def binned(t, f, s, width=15 / 1440.):
+    """15-minute bins within each sector, the way DIPLO's prep bins before cleaning (periodic.binlc)."""
+    T, F, S = [], [], []
+    for S_ in np.unique(s):
+        m_ = s == S_
+        k = np.floor((t[m_] - t[m_][0]) / width).astype(np.int64)
+        u, inv, c = np.unique(k, return_inverse=True, return_counts=True)
+        T.append(np.bincount(inv, t[m_]) / c); F.append(np.bincount(inv, f[m_]) / c); S.append(np.full(len(u), S_))
+    return np.concatenate(T), np.concatenate(F), np.concatenate(S)
+
+
+from transit import fit as _tfit
+if MODE == 'native200':          # (a) the native 200-s cadence, GP-cleaned, one point per exposure
+    src = 'GP-cleaned PDCSAP, native 200-s exposures (sectors 61-69)'
+elif MODE == 'gp_binned':        # (b) like-for-like with 27 Nov: GP-cleaned flux in 15-min bins, the toolkit's cadence label
+    t, f, s = binned(t, f, s)
+    te = np.asarray(_tfit.texp_of_sector(s), float)
+    src = "GP-cleaned PDCSAP in 15-min bins; exposure label from the toolkit's sector rule (as on 27 Nov)"
+elif MODE == 'diplo_binned':     # (c) the toolkit's own DIPLO-cleaned 15-min bins (what the 27 Nov run saw)
+    zd = np.load(os.path.join(OUT, 'lc_diplo_near_transit.npz'))
+    ts = t
+    t, f = zd['t'], zd['f']
+    s = s[np.clip(np.searchsorted(ts, t), 0, len(ts) - 1)]
+    te = np.asarray(_tfit.texp_of_sector(s), float)
+    src = "DIPLO 0.5.0-cleaned 15-min bins; exposure label from the toolkit's sector rule (as on 27 Nov)"
+elif MODE == 'native600':        # (d) diagnostic: GP-cleaned 10-min exposures of sectors 27-39, unbinned
+    keep = np.round(te * 86400) == 600
+    t, f, s, te = t[keep], f[keep], s[keep], te[keep]
+    src = 'GP-cleaned PDCSAP, native 10-min exposures (sectors 27-39), unbinned'
+elif MODE == 'late_binned':      # (e) diagnostic: GP-cleaned 200-s data of sectors 61-69 in 15-min bins, labelled 900 s
+    keep = np.round(te * 86400) == 200
+    t, f, s = binned(t[keep], f[keep], s[keep])
+    te = np.full(len(t), 900 / 86400.)
+    src = 'GP-cleaned PDCSAP, sectors 61-69 averaged into 15-min bins (exposure 900 s)'
+else:
+    raise SystemExit('mode: native200 | gp_binned | diplo_binned | native600 | late_binned')
 ph = (((t - t0) / P + 0.5) % 1 - 0.5) * P
 m = (np.abs(ph) < 3 * dur) & np.isfinite(f)
-use = 200
-g = m & (np.round(te * 86400) == use)
+tex = np.round(te * 86400).astype(int)
+vals, counts = np.unique(tex[m], return_counts=True)
+use = int(vals[np.argmax(counts)])           # the toolkit's rule: the cadence with the most points near transit
+g = m & (tex == use)
 oot = g & (np.abs(ph) > dur)
 err = float(1.4826 * np.median(np.abs(f[oot] - np.median(f[oot]))))
 secs = sorted(set(int(x) for x in R['lightcurve']['sectors']))[-3:]
-inputs = dict(source='recheck GP fit (depth = k^2), PDCSAP cleaned by a Gaussian process, no DIPLO cleaning', t0=t0,
-              exposure_seconds=use, flux_err_source='scatter outside transit, 200 s cadence',
-              points_by_exposure_seconds={int(v): int(c) for v, c in zip(*np.unique(np.round(te[m] * 86400).astype(int), return_counts=True))})
+inputs = dict(source=f'recheck GP fit (depth = k^2); light curve: {src}', mode=MODE, t0=t0,
+              exposure_seconds=use, flux_err_source=f'scatter outside transit, {use} s points',
+              points_by_exposure_seconds={int(v): int(c) for v, c in zip(vals, counts)})
 tm = time.time()
 c = vetters.triceratops(38699429, secs, ph[g], f[g], err, P, depth, validate_below=0.015, nfpp_below=0.001,
                         n_runs=N, parallel=True, exptime=use / 86400, inputs=inputs)
-out = dict(what='TRICERATOPS on the GP-cleaned NASA PDCSAP light curve (no DIPLO cleaning)', run_utc_end=time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
+out = dict(what=f'TRICERATOPS on Ember, input mode {MODE}', run_utc_end=time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
            seconds=round(time.time() - tm), outcome=c.outcome, value=c.value, reason=c.reason,
            gaia_field_star_source=GAIA_SOURCE_USED,
            extra=json.loads(json.dumps(c.extra, default=lambda x: x.tolist() if hasattr(x, 'tolist') else str(x))))
@@ -99,5 +140,5 @@ if len(runs):
     out['FPP_range'] = [float(runs[:, 0].min()), float(runs[:, 0].max())]
     out['NFPP_mean'], out['NFPP_sd'] = float(runs[:, 1].mean()), float(runs[:, 1].std(ddof=1))
     out['NFPP_range'] = [float(runs[:, 1].min()), float(runs[:, 1].max())]
-json.dump(out, open(os.path.join(OUT, 'triceratops_gp_20runs.json'), 'w'), indent=1)
+json.dump(out, open(os.path.join(OUT, f'triceratops_{MODE}_{N}runs.json'), 'w'), indent=1)
 print(json.dumps({k: out.get(k) for k in ('outcome', 'FPP_mean', 'FPP_range', 'NFPP_mean', 'NFPP_range', 'seconds')}))
