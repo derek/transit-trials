@@ -4515,3 +4515,30 @@
     - {label: Forecasts that came true, n: 16, note: "6 missed, 4 unmeasured"}
   completeness: "Not a search, so no fake-dip test. Speeds judged from Gaia's summary scatter only (DR4 publishes no dated speeds). Source: searches/TTS-0163/data/measured.json"
   source: searches/TTS-0163/README.md
+- id: tts0164-ember-cleaning-recheck-2026-12-03
+  number: TTS-0164
+  name: "Rechecking Ember without the toolkit's cleaning"
+  date: 2026-12-03
+  kind: planets
+  sample: "Follow-up, not a new search: one star, Ember (TIC 38699429, TTC-0007), in NASA's own TESS-SPOC light curves from 31 sectors (2018-2023)"
+  result: "Ember holds. NASA's light curve with no cleaning at all still has Ember's 11.718-day dip as its strongest signal, and three different cleanings, including DIPLO's, give the same period, dip length and depth (2.31 to 2.44%). Odd and even transits match under every cleaning. The false-positive score is not flattered by DIPLO (1.1% on its input, 0.6% on a cleaner one) but swings with the data it is given: about 1% on 2020-21 data, 10 to 21% on 2023 data"
+  intro:
+    what: >-
+      Before searching, software "cleans" a star's light curve by removing slow brightness changes. That cleaning
+      can eat into a real dip, as it did for Limbo's 8-hour dip. This run checks whether it changed anything for
+      Ember, our strongest planet candidate.
+    why: >-
+      Ember's numbers and its false-positive score came partly from the toolkit's cleaned light curve. If the
+      cleaning had shrunk or bent the dip, the size and the score would be off.
+    how: >-
+      We took NASA's own light curve and treated it four ways: not at all, a straight line around each dip, a
+      statistical model of the star's slow changes, and DIPLO's own cleaning. We searched it blind (also upside down,
+      to see what noise alone produces), fitted the dip each way, compared odd and even dips, and compared with
+      NASA's own detection report.
+  funnel:
+    - {label: Stars searched, n: 1, note: "Ember only; 31 sectors, 126,893 good points"}
+    - {label: Cleanings compared, n: 4, note: "none, straight line per transit, Gaussian process, DIPLO 0.5.0"}
+    - {label: Cleanings that give the same dip, n: 4, note: "depth 2.31 to 2.44%, period within 1σ, length 1.43 to 1.46 h"}
+    - {label: TRICERATOPS inputs scored, n: 5, note: "20 runs each: 0.6% to 1.1% on 2020-21 data, 10% to 21% on 2023 data"}
+  completeness: "One star, so no fake-dip test. TRICERATOPS scored 20 times on each of five inputs. The upside-down search is the noise reference (best upside-down signal SDE 6.0 to 7.7 against Ember's 31 to 36). Source: searches/TTS-0164/data/results.json"
+  source: searches/TTS-0164/README.md
