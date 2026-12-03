@@ -59,6 +59,31 @@ def new_cutoff_files(diplo_cal, tt_cal):
     return sorted(f for f in os.listdir(diplo_cal) if f.endswith('.yaml') and not os.path.exists(os.path.join(tt_cal, f)))
 
 
+# Data that DIPLO builds and this project keeps its own copy of, because tools/scorecard.py reads it from here
+# (0.5.0: the single-dip replay table and the empty-sky control coverage). A pin bump copies every data file under
+# these folders that DIPLO's release has and this copy lacks or differs from.
+MIRRORED_DATA = ('tests/data/single_dip/',)
+DATA_SUFFIXES = ('.csv', '.csv.gz', '.json', '.json.gz')
+
+
+def mirrored_data(diplo_src, tt_root=ROOT):
+    """Paths (relative) of mirrored data files that DIPLO has and this project lacks or has differently."""
+    out = []
+    for d in MIRRORED_DATA:
+        src = os.path.join(diplo_src, d)
+        if not os.path.isdir(src):
+            continue
+        for dirpath, _, files in os.walk(src):
+            for f in files:
+                if not f.endswith(DATA_SUFFIXES):
+                    continue
+                rel = os.path.relpath(os.path.join(dirpath, f), diplo_src)
+                mine = os.path.join(tt_root, rel)
+                if not os.path.exists(mine) or open(mine, 'rb').read() != open(os.path.join(dirpath, f), 'rb').read():
+                    out.append(rel)
+    return sorted(out)
+
+
 def motivated_by(path):
     """The `motivated_by:` value of a cutoff file, or None."""
     for line in open(path):
@@ -142,6 +167,12 @@ def apply(a):
             hold.append(f'`{f}` was prompted by {mb}, and docs/MOTIVATED_BY.md has no row for it yet. Add the row '
                         '(result on that star before and after) and remove the `hold` label.')
 
+    # 1b. data the scorecard reads from this project's own copy
+    data = mirrored_data(a.diplo_src)
+    for rel in data:
+        os.makedirs(os.path.dirname(os.path.join(ROOT, rel)), exist_ok=True)
+        shutil.copyfile(os.path.join(a.diplo_src, rel), os.path.join(ROOT, rel))
+
     # 2. the pin
     text = set_pin(open(REQ_IN).read(), version)
     open(REQ_IN, 'w').write(text)
@@ -183,6 +214,7 @@ def apply(a):
             '## Files',
             f'- `requirements.in` / `requirements.lock`: `diplo[leo]=={version}`, re-locked with uv (only DIPLO moves)',
             *(f'- `calibration/{f}`: byte-identical to DIPLO {version}\'s, registered with `tools/frozen.py`' for f in new),
+            *(f'- `{rel}`: DIPLO {version}\'s copy (the scorecard reads it from here)' for rel in data),
             f'- `scorecards/diplo-{version}.json` + README column', '',
             '## Deep scorecard', run_line, '', table]
     if notes:

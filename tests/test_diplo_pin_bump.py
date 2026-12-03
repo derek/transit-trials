@@ -44,3 +44,17 @@ def test_motivated_by(tmp_path):
     assert pb.motivated_by(str(p)) == 'TTS-0056'
     p.write_text('version: 9\nmotivated_by: null\n')
     assert pb.motivated_by(str(p)) is None
+
+
+def test_mirrored_data(tmp_path):
+    d, t = tmp_path / 'diplo', tmp_path / 'tt'
+    for root in (d, t):
+        (root / 'tests/data/single_dip/scripts').mkdir(parents=True)
+    (d / 'tests/data/single_dip/replay.csv.gz').write_bytes(b'new')
+    (t / 'tests/data/single_dip/replay.csv.gz').write_bytes(b'old')
+    (d / 'tests/data/single_dip/control_coverage.csv').write_text('a\n')
+    (d / 'tests/data/single_dip/same.csv').write_text('x\n')
+    (t / 'tests/data/single_dip/same.csv').write_text('x\n')
+    (d / 'tests/data/single_dip/scripts/build.py').write_text('code')   # scripts are not data
+    assert pb.mirrored_data(str(d), str(t)) == ['tests/data/single_dip/control_coverage.csv',
+                                                'tests/data/single_dip/replay.csv.gz']
