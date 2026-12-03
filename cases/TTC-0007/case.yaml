@@ -4,7 +4,7 @@ name: TIC 38699429.01
 code_name: Ember
 code_name_why: "Its star is a small, cool red dwarf that glows faintly, like an ember."
 kind: planet-candidate
-verdict: strong
+verdict: survives
 order: 1
 found: {date: 2026-11-25, run: planet-run-1}
 headline: A possible sub-Neptune in the habitable zone of a small red dwarf 190 light-years away.
@@ -12,11 +12,13 @@ summary: |
   Every 11.72 days this faint red dwarf dims by nearly 3% for about an hour and a half. If a planet
   causes it, the planet is about three times as wide as Earth and receives about 70% of the sunlight
   Earth does. It has passed three rounds of attempts to disprove it using public data, and the standard false-positive
-  calculator puts it just under this project's 1.5% line, which makes it a Strong candidate.
+  calculator put it just under this project's 1.5% line on the data the project's rule picks (2020-21). A
+  recheck on 3 Dec 2026 found the same calculator gives 10 to 21% on the 2023 data, so the score is not
+  convincing yet and it is rated Vetted, not Strong.
 
   It is a **planet candidate**, not a planet. Confirming it needs a measurement of its mass or sharp
   imaging from a large telescope, which this project cannot do.
-status_line: Strong candidate. Not confirmed. Data archived on Zenodo (28 Nov 2026); not submitted to ExoFOP or a journal.
+status_line: Vetted (moved down from the top tier on 3 Dec 2026). Not confirmed. Data archived on Zenodo (28 Nov 2026); not submitted to ExoFOP or a journal.
 publication: {state: archived, where: "Zenodo (DOI 10.5281/zenodo.24621292)", date: 2026-11-28, go_ahead: 2026-11-28, url: "https://doi.org/10.5281/zenodo.24621292", note: "The light curve, transit fit, test results and false-positive scores are archived there as a dated record. It does not claim the first detection: NASA's full-frame search flagged the signal in 2024. Nothing has been sent to ExoFOP or a journal."}
 facts:
   - {label: Star, value: "M5 red dwarf, 0.166 Sun radii, 0.137 Sun masses", source: paper/data/stellar.json}
@@ -110,6 +112,7 @@ number: TTC-0007
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-11-25, verdict: survives, why: "First tested here: passed every vetting test we could run."}
   - {date: 2026-11-28, verdict: strong, why: "Promoted after the project lead's review: still passes every vetting test, and the mean false-positive score of 20 TRICERATOPS runs with the corrected setup (27 Nov) is 1.44%, under the 1.5% line (range 1.05 to 1.73%). The nearby-star score, 0.53%, is shown but not part of this line."}
+  - {date: 2026-12-03, verdict: survives, why: "Moved back to Vetted by the project lead (\"when in doubt, downgrade\"): it still passes every vetting test and its dip is the same under four different cleanings, but the false-positive score depends on which data the calculator is given: 0.6 to 1.1% on the 2020-21 data, 10 to 21% on the 2023 data (searches/TTS-0164). It returns to Strong only if a score that uses all the data is convincing."}
 scores_updated: 2026-11-27   # date of the newest TRICERATOPS run shown (git date of its file)
 literature:
   checked: '2026-11-28'
@@ -128,6 +131,7 @@ literature:
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version
   - {version: "1.0", date: 2026-11-28, verdict: survives, pipeline: v1.0, why: "The case as archived on Zenodo on 28 Nov 2026 (record version 1.0).", doi: 10.5281/zenodo.24621292}
   - {version: "2.0", date: 2026-11-28, verdict: strong, pipeline: v1.0, why: "Promoted to Strong candidate after the project lead's review (mean FPP 1.44% over 20 runs). Every number is unchanged from version 1.0, the copy on Zenodo; only the rating changed."}
+  - {version: "3.0", date: 2026-12-03, verdict: survives, pipeline: v1.18, why: "Back to Vetted: the false-positive score swings from about 1% to 10-21% with the data given to the calculator (searches/TTS-0164). The Zenodo record (version 1.0) already said Vetted."}
 predictions:   # what the follow-up checks should show (site/README.md, "Predictions")
   - id: P1
     made: 2026-11-28

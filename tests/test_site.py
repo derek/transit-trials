@@ -1231,11 +1231,13 @@ def test_strong_candidate_under_the_bar_is_accepted(monkeypatch):
     assert next(c for c in cases if c['id'] == 'TIC 38699429')['verdict_info']['label'] == 'Strong candidate'
 
 
-def test_ember_is_the_strong_candidate():
-    # Derek, 28 Nov: Ember (TTC-0007) promoted from the corrected 20-run TRICERATOPS scores (mean FPP 1.44%).
-    # Replaces the 27 Nov guard that no case was strong before those runs.
+def test_ember_is_vetted_after_its_score_swung_with_the_data():
+    # Derek, 28 Nov: Ember (TTC-0007) promoted to Strong from the corrected 20-run TRICERATOPS scores (mean FPP 1.44%).
+    # Derek, 3 Dec ("When in doubt, downgrade"): back to Vetted, because the same calculator gives 10-21% on the
+    # 2023 data (searches/TTS-0164). The Strong step stays in its history.
     c, _ = load_case('TTC-0007')
-    assert c['verdict'] == 'strong' and c['history'][-1]['verdict'] == 'strong'
+    assert c['verdict'] == 'survives' and c['history'][-1]['verdict'] == 'survives'
+    assert any(h['verdict'] == 'strong' for h in c['history'])
 
 
 @pytest.mark.parametrize('folder,verdict,match', [
@@ -1491,7 +1493,7 @@ def test_repo_changelog_parses_and_every_case_names_a_listed_method():
 
 def test_case_page_shows_its_version_and_method(built):
     html = read('cases', 'ttc-0007', 'index.html')
-    assert 'Case version 2.0' in html and 'scored with method' in html
+    assert 'Case version 3.0' in html and 'scored with method' in html
     assert 'id="versions"' in html and '10.5281/zenodo.24621292' in html
 
 
@@ -1831,7 +1833,7 @@ def test_case_page_opens_with_a_facts_table_and_pictures(built):
              '<dt>Distance</dt>', '<dt>Star</dt><dd>M5 red dwarf']
     at = [hero.index(s) for s in order]
     assert at == sorted(at), order
-    for s in ('Strong candidate', 'Data archived', 'TIC 38699429.01', 'Gaia DR3 4676612253064169344',
+    for s in ('Vetted', 'Data archived', 'TIC 38699429.01', 'Gaia DR3 4676612253064169344',
               'data-pic="sky"', 'data-pic="tess"', 'TRICERATOPS', 'What this status means'):
         assert s in hero, s
     for gone in ('<dt>Updated</dt>', 'How sure are we?', 'aria-current="step"', 'class="eyebrow"', 'class="codewhy"'):

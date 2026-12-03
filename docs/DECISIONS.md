@@ -23,6 +23,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   under 1.5%: the mean of 5 or more runs, else the worst run; NFPP shown, not judged) > Vetted > Weak
   candidate > Unconfirmed signal > Ruled out. Details: [PROCESS_GUIDE.md](PROCESS_GUIDE.md#tier-ladder-27-nov-2026).
   **Never say "validated"** and never call a candidate a planet or give it a "b" name.
+- **When in doubt, downgrade** (3 Dec 2026): "Always be pessimistic until all the data is convincing." When a
+  test's result depends on a reasonable choice (which data, which method, which copy of a catalogue), judge the
+  tier by the less favourable credible result, not only the one the default rule gives. A case moves back up only
+  when all the data is convincing. First applied to Ember (TTC-0007): Strong -> Vetted, because its TRICERATOPS
+  score was about 1% on 2020-21 data but 10-21% on 2023 data ([TTS-0164](../searches/TTS-0164/README.md)).
 - **Case numbers and code names** (27-28 Nov 2026): every case has `number: TTC-NNNN` and a one-word
   `code_name` in its `case.yaml` (Ember, Carousel, Goliath, ...). Use the code name when talking with
   Derek, always next to the catalogue id, never instead of it. Searches are `TTS-NNNN`.
