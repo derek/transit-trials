@@ -11,6 +11,63 @@ import json, sys, os, time
 import numpy as np
 from transit import vetters
 
+# ---- Gaia field-star list: try several copies of Gaia DR3 (Derek, 3 Dec 2026: look for another source before
+# calling a result unmeasured). TRICERATOPS asks Gaia for one cone of field stars. Order: the toolkit's Heidelberg
+# copy, ESA's archive, then MAST's copy of Gaia DR3 (astroquery Catalogs, catalog='Gaia', version=3). The copy that
+# answered is written next to the score.
+import re, io as _io, requests
+GAIA_SOURCE_USED = []
+
+
+def _tap(url, adql, timeout):
+    r = requests.post(url, data=dict(REQUEST='doQuery', LANG='ADQL', FORMAT='csv', QUERY=adql), timeout=timeout)
+    if r.status_code != 200 or r.content.lstrip()[:1] == b'<':
+        raise RuntimeError(f'{url}: HTTP {r.status_code}' + (' (HTML page)' if r.content.lstrip()[:1] == b'<' else ''))
+    from astropy.table import Table
+    return Table.read(_io.BytesIO(r.content), format='csv')
+
+
+def _mast(adql):
+    m = re.search(r"CIRCLE\('ICRS',\s*([-\d.eE+]+),\s*([-\d.eE+]+),\s*([-\d.eE+]+)\)", adql)
+    g = re.search(r'phot_g_mean_mag\s*<\s*([-\d.eE+]+)', adql)
+    if not m:
+        raise RuntimeError('not a cone query: ' + adql[:120])
+    ra, dec, rad = (float(x) for x in m.groups())
+    from astroquery.mast import Catalogs
+    t = Catalogs.query_region(f'{ra} {dec}', radius=rad, catalog='Gaia', version=3)
+    if g:
+        t = t[np.asarray(t['phot_g_mean_mag'], float) < float(g.group(1))]
+    return t
+
+
+class _Job:
+    def __init__(self, tbl): self.tbl = tbl
+    def get_results(self): return self.tbl
+
+
+class _MultiGaia:
+    _heidelberg_shim = True       # tells vetters._patch_triceratops not to install its own one-copy shim
+    ROW_LIMIT = -1
+
+    def launch_job(self, adql, verbose=False):
+        errs = []
+        for name, fn in [('Heidelberg ARI TAP', lambda: _tap('https://gaia.ari.uni-heidelberg.de/tap/sync', adql, 60)),
+                         ('ESA Gaia archive TAP', lambda: _tap('https://gea.esac.esa.int/tap-server/tap/sync', adql, 60)),
+                         ('MAST copy of Gaia DR3 (astroquery Catalogs)', lambda: _mast(adql))]:
+            try:
+                t = fn()
+                GAIA_SOURCE_USED.append(dict(source=name, rows=len(t), failed_before=errs[:]))
+                return _Job(t)
+            except Exception as e:
+                errs.append(f'{name}: {type(e).__name__}: {str(e)[:120]}')
+        GAIA_SOURCE_USED.append(dict(source=None, failed=errs))
+        raise RuntimeError('every Gaia copy failed: ' + '; '.join(errs))
+    launch_job_async = launch_job
+
+
+import astroquery.gaia as _aqg
+_aqg.Gaia = _MultiGaia()
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')   # outputs go to ../data
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 20
 R = json.load(open(os.path.join(OUT, 'results.json')))
@@ -34,6 +91,7 @@ c = vetters.triceratops(38699429, secs, ph[g], f[g], err, P, depth, validate_bel
                         n_runs=N, parallel=True, exptime=use / 86400, inputs=inputs)
 out = dict(what='TRICERATOPS on the GP-cleaned NASA PDCSAP light curve (no DIPLO cleaning)', run_utc_end=time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
            seconds=round(time.time() - tm), outcome=c.outcome, value=c.value, reason=c.reason,
+           gaia_field_star_source=GAIA_SOURCE_USED,
            extra=json.loads(json.dumps(c.extra, default=lambda x: x.tolist() if hasattr(x, 'tolist') else str(x))))
 runs = np.array(out['extra'].get('runs', []), float)
 if len(runs):
