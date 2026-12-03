@@ -98,4 +98,7 @@ predictions:   # written 29 Nov 2026, before Gaia DR4 (2 Dec 2026); numbers in s
     basis: "light-travel fit to 101 TESS eclipse times (searches/TTS-0074/data/final_fit.json, period 759-771 days at 1 sigma, widened to about 3 sigma here); loop size for random tilts with a main-sequence third star (searches/TTS-0074/data/dr4_forecast.json); Gaia DR3 parallax 7.024 mas"
     blind: full
     blind_note: "The period and eccentricity come from TESS eclipse times only; the loop size also uses Gaia DR3's parallax and brightness, not its positions. Written three days before the release."
-    status: pending
+    status: missed
+    checked: 2026-12-03
+    outcome: "Gaia DR4 fits an orbit of 774 ± 5 days with eccentricity 0.14, as forecast, but the loop is 0.81 ± 0.02 milliarcseconds, well under 2.2 to 7.2. By the forecast's own reading, the third star is nearly as bright as the pair."
+    outcome_source: searches/TTS-0163/data/measured.json

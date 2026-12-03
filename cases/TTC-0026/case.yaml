@@ -99,4 +99,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "posterior samples of the light-travel fit to 1,262 TESS eclipse times (cases/TTC-0026/orbit-model/data/posterior_full.csv), re-made at Gaia's look times and kept where they match Gaia DR3's curved path (orbit-model/data/gaia_forecast.json); parallax 2.610 mas (Gaia DR3 acceleration solution)"
     blind: partial
     blind_note: "The period, eccentricity and closest-pass dates come from TESS eclipse times only. The loop size and tilt also use Gaia DR3's published curved-path summary (no dated positions). Written three days before the release. A fit from the data before mid-2023 alone missed the 2024 eclipses, so the period rests on the full data."
-    status: pending
+    status: missed
+    checked: 2026-12-03
+    outcome: "Gaia DR4 fits an orbit of 1,371 ± 33 days with a loop of 0.99 ± 0.04 milliarcseconds, tilted 84 ± 2 degrees, all inside the forecast. But its eccentricity is 0.50 ± 0.07, not 0.27 to 0.32, and the closest passes (7 May 2016, 7 Feb 2020, ± 26 days) fall 1 to 3 months after the forecast windows."
+    outcome_source: searches/TTS-0163/data/measured.json

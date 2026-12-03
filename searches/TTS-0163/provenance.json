@@ -1,0 +1,44 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_bulk": "ESA Gaia DR4 bulk Parquet https://cdn.gea.esac.esa.int/Gaia/gdr4/ (range reads), 3 Dec 2026 ~06:20 UTC",
+ "git_dirty": true,
+ "git_sha": "9da00d6dce220ea1cdb7122a34aa9a22fd764209",
+ "inputs": {
+  "searches/TTS-0163/data/gaia_dr4/all_source_astrometry.csv": "5d3b9931ed4a9234067c0c37bdf6127986bf2b32a4b2e2d7335e52dc6a787b1c",
+  "searches/TTS-0163/data/gaia_dr4/all_source_photometry.csv": "52baa669ede10a314628e42cec5249eb565d43dea95a887425c4d4dce696a8cb",
+  "searches/TTS-0163/data/gaia_dr4/all_source_rvs.csv": "6033a3bfe4857de4fd8a34037197c77403b02e593c65f7272959d8f1a2f25e3a",
+  "searches/TTS-0163/data/gaia_dr4/dr3_neighbourhood.csv": "867a915d2dc6f542fdc2e63fa5f32c7da892d3c2607191eda29cb27ba1a0b059",
+  "searches/TTS-0163/data/gaia_dr4/idmap.json": "ad37a55e1effaf0e5ad8be0c6e5595b9ccddb8409e232f0b02ce2aacb03f2537",
+  "searches/TTS-0163/data/gaia_dr4/mask_all_source_astrometry.csv": "41f996e42aaffeba21d38df57f9b9ff1453d26a816ed87ed3ba35b8c2d9f6822",
+  "searches/TTS-0163/data/gaia_dr4/mask_all_source_photometry.csv": "3ce49c59fbc3b86d58dcfbc154a1fb6b6ee335aa5dd285e5b1fb02e35f6d365f",
+  "searches/TTS-0163/data/gaia_dr4/mask_all_source_rvs.csv": "31f9cf0c9beeb40397017ffe9de9fbce833f38ec3b95d8feadce0a519a62c333",
+  "searches/TTS-0163/data/gaia_dr4/mask_nss_acceleration_astro.csv": "b7bfa0001cacc4ef64d11ed0f61be4b16a5917e9b8dc1ccb65615d36720b8b03",
+  "searches/TTS-0163/data/gaia_dr4/mask_nss_multiplicity.csv": "423ebedb08dab23235727475a4016e8220250fc81c2823f4d5325d256f691f9c",
+  "searches/TTS-0163/data/gaia_dr4/mask_nss_non_linear_spectro.csv": "a5e36298c382a03a6dbaf045d4d824b9af4d6fd3d4559492aeee7bef1b093a4b",
+  "searches/TTS-0163/data/gaia_dr4/mask_nss_two_body_orbit.csv": "90e79d76f5ed63ab614b7267bf0c3a52955154c3d9a9f530d48174ffd92b8fd9",
+  "searches/TTS-0163/data/gaia_dr4/nss_acceleration_astro.csv": "e2dd6a5b151571335d1a5122ad16a8852ba59908455c36c4c5c50d92416cd81f",
+  "searches/TTS-0163/data/gaia_dr4/nss_multiplicity.csv": "51e3ab584a007eeb0674f0c62b90c66e1d8a147d3534f6d443c35cefd226d474",
+  "searches/TTS-0163/data/gaia_dr4/nss_non_linear_spectro.csv": "b8b29f5540f8fa34d173e9279b66798282e58e73be364a43e5ca0c7cc355d205",
+  "searches/TTS-0163/data/gaia_dr4/nss_two_body_orbit.csv": "ae9947357e808add12dcb3b94226a326b6bc35ee0f02daa9b28a4b7b3b725856",
+  "searches/TTS-0163/data/gaia_dr4/vari_eclipsing_binary.csv": "66726a673247e343b9f9980c14a8ebf462b44060d767324e1248c5f5b7048204",
+  "searches/TTS-0163/data/measured.json": "1b8ea57dc8ab3f8dc0cd38ccea2a2de1d2e09a91a9625fe029d446f63f0b9e7f"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_dr4_lookup.py data/gaia_dr4; s02_measure.py data/gaia_dr4; s03_record.py",
+ "sample": "tts0163-dr4-forecast-scoring",
+ "unmeasured": 4,
+ "utc": "2026-12-03T06:34:24Z",
+ "verdict_runs": [
+  "2026-12-03_tts0163-dr4-forecast-scoring_1a1ff9"
+ ]
+}

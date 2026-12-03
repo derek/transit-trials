@@ -121,7 +121,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "the light-travel fit to 576 TESS eclipse times (cases/TTC-0028/orbit-model/data/headline.json, posterior_full.csv) and refits at fixed periods from 2,500 to 3,700 days compared with Gaia DR3's curved path (orbit-model/data/gaia_dr3_period_scan.csv); parallax 9.717 mas (Gaia DR3 acceleration solution); the third star gives under 1% of the light, so the light centre moves with the pair"
     blind: partial
     blind_note: "The orbit comes from TESS eclipse times. The period range was widened to include what Gaia DR3's published curved-path summary prefers (no dated positions were used). Written three days before the release."
-    status: pending
+    status: confirmed
+    checked: 2026-12-03
+    outcome: "Gaia DR4 fits a long orbit: 3,617 ± 535 days, eccentricity 0.741 ± 0.009, closest pass 6 March 2015 ± 9 days, loop 11.7 ± 2.3 milliarcseconds at a tilt of 94 degrees. Period and loop sit just past the forecast ranges but inside their errors. It is a weak orbit (significance 5.0)."
+    outcome_source: searches/TTS-0163/data/measured.json
   - id: P2
     made: 2026-11-29
     check_by: 2026-12-09
@@ -132,4 +135,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     basis: "the posterior samples of the light-travel fit (cases/TTC-0028/orbit-model/data/headline.json, K_pair_kms); this number needs no tilt"
     blind: full
     blind_note: "No velocities were used. The 1976 spectroscopic orbit's velocities were not compared."
-    status: pending
+    status: unmeasured
+    checked: 2026-12-03
+    outcome: "DR4 publishes neither dated speeds nor a two-orbit speed fit for this star; its speed summary is dominated by the 2.5-day pair."
+    outcome_source: searches/TTS-0163/data/measured.json
