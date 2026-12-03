@@ -44,7 +44,11 @@ shared index is written gzipped, about 15x smaller, so it fits under the 0.5 GB 
   only 2-12 of 40 planted planets, so a clean negative there says little. Until a thread finds out why (ledger
   "Thread work") and Derek resumes them, runs in the 02, 08, 14 and 20 UTC hours pick a target like any other run
   (below). Do not claim a batch. The steps below are kept for when they resume. When they resume, they run at most
-  2 a day, in the 08 and 20 UTC runs (every-4-hours schedule from 3 Dec 2026), not 4.
+  2 a day, in the 08 and 20 UTC runs (every-4-hours schedule from 3 Dec 2026), not 4. Why recovery was low, and what changed in
+  the screen, is in docs/nasa_leftovers_fakes/README.md (3 Dec 2026). When they resume, plant two sets of fakes:
+  the usual 1-4 Earth radii, and 40 sized to each star's noise with `tools/snr_fakes.py` (in the work folder:
+  `python3 <repo>/tools/snr_fakes.py sample.csv K N PER SEED` writes run/snr_fakes_K.jsonl, then `--summary run/snr_fakes_*.jsonl`). Report both
+  found fractions with their 95% ranges; the second one says how weak a clean negative is.
 - *(Paused)* **NASA leftovers batch (Derek, 2 Dec 2026).** Once resumed, runs that start in the 08 or 20 UTC hour
   (midnight and noon Pacific) take a NASA leftovers batch instead of anything below, Gaia focus included. These are stars
   NASA's full-frame search (TESS-SPOC) flagged that never became a TOI or CTOI; Ember was one. Steps:

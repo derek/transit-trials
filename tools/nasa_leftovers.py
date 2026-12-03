@@ -22,11 +22,18 @@ SCRIPTS = 'https://archive.stsci.edu/hlsps/tess-spoc/download_scripts/'
 TOI_URL = 'https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=pipe'
 CTOI_URL = 'https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=pipe'
 SEED = 20261202
-BATCH_ROWS = 400            # pool rows screened per batch: ~12 planet-like stars at the sampled 3%
+BATCH_ROWS = 600            # pool rows per batch: ~13 chosen stars (3% planet-like, about half kept by STAR since 3 Dec)
 
 # Target selection only (which stars a hunt spends time on), read off NASA's own report. Not a vetting gate:
 # DIPLO re-finds and judges every signal from scratch. A star passes if any of its NASA signals has all of these.
 SCREEN = dict(min_mes=10.0, min_transits=3, min_radius_re=0.5, max_radius_re=6.0, min_period_d=0.5)
+# Star-level choice (3 Dec 2026, thread "Fix weak fake-planet recovery in leftovers"; selection only, judges nothing).
+# Batches 1-4 picked 27 of 66 stars that NASA's report sized as the Sun only because the TIC has no radius (giants, hot
+# stars, white dwarfs: NASA's planet size is then meaningless), or that are larger than 1.5 Suns. On those stars the
+# toolkit's cleaning kept a median 68% of a planted dip (dwarfs: 90%) and found 17 of 33 strong fakes (dwarfs: 22 of 27).
+# Stars whose strongest NASA signal is an eclipse (over 6 Earth radii) were picked for a small leftover signal beside
+# it (3 of 19 in batch 1). Both kinds are now skipped.
+STAR = dict(max_star_radius=1.5, max_strongest_re=6.0)
 
 
 def _get(url, tries=4):
@@ -120,6 +127,26 @@ def dv_signals(b):
     return out
 
 
+def dv_star(b):
+    """The star's radius in NASA's report and where it came from ('Solar' = no TIC radius, the Sun assumed)."""
+    for e in ET.fromstring(b).iter():
+        if e.tag.split('}')[-1] == 'radius' and 'provenance' in e.attrib:
+            return dict(radius=float(e.attrib['value']), provenance=e.attrib['provenance'])
+    return dict(radius=None, provenance=None)
+
+
+def star_ok(star, sig, c=STAR):
+    """Why a star is skipped before its signals are looked at, or None. Selection only."""
+    if star['provenance'] in (None, 'Solar') or star['radius'] is None:
+        return 'no star radius (NASA assumed the Sun)'
+    if star['radius'] > c['max_star_radius']:
+        return f"star larger than {c['max_star_radius']} Suns"
+    big = [s['radius_re'] for s in sig if s['radius_re'] is not None]
+    if big and max(big) > c['max_strongest_re']:
+        return f"strongest NASA signal over {c['max_strongest_re']} Earth radii (an eclipse)"
+    return None
+
+
 def planet_like(s, c=SCREEN):
     return (not s['eb_flag'] and s['mes'] >= c['min_mes'] and s['n_transits'] >= c['min_transits']
             and s['radius_re'] is not None and c['min_radius_re'] < s['radius_re'] < c['max_radius_re']
@@ -137,9 +164,14 @@ def screen(start, end):
             st['outcome'] = 'now a TOI or CTOI: skipped'
         else:
             try:
-                sig = dv_signals(_get(r['dvr_url']))
-                st['nasa_signals'] = sig
-                st['outcome'] = 'planet-like' if any(planet_like(s) for s in sig) else 'not planet-like'
+                b = _get(r['dvr_url'])
+                sig, star = dv_signals(b), dv_star(b)
+                st['nasa_signals'], st['nasa_star'] = sig, star
+                why = star_ok(star, sig)
+                if why:
+                    st['outcome'], st['skip_reason'] = 'star skipped', why
+                else:
+                    st['outcome'] = 'planet-like' if any(planet_like(s) for s in sig) else 'not planet-like'
             except Exception as ex:
                 st['outcome'] = f'not measured: {type(ex).__name__}'
         return st
@@ -147,8 +179,9 @@ def screen(start, end):
     with ThreadPoolExecutor(8) as pool:          # 400 reports of ~0.5 MB each: a few minutes
         stars = list(pool.map(one, rows))
     count = lambda o: sum(s['outcome'] == o for s in stars)
-    out = dict(rows=[start, end], screened_utc=_utc(), lists_fetched_utc=when, screen=SCREEN,
-               counts={o: count(o) for o in ('planet-like', 'not planet-like', 'now a TOI or CTOI: skipped')}
+    out = dict(rows=[start, end], screened_utc=_utc(), lists_fetched_utc=when, screen=SCREEN, star_rules=STAR,
+               counts={o: count(o) for o in ('planet-like', 'not planet-like', 'star skipped',
+                                             'now a TOI or CTOI: skipped')}
                | dict(not_measured=sum(s['outcome'].startswith('not measured') for s in stars)),
                planet_like_tics=[s['tic'] for s in stars if s['outcome'] == 'planet-like'], stars=stars)
     path = os.path.join(POOL_DIR, f'batch_{start}_{end}.json')
