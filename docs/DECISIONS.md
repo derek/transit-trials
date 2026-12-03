@@ -155,6 +155,14 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   where a number gets worse (it waits red, or the pin bump is labelled `hold`), and a missing MOTIVATED_BY row.
   The Mac test is now for 1.0 only. The outside-archive check retries and only warns. Off switch: the derek/diplo
   repository variable `RELEASE_BOT=off`, or `hold`/draft on one pull request.
+- **Always at least two DIPLO release threads open** (3 Dec 2026, Derek: "Add a process rule that opens a new
+  release when one is released. We should always have two release threads running", then "at least two. Might need
+  some patch releases"). The project keeps at least two working threads open, one per upcoming DIPLO release on the
+  [roadmap](https://github.com/derek/diplo/blob/main/ROADMAP.md) (named "Diplo 0.X"). When a release ships, the
+  coordinator opens a thread for the next roadmap release that has none, in the same turn, so building the next
+  change never waits on the release before it. Patch releases may add threads beyond the two. Each release thread
+  still follows the release rules: one science change per minor release, the deep scorecard with nothing worse, and
+  a release that builds on an unreleased one waits for it.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
