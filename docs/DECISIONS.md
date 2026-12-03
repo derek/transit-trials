@@ -228,6 +228,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   for contradictions (for example a size word against the measured radius).
 - **GitHub Actions minutes are a budget** (27 Nov 2026): iterate on a draft PR and push once when done;
   a billing refusal is not a test failure (tell Derek once, don't re-push).
+- **Look for another source when a server is down** (3 Dec 2026, Derek: "Add a rule to always look for
+  other sources of data when timeouts occur or servers are unavailable"). Prompted by the Heidelberg copy of
+  Gaia timing out for hours on 3 Dec 2026 while ESA's own Gaia archive was running smoothly. Before calling a
+  result *unmeasured* because of an outage, try another copy of the same data (same data release) and record
+  which one answered. DIPLO's Gaia look-ups fall back to ESA's archive by themselves (derek/diplo, 3 Dec 2026).
 
 ## Portability
 
