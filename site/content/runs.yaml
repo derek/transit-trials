@@ -4433,3 +4433,31 @@
     - {label: Forecasts that came true, n: 0, note: "1 scored, missed"}
   completeness: "Not a search, so no fake-dip test. The DR4 look-up was checked by reading BB Men's sky-patch orbit and acceleration files in full and recovering Metronome's DR4 orbit. Gaia timing agrees with TESS where they overlap (2018-19) and with Gaia's own eclipsing-binary fit (+1,309 s vs our +1,272 s at 2017.3). Source: searches/TTS-0160/data/gaia_timing.json"
   source: searches/TTS-0160/README.md
+- id: tts0161-gaia-dr4-rv-planet-candidates-tess-2026-12-03
+  number: TTS-0161
+  name: "Do the companions on Gaia DR4's own speed-only planet list pass in front of their stars? (Gaia B15)"
+  date: 2026-12-03
+  kind: planets
+  sample: "The 61 stars the Gaia team listed in DR4 as speed-only (radial-velocity) planet candidates (Gaia-RVOI); 45 have a DR4 orbit under 40 days, 41 of those match a TESS star and 40 have TESS light curves"
+  result: "No new dips. TESS shows the 4 already-known transiting companions (WASP-18, KELT-1, HIP 65 A, TOI-5882) at exactly Gaia's period and no dip on any of the other 33 stars. Three stars show a smooth brightness wave in step with Gaia's orbit, not a dip. About 3-4 transits were expected among the 33 if every Gaia companion is real, so finding none is a hunch that some short speed-only orbits may not be real companions"
+  intro:
+    what: >-
+      A search for dips in TESS on stars that Gaia caught swinging toward and away from us on a regular cycle. The
+      Gaia team listed 61 such stars in DR4 as possible planets. Most of the hidden companions orbit in 1 to 35 days
+      and weigh at least 10 to 35 Jupiter masses, which is the brown-dwarf range.
+    why: >-
+      If one of these companions also passes in front of its star, TESS sees a small dip at exactly Gaia's period.
+      The dip gives the companion's size, and Gaia's speed swing gives a lower limit on its mass. Together they tell
+      what kind of object it is. The list is public and small, so other groups will check it quickly.
+    how: >-
+      We searched each star's TESS light curve and asked whether a dip repeats at Gaia's period (or half or double
+      it). As controls, we ran the same search on the light curves flipped upside down, counted how often a dip lands
+      on made-up decoy periods by chance, and planted a fake Jupiter-sized transit on every star to see whether the
+      search would find it. Stars already known to have planets act as a check that the method works.
+  funnel:
+    - {label: Stars searched, n: 40, note: "Gaia-RVOI stars with a DR4 orbit under 40 days and a TESS light curve; 12 more not measured (7 no DR4 orbit, 4 no TIC match by Gaia id, 1 no light curve); 9 longer orbits not searched"}
+    - {label: Dips at Gaia's period, n: 4, note: "all 4 already-known transiting companions (WASP-18, KELT-1, HIP 65 A, TOI-5882)"}
+    - {label: Smooth waves at Gaia's period (not dips), n: 3, note: "TIC 28123069's low points fall at Gaia's predicted line-up times: a star stretched by a heavy companion"}
+    - {label: New dips, n: 0, note: "about 3-4 expected if every companion is real (hunch)"}
+  completeness: "Planted Jupiter-sized fakes found 34 of 40 (85%, 95% range 71-93%); misses were long orbits, very bright tau Boo and one shallow fake. Chance match rate from 800 decoy periods: 1.1% (0.6-2.1%) real, 0.5% (0.2-1.3%) upside down. Source: searches/TTS-0161/numbers.json, data/inject.csv"
+  source: searches/TTS-0161/README.md
