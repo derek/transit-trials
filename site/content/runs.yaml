@@ -4490,3 +4490,28 @@
     - {label: Eclipses at exactly the orbit period, n: 3, note: "leads; host stars look heavier than the Sun, so most likely very small stars; not checked against other lists (outage)"}
   completeness: "Nothing searched, so no fake-dip test. Source: searches/TTS-0162/README.md, data/b15b_sb1_with_gaia_eb.csv"
   source: searches/TTS-0162/README.md
+- id: tts0163-dr4-forecast-scoring-2026-12-03
+  number: TTS-0163
+  name: "Scoring our remaining Gaia DR4 forecasts: 25 stars and the black-hole forecast"
+  date: 2026-12-03
+  kind: stars
+  sample: "Follow-up, not a new search: the 16 eclipsing pairs with a possible third star and the 9 planet candidates whose Gaia DR4 forecasts were still unscored, plus the day-one black-hole forecast"
+  result: "16 came true, 6 missed, 4 unmeasured. Ten third-star orbits held (Glare, Huddle, Anchor, Mask and TIC 366972961 among them); Waltz missed on its orbit's shape, Chorus on its loop size, and three timing leads have no DR4 orbit. Five planet candidates show no star-sized companion; Blaze's and Shadow's speeds vary more than their noise. All 55 forecasts: 33 came true, 11 missed, 10 unmeasured, 1 waiting"
+  intro:
+    what: >-
+      Before Gaia's fourth data release came out on 2 December, we wrote down what it should show for each of our
+      cases: an orbit of a given length and size for pairs we think have a hidden third star, and no star-sized
+      companion for planet candidates. This run checks the 26 forecasts that were still open.
+    why: >-
+      A forecast written before the data is a fair test. Hits and misses both count, and both are reported, so the
+      tally shows how well our methods predict things nobody had seen yet.
+    how: >-
+      We read each star's rows from ESA's DR4 bulk files (the query service was unreliable), compared orbit period,
+      shape, loop size and closest-pass dates with the forecast ranges, and for planet candidates asked how big a speed
+      swing could hide in Gaia's speed scatter. It is a scoring run, so there is no upside-down run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 25, note: "16 multi-star systems, 9 planet candidates; Metronome's DR4 orbit recovered as a check"}
+    - {label: Forecasts scored, n: 26, note: "25 stars plus the black-hole forecast; the giant-planet search forecast waits for Searches 5-6"}
+    - {label: Forecasts that came true, n: 16, note: "6 missed, 4 unmeasured"}
+  completeness: "Not a search, so no fake-dip test. Speeds judged from Gaia's summary scatter only (DR4 publishes no dated speeds). Source: searches/TTS-0163/data/measured.json"
+  source: searches/TTS-0163/README.md

@@ -76,4 +76,7 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Read DR4's non-single-star tables for Gaia DR3 2274766275128228352 (DR3 had an acceleration solution and a fit-quality score, RUWE, of 4.5). DR4 spans 5.5 years, about 1.9 orbits, so a full orbit is possible. Loop size = the timing swing (10.3 minutes of light travel = 1.24 AU) times Gaia's parallax (3.44 mas), a minimum for a dark third star."
     basis: "the light-travel orbit 1,040 ± 6 days, e 0.38, swing 10.3 ± 0.1 minutes (searches/TTS-0060/data/fits/255921197.json); parallax from searches/TTS-0060/data/gaia_shortlist.csv. Replaces the undated 'December 2026' line in follow_up."
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-03
+    outcome: "Gaia DR4 orbit 1,047 ± 3 days, eccentricity 0.38 ± 0.02, loop 1.52 ± 0.02 milliarcseconds: smaller than a dark third star would give, so the third star shines."
+    outcome_source: searches/TTS-0163/data/measured.json

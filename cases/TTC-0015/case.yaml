@@ -81,7 +81,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's orbit table (two-body orbits) and dated speeds, where Gaia publishes them for a star this bright. An orbit at the dip's period, or twice it, with a swing at or above that size means a star on the target makes the dip, and counts against the planet. No orbit fits a planet but does not prove one, and if DR4 gives no speeds for this star the claim is not checkable. Gaia DR3's RUWE (how well a single star fits) was 0.92."
     basis: "Gaia DR3 5514505018980256896 and the case's period, depth and star mass (cases/TTC-0015/data/basic.json, data/star.json); numbers in cases/TTC-0015/predictions/gaia_dr4.json"
     blind: full
-    status: pending
+    status: unmeasured
+    checked: 2026-12-03
+    outcome: "No DR4 orbit at 6.17 days. But its 33 speeds vary far more than their noise (19.7 against 5.9 km/s) and DR4 fits a curved path (acceleration, significance 10.7), so some companion is there; without dated speeds it can't be tied to the dip's period. Worth a closer look."
+    outcome_source: searches/TTS-0163/data/measured.json
   - id: P2
     made: 2026-11-28
     check_by: 2026-12-09

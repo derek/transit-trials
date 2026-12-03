@@ -72,7 +72,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's astrometric solution. An orbit shorter than about 5 years, which our flat eclipse timing should have seen, counts against our reading; RUWE falling to about 1 would mean the double image in DR3 was not real."
     basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), our eclipse timing (searches/TTS-0002); numbers in cases/TTC-0003/predictions/gaia_dr4.json"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-03
+    outcome: "No DR4 astrometric orbit; RUWE 1.35."
+    outcome_source: searches/TTS-0163/data/measured.json
   - id: P2
     made: 2026-11-28
     check_by: 2026-12-09
@@ -82,7 +85,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's orbit table. DR3 already saw the speed jump by 119 km/s across 22 visits. A speed orbit at another period would mean the eclipsing pair is a different star from the one Gaia measured; no speed orbit is not checkable."
     basis: "Gaia DR3 5610556224480072448 (RUWE 1.46, parallax 2.22 mas), the TESS period 6.620050 days (searches/TTS-0001/README.md); numbers in cases/TTC-0003/predictions/gaia_dr4.json"
     blind: full
-    status: pending
+    status: confirmed
+    checked: 2026-12-03
+    outcome: "Gaia DR4 speed orbit 6.6195 days, the eclipse period."
+    outcome_source: searches/TTS-0163/data/measured.json
   - id: P3
     made: 2026-11-28
     check_by: 2026-12-09

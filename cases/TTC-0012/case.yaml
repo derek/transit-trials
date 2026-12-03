@@ -86,7 +86,10 @@ predictions:   # what the follow-up checks should show (site/README.md, "Predict
     how: "Gaia DR4's orbit table and dated speeds. An orbit or a speed swing above 2 km/s at 118 to 166 days means a brown dwarf or a star, not a planet, and counts against it. Gaia DR3 had only 3 speed measurements (spread 0.12 km/s), too few to say. No orbit is what a planet predicts but does not prove one."
     basis: "Gaia DR3 2083119714778755840 and the case's period, depth and star mass (cases/TTC-0012/data/fit.json (period 118 to 166 days)); numbers in cases/TTC-0012/predictions/gaia_dr4.json"
     blind: full
-    status: pending
+    status: unmeasured
+    checked: 2026-12-03
+    outcome: "No DR4 orbit at any period (that part holds), RUWE 1.03. DR4 doesn't publish dated speeds, which the forecast needs. The 11 speeds scatter as their noise but only cap a 118-166 day swing at 1.9 to 2.2 km/s."
+    outcome_source: searches/TTS-0163/data/measured.json
 ml_opinion:
   model: ExoMiner++
   image: ghcr.io/nasa/exominer:2.4.0
