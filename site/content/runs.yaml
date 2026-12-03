@@ -4405,3 +4405,31 @@
     - {label: Planet candidates, n: 0, note: "both were already ruled out as planets (TTS-0048, TTS-0049)"}
   completeness: "Not a search, so no fake-dip test. Gaia snapshots of a star pair closer than about 1 arcsec are unusable here (blending): TIC 155486257's own pair is not measured. Source: searches/TTS-0159/data/fold306.json, data/fold155.json"
   source: searches/TTS-0159/README.md
+- id: tts0160-bbmen-dr4-forecast-2026-12-03
+  number: TTS-0160
+  name: "BB Men (TIC 141975903): testing our hidden-third-star forecast with Gaia DR4"
+  date: 2026-12-03
+  kind: stars
+  sample: "Follow-up, not a new search: one known contact binary, BB Men, whose eclipse times drift (TTS-0091); Gaia DR4 companion tables and 74 Gaia brightness readings from 2014-2019, plus two TESS sectors for its light-curve shape"
+  result: "The forecast missed. We had predicted, before DR4, that Gaia might find a third star on a ~5-year orbit; DR4 lists no orbit and no acceleration for BB Men. Gaia's brightness readings also time the eclipses back to 2016, about 40 minutes away from the forecast's timing model. The third-star reading is not supported; the drift itself stays unexplained"
+  intro:
+    what: >-
+      BB Men is a pair of stars so close they touch, circling each other every 6 hours. Its eclipses arrive up to ~35
+      minutes early or late over 2018-2025, in a pattern that fitted a slow 5-year wobble. One explanation is a third
+      star on a ~5-year orbit, pulling the pair back and forth so the light has a little farther or nearer to travel.
+    why: >-
+      We wrote down a forecast before Gaia's fourth data release came out: an orbit of about 4-6 years and a sky
+      wobble of roughly 2 thousandths of an arcsecond or more. A forecast written blind is a fair test: a matching
+      orbit would support the third-star reading, while no orbit, or a very different period, counts against it.
+    how: >-
+      We looked BB Men up in every DR4 table that lists companions (orbits, accelerations, multiple orbits) and checked
+      that the look-up really ran. Then we used Gaia's own brightness readings from 2014-2019 to time the eclipses in
+      the years before TESS, and compared them with what the forecast's timing model predicts. It is a one-star
+      check, so there is no upside-down run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 141975903 (BB Men), Gaia DR4 5261762892438749696"}
+    - {label: DR4 companion solutions found, n: 0, note: "no orbit, acceleration or multiple-orbit row; forecast expected an orbit of ~4-6 years"}
+    - {label: Gaia eclipse timings, n: 2, note: "2016.1: +1,561 +- 40 s (forecast model +3,999 s); 2018.6: +985 +- 68 s (agrees with TESS)"}
+    - {label: Forecasts that came true, n: 0, note: "1 scored, missed"}
+  completeness: "Not a search, so no fake-dip test. The DR4 look-up was checked by reading BB Men's sky-patch orbit and acceleration files in full and recovering Metronome's DR4 orbit. Gaia timing agrees with TESS where they overlap (2018-19) and with Gaia's own eclipsing-binary fit (+1,309 s vs our +1,272 s at 2017.3). Source: searches/TTS-0160/data/gaia_timing.json"
+  source: searches/TTS-0160/README.md

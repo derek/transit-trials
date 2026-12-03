@@ -1,0 +1,43 @@
+{
+ "utc": "2026-12-03T00:02:55Z",
+ "git_sha": "cece485609735183cb4ab9162a5f2ac1b7dc0606",
+ "git_dirty": true,
+ "command": [
+  "-"
+ ],
+ "run_command": "s01_dr4_lookup.py; ep.sh (TTS-0159); s02_gaia_timing.py; s03_refit.py; s04_record.py",
+ "model": "claude-opus-5-5",
+ "python": "3.13.18",
+ "packages": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "astropy": "8.0.3",
+  "pyarrow": "26.0.1",
+  "requests": "2.34.2"
+ },
+ "inputs": {
+  "data/gaia_timing.json": "8bba0d486fcc51a944f5455f407592a7497c327d21e1a02a447aad17ecf488cd",
+  "data/refit_with_gaia.json": "e21456d795af472a7c195bae92f2663b824caf049ba18374fe96e63fed14b224",
+  "data/gaia_dr4/all_source_astrometry.csv": "5fe4ac3ad390a49071b7f39bcca8b0db5c6f72eabc30e0fad6eb15c77431a1d3",
+  "data/gaia_dr4/all_source_flags.csv": "7381fe8be0fc92649c539db6d02b1372e4bed32c170ea722b5292ea7d2b3b9a0",
+  "data/gaia_dr4/dr3_neighbourhood.csv": "8f31efeed907fcca5575e813209578587005711dfa5a00f77332ea354b5f8afd",
+  "data/gaia_dr4/epoch_photometry_5261762892438749696.csv.gz": "31c59ce19828f7ea5d9a951f2c550a91dae5ae05d1c032acaff628e09bbeed6e",
+  "data/gaia_dr4/nss_acceleration_astro.csv": "58074165b768eac4d3db006ad1c7f67ac116c6a407105989bdd935f711261a9f",
+  "data/gaia_dr4/nss_masses.csv": "9fb718eb236582c2a473599811c4c801556e7ba30fa6f96afc00986c2a4100f4",
+  "data/gaia_dr4/nss_multiplicity.csv": "423ebedb08dab23235727475a4016e8220250fc81c2823f4d5325d256f691f9c",
+  "data/gaia_dr4/nss_non_linear_spectro.csv": "a5e36298c382a03a6dbaf045d4d824b9af4d6fd3d4559492aeee7bef1b093a4b",
+  "data/gaia_dr4/nss_two_body_orbit.csv": "bfa985df5c5ef24e0649f7894a885022a9fbd2d982307df31c96a2fbab669a4b",
+  "data/gaia_dr4/vari_eclipsing_binary.csv": "c15a7c7db64fffc505de3490b36e01b1160e6dcadd60c5a3fb81d10e40844be1"
+ },
+ "calibration": {},
+ "sample": "tts0160-bbmen-dr4-forecast",
+ "unmeasured": 1,
+ "gaia_bulk": "ESA Gaia DR4 bulk Parquet https://cdn.gea.esac.esa.int/Gaia/gdr4/ (range reads), 2 Dec 2026 ~23:55 UTC",
+ "gaia_tap": "ARI Gaia mirror https://gaia.ari.uni-heidelberg.de/tap (gaiadr4.dr3_neighbourhood, nss_two_body_orbit, nss_multiple_orbits, nss_non_linear_spectro, nss_vim_fl)",
+ "gaia_epoch_photometry": "ESA DataLink https://gea.esac.esa.int/data-server/data (Gaia DR4 EPOCH_PHOTOMETRY), 2 Dec 2026 23:58 UTC",
+ "light_curves": "TESS SPOC 2-min sectors 61, 62 from MAST (not committed)",
+ "verdict_runs": [
+  "2026-12-03_tts0160-bbmen-dr4-forecast_82c3d8"
+ ]
+}

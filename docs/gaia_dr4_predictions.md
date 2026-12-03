@@ -124,6 +124,7 @@ If a dip really is on that star, Gaia's snapshots taken during it should show it
 
 - **BB Men** (TIC 141975903; `searches/TTS-0091/README.md`): a wobble of about 2 mas or more over 4 to 6 years.
   - Status: missed (2026-12-02, no DR4 orbit or acceleration: a plain single-star fit with high RUWE 4.2; wave2/bbmen in the project files)
+  - 2026-12-03 (TTS-0160): confirmed with ESA bulk files (orbit and acceleration files of its sky patch read in full). Gaia DR4 brightness readings also time the 2016 eclipses about 40 minutes away from the timing model behind the forecast (+1,561 +- 40 s vs +3,999 s); in 2018-19 they agree with TESS. Third-star reading not supported.
 - **BD+81 47** (`searches/TTS-0074/README.md`): orbit of 581 days, loop of at least 2.3 mas.
   - Status: unverified
 - **HD 210055** (TTS-0074): orbit of 1,342 days, loop of at least 1.3 mas.
