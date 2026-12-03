@@ -2,7 +2,10 @@
 
 **Result: yes, Ember holds.** The same 11.718-day dip, with the same depth, length and timing, appears in NASA's
 light curve with no cleaning at all, with two other cleaning methods, and with DIPLO's. DIPLO's cleaning did not
-shrink or distort it. Ember stays a Strong candidate; nothing in this recheck changes its tier.
+shrink or distort it, and it did not flatter Ember's false-positive score either (1.1% on DIPLO's input, 0.6% on
+a cleaner one). But that score depends strongly on which year of data the calculator is given: about 1% on the
+2020-21 data the project's rule picks, 10 to 21% on the 2023 data. This recheck does not change Ember's tier; that
+is the project lead's call.
 
 Ember is TIC 38699429, case [TTC-0007](../../cases/TTC-0007/). Run on 3 Dec 2026 by an AI helper
 (claude-opus-5-5), at the project lead's request, after DIPLO's cleaning was found to have erased half of
@@ -38,7 +41,7 @@ case's own photometry covers them.) Then four treatments of the same flux:
 3. **Odd/even check**: the depth of odd-numbered and even-numbered transits fitted separately (an eclipsing pair of
    stars often shows two unequal dips).
 4. **Depth by season** (2018-19, 2020-21, 2023).
-5. **TRICERATOPS**, the standard false-positive calculator, on the Gaussian-process light curve: not measured yet, Gaia archive down (see below).
+5. **TRICERATOPS**, the standard false-positive calculator, 20 runs on each of five inputs (see below).
 
 Raw numbers: [`data/results.json`](data/results.json). Scripts: [`scripts/`](scripts/) (`recheck.py`, then
 `tri.py`, then `figure.py`).
@@ -125,18 +128,40 @@ both line up on the same transit within 1 to 2 minutes at NASA's reference time.
 deeper than this recheck's 2023 depth, within the noise, and depth there depends on the impact parameter, which
 NASA's fit could not pin down.
 
-### TRICERATOPS on a light curve DIPLO never touched
+### TRICERATOPS: DIPLO's cleaning didn't help Ember's score, but the score depends on which slice of data it sees
 
-**Not measured yet.** The calculator needs Gaia's list of nearby stars, and on 3 Dec 2026 between 07:57 and
-08:16 UTC neither Gaia archive answered: ESA's refused every request ("maximum number of jobs ... in the queue",
-HTTP 429) and the Heidelberg mirror the toolkit uses did not respond. An outage is recorded as not measured, never
-as a pass. The run is set up and will be repeated when the archive is back (`scripts/tri.py`: 20 runs, the 200-s
-data of sectors 61-69 cleaned by the Gaussian process, the depth from this recheck's own fit, 2.31%, otherwise the
-same settings as the 27 Nov score).
+TRICERATOPS (version 1.1.0, through DIPLO 0.5.0, 20 runs per input, same settings as the 27 Nov score) takes the
+data of one exposure length only. The toolkit's rule gives it the exposure length with the most points near
+transit. Five inputs were scored on 3 Dec 2026; all use this recheck's own fit (period, timing, depth 2.31%).
+Each number is the mean of 20 runs, with the range of those runs. It assumes the dip is real and a typical target.
 
-What is already known: the 27 Nov score (mean 1.4% over 20 runs, range 1.1 to 1.7%; nearby-star part 0.5%) used
-DIPLO's depth of 2.45%. This recheck finds 2.31 to 2.44% for NASA's flux under every cleaning, so the depth that
-score was given was not shrunk by the cleaning. Ember's tier does not change.
+| Input | Data | Points | Chance it is not a planet (FPP) | Nearby-star part (NFPP) |
+|---|---|---|---|---|
+| DIPLO's cleaning, 15-min averages (the 27 Nov setup) | 2020-21 | 714 | 1.11% (0.85-1.28%) | 0.52% (0.40-0.69%) |
+| Gaussian-process cleaning, 15-min averages | 2020-21 | 723 | 0.62% (0.50-0.79%) | 0.22% (0.15-0.30%) |
+| Gaussian-process cleaning, single 10-min exposures | 2020-21 | 1,079 | 1.13% (0.85-1.71%) | 0.45% (0.30-0.61%) |
+| Gaussian-process cleaning, 15-min averages | 2023 | 554 | 10.0% (9.0-11.3%) | 5.3% (4.4-6.3%) |
+| Gaussian-process cleaning, single 200-s exposures | 2023 | 2,400 | 21.3% (18.8-23.8%) | 11.1% (9.0-12.1%) |
+| *27 Nov 2026, case page* | *2020-21* | *713* | *1.44% (1.05-1.73%)* | *0.53% (0.41-0.71%)* |
+
+Raw numbers: `data/triceratops_<input>_20runs.json`. Gaia's list of nearby stars came from MAST's copy of Gaia DR3
+for the first three rows and the 2023 single exposures (ESA's archive refused with "queue full" and Heidelberg's
+copy did not answer), and from ESA's archive for the other two once it was back; the two sources give the same
+answer for the 2020-21 data (1.11% and 1.13%), so the copy is not what moves the score.
+
+What this shows:
+- **DIPLO's cleaning did not flatter Ember.** On the same 2020-21 data, the light curve DIPLO never touched scores
+  lower (0.6%) or the same (1.1%) as DIPLO's (1.1%). The 27 Nov score reproduces (1.44% then, 1.11% now; the
+  small drop fits the slightly shallower depth used now, 2.31% instead of 2.45%).
+- **Which year of data TRICERATOPS sees matters far more than the cleaning.** The 2023 data give 10% when averaged
+  to 15 minutes and 21% as single 200-second exposures; the 2020-21 data give about 1% either way. Two things
+  likely contribute: the 2023 data have fewer averaged points (554 against 723) at the same noise, and the dip
+  measured in 2023 alone is a little shallower (2.12-2.26%, against 2.40-2.54% in 2020-21, within about 1.5σ).
+  Single 200-s points are each noisier (2.7%) than the dip is deep. This is not settled: it is one star.
+- The project's rule (the exposure length with the most points near transit, fixed before Ember was scored)
+  picks the 2020-21 data, and under it Ember stays under the 1.5% line. But a different reasonable slice of the
+  same star puts it well above. That is a weakness of feeding TRICERATOPS one slice, worth fixing in DIPLO (see
+  below), and the case page now says so. Ember's tier is the project lead's call; this recheck does not change it.
 
 ## What this does and does not show
 
@@ -161,6 +186,9 @@ each sector's exposure from its own file header (`TIMEDEL`) instead.
 
 ## Suggested test improvements
 
+- Give TRICERATOPS more than one slice of data, or score each exposure length (and each year) separately and
+  report the spread, so a candidate's score doesn't hinge on which slice the rule picks (Ember: 0.6% to 21%).
+  This changes how candidates are judged, so it would be a DIPLO release with the deep scorecard.
 - Read each sector's exposure time from the light-curve header instead of a sector-number rule (above).
 - When a case's depth is quoted from one cleaning, record the depth under a second, unrelated cleaning beside it;
   for Ember it took about 15 minutes of computing.
