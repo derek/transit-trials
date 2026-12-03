@@ -56,6 +56,7 @@ tests:
   - {test: null_run, outcome: pass, result: "150 wrong schedules give scatter of 0.10% against the real 2.98% (29σ). The rebuilt search null puts the detection far above noise."}
   - {test: rotation, outcome: pass, result: "No starspot rotation at this period. A fuller search (26 Nov 2026) finds no spin at all between 0.5 and 13 days; the 6.54-day peak seen earlier is noise. (source: star/README.md)"}
   - {test: old_photos, outcome: pass, result: "The star moves 0.16 arcseconds a year. Photographic plates from 1983 and 1997 show nothing at the spot it occupies today."}
+  - {test: second_pipeline, outcome: pass, result: "Rechecked 3 Dec 2026 without the toolkit's cleaning: NASA's own light curve with no cleaning at all still has this dip as its strongest signal (4 times stronger than the best upside-down signal), and a straight-line fit per transit, a Gaussian-process cleaning and DIPLO's running median give the same period, length and depth (2.31 to 2.44%, spread smaller than each fit's 0.2-point uncertainty). Odd and even transits agree under every cleaning (0.0 to 0.7σ). No QLP light curve exists for this star. (source: searches/TTS-0164/data/results.json)"}
   - {test: second_vetter, outcome: pass, result: "LEO-Vetter passes it on all data and on held-out sectors."}
   - {test: injection, outcome: pass, result: "Injected fakes (empty data, unequal eclipses, a second eclipse, a V shape, an oversized eclipse) were each caught by at least one test."}
   - {test: gaia_eb_neighbour, outcome: pass, result: "Gaia lists no eclipsing binary star anywhere within 2 arcminutes, so no neighbour can be making the dip."}
@@ -85,6 +86,7 @@ links:
   - {label: "Data record on Zenodo (DOI 10.5281/zenodo.24621292)", href: "https://doi.org/10.5281/zenodo.24621292"}
   - {label: "Profile of the star", href: star/README.md}
   - {label: "Adversarial pass, 26 Nov 2026", href: ../../searches/TTS-0023/REPORT.md}
+  - {label: "Recheck without the toolkit's cleaning, 3 Dec 2026", href: ../../searches/TTS-0164/README.md}
   - {label: Full report, href: REPORT.md}
   - {label: Independent falsification pass, href: falsify/REPORT.md}
   - {label: Where every fitted number comes from, href: paper/numbers.md}

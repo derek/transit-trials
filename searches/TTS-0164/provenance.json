@@ -1,0 +1,38 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo": "0.5.0",
+ "git_dirty": true,
+ "git_sha": "01473f9a3dc282656f785b57a9b3d5165430aab5",
+ "inputs": {
+  "searches/TTS-0164/data/lc_diplo_near_transit.npz": "c0eede36e62ffcf37ca5a3c8aca63cc5a335a447f6876b0a777ae9d0d5e03646",
+  "searches/TTS-0164/data/lc_gp_for_triceratops.npz": "997982e6197d9a273862c756480081b312799ed1a1334798bab28bce1c2b0d76",
+  "searches/TTS-0164/data/lc_gp_near_transit.npz": "e04cae67092a47e0a9139fe94b500b217a127034f232c04a861add2a502a68fe",
+  "searches/TTS-0164/data/lc_local_near_transit.npz": "ab56ccc3337eee2881d944c0d1d7b96ea5e4cc6cf65471d08cddfb2e39721538",
+  "searches/TTS-0164/data/results.json": "867e44c866718f55f24894e86618009409ecf7603e8ac68760b357038876e4db"
+ },
+ "lightcurve_fetched_utc": "2026-12-03T07:46:22Z",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "scripts/recheck.py 8000; scripts/figure.py (scripts/tri.py 20 not completed: Gaia archive down)",
+ "sample": "tts0164-ember-cleaning-recheck",
+ "unmeasured": 1,
+ "utc": "2026-12-03T08:17:01Z"
+}
