@@ -1,0 +1,47 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "2d40cee72c924f74392adbae65f333d7a88a5bef",
+ "inputs": {
+  "docs/nasa_leftovers_fakes/data/control_tics.txt": "f11fd96f3f75455d41ee410079ed578a850ec7a7c3735fa2b9b6d7bc8410cb2b",
+  "docs/nasa_leftovers_fakes/data/kept_tics.txt": "eafb56852c77b8d9bd1cead2a574dd878da9ef22df46954db7e15cb4c002b19e",
+  "searches/TTS-0116/data/inject.jsonl": "3f2a424a6ad74a572ea9b72804e2d66aef5b74b91808034a3d03fc217f093bdf",
+  "searches/TTS-0128/data/inject.jsonl": "ccdfc496e31065a8558ff1d0f89c87f729af29c593b9d5e197493b44824d2724",
+  "searches/TTS-0137/data/inject.jsonl": "c78de73166a7f4fbe1d28c54a67f7ebf3edffe9d748cdc788b8f785ca78cbf99",
+  "searches/TTS-0141/data/inject.jsonl": "ff0ce7fad591d9d40a512394e4e17031a63d17968ba3d7f683413ae6c7a689c7",
+  "searches/TTS-0144/data/inject.jsonl": "0a0e6970931e4d9ce5d2c4100b8b6e9ffe9bbf61e95c9a5b2fcb81309336ac7c",
+  "searches/TTS-0145/data/inject.jsonl": "c482f1b63b8f6fbe8a146492fbbd165b81876d6c616e66a9fd4cd5439acae66a",
+  "searches/TTS-0147/data/inject.jsonl": "903271711ea9e6dc5d5e81251470645ccd0b3271d68c82bfb377bec33467fb1c",
+  "searches/TTS-0149/data/inject.jsonl": "377e6c65070fac0502754f0ffdeb37507f73107e4405aaa0083e8d2fa363da9f",
+  "searches/TTS-0154/data/inject.jsonl": "b67286b8c86e78f8aad2b79e61c49ac5fba6f47de16bdb32f249dd6f0233d4fb"
+ },
+ "lccache_root": "local (LCCACHE_ROOT)",
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.4.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "snr_fake_seeds": {
+  "control": 5051,
+  "leftovers": 4041
+ },
+ "task": "diagnose NASA leftovers fake-planet recovery",
+ "utc": "2026-12-03T01:36:19Z"
+}
