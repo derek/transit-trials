@@ -180,6 +180,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   only score signals NASA's pipeline also flagged. We never tune a test to agree with it; it gets a vote only
   after the deep scorecard and a blind test of its own. Trial report: project files `ml-second-opinion/`.
 
+- **NASA leftovers batches paused** (Derek, 3 Dec 2026, decision card in thread "Reprioritize the hunt queue after
+  DR4 day"): the 4-a-day batches of stars NASA's full-frame search flagged but never listed (started 2 Dec) stop
+  until a thread explains why batches 1-4 recovered only 2-12 of 40 planted planets. Their hourly slots take
+  ordinary targets meanwhile (ops/hourly/RUNBOOK.md). Derek decides when they resume.
+
 ## Website and README
 
 - **Case pages open with real pictures** (27 Nov 2026): a sky photo and the TESS view of the star, then

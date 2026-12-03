@@ -40,8 +40,13 @@ shared index is written gzipped, about 15x smaller, so it fits under the 0.5 GB 
 0.4.0 takes both formats, so nothing is lost if a merge writes plain CSV instead.
 
 ## 1. Pick a fresh target
-- **NASA leftovers batch (Derek, 2 Dec 2026; every-4-hours schedule from 3 Dec 2026).** Runs that start in the 08 or
-  20 UTC hour (midnight and noon Pacific) take a NASA leftovers batch instead of anything below, Gaia focus included. These are stars
+- **NASA leftovers batches are PAUSED (Derek, 3 Dec 2026).** Four batches in a row (TTS-0137, 0145, 0149, 0154) found
+  only 2-12 of 40 planted planets, so a clean negative there says little. Until a thread finds out why (ledger
+  "Thread work") and Derek resumes them, runs in the 02, 08, 14 and 20 UTC hours pick a target like any other run
+  (below). Do not claim a batch. The steps below are kept for when they resume. When they resume, they run at most
+  2 a day, in the 08 and 20 UTC runs (every-4-hours schedule from 3 Dec 2026), not 4.
+- *(Paused)* **NASA leftovers batch (Derek, 2 Dec 2026).** Once resumed, runs that start in the 08 or 20 UTC hour
+  (midnight and noon Pacific) take a NASA leftovers batch instead of anything below, Gaia focus included. These are stars
   NASA's full-frame search (TESS-SPOC) flagged that never became a TOI or CTOI; Ember was one. Steps:
   `python3 tools/nasa_leftovers.py claim --session <your session id>` prints the batch's pool rows, then
   `python3 tools/nasa_leftovers.py screen START END` reads NASA's report for each star and writes
