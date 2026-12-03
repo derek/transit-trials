@@ -15,6 +15,8 @@ merges the companion in when it reads them (tools/scorecard.py `_jsonl`).
   only used by G0_stat, which the answer key leaves out. These are measured at the TOI period even when it is longer
   than a search of that star could try (one-sector stars).
 - Light curves: TESS-SPOC, or QLP for stars that have no TESS-SPOC curve (TTS-0019, TTS-0022 searched QLP).
+- On notch-cleaned (young, spotted) light curves, mirror boxes within the cleaner's reach of the signal's own dips
+  are skipped (DIPLO 0.6 refinement, docs/MIRROR.md there), using the stored vetted mid-time and length.
 - Both ways up are prepared with today's cleaning (DIPLO `transit.periodic.prep`); the period range starts at 0.5 d
   as the searches did, or just below a shorter TOI period.
 
@@ -33,10 +35,12 @@ def companion(path):
     return path[:-len('.jsonl.gz')] + '.mirror.jsonl.gz'
 
 
-def _strength(prepped, star, P, mode, **kw):
-    from transit import periodic
-    t, f, sd, _ = prepped
-    return periodic.mirror_strength(t, f, sd, periodic.ref_duration(star or {}), P, mode, pmin=min(0.5, 0.8 * P), **kw)
+def _strength(prepped, star, P, mode, own=None, **kw):
+    """Strength at P. `own` = (t0, dur) of the signal when this is its mirror light curve: boxes on its own dips are
+    skipped on notch-cleaned curves, exactly as DIPLO's transit.vet.measure does (vet.mirror_exclude)."""
+    from transit import vet
+    ex = vet.mirror_exclude(prepped, star, *own) if own else None
+    return vet.mirror_sde(prepped, star, dict(P=P, mode=mode), exclude=ex, pmin=min(0.5, 0.8 * P), **kw)
 
 
 def _load_qlp(tic):
@@ -88,14 +92,14 @@ def one_star(job):
                 for mode in ('semi', 'coherent'):
                     # measured at the TOI period even where a search could not reach it (one-sector stars)
                     s = _strength(own, star, P, mode, span_limit=False) if own else math.nan
-                    m = _strength(mir, star, P, mode, span_limit=False) if mir else math.nan
+                    m = _strength(mir, star, P, mode, own=(float(V['t0']), float(V['dur_h']) / 24), span_limit=False) if mir else math.nan
                     if s == s and (best is None or s > best[0]):
                         best = (s, mode, m)
                 out.append((i, dict(sde=best[0], search_mode=best[1], mirror_sde=best[2]) if best else {}))
             else:
                 V = r['vet']; inv = bool(r.get('invert'))
                 mir = prep(not inv, star)
-                m = _strength(mir, star, float(V['P']), V.get('search_mode')) if mir else math.nan
+                m = _strength(mir, star, float(V['P']), V.get('search_mode'), own=(float(V['t0']), float(V['dur_h']) / 24)) if mir else math.nan
                 out.append((i, dict(mirror_sde=m)))
         except Exception as e:
             out.append((i, dict(mirror_error=f'{type(e).__name__}: {e}')))
