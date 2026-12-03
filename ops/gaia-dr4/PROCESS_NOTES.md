@@ -168,3 +168,106 @@ while no DR4 data exist: rule `ga8/ga8_v1.yaml`, code `scripts/ga8_tess.py`, sel
 - Limits: the known planets are bright (G ~12-13); DR4 Search 1 stars are G 13.5-16.5, mostly TESScut-only and
   often without a TIC contratio, so expect more 'unmeasured' there. A planet whose true period is not among
   Gaia's allowed periods cannot pass GA8 (by design of the plan). ZTF is not built: no ZTF route = unmeasured.
+
+## Release day, 2 Dec 2026: DR4 data-model deviation (logged as found)
+- 11:11 UTC mirror_probe: DR4 live on ARI Heidelberg and ESA. ARI lacks some tables (ap_xp, bh_two_body_orbit,
+  gaia_exoplanet_candidates); ESA has them. dayone_bh.py falls back mirror by mirror.
+- FOUND: DR4 nss_two_body_orbit (5,901,111 rows) has NO nss_solution_type column (it is `solution_type`, as the
+  script already expected) and, more importantly, Thiele-Innes elements are filled ONLY for the 132,616
+  'OrbitalAlternative' rows. 'Orbital' (3,411,353), 'AstroSpectroSB1' (253,233), 'OrbitalPoorlyConstrained'
+  (540,552) and 'VIMO' (200) give Campbell elements (semi_major_axis = a0 in mas, inclination, arg_periastron,
+  pos_ascending_node, with errors). The day-one scripts selected `a_thiele_innes IS NOT NULL`, so the first
+  Search 4 pass silently saw only OrbitalAlternative rows (1,511 with fM > 0.3, 0 passing; it then crashed on the
+  empty result). Kept in blackholes/dr4_run_attempt1_ti_only/ for the record; nothing judged from it.
+- FIX (no cutoff changed): dayone/dr4_campbell.py converts Campbell -> Thiele-Innes with the standard formulas
+  and propagates the Campbell errors by Monte Carlo (correlations ignored, like the DR3 recipe). Round-trip test:
+  a0 and inclination recovered exactly for 1,000 random orbits. The prereg says "every solution type that has
+  Thiele-Innes elements (Orbital, AstroSpectroSB1 and DR4's new types)", so all Campbell types are included;
+  quality gates (GB0 / W0) decide, not the type. Campbell rows are fetched in source_id slices with a 90,000-row
+  guard, because ARI's sync endpoint silently caps at 100,000 rows. Rows carry elements_from='campbell'.
+  Originals kept as dayone/*.orig-20261202. Same adapter added to dayone_wobble.py (Searches 5-6).
+- Search 4 counts with fM > 0.3 Msun: OrbitalAlternative 1,511 (Thiele-Innes) + Orbital 62,998 + AstroSpectroSB1
+  13,308 + OrbitalPoorlyConstrained 11,627 + VIMO 17 (Campbell).
+- Release-day load: ARI sync returned 502 during concurrent heavy queries; run one heavy query at a time.
+- 12:54 UTC: all 87,950 Campbell orbits downloaded (row count = the archive's own COUNT, 87,950) + 1,511 Thiele-Innes
+  = 89,461 orbits with fM > 0.3. Cheap gates GB0-GB2: 17 pass. By position, Gaia BH1 (Orbital, P 185 d),
+  BH2 (Orbital, P 1277 d) and BH3 (AstroSpectroSB1, P 4143 d) are all among them; all three are Campbell rows, so
+  without the converter the recovery test would have had nothing to recover. DR4 source_id for BH1/BH2/BH3 equals
+  the DR3 number here (still matched through dr3_neighbourhood as the rules say).
+- FIXES during the outage (no cutoff changed): resumable part cache (dayone/campbell_cache/), every TAP query makes
+  up to 6 rounds over the mirrors with growing waits; empty top source_id slices dropped before concat (they made
+  all columns text); neighbour check no longer crashes when the magnitude is missing (-> GB6 unmeasured);
+  a known answer that could not be MEASURED (id match or side tables down) is now an outage (exit 1), not a
+  recovery-test halt. The 13:49 halt was that case (dr3_neighbourhood and ap_xp unreachable); run kept in
+  blackholes/dr4_run_attempt3_halt_outage/.
+- 15:25 UTC: added a query cache (dayone/query_cache/, one CSV + its ADQL per answer, DR4 queries only) so lookups that
+  succeed in one retry are not asked again in the next; DR4 is a frozen release, so the same query gives the same answer.
+
+### 2026-12-02 17:55Z: period pile-up near the data span (diagnostic only, not a gate)
+Raised by the narration thread: 6 of the 17 cheap-gate survivors have P = 1790-1902 d, just under the DR4 span (~2005 d). Of all 89,461 heavy orbits (fM > 0.3), 3.1% fall in that window; of the 154 GB1 passes, 3.9% (mostly short-period OrbitalAlternative). Among GB1 passes with P > 1000 d, the 1790-1902 d window holds 6 of about 23. Part of this is selection (a heavy fM at fixed wobble favours long P), but a pile-up just under the span is a known sign of poorly constrained or alias periods. The prereg is frozen, so no new gate. It is reported as a diagnostic next to GB5, whose leave-one-calendar-year-out and time-shuffle tests are the relevant checks. Periods within 15% of the span are also flagged "P near span" in the write-up.
+
+### 2026-12-02 18:05Z: DR4 bulk files as a third source (TAP outage workaround)
+Both TAP mirrors kept failing (ESA 429 / timeouts, Heidelberg resets / 400 on ap_xp). Following a tip from the hourly thread, dayone/bulk_dr4.py answers the runner's own gaiadr4 queries from the DR4 bulk parquet files (cdn.gea.esac.esa.int/Gaia/gdr4/; region = base pixel char + base-4 digits of level-12 HEALPix of source_id>>35; HTTP range reads of only the row groups whose source_id min/max can hold the wanted stars). It understands only two shapes: `source_id IN (...)` column lookups, and the GB6 2" neighbour cone. The cone reads every level-12 pixel touching a circle 1.5x the radius. Anything else falls back to TAP. It is enabled with DR4_BULK=1 in query_any (dayone_bh.py). Results go to the same query cache, with a `.source` sidecar saying "DR4 bulk parquet".
+Check before use: bulk answers for the 3 queries that TAP had already answered and cached (all_source_astrometry, all_source_photometry, all_source_rvs; 40 stars each) agree row for row: 120/120 rows, 0 value mismatches. A cone around 6905816175086865792 finds the star itself. Gates, thresholds and the frozen prereg are unchanged. bh_two_body_orbit is not in the bulk tree, so the novelty label for it still needs TAP (QUERY_ROUNDS=2; unmeasured is allowed for a label).
+
+### 2026-12-02 18:20Z: first pass done; GB5 DataLink fix
+First pass finished at 18:02Z using the bulk files (REPORT.md in blackholes/dr4_run/). Recovery test passed. 10 new Weak candidates and 1 Unconfirmed signal. The bh_two_body_orbit novelty label is unmeasured (TAP only).
+GB5 first try: all 14 unmeasured with HTTP 500, because ESA DataLink rejects DATA_STRUCTURE=INDIVIDUAL ("deprecated - use DATAMODEL_STANDARD"). Fixed in dayone_bh.py (backup .pre-gb5fix-20261202). Released DR4 epoch astrometry also differs from the draft model in two ways. scan_pos_angle is now a per-CCD array (spread ~1e-3 deg), so the parser takes its mean. Masked integer cells crashed np.ma.filled(nan), so masked ints become float NaN and masked booleans become False. The frozen bh_gb5.py is unchanged. On BH1, 64 usable transits parse, with times 2015-2019.
+
+### 2026-12-02 18:55Z: GB5 (frozen v1) fails the known black holes on real DR4 data
+GB5 measured 12 of 14 stars (2 lost to DataLink disconnects: 2898663433685425024, 5599968713481553664). Known answers under the frozen GB5 rules: BH1 fM_lo2s 2.76 (<3, fail), BH2 3.32 but jackknife min 2.82 (fail), BH3 0.0 (P 4194 +- 5759 d, fail). The shuffle test passes everywhere (dchi2 430-1614 vs shuffle max 223-346).
+Cause: bh_gb5.transits_from_epoch_astrometry adds agis_source_excess_noise to every transit's error. In DR4 that is the single-star AGIS excess noise, which the orbit itself inflates (BH1 1.13 mas, BH2 1.95, BH3 6.58, against per-CCD errors of about 0.08-0.13 mas). Orbit-fit chi2 is 0.02-8 for 60-150 transits, so the errors are overstated many times over, and the fM lower bounds collapse.
+Status: GB5 v1 cannot be trusted on DR4 (it fails the must-pass stars), so every GB5 result is recorded as unmeasured (calibration failed), not pass or fail. No lead changes tier. A fix needs a prereg addendum, which is Derek's call (asked 2 Dec): fit the jitter with the orbit instead of using the AGIS value, accept only if BH1-3 pass and the 300-orbit control stays within the prereg false-pass limit, then rerun the leads.
+
+### 2026-12-02 19:30Z: novelty check: all 11 leads are Gaia team black holes
+bh_two_body_orbit was found in the bulk tree under Performance_verification/BhTwoBodyOrbit (not Non-single_stars). All 11 leads are confidence-1 entries there (Gaia-BH7 to BH26), so none is new and all are labelled Known system. Recall: 14 of the 26 confidence-1 stars pass our cheap gates. Details: blackholes/dr4_run/NOVELTY_vs_DPAC.md. GB5 v1.1 lead refits (provisional): 8 pass, 3 fail (BH15, BH23, BH24).
+
+### 2026-12-02 20:05Z: orbit table from bulk files; bulk reader extended
+- TAP is still down, so all 1,788 NssTwoBodyOrbit bulk parquet files (2.5 GB, md5 checked) are on local session disk.
+- dayone/bulk_orbits.py applies the same row conditions as the TAP queries and the same Campbell conversion.
+- Check on the heavy end (fM > 0.3): 1,511 Thiele-Innes + 87,950 Campbell rows. Same counts by type as TAP, and the same 89,461 stars. Elements identical (max relative difference 3e-11). Monte Carlo element errors differ by ~1.5% (median), because conversion runs in parallel chunks with different random streams.
+- Light end for Searches 5-6: fM between 0 and 0.02. TAP had no lower bound on the Thiele-Innes rows; dropping fM = 0 removes only a0 = 0 rows.
+- bulk_dr4.py now also answers "col AS alias" and "SELECT *" lookups, and dr3_neighbourhood by dr3_source_id (44/44 rows identical to cached TAP). New table mappings: nss_masses, bh_two_body_orbit and gaia_exoplanet_candidates (both under Performance_verification). Sparse tables with no file for a sky region return no rows.
+- Gaia team's own exoplanet list: Performance_verification/GaiaExoplanetCandidates (9,595 rows, 9,581 stars; ids Gaia-ASOI-NNNNN; origins ExoProba / LowmassProba / PDark / Gaia DR4 / M2Upper; includes 1,309 "planetary transit" entries). Copy: data/GaiaExoplanetCandidates.parquet. This is the novelty list for Searches 1, 5 and 6, alongside nss_masses. A star on it is labelled "in Gaia team list", whatever its comments field says (e.g. SPURIOUS, SB1).
+
+### 2026-12-02 20:25Z: Search 3: the 4 unmeasured companion stars measured from bulk files
+Trinity: acceleration confirmed (JerkColour, significance 11). TIC 53820968: no orbit or acceleration confirmed. TIC 193980106: planet-like confirmed (flat RVs, chi2 p 0.86). TIC 66692069: missed (no orbit solution, though RVs vary by 62 km/s). Details in companion_predictions.md. The Trinity result contradicts the Zenodo thread's wave-2 "failed: single-star fit", which likely missed nss_acceleration_astro during the outage. That thread has been told.
+
+### 2026-12-02 21:05Z: Searches 5-6 first pass
+- First try was OOM-killed at 21:02Z (14 GB; unbounded ParquetFile cache in bulk_dr4.py, now bounded at 48). It was restarted and resumes from the query cache. Star look-ups for 866,503 cheap-gate passes run in 1000-id chunks at ~0.3 chunks/s.
+- 21:35Z: all_source_rvs side table came back unmeasured: released DR4 calls radial_velocity 'radial_velocity_single' (and _error). SIDE now selects 'radial_velocity_single AS radial_velocity' (backup .pre-rvfix-20261202). Restarted; finished chunks come from the cache.
+- 23:48Z: container restarted and killed the 23:20Z run; relaunched.
+- 00:20Z (3 Dec): two container restarts (~23:45Z, ~00:00Z) killed the run during the 4-process tier step; likely memory (copy-on-write of the ~4 GB parent in 4 forks). Now 2 processes, workers recycled, 64 parts checkpointed to local disk (TT_CKPT), console on local disk and copied at the end.
+
+## 3 Dec 2026 ~02:05Z — Searches 5-6: neighbour-cone ordering change (no threshold change)
+- The full run started 2" neighbour cones for all 162,709 not-ruled-out stars, one bulk query each, writing a cache file per star to the shared mount (15k files after ~1 h). Infeasible; killed at 01:43Z.
+- Change in ORDER only: first pass runs with --no-cones (W5 neighbour check = unmeasured for everyone, which never counts as a pass), then cones are computed for a shortlist of non-ruled-out stars and the table is re-tiered with --neighbours. Every gate and threshold is unchanged.
+- Tier checkpoints are now keyed by a hash of the neighbour answers (nb0 = none), and Monte Carlo mass draws persist per part, so the re-tier reuses the masses.
+- The first --no-cones run failed writing tiers_all.csv (524 MB) to the mount: Errno 27 File too large. Big outputs now go to local scratch; only summaries go to wobble/dr4_run/.
+
+## 3 Dec 2026 ~02:40Z — Searches 5-6 first pass (no cones): results and two code-vs-plan fixes
+- First pass done (local scratch, wob_out/). 1,292,393 orbits -> 866,503 pass cheap gates. Per search, best per star: gp 117,608 Unconfirmed / 898 Ruled out / 698,213 Outside; bd 148,650 / 27,195 / 640,874. Nothing above Unconfirmed because W5 (neighbours) was unmeasured for all.
+- 234,416 of the Unconfirmed have no host mass by design (FLAME evolstage > 420 = evolved star; the frozen W1 rule gives giants no mass), so they can never rise. Shortlist for cones = W0, W1, W1b, W2, W3 all pass and only W5 unmeasured: 10,318 stars (gp 1,764 rows, bd 10,724 rows). Cones run only for these (nb_shortlist.py -> frozen dayone_bh.neighbours, bulk route, local query cache).
+- Recovery: 30 of 31 known answers as expected. Gaia-5 b (DR3 2074815898041643520 = same DR4 id, dr3_neighbourhood probable match) came out "absent": checked by hand, DR4 has NO two-body orbit and NO acceleration solution for it (single-star fit, excess noise 0.34 mas, gof 52). The Gaia team's own DR4 exoplanet list carries it only with origin "Gaia DR3".
+- The code marked a must-keep with no DR4 orbit as a failure, but the frozen rule (wobble/known_answers_v1.yaml) judges only must-keeps that HAVE a DR4 orbit, and makes the test unmeasured if fewer than half have one. Code fixed to match the written rule (backup dayone_wobble.py.pre-recoveryfix-20261203); the "half" check is now enforced too (bd: 6 of 7 have orbits; gp: 2 of 2). Not a loosening: it implements the frozen text. Gaia-5 b's missing DR4 orbit is itself reported.
+- Novelty labels (never gates) are now computed only for Weak candidate or better when NOVELTY_WEAK_UP=1 (the 266k Unconfirmed would need ~75 min of DR3-id look-ups for labels nobody acts on). Unconfirmed rows in the report show "not checked" for known_host.
+- ~03:50Z: first shortlist cone pass gave 6,670 of 10,318 "unmeasured". Cause: dayone_bh.neighbours loops with DataFrame.iterrows, which upcasts an all-numeric row to float64 and corrupts 19-digit source_ids, so the cone never "finds the star itself" (answer void -> unmeasured; fail-closed, no false passes). My driver passed numeric-only columns (source_id, ra, dec, G); the frozen runs passed a string column too (object dtype keeps ints), which is why Search 4's 40 cones were all measured (checked: extra.csv 39 False / 1 True). Fixed with to_dict('records') (backup dayone_bh.py.pre-idfix-20261203); bad file kept as wob_out/neighbours_shortlist_BADIDS.csv; cones re-run (cached).
+
+## 3 Dec 2026 ~04:45Z — Searches 5-6 STOPPED at the recovery test (frozen rule)
+- Re-tier with shortlist neighbour answers: HD 68638 A b (must-keep brown dwarf) Ruled out at W5. All other 30 known answers right (Gaia-5 b has no DR4 orbit, not judged).
+- Cause: DR4 all_source_astrometry includes non-catalogue sources (in_gaia_source False) around bright stars; HD 68638 A's 5 "bright neighbours" are all of that kind. 179 of 306 W5 failures are this; 127 are real catalogue neighbours.
+- As frozen: stopped, nothing loosened, no candidates announced. Draft fix wobble/prereg_wobble_v1_w5_addendum_DRAFT.md (count in_gaia_source = True only) awaits Derek.
+- Counts before stop (best per star, both searches): Weak candidate gp 1,120 / bd 8,622 (known answers included, novelty not done). Not reportable while the recovery test fails.
+- The run process was ended by the 2 h background limit during novelty labels; tiers.csv/recovery.csv were already written (local scratch).
+- ~05:10Z PREP ONLY (not applied): neighbour answers under draft W5 v1.1 computed from the cached cones -> scratch wob_out/neighbours_shortlist_v11_DRAFT.csv: 10,190 no neighbour / 127 real catalogue neighbour (HD 68638 A b: no neighbour). The 272 earlier "unmeasured" came from non-catalogue sources with no G. Rerun waits for Derek's answer on the card.
+- 05:09Z Derek approved W5 v1.1 ("Yes, fix and rerun"). Addendum wobble/prereg_wobble_v1_w5_addendum.md, code scripts/w5_v11_neighbours.py, answers wobble/dr4_run/neighbours_shortlist_v11.csv; hashes in wobble/HASHES.txt. Rerun started (re-tier with v1.1 answers, then novelty for Weak+).
+
+## 3 Dec 2026 06:44Z — Searches 5-6 first pass DONE under W5 v1.1 (recovery test PASSED)
+- Recovery: all 30 known answers with a DR4 orbit right (HD 68638 A b back to Weak candidate); Gaia-5 b no DR4 orbit.
+- Weak candidate (ceiling until W6 refit): planet range 1,215, brown-dwarf range 8,963 (known answers excluded).
+- Novelty vs the Gaia team's exoplanet list (data/GaiaExoplanetCandidates.parquet): planet range 1,182 on it, 33 not (none known in NASA archive). Brown-dwarf range 1,374 on it, 7,589 not (median 61 MJ, i.e. mostly near the star boundary).
+- The 33: Gaia's own nss_masses gives low exoplanet probabilities (mostly 0.001-0.07) where present -> they lean "stellar companion"; our W3 passed them. Many periods 1,300-2,000 d, close to the 66-month DR4 baseline (weakly pinned). List: wobble/dr4_run/planet_range_not_on_gaia_list.csv. Note: the runner's 20 ALERT lines did not use the Gaia list (3 of 20 are on it).
+- Next: W6 own refit (epoch astrometry) + W4 for the 33, then the nearest brown-dwarf-range ones; verdicts to vd.Run.
+- Removed stale big CSVs from wobble/dr4_run (orbits/scored/side, ~1 GB, from the killed 2 Dec run; regenerable from bulk files with bulk_orbits.py + dayone_wobble.py) to respect the 10 GB project cap.
+
+## 3 Dec 2026 06:55Z — W6 v1.1 approved by Derek (same noise fix as GB5 v1.1). Addendum wobble/prereg_wobble_v1_w6_addendum.md; known answers refit first.
