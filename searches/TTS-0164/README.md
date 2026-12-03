@@ -7,6 +7,10 @@ a cleaner one). But that score depends strongly on which year of data the calcul
 2020-21 data the project's rule picks, 10 to 21% on the 2023 data. This recheck does not change Ember's tier; that
 is the project lead's call.
 
+**Update, 3 Dec 2026, 17:46 UTC:** the project lead moved Ember from Strong candidate to Vetted ("When in doubt,
+downgrade. Always be pessimistic until all the data is convincing."). It returns to Strong only if a score that
+uses all the data is convincing.
+
 Ember is TIC 38699429, case [TTC-0007](../../cases/TTC-0007/). Run on 3 Dec 2026 by an AI helper
 (claude-opus-5-5), at the project lead's request, after DIPLO's cleaning was found to have erased half of
 Limbo's long dip (TTC-0039).
@@ -161,7 +165,7 @@ What this shows:
 - The project's rule (the exposure length with the most points near transit, fixed before Ember was scored)
   picks the 2020-21 data, and under it Ember stays under the 1.5% line. But a different reasonable slice of the
   same star puts it well above. That is a weakness of feeding TRICERATOPS one slice, worth fixing in DIPLO (see
-  below), and the case page now says so. Ember's tier is the project lead's call; this recheck does not change it.
+  below). On this result the project lead moved Ember to Vetted (3 Dec 2026).
 
 ## What this does and does not show
 
