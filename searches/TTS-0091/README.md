@@ -81,6 +81,10 @@ orbit shifts both the same way. That comparison is the "branch test" of Pilecki 
   positions could then give an orbital solution with a period of about 4-6 years where DR3 had only an acceleration.
   No DR4 orbit, or one with a very different period, would count against the wobble reading.
 
+**Update 3 Dec 2026 ([TTS-0160](../TTS-0160/README.md)): the forecast missed.** DR4 has no orbit and no
+acceleration for BB Men, and Gaia's 2014-2019 brightness readings put the 2016 eclipses about 40 minutes away from
+the parabola + cycle model above. The third-star reading is not supported.
+
 ## Suggested test improvements
 
 - **Likely (adds to a known weakness):** the periodic search reports whole multiples of a strong, known short-period
