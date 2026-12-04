@@ -1,0 +1,96 @@
+{
+ "tic": 152964010,
+ "P": 28.275678520382865,
+ "t0": 1808.8275930166305,
+ "depth": 0.016656666666666667,
+ "dur_h": 3.6479999999999997,
+ "host": {
+  "test": "pixel.host",
+  "outcome": "pass",
+  "value": 30198.173066441097,
+  "cut": "target best host; others dchi2 > 9; control on target",
+  "reason": "target is the best host",
+  "extra": {
+   "best_host": 4754119335966328576,
+   "target": 4754119335966328576,
+   "sectors_used": 7,
+   "sectors_bad_registration": 0,
+   "shifts_pix": [
+    0.02,
+    0.04,
+    0.05,
+    0.07,
+    0.09,
+    0.07,
+    0.02
+   ],
+   "target_dchi2_vs_nodip": 34894.545747060736,
+   "control_best": 4754119335966328576,
+   "dmag_max": 4.446029763192689,
+   "ranking": [
+    {
+     "source_id": 4754119335966328576,
+     "phot_g_mean_mag": 13.166203,
+     "sep_arcsec": 0.13442914224211192,
+     "chi2": 7191.115816216323,
+     "dchi2_vs_target": 0.0,
+     "dchi2_vs_nodip": 34894.545747060736
+    },
+    {
+     "source_id": 4754119335966581504,
+     "phot_g_mean_mag": 20.743082,
+     "sep_arcsec": 32.20667992610293,
+     "chi2": 37389.28888265742,
+     "dchi2_vs_target": 30198.173066441097,
+     "dchi2_vs_nodip": 4696.3726806196355
+    }
+   ],
+   "inside_limit": []
+  }
+ },
+ "centroid": {
+  "test": "pixel.centroid",
+  "outcome": "info",
+  "value": 1.036979714382836,
+  "cut": "arcsec",
+  "reason": "median offset over 7 sectors; median single-sector error 0.8\"",
+  "extra": {}
+ },
+ "details": {
+  "best_host": 4754119335966328576,
+  "target": 4754119335966328576,
+  "sectors_used": 7,
+  "sectors_bad_registration": 0,
+  "shifts_pix": [
+   0.02,
+   0.04,
+   0.05,
+   0.07,
+   0.09,
+   0.07,
+   0.02
+  ],
+  "target_dchi2_vs_nodip": 34894.545747060736,
+  "control_best": 4754119335966328576,
+  "dmag_max": 4.446029763192689,
+  "ranking": [
+   {
+    "source_id": 4754119335966328576,
+    "phot_g_mean_mag": 13.166203,
+    "sep_arcsec": 0.13442914224211192,
+    "chi2": 7191.115816216323,
+    "dchi2_vs_target": 0.0,
+    "dchi2_vs_nodip": 34894.545747060736
+   },
+   {
+    "source_id": 4754119335966581504,
+    "phot_g_mean_mag": 20.743082,
+    "sep_arcsec": 32.20667992610293,
+    "chi2": 37389.28888265742,
+    "dchi2_vs_target": 30198.173066441097,
+    "dchi2_vs_nodip": 4696.3726806196355
+   }
+  ],
+  "inside_limit": []
+ }
+}
