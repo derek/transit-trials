@@ -1,0 +1,160 @@
+{
+ "tic": 285279362,
+ "P": 12.000653512995278,
+ "t0": 1804.372439066021,
+ "depth": 0.007924,
+ "dur_h": 3.6479999999999997,
+ "host": {
+  "test": "pixel.host",
+  "outcome": "pass",
+  "value": 860.3865978540327,
+  "cut": "target best host; others dchi2 > 9; control on target",
+  "reason": "target is the best host",
+  "extra": {
+   "best_host": 324969732561129600,
+   "target": 324969732561129600,
+   "sectors_used": 3,
+   "sectors_bad_registration": 0,
+   "shifts_pix": [
+    0.08,
+    0.06,
+    0.05
+   ],
+   "target_dchi2_vs_nodip": 1051.9574209335087,
+   "control_best": 324969732561129600,
+   "dmag_max": 5.252638832833726,
+   "ranking": [
+    {
+     "source_id": 324969732561129600,
+     "phot_g_mean_mag": 12.182266,
+     "sep_arcsec": 0.16707905751765206,
+     "chi2": 1181.466708154947,
+     "dchi2_vs_target": 0.0,
+     "dchi2_vs_nodip": 1051.9574209335087
+    },
+    {
+     "source_id": 324969736856291712,
+     "phot_g_mean_mag": 15.784561,
+     "sep_arcsec": 21.69931352207249,
+     "chi2": 2041.8533060089796,
+     "dchi2_vs_target": 860.3865978540327,
+     "dchi2_vs_nodip": 191.57082307947599
+    },
+    {
+     "source_id": 324968255092421120,
+     "phot_g_mean_mag": 20.022846,
+     "sep_arcsec": 26.609991406915935,
+     "chi2": 2143.9432274504506,
+     "dchi2_vs_target": 962.4765192955037,
+     "dchi2_vs_nodip": 89.48090163800498
+    },
+    {
+     "source_id": 324968323811898496,
+     "phot_g_mean_mag": 19.731014,
+     "sep_arcsec": 37.35276913602494,
+     "chi2": 2219.3902230648246,
+     "dchi2_vs_target": 1037.9235149098777,
+     "dchi2_vs_nodip": 14.033906023631062
+    },
+    {
+     "source_id": 324969835640393728,
+     "phot_g_mean_mag": 19.719793,
+     "sep_arcsec": 59.27966525650835,
+     "chi2": 2243.344215389429,
+     "dchi2_vs_target": 1061.877507234482,
+     "dchi2_vs_nodip": -9.920086300973253
+    }
+   ],
+   "inside_limit": [
+    {
+     "source_id": 324969736856291712,
+     "G": 15.784561,
+     "sep": 21.69931352207249,
+     "ra": 35.8371072356696,
+     "dec": 32.29618139130597,
+     "pmra": -10.423572499059253,
+     "pmdec": 4.8561209425481024,
+     "dchi2_vs_target": 860.3865978540327,
+     "excluded": true
+    }
+   ]
+  }
+ },
+ "centroid": {
+  "test": "pixel.centroid",
+  "outcome": "info",
+  "value": 2.9295843481515367,
+  "cut": "arcsec",
+  "reason": "median offset over 3 sectors; median single-sector error 1.2\"",
+  "extra": {}
+ },
+ "details": {
+  "best_host": 324969732561129600,
+  "target": 324969732561129600,
+  "sectors_used": 3,
+  "sectors_bad_registration": 0,
+  "shifts_pix": [
+   0.08,
+   0.06,
+   0.05
+  ],
+  "target_dchi2_vs_nodip": 1051.9574209335087,
+  "control_best": 324969732561129600,
+  "dmag_max": 5.252638832833726,
+  "ranking": [
+   {
+    "source_id": 324969732561129600,
+    "phot_g_mean_mag": 12.182266,
+    "sep_arcsec": 0.16707905751765206,
+    "chi2": 1181.466708154947,
+    "dchi2_vs_target": 0.0,
+    "dchi2_vs_nodip": 1051.9574209335087
+   },
+   {
+    "source_id": 324969736856291712,
+    "phot_g_mean_mag": 15.784561,
+    "sep_arcsec": 21.69931352207249,
+    "chi2": 2041.8533060089796,
+    "dchi2_vs_target": 860.3865978540327,
+    "dchi2_vs_nodip": 191.57082307947599
+   },
+   {
+    "source_id": 324968255092421120,
+    "phot_g_mean_mag": 20.022846,
+    "sep_arcsec": 26.609991406915935,
+    "chi2": 2143.9432274504506,
+    "dchi2_vs_target": 962.4765192955037,
+    "dchi2_vs_nodip": 89.48090163800498
+   },
+   {
+    "source_id": 324968323811898496,
+    "phot_g_mean_mag": 19.731014,
+    "sep_arcsec": 37.35276913602494,
+    "chi2": 2219.3902230648246,
+    "dchi2_vs_target": 1037.9235149098777,
+    "dchi2_vs_nodip": 14.033906023631062
+   },
+   {
+    "source_id": 324969835640393728,
+    "phot_g_mean_mag": 19.719793,
+    "sep_arcsec": 59.27966525650835,
+    "chi2": 2243.344215389429,
+    "dchi2_vs_target": 1061.877507234482,
+    "dchi2_vs_nodip": -9.920086300973253
+   }
+  ],
+  "inside_limit": [
+   {
+    "source_id": 324969736856291712,
+    "G": 15.784561,
+    "sep": 21.69931352207249,
+    "ra": 35.8371072356696,
+    "dec": 32.29618139130597,
+    "pmra": -10.423572499059253,
+    "pmdec": 4.8561209425481024,
+    "dchi2_vs_target": 860.3865978540327,
+    "excluded": true
+   }
+  ]
+ }
+}
