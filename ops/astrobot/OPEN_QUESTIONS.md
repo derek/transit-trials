@@ -26,4 +26,3 @@ a new puzzle or mistake turns up; change a line when it is settled.
 - The Gaia black-hole blind test found 12 of 12 planted signals but also raised 8 false alarms in 20 calls.
   Part of the cause was a bug in how orbit-size errors were combined, queued as a fix on the DIPLO roadmap
   (0.10).
-- A reading of a 3 percent-level result as improvement: differences smaller than the 95% range do not count.
