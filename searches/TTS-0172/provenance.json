@@ -1,0 +1,28 @@
+{
+ "archive": "Gaia DR4 orbit list from TTS-0152 bulk files (2 Dec 2026); Gaia DR3 via ESA TAP and VizieR (Harvard copy); TESS, TIC via MAST/lccache; ADS",
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "fetched_utc": "2026-12-04T20:50:27Z",
+ "git_dirty": true,
+ "git_sha": "d06cff45ffff04620d43311de67c42cf0137ee47",
+ "inputs": {
+  "searches/TTS-0172/data/ffi_check.csv": "77919ca6c2ae5179ddcfc8f5a5e96bfcb829d7237afade0e3aac3c7eb2ad4913",
+  "searches/TTS-0172/data/leads.csv": "a423f0aa3865161203b1015c31862c873fdd878c304eb583a30028d2fd241f02",
+  "searches/TTS-0172/data/matches.csv": "a9be6a5a17024992bfcce921538485b465a2bbb85e035e02bb6b2c458c390d54",
+  "searches/TTS-0172/data/sample.csv": "f9e160971a24fc6de1a6bf05d7c841db62ff143be9a094c4a5a0c6f952765ff2",
+  "searches/TTS-0172/data/stars.csv": "08b4703bb982a84ba5275bba37de99b27a7f2d7cb96d8f26755d424bee522802"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-edgeon-orbits-s4",
+ "tools": "DIPLO 0.5.0, periodic_gates_v8, deep_tests_v8 (pixels)",
+ "unmeasured": 57,
+ "utc": "2026-12-04T21:05:38Z"
+}

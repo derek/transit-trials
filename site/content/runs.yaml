@@ -4710,3 +4710,34 @@
     - {label: Hold up through the first round of checks, n: 3, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10, odd and even depths within 20%; leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 2,180 decoy periods (3.6%, 95% range about 2.9-4.5%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0170/numbers.json"
   source: searches/TTS-0170/README.md
+- id: gaia-dr4-edgeon-orbits-eclipses-s4
+  number: TTS-0172
+  name: Do Gaia DR4's short wobble orbits hide eclipsing star pairs? (slice 4, the next 160 edge-on orbits)
+  date: 2026-12-04
+  kind: stars
+  sample: "The next 160 brightest (Gaia G 12.12-12.54) of 1,323 Gaia DR4 astrometric orbits with periods under 30 days, seen within 2 degrees of edge-on and not on Gaia's own eclipsing list; 683 stars are left"
+  result: "21 of 103 measured stars dip in TESS at exactly Gaia's orbit period (upside down 3; about 2 expected by chance); 57 stars have no TESS light curve (unmeasured). 10 are already known eclipsing or in NASA's lists; 11 are in none of the lists we checked, and 2 of those hold up through the first round of checks. They are leads for eclipsing pairs with a Gaia orbit, not candidates; TRICERATOPS and ground light curves were not run. No planet candidate involved"
+  intro:
+    what: >-
+      A fourth slice of the search for star pairs that both wobble and eclipse. Gaia DR4 lists stars that move back and
+      forth on the sky because an unseen partner pulls on them. We take the tight pairs (orbits under 30 days) that Gaia
+      sees almost exactly edge-on, and ask whether the two stars also pass in front of each other, making the star dim
+      on a regular beat in TESS.
+    why: >-
+      A pair that both wobbles and eclipses is rare and valuable: the wobble gives the size and tilt of the orbit, the
+      eclipses give the sizes of the stars, and together they give the stars' true masses. The first three slices found
+      matches in about a fifth to a quarter of the stars; this slice tests whether that rate holds on still fainter stars.
+    how: >-
+      Because Gaia already gives the period, we searched each star's TESS light curve and asked whether a dip repeats at
+      exactly Gaia's period (or half of it). As honesty checks, we ran the same search on the light curves flipped upside
+      down, and measured how often a dip lands on made-up "decoy" periods by chance. Then we dropped stars already listed
+      as eclipsing or in NASA's lists, and ran the chance test, an eclipse count, a test of which star in the TESS pixels
+      dims, an odd-versus-even depth comparison and a literature look-up on what was left.
+  funnel:
+    - {label: Stars searched, n: 160, note: "next-brightest edge-on Gaia DR4 orbits under 30 days; 57 have no TESS light curve (unmeasured)"}
+    - {label: Measured in TESS, n: 103}
+    - {label: Dips at Gaia's period, n: 21, note: "upside down 3; about 2 expected by chance (decoy periods 2.0%)"}
+    - {label: In none of the lists we checked, n: 11, note: "5 known eclipsing binaries, 1 light from a known variable nearby and 4 in NASA's lists (TOI/CTOI/TCE 3, full-frame reports 1) removed"}
+    - {label: Hold up through the first round of checks, n: 2, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10, odd and even depths within 20%; leads only"}
+  completeness: "Not measured with planted fake eclipses; chance rate from 2,060 decoy periods (2.0%, 95% range about 1.5-2.7%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0172/numbers.json"
+  source: searches/TTS-0172/README.md
