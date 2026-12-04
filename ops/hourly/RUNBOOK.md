@@ -174,6 +174,18 @@ Every hunt's final report (the search README and the closing thread message) end
   the ledger. A fix is a testing-flow PR: new calibration file, deep scorecard, nothing worse, and the
   `motivated_by` row when a particular star prompted it.
 
+## 3c. What we think: a short "Hunch" section (Derek, 4 Dec 2026)
+Every hunt's `searches/TTS-NNNN/README.md` has a short **Hunch** section (2-4 sentences, plain words) just above
+"Suggested test improvements". It says what the run suggests beyond its measured result: what was expected versus
+what was seen (with the counts), what you suspect and why, and what would test it. Example: "If every Gaia orbit
+were a real Jupiter-sized companion, about 68 transiting ones should have shown up. Only 2 did, so many short
+speed-only orbits on bright stars probably are not companions."
+- Say it is a **hunch, not a finding**, and keep the numbers tied to the run's own output (name the file).
+- If the run has no hunch, write "Hunch: none this run". Do not invent one.
+- The Astrobot feed (astrobot.derek.io) reads the newest `searches/TTS-*/README.md` files to write its public
+  "here is what I suspect and why" posts. So write for a general reader, and keep out anything that must not be
+  public: black-hole hits from Gaia DR4 before vetting, or an unvetted lead presented as a find.
+
 ## 4. Tell Derek only when it matters
 - Clean negative or partial run: no message beyond the topic intro (section 1b); the ledger and PR are the record.
 - A candidate that survives every gate, or anything that needs Derek's decision: one short
