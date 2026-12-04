@@ -1360,8 +1360,8 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
 def test_case_page_shows_number_follow_up_history_and_score_date(built):
     page = read('cases', 'ttc-0007', 'index.html')
     assert 'TTC-0007' in page and 'Worth following up' in page and 'Verdict history' in page
-    assert 'last updated 2026-11-27' in page
-    assert 'Scored 2026-11-27' in read('index.html')          # on the full Highlights card
+    assert 'last updated 2026-12-04' in page
+    assert 'Scored 2026-12-04' in read('index.html')          # on the full Highlights card
     assert 'AI agents run this work' in read('index.html')
     for f in CASE_FILES:                                     # every page, not only the flagship
         c = yaml.safe_load(open(f, encoding='utf-8'))
@@ -1493,7 +1493,7 @@ def test_repo_changelog_parses_and_every_case_names_a_listed_method():
 
 def test_case_page_shows_its_version_and_method(built):
     html = read('cases', 'ttc-0007', 'index.html')
-    assert 'Case version 3.0' in html and 'scored with method' in html
+    assert 'Case version 3.1' in html and 'scored with method' in html
     assert 'id="versions"' in html and '10.5281/zenodo.24621292' in html
 
 

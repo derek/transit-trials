@@ -4596,3 +4596,26 @@
     - {label: Not already known and not a pulsator or off-period match, n: 0, note: "TOI 569 (positive control), a catalogued eclipsing star, a pulsator, one 57 sigma off"}
   completeness: "Fake companions (one Jupiter-size per star at Gaia's period): found 247 of 286 (86%, 95% range 82-90%). Only 23% of the 28,903-star list could be matched to the TESS catalogue (MAST speed), and the 300 searched are the brightest of the matched dwarfs, so fainter stars are untested. TRICERATOPS not needed: nothing survived."
   source: searches/TTS-0166/README.md
+- id: tts0167-ember-all-sectors-2026-12-04
+  number: TTS-0167
+  name: "Scoring Ember on all its data at once"
+  date: 2026-12-04
+  kind: planets
+  sample: "Follow-up, not a new search: one star, Ember (TIC 38699429, TTC-0007), in NASA's TESS-SPOC light curves from all 31 sectors (2018-2023)"
+  result: "Ember stays Vetted. Scored on every sector at once, the false-positive calculator gives 11% on one cleaning and 54% on the toolkit's own, far above the 1.5% line for a Strong candidate. The two cleanings disagree by a wide margin that is not yet explained, so the score is unstable"
+  intro:
+    what: >-
+      Ember's false-positive score came out near 1% on one year of data and 10 to 21% on another. This run gives
+      the calculator all of the data at once to see whether Ember can go back up to Strong candidate.
+    why: >-
+      The project rule is to stay cautious until all the data is convincing. A score using all the data is the
+      fairest single test of whether Ember has earned the top tier.
+    how: >-
+      We combined all 31 sectors into one 30-minute light curve and ran the standard false-positive calculator
+      (TRICERATOPS) five times on each of two cleanings, using Gaia's list of nearby stars.
+  funnel:
+    - {label: Stars searched, n: 1, note: "Ember only; 31 sectors"}
+    - {label: Cleanings scored, n: 2, note: "Gaussian process and DIPLO 0.5.0, 5 runs each"}
+    - {label: Scores under the 1.5% line, n: 0, note: "11.4% and 53.8%"}
+  completeness: "One star, so no fake-dip test. Only 5 runs per input. Source: searches/TTS-0167/data/tri_all_gp_chunk0.json, tri_all_diplo_chunk0.json"
+  source: searches/TTS-0167/README.md
