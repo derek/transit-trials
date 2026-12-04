@@ -1,4 +1,4 @@
-# TTS-0170: How many of our stars could have a dip measured in two colours? (colour-test feasibility)
+# TTS-0171: How many of our stars could have a dip measured in two colours? (colour-test feasibility)
 
 **Result:** very few. Of 181 stars, **3 are colour-testable** (0.6% to 4.8%, 95% range): two eclipsing star pairs
 (TTC-0001, TTC-0003) and Goliath (TTC-0023, a Vetted candidate with a 1.1% dip). **7 (1.9% to 7.8%)** show their dip

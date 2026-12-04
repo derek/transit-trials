@@ -5,7 +5,7 @@ import sys, os, csv, json, threading
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, '/mnt/project-files/shared-data'); sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np, pandas as pd, lccache as lc, rr
-D = '/home/user/transit-trials/searches/TTS-0170/data/'
+D = '/home/user/transit-trials/searches/TTS-0171/data/'
 os.makedirs(D + 'gaia', exist_ok=True)
 B = '0123456789AB'
 files = [l.split('\t')[0][2:] for l in open('/tmp/w/sizes.txt') if 'parquet' in l]

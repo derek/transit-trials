@@ -1,4 +1,4 @@
-# TTS-0170 rule: what counts as "measurable in colour"
+# TTS-0171 rule: what counts as "measurable in colour"
 
 Written 4 Dec 2026 and committed before any Gaia DR4 or ZTF light curve was fetched or opened. The numbers are in
 `scripts/rule.py`; this file says them in words. If a number changes later, it is a new version, not an edit.

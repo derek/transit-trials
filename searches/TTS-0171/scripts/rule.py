@@ -1,4 +1,4 @@
-"""TTS-0170 "measurable" rule. Written and committed BEFORE any Gaia or ZTF light curve was fetched or opened.
+"""TTS-0171 "measurable" rule. Written and committed BEFORE any Gaia or ZTF light curve was fetched or opened.
 Every threshold the count uses is here; analyse.py imports them and may not define its own."""
 
 MIN_IN_TRANSIT = 3        # expected in-transit points in a band for the dip to count as "seen"

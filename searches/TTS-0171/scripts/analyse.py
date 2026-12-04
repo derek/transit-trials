@@ -3,7 +3,7 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np, pandas as pd
 import rule as R
-D = '/home/user/transit-trials/searches/TTS-0170/data/'
+D = '/home/user/transit-trials/searches/TTS-0171/data/'
 S = pd.read_csv(D + 'stars.csv')
 def wilson(k, n, z=1.96):
     if not n: return (np.nan, np.nan)

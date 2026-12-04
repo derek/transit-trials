@@ -1,4 +1,4 @@
-"""Build data/stars.csv: the star list for TTS-0170 (inputs only, no light curves)."""
+"""Build data/stars.csv: the star list for TTS-0171 (inputs only, no light curves)."""
 import sys, gzip, json, math
 sys.path.insert(0, '/mnt/project-files/shared-data'); sys.path.insert(0, '/home/user/transit-trials/tools')
 import numpy as np, pandas as pd, lccache as lc
@@ -50,5 +50,5 @@ rho = S['mass'] / S['rad'] ** 3
 comp = 13.0 * (S.P / 365.25) ** (1 / 3) / rho ** (1 / 3)      # central-transit hours
 m = S.T14_h.isna()
 S.loc[m, 'T14_h'] = comp[m]; S.loc[m, 'note'] += ' T14 computed'
-S.to_csv(ROOT + 'searches/TTS-0170/data/stars.csv', index=False)
+S.to_csv(ROOT + 'searches/TTS-0171/data/stars.csv', index=False)
 print(S.groupby('group').size(), S.isna().sum().to_dict())

@@ -5,7 +5,7 @@ Writes data/ztf/<tic>.csv (band, mjd, mag, magerr) and data/ztf_status.csv."""
 import io, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd, requests
-D = '/home/user/transit-trials/searches/TTS-0170/data/'
+D = '/home/user/transit-trials/searches/TTS-0171/data/'
 os.makedirs(D + 'ztf', exist_ok=True)
 URL = 'https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves'
 S = pd.read_csv(D + 'stars.csv').drop_duplicates('tic')
