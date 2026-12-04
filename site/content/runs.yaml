@@ -4679,8 +4679,38 @@
     - {label: Hold up through the first round of checks, n: 5, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10; leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 2,780 decoy periods (3.7%, 95% range about 3.0-4.4%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0169/numbers.json"
   source: searches/TTS-0169/README.md
-- id: tts0170-colour-test-feasibility
+- id: gaia-dr4-edgeon-orbits-eclipses-s3
   number: TTS-0170
+  name: Do Gaia DR4's short wobble orbits hide eclipsing star pairs? (slice 3, the next 160 edge-on orbits)
+  date: 2026-12-04
+  kind: stars
+  sample: "The next 160 brightest (Gaia G 11.54-12.11) of 1,323 Gaia DR4 astrometric orbits with periods under 30 days, seen within 2 degrees of edge-on and not on Gaia's own eclipsing list; 843 stars are left"
+  result: "28 of 109 measured stars dip in TESS at exactly Gaia's orbit period (upside down 5; about 4 expected by chance); 51 stars have no TESS light curve (unmeasured). 10 are already known eclipsing or in NASA's lists; 18 are in none of the lists we checked, and 3 of those hold up through the first round of checks. They are leads for eclipsing pairs with a Gaia orbit, not candidates; TRICERATOPS and ground light curves were not run. No planet candidate involved"
+  intro:
+    what: >-
+      A third slice of the search for star pairs that both wobble and eclipse. Gaia DR4 lists stars that move back and
+      forth on the sky because an unseen partner pulls on them. We take the tight pairs (orbits under 30 days) that Gaia
+      sees almost exactly edge-on, and ask whether the two stars also pass in front of each other, making the star dim
+      on a regular beat in TESS.
+    why: >-
+      A pair that both wobbles and eclipses is rare and valuable: the wobble gives the size and tilt of the orbit, the
+      eclipses give the sizes of the stars, and together they give the stars' true masses. The first two slices found
+      matches in about a fifth to a quarter of the stars; this slice tests whether that rate holds on fainter stars.
+    how: >-
+      Because Gaia already gives the period, we searched each star's TESS light curve and asked whether a dip repeats at
+      exactly Gaia's period (or half of it). As honesty checks, we ran the same search on the light curves flipped upside
+      down, and measured how often a dip lands on made-up "decoy" periods by chance. Then we dropped stars already listed
+      as eclipsing or in NASA's lists, and ran the chance test, an eclipse count, a test of which star in the TESS pixels
+      dims, an odd-versus-even depth comparison and a literature look-up on what was left.
+  funnel:
+    - {label: Stars searched, n: 160, note: "next-brightest edge-on Gaia DR4 orbits under 30 days; 51 have no TESS light curve (unmeasured)"}
+    - {label: Measured in TESS, n: 109}
+    - {label: Dips at Gaia's period, n: 28, note: "upside down 5; about 4 expected by chance (decoy periods 3.6%)"}
+    - {label: In none of the lists we checked, n: 18, note: "6 known eclipsing binaries and 4 in NASA's lists (TOI/CTOI/TCE 2, full-frame reports 2) removed"}
+    - {label: Hold up through the first round of checks, n: 3, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10, odd and even depths within 20%; leads only"}
+  completeness: "Not measured with planted fake eclipses; chance rate from 2,180 decoy periods (3.6%, 95% range about 2.9-4.5%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0170/numbers.json"
+- id: tts0171-colour-test-feasibility
+  number: TTS-0171
   name: "Could a colour test work? How many of our stars have a dip measurable in two colours"
   date: 2026-12-04
   kind: stars
@@ -4704,5 +4734,5 @@
     - {label: "Dip seen in some band (S/N 3+, 3+ in-transit points)", n: 15, note: "Gaia 15, ZTF 4"}
     - {label: Seen in both a blue and a red band, n: 7, note: "5 cases, 2 known false alarms, 0 planets"}
     - {label: Colour-testable (S/N 10+ in both), n: 3, note: "TTC-0001, TTC-0003 (eclipsing pairs) and Goliath TTC-0023; all Gaia"}
-  completeness: "Counts expected in-transit points, not the real dates of each observation against each ephemeris (unmeasured); depths undiluted; 80 northern stars have no ZTF light curve (mostly bright, saturated) and 58 are south of ZTF's reach (no data, not a pass). Source: searches/TTS-0170/data/results.json"
+  completeness: "Counts expected in-transit points, not the real dates of each observation against each ephemeris (unmeasured); depths undiluted; 80 northern stars have no ZTF light curve (mostly bright, saturated) and 58 are south of ZTF's reach (no data, not a pass). Source: searches/TTS-0171/data/results.json"
   source: searches/TTS-0170/README.md
