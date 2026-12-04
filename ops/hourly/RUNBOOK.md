@@ -1,11 +1,29 @@
 # Hourly search runbook
 
-Derek asked (2026-11-26) for a new search on a fresh target each time; on 2026-11-29 he slowed it
-to every 3 hours, on 2026-11-30 (29 Nov 4:44 PM PT) set it back to hourly at 47 past, and on 2026-12-03 he set it to
-**every 4 hours** at 47 past (00:47, 04:47, 08:47, 12:47, 16:47 and 20:47 UTC: 4:47 PM, 8:47 PM, 12:47 AM, 4:47 AM,
-8:47 AM and 12:47 PM Pacific). A scheduled task ("Discovery search every 4 hours", docs/SCHEDULE.md) starts a fresh
-session at each of those times and points it at this file. The skip in step 0 still matters, because a run can
-overlap a busy hunt or scorecard. The folder and file names still say "hourly"; "hourly run" below means one of these runs.
+## Standing rules (Derek, 4 Dec 2026): read these first
+1. **When in doubt, downgrade.** Every tier decision goes to the lower tier if the evidence is unclear.
+2. **Wording:** say *candidate*, *signal*, *archival analysis* or *vetting tests*. Never "discovered", "confirmed" or
+   "validated" (AGENTS.md). Never call anything a planet or give it a "b" name.
+3. **Gaia black-hole hits stay out of public text until vetted.** No topic intro, README, runs.yaml text, live-feed
+   post or ledger-quote naming a Gaia black-hole hit before the vetting tests are finished; Zenodo comes first and
+   outreach is Derek's call.
+4. **Never name the project lead** in anything public (site, README, runs.yaml, live feed, PR text): write "the project lead".
+5. **TRICERATOPS runs locally** (the Modal route was never set up; do not use it). It takes about 70 minutes per star.
+   If it would not finish inside the time box (section 2), record that star's TRICERATOPS result as **unmeasured** in
+   the verdicts table and the README, and queue a follow-up line in the ledger. An unfinished or skipped TRICERATOPS
+   run is never a pass and never counts as "no false-positive risk".
+6. **If an archive times out or is down, use another copy of the same data** before calling a result unmeasured:
+   ESA vs Heidelberg for Gaia, MAST vs another archive, the bulk files, or the shared cache
+   (`/mnt/project-files/shared-data/`). Use only a copy of the same data release, and say which source answered in the
+   README and the ledger "Done" line. Only when every source fails is it unmeasured (AGENTS.md, 3 Dec 2026).
+
+## Schedule
+Derek asked (2026-11-26) for a new search on a fresh target each time. The cadence has changed several times
+(3 hours on 29 Nov, hourly on 30 Nov, every 4 hours on 3 Dec) and **since 4 Dec 2026 it is hourly again, at 37 past**
+(every hour at :37 UTC; the first one is 15:37 UTC, 7:37 AM Pacific). A scheduled task (docs/SCHEDULE.md) starts a
+fresh session each time and points it at this file. Because the cadence is shorter than a long hunt, **the step 0
+lock matters**: a run that finds a live lock stops quietly and the next one comes an hour later. The folder and file
+names say "hourly"; "hourly run" below means one of these runs.
 
 **This file (`ops/hourly/RUNBOOK.md` in derek/transit-trials, main branch) is the one true copy
 since 28 Nov 2026.** `/mnt/project-files/hourly-searches/RUNBOOK.md` is only a pointer here. To
@@ -56,7 +74,7 @@ docs/PLATFORM_CREDIT.md.
   only 2-12 of 40 planted planets, so a clean negative there says little. Until a thread finds out why (ledger
   "Thread work") and Derek resumes them, runs in the 02, 08, 14 and 20 UTC hours pick a target like any other run
   (below). Do not claim a batch. The steps below are kept for when they resume. When they resume, they run at most
-  2 a day, in the 08 and 20 UTC runs (every-4-hours schedule from 3 Dec 2026), not 4. Why recovery was low, and what changed in
+  2 a day, in the 08 and 20 UTC runs, not every hour. Why recovery was low, and what changed in
   the screen, is in docs/nasa_leftovers_fakes/README.md (3 Dec 2026). When they resume, plant two sets of fakes:
   the usual 1-4 Earth radii, and 40 sized to each star's noise with `tools/snr_fakes.py` (in the work folder:
   `python3 <repo>/tools/snr_fakes.py sample.csv K N PER SEED` writes run/snr_fakes_K.jsonl, then `--summary run/snr_fakes_*.jsonl`). Report both
