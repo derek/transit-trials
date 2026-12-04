@@ -1,0 +1,272 @@
+{
+ "n_stars": 181,
+ "groups": {
+  "case": {
+   "n": 25,
+   "gaia_status": {
+    "ok": 25
+   },
+   "ztf_status": {
+    "no_coverage": 16,
+    "ok": 5,
+    "no_match": 4
+   },
+   "gaia_seen_any": {
+    "count": 6,
+    "lo": 0.115,
+    "hi": 0.434
+   },
+   "ztf_seen_any": {
+    "count": 3,
+    "lo": 0.042,
+    "hi": 0.3
+   },
+   "gaia_colour_seen": {
+    "count": 5,
+    "lo": 0.089,
+    "hi": 0.391
+   },
+   "ztf_colour_seen": {
+    "count": 2,
+    "lo": 0.022,
+    "hi": 0.25
+   },
+   "gaia_colour_testable": {
+    "count": 3,
+    "lo": 0.042,
+    "hi": 0.3
+   },
+   "ztf_colour_testable": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.133
+   },
+   "any_colour_seen": {
+    "count": 5,
+    "lo": 0.089,
+    "hi": 0.391
+   },
+   "any_testable": {
+    "count": 3,
+    "lo": 0.042,
+    "hi": 0.3
+   },
+   "median_ratio_err_testable": 0.09293973832340291
+  },
+  "key_fp": {
+   "n": 69,
+   "gaia_status": {
+    "ok": 69
+   },
+   "ztf_status": {
+    "no_match": 35,
+    "no_coverage": 19,
+    "ok": 15
+   },
+   "gaia_seen_any": {
+    "count": 9,
+    "lo": 0.07,
+    "hi": 0.23
+   },
+   "ztf_seen_any": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.053
+   },
+   "gaia_colour_seen": {
+    "count": 2,
+    "lo": 0.008,
+    "hi": 0.1
+   },
+   "ztf_colour_seen": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.053
+   },
+   "gaia_colour_testable": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.053
+   },
+   "ztf_colour_testable": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.053
+   },
+   "any_colour_seen": {
+    "count": 2,
+    "lo": 0.008,
+    "hi": 0.1
+   },
+   "any_testable": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.053
+   },
+   "median_ratio_err_testable": null
+  },
+  "key_planet": {
+   "n": 87,
+   "gaia_status": {
+    "ok": 87
+   },
+   "ztf_status": {
+    "no_match": 41,
+    "no_coverage": 23,
+    "ok": 23
+   },
+   "gaia_seen_any": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.042
+   },
+   "ztf_seen_any": {
+    "count": 1,
+    "lo": 0.002,
+    "hi": 0.062
+   },
+   "gaia_colour_seen": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.042
+   },
+   "ztf_colour_seen": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.042
+   },
+   "gaia_colour_testable": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.042
+   },
+   "ztf_colour_testable": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.042
+   },
+   "any_colour_seen": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.042
+   },
+   "any_testable": {
+    "count": 0,
+    "lo": 0,
+    "hi": 0.042
+   },
+   "median_ratio_err_testable": null
+  }
+ },
+ "all": {
+  "n": 181,
+  "gaia_status": {
+   "ok": 181
+  },
+  "ztf_status": {
+   "no_match": 80,
+   "no_coverage": 58,
+   "ok": 43
+  },
+  "gaia_seen_any": {
+   "count": 15,
+   "lo": 0.051,
+   "hi": 0.132
+  },
+  "ztf_seen_any": {
+   "count": 4,
+   "lo": 0.009,
+   "hi": 0.055
+  },
+  "gaia_colour_seen": {
+   "count": 7,
+   "lo": 0.019,
+   "hi": 0.078
+  },
+  "ztf_colour_seen": {
+   "count": 2,
+   "lo": 0.003,
+   "hi": 0.039
+  },
+  "gaia_colour_testable": {
+   "count": 3,
+   "lo": 0.006,
+   "hi": 0.048
+  },
+  "ztf_colour_testable": {
+   "count": 0,
+   "lo": 0,
+   "hi": 0.021
+  },
+  "any_colour_seen": {
+   "count": 7,
+   "lo": 0.019,
+   "hi": 0.078
+  },
+  "any_testable": {
+   "count": 3,
+   "lo": 0.006,
+   "hi": 0.048
+  },
+  "median_ratio_err_testable": 0.09293973832340291
+ },
+ "testable_stars": [
+  {
+   "group": "case",
+   "label": "TTC-0001",
+   "tic": 53820968,
+   "Tmag": 11.6448,
+   "depth_ppm": 40000.0,
+   "gaia_colour_testable": true,
+   "ztf_colour_testable": false
+  },
+  {
+   "group": "case",
+   "label": "TTC-0003",
+   "tic": 64143368,
+   "Tmag": 11.3238,
+   "depth_ppm": 369000.0,
+   "gaia_colour_testable": true,
+   "ztf_colour_testable": false
+  },
+  {
+   "group": "case",
+   "label": "TTC-0023",
+   "tic": 93622019,
+   "Tmag": 12.2008,
+   "depth_ppm": 10760.0,
+   "gaia_colour_testable": true,
+   "ztf_colour_testable": false
+  }
+ ],
+ "colour_seen_not_testable": [
+  {
+   "group": "case",
+   "label": "TTC-0021",
+   "tic": 384482338,
+   "Tmag": 12.39,
+   "depth_ppm": 3421.0
+  },
+  {
+   "group": "case",
+   "label": "TTC-0024",
+   "tic": 445886244,
+   "Tmag": 14.0149,
+   "depth_ppm": 13780.0
+  },
+  {
+   "group": "key_fp",
+   "label": "TOI-1503.01",
+   "tic": 428065977,
+   "Tmag": 10.2347,
+   "depth_ppm": 1462.6669835360512
+  },
+  {
+   "group": "key_fp",
+   "label": "TOI-1256.01",
+   "tic": 274762761,
+   "Tmag": 13.5608,
+   "depth_ppm": 57576.50581010224
+  }
+ ]
+}

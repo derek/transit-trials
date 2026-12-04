@@ -1,0 +1,36 @@
+{
+ "utc": "2026-12-04T21:00:00Z",
+ "git_sha": "8d6756d4101fdf1b13c1d14b88157c7542f980b3",
+ "git_dirty": true,
+ "command": [
+  "scripts/stars.py",
+  "scripts/fetch_gaia.py",
+  "scripts/fetch_ztf.py",
+  "scripts/analyse.py"
+ ],
+ "model": "claude-sonnet-5-5",
+ "python": "3.13.18",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "requests": "2.34.2"
+ },
+ "inputs": {
+  "RULE.md": "157bbe0a700d160f7bc4056f876cacd8d4185c0a26e243052797c6132b75863b",
+  "scripts/rule.py": "7044e7f87dfa780a1956e8b85729ee42902e29f2f82fb99a2c12a01bf767e26e",
+  "data/stars.csv": "2d7a381f391f2602b7c21957a7b0b749c8b3574326aee4e1c3290e44c7d65668",
+  "data/gaia_status.csv": "ffa777c4d60375447835554e132afcf33a654ec0843451096375ebdc6278195f",
+  "data/ztf_status.csv": "bd8020c07df73ed73e06cbb28c69b5286b1113477aa5437049baebec241688b5",
+  "data/per_star.csv": "999e850e1ed300e90ffe342e264c174adfb71d78e75175490a4584b5f5f3d123",
+  "data/results.json": "96479ec8f002e7aa9daa18fd872f13da9110020560c4db90a0591b02974fe9f7"
+ },
+ "calibration": {},
+ "sources": {
+  "gaia_dr4_epoch_photometry": "ESA bulk Parquet files https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/ (read by HTTP range, 4 Dec 2026 20:30-20:50 UTC); the DataLink service returned 500 or no answer",
+  "gaia_dr4_ids": "lccache.gaia_dr4_for_tic (Gaia TAP)",
+  "ztf": "IRSA light-curve API https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves (4 Dec 2026 ~20:33 UTC), 3 arcsec cone, BAD_CATFLAGS_MASK=32768",
+  "tic": "MAST TIC via lccache.tic_info"
+ },
+ "unmeasured": 138
+}

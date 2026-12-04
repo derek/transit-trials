@@ -390,9 +390,9 @@ sources:
     limits:
       - "Each covers only part of the sky or of the years; servers are sometimes down (ASAS-SN returned empty files during several checks)."
       - "Too coarse to see most planet-sized dips."
-    access: "case scripts"
+    access: "case scripts; ZTF through IRSA's light-curve API (searches/TTS-0170/scripts/fetch_ztf.py)"
     code: searches/TTS-0023
-    hosts: []
+    hosts: [irsa.ipac.caltech.edu]
     link: {label: ZTF, url: "https://www.ztf.caltech.edu/"}
 
   - id: dss-pictures
