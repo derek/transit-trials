@@ -4619,3 +4619,32 @@
     - {label: Scores under the 1.5% line, n: 0, note: "11.4% and 53.8%"}
   completeness: "One star, so no fake-dip test. Only 5 runs per input. Source: searches/TTS-0167/data/tri_all_gp_chunk0.json, tri_all_diplo_chunk0.json"
   source: searches/TTS-0167/README.md
+- id: tts0168-trinity-dr4-acceleration-2026-12-04
+  number: TTS-0168
+  name: "Trinity (TIC 167304040): does Gaia DR4's curved path fit the 16-year third-star orbit?"
+  date: 2026-12-04
+  kind: stars
+  sample: "Follow-up, not a new search: one triple-star candidate, Trinity (case TTC-0005), whose eclipse times swing on a 15.9-year cycle; Gaia DR4's acceleration solution for it, its 86 saved position passes, and the 300 decoy orbits used as the control"
+  result: "Gaia's path for Trinity curves by an amount and in a direction that match the 15.9-year timing orbit of its candidate third star (about 1 solar mass), but one number is 2.3 sigma off and 15% of decoy orbits with made-up timing fit as well, so the check is consistent and weak. Trinity's tier is unchanged"
+  intro:
+    what: >-
+      Trinity's two eclipsing stars (every 5.82 days) have eclipse times that swing by 26.5 minutes each way on a
+      15.9-year cycle, as a hidden third star pulling the pair around would cause. Nobody has seen that third star
+      directly.
+    why: >-
+      If the third star is real, the pair's light should also wobble very slightly on the sky. Gaia's new data release
+      (2 December 2026) lists Trinity with a curving path, at 11 times its error. Whether that curve has the size and
+      direction the timing orbit predicts is a check that does not depend on the timing data, and it also says how much
+      light the third star adds (earlier estimates: 30% and about 70% of the pair's light).
+    how: >-
+      We predict the sky motion of the system's centre of light from the timing orbit, leave three things free (the
+      orbit's tilt, its turn on the sky, and how much light the third star adds), and compare with Gaia's four numbers.
+      As the control we run 300 decoy orbits with random timing phase through the same fit. It is a one-star check,
+      so there is no upside-down light-curve run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 167304040 (Trinity), Gaia DR4 5280249737354083200"}
+    - {label: Gaia numbers compared with the timing orbit, n: 4, note: "acceleration east and north, and how each changes; three free settings, so one degree of freedom left (chi-square 5.94)"}
+    - {label: "Of those four, off by more than 2 sigma", n: 1, note: "how fast the eastward acceleration changes: predicted -0.046, measured -0.084 +- 0.016 mas/yr^3"}
+    - {label: "Decoy orbits (random timing phase) fitting as well", n: 44, note: "of 300 (15%, 95% range 11-19%): the check is weak"}
+  completeness: "Not a search, so no fake-dip test. The control is 300 decoy timing orbits and 100 trials varying the orbit's period, amplitude, eccentricity and the pair's mass; the orbit's periastron time and orientation errors were not varied (unmeasured). Gaia's individual position measurements (86 passes) were downloaded but not fitted (unmeasured, queued). Source: searches/TTS-0168/data/results.json"
+  source: searches/TTS-0168/README.md
