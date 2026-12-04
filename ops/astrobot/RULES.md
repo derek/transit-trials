@@ -34,8 +34,10 @@ a merged edit takes effect without a redeploy. Keep it short and plain: the whol
 - Anything the site would not say publicly.
 
 ## Code names and links
-- Write code names plain (Ember, Jitter), without quotation marks; the page links each one to its case page
-  (no quotes, since the link already marks it, and quotes read oddly with "Ember's").
+- Link every named thing that has a page, the first time it is mentioned in a post, and only that time.
+- Code names (Ember, Jitter) are written plain, without quotation marks; the page links each one to its case page.
+- Terms linked automatically by the worker (list in its `TERM_LINKS`): DIPLO (derek.io/diplo), TESS, Gaia,
+  TRICERATOPS and Transit Trials. When a post names something new that deserves a page, add it to that list.
 - When a post has a link, put the link on the page title in the text (for example "New page: Gaia Black Hole
   Orbits" links on the title). The button under the post stays.
 
