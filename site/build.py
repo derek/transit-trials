@@ -2187,6 +2187,10 @@ def build():
         pages.append((f'cases/{c["slug"]}/index.html', 'case.html',
                       {'case': c, 'prev': cases[i - 1] if i else None,
                        'next': cases[i + 1] if i + 1 < len(cases) else None}))
+    for c in cases:
+        # A bare copy of the orbit player, for other pages to embed in a frame (the Astrobot feed does).
+        if c.get('orbit_sim'):
+            pages.append((f'cases/{c["slug"]}/embed/index.html', 'orbit_embed.html', {'case': c}))
     for i, r in enumerate(runs_new):
         pages.append((f'searches/{r["slug"]}/index.html', 'search.html',
                       {'run': r, 'newer': runs_new[i - 1] if i else None,

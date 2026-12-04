@@ -193,6 +193,8 @@ refuses a file with missing keys, uneven years or impossible orbits. For TIC 300
 by `cases/TTC-0006/orbit-model/scripts/make_sim.py`, for TIC 167208380 by `cases/TTC-0004/orbit-model/scripts/make_sim.py`. The player only draws the fit; years outside
 `measured_years` are labelled as the model's forecast.
 
+The same player is also built on its own at `cases/<slug>/embed/` (a bare page with no site header, `noindex`, no view counter), so another page can show it in a frame; it posts its height to the parent (`ttEmbedHeight`). The Astrobot feed uses it. The markup lives in `templates/orbit_player.html`, shared by the case page and the embed page.
+
 ### quad-sim.json (two eclipsing pairs, `kind: quadruple-star`)
 A case with two eclipsing pairs that orbit each other gets the two-pair player (`site/static/quad.js`) from
 `quad-sim.json` instead of `orbit-sim.json`: `quad: true`, four `masses`, `radii`, `light` (adding up to 1) and
