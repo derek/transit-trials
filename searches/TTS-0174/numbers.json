@@ -1,0 +1,88 @@
+{
+ "stars": 160,
+ "measured": 159,
+ "unmeasured": 1,
+ "cuts": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "real_stars_matching": 25,
+ "null_stars_matching": 0,
+ "decoy_windows_real": [
+  3180,
+  96
+ ],
+ "decoy_windows_inverted": [
+  3180,
+  9
+ ],
+ "unmeasured_list": [
+  [
+   182032238,
+   "Unavailable: no light curve in the archive"
+  ]
+ ],
+ "classes": {
+  "no dips at Gaia period": 134,
+  "uncatalogued eclipses at Gaia period (lead)": 22,
+  "light from a known variable nearby": 2,
+  "known to NASA (TOI/TCE)": 1,
+  "unmeasured": 1
+ },
+ "ffi_checked": 22,
+ "ffi_fetched_utc": "2026-12-04T22:47:57Z",
+ "real_match_range95": [
+  10.9,
+  22.2
+ ],
+ "null_match_range95": [
+  -0.0,
+  2.4
+ ],
+ "decoy_real_pct": 3.02,
+ "decoy_inv_pct": 0.28,
+ "leads_after_lists": 22,
+ "leads_pass_triage": 11,
+ "leads_hold": 6,
+ "hold_list": [
+  327138531,
+  450637325,
+  355125919,
+  13340785,
+  115191346,
+  247166467
+ ],
+ "leads_hold_range95": [
+  13.2,
+  48.2
+ ],
+ "expected_chance_stars": 4.8,
+ "by_source": {
+  "spoc": {
+   "stars": 62,
+   "real_match": 8,
+   "null_match": 0,
+   "decoy_real": [
+    1240,
+    22
+   ],
+   "decoy_inverted": [
+    1240,
+    2
+   ]
+  },
+  "qlp": {
+   "stars": 97,
+   "real_match": 17,
+   "null_match": 0,
+   "decoy_real": [
+    1940,
+    74
+   ],
+   "decoy_inverted": [
+    1940,
+    7
+   ]
+  }
+ }
+}
