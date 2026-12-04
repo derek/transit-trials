@@ -1,0 +1,46 @@
+name: Gaia DR4 Search 1 (light-curve dips, GA0 stage)
+
+# On demand only. Runs the GA0 stage of the Gaia DR4 light-curve transit search (ops/gaia_dr4_s1/README.md)
+# on the 57,165 TESS continuous-viewing-zone stars, split into 16 pieces that run side by side.
+# Each piece reads Gaia DR4 epoch photometry from ESA's public bulk files and searches the real and the
+# upside-down light curve the same way. Output: one artifact per piece (ga0-NN.jsonl), kept 7 days.
+# Nothing is committed and nothing goes to the verdicts table.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ga0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      SHARD: ${{ matrix.shard }}
+      NSHARD: 16
+      NPROC: 4
+      DR4_BULK: 1
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install pinned dependencies
+        run: pip install --require-hashes -r requirements.lock
+      - name: Run GA0 on this piece
+        run: S1_OUT=$RUNNER_TEMP/ga0-$(printf %02d $SHARD).jsonl timeout 325m python3 ops/gaia_dr4_s1/s1_ga0_run.py || echo "stopped early; partial output kept"
+      - name: Keep the output, even if the run stopped early
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ga0-${{ matrix.shard }}
+          path: ${{ runner.temp }}/ga0-*.jsonl
+          retention-days: 7
+          if-no-files-found: warn
