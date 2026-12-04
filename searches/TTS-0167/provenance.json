@@ -1,0 +1,33 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_sources": "ESA Gaia archive (Heidelberg returned HTTP 400)",
+ "git_dirty": true,
+ "git_sha": "73ffc9bd0d9c214ed84634d629299ad85e408b74",
+ "inputs": {
+  "/home/user/transit-trials/searches/TTS-0167/data/tri_all_diplo_chunk0.json": "30f7987c57aa0b6dd7aa45d48247ef776d0723c28359bd8f2fd5f82a10784348",
+  "/home/user/transit-trials/searches/TTS-0167/data/tri_all_gp_chunk0.json": "a511c4aa4ed62bfbadd7c20820ced693330eef91163e930162ebd392a7f7df65",
+  "/home/user/transit-trials/searches/TTS-0167/data/ttS0164_results.json": "867e44c866718f55f24894e86618009409ecf7603e8ac68760b357038876e4db"
+ },
+ "model": "claude-sonnet-5-5",
+ "note": "5 runs per input",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-04T17:57:44Z"
+}

@@ -1,0 +1,168 @@
+{
+ "what": "TRICERATOPS on Ember, all sectors, gp, chunk 0",
+ "run_utc_end": "2026-12-04T17:31Z",
+ "seconds": 983,
+ "outcome": "info",
+ "value": 0.1139227111472125,
+ "reason": "mean of 5 runs: FPP 0.114 (range 0.104 to 0.12), NFPP 0.082 (range 0.077 to 0.09); not validated (needs < 0.015 and NFPP < 0.001); not a rejection",
+ "gaia_field_star_source": [
+  {
+   "source": "ESA Gaia archive TAP",
+   "rows": 655,
+   "failed_before": [
+    "Heidelberg ARI TAP: RuntimeError: https://gaia.ari.uni-heidelberg.de/tap/sync: HTTP 400 (HTML page)"
+   ]
+  }
+ ],
+ "extra": {
+  "NFPP": 0.08221167580971588,
+  "top": [
+   [
+    38699429,
+    "TP",
+    0.835635797509989
+   ],
+   [
+    38696697,
+    "NEB",
+    0.04866507506821975
+   ],
+   [
+    38699429,
+    "PTP",
+    0.04285684898373311
+   ],
+   [
+    38699430,
+    "NEB",
+    0.027767961220819256
+   ],
+   [
+    38699429,
+    "STP",
+    0.018615258081459952
+   ]
+  ],
+  "runs": [
+   [
+    0.11921694155023688,
+    0.08037253113890543
+   ],
+   [
+    0.11135136217347519,
+    0.08049674782825227
+   ],
+   [
+    0.11569818298790291,
+    0.0835489094034556
+   ],
+   [
+    0.10352432049354154,
+    0.07712219059658772
+   ],
+   [
+    0.11982274853090602,
+    0.0895180000813784
+   ]
+  ],
+  "FPP_sd": 0.006721792556258054,
+  "NFPP_sd": 0.004674314358366865,
+  "FPP_range": [
+   0.10352432049354154,
+   0.11982274853090602
+  ],
+  "NFPP_range": [
+   0.07712219059658772,
+   0.0895180000813784
+  ],
+  "inputs": {
+   "depth": 0.0231361337857404,
+   "P": 11.718155380710172,
+   "n_points": 1022,
+   "flux_err": 0.008631549834901301,
+   "sectors": [
+    67,
+    68,
+    69
+   ],
+   "n_runs": 5,
+   "parallel": true,
+   "exptime_days": 0.020833333333333332,
+   "nsamples": null,
+   "gaia_copies": "tried in order: Heidelberg, ESA, MAST (see gaia_field_star_source in the output)",
+   "source": "TTS-0164 gp fit (depth=k^2); GP-cleaned PDCSAP, all sectors, 30-min bins",
+   "mode": "gp",
+   "t0": 1329.528138694182,
+   "exposure_seconds": 1800,
+   "flux_err_source": "scatter outside transit, 30-min bins, all sectors",
+   "points_near_transit": 1022,
+   "points_by_sector": {
+    "1": 51,
+    "3": 34,
+    "4": 34,
+    "5": 35,
+    "6": 35,
+    "7": 35,
+    "8": 34,
+    "9": 34,
+    "10": 33,
+    "11": 17,
+    "12": 34,
+    "27": 34,
+    "28": 35,
+    "29": 34,
+    "31": 35,
+    "32": 35,
+    "33": 35,
+    "34": 34,
+    "35": 34,
+    "37": 34,
+    "38": 17,
+    "39": 35,
+    "61": 35,
+    "62": 34,
+    "63": 52,
+    "64": 34,
+    "65": 17,
+    "66": 17,
+    "67": 35,
+    "68": 34,
+    "69": 26
+   },
+   "sectors_used": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69
+   ],
+   "chunk": 0
+  }
+ }
+}
