@@ -15,8 +15,8 @@
 <p class="small embedfoot"><a href="../" target="_top">{{ c.code_name }} ({{ c.name }}), {{ c.number }}: the full case page</a></p>
 <script src="{{ root }}{{ asset('orbit.js') }}" defer></script>
 <script>
-/* Tell a page that frames this one how tall it is, so it can size the frame without scrollbars. */
-(function(){function tell(){try{parent.postMessage({ttEmbedHeight:document.documentElement.scrollHeight,slug:{{ case.slug|tojson }}},'*')}catch(e){}}
+/* Tell a page that frames this one how tall it is, so it can size the frame without scrollbars. Measured on the body, not the page: the page is never shorter than its frame, so measuring it would only ever grow. */
+(function(){function tell(){try{parent.postMessage({ttEmbedHeight:Math.ceil(document.body.getBoundingClientRect().height),slug:{{ case.slug|tojson }}},'*')}catch(e){}}
 addEventListener('load',tell);addEventListener('resize',tell);if(window.ResizeObserver)new ResizeObserver(tell).observe(document.body);})();
 </script>
 </body>
