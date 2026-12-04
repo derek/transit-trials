@@ -39,6 +39,18 @@ Before any run, also `export LCCACHE_INDEX_GZIP=1` (from DIPLO 0.4.0, Derek's ch
 shared index is written gzipped, about 15x smaller, so it fits under the 0.5 GB shared cap. Every reader on
 0.4.0 takes both formats, so nothing is lost if a merge writes plain CSV instead.
 
+## 0c. Write-ups go through the Platform credit (Derek, 4 Dec 2026)
+The searching and judging stay in this session. The three pieces of prose a run writes (topic intro, search README,
+closing message) are drafted by Haiku on the Claude Platform credit, which does not use Derek's plan tokens:
+`pip install anthropic`, put every fact and number the text may use in one or more files (counts, the file each came
+from, the cutoffs, the upside-down result), then
+`python3 tools/platform_llm.py writeup --kind intro|readme|closing --input FILE... --out DRAFT.md`.
+The tool still writes the draft, but it exits 3 and lists any number that is not in the input files or any banned word
+(discovered, confirmed, validated): fix the input or the text, never ship past that warning. Read the draft against the
+raw output before using it; a headline number still comes from the raw file, not from the draft (AGENTS.md). If the
+API is down or the key is missing, write the text yourself and say so in the ledger "Done" line. Setup and limits:
+docs/PLATFORM_CREDIT.md.
+
 ## 1. Pick a fresh target
 - **NASA leftovers batches are PAUSED (Derek, 3 Dec 2026).** Four batches in a row (TTS-0137, 0145, 0149, 0154) found
   only 2-12 of 40 planted planets, so a clean negative there says little. Until a thread finds out why (ledger
@@ -75,7 +87,7 @@ shared index is written gzipped, about 15x smaller, so it fits under the 0.5 GB 
 
 ## 1b. Describe the topic first (Derek, 29 Nov 2026)
 - Right after claiming the line, post one short plain-language message in the run's thread describing the
-  topic: what kind of object or signal the hunt looks for, why it is interesting, and how the search works
+  topic (draft it with `writeup --kind intro`, section 0c): what kind of object or signal the hunt looks for, why it is interesting, and how the search works
   (what the cheap tests and the upside-down check do). Derek is not an astronomer; no jargon without a
   one-line explanation. This intro is the one message every run sends, even a run that ends as a clean
   negative; after it, section 4 below decides whether to write again.

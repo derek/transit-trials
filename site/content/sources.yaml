@@ -315,6 +315,22 @@ sources:
     hosts: []
     link: {label: Giacalone et al. 2021, url: "https://arxiv.org/abs/2002.00691"}
 
+  - id: claude-api
+    group: tools
+    name: Claude API (Haiku)
+    who: "Anthropic's language model, called through its paid API. It is a writing tool, not a data archive: no star data comes from it."
+    what: "Drafts plain-language text for the project: the intro of a search, its README and closing note, and the nightly tidy-up of the search to-do list."
+    used_for: "Only writing. Every number it may use is supplied from our own output files, and the tool flags any number or banned word (discovered, confirmed, validated) that is not allowed. It never changes a test, a cutoff or a verdict."
+    role: info
+    tests: []
+    limits:
+      - "A language model can misread or mis-state; each draft is checked against the raw output files before use (docs/PLATFORM_CREDIT.md)."
+      - "It only moves lines in the to-do list by id; it cannot edit or delete a line."
+    access: "tools/platform_llm.py"
+    code: tools/platform_llm.py
+    hosts: [api.anthropic.com]
+    link: {label: Claude API documentation, url: "https://platform.claude.com/docs"}
+
   - id: exominer
     group: tools
     name: ExoMiner++
