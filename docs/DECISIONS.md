@@ -239,6 +239,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   result *unmeasured* because of an outage, try another copy of the same data (same data release) and record
   which one answered. DIPLO's Gaia look-ups fall back to ESA's archive by themselves (derek/diplo, 3 Dec 2026).
 
+- **Claude-written summaries run on the Platform credit** (Derek, 4 Dec 2026). The nightly ledger review and the
+  write-ups of each search (topic intro, README, closing message) are written by Haiku through the Claude API,
+  so they stop using Derek's plan tokens. Searches and vetting still run in the scheduled sessions. How it works,
+  the key, and the checks on the model's output: [PLATFORM_CREDIT.md](PLATFORM_CREDIT.md).
+
 ## Portability
 
 - **The project must survive losing its working system** (28 Nov 2026). Rules, decisions, the schedule,
