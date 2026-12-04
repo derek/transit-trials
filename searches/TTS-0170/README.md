@@ -1,0 +1,67 @@
+# TTS-0170: How many of our stars could have a dip measured in two colours? (colour-test feasibility)
+
+**Result:** very few. Of 181 stars, **3 are colour-testable** (0.6% to 4.8%, 95% range): two eclipsing star pairs
+(TTC-0001, TTC-0003) and Goliath (TTC-0023, a Vetted candidate with a 1.1% dip). **7 (1.9% to 7.8%)** show their dip
+in both a blue and a red band at all (S/N 3 or more). **None of the 87 settled small-TOI planets** in the answer key's
+development half is even seen in colour (under 3/87, 3.4%), so a colour test could not be calibrated on the answer
+key with Gaia DR4 or ZTF today. Information only: no case changes tier, and this is a count, not a vetting test.
+
+The idea (a real planet's dip is about the same depth in every colour; an eclipsing star's is not) came from an
+outside astronomer. This is step 1 of the plan: stop if almost nothing is measurable. Almost nothing is.
+
+## What was counted (rule written first)
+
+`RULE.md` and `scripts/rule.py` were committed (8d6756d) before any light curve was fetched. In short, per band:
+expected in-transit points N_in = epochs x dip length / period; depth S/N = depth / (scatter / sqrt(N_in)).
+*Seen* = N_in >= 3 and S/N >= 3. *Colour-testable* = the same survey's blue AND red band both have N_in >= 3 and S/N >= 10.
+
+Stars: the 25 cases with a period and depth in `case.yaml` (triple and quadruple cases without one are left out), plus
+the 156 stars of the settled small-TOI answer key's **development half** (`dev_half(tic)`; the locked half was never
+opened): 87 planets (confirmed or known) and 69 known false alarms.
+
+## Numbers (`data/results.json`, `data/per_star.csv`)
+
+| | cases (25) | answer-key planets (87) | answer-key false alarms (69) | all (181) |
+|---|---|---|---|---|
+| Gaia DR4: dip seen in some band | 6 | 0 | 9 | 15 (5.1-13.2%) |
+| ZTF: dip seen in some band | 3 | 1 | 0 | 4 (0.9-5.5%) |
+| Seen in both a blue and a red band (S/N 3+) | 5 | 0 | 2 | 7 (1.9-7.8%) |
+| **Colour-testable (S/N 10+ in both)** | **3** (4-30%) | **0** (under 3.4%) | **0** (under 4.3%) | **3 (0.6-4.8%)** |
+
+All 3 testable stars are Gaia (BP and RP); none is testable with ZTF. Their expected blue/red depth-ratio error is
+about 1% (TTC-0003, a 37% eclipse) to 9-10% (TTC-0001, Goliath): fine for a 40% eclipse versus a planet's few-percent
+colour change, not fine for the shifts limb darkening alone makes. Wilson 95% ranges; the group ranges are wide
+because the groups are small.
+
+Why so few: Gaia DR4 has only ~73 epochs per star (median) over 5.5 years, so a 2-hour dip every few days catches 0 to 6
+points. Half the answer-key stars have dips near 1,000 ppm, while Gaia's per-epoch noise at G 12-14 is a few
+thousand ppm. ZTF has more epochs but nothing for 58 stars south of Dec -30.5, and nothing at all (no light
+curve for the target within 3 arcsec) for 80 of the 123 northern stars; these are mostly bright stars (median TESS
+mag 9.8, against 11.9 for the 43 that matched), which ZTF saturates. Not checked star by star. Gaia DR4 epoch photometry existed for all 181.
+
+## Sources, and what failed
+
+- Gaia DR4 epoch photometry: **ESA's bulk Parquet files**, read by HTTP range (same region rule as TTS-0151). ESA's
+  DataLink returned 500 or no answer on 4 Dec. All 181 read; none unmeasured. DR4 ids via TAP (`lccache.gaia_dr4_for_tic`).
+- ZTF: IRSA light-curve API, answered for all 123 northern stars (80 returned no object: counted as no data, not a pass).
+- TIC (position, size, mass, magnitude): MAST via `lccache`.
+
+## Caveats
+
+- Counts what *could* be tested, using the expected number of in-transit epochs; the actual dates of Gaia's epochs
+  against each star's ephemeris were not checked (TOI ephemerides projected back to 2014-2020 would smear). It
+  assumes the listed depth is undiluted and the dip is the same all over the 5.5 years.
+- Variability stays in the noise, which makes the count conservative for spotted or pulsating stars. Depth for
+  answer-key stars is from the TOI planet radius and our star radius; two stars had no radius (no dip length: unmeasured, counted not testable).
+- The TOI list's own false alarms are the "false alarm" group; no upside-down control applies to a count.
+- Nothing was tuned on any star; thresholds are those committed first. No verdicts-table rows (not a vetting test).
+
+## Reproduce
+
+`scripts/stars.py` -> `fetch_gaia.py` (needs ESA's `_data_file_sizes.txt` for EpochPhotometry saved as `/tmp/w/sizes.txt`)
+-> `fetch_ztf.py` -> `analyse.py`. Raw per-star light curves are in `data/gaia/` and `data/ztf/` (small).
+
+## Suggested test improvements
+
+A colour test would only help for dips of about 1% or more on stars brighter than G ~ 13 until a survey with many more
+epochs (Rubin, years from now) exists. For smaller TESS planets it would be unmeasured almost every time.

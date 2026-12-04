@@ -4679,3 +4679,30 @@
     - {label: Hold up through the first round of checks, n: 5, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10; leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 2,780 decoy periods (3.7%, 95% range about 3.0-4.4%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0169/numbers.json"
   source: searches/TTS-0169/README.md
+- id: tts0170-colour-test-feasibility
+  number: TTS-0170
+  name: "Could a colour test work? How many of our stars have a dip measurable in two colours"
+  date: 2026-12-04
+  kind: stars
+  sample: "The 25 case stars with a period and depth, plus the development half (156 stars) of the settled small-TOI answer key: 87 confirmed or known planets and 69 known false alarms. The locked half was not opened"
+  result: "3 of 181 stars are colour-testable (95% range 0.6-4.8%): two eclipsing star pairs and Goliath. 7 show their dip in both a blue and a red band at all. None of the 87 answer-key planets is even seen in colour, so a colour test cannot be calibrated or used on small planets with Gaia DR4 or ZTF data today. A count only; no case changes tier"
+  intro:
+    what: >-
+      A real planet blocks about the same share of light in every colour, while an eclipsing star pair often does not.
+      This is a count of how many of our stars have light curves in two or more colours good enough to measure a dip in
+      each.
+    why: >-
+      An astronomer suggested a colour check as a new vetting test. Before building one, we need to know whether the
+      public data can measure it for TESS-sized dips at all.
+    how: >-
+      The rule for "measurable" was written down before any light curve was fetched. For each star we take Gaia DR4's blue
+      and red epoch photometry and ZTF's green and red light curves, work out how many in-transit measurements and how
+      strong a dip each colour would give, and count the stars that reach the cutoffs. It counts what could be tested,
+      not whether a test passes.
+  funnel:
+    - {label: Stars searched, n: 181, note: "25 cases + 156 answer-key development-half stars; Gaia DR4 epoch photometry found for all 181, ZTF for 43 of 123 northern stars"}
+    - {label: "Dip seen in some band (S/N 3+, 3+ in-transit points)", n: 15, note: "Gaia 15, ZTF 4"}
+    - {label: Seen in both a blue and a red band, n: 7, note: "5 cases, 2 known false alarms, 0 planets"}
+    - {label: Colour-testable (S/N 10+ in both), n: 3, note: "TTC-0001, TTC-0003 (eclipsing pairs) and Goliath TTC-0023; all Gaia"}
+  completeness: "Counts expected in-transit points, not the real dates of each observation against each ephemeris (unmeasured); depths undiluted; 80 northern stars have no ZTF light curve (mostly bright, saturated) and 58 are south of ZTF's reach (no data, not a pass). Source: searches/TTS-0170/data/results.json"
+  source: searches/TTS-0170/README.md
