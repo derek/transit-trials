@@ -1,0 +1,42 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_acceleration": "ESA Gaia DR4 nss_acceleration_astro row saved in cases/TTC-0005/gaia_dr4 (read 2-3 Dec 2026)",
+ "gaia_epoch_astrometry": "ESA DataLink https://gea.esac.esa.int/data-server/data (Gaia DR4 EPOCH_ASTROMETRY, DATAMODEL_STANDARD), 4 Dec 2026 ~17:44 UTC, answered on the 3rd try",
+ "git_dirty": true,
+ "git_sha": "0eae775b3a4b14544657a9179f3310e9aa4e9150",
+ "inputs": {
+  "../../cases/TTC-0005/gaia_dr4/t_nss_acceleration_astro.csv": "7396ea185e9f9488fbcfbf8da97eebb40fa3520c4acb875b253f9697f09bc3d1",
+  "../TTS-0029/data/tic167304040/summary.json": "df1a748f229d8ab5a19171295bddc0cb05ea45677961da3cc2e3ef98b183d2ac",
+  "data/decoy.json": "80604ae50367f4af29a32b4378f88fe52a7eb4a0ba27a31fe58d1d07796ee7e7",
+  "data/dr4_epoch_astrometry_5280249737354083200.csv": "07ff30aab8b2b9158102e5f4e3e48fe6814a5a6b6664cc1024b14e811545c4b6",
+  "data/mc.json": "fe27b32a17af4a5614f236f9276ea5f99799695a74996b3d0a723cc512aabdea",
+  "data/results.json": "f4e31a77dcc19f5d063291e38eb4167a3df1f05e4082cb5e2b9a19128c2aa85e"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_fit.py; s02_controls.py decoy 300; s02_controls.py mc 100; s03_summary.py; s04_record.py",
+ "sample": "tts0168-trinity-dr4-acceleration",
+ "unmeasured": 1,
+ "utc": "2026-12-04T17:49:46Z",
+ "verdict_runs": [
+  "2026-12-04_tts0168-trinity-dr4-acceleration_7f9886"
+ ]
+}
