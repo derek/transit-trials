@@ -80,6 +80,14 @@ cannot see the few-percent shifts that separate most cases. The first run of the
 themselves (G kept 0 in-transit epochs); the clip was changed to act outside the transit only, and that fix was made
 before the numbers above were seen. Not a vetting test, nothing registered; tier unchanged. Output: `data/goliath_colour.json`.
 
+## Stacking check (4 Dec 2026; rule in `STACK_RULE.md`, committed before it ran)
+
+Folding every answer-key star on its TOI ephemeris and stacking blue (BP) and red (RP) depths, as a fraction of each star's
+expected depth: **neither group is detected, so the colour ratio is unmeasured.** Planets (58 of 87 stars usable): RP stack
+1.5 +- 0.8 of expected depth against a random-phase scatter of 0.9, short of the 3x bar; the 5 heaviest stars hold 66% of the
+weight. False alarms (64 of 69): RP stack -0.3 (no dip at all; their listed depths are nominal). So with Gaia DR4 the 87 known
+planets cannot even be stacked into a detection, let alone a colour. Output: `data/stack.json`, `scripts/stack.py`.
+
 ## Suggested test improvements
 
 A colour test would only help for dips of about 1% or more on stars brighter than G ~ 13 until a survey with many more
