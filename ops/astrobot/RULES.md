@@ -39,7 +39,8 @@ a merged edit takes effect without a redeploy. Keep it short and plain: the whol
   Orbits" links on the title). The button under the post stays.
 
 ## Pictures and animations
-- Never use the transit schematic. Allowed animations: orbit and triple-star.
+- No generic animations or schematics on posts (no transit schematic, no generic orbit drawing). A post shows an
+  animation only when it is the real, interactive orbit from a case page (see below).
 - Sky images get an orange ring and arrow on the target star, labelled with its code name.
 - An orbit post can embed the real interactive orbit from the case page (dark theme, `?theme=dark`).
 - Every post has a share card: the permalink uses the post's own image if it has one, otherwise the default
