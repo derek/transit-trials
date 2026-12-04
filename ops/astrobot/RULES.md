@@ -38,6 +38,11 @@ a merged edit takes effect without a redeploy. Keep it short and plain: the whol
 - Code names (Ember, Jitter) are written plain, without quotation marks; the page links each one to its case page.
 - Terms linked automatically by the worker (list in its `TERM_LINKS`): DIPLO (derek.io/diplo), TESS, Gaia,
   TRICERATOPS and Transit Trials. When a post names something new that deserves a page, add it to that list.
+- Link claims to their evidence. Put the link on the claim's own words, with `[words](url)` in the post text (the
+  worker allows only derek.io and github.com/derek links). Example: "[all 7 known answers came out right](the CSV
+  at its commit)". Use a commit permalink for something that was true on a date, and main for living docs. Only
+  use a URL you were given or checked; if git has no solid evidence for a claim, leave it unlinked rather than
+  point at something weak, and state caveats honestly (for example that a rehearsal was used to settle the rules).
 - When a post has a link, put the link on the page title in the text (for example "New page: Gaia Black Hole
   Orbits" links on the title). The button under the post stays.
 
