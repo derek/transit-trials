@@ -1,0 +1,35 @@
+{
+ "calibration": {},
+ "command": [
+  "tools/literature.py",
+  "128720791",
+  "--model",
+  "claude-sonnet-5-5",
+  "--out",
+  "searches/TTS-0165/literature/128720791"
+ ],
+ "git_dirty": true,
+ "git_sha": "51ff63acbeb29078343e16a7502f163d8742d0b1",
+ "inputs": {},
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "status": "found",
+ "test": "novelty.literature",
+ "tic": 128720791,
+ "utc": "2026-12-04T15:11:48Z"
+}

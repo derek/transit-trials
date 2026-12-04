@@ -4542,3 +4542,30 @@
     - {label: TRICERATOPS inputs scored, n: 5, note: "20 runs each: 0.6% to 1.1% on 2020-21 data, 10% to 21% on 2023 data"}
   completeness: "One star, so no fake-dip test. TRICERATOPS scored 20 times on each of five inputs. The upside-down search is the noise reference (best upside-down signal SDE 6.0 to 7.7 against Ember's 31 to 36). Source: searches/TTS-0164/data/results.json"
   source: searches/TTS-0164/README.md
+- id: gaia-dr4-edgeon-orbit-eclipse-leads-s1
+  number: TTS-0165
+  name: Settling the 15 Gaia-orbit eclipse leads (follow-up on TTS-0152)
+  date: 2026-12-04
+  kind: stars
+  sample: "The 15 stars from TTS-0152 whose TESS brightness dips at the period of the orbit Gaia DR4 measured, and that were in no eclipsing-star or NASA list we checked"
+  result: "5 of the 15 hold up through the first checks (33%, 95% range 15-58%); the other 10 are not supported (the upside-down sky also matches at Gaia's period, too few eclipses, or chance). Of the 5, two are already known (an eclipsing-binary candidate table, a spectroscopic binary), one is a pulsating star, one is not settled, and one, TIC 165428213, is a lead: three eclipses of about 2% at Gaia's period on the star itself and in no list we checked. A lead is not a candidate; TRICERATOPS and ground-survey light curves are not yet run"
+  intro:
+    what: >-
+      A follow-up on 15 leads: stars that Gaia sees wobbling because an unseen partner pulls on them, and whose TESS
+      brightness also dips at exactly the period of that wobble. We ask which dips are real eclipses of the pair.
+    why: >-
+      A star pair that both wobbles and eclipses lets us weigh both stars. But a dip at the right period can also be
+      chance, starspots, a different star in the same TESS pixel, or something already catalogued, so each lead has to
+      be checked before it means anything.
+    how: >-
+      We compared each dip at Gaia's period with the same search at 150 made-up periods, on the right-way-up and the
+      upside-down light curves, counted the individual eclipses, tested which star in the TESS pictures actually dims,
+      looked at nearby stars and Gaia's own eclipsing-star list, and looked for papers and catalogues that already
+      mention the star.
+  funnel:
+    - {label: Stars searched, n: 15, note: "the leads of TTS-0152; no new sample"}
+    - {label: Dip at Gaia's period stands out from chance, n: 5, note: "chance p 0.05 or less, upside-down p above 0.10, 3 or more eclipses; cut-offs set on the day, not frozen"}
+    - {label: Target star is the one that dims, n: 3, note: "1 failed, 1 unmeasured (control failed)"}
+    - {label: Not already a known binary or catalogued eclipsing star, n: 2, note: "one of them is a pulsating star; only TIC 165428213 is a plain lead"}
+  completeness: "No fake-eclipse test (a lead check, not a search). Chance level from 150 decoy periods per star, so the smallest p value is 0.0066. TRICERATOPS, ASAS-SN, ZTF, KELT and WASP not run (unmeasured). Gaia DR3 lists came from ESA's archive because the Heidelberg copy refused the queries. Source: searches/TTS-0165/numbers.json"
+  source: searches/TTS-0165/README.md
