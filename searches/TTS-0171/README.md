@@ -61,6 +61,25 @@ mag 9.8, against 11.9 for the 43 that matched), which ZTF saturates. Not checked
 `scripts/stars.py` -> `fetch_gaia.py` (needs ESA's `_data_file_sizes.txt` for EpochPhotometry saved as `/tmp/w/sizes.txt`)
 -> `fetch_ztf.py` -> `analyse.py`. Raw per-star light curves are in `data/gaia/` and `data/ztf/` (small).
 
+## Goliath colour check (added 4 Dec 2026, information only)
+
+Goliath (TTC-0023, TIC 93622019) was the one candidate of the three colour-testable stars (the other two are eclipsing
+pairs). `scripts/goliath_colour.py` folds Gaia DR4's epochs on the TESS ephemeris (period 2.1238877 +- 0.0000016 d, so
+the mid-time drifts under 3 minutes back to 2014-2020) and measures the dip with 11 in-transit epochs per band:
+
+| Gaia band | depth (ppm) | S/N (random-phase null) |
+|---|---|---|
+| G | 11,615 | 37 |
+| BP (blue) | 11,456 | 12 |
+| RP (red) | 11,429 | 16 |
+
+Blue over red depth is **1.00 +- 0.10**, and TESS's own red-ish depth is 10,760. So the dip is the same depth in every colour
+within about 10%, as for a planet, and is there at the predicted time in data TESS never used. This is consistent with
+Goliath's current tier but cannot raise it: an eclipsing pair of near-equal stars is also colourless, and 10% precision
+cannot see the few-percent shifts that separate most cases. The first run of the script clipped the deep in-transit points
+themselves (G kept 0 in-transit epochs); the clip was changed to act outside the transit only, and that fix was made
+before the numbers above were seen. Not a vetting test, nothing registered; tier unchanged. Output: `data/goliath_colour.json`.
+
 ## Suggested test improvements
 
 A colour test would only help for dips of about 1% or more on stars brighter than G ~ 13 until a survey with many more
