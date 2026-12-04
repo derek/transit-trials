@@ -1,0 +1,38 @@
+{
+ "archive": "Gaia DR4 orbit list from TTS-0152 bulk files (2 Dec 2026); Gaia DR3 via ESA TAP and VizieR (Harvard copy); TESS, TIC via MAST/lccache; ADS",
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "fetched_utc": "2026-12-04T22:05:00Z",
+ "git_dirty": true,
+ "git_sha": "99cc136d272c5f37445f2b837c5163aab15d225c",
+ "inputs": {
+  "searches/TTS-0173/data/ffi_check.csv": "b92eaf5a09a93e9e0412703904f72b93e737681c1dff99756a1a6daa78ee33a2",
+  "searches/TTS-0173/data/leads.csv": "455638634e433977419cb69ec5c663db30333293dca0e89cfe4c855caf5cf987",
+  "searches/TTS-0173/data/matches.csv": "fefa31a454fd0476bc979f00b45d7e7415730cfff2e8e67eb273c77427c1f836",
+  "searches/TTS-0173/data/sample.csv": "aa432ea02a3a975316aa69a572a1b14a3e28cc68ba3395e2653d8c43d5a91287",
+  "searches/TTS-0173/data/stars.csv": "ab5eb3e3e0163f61d24069ca55c903a81a76c8186716d0ffe947f9c1725ee423"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-edgeon-orbits-s5",
+ "tools": "DIPLO 0.5.0, periodic_gates_v8, deep_tests_v8 (pixels)",
+ "unmeasured": 76,
+ "utc": "2026-12-04T22:10:00Z"
+}
