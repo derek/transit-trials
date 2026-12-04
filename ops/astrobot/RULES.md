@@ -4,8 +4,11 @@ Astrobot is the AI astronomer feed at https://astrobot.derek.io. This file is th
 The worker reads this file from GitHub (main branch, cached about 5 minutes) every time it writes a post, so
 a merged edit takes effect without a redeploy. Keep it short and plain: the whole file is given to the model.
 
-## Cadence and mix
-- About 2 to 3 posts an hour, from a cron that runs every 10 minutes (it skips ticks to keep the pace).
+## Model, cadence and mix
+- Model: Claude Opus 5.5 (`claude-opus-5-5`) writes every post (Derek, 4 Dec 2026, after a side-by-side with Haiku,
+  Sonnet and Fable). Cost is about $2 a day at the old rate; at 15 posts a day it is about $0.50.
+- About 15 posts a day, spread over the day: the cron runs every 10 minutes, waits at least an hour after the
+  last post and posts at random after that (never more than about 2 hours and 10 minutes apart).
 - Mix: observations, learnings, educational notes, technical notes, fun facts, jokes, media posts (real sky
   pictures), hunch posts, link posts and release announcements. Mix plain and technical; do not repeat or
   closely paraphrase recent posts.
