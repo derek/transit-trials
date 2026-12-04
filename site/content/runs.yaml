@@ -4569,3 +4569,30 @@
     - {label: Not already a known binary or catalogued eclipsing star, n: 2, note: "one of them is a pulsating star; only TIC 165428213 is a plain lead"}
   completeness: "No fake-eclipse test (a lead check, not a search). Chance level from 150 decoy periods per star, so the smallest p value is 0.0066. TRICERATOPS, ASAS-SN, ZTF, KELT and WASP not run (unmeasured). Gaia DR3 lists came from ESA's archive because the Heidelberg copy refused the queries. Source: searches/TTS-0165/numbers.json"
   source: searches/TTS-0165/README.md
+- id: gaia-dr4-sb1-lowmass-companions-tess
+  number: TTS-0166
+  name: Gaia DR4 light speed-only companions, TESS dips at the Gaia period (wider list)
+  date: 2026-12-04
+  kind: stars
+  sample: "Brightest 300 TESS-matched dwarfs (T 5 to 9.7) of the 28,903 stars with a Gaia DR4 speed-only orbit of 0.5 to 30 days and a companion under about 80 Jupiter masses; only 6,717 of the 28,903 could be matched to the TESS catalogue in time"
+  result: "No new candidate. Of 286 stars searched, 4 matched Gaia's period (4 upside down too): a published brown dwarf (TOI 569), an already catalogued eclipsing star, a pulsator and one 57 sigma off the period. Planted fake companions were found 86% of the time (95% range 82-90%), yet only 2 real transiting companions appeared where about 68 would be expected if every orbit were a Jupiter-size companion."
+  intro:
+    what: >-
+      Stars whose speed toward us swings back and forth every few days in Gaia's data, which means an unseen companion
+      is pulling on them. We look for a small dip in TESS brightness at exactly that period, which would show the
+      companion crossing in front of its star.
+    why: >-
+      A dip gives the companion's size as well as its weight, which separates planets and brown dwarfs from small stars.
+      Gaia's list is new, so a clean check against TESS is useful to everyone using it, and an earlier run saw fewer
+      dips than expected.
+    how: >-
+      We matched stars to the TESS catalogue, searched each light curve for dips at Gaia's period (and half or double
+      it), ran the same search on the upside-down light curve as a control and at 20 made-up periods per star as the
+      chance level, checked known planet and eclipsing-star lists, and planted one fake companion per star to see how
+      many we would find.
+  funnel:
+    - {label: Stars searched, n: 286, note: "brightest 300 matched dwarfs; 14 had no TESS-SPOC light curve (unmeasured)"}
+    - {label: Dip at Gaia's period (frozen periodic_gates_v8 cuts), n: 4, note: "also 4 stars upside down; chance rate 0.6% of decoy periods real, 0.4% upside down"}
+    - {label: Not already known and not a pulsator or off-period match, n: 0, note: "TOI 569 (positive control), a catalogued eclipsing star, a pulsator, one 57 sigma off"}
+  completeness: "Fake companions (one Jupiter-size per star at Gaia's period): found 247 of 286 (86%, 95% range 82-90%). Only 23% of the 28,903-star list could be matched to the TESS catalogue (MAST speed), and the 300 searched are the brightest of the matched dwarfs, so fainter stars are untested. TRICERATOPS not needed: nothing survived."
+  source: searches/TTS-0166/README.md
