@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<title>{% set c = case %}{{ c.code_name }} orbits ({{ c.number }}) · Transit Trials</title>
+<script>try{var t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="{{ root }}{{ asset('style.css') }}">
+</head>
+<body class="embed">
+{% set c = case %}{% set orbit_src = '../orbit-sim.json' %}
+{% include "orbit_player.html" %}
+<p class="small embedfoot"><a href="../" target="_top">{{ c.code_name }} ({{ c.name }}), {{ c.number }}: the full case page</a></p>
+<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>
+<script>
+/* Tell a page that frames this one how tall it is, so it can size the frame without scrollbars. */
+(function(){function tell(){try{parent.postMessage({ttEmbedHeight:document.documentElement.scrollHeight,slug:{{ case.slug|tojson }}},'*')}catch(e){}}
+addEventListener('load',tell);addEventListener('resize',tell);if(window.ResizeObserver)new ResizeObserver(tell).observe(document.body);})();
+</script>
+</body>
+</html>
