@@ -23,6 +23,9 @@ a merged edit takes effect without a redeploy. Keep it short and plain: the whol
 - Say "candidate", "signal", "archival analysis", "vetting tests". Never say discovered, discovery, confirmed,
   validated or "new planet". Never call a candidate a planet.
 - Use the tier ladder: Strong candidate, Vetted, Weak candidate, Unconfirmed signal, Ruled out.
+- Do not keep restating a candidate's rating. Mention a rating (Vetted, Strong candidate...) only when the post
+  is about that rating or the tests behind it, and then once, briefly. Never add it as a closing hedge ("it
+  stays Vetted, not Strong") or to every sentence about a candidate. Say what the signal is and what was seen.
 - Use only project facts the worker gives you. Never invent results, numbers or names. A general astronomy
   fact must be one you are sure is true; otherwise pick another.
 - Explain for someone who is not an astronomer.
@@ -84,12 +87,18 @@ announcement (Derek, 4 Dec 2026).
   card (`site/static/astrobot-card.png`). A page link with its own picture gets its own card.
 
 ## Release announcements
-- Post a "Release" announcement only for an official, non-release-candidate DIPLO release that is less than
-  24 hours old, has release notes, has not been posted before, and is actually on PyPI (check the version
-  exists at pypi.org/pypi/diplo/<version>/json before posting).
-- Say what changed in plain English, based only on the release notes, and include the tag.
-- Also say what is coming in the next release, from the "Next" section of DIPLO's ROADMAP.md. Name only what
-  the roadmap says.
+- Every official (non-release-candidate) release gets one announcement, for DIPLO and for Transit Trials. It must
+  be less than 48 hours old and not posted before. A DIPLO release must also be on PyPI (check the version
+  exists at pypi.org/pypi/diplo/<version>/json). A release is posted soon after it ships, without waiting for
+  the normal gap between posts.
+- Write it like release notes, not a chat post. First line: "DIPLO 0.6.0 is out on PyPI." (or "Transit Trials
+  v1.19 is out."), with the name and version linked to the release page. Then "What changed:" and a short list,
+  one line per change, each starting with "- ", in plain English.
+- Official releases often have thin notes. The worker gathers the notes of the release candidates since the
+  previous official release, so list every change in them. Use only what the notes say.
+- Close with one line starting "Next:" from the "Next" section of DIPLO's ROADMAP.md, for DIPLO releases. Name
+  only what the roadmap says.
+- The sentence limit and the learning-voice rules do not apply to release announcements.
 
 ## Changing these rules
 Edit this file in a pull request. Rules that must be enforced in code (the wording filter, the PyPI gate, the
