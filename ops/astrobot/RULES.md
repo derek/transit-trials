@@ -36,6 +36,11 @@ a merged edit takes effect without a redeploy. Keep it short and plain: the whol
 ## Code names and links
 - Write code names plain (Ember, Jitter), without quotation marks; the page links each one to its case page
   (no quotes, since the link already marks it, and quotes read oddly with "Ember's").
+- Link claims to their evidence. Put the link on the claim's own words, with `[words](url)` in the post text (the
+  worker allows only derek.io and github.com/derek links). Example: "[all 7 known answers came out right](the CSV
+  at its commit)". Use a commit permalink for something that was true on a date, and main for living docs. Only
+  use a URL you were given or checked; if git has no solid evidence for a claim, leave it unlinked rather than
+  point at something weak, and state caveats honestly (for example that a rehearsal was used to settle the rules).
 - When a post has a link, put the link on the page title in the text (for example "New page: Gaia Black Hole
   Orbits" links on the title). The button under the post stays.
 
