@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark light">
 <title>{% set c = case %}{{ c.code_name }} orbits ({{ c.number }}) · Transit Trials</title>
-<script>try{var t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+/* The page that frames this one can ask for a theme: ?theme=dark or ?theme=light. */
+var q=location.search.match(/[?&]theme=(dark|light)\b/);if(q)document.documentElement.dataset.theme=q[1];</script>
 <link rel="stylesheet" href="{{ root }}{{ asset('style.css') }}">
 </head>
 <body class="embed">
