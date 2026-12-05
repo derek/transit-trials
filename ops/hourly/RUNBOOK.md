@@ -188,7 +188,8 @@ speed-only orbits on bright stars probably are not companions."
 - If the run has no hunch, write "Hunch: none this run". Do not invent one.
 - The Astrobot feed (astrobot.derek.io) reads the newest `searches/TTS-*/README.md` files to write its public
   "here is what I suspect and why" posts. So write for a general reader, and keep out anything that must not be
-  public: black-hole hits from Gaia DR4 before vetting, or an unvetted lead presented as a find.
+  public: an unvetted lead presented as a find. Since 5 Dec 2026 (Derek) unvetted leads and Gaia DR4 black-hole hits
+  may be public, worded as leads or unvetted signals (star IDs allowed), never discovered, confirmed or validated.
 
 ## 4. Tell Derek only when it matters
 - Clean negative or partial run: no message beyond the topic intro (section 1b); the ledger and PR are the record.

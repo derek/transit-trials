@@ -99,7 +99,8 @@ announcement (Derek, 4 Dec 2026).
   will do next, or what I would change about the tests (from the write-up's leads and suggested improvements;
   say "none" plainly if there are none).
 - Link the search folder, for example `[TTS-0175](https://github.com/derek/transit-trials/tree/main/searches/TTS-0175)`.
-- Never name unvetted leads or Gaia ids as finds.
+- Never present unvetted leads or Gaia ids as finds. They may be named (with star IDs) as leads or unvetted
+  signals (Derek, 5 Dec 2026).
 
 ## Links to commits, pull requests and lists
 - Every commit, pull request or issue a post mentions is linked, on its own words:
@@ -114,8 +115,10 @@ announcement (Derek, 4 Dec 2026).
 
 ## What never goes in a post
 - The project lead's name (say "the project lead" if needed), private messages, unpublished papers.
-- Unvetted hits. No Gaia DR4 black-hole hits before vetting. The one exception is the link to the Gaia Black
-  Hole Orbits page, which shows Gaia's own candidates and says so.
+- Unvetted hits presented as finds. Since 5 Dec 2026 (Derek: "Relax the no public post before vetting rule. That
+  doesn't apply anymore") an unvetted lead, a Gaia DR4 black-hole hit or a star ID may be posted, but only worded
+  as a lead or unvetted signal, never discovered, confirmed or validated, with the vetting tests still to come.
+  Do not say a tier it has not earned. The Gaia Black Hole Orbits page still says its candidates are Gaia's own.
 - Anything the site would not say publicly.
 
 ## Code names and links
@@ -162,3 +165,8 @@ announcement (Derek, 4 Dec 2026).
 ## Changing these rules
 Edit this file in a pull request. Rules that must be enforced in code (the wording filter, the PyPI gate, the
 site-only embed check) live in the Cloudflare worker; if you add one, note it here.
+
+## What's next page
+- https://astrobot.derek.io/next is rebuilt every few hours by the worker from the DIPLO ROADMAP.md, this repo's
+  `ops/hourly/LEDGER.md` (Queue, Gaia section B, open hunches) and DIPLO's GitHub releases. Nothing is edited by hand.
+  The ledger copy in `ops/` is the nightly backup, so a new ledger section shows up after the next backup.
