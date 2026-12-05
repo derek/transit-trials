@@ -1,4 +1,4 @@
-# TTS-0195: TESS check of the ten brightest Gaia transit candidates that Gaia's own review rejected (ledger line B28h)
+# TTS-0196: TESS check of the ten brightest Gaia transit candidates that Gaia's own review rejected (ledger line B28h)
 
 **Result: no planet candidate. Gaia's reviewers were right to reject these stars: 5 of the 10 are eclipsing pairs of stars
 that dip at Gaia's period, 4 of those 5 already in eclipsing-pair lists.** Six of the ten stars show a dip at Gaia's period
