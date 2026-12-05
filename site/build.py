@@ -1283,7 +1283,7 @@ MEDIA_REASONS = {
         'pending': 'the player is not made yet; the note says what is missing',
     },
 }
-MULTI_STAR_KINDS = ('triple-star', 'eclipsing-binary', 'quadruple-star')    # Derek, 29 Nov 2026: every star system gets an animation
+MULTI_STAR_KINDS = ('triple-star', 'multiple-star', 'eclipsing-binary', 'quadruple-star')    # Derek, 29 Nov 2026: every star system gets an animation
 
 
 def check_case_media(cases, media):
