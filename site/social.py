@@ -121,7 +121,7 @@ def card(path, *, eyebrow, title, sub, tier=None, tone=None, text='', dips=((860
 
 def dips_for(kind):
     """A hint of what was seen: one dip for a planet or lone dip, two unequal eclipses for a star system."""
-    if kind in ('triple-star', 'eclipsing-binary', 'quadruple-star'):
+    if kind in ('triple-star', 'multiple-star', 'eclipsing-binary', 'quadruple-star'):
         return ((700, 44, 90), (1010, 20, 90))
     return ((860, 26, 110),)
 

@@ -5237,3 +5237,28 @@
     - {label: Dip at Gaia's period, n: 153, note: "41 have one (27%, 20-34%)"}
   completeness: "Not a transit search, so no fake-dip test. DR3 speed orbits exist only for bright stars (faintest here G 13.2; 237 of the 960 stars are fainter than G 13.5), so a missing orbit is not evidence against a period. 69 unmeasured stars are left out. Source: searches/TTS-0189/data/numbers.json"
   source: searches/TTS-0189/README.md
+- id: tts0190-blind-tyc-7188-1606-1-2026-12-05
+  number: TTS-0190
+  name: "Blind look at one star, TYC 7188-1606-1: TESS and Gaia DR4"
+  date: 2026-12-05
+  kind: stars
+  sample: "One star, TYC 7188-1606-1 (TIC 71670626, Gaia 5448465052078103040), chosen by the project lead and examined blind: no literature, SIMBAD names or NASA lists until the end; the group 2 stars (Gaia DR4 5448465189517583360 and 5448465189517583232) were checked after the blind was lifted"
+  result: "No planet-like signal in TESS (best repeating-dip score 9.1 against 12.5 from the upside-down copy; planted fakes of 3 Earth radii or more found 12 of 13). Gaia DR4 and our own refit show a 17.4-day pair, a 505-day third body and a probable fourth star at 1.9 arcsec; a preprint's second group of three stars 114 arcsec away is real in Gaia but not shown to be bound. Six sealed predictions: 4 hits, 2 misses, Brier 0.123. Lead, not a candidate planet"
+  intro:
+    what: >-
+      A blind test on one star: we were given only its catalogue name and told not to read any papers, name look-ups or NASA
+      lists until the end. We wrote down predictions first, sealed them with a hash, then read TESS and Gaia's new fourth data
+      release.
+    why: >-
+      It measures how good our independent reading of a star is, without knowing the answer, and how well our own orbit fits agree
+      with Gaia's published ones.
+    how: >-
+      We turned the name into Gaia and TESS ids with id-only cross-match tables, predicted what Gaia and TESS would show, sealed
+      the predictions, searched the TESS light curve for dips (real, upside down, and with planted fake planets), and refitted
+      Gaia's per-pass positions from scratch for the two orbits Gaia reports.
+  funnel:
+    - {label: Stars searched, n: 1, note: "one star chosen by the project lead, examined blind"}
+    - {label: Repeating dips above the upside-down noise, n: 0, note: "best real score 9.1, upside-down copy 12.5, frozen bar 12.0"}
+    - {label: Orbits Gaia reports that our refit reproduced, n: 2, note: "505 days and 17.4 days; fitted from scratch from 108 per-pass positions"}
+  completeness: "24 planted planets (1-50 days, 1-8 Earth radii) in the real light curve: 16 found (95% range 47-82%); from 3 Earth radii up, 12 of 13 (67-99%); under 3, 4 of 11 (15-65%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. The known-lists cross-match was kept closed during the blind. Source: searches/TTS-0190/data/numbers.json"
+  source: searches/TTS-0190/README.md

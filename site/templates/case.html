@@ -109,6 +109,13 @@
 {% include "orbit_player.html" %}
 
 {% endif %}
+{% if c.system_sim %}
+<div class="syswrap" id="system-sim" data-src="system-sim.json">
+  <h3>All the stars, and how they move</h3>
+  <p class="small">The sky views place every star at its Gaia position; the dots are not to scale. Each moving panel below runs at its own real speed, so the wide orbits barely move until you speed time up. {{ c.system_sim.note }} Data: <a href="{{ c.system_sim.url }}">system-sim.json</a>.</p>
+  <noscript><p class="small">This needs JavaScript. It shows the sky positions of all stars and nested orbits of each group.</p></noscript>
+</div>
+{% endif %}
 {% if c.quad_sim %}{% set q = c.quad_sim %}
 <div class="orbitwrap" id="quad-sim" data-src="quad-sim.json" data-start="{{ q.start_year }}">
   <h3>Watch the orbits</h3>
@@ -475,4 +482,4 @@
 </section>
 
 {% endblock %}
-{% block scripts %}<script src="{{ root }}{{ asset('casepage.js') }}" defer></script>{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% if case.quad_sim %}<script src="{{ root }}{{ asset('quad.js') }}" defer></script>{% endif %}{% if case.anim %}<script src="{{ root }}{{ asset('transit.js') }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}<script src="{{ root }}{{ asset('casepage.js') }}" defer></script>{% if case.orbit_sim %}<script src="{{ root }}{{ asset('orbit.js') }}" defer></script>{% endif %}{% if case.quad_sim %}<script src="{{ root }}{{ asset('quad.js') }}" defer></script>{% endif %}{% if case.system_sim %}<script src="{{ root }}{{ asset('system.js') }}" defer></script>{% endif %}{% if case.anim %}<script src="{{ root }}{{ asset('transit.js') }}" defer></script>{% endif %}{% endblock %}

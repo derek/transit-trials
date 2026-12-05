@@ -1,0 +1,111 @@
+schema: 1
+id: TIC 71670626
+name: TYC 7188-1606-1
+aka: TIC 71670626, Gaia DR3 and DR4 5448465052078103040
+number: TTC-0043
+code_name: Swarm
+code_name_why: "One point of light in the sky turns out to be a crowd: at least three stars tight together, a fourth a little way off, and perhaps a second group of three beside them."
+kind: multiple-star   # three or more stars (Derek, 5 Dec 2026)
+verdict: lead
+found: {date: 2026-12-05, run: tts0190-blind-tyc-7188-1606-1-2026-12-05}
+origin: external   # the multiple-star claim is someone else's (a preprint on Zenodo) built on Gaia DR4's own orbit tables; ours is an independent check of the orbits
+sources:
+  - label: "Gaia DR4 (ESA), orbit tables, source 5448465052078103040"
+    url: https://www.cosmos.esa.int/web/gaia/dr4
+    fetched: 2026-12-05
+    claim: "Lists a 17.43-day double-lined (two stars) orbit and, in a separate table, a 505-day orbit plus the same 17.45-day orbit again for the same star; for a star 1.9 arcsec away it lists no orbit."
+  - label: "Rabtsevich 2026, Zenodo preprint (doi 10.5281/zenodo.24843857)"
+    url: https://zenodo.org/records/24843857
+    fetched: 2026-12-05
+    claim: "Proposes TYC 7188-1606-1 as a candidate seven-star system: group 1 (a 17.4-day pair, a 505-day companion and a star at 1.9 arcsec) and group 2, 114 arcsec away (a star with a 477-day companion and another star at 0.43 arcsec); says binding of the two groups is not yet shown."
+publication: {state: none}
+headline: A star that looks single turns out, in Gaia's data, to be at least a triple and probably four stars, with a second group of three stars 114 arcseconds away that may make it seven.
+summary: |
+  TYC 7188-1606-1 is a 10th-magnitude orange star about 57 parsecs (185 light-years) away in the southern sky. We
+  looked at it as a blind test: no papers, no catalogue names, no NASA lists, until the data had been read and our
+  predictions had been sealed.
+
+  TESS shows nothing planet-like. The star is quiet (it varies by under 0.1%), the search finds no repeating dip
+  above what the upside-down copy produces, and planted fake planets of three Earth radii or bigger were found 12
+  times out of 13. What it does show is a slow pattern every 8 to 9 days.
+
+  Gaia's fourth data release explains why Gaia's own fit to the star's position had always failed (RUWE 10): there
+  are at least three stars. Two similar K dwarfs (about 0.7 and 0.65 Suns) circle each other every 17.4 days, and a
+  third body of about a quarter to a third of a Sun, probably a red dwarf, circles that pair every 505 days. We
+  refitted Gaia's 108 per-pass positions from scratch, without starting from Gaia's published orbits, and got the same
+  two orbits back. A red dwarf 1.9 arcsec away, at the same distance and with almost the same motion, is very probably
+  bound to them as a fourth star.
+
+  After our analysis, the hidden paper turned out to be a preprint that sees a second group 114 arcseconds away:
+  two near-twin red dwarfs 0.43 arcsec apart, one of them with its own 477-day Gaia orbit. We confirmed that group
+  in Gaia DR4. Whether the two groups are gravitationally bound to each other is not shown, so the count is a candidate.
+status_line: "Unconfirmed lead (multiple-star system, not a planet). Gaia DR4 publishes the first three orbits and our refit agrees, so a triple is solid, a fourth star is probable and a second group of three (seven in all) is the preprint's claim, which we have only partly checked."
+why_it_matters: "A rare, tightly packed multiple star that a robot pipeline could read blind from public data, and a test of how well our independent fits agree with Gaia's."
+facts:
+  - {label: Inner pair, value: "two near-equal K dwarfs, orbit 17.434 ± 0.002 days (eccentricity 0.30)", note: "speeds 18.3 and 20.5 km/s: mass ratio 0.90", source: ../../searches/TTS-0190/data/numbers.json}
+  - {label: Third body, value: "505 days (1.38 years), eccentricity 0.44, orbit tilted about 23° from face-on", note: "our refit 505.03 d, e 0.44; Gaia's table 504.82 ± 0.44 d", source: ../../searches/TTS-0190/data/numbers.json}
+  - {label: Mass of the third body, value: "about 0.25-0.3 Suns if it gives off no light (0.15-0.3 allowing for the pair's tilt)", note: "from the size of the wobble, 4.04 mas = 0.23 AU; our estimate, not Gaia's", source: ../../searches/TTS-0190/data/numbers.json}
+  - {label: Star 4, value: "red dwarf 1.92 arcsec away (109 AU), parallax 17.73 ± 0.04 mas", note: "sideways speed 2.4 km/s against about 6 km/s to escape; chance alignment roughly 1 in 10 million (rough)", source: ../../searches/TTS-0190/data/dr4/dr4_all_source_astrometry.csv}
+  - {label: Group 2, value: "two red dwarfs 0.43 arcsec apart, 114 arcsec (6,480 AU) from group 1; one has a 477.3 ± 1.5-day orbit in Gaia DR4", note: "the orbit is a lower-confidence 'alternative' solution type; parallaxes 16.9 (RUWE 8) and 17.66 mas", source: ../../searches/TTS-0190/data/dr4/group2.csv}
+  - {label: Distance, value: "about 57 parsecs (185 light-years), Gaia DR4 orbit-solution parallax 17.67 ± 0.03 mas", source: ../../searches/TTS-0190/data/numbers.json}
+  - {label: TESS, value: "scatter 0.03-0.07%; no repeating dip above noise (best 9.1 against 12.5 from the upside-down copy)", source: ../../searches/TTS-0190/data/numbers.json}
+tests:
+  - {test: null_run, outcome: pass, result: "No signal: the best real repeating-dip peak scores 9.1 (15.4 days, 0.04% deep) and the upside-down copy of the same light curve reaches 12.5; the frozen bar is 12.0. Every real peak fails the first gate. The single-dip search found two events at significance 6.1 and 5.1 against 7.4 upside down. (source: ../../searches/TTS-0190/data/numbers.json)"}
+  - {test: injection, outcome: pass, result: "24 fake planets planted in the real light curve (1-50 days, 1-8 Earth radii, drawn at random): 16 found (95% range 47-82%). From 3 Earth radii up: 12 of 13 (67-99%); under 3: 4 of 11 (15-65%). A planet this size on any of these stars would very probably have shown, but the light of the other stars dilutes a planet's dip. (source: ../../searches/TTS-0190/data/injections.json)"}
+  - {test: rotation, outcome: info, result: "A slow repeating pattern of 8.4, 9.2 and 8.9 days in TESS sectors 36, 62 and 63 (sector 9: 4.9 days), 0.1-0.2% peak to peak. Starspots turning with the star, or an echo of the pair (half the 17.4-day orbit is 8.7 days); not separated. (source: ../../searches/TTS-0190/data/numbers.json)"}
+  - {test: independent, label: "Our own orbit refit", outcome: pass, result: "From 108 Gaia DR4 per-pass positions (read from ESA's bulk files) and fitted from scratch: outer orbit 505.03 d, e 0.44, size 4.04 mas, tilt 23.4° (Gaia: 504.82 d, 0.44, 4.02 mas, 23.0°); the 17.446-day orbit came out of the leftovers on its own (Gaia: 17.447 d) with a gain of 3,990 in chi-square against at most 882 for 60 random periods on shuffled leftovers. Our period errors are about 3 times too small: chi-square per degree of freedom is 9.5. (source: ../../searches/TTS-0190/data/numbers.json)"}
+  - {test: independent, label: "Blind predictions", outcome: info, result: "Six predictions sealed before TESS or DR4 was opened (hashes in docs/blind_tests/SEALS.csv): 4 hits and 2 misses, Brier 0.123 (0.25 is a coin flip; six predictions cannot show calibration). Missed: I named the two-body table's period, which holds the 17.4-day orbit, while the 505-day orbit sits in a different table; and I gave 12% to a TESS dip that was not there. (source: ../../searches/TTS-0190/data/stage1/predictions.json)"}
+  - {test: companion, label: "Fifth body?", outcome: caveat, result: "Nothing credible. After both orbits the primary's positions still scatter 0.09 mas, about 3 times the quoted errors, with no further periodic signal; the red dwarf at 1.9 arcsec scatters 9.6 times its errors (RUWE 2.8) and an orbit fit to it is no better than shuffled copies (a 3.6-day fit that beats them needs impossible numbers). The cause of the extra scatter is unexplained; ground-based imaging or radial velocities would be needed. (source: ../../searches/TTS-0190/data/numbers.json)"}
+  - {test: physics, label: "Masses and stability", outcome: pass, result: "The inner pair's speeds fix mass times the tilt cubed at 0.048 + 0.043 Suns; with a tilt of 23-30 degrees that gives about 0.7 + 0.65 Suns, which fits the system's total brightness. The outer orbit is about 10 times wider than the inner one, above the roughly 4 times needed for a triple to last. (source: ../../searches/TTS-0190/data/numbers.json)"}
+  - {test: known, outcome: info, result: "Gaia DR4 publishes the orbits and a preprint (Rabtsevich 2026) proposes seven stars, so the multiplicity is not our find. Not checked against ExoFOP, NASA's planet tables or TESS detection lists: no planet signal here, so there is nothing to match, and our blind rule kept those lists closed until the end."}
+caveats:
+  - "A blind test, not a vetted find. The multiple-star structure comes from Gaia's own orbit tables; we confirmed the numbers, we were not the first to find them."
+  - "Group 2 and the link between the two groups come from one unreviewed preprint by an independent researcher. We confirmed the stars exist in Gaia DR4, with the 477-day orbit as a lower-confidence solution type, but not that the groups are bound: their sideways speeds are poorly known (each star is shaken by its own orbit) and the radial-velocity gap the preprint reports (about 2 km/s) is above the roughly 1 km/s needed to escape at that distance."
+  - "The third body's mass depends on a tilt for the inner pair (23-30 degrees) that Gaia measures only to about 13 degrees. The mutual tilt of the two orbits is 20 or 50 degrees (astrometry cannot tell which side the orbit is on)."
+  - "Gaia's per-pass positions come from ESA's bulk files because the server that normally gives them (DataLink) returned errors. It is the same data (checked on another star earlier), but that folder is not on the blind-test tool's list, so we read it outside the tool and logged it."
+  - "Gaia's automatic temperature for the star (5,240 K, with heavy dust) disagrees with TIC's 4,055 K and zero dust, probably because it assumed one star; we did not use it."
+next_steps:
+  - "Radial velocities of both groups, to test whether group 2 is bound to group 1."
+  - "Group 2's own orbit refit from its per-pass positions, and the same fifth-body checks."
+  - "Sharp imaging (adaptive optics or speckle) of the 0.4-2 arcsec pairs to see them directly."
+follow_up:
+  - {who: professional, when: "any time", what: "Radial velocities of the red dwarfs of both groups, to show whether they are bound; high-resolution imaging."}
+  - {who: data, when: "after Gaia DR4 epoch RVs are served", what: "Refit group 2's orbit and add radial velocities to pin the masses."}
+figures:
+  - {src: figures/layout.png, alt: "Two sky maps. Left: a zoom with the bright star at the centre and a red dwarf 1.9 arcsec to the upper right. Right: a wide view with group 1 at the origin and two blue dots, group 2, 114 arcsec away to the upper right.", caption: "Where the stars sit on the sky. Left: group 1 (the 17.4-day pair and the 505-day third body look like one dot) and the red dwarf 1.9 arcsec away. Right: group 2, 114 arcsec away."}
+  - {src: figures/gaia_orbits.png, alt: "Three panels of Gaia along-scan positions against year 2015 to 2020. Top: a large wave of about 5 mas with our fit in red. Middle: after removing it, a smaller 0.5 mas wiggle. Bottom: leftover scatter near 0.1 mas.", caption: "Gaia DR4 positions, one point per pass. Top: the 505-day swing; red is our two-orbit fit. Middle: what is left after removing the 505-day orbit, with the 17.4-day pair's wiggle. Bottom: what is left after both orbits."}
+  - {src: figures/tess.png, alt: "Top: TESS sectors 62 and 63 brightness changes of about 0.1% with no dips. Bottom: periodograms of four sectors with a peak at 8 to 9 days.", caption: "TESS 2-minute data for sectors 62 and 63 (top) and a periodogram per sector (bottom). The star never dips by more than a thousandth; the only structure is a slow 8-9 day pattern."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search TTS-0190 (data and scripts), href: ../../searches/TTS-0190/README.md}
+  - {label: Rabtsevich 2026 preprint (Zenodo), href: "https://zenodo.org/records/24843857"}
+literature:
+  checked: '2026-12-05'
+  searched: "The case was analysed blind, with no literature until the end. The project lead then pointed to one paper (the Zenodo preprint below), which we read, and said not to read more. The scripted look-up (tools/literature.py: SIMBAD, ADS full text, VizieR, VSX; literature/literature_lookup.json, 5 Dec 2026) was run because the site build requires it: it found 11 papers and 5 catalogue tables with a row at the star. Apart from the preprint, we did NOT read them; the items below say only what the look-up itself shows. Nothing found is never proof that a find is new."
+  items:
+  - label: Rabtsevich 2026, Zenodo preprint (seven-star candidate)
+    url: https://zenodo.org/records/24843857
+    id: 10.5281/zenodo.24843857
+    says: Searches Gaia DR4 for systems of four or more stars and proposes this star as a candidate seven-star system - group 1 (17.4-day pair, 505-day companion, star at 1.9 arcsec) and group 2 114 arcsec away (a 477-day companion and a star at 0.43 arcsec) - with binding of the two groups not yet shown.
+  - label: Tokovinin 2023, AJ 165, 180 (SOAR speckle survey of nearby hierarchical systems)
+    url: https://ui.adsabs.harvard.edu/abs/2023AJ....165..180T/abstract
+    id: 2023AJ....165..180T
+    says: Its speckle-survey results table has a row at this star's position (nearest 0.07 arcsec); not read, so what it says about the star is unknown to us.
+  - label: Kervella et al. 2022, A&A 657, A7 (Gaia EDR3 proper-motion anomaly and companions)
+    url: https://ui.adsabs.harvard.edu/abs/2022A%26A...657A...7K/abstract
+    id: 2022A&A...657A...7K
+    says: Its table of common-proper-motion companion candidates has a row 1.69 arcsec from the star's position, which is where the red dwarf (star 4) lies; not read.
+  - label: "Kerr et al. 2021, ApJ 917, 23 (SPYGLASS, photometrically young stars)"
+    url: https://ui.adsabs.harvard.edu/abs/2021ApJ...917...23K/abstract
+    id: 2021ApJ...917...23K
+    says: SIMBAD links this paper to the star; its title is about stars with young-looking Gaia luminosities, which fits the star shining brighter than a single K dwarf should; not read.
+art:
+  scene: pair
+  stars:
+    - {teff: 4400, mass: 0.7, radius: 0.68}
+    - {teff: 4200, mass: 0.65, radius: 0.62}
+  source: "Our estimates, not measurements: masses from the 17.4-day pair's speeds with a tilt of about 25 degrees (about 0.7 and 0.65 Suns); temperatures and sizes typical for main-sequence stars of those masses (REPORT.md). TIC gives 4,055 K for the blended light. The third star (505 days) and the others are not drawn."
+history:
+  - {date: 2026-12-05, verdict: lead, why: "Blind exploration: no planet signal in TESS; Gaia DR4 orbits (17.4 d and 505 d) reproduced by our own refit; a probable fourth star and a candidate second group of three (preprint) not proved bound. When in doubt, downgrade: kept as an unconfirmed lead."}
+versions:
+  - {version: "1.0", date: 2026-12-05, verdict: lead, pipeline: v1.18, why: "First version of the case."}

@@ -1,0 +1,181 @@
+{
+ "tess_spoc_ffi_periodogram": {
+  "9": {
+   "n": 1037,
+   "rms_pct": 0.025,
+   "peak_period_d": 4.947,
+   "power": 0.088,
+   "fap": 5.364208523537795e-17
+  },
+  "36": {
+   "n": 3090,
+   "rms_pct": 0.042,
+   "peak_period_d": 8.368,
+   "power": 0.072,
+   "fap": 6.879540475349638e-46
+  },
+  "62": {
+   "n": 9555,
+   "rms_pct": 0.067,
+   "peak_period_d": 9.211,
+   "power": 0.162,
+   "fap": 0.0
+  },
+  "63": {
+   "n": 10941,
+   "rms_pct": 0.059,
+   "peak_period_d": 8.854,
+   "power": 0.079,
+   "fap": 8.233062701620158e-190
+  }
+ },
+ "search_real": {
+  "n_peaks": 16,
+  "best_sde": 9.13,
+  "best_period_d": 15.3789,
+  "depth_ppm": 386,
+  "all_fail_first_gate": true
+ },
+ "search_inverted": {
+  "n_peaks": 16,
+  "best_sde": 12.49,
+  "best_period_d": 142.941,
+  "depth_ppm": 603,
+  "all_fail_first_gate": true
+ },
+ "fakes": {
+  "all": {
+   "found": 16,
+   "n": 24,
+   "range95": [
+    0.467,
+    0.82
+   ]
+  },
+  "under_3Re": {
+   "found": 4,
+   "n": 11,
+   "range95": [
+    0.152,
+    0.646
+   ]
+  },
+  "from_3Re": {
+   "found": 12,
+   "n": 13,
+   "range95": [
+    0.667,
+    0.986
+   ]
+  },
+  "cut_sde": 12.5,
+  "rule": "found = a peak within 1% of the planted period (or 2x, 1/2) with SDE above 12.5, the highest upside-down peak on this star"
+ },
+ "dr4_two_body": {
+  "period": 17.434312623662514,
+  "period_error": 0.0023089766,
+  "eccentricity": 0.2979359653586137,
+  "semi_amplitude_primary": 18.34856955816976,
+  "semi_amplitude_secondary": 20.464341225323007,
+  "type": "SB2"
+ },
+ "dr4_multiple": {
+  "period": 504.8196399557011,
+  "period_error": 0.43732244,
+  "eccentricity": 0.4423660315638196,
+  "semi_major_axis": 4.02427647036706,
+  "inclination": 22.98825820086608,
+  "period2": 17.44683064387075,
+  "semi_major_axis2": 0.3903783737086848,
+  "inclination2": 28.770923046397083,
+  "parallax": 17.667543250452137,
+  "parallax_error": 0.030802183
+ },
+ "dr4_masses": {
+  "m1": 0.76496077,
+  "m2_lower": 0.16907343,
+  "m2_upper": 0.8570591
+ },
+ "dr4_astrometry": {
+  "parallax": 17.58751288644287,
+  "parallax_error": 0.14971137,
+  "ruwe": 10.510826,
+  "astrometric_excess_noise": 1.9445634
+ },
+ "group2": [
+  {
+   "star": "group2_A",
+   "source_id": 5448465189517583360,
+   "ra": 156.2973758108,
+   "dec": -32.7379491282,
+   "parallax": 16.8900201347,
+   "parallax_error": 0.09095913,
+   "pmra": -103.7066705946,
+   "pmdec": 34.7596315652,
+   "ruwe": 8.1383295,
+   "g": 13.166334,
+   "bp_rp": 2.6727114,
+   "nss_type": "OrbitalAlternativeAcceleration",
+   "nss_period": 477.308754715,
+   "nss_period_error": 1.5172883272,
+   "nss_e": 0.2122082227,
+   "nss_a0_mas": 3.035431254,
+   "nss_inc": 74.7488926977,
+   "nss_significance": 29.8167438507,
+   "m1": 0.3903687,
+   "m2_lower": 0.0736627504,
+   "m2_upper": 0.5995954275
+  },
+  {
+   "star": "group2_B",
+   "source_id": 5448465189517583232,
+   "ra": 156.2975173942,
+   "dec": -32.737959826,
+   "parallax": 17.6573410384,
+   "parallax_error": 0.13564917,
+   "pmra": -91.8574850302,
+   "pmdec": 23.5564127551,
+   "ruwe": 10.748273,
+   "g": 13.2151,
+   "bp_rp": 2.6934423,
+   "nss_type": null,
+   "nss_period": null,
+   "nss_period_error": null,
+   "nss_e": null,
+   "nss_a0_mas": null,
+   "nss_inc": null,
+   "nss_significance": null,
+   "m1": null,
+   "m2_lower": null,
+   "m2_upper": null
+  }
+ ],
+ "own_fit_outer_alone": {
+  "period": 504.8152040638829,
+  "period_err": 0.8595422115435949,
+  "e": 0.39199467326129095,
+  "a0": 3.826145620254685,
+  "chi2": 5078.4579737611375,
+  "chi2_single": 512931.9931853004,
+  "dchi2": 507853.53521153925
+ },
+ "own_fit_joint": {
+  "outer_P": 505.02893324255217,
+  "outer_e": 0.440161620862702,
+  "inner_P": 17.44621562035882,
+  "inner_e": 0.2969509855610666,
+  "chi2": 864.7271357280268,
+  "n_passes": 108
+ },
+ "inner_orbit_found_in_residuals": {
+  "null_gain_max": 881.8,
+  "null_gain_median": 228.9,
+  "n_null": 60
+ },
+ "blind_score": {
+  "hits": 4,
+  "misses": 2,
+  "brier": 0.123,
+  "source": "python3 tools/blindkit.py score (logged in docs/blind_tests/CALIBRATION.csv, test blind-tyc-explore-1)"
+ }
+}
