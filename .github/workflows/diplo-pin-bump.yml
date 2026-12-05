@@ -1,7 +1,8 @@
 name: DIPLO pin bump
 
 # Opens the pull request that moves Transit Trials to a new official DIPLO release (Derek, 2 Dec 2026: DIPLO releases
-# itself, derek/diplo docs/RELEASING.md). Once a day, or by hand with a version. It does what PR #355 did by hand:
+# itself, derek/diplo docs/RELEASING.md). Once an hour (daily until 5 Dec 2026: DIPLO now releases several times a day,
+# so hunts were up to a day behind), or by hand with a version. It does what PR #355 did by hand:
 # new cutoff files copied and registered, DIPLO-built data the scorecard reads (tests/data/single_dip/) copied, the pin moved and re-locked, the deep scorecard record copied from DIPLO's
 # release pull request (not run again), the baseline raised if a number improved. tools/diplo_pin_bump.py does the
 # file work. Then CI runs the full suite on the branch and merges it when green, like any pull request. It is
@@ -9,7 +10,7 @@ name: DIPLO pin bump
 # or a new cutoff file names the star that prompted it and docs/MOTIVATED_BY.md has no row for it yet.
 on:
   schedule:
-    - cron: '37 16 * * *'        # 8:37 AM Pacific
+    - cron: '41 * * * *'         # hourly at :41 (the check is cheap: it stops in seconds when the pin is newest)
   workflow_dispatch:
     inputs:
       version:
@@ -48,6 +49,12 @@ jobs:
           v="${{ inputs.version }}"
           [ -n "$v" ] || v=$(python3 tools/diplo_pin_bump.py check)
           if [ -z "$v" ]; then echo "Pinned DIPLO is the newest official release: nothing to do"; exit 0; fi
+          # one pin bump at a time: a second one opened beside it would conflict on requirements.lock. When the open
+          # one merges, the next hourly run moves straight to the newest release.
+          open=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[] | select(.head.ref | startswith("diplo-pin/")) | .number] | join(" ")')
+          if [ -n "$open" ] && [ -z "${{ inputs.version }}" ]; then
+            echo "Pin bump #$open is still open: waiting for it before moving to $v"; exit 0
+          fi
           # a branch is only "done" when a pull request for it exists (open or merged). A branch left behind
           # without one (the pull request step was refused) is retried: its contents are rebuilt from the release
           if git ls-remote --exit-code origin "refs/heads/diplo-pin/$v" > /dev/null; then
