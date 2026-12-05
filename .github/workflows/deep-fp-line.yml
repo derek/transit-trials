@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [3, 7, 11, 15, 19]   # stars 0..21; this list = the stars lost when the first run's shard 3 lost its runner
+        k: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21]   # stars 0..21 (3, 7, 11, 15, 19 ran in the second run)
     env:
       LCCACHE_DIR: /nonexistent
       MPLBACKEND: Agg
