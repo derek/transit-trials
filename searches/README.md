@@ -193,6 +193,7 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 | [`TTS-0185/`](TTS-0185/) | Hunch test H-0169: do Gaia DR4 orbits tilted 4-10 degrees from edge-on still eclipse in TESS at Gaia's period (same brightness as TTS-0169)? | 2026-12-05 | 11 of 157 (7.0%, 4.0-12.1%) vs 27 of 139 edge-on (19%); chance about 1.8; inconclusive; 7 leads in no list checked |
 | [`TTS-0186/`](TTS-0186/) | TESS check of five bright Gaia transit candidates on no NASA list (ledger B28a) | 2026-12-05 | No dip at Gaia's period in the 4 stars measured well (fake found in all 4); the fifth has too little data (unmeasured); no candidate |
 | [`TTS-0187/`](TTS-0187/) | TESS check of five more bright Gaia transit candidates on no NASA list (ledger B28b) | 2026-12-05 | No dip at Gaia's period in any of the 5 (fake found in all 5); 0 of 9 with TTS-0186; no candidate |
+| [`TTS-0188/`](TTS-0188/) | TESS check of the last four bright Gaia transit candidates on no NASA list (ledger B28c) | 2026-12-05 | No dip at Gaia's period in any of the 4 (fake found in only 2 of 4); 0 of 11 well-measured in the whole bright14 set; no candidate |
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.

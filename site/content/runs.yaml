@@ -5188,3 +5188,27 @@
     - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 1.8-3.6 real, 1.6-2.9 upside down (noise level)"}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d): 5 of 5 found (95% range 57-100%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. Source: searches/TTS-0187/data/numbers.json"
   source: searches/TTS-0187/README.md
+- id: tts0188-gaia-troi-bright14-rows11-14-2026-12-05
+  number: TTS-0188
+  name: "TESS check of the last four bright Gaia transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "The last four of the 14 brightest clean stars (G 12.1-12.3) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list: Gaia-TROI-00945, 01243, 01082, 00975 (rows 11-14 of set bright14 in ops/astrobot/dr4_scout)"
+  result: "No dip at Gaia's period (or 1/3, 1/2, 2/3, 3/2, 2, 3 times it) in any of the four stars; at Gaia's own period the real curve scores no higher than the upside-down one in 2 of 4 and at most 3.8 in all. A planted fake was found in only 2 of 4 (the other two are noisy QLP curves), so only those two count as well measured. Whole bright14 set: 0 of 11 well-measured stars dip (95% range 0-26%), 0 of 13 if the two weak ones are counted. No candidate"
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. Nearly half are on no
+      NASA or TESS list. This run takes the last four of the 14 brightest clean ones and asks whether TESS sees the same dips.
+    why: >-
+      If Gaia's dippers are real, TESS should show them. If it does not, Gaia's period may be wrong or the signal noise, which
+      tells us how much to trust the other unlisted stars before spending time on them.
+    how: >-
+      For each star we found its TESS light curve, searched it for dips at Gaia's period and at simple fractions and multiples of
+      it, and ran the same on an upside-down copy as a control. We planted one fake planet per star to check the search could
+      see one.
+  funnel:
+    - {label: Stars searched, n: 4, note: "Gaia transit candidates on no NASA list; TESS light curves: 2 NASA SPOC, 2 MIT QLP"}
+    - {label: Measured well, n: 2, note: "planted fake found in 2 of 4; the two noisy QLP stars (point scatter 2,200 and 3,600 ppm) are weak measurements"}
+    - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 0.8-3.8 real, 1.8-3.5 upside down (noise level)"}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d), counted found only above the frozen coherent search bar (SDE 14.86): 2 of 4 (95% range 15-85%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. Source: searches/TTS-0188/data/numbers.json"
+  source: searches/TTS-0188/README.md
