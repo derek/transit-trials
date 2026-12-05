@@ -219,6 +219,8 @@ The older pattern, which still suits testing our own method rather than an astro
 
 TTS-0057 failed its own pass mark (C1), which is what such a test is for.
 
+Its successor is **fresh blind set A** ([TTS-0195](../searches/TTS-0195/README.md), 5 Dec 2026): 140 never-used settled TOIs, sealed, graded once per release (0.8, then 0.9) by [GRADING.md](../searches/TTS-0195/GRADING.md).
+
 ## What this kit does not do
 
 - It does not check that a Stage 1 author *obeyed* the walls on the web or in memory; that is by honest disclosure

@@ -30,7 +30,7 @@ jobs:
         run: |
           lost=0; other=0
           for id in $(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[]|select(.conclusion=="failure")|.id'); do
-            if gh api "repos/$REPO/check-runs/$id/annotations" --jq '.[].message' | grep -q "received a shutdown signal"; then lost=$((lost+1)); else other=$((other+1)); fi
+            if gh api "repos/$REPO/actions/jobs/$id/logs" 2>/dev/null | grep -q "received a shutdown signal"; then lost=$((lost+1)); else other=$((other+1)); fi
           done
           echo "jobs that lost their runner: $lost; jobs that failed for another reason: $other"
           if [ "$lost" -gt 0 ]; then
