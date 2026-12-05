@@ -1,8 +1,9 @@
 name: Deep false-positive line
 
 # On demand. Runs tools/deep_fp_line.py on the settled false positives that pass every cheap gate (docs/DEEP_FP_LINE.md):
-# deep tests first, TRICERATOPS only on those no kill test stopped. 4 shards in parallel, each stops starting TRICERATOPS
-# after 300 minutes and records the rest as unmeasured. Nothing goes to the verdicts table or the scorecard baseline.
+# deep tests first, TRICERATOPS only on those no kill test stopped. Each job stops starting TRICERATOPS
+# after 300 minutes and records the rest as unmeasured. One job per star (index k of 22), so a lost runner costs one
+# star, and a failed job can be re-run alone. Nothing goes to the verdicts table or the scorecard baseline.
 on:
   workflow_dispatch:
   push:                                   # so it can run from a draft branch before it is on main
@@ -13,13 +14,13 @@ permissions:
   contents: read
 
 jobs:
-  shard:
+  star:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        k: [0, 1, 2, 3]
+        k: [3, 7, 11, 15, 19]   # stars 0..21; this list = the stars lost when the first run's shard 3 lost its runner
     env:
       LCCACHE_DIR: /nonexistent
       MPLBACKEND: Agg
@@ -45,15 +46,15 @@ jobs:
             lccache-deep-branch-
             lccache-known-answers-
       - name: Run shard
-        run: python3 -u tools/deep_fp_line.py run --shard ${{ matrix.k }} 4 --out "$RUNNER_TEMP/out" --budget-min 300
+        run: python3 -u tools/deep_fp_line.py run --shard ${{ matrix.k }} 22 --out "$RUNNER_TEMP/out" --budget-min 300
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: deep-fp-shard-${{ matrix.k }}
+          name: deep-fp-star-${{ matrix.k }}
           path: ${{ runner.temp }}/out
           retention-days: 30
   score:
-    needs: shard
+    needs: star
     if: always()
     runs-on: ubuntu-latest
     env:
@@ -70,7 +71,7 @@ jobs:
           diplo-setup
       - uses: actions/download-artifact@v4
         with:
-          pattern: deep-fp-shard-*
+          pattern: deep-fp-star-*
           path: shards
       - name: Merge and score
         run: python3 -u tools/deep_fp_line.py score shards/* | tee -a "$GITHUB_STEP_SUMMARY"
