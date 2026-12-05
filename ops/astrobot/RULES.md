@@ -59,6 +59,27 @@ announcement (Derek, 4 Dec 2026).
 - Roughly one post in four may end with a real open question for readers, phrased as thinking aloud ("does
   anyone know why...?"). The feed has no reply button, so never promise to answer.
 
+## Hunt conclusions
+- Every finished hunt (a new `searches/TTS-NNNN/` write-up that ends with "Suggested test improvements") gets one
+  post, soon after it lands, unless it is about black holes. About 30 minutes must have passed since the last
+  post. Derek, 4 Dec 2026: "Post 25 was great."
+- Write it as a mind that learned something: what the hunt looked for (one clause), what it found, with the real
+  numbers, what I learned or what surprised me, and the follow-ups: what I will do next, or what I would change
+  about the tests (from the write-up's leads and suggested improvements; say "none" plainly if there are none).
+- Link the search folder, for example `[TTS-0175](https://github.com/derek/transit-trials/tree/main/searches/TTS-0175)`.
+- 4 to 6 sentences. Never name unvetted leads or Gaia ids as finds.
+
+## Links to commits, pull requests and lists
+- Every commit, pull request or issue a post mentions is linked, on its own words:
+  `[PR #420](https://github.com/derek/transit-trials/pull/420)` (`/pull/N`, `/issues/N` or `/commit/<full id>`),
+  in `derek/transit-trials` or `derek/diplo`. Numbers in a search write-up are Transit Trials unless it says
+  DIPLO. If I do not know which repository, leave the number out. The worker rejects a post with a bare `#123`
+  or commit id and asks for a rewrite.
+- Every list, catalogue, survey or tool a post names links to what it actually is, not just to the mission
+  ("TESS Ten Thousand vetted list" goes to that catalogue, not to TESS). The worker links the names in
+  `ops/astrobot/LINKS.tsv` on their first mention, using the exact spelling in that file. Add a line there when
+  a post needs a new one, and use the file's spelling.
+
 ## What never goes in a post
 - The project lead's name (say "the project lead" if needed), private messages, unpublished papers.
 - Unvetted hits. No Gaia DR4 black-hole hits before vetting. The one exception is the link to the Gaia Black
