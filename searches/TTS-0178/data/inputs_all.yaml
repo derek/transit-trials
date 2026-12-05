@@ -1,0 +1,187 @@
+made: '2026-12-05'
+cases:
+- case: TTC-0026
+  tic: 237290473
+  etv_allow_min: 15.2
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 0.832404162
+    T0: 1956.0474907045855
+    t14_h: 1.6
+    depth: 0.1596
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 0.832404162
+    T0: 1955.6354506443954
+    t14_h: 1.6
+    depth: 0.0584
+    start_source: deepest fold bin away from primary
+- case: TTC-0027
+  tic: 255921197
+  etv_allow_min: 20.6
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 0.8892584993333332
+    T0: 1739.3863366257922
+    t14_h: 2.56
+    depth: 0.0254
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  note: second eclipse is the same dip as the first (T0 differs by 26.0 periods);
+    not counted twice
+- case: TTC-0028
+  tic: 233193944
+  etv_allow_min: 15.0
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 2.5055501099999997
+    T0: 1684.888882983403
+    t14_h: 2.41
+    depth: 0.0482
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 2.5055501099999997
+    T0: 1683.648635678953
+    t14_h: 2.41
+    depth: 0.0054
+    start_source: deepest fold bin away from primary
+- case: TTC-0029
+  tic: 54041318
+  etv_allow_min: 7.8
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 2.0979685299999997
+    T0: 1546.5000144773223
+    t14_h: 2.01
+    depth: 0.0657
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 2.0979685299999997
+    T0: 1545.4615200549724
+    t14_h: 2.01
+    depth: 0.0482
+    start_source: deepest fold bin away from primary
+- case: TTC-0030
+  tic: 324115214
+  etv_allow_min: 4.3
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 1.1230737943333333
+    T0: 1602.3055819968424
+    t14_h: 1.08
+    depth: 0.0416
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 1.1230737943333333
+    T0: 1601.7496604686473
+    t14_h: 1.08
+    depth: 0.0311
+    start_source: deepest fold bin away from primary
+- case: TTC-0031
+  tic: 399694500
+  etv_allow_min: 10.0
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 0.9443251813333333
+    T0: 1386.4922674934337
+    t14_h: 0.91
+    depth: 0.0192
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 0.9443251813333333
+    T0: 1386.0248265286737
+    t14_h: 0.91
+    depth: 0.0136
+    start_source: deepest fold bin away from primary
+- case: TTC-0032
+  tic: 470124714
+  etv_allow_min: 13.8
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 5.519399999999999
+    T0: 1795.9377468087484
+    t14_h: 5.3
+    depth: 0.0639
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 5.519399999999999
+    T0: 1798.5042678087484
+    t14_h: 5.3
+    depth: 0.1237
+    start_source: deepest fold bin away from primary
+- case: TTC-0033
+  tic: 418292424
+  etv_allow_min: 15.3
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 3.3637775746666665
+    T0: 1819.2389057211246
+    t14_h: 3.23
+    depth: 0.1418
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 3.3637775746666665
+    T0: 1817.5738358216647
+    t14_h: 3.23
+    depth: 0.0309
+    start_source: deepest fold bin away from primary
+- case: TTC-0034
+  tic: 427240420
+  etv_allow_min: 3.4
+  etv_source: 'case.yaml timing swing: 2 x amplitude (Metronome rule in docs/gaia_dr4_n6_windows/inputs.yaml)'
+  signals:
+  - name: primary
+    P: 1.388416198
+    T0: 1739.423584799181
+    t14_h: 1.33
+    depth: 0.113
+    start_source: BLS on TESS light curve (scripts/starts.py)
+  - name: secondary
+    P: 1.388416198
+    T0: 1740.110850817191
+    t14_h: 1.33
+    depth: 0.0707
+    start_source: deepest fold bin away from primary
+- case: TTC-0036
+  tic: 358943696
+  signals:
+  - name: transit
+    P: 13.5534502386
+    T0: 1773.2264197604215
+    t14_h: 8.7
+    depth: 0.010265948152135287
+    start_source: BLS on TESS light curve
+- case: TTC-0037
+  tic: 190721237
+  signals:
+  - name: transit
+    P: 12.92667121987
+    T0: 1520.555980938245
+    t14_h: 3.5
+    depth: 0.003322232048033861
+    start_source: BLS on TESS light curve
+- case: TTC-0039
+  tic: 270341214
+  signals:
+  - name: transit
+    P: 29.75398827646
+    T0: 1333.4011433930482
+    t14_h: 8.0
+    depth: 0.004809702366609687
+    start_source: BLS on TESS light curve
+- case: TTC-0041
+  tic: 150299840
+  signals:
+  - name: transit
+    P: 19.47221263845
+    T0: 1328.324560870312
+    t14_h: 7.3
+    depth: 0.005639052432123745
+    start_source: BLS on TESS light curve

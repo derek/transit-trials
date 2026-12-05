@@ -1,0 +1,46 @@
+{
+ "archive": "Gaia DR4 epoch photometry from ESA bulk Parquet files (cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/); ESA DataLink returned an empty reply; TESS light curves via lccache",
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "fetched_utc": "2026-12-05T03:41Z",
+ "git_sha": "eef28b6d3cba3ddd1db03a1b7ceb31e679fc3d7e",
+ "git_dirty": true,
+ "inputs": {
+  "searches/TTS-0148/data/dr4_ids.csv": "ded5917112cb5923da080bd5b3b37128c6e5b6310f21a0ff384e50ffc8490f32",
+  "searches/TTS-0178/data/inputs_all.yaml": "00e6e715f9a2012ef57f39f9d78ac218cbdff7fa867773a0e46cbb6e882f79a6",
+  "searches/TTS-0178/data/ephem_all.json": "918e72967cca5e1849f2f8bd990919230fd3c93e7f926a08d94c56f3a9dc2fe4",
+  "searches/TTS-0178/data/n6_results.json": "872d4a7a2fdc8aafdc23ad8d9bccbf7426167a0982cd651665ea384954e5ea9e",
+  "searches/TTS-0178/data/not_run.json": "795cbe9d7c577875cbb771cd36bd851038a95be728c621006aeab3b70d7a0d0f",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0026.csv.gz": "e46b5a4b3183b3b1a545687c69614876ac3ccb512b03ad0161ff7d527370a2ca",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0027.csv.gz": "f2333311d879c02f7d1145d2cfb5b3615e831b189cbe4b52eb1e0cbd88785b42",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0028.csv.gz": "ee4c33f87677983c170e420376882890e2f90c858206ad9a647c7c40c3e83b2d",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0029.csv.gz": "f9e35463bdc675a74f879428d4bc83420d5fc0e7434aa0a281cb7966d62d11a6",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0030.csv.gz": "1ff4e493d31f2b7f4e9210a0dba3e740330cec4e1d6acde8b65944dc8a9be5fc",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0031.csv.gz": "6cbed4cd6e10834219007bce29fe2c6348391fafafdf0d00117faf27666f28e8",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0032.csv.gz": "a5607d24b34ceefd4ba18e1112820ec9d0a0b22d32ab9af7a4ccfed3c906a052",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0033.csv.gz": "f646bbade14c541d7ac17bf988c4b0d7cdda4b3406cdc5eabc31fb2ad1db9ed9",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0034.csv.gz": "4938fc35091a7a6c31969d3dc6998fb1ad50d5fa92bf39a14f1e06448448fc4f",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0035.csv.gz": "fd882252a1d9876fc26fa300aa84f8c7b7eed1ce3614ed59453d53bb0364e74a",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0036.csv.gz": "d7ec8ceac3b7802a260d24ee385ee4e0bb1438f95b33f7774ca79e2d531c0808",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0037.csv.gz": "726b75aae9171388c46ed0f55271b535e9ace7b502d491e4fdfa24e687cb0ac9",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0038.csv.gz": "c38e086163e2bb0ea5d246ebf4efbdb4a3de04e73273a712d803c6c87ccf8eaa",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0039.csv.gz": "e39cce6b40c003e52283ea6c58bf99338e1dbe82e24716cd93ac8352faf3ae6c",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0040.csv.gz": "51afbe277b6f3b0d93b69c939234e266a74c6ade68641e350ec77ffb635350d5",
+  "searches/TTS-0178/data/epoch_photometry/ep_TTC-0041.csv.gz": "8988fec7a3396fcab07a59d910a5b63928926ca9523868161818f8022a5e5b00"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "see venv",
+  "pandas": "see venv",
+  "pyarrow": "see venv",
+  "astropy": "see venv"
+ },
+ "python": "3.12",
+ "sample": "gaia-dr4-n6-cases-26-41",
+ "tools": "docs/gaia_dr4_n6_windows/ephem.py + windows.py (no calibration file; test N6 frozen 2026-11-26); DIPLO not installed (no vetting gates used)",
+ "unmeasured": 8,
+ "utc": "2026-12-05T04:05:00Z",
+ "verdict_run": "2026-12-05_gaia-dr4-n6-cases-26-41_728778"
+}
