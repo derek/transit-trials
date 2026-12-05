@@ -1,0 +1,42 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "git_sha": "adb78ad802076bfcc9eda239182999819e8998d8",
+ "git_dirty": true,
+ "inputs": {
+  "data/classes.csv": "2a08009b747b84215660a2c9fe7fd145ac1f32acc8b790a72537fada0b3d4b3d",
+  "data/control.csv": "fba79ca61f815e087a7af0f2bc6339fd942bfc4b76c9d9e08201f2d8bdf8ab6e",
+  "data/gaia_all.csv": "2a1c0432933aec259eb7d7dd8ae54c31a55787b135a792fc646465e81adcb2f7",
+  "data/numbers.json": "060ad289f55d2024ae07688af7c93a620e84f99db89f7dfcff37e7b9b21f4c7b",
+  "data/sample286.csv": "1bddda29fd13e34063c907c781e878969e59653809b2ea454c49585b11637d71",
+  "data/stars.csv": "cd2c032fa889530968f2eb2e9c7853a7d2622bb2dec4891dd01f40727403fff7",
+  "data/vsx_all.csv": "d48b96b6231376fef8aaf988d0114203218778aa1b627359070b500288aac6ee"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "ctl.py; ctl2.py; batch.py; analyse.py; s05_record.py",
+ "sample": "tts0184-h0166-speed-only-variability",
+ "unmeasured": 0,
+ "utc": "2026-12-05T09:56:00Z",
+ "verdict_runs": [
+  "2026-12-05_tts0184-h0166-speed-only-variability_08c290"
+ ],
+ "sources": "VSX via HEASARC aavsovsx; Gaia DR3 via ESA TAP; TIC via MAST; all fetched 2026-12-05 ~09:50Z"
+}
