@@ -1,0 +1,32 @@
+{
+ "archive": "Gaia scout lists (ops/astrobot/dr4_scout); TIC via MAST; TESS SPOC and QLP via lccache; sector lists MAST",
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "git_sha": "79d71b5e5f7fbacbbe146b048981d5e98d45a9fd",
+ "git_dirty": true,
+ "inputs": {
+  "searches/TTS-0187/data/sample.csv": "92b03c29d691dcb046f1f37b445940cc255d4d30c08839e85545e6869d8b6d6a",
+  "searches/TTS-0187/data/shortlist.csv": "69ecf6b84b1199f7fda02840b038a21da13626f57e0ea87dedcae6faef1c80e1",
+  "searches/TTS-0187/data/search.jsonl": "5c8275d3ae126d07bf2060da68aae632086825ab3af207862ebfb783868fabbd",
+  "searches/TTS-0187/data/fold.csv": "df56732ea81bde82d4f2704b171e7d939fb18f32d420e90d1be71573ca392abf",
+  "searches/TTS-0187/data/numbers.json": "c2c441a21213584c17dde95515f0669d996c35db875544b1cfb27f9b5ccf271f"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "diplo": "0.5.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "pyyaml": "6.0.4"
+ },
+ "python": "3.13",
+ "sample": "gaia-troi-bright14-rows6-10",
+ "utc": "2026-12-05T12:44:33Z",
+ "command": [
+  "scripts/s01_tic.py",
+  "scripts/s02_search.py",
+  "scripts/s03_fold.py"
+ ]
+}
