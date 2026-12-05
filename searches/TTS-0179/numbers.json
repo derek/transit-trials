@@ -1,0 +1,123 @@
+{
+ "stars_in_slice": 30,
+ "dr4_match": {
+  "source_id": 25,
+  "none": 5
+ },
+ "stars_with_dr4_windows": 15,
+ "stars_searched_qlp": 19,
+ "unmeasured": {
+  "Unavailable: no TESScut light curve (star not in any TESS se": 11
+ },
+ "qlp_sectors": 139,
+ "cutoffs_from_null": {
+  "short_lt6h": 15.0,
+  "long_6h_plus": 10.155986174936938
+ },
+ "events_real": 120,
+ "events_null": 128,
+ "real_pass_quality_gates": 1,
+ "null_pass_quality_gates": 3,
+ "real_first_fail_counts": {
+  "C2": 77,
+  "C5": 26,
+  "C6": 7,
+  "C3": 5,
+  "C7": 2,
+  "C9": 1,
+  "C8": 1
+ },
+ "real_in_window_pass_gates": [
+  {
+   "tic": 265174375,
+   "t": 1956.560323079427,
+   "dur_h": 8.0,
+   "amp": 0.006040001285245282,
+   "ses": 7.963603236593047,
+   "window_conj": "B",
+   "window_dt_d": -69.0924635568324,
+   "window_half_d": 136.9106924987403
+  }
+ ],
+ "null_in_window_pass_gates": 1,
+ "real_above_cutoff": [],
+ "null_above_cutoff": 0,
+ "windows_narrow_with_data_at_centre": 7,
+ "stars_with_narrow_window_data_at_centre": 4,
+ "stars_with_any_data_at_a_predicted_centre": 7,
+ "fakes": {
+  "jupiter": {
+   "found": 8,
+   "planted": 19,
+   "wilson95": [
+    0.231,
+    0.637
+   ],
+   "found_before_gates": 13,
+   "first_fail": {
+    "not found": 6,
+    "C5": 2,
+    "C8": 2,
+    "C2": 1
+   },
+   "depth_pct_median": 2.269666821253196
+  },
+  "saturn": {
+   "found": 3,
+   "planted": 19,
+   "wilson95": [
+    0.055,
+    0.376
+   ],
+   "found_before_gates": 8,
+   "first_fail": {
+    "not found": 7,
+    "C5": 4,
+    "C2": 2,
+    "C6": 1
+   },
+   "depth_pct_median": 1.5887667748772372
+  }
+ },
+ "expected_transits_seen": {
+  "with_dr4_tilts": 0.043,
+  "random_tilts": 0.011,
+  "top5_star_p_times_cover": [
+   [
+    0.0413,
+    230380895,
+    86.92,
+    2.55,
+    1.0
+   ],
+   [
+    0.0007,
+    461338153,
+    null,
+    null,
+    0.28
+   ],
+   [
+    0.0003,
+    188267747,
+    95.44,
+    1.74,
+    0.12
+   ],
+   [
+    0.0002,
+    406317882,
+    null,
+    null,
+    0.08
+   ],
+   [
+    0.0002,
+    337298125,
+    null,
+    null,
+    0.12
+   ]
+  ]
+ }
+}

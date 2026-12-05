@@ -1,0 +1,44 @@
+{
+ "calibration": {
+  "calibration/single_transit_gates_v4.yaml": "5c94a19dc615dede459891c67953c768c3f3a5f41954bc816682219c2e3a47f9"
+ },
+ "command": [
+  "-"
+ ],
+ "gaia_orbits": "Gaia DR4 windows from TTS-0155 data/windows.csv (DR4 nss_two_body_orbit bulk Parquet)",
+ "git_dirty": true,
+ "git_sha": "f60f7d7000454a9c791555019e58d0a9f57a462b",
+ "inputs": {
+  "searches/TTS-0042/data/coverage.csv": "4cf535a9e55d4889b9d2d5f588d56d0aff75671865ec5491871023babffa26a0",
+  "searches/TTS-0179/data/inject.jsonl": "9cc3542531e26a7caced564cfb7438ee8bb0d43bb822f100e66ee2fc48407926",
+  "searches/TTS-0179/data/sample_all_solutions.csv": "3bfb20dfea366936930a717479cf4641cb5f1a2b237ea59208191afc17088953",
+  "searches/TTS-0179/data/search.jsonl.gz": "12c65cc10271f87e3a4feb2593d9a1e141924a7d84583c4effca0c7cdc153662",
+  "searches/TTS-0179/data/windows.csv": "5c96c59b9a9ebd3ac5e5a23573caa77b3f56e52b74193c977f3e61ed3b9b86f4"
+ },
+ "light_curves": "TESScut 15x15 px full-frame cutouts (MAST TESScut) via lccache.tesscut, 3x3 px aperture (scripts/s01_tesscut.py)",
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_tesscut.py; s02_search.py; s03_inject.py; s04_analyse.py; s05_verdicts.py; s06_expect.py",
+ "sample": "gaia-dr4-lowmass-companions-tesscut-s2",
+ "unmeasured": 11,
+ "utc": "2026-12-05T04:45:03Z",
+ "verdict_runs": [
+  "2026-12-05_gaia-dr4-lowmass-companions-tesscut-s2_2e3ec2",
+  "2026-12-05_gaia-dr4-lowmass-companions-tesscut-s2_1e46bb"
+ ]
+}
