@@ -1,9 +1,9 @@
 # Blind exploration of TYC 7188-1606-1 -- Stage 1 (written 2026-12-05, before any TESS or Gaia DR4 data was opened)
 
-**Walls (Derek, 5 Dec 2026):** no literature, no SIMBAD names or bibliography, no papers/ADS/arXiv, no web search about the star,
-no VSX, no ExoFOP/TOI, no NASA planet tables, no Gaia exoplanet/BH candidate lists, no other threads' notes on it, until Derek says so.
+**Walls (the project lead, 5 Dec 2026):** no literature, no SIMBAD names or bibliography, no papers/ADS/arXiv, no web search about the star,
+no VSX, no ExoFOP/TOI, no NASA planet tables, no Gaia exoplanet/BH candidate lists, no other threads' notes on it, until the project lead says so.
 Allowed: TESS light curves, Gaia DR4 tables on the blindkit allow-list, TIC basics.
-The star name Derek gave (a Tycho-2 id) was turned into ids by cross-match tables only (ids in, ids out). The TIC row was read for
+The star name the project lead gave (a Tycho-2 id) was turned into ids by cross-match tables only (ids in, ids out). The TIC row was read for
 a few numbers, and its name columns were not printed.
 
 ## What was opened in Stage 1
