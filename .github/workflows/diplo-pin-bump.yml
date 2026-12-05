@@ -48,8 +48,14 @@ jobs:
           v="${{ inputs.version }}"
           [ -n "$v" ] || v=$(python3 tools/diplo_pin_bump.py check)
           if [ -z "$v" ]; then echo "Pinned DIPLO is the newest official release: nothing to do"; exit 0; fi
+          # a branch is only "done" when a pull request for it exists (open or merged). A branch left behind
+          # without one (the pull request step was refused) is retried: its contents are rebuilt from the release
           if git ls-remote --exit-code origin "refs/heads/diplo-pin/$v" > /dev/null; then
-            echo "Branch diplo-pin/$v already exists: its pull request is open or done"; exit 0
+            n=$(gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:diplo-pin/$v&state=all" --jq 'length')
+            if [ "$n" != "0" ]; then
+              echo "Branch diplo-pin/$v already has a pull request: nothing to do"; exit 0
+            fi
+            echo "Branch diplo-pin/$v exists with no pull request: rebuilding it and trying again"
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "Moving to DIPLO $v"
@@ -100,7 +106,8 @@ jobs:
           git checkout -b "$b"
           git add -A
           git commit -q -m "Move to DIPLO $v (pin-bump bot)" -m "Cutoff files: ${{ steps.apply.outputs.new_cal }}. Deep scorecard copied from DIPLO's release pull request, not run again. See the pull request."
-          git push -q origin "$b"
+          # --force only ever replaces this bot's own branch, and only when it has no pull request (checked above)
+          git push -q --force origin "$b"
           n=$(gh api repos/${{ github.repository }}/pulls -f title="Move to DIPLO $v" -f head="$b" -f base=main \
                 -F body=@"$RUNNER_TEMP/body.md" --jq .number)
           echo "Opened #$n"
