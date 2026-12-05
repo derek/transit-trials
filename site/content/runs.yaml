@@ -5388,3 +5388,29 @@
     - {label: False positives, n: 60, note: "20 big or old host, 5 long transit, 15 restless, 20 ordinary"}
   completeness: "Not a search. Rules, quotas and grading are pre-registered (searches/TTS-0195/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0195/README.md
+
+- id: tts0196-gaia-rejected-transit-bright10-2026-12-05
+  number: TTS-0196
+  name: "TESS check of the ten brightest Gaia transit candidates that Gaia's own review rejected"
+  date: 2026-12-05
+  kind: stars
+  sample: "The ten brightest stars (G 9.0-11.5) among the 71 Gaia transit candidates that Gaia's reviewers marked REJECTED and that are on no TOI, CTOI or NASA list"
+  result: "No planet candidate. 6 of 10 stars dip at Gaia's period or a simple fraction of it (60%, 95% range 31-83%), and 5 of those are eclipsing pairs of stars (4 already in eclipsing-pair lists, 1 not in any list we read, so the rejections were right). The sixth, TIC 344947332, shows two 0.9% dips in one TESS sector and nothing convincing in later sectors: an unconfirmed signal, not tested further. 4 stars show no dip at Gaia's period."
+  intro:
+    what: >-
+      Gaia's space telescope lists about a thousand stars that seem to dim regularly, as if a planet crossed in front of them.
+      Gaia's own reviewers marked 71 of the ones that no NASA list carries as rejected.
+    why: >-
+      If a rejection was too strict, a real planet could be hiding among them. If TESS shows the rejected stars are
+      mostly pairs of stars, the reviewers' call is confirmed and we know how far to trust the list.
+    how: >-
+      For each of the ten brightest we fold TESS's light curve at the period Gaia gave and at simple fractions and
+      multiples, in the real data and in an upside-down copy (noise looks the same either way), and plant one made-up
+      planet to check the test can see a dip. Any dip then gets odd/even, second-dip and known-eclipsing-pair list checks.
+  funnel:
+    - {label: Stars searched, n: 10, note: "Gaia-rejected transit candidates on no NASA list; TESS light curves: 10 NASA SPOC (plus MIT QLP for one extra look)"}
+    - {label: "Dip at Gaia's period or a simple fraction in TESS", n: 6, note: "upside-down fold never above 5.6 signal-to-noise"}
+    - {label: "Passes odd/even, second-dip and known-pair checks", n: 0, note: "5 are eclipsing pairs; TIC 344947332 (two dips in one sector, not reproduced in later sectors) is only an unconfirmed signal and was not tested further"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 8 of 10 stars (missed in TIC 120674423 and in the eclipsing pair TIC 244352837). TRICERATOPS not run: no star survived the cheap tests. Source: searches/TTS-0196/data/numbers.json"
+  source: searches/TTS-0196/README.md
