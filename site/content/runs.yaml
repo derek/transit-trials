@@ -5388,6 +5388,31 @@
     - {label: False positives, n: 60, note: "20 big or old host, 5 long transit, 15 restless, 20 ordinary"}
   completeness: "Not a search. Rules, quotas and grading are pre-registered (searches/TTS-0195/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0195/README.md
+- id: tts0197-h0172-mirror-phase-2026-12-05
+  number: TTS-0197
+  name: "Hunch test: does the upside-down check leave a mirror bump where the real dips are?"
+  date: 2026-12-05
+  kind: stars
+  sample: "The 13 stars in the Gaia edge-on orbit slices TTS-0169, TTS-0170 and TTS-0172 whose upside-down light curve matched Gaia's orbit period; 9 of them also have a real match and could be compared"
+  result: "Held up as a lead only. In 6 of the 9 testable stars (67%, 95% range 35-88%) the upside-down match sits within 0.05 of an orbit cycle of the real eclipses, against about 1 of 9 by chance; 8 of 72 shuffled pairings agreed (11%). The bump sits right beside the dip, so it may be a side effect of flattening the light curve, not a real echo. No candidate"
+  intro:
+    what: >-
+      Our searches run every light curve twice, once right way up and once upside down. The upside-down run is a control
+      that should find nothing. In three Gaia edge-on orbit slices it matched Gaia's orbit period in 13 stars, more than chance.
+      The idea: a real eclipse might leave a faint mirror bump at the same place in the orbit.
+    why: >-
+      If the control echoes real eclipses, then its matches are a clue that an eclipse is really there, and our noise
+      cutoffs, which are set from the control, may be slightly too strict for stars with very deep dips.
+    how: >-
+      For each star with both a real and an upside-down match, we compared where in the orbit each one sits, using the files
+      the earlier searches saved. Agreement within 0.05 of a cycle was written down as the bar before the run; random places
+      would agree with chance 0.10. No light curves were re-read.
+  funnel:
+    - {label: Stars searched, n: 13, note: "stars with an upside-down match at Gaia's period in slices 2-4; saved results re-read, no new light curves"}
+    - {label: Testable (a real match too), n: 9, note: "4 had no real match: unmeasured for this test"}
+    - {label: Upside-down match within 0.05 cycle of the real dips, n: 6, note: "67%, 95% range 35-88%; about 0.9 expected by chance; shuffled pairings 8 of 72 (11%)"}
+  completeness: "Not a transit search, so no fake-dip test. The comparison uses the search's own peak times, which can be off by a few hundredths of a cycle, and the flattening explanation was not tested. Source: searches/TTS-0197/data/phase_gaps.csv"
+  source: searches/TTS-0197/README.md
 
 - id: tts0196-gaia-rejected-transit-bright10-2026-12-05
   number: TTS-0196
