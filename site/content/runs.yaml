@@ -4704,6 +4704,33 @@
     - {label: "Decoy orbits (random timing phase) fitting as well", n: 44, note: "of 300 (15%, 95% range 11-19%): the check is weak"}
   completeness: "Not a search, so no fake-dip test. The control is 300 decoy timing orbits and 100 trials varying the orbit's period, amplitude, eccentricity and the pair's mass; the orbit's periastron time and orientation errors were not varied (unmeasured). Gaia's individual position measurements (86 passes) were downloaded but not fitted (unmeasured, queued). Source: searches/TTS-0168/data/results.json"
   source: searches/TTS-0168/README.md
+- id: tts0181-carousel-dr4-epoch-orbit-2026-12-05
+  number: TTS-0181
+  name: "Carousel (TIC 300560295): our own orbit fit to Gaia DR4's star positions"
+  date: 2026-12-05
+  kind: stars
+  sample: "Follow-up, not a new search: one triple-star candidate, Carousel (case TTC-0006), and Gaia DR4's 81 position passes for it (66 usable); controls are 150 resamplings, 100 shuffled-scatter copies and 7 leave-one-year-out fits"
+  result: "Fitting an orbit ourselves, from scratch, to Gaia's individual positions gives a 5.76-year orbit with a 7.1 milliarcsecond loop, matching the eclipse-timing forecast and Gaia's own solution; the tilt (109.3 degrees) is 0.2 to 1.4 degrees above the forecast range. The loop and distance also need a speed swing of at least about 10 km/s, above Gaia's own speed figure of 8.5. Carousel's tier is unchanged"
+  intro:
+    what: >-
+      Carousel is a Sun-like star with two cooler stars eclipsing each other beside it. Their eclipse times say the pair
+      circles the bright star every 5.8 years. Gaia's new data release (2 December 2026) published its own orbit for the
+      star; here we fit the raw position measurements ourselves.
+    why: >-
+      Gaia's orbit is one team's fit. Fitting the same positions from scratch, without looking at Gaia's answer, shows
+      whether the orbit is really in the data and whether the one number that missed our forecast, the orbit's tilt, is
+      Gaia's choice or the data's.
+    how: >-
+      We combine each of Gaia's 66 usable passes into one position along its scan direction, fit a moving, orbiting star
+      with the period free, then resample the passes, shuffle the leftover scatter as a control, and leave each year out
+      in turn. It is a one-star check, so there is no upside-down light-curve run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 300560295 (Carousel), Gaia DR4 5268829762908402560"}
+    - {label: Gaia passes with usable readings, n: 66, note: "of 81 (15 had no reading Gaia used); 2014.9 to 2020.0"}
+    - {label: "Orbit numbers inside the eclipse-timing forecast", n: 2, note: "period 5.76 yr and loop 7.09 mas; the tilt, 109.34 degrees, is outside (forecast 108.0 to 108.9)"}
+    - {label: "Shuffled-scatter copies that fit as well as the real data", n: 0, note: "of 100: best copy improves chi-square by 218,238 against 494,072 for the real data"}
+  completeness: "Not a search, so no fake-dip test. Errors come from 150 resamplings of the passes and cover the fit only, not scan-angle or timing errors; chi-square is 78 for 54 degrees of freedom. The fit does not use the eclipse timings, and a joint fit is not done (unmeasured, queued). Source: searches/TTS-0181/data/results.json"
+  source: searches/TTS-0181/README.md
 - id: gaia-dr4-edgeon-orbits-eclipses-s2
   number: TTS-0169
   name: Do Gaia DR4's short wobble orbits hide eclipsing star pairs? (slice 2, the next 160 edge-on orbits)
