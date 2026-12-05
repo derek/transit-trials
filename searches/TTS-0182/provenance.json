@@ -1,0 +1,45 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_epoch_astrometry": "ESA bulk Parquet https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample region 8100 file _004 (Gaia DR4), read 5 Dec 2026 ~07:50 UTC",
+ "git_dirty": true,
+ "git_sha": "453a6e50689ff492f59a4dfdf08c26feb3dc3c8e",
+ "inputs": {
+  "data/boot_ccd_errors_only.json": "c9b664a16f8b8454d769307f21ad676b3ac8ed19be5478aef4fa04f5f6877c29",
+  "data/boot_with_excess_noise.json": "0c4bd056385ca5839928501c24bca879da5e015814fb6c095547169ab3d1fe8e",
+  "data/dr4_epoch_astrometry_4760746504864058112.parquet": "76f855fae44012f13ca60594ba4d4048ca02695d4a07b44d572cf8e11cf3e039",
+  "data/fit_ccd_errors_only.json": "b28be635dc93c2bfcdd1e9bc11c68736eb5eab89f726d8db781833ff3a916829",
+  "data/fit_ccd_errors_only.log": "194337b008c4da5f33efab627c3e25fdbb617e48e8eb4dbb2abb203ff82be33b",
+  "data/fit_with_excess_noise.json": "6d4c80e1eb6842cd4c0b1e09d98abf403b9da7e1c55f4647f7f1dd2f9630b30f",
+  "data/fit_with_excess_noise.log": "851b23fd992d7be5f0a347b7d4f0c445d012064d27aacb7e8216ac053b9c0bc1",
+  "data/passes_ccd_errors_only.npz": "d90b7bfa11ecb8cf7be3210754a98c4dca8f5d1d869f486ade0afcc9a03ec078",
+  "data/passes_with_excess_noise.npz": "f9530f28c57534a1967a2a4e54ce0937d83b4477fbfdb99943487e0a16d32479",
+  "data/results.json": "cc4da3731bec6ab533c571f5780b0821389d2258aa8a37d60de2bff5abc6ffb9"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_load.py ea.parquet; s02_fit.py; s03_boot.py; s04_compare.py; s05_record.py",
+ "sample": "tts0182-metronome-dr4-epoch-orbit",
+ "unmeasured": 0,
+ "utc": "2026-12-05T07:44:43Z",
+ "verdict_runs": [
+  "2026-12-05_tts0182-metronome-dr4-epoch-orbit_177508"
+ ]
+}

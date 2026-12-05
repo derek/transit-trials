@@ -4731,6 +4731,33 @@
     - {label: "Shuffled-scatter copies that fit as well as the real data", n: 0, note: "of 100: best copy improves chi-square by 218,238 against 494,072 for the real data"}
   completeness: "Not a search, so no fake-dip test. Errors come from 150 resamplings of the passes and cover the fit only, not scan-angle or timing errors; chi-square is 78 for 54 degrees of freedom. The fit does not use the eclipse timings, and a joint fit is not done (unmeasured, queued). Source: searches/TTS-0181/data/results.json"
   source: searches/TTS-0181/README.md
+- id: tts0182-metronome-dr4-epoch-orbit-2026-12-05
+  number: TTS-0182
+  name: "Metronome (HD 34001): our own orbit fit to Gaia DR4's star positions"
+  date: 2026-12-05
+  kind: stars
+  sample: "Follow-up, not a new search: one triple-star candidate, Metronome (case TTC-0002), and Gaia DR4's 85 position passes for it (71 usable); controls are 150 resamplings, 100 shuffled-scatter copies and 7 leave-one-year-out fits"
+  result: "Fitting an orbit ourselves, from scratch, to Gaia's individual positions gives a 621-day orbit with a 1.22 milliarcsecond loop, matching the eclipse-timing orbit (623 days) and Gaia's own solution; the tilt (81.9 degrees) is 2.4 degrees above the three-star model's. The loop size says the third star gives about 13% of the light (11% to 14%), close to the 15% an ordinary star of its mass would give. Metronome's tier is unchanged"
+  intro:
+    what: >-
+      Metronome is a bright pair of stars that eclipse each other every 3.96 days. The eclipses arrive early and late on a
+      623-day cycle, which we read as a third star of about one Sun pulling the pair around. Gaia's new data release
+      (2 December 2026) published its own orbit for the star; here we fit the raw position measurements ourselves.
+    why: >-
+      Gaia's orbit is one team's fit. Fitting the same positions from scratch, without looking at Gaia's answer, shows
+      whether the orbit is really in the data. The size of the loop also says how much light the third star gives, which
+      the eclipses could not tell us.
+    how: >-
+      We combine each of Gaia's 71 usable passes into one position along its scan direction, fit a moving, orbiting star
+      with the period free, then resample the passes, shuffle the leftover scatter as a control, and leave each year out
+      in turn. It is a one-star check, so there is no upside-down light-curve run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 55369219 (Metronome), Gaia DR4 4760746504864058112"}
+    - {label: Gaia passes with usable readings, n: 71, note: "of 85 (14 had no reading Gaia used); 2014.9 to 2020.0"}
+    - {label: "Orbit numbers inside the eclipse-timing forecast", n: 3, note: "period 621.2 d, eccentricity 0.274 and loop 1.22 mas; the tilt, 81.90 degrees, is 2.4 degrees above the model's outer-orbit 79.47"}
+    - {label: "Shuffled-scatter copies that fit as well as the real data", n: 0, note: "of 100: best copy improves chi-square by 9,043 against 22,114 for the real data"}
+  completeness: "Not a search, so no fake-dip test. Errors come from 150 resamplings of the passes and cover the fit only, not scan-angle or timing errors; chi-square is 59 for 59 degrees of freedom. The fit does not use the eclipse timings, and a joint fit is not done (unmeasured, queued). The third star's light share depends on the three-star model's masses. Source: searches/TTS-0182/data/results.json"
+  source: searches/TTS-0182/README.md
 - id: gaia-dr4-edgeon-orbits-eclipses-s2
   number: TTS-0169
   name: Do Gaia DR4's short wobble orbits hide eclipsing star pairs? (slice 2, the next 160 edge-on orbits)
