@@ -2200,3 +2200,11 @@ def test_email_pattern_skips_package_versions():
     assert not site_build.EMAIL.search('"code_version": "transit@0.2.0"')
     assert site_build.EMAIL.search('contact someone@example.org')
     assert site_build.EMAIL.search('a.b+c@mail.example.co.uk')
+
+
+def test_system_sim_page_has_player_and_data():
+    """TTC-0043's nested-orbits player: the page carries its mount point and the copied data file."""
+    page = read('cases', 'ttc-0043', 'index.html')
+    assert 'id="system-sim"' in page and 'system.js' in page
+    data = json.loads(read('cases', 'ttc-0043', 'system-sim.json'))
+    assert len(data['panels']) == 6 and len(data['stars']) == 7 and data['note']

@@ -607,6 +607,13 @@ def load_cases(site, tests):
         if os.path.exists(oj):
             c['orbit_sim'] = check_orbit_sim(json.load(open(oj, encoding='utf-8')), folder)
             c['orbit_sim']['url'] = repo_href(site, folder, 'orbit-sim.json')
+        sj = os.path.join(d, 'system-sim.json')    # nested orbits of a system of three or more stars (TTC-0043)
+        c['system_sim'] = None
+        if os.path.exists(sj):
+            c['system_sim'] = json.load(open(sj, encoding='utf-8'))
+            c['system_sim']['url'] = repo_href(site, folder, 'system-sim.json')
+            if not c['system_sim'].get('panels') or not c['system_sim'].get('note'):
+                raise SchemaError(f'cases/{folder}/system-sim.json: needs "panels" and "note"')
         qj = os.path.join(d, 'quad-sim.json')
         c['quad_sim'] = None
         if os.path.exists(qj):
@@ -1127,7 +1134,7 @@ def copy_case_assets(cases, site):
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
-        for sim in ('orbit-sim.json', 'quad-sim.json'):
+        for sim in ('orbit-sim.json', 'quad-sim.json', 'system-sim.json'):
             oj = os.path.join(ROOT, 'cases', c['folder'], sim)
             if os.path.exists(oj):
                 shutil.copy(oj, os.path.join(dst, sim))

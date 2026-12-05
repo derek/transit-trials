@@ -907,3 +907,14 @@ details.fold { margin-top: 8px; }
 @media print { .rgauge { break-inside: avoid; } }
 @media (max-width: 600px) { .rtri-head .rv { text-align: left; } }
 body.embed{padding:12px;margin:0}.embedfoot{margin:8px 0 0}
+
+/* nested-orbits player for a system of three or more stars (TTC-0043) */
+.syswrap { margin-top: 16px; }
+.syswrap .sysctl { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.syswrap .sysctl input[type=range] { flex: 1 1 220px; }
+.syswrap .sysgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
+.syswrap figure, .syswrap .syspn { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.syswrap svg, .syswrap canvas { width: 100%; height: auto; display: block; background: #0b0f1a; border-radius: 8px; margin: 4px 0; }
+.syswrap .sysnow { color: var(--muted); }
+.syswrap table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.syswrap th, .syswrap td { text-align: left; padding: 3px 8px 3px 0; vertical-align: top; }
