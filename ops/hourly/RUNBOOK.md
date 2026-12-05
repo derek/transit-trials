@@ -93,6 +93,15 @@ docs/PLATFORM_CREDIT.md.
 - Read `/mnt/project-files/hourly-searches/LEDGER.md`, project memory, `searches/README.md` and `site/content/runs.yaml`
   in derek/transit-trials. Never repeat a search already listed there (same method on the
   same kind of star in the same region/sample).
+- **Hunch leads (Derek, 5 Dec 2026), at most one run in four.** `LEDGER.md` has a section "Hunch leads": one line per
+  hunch that an earlier hunt wrote in its README (section 3c). First look at the last three hunt lines under "Done"
+  (skip review and thread lines). If none of them starts with `HUNCH TEST`, take the oldest open lead marked `small`
+  (`python3 tools/hunch_leads.py list`) instead of the Gaia focus or Queue line, and claim it by putting `CLAIMED <UTC time>`
+  at the start of its line (as for any ledger line) before you start. Otherwise skip hunch leads this run, so they never crowd out the queue.
+  Skip a lead whose data are down (try another copy of the data first, section 0 rule 6), whose test needs the
+  active fresh scorecard set, or that is marked `large` (a thread takes those). The lead's own TEST and HELD UP IF
+  lines are the plan: run the test as written, do not change what counts as "held up" after seeing the numbers.
+  A hunch test never changes a gate or cutoff (section 2); it only measures.
 - Until 2026-12-09: first take the first unclaimed [hourly] line under "Gaia focus" in `LEDGER.md`
   (section A only before 2026-12-02 12:00 UTC, section B only after). Otherwise:
 - Lines under "Thread work" and "Waiting" in `LEDGER.md` are not for hourly runs (big jobs for a
@@ -186,6 +195,31 @@ were a real Jupiter-sized companion, about 68 transiting ones should have shown 
 speed-only orbits on bright stars probably are not companions."
 - Say it is a **hunch, not a finding**, and keep the numbers tied to the run's own output (name the file).
 - If the run has no hunch, write "Hunch: none this run". Do not invent one.
+
+### Hunch leads in the ledger, and recording whether a hunch held up (Derek, 5 Dec 2026)
+Until now only the Astrobot feed read hunches; no hunt did. Now each real hunch becomes a lead the hourly runs can test.
+- **When you write a real hunch, add its ledger line** under "Hunch leads > Open hunches" in
+  `/mnt/project-files/hourly-searches/LEDGER.md`, in the same edit as your "Done" line. Format, one line:
+  `- H-<your TTS number> [open, small|large] (TTS-NNNN, short name) HUNCH: <one sentence, with the counts> TEST: <a test that can run on public data, with the script or data to start from> HELD UP IF: <the result that would count, with the number or range, written now, before anyone tests it>. (added <date> by TTS-NNNN)`
+  `small` = fits one hourly run (about 40 minutes, data already in the cache); `large` = needs a thread or a long run.
+  If the test is already a Queue line, say so in the lead and mark it `large` so nobody runs it twice. "Hunch: none this run" adds no line.
+- **Do not add a lead for something a hunt cannot test** (a hunch about wording or Derek's choices), or one that
+  reads off the active fresh scorecard set (AGENTS.md). Black-hole hits from Gaia DR4 stay out, as in rule 3.
+- **When a run tests a lead**, put `HUNCH TEST H-NNNN` at the start of its "Done" line, run the TEST exactly as written,
+  and add a `## Hunch follow-up` section to its README (above "Suggested test improvements") that names the lead
+  (`H-NNNN`, the TTS that had the hunch), says the verdict and gives the numbers with the file they came from and a 95%
+  range for any fraction from fewer than about 200 trials. Verdict words: **held up** (the HELD UP IF result happened),
+  **did not hold up**, or **inconclusive** (the test was unmeasured, or the numbers are within the range of chance).
+  **When in doubt, it is not "held up".** An outage or a missing value is `inconclusive`, never "held up".
+  Then move the lead's line to "Settled hunches":
+  `- H-NNNN [held up|did not hold up|inconclusive] tested in TTS-MMMM (date): <numbers>. Astrobot: pending`.
+  "Held up" does not make the hunch a finding: it stays a lead until a result passes the vetting tests or a paper.
+- **A follow-up can raise a new hunch.** If the test suggests one, it gets its own README hunch and ledger line as above.
+- Before opening the PR, run `python3 tools/hunch_leads.py check` (exit 0 = every README hunch has a ledger line and
+  every settled line has a follow-up section). Exit 2 means the ledger could not be read: say so, do not skip it quietly.
+- **Astrobot (ops/astrobot/RULES.md) posts the outcome.** Its "Hunch follow-up" rule reads your `## Hunch follow-up`
+  section. Keep it plain and free of anything private, as for the Hunch section.
+- The scheduled task text needs no change: it sends every run to this file.
 - The Astrobot feed (astrobot.derek.io) reads the newest `searches/TTS-*/README.md` files to write its public
   "here is what I suspect and why" posts. So write for a general reader, and keep out anything that must not be
   public: black-hole hits from Gaia DR4 before vetting, or an unvetted lead presented as a find.
