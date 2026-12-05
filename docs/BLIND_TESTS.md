@@ -37,8 +37,18 @@ files or project memory about the star, no DR4 data of any kind.
 ### Stage 1: gather inputs with the blind-mode reader
 
 ```bash
+python3 tools/blindkit.py resolve <DR3 source_id> --out stage1/
 python3 tools/blindkit.py fetch-prior <DR3 source_id> --out stage1/
 ```
+
+`resolve` does the id work first: the star's DR4 id (through DR4's `dr3_neighbourhood`), its DR2 id (through
+DR3's `dr2_neighbourhood`, on Heidelberg's copy of the archive or ESA's), and every other source each cross-match
+lists near it. **Both tables give `angular_distance` in milliarcseconds**; `resolve.json` and the printout give each
+distance in mas and in arcsec, so a value like 1920 reads as "1.9 arcsec, a possible companion", not "far away"
+(that misreading hid a 1.9 arcsec companion of the 5 Dec blind-test star at Stage 1). `fetch-prior` takes its DR2 id
+from the same look-up (the nearest row) instead of assuming it equals the DR3 id, which was wrong for that star;
+`--dr2-id` overrides it. The archive's query service is allowed for this one fixed id question and nothing else
+(tested).
 
 This reads DR3 `gaia_source` and `nss_two_body_orbit` and DR2 (with radial velocity) from ESA's bulk files, and the
 Hipparcos rows from NASA's HEASARC copy. It **strips every column that names the star** (HD and HIP numbers,
@@ -59,7 +69,9 @@ Stage 1 author may use that id and nothing else that identifies it.
 
 **DR4 tables a blind test may open** (the allow-list): `nss_two_body_orbit`, `nss_multiple_orbits`, `nss_masses`,
 `nss_acceleration_astro`, `all_source_astrometry`, `all_source_photometry`, `all_source_rvs`, `ap_xp`, and ESA
-DataLink epoch data (`EPOCH_ASTROMETRY`, `EPOCH_PHOTOMETRY`, `EPOCH_RV`). One addition to the list the coordinator gave:
+DataLink epoch data (`EPOCH_ASTROMETRY`, `EPOCH_PHOTOMETRY`, `EPOCH_RV`). Since 5 Dec 2026 the bulk copy of epoch
+astrometry (`Golden_sample/EpochAstrometryGoldenSample`) is allowed as a second source for that epoch data only, when
+DataLink fails (it returned HTTP 500 during the 5 Dec blind test); no other `Golden_sample` folder is. One addition to the list the coordinator gave:
 `dr3_neighbourhood`, an id-to-id cross-match with no names, because a star's DR4 number can differ from its DR3 number
 (GJ 82's did, TTS-0156): always go through `dr3_to_dr4`, never assume the numbers are equal.
 
@@ -147,7 +159,9 @@ probabilities, never to the tests themselves.
 | DR3 `nss_two_body_orbit` | ESA bulk CSV | Heidelberg TAP |
 | DR2 radial velocity | ESA bulk CSV (`gaia_source_with_rv`) | none needed: it is a cross-check |
 | Hipparcos | NASA HEASARC (`hipparcos`, `hipnewcat`), strip names | CDS VizieR, strip names |
-| Epoch astrometry and photometry | ESA DataLink | unmeasured; say so |
+| DR3 -> DR2 id (`resolve`, `fetch-prior`) | Heidelberg TAP, `dr2_neighbourhood` only | ESA TAP, same query; both down = unmeasured |
+| Epoch astrometry | ESA DataLink (`fetch-dr4 --epoch EPOCH_ASTROMETRY`) | ESA bulk Parquet `Golden_sample/EpochAstrometryGoldenSample` (same rows; most stars, not all). `epoch_source.json` and the access log say which answered |
+| Epoch photometry | ESA DataLink | unmeasured; say so |
 | Epoch radial velocities | none worked on 2 Dec (no retrieval type found) | unmeasured |
 
 ESA TAP returned 429 and CDS was down on 2 Dec. The bulk files and HEASARC answered on 2 Dec and in the live check of this kit on 3 Dec. A server outage is

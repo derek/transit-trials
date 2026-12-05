@@ -2,6 +2,7 @@
 and keep a calibration log. The protocol in plain words is docs/BLIND_TESTS.md; this file is the machinery.
 
     python3 tools/blindkit.py fetch-dr4 <DR4 source_id> --out DIR            # allowlisted DR4 tables, nothing else
+    python3 tools/blindkit.py resolve <DR3 source_id> --out DIR              # DR4 id, DR2 id, close neighbours (units shown)
     python3 tools/blindkit.py fetch-prior <DR3 source_id> --out DIR          # DR3 / DR2 / Hipparcos, names stripped
     python3 tools/blindkit.py seal STAGE1.md --test NAME [--note TEXT]       # hash it, append a row to SEALS.csv
     python3 tools/blindkit.py verify STAGE1.md                               # does the file still match its seal?
@@ -44,6 +45,13 @@ DR4_ALLOWED = {
 }
 SPARSE = {'nss_masses', 'nss_acceleration_astro', 'nss_multiple_orbits'}   # no file for a sky region = no rows
 DATALINK_ALLOWED = {'EPOCH_ASTROMETRY', 'EPOCH_PHOTOMETRY', 'EPOCH_RV'}
+# Second source for the epoch data itself, used only when DataLink fails (5 Dec 2026: DataLink answered HTTP 500 while this
+# copy served the same rows). Only epoch astrometry is in the bulk tree; the golden sample holds most, not all, stars.
+EPOCH_BULK = {'EPOCH_ASTROMETRY': 'Golden_sample/EpochAstrometryGoldenSample'}
+# Two copies of the Gaia archive's query service. Used for one fixed question only: the DR3 -> DR2 id cross-match
+# (`dr2_neighbourhood`: ids, angular distance and magnitude difference; no names, no labels).
+GAIA_TAPS = ('https://gaia.ari.uni-heidelberg.de/tap/sync', 'https://gea.esac.esa.int/tap-server/tap/sync')
+_TAP_QUERY = re.compile(r'^select [a-z0-9_, ]+ from gaiadr3\.dr2_neighbourhood where dr3_source_id = \d+$')
 # Pre-DR4 inputs: fall-backs for when ESA's TAP returns 429 or CDS is down.
 DR3_SOURCE_DIR = 'gdr3/gaia_source/'                       # files named by level-8 HEALPix range: source_id >> 43
 DR3_NSS_DIR = 'gdr3/Non-single_stars/nss_two_body_orbit/'
@@ -78,7 +86,7 @@ def guard_url(url):
             raise Blocked(f'refused (matches "{w}"): {url}')
     if url.startswith(CDN + 'gdr4/'):
         rest = url[len(CDN + 'gdr4/'):]
-        if not any(rest.startswith(d + '/') for d in DR4_ALLOWED.values()):
+        if not any(rest.startswith(d + '/') for d in list(DR4_ALLOWED.values()) + list(EPOCH_BULK.values())):
             raise Blocked(f'DR4 folder not on the allow-list: {rest.split("/")[0]}/{rest.split("/")[1] if "/" in rest else ""}')
         return url
     if url.startswith(CDN + DR3_SOURCE_DIR) or url.startswith(CDN + DR3_NSS_DIR) or url.startswith(CDN + DR2_RV_DIR):
@@ -88,6 +96,12 @@ def guard_url(url):
         rt = (q.get('RETRIEVAL_TYPE') or [''])[0]
         if rt not in DATALINK_ALLOWED:
             raise Blocked(f'DataLink retrieval type "{rt}" is not on the allow-list {sorted(DATALINK_ALLOWED)}')
+        return url
+    if any(url.startswith(t + '?') for t in GAIA_TAPS):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        adql = ' '.join(((q.get('QUERY') or [''])[0]).lower().split())
+        if not _TAP_QUERY.match(adql):
+            raise Blocked(f'TAP query is not the dr2_neighbourhood id look-up: {adql[:80]}')
         return url
     if url.startswith(HEASARC_CONE):
         t = (urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get('table') or [''])[0]
@@ -202,7 +216,13 @@ def read_dr4(table, source_ids, log=None):
     Several rows per star are real in the NSS tables. For dr3_neighbourhood use `dr3_to_dr4` instead."""
     import pandas as pd, pyarrow as pa, pyarrow.compute as pc, pyarrow.parquet as pq
     key = check_table(table)
-    folder = DR4_ALLOWED[key]
+    df = _read_folder(DR4_ALLOWED[key], source_ids, sparse=key in SPARSE)
+    if log: log.add('dr4_table', table=key, ids=sorted({int(i) for i in source_ids}), rows=len(df), columns=list(df.columns))
+    return df
+
+
+def _read_folder(folder, source_ids, sparse=False):
+    import pandas as pd, pyarrow as pa, pyarrow.compute as pc, pyarrow.parquet as pq
     ids = sorted({int(i) for i in source_ids})
     reg = _dr4_files(folder)
     paths = set(reg['']) if '' in reg else set()
@@ -211,7 +231,7 @@ def read_dr4(table, source_ids, log=None):
             try:
                 paths.update(reg[_region(i >> 35, reg)])
             except LookupError:
-                if key not in SPARSE: raise
+                if not sparse: raise
     out = []
     for path, size in sorted(paths):
         pf = pq.ParquetFile(_RangeFile(CDN + 'gdr4/' + path, size))
@@ -225,8 +245,15 @@ def read_dr4(table, source_ids, log=None):
             t = pf.read_row_group(g)
             t = t.filter(pc.is_in(t.column(names[ci]), value_set=pa.array(ids, pa.int64())))
             if t.num_rows: out.append(t.to_pandas())
-    df = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
-    if log: log.add('dr4_table', table=key, ids=ids, rows=len(df), columns=list(df.columns))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+
+
+def epoch_astrometry_bulk(source_id, log=None):
+    """DR4 epoch astrometry from ESA's bulk Parquet (the golden-sample folder): the same rows DataLink serves. A star that is
+    not in the golden sample returns an empty table: that is *not measured*, never "no epochs"."""
+    df = _read_folder(EPOCH_BULK['EPOCH_ASTROMETRY'], [source_id], sparse=True)
+    if log: log.add('epoch_bulk', retrieval_type='EPOCH_ASTROMETRY', source=CDN + 'gdr4/' + EPOCH_BULK['EPOCH_ASTROMETRY'],
+                    source_id=int(source_id), rows=len(df))
     return df
 
 
@@ -262,6 +289,57 @@ def datalink(source_id, retrieval_type, release='DR4', log=None):
         raise IOError(f'DataLink {retrieval_type} for {source_id}: empty or an HTML page (not measured)')
     if log: log.add('datalink', retrieval_type=retrieval_type, release=release, source_id=int(source_id), bytes=len(body))
     return body
+
+
+def dr2_neighbourhood(dr3_id, log=None):
+    """Every DR2 source near a DR3 star, from Gaia's own cross-match (`gaiadr3.dr2_neighbourhood`), tried on each copy of
+    the archive in turn. `angular_distance` in that table is in MILLIARCSECONDS (a 1.9 arcsec neighbour shows as 1920):
+    each row here carries both units. Rows are sorted nearest first; the nearest is the usual DR2 id of the star itself,
+    but check the list: a close companion can have a similar number. Raises IOError if every copy fails (not measured)."""
+    import io as _io, pandas as pd
+    adql = ('SELECT dr3_source_id,dr2_source_id,angular_distance,magnitude_difference FROM gaiadr3.dr2_neighbourhood '
+            f'WHERE dr3_source_id = {int(dr3_id)}')
+    errors = []
+    for tap in GAIA_TAPS:
+        url = tap + '?' + urllib.parse.urlencode(dict(REQUEST='doQuery', LANG='ADQL', FORMAT='csv', QUERY=adql))
+        try:
+            body = _get(url, timeout=60, tries=2).content
+            if body.lstrip()[:1] == b'<':
+                raise IOError('HTML page instead of CSV')
+            df = pd.read_csv(_io.BytesIO(body), dtype={'dr3_source_id': 'int64', 'dr2_source_id': 'int64'})
+        except Blocked:
+            raise
+        except Exception as e:
+            errors.append(f'{tap}: {str(e)[:100]}')
+            continue
+        df = df.rename(columns={'angular_distance': 'angular_distance_mas'}).sort_values('angular_distance_mas')
+        df['angular_distance_arcsec'] = df['angular_distance_mas'] / 1000.0
+        rows = df[['dr2_source_id', 'angular_distance_mas', 'angular_distance_arcsec', 'magnitude_difference']].to_dict('records')
+        if log: log.add('dr2_neighbourhood', dr3_id=int(dr3_id), source=tap, rows=len(rows), failed_copies=errors)
+        return rows, tap
+    raise IOError('dr2_neighbourhood not measured, every copy failed: ' + '; '.join(errors))
+
+
+def resolve_ids(dr3_id, log=None):
+    """All the id work in one place: the star's DR4 id, its DR2 id, and the DR2 neighbour list with units."""
+    nb, tap = dr2_neighbourhood(dr3_id, log)
+    dr4 = dr3_to_dr4(dr3_id, log)
+    dr4_nb = []
+    if len(dr4):
+        d = dr4.rename(columns={'source_id': 'dr4_source_id', 'angular_distance': 'angular_distance_mas'})
+        d = d.sort_values('angular_distance_mas')
+        d['angular_distance_arcsec'] = d['angular_distance_mas'] / 1000.0
+        keep = [c for c in ('dr4_source_id', 'angular_distance_mas', 'angular_distance_arcsec', 'magnitude_difference',
+                            'probable_match') if c in d]
+        dr4_nb = [{k: (bool(v) if k == 'probable_match' else v) for k, v in r.items()} for r in d[keep].to_dict('records')]
+    dr4_ids = [int(r['dr4_source_id']) for r in dr4_nb if r.get('probable_match')]
+    return dict(dr3_source_id=int(dr3_id), dr4_source_ids=dr4_ids, dr2_source_id=nb[0]['dr2_source_id'] if nb else None,
+                dr2_neighbours=nb, dr4_neighbours=dr4_nb,
+                units=dict(angular_distance_mas='milliarcseconds (as in both Gaia cross-match tables)',
+                           angular_distance_arcsec='arcseconds', magnitude_difference='magnitudes (G), as given by Gaia'),
+                source=tap,
+                note='DR2: the nearest row is taken as the star itself; DR4: the row Gaia marks probable_match. '
+                     'Every other row is a separate source at that distance: read it as a possible companion.')
 
 
 # ---- pre-DR4 fall-backs ---------------------------------------------------------------------------------------------
@@ -511,6 +589,43 @@ def calibration_table(path=None):
     return out
 
 
+def _fetch_epoch(source_id, rt, out, how, log):
+    """Epoch data for one star. DataLink first; if it fails, ESA bulk Parquet for EPOCH_ASTROMETRY only (the same rows).
+    Which source answered is written to the access log and to epoch_source.json. Both failing = not measured."""
+    used, errors = None, []
+    if how in ('auto', 'datalink'):
+        try:
+            body = datalink(source_id, rt, 'DR4', log)
+            open(os.path.join(out, f'dr4_{rt.lower()}.xml'), 'wb').write(body)
+            used = 'ESA DataLink'
+            print(f'{rt}: {len(body)} bytes (DataLink)')
+        except Blocked:
+            raise
+        except Exception as e:
+            errors.append(f'DataLink: {str(e)[:120]}')
+    if used is None and how in ('auto', 'bulk') and rt in EPOCH_BULK:
+        try:
+            df = epoch_astrometry_bulk(source_id, log)
+            if len(df):
+                df.to_csv(os.path.join(out, f'dr4_{rt.lower()}_bulk.csv'), index=False)
+                used = 'ESA bulk Parquet ' + EPOCH_BULK[rt]
+                print(f'{rt}: {len(df)} row(s) (bulk Parquet; DataLink failed: {errors[0] if errors else "not asked"})')
+            else:
+                errors.append('bulk Parquet: star not in the golden sample')
+        except Blocked:
+            raise
+        except Exception as e:
+            errors.append(f'bulk Parquet: {str(e)[:120]}')
+    path = os.path.join(out, 'epoch_source.json')
+    rec = json.load(open(path)) if os.path.exists(path) else {}
+    rec[rt] = dict(source=used or 'NOT MEASURED', failures=errors)
+    json.dump(rec, open(path, 'w'), indent=1)
+    if used is None:
+        print(f'{rt}: NOT MEASURED ({"; ".join(errors)})')
+    else:
+        log.add('epoch_source', retrieval_type=rt, source=used, failures=errors)
+
+
 # ---- command line ----------------------------------------------------------------------------------------------------
 def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -518,8 +633,11 @@ def _main(argv=None):
     s = sub.add_parser('fetch-dr4'); s.add_argument('source_id', type=int); s.add_argument('--out', required=True)
     s.add_argument('--tables', nargs='*', default=[t for t in DR4_ALLOWED if t != 'dr3_neighbourhood'])
     s.add_argument('--epoch', nargs='*', default=[], help='DataLink types: EPOCH_ASTROMETRY EPOCH_PHOTOMETRY EPOCH_RV')
+    s.add_argument('--epoch-source', choices=['auto', 'datalink', 'bulk'], default='auto',
+                   help='auto: DataLink first, then (EPOCH_ASTROMETRY only) ESA bulk Parquet; the source used is logged')
+    s = sub.add_parser('resolve'); s.add_argument('dr3_id', type=int); s.add_argument('--out', required=True)
     s = sub.add_parser('fetch-prior'); s.add_argument('dr3_id', type=int); s.add_argument('--out', required=True)
-    s.add_argument('--dr2-id', type=int, help='DR2 id, if different (it is the DR3 id in most cases)')
+    s.add_argument('--dr2-id', type=int, help='DR2 id, to override the one found through dr2_neighbourhood')
     s = sub.add_parser('seal'); s.add_argument('file'); s.add_argument('--test', required=True); s.add_argument('--note', default='')
     s = sub.add_parser('verify'); s.add_argument('file')
     s = sub.add_parser('hashes'); s.add_argument('folder')
@@ -534,15 +652,30 @@ def _main(argv=None):
             df.to_csv(os.path.join(a.out, f'dr4_{check_table(t)}.csv'), index=False)
             print(f'{t}: {len(df)} row(s)')
         for rt in a.epoch:
-            body = datalink(a.source_id, rt, 'DR4', log)
-            open(os.path.join(a.out, f'dr4_{rt.lower()}.xml'), 'wb').write(body)
-            print(f'{rt}: {len(body)} bytes')
+            _fetch_epoch(a.source_id, rt, a.out, a.epoch_source, log)
+    elif a.cmd == 'resolve':
+        log = Log(a.out)
+        r = resolve_ids(a.dr3_id, log)
+        json.dump(r, open(os.path.join(a.out, 'resolve.json'), 'w'), indent=1)
+        print(f'DR3 {r["dr3_source_id"]}: DR4 id(s) {r["dr4_source_ids"] or "none found"}; DR2 id {r["dr2_source_id"]} (source: {r["source"]})')
+        print('DR2 neighbours (angular_distance_mas is MILLIARCSECONDS; arcsec = mas / 1000):')
+        for n in r['dr2_neighbours']:
+            print(f'  {n["dr2_source_id"]}  {n["angular_distance_mas"]:>10.1f} mas = {n["angular_distance_arcsec"]:7.3f} arcsec  dmag {n["magnitude_difference"]:+.2f}')
+        print('DR4 neighbours (same units):')
+        for n in r['dr4_neighbours']:
+            print(f'  {n["dr4_source_id"]}  {n["angular_distance_mas"]:>10.1f} mas = {n["angular_distance_arcsec"]:7.3f} arcsec  '
+                  f'dmag {n.get("magnitude_difference", float("nan")):+.2f}  {"<- this star" if n.get("probable_match") else ""}')
     elif a.cmd == 'fetch-prior':
         os.makedirs(a.out, exist_ok=True)
         log = Log(a.out)
         src = dr3_gaia_source(a.dr3_id, log)
+        dr2_id = a.dr2_id
+        if not dr2_id:
+            nb, _ = dr2_neighbourhood(a.dr3_id, log)
+            dr2_id = nb[0]['dr2_source_id'] if nb else None
+            print('DR2 id from dr2_neighbourhood (nearest of %d; distances in mas): %s' % (len(nb), dr2_id))
         for name, rows in (('dr3_gaia_source', src), ('dr3_nss_two_body_orbit', dr3_nss_two_body(a.dr3_id, log)),
-                           ('dr2_with_rv', dr2_with_rv(a.dr2_id or a.dr3_id, log))):
+                           ('dr2_with_rv', (dr2_with_rv(dr2_id, log) if dr2_id else []))):
             rows, dropped = strip_identifiers(rows)
             json.dump(rows, open(os.path.join(a.out, name + '.json'), 'w'), indent=1)
             print(f'{name}: {len(rows)} row(s); dropped columns: {dropped or "none"}')
