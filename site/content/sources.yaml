@@ -285,7 +285,7 @@ sources:
     name: "The literature: ADS, SIMBAD and published catalogues"
     who: "NASA's Astrophysics Data System (run by the Harvard-Smithsonian Center for Astrophysics); SIMBAD and VizieR from the Strasbourg astronomical data centre (CDS), read through Harvard's copies."
     what: "Every astronomy paper (ADS), every named object (SIMBAD), and the tables attached to papers (VizieR), such as the TESS eclipsing-binary catalogue (Prša et al. 2022) or lists of variable hot subdwarfs."
-    used_for: "The last novelty check before a find is called new: has anyone written about this star? A scripted look-up (tools/literature.py) searches ADS full text for every name of the star, SIMBAD's paper list, a VizieR position search in every catalogue plus a fixed list of binary and variable-star catalogues, and VSX. Its hits are pointers that a person reads; it never decides a verdict. Searches may add catalogues that suit their target stars."
+    used_for: "The last novelty check before a find is called new: has anyone written about this star? A scripted look-up (tools/literature.py) searches ADS full text for every name of the star, SIMBAD's paper list, a VizieR position search in every catalogue plus a fixed list of binary and variable-star catalogues, and VSX. Its hits are pointers that a person reads; it never decides a verdict. Searches may add catalogues that suit their target stars. The Gaia edge-on eclipse hunts also check two lists by TIC number or position (TESS Ten Thousand vetted eclipsing binaries, SuperWASP false positives), falling back to the Strasbourg VizieR server when the Harvard copy does not answer."
     role: not_new
     tests: [known]
     limits:
@@ -294,7 +294,7 @@ sources:
       - "VizieR's search across all catalogues sometimes times out on the Harvard copy; the run then records it as not measured and the fixed catalogue list still runs."
     access: "literature.lookup (information only), plus per-search scripts"
     code: tools/literature.py
-    hosts: [api.adsabs.harvard.edu, ui.adsabs.harvard.edu, simbad.harvard.edu, vizier.cfa.harvard.edu]
+    hosts: [api.adsabs.harvard.edu, ui.adsabs.harvard.edu, simbad.harvard.edu, vizier.cfa.harvard.edu, vizier.cds.unistra.fr]
     link: {label: NASA ADS, url: "https://ui.adsabs.harvard.edu/"}
 
   # ---------------------------------------------------------------- outside tools
