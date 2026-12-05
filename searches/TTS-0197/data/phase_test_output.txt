@@ -1,0 +1,21 @@
+       slice        tic                                              status     P_real      P_inv which_real which_inv    sde_real    sde_inv       gap  agree
+0   TTS-0169   38571908                                            testable  15.006264  15.010559          P         P  666.088066  16.655501 -0.028796   True
+1   TTS-0169   63071165  upside-down match only (no real match; untestable)        NaN        NaN        NaN       NaN         NaN        NaN       NaN    NaN
+2   TTS-0169   97489285                                            testable   6.761357   6.760531        P/2       P/2  200.030539  21.166876  0.011678   True
+3   TTS-0169  291066340  upside-down match only (no real match; untestable)        NaN        NaN        NaN       NaN         NaN        NaN       NaN    NaN
+4   TTS-0169  307361219                                            testable  23.828215  23.826349          P         P  274.538144  15.253077  0.004292   True
+5   TTS-0170  198182313                                            testable  12.565226  12.561112          P         P  980.838222  24.845759  0.038486   True
+6   TTS-0170  219074747  upside-down match only (no real match; untestable)        NaN        NaN        NaN       NaN         NaN        NaN       NaN    NaN
+7   TTS-0170  311916000  upside-down match only (no real match; untestable)        NaN        NaN        NaN       NaN         NaN        NaN       NaN    NaN
+8   TTS-0170  364301959                                            testable  27.830917  13.868314          P       P/2  492.198381  19.175964 -0.399223  False
+9   TTS-0170  407661994                                            testable  12.556005  12.557602          P         P  691.475088  19.632206 -0.024062   True
+10  TTS-0172  140639374                                            testable  11.966751  23.744175        P/2         P   23.963239  12.261959 -0.386809  False
+11  TTS-0172  229674420                                            testable  26.523966  26.543989          P         P  145.847015  12.130486 -0.036146   True
+12  TTS-0172  233095433                                            testable  12.776436  12.762155          P         P  290.023856  14.881804  0.103583  False
+inverted-match stars 13 testable 9 agree 6
+binomial P(>=6 of 9 | p=0.10) = 0.0001; expected by chance 0.90
+Wilson 95% range 35-88%
+window +-0.02: 2 of 9 agree (chance 0.4)
+window +-0.05: 6 of 9 agree (chance 0.9)
+window +-0.10: 6 of 9 agree (chance 1.8)
+shuffled pairings (inverted t0 of a different star): 8 of 72 agree (11.1%)
