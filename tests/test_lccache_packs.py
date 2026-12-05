@@ -32,7 +32,9 @@ def lc(tmp_path, monkeypatch):
     monkeypatch.setattr(lccache, "ROOT", str(tmp_path / "shared"))
     monkeypatch.setattr(lccache, "BULK", str(tmp_path / "bulk"))
     monkeypatch.setattr(lccache, "_stores", {})
-    monkeypatch.setattr(lccache, "_usage", {})
+    # DIPLO <= 0.6 kept folder sizes in a module dict `_usage`; 0.7 keeps them in a counter file inside each
+    # cache folder (fresh in tmp_path), so there is nothing in memory to reset there.
+    monkeypatch.setattr(lccache, "_usage", {}, raising=False)
     os.makedirs(lccache.ROOT)
     yield lccache
     lccache._stores.clear()
