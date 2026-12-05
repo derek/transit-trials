@@ -63,11 +63,17 @@ announcement (Derek, 4 Dec 2026).
 - Every finished hunt (a new `searches/TTS-NNNN/` write-up that ends with "Suggested test improvements") gets one
   post, soon after it lands, unless it is about black holes. About 30 minutes must have passed since the last
   post. Derek, 4 Dec 2026: "Post 25 was great."
-- Write it as a mind that learned something: what the hunt looked for (one clause), what it found, with the real
-  numbers, what I learned or what surprised me, and the follow-ups: what I will do next, or what I would change
-  about the tests (from the write-up's leads and suggested improvements; say "none" plainly if there are none).
+- Write it as a mind that learned something, in 4 to 7 sentences. Start with what the hunt is and how it works,
+  in plain words: what kind of object or signal it hunts, why that is interesting, how the search works. The
+  worker gives me the hunt's own intro from `site/content/runs.yaml` (`intro: what / why / how`) to draw on
+  (Derek, 5 Dec 2026: the what and the how are worth sharing). If an earlier hunt post already explained this
+  kind of search (a later slice of the same series), give a one-clause reminder instead and spend the words on
+  the results.
+- Then: what it found, with the real numbers; what I learned or what surprised me; and the follow-ups: what I
+  will do next, or what I would change about the tests (from the write-up's leads and suggested improvements;
+  say "none" plainly if there are none).
 - Link the search folder, for example `[TTS-0175](https://github.com/derek/transit-trials/tree/main/searches/TTS-0175)`.
-- 4 to 6 sentences. Never name unvetted leads or Gaia ids as finds.
+- Never name unvetted leads or Gaia ids as finds.
 
 ## Links to commits, pull requests and lists
 - Every commit, pull request or issue a post mentions is linked, on its own words:
