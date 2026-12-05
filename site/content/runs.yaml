@@ -4864,6 +4864,33 @@
     - {label: Hold up through the first round of checks, n: 5, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10, odd and even depths within 20%, not a known spectroscopic binary; leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 3,160 decoy periods (2.7%, 95% range about 2.2-3.3%; SPOC 1.1%, QLP 3.2%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0175/data/numbers.json"
   source: searches/TTS-0175/README.md
+
+- id: gaia-dr4-nss-vs-eclipse-timing
+  number: TTS-0177
+  name: Does Gaia DR4 see the third stars our eclipse timing found? (cross-match of 2,614 timed eclipsing pairs)
+  date: 2026-12-05
+  kind: stars
+  sample: "The 2,614 TESS eclipsing pairs timed in TTS-0002, TTS-0060, TTS-0074 and TTS-0090, matched to Gaia DR4's wobble, acceleration, multiple-orbit and eclipsing-binary tables"
+  result: "For the 14 pairs with both a covered TESS timing orbit and a long Gaia DR4 orbit, 7 agree within 25% on the period (5 within 5%); shuffled periods give about 3 (about 1). Four of the 7 were already known, two are classic well-studied eclipsing stars, and one (TIC 364186087) is a lead only. No new case, no planet candidate involved. TRICERATOPS and ground checks were not run"
+  intro:
+    what: >-
+      A cross-check between two independent ways of finding a hidden third star around an eclipsing pair. TESS eclipse
+      timing sees the pair's eclipses arrive early and late as the third star pulls it. Gaia DR4 sees the same pull as a
+      tiny wobble in the pair's position on the sky.
+    why: >-
+      If both methods give the same orbit period for the same pair, that is two separate signs of a third star, and it
+      also shows whether our timing method can be trusted. Gaia never saw our numbers.
+    how: >-
+      We matched the 2,614 pairs we had timed to Gaia DR4, pulled the wobble, acceleration and multi-star orbit rows,
+      removed orbits that are just the pair's own period, and compared the remaining long periods with ours. As an
+      honesty check we shuffled our periods among the pairs 5,000 times to see how often they match by chance.
+  funnel:
+    - {label: Stars searched, n: 2614, note: "eclipsing pairs timed in earlier searches, all matched to a Gaia DR4 source"}
+    - {label: With a long Gaia DR4 wobble orbit, n: 93, note: "orbits over 100 days that are not the pair's own period"}
+    - {label: With a covered TESS timing orbit as well, n: 14}
+    - {label: Periods agree within 25%, n: 7, note: "5 within 5%; shuffled periods give about 3 (about 1); 4 already known, 2 classic eclipsing stars, 1 lead"}
+  completeness: "Only pairs where Gaia fitted a solution can be compared. Of 2,614 pairs 590 two-body rows, 90 acceleration and 17 multiple-orbit rows exist; the RUWE table was not pulled (unmeasured). Chance rate from 5,000 shuffles of the timing periods. Source: searches/TTS-0177/data/numbers.json"
+  source: searches/TTS-0177/README.md
 - id: gaia-dr4-edgeon-orbits-eclipses-s8
   number: TTS-0176
   name: Do Gaia DR4's short wobble orbits hide eclipsing star pairs? (slice 8, the next 160 edge-on orbits, the faintest so far)
