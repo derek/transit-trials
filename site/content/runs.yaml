@@ -5311,3 +5311,28 @@
     - {label: Regular dips found at another period, n: 1, note: "TIC 99146025, 3.0154 d, SDE 27.4 (bar 14.86); too large for a planet (24.9 Earth radii against 8): ruled out as a planet candidate"}
   completeness: "One planted fake per star (3,000 ppm, 4 h, 9.3 d), counted found only above the frozen coherent search bar (SDE 14.86): 0 of 5 (95% range 0-43%), so a clean negative here says little. TRICERATOPS not run for TIC 99146025 (about 70 minutes): unmeasured, not a pass. Source: searches/TTS-0192/data/numbers.json"
   source: searches/TTS-0192/README.md
+
+- id: tts0193-gaia-compact-companion-bright7-2026-12-05
+  number: TTS-0193
+  name: "TESS look at Gaia's seven brightest dark-heavy-partner stars"
+  date: 2026-12-05
+  kind: stars
+  sample: "Seven stars (G 10.5-13.0) from Gaia's list of 6,222 stars whose brightness seems to rise and fall twice per orbit, with a mass-ratio lower bound above 0.6 and RUWE under 1.4 (set compact_companion_bright7 in ops/astrobot/dr4_scout)"
+  result: "No candidate. The guess that these are ordinary pairs held up: 7 of 7 stars are not leads for a dark heavy partner (95% range 65-100%). Six of the seven are already in a variable-star list at the same star and period (five as eclipsing pairs, one as a spotted rotator); the seventh, TIC 194923900, is unlisted but has a 7% wave and overfills its Roche lobe, so it looks like an ordinary close pair. The check is weak for small waves (a 1,000 ppm wave was found in 0 of 10 tries) and cannot test the two long-period stars."
+  intro:
+    what: >-
+      Gaia lists stars that seem to be stretched into a slight egg shape by an unseen heavy partner, so their brightness
+      rises and falls twice per orbit. If the partner gives off no light, it could be a black hole or neutron star.
+    why: >-
+      Most such stars are ordinary pairs where the partner is just faint, so a dark heavy partner is rare and worth finding,
+      but only if the ordinary explanations are ruled out first.
+    how: >-
+      For each of the seven brightest, cleanest stars we found its TESS light curve, looked for a wave at Gaia's period
+      compared with random periods on the same star, and checked variable-star and eclipsing-pair lists for the same star and period.
+  funnel:
+    - {label: Stars searched, n: 7, note: "Gaia compact-companion stars, bright and clean; TESS light curves: 2 NASA SPOC, 5 MIT QLP"}
+    - {label: Large wave at Gaia's period, n: 4, note: "5-9% waves, the size seen in contact binaries; the two long-period stars cannot be tested this way"}
+    - {label: Not in any variable-star or eclipsing-pair list, n: 1, note: "TIC 194923900; large wave and overfills its Roche lobe: ordinary-looking, not a dark-partner lead"}
+    - {label: Leads for a dark heavy partner, n: 0}
+  completeness: "A pure wave added at twice Gaia's period to the one short-period star with no big wave of its own was found at 10,000 ppm in 7 of 10 tries, at 3,000 and 1,000 ppm in 0 of 10 (bar 10,066 ppm), so a small dark-partner wave would have been missed. The long-period stars (25 and 43 d) are not testable by this method. Source: searches/TTS-0193/data/inject.csv"
+  source: searches/TTS-0193/README.md
