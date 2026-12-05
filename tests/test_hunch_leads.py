@@ -57,3 +57,9 @@ def test_go_red_settled_needs_follow_up_section(tmp_path):
     assert hl.readme_problems(leads, str(tmp_path), since=166)
     (d / 'README.md').write_text('# x\n\n## Hunch follow-up\n\nH-0170 held up: 3 of 4.\n')
     assert hl.readme_problems(leads, str(tmp_path), since=166) == []
+
+
+def test_six_digit_scouting_ids():
+    leads = hl.parse_ledger('- H-184001 [open, small] (DR4 scouting, x) HUNCH: a. TEST: b. HELD UP IF: c.')
+    assert leads[0]['ids'] == ['184001'] and not hl.line_problems(leads)
+    assert hl.line_problems(hl.parse_ledger('- H-184002 [open, small] HUNCH: a only.'))
