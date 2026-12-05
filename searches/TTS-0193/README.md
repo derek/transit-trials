@@ -61,6 +61,10 @@ leads under this rule.
 - **Verdict on the hunch: held up.** 7 of 7 stars are not leads (95% range 65-100%, so even this small sample leaves room for
   a rare real one among the other 6,215).
 
+## Hunch follow-up
+H-184010 (scouting thread's hunch that Gaia's brightest compact-companion stars are ordinary binaries): HELD UP. 7 of 7 stars are not leads for a
+dark heavy partner (95% range 65-100%); 6 of 7 are already in variable-star lists at Gaia's period. Weak for small waves; two long-period stars untestable.
+
 ## Hunch
 Hunch: TIC 194923900 (Gaia 4050000537741625472) is an ordinary contact binary that no variable-star list has yet. TEST: look it up
 in the Gaia DR3 eclipsing-binary table and the ASAS-SN and ZTF variable catalogues (VizieR), and fold its TESS data at twice Gaia's
