@@ -5362,3 +5362,29 @@
     - {label: Planet candidates, n: 0}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 6 of 11 measured stars; the 4 stars with 24-53 day light curves (and the eclipsing pair) missed it, so 'no dip' there only rules out dips above about 300-550 ppm. TRICERATOPS not run: no survivor. Source: searches/TTS-0194/data/numbers.json"
   source: searches/TTS-0194/README.md
+- id: fresh-blind-set-a
+  number: TTS-0195
+  name: Fresh blind set A (sealed planets and false positives)
+  date: 2026-12-05
+  kind: planets
+  status: prepared
+  intro:
+    what: >-
+      A sealed set of 140 settled NASA candidates, 80 real planets and 60 false positives, that nothing in the
+      project had used, built to grade the next two DIPLO releases.
+    why: >-
+      The old blind test is spent, and a fix tested on stars its designers had seen proves little. The set holds
+      many planets on big old stars with long transits and on restless stars, the two kinds the next releases
+      are meant to stop losing.
+    how: >-
+      The rules, sizes and a random seed taken from the rules' own fingerprint were fixed and pushed first. The
+      stars were then drawn, the answers sealed in the project folder outside the repository, and the fingerprint
+      of the sealed key was recorded. DIPLO has not been run on it.
+  sample: "140 settled TOIs never used by any calibration, scorecard, case, hunt or earlier blind test: 80 planets (32 on big or old stars, 8 with long transits, 25 on restless stars, 15 ordinary) and 60 false positives (20, 5, 15, 20)"
+  result: "Built and sealed, not yet graded. Each release is graded once as a before and after comparison on the same stars; with 32 big-star planets a gain of 8 or more with none lost is clear (p about 0.008), and with 60 false positives none let through means under 5%"
+  funnel:
+    - {label: Stars drawn, n: 140, note: "80 planets from 169 eligible and 60 false positives from 275; 165,832 used stars left out"}
+    - {label: Real planets, n: 80, note: "32 big or old host, 8 long transit, 25 restless, 15 ordinary"}
+    - {label: False positives, n: 60, note: "20 big or old host, 5 long transit, 15 restless, 20 ordinary"}
+  completeness: "Not a search. Rules, quotas and grading are pre-registered (searches/TTS-0195/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0195/README.md
