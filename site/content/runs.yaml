@@ -4864,3 +4864,34 @@
     - {label: Hold up through the first round of checks, n: 5, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10, odd and even depths within 20%, not a known spectroscopic binary; leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 3,160 decoy periods (2.7%, 95% range about 2.2-3.3%; SPOC 1.1%, QLP 3.2%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0175/data/numbers.json"
   source: searches/TTS-0175/README.md
+- id: gaia-dr4-edgeon-orbits-eclipses-s8
+  number: TTS-0176
+  name: Do Gaia DR4's short wobble orbits hide eclipsing star pairs? (slice 8, the next 160 edge-on orbits, the faintest so far)
+  date: 2026-12-05
+  kind: stars
+  sample: "The next 160 brightest (Gaia G 13.72-14.90) of 1,323 Gaia DR4 astrometric orbits with periods under 30 days, seen within 2 degrees of edge-on and not on Gaia's own eclipsing list; 43 stars are left"
+  result: "9 of 103 measured stars dip in TESS at exactly Gaia's orbit period (upside down 3; about 2 expected by chance). 3 are already in NASA's or the eclipsing-binary lists, and of the 6 in none of the lists we checked, 3 hold up through the first round of checks. They are leads for eclipsing pairs with a Gaia orbit, not candidates; TRICERATOPS and ground light curves were not run. 57 of the 160 have no TESS light curve in either archive (unmeasured); 89 were measured on MIT QLP full-frame light curves and 14 on NASA light curves. No planet candidate involved"
+  intro:
+    what: >-
+      An eighth slice of the search for star pairs that both wobble and eclipse. Gaia DR4 lists stars that move back and
+      forth on the sky because an unseen partner pulls on them. We take the tight pairs (orbits under 30 days) that Gaia
+      sees almost exactly edge-on, and ask whether the two stars also pass in front of each other, making the star dim
+      on a regular beat in TESS.
+    why: >-
+      A pair that both wobbles and eclipses is rare and valuable: the wobble gives the size and tilt of the orbit, the
+      eclipses give the sizes of the stars, and together they give the stars' true masses. These are the faintest stars
+      of the list so far (Gaia magnitude 13.7 to 14.9), so most have no NASA light curve and some have none at all.
+    how: >-
+      Because Gaia already gives the period, we searched each star's TESS light curve and asked whether a dip repeats at
+      exactly Gaia's period (or half of it). As honesty checks, we ran the same search on the light curves flipped upside
+      down, and measured how often a dip lands on made-up "decoy" periods by chance, separately for each light-curve source.
+      Then we dropped stars already listed as eclipsing or in NASA's lists, and ran the chance test, an eclipse count, a
+      test of which star in the TESS pixels dims, an odd-versus-even depth comparison and a literature look-up on what was left.
+  funnel:
+    - {label: Stars searched, n: 160, note: "next-brightest edge-on Gaia DR4 orbits under 30 days; 14 on NASA SPOC light curves, 89 on MIT QLP, 57 have neither (unmeasured)"}
+    - {label: Measured in TESS, n: 103}
+    - {label: Dips at Gaia's period, n: 9, note: "upside down 3; about 2 expected by chance (decoy periods 2.1%)"}
+    - {label: In none of the lists we checked, n: 6, note: "2 catalogued eclipsing binaries and 1 in NASA's lists removed"}
+    - {label: Hold up through the first round of checks, n: 3, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10 or flipped score at most half the real one, odd and even depths within 20% (or alternate dips at half Gaia's period); leads only"}
+  completeness: "Not measured with planted fake eclipses; chance rate from 2,060 decoy periods (2.1%, 95% range about 1.6-2.8%; SPOC 0.7%, QLP 2.3%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0176/data/numbers.json"
+  source: searches/TTS-0176/README.md

@@ -1,0 +1,28 @@
+{
+ "archive": "Gaia DR4 orbit list from TTS-0152 bulk files (2 Dec 2026); Gaia DR3 via ESA TAP and VizieR (Harvard copy); TESS SPOC/TESS-SPOC/QLP, TIC via MAST/lccache; ADS",
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "-"
+ ],
+ "fetched_utc": "2026-12-05T02:15:00Z",
+ "git_dirty": true,
+ "git_sha": "cfe7920f255bf827131e2a1af9b380f6de880132",
+ "inputs": {
+  "searches/TTS-0176/data/ffi_check.csv": "193ed5109999a73c16e532d755819ffaf29f9d0b3b7e89809e0125c47c5df604",
+  "searches/TTS-0176/data/leads.csv": "60a6583e6e2bb51e5d74fe8abe4d09a2a02def2f3965f3449028b387bfe444c5",
+  "searches/TTS-0176/data/matches.csv": "f190bcfad386caf7e62616f55aba2c3d2c3eeee38f90e3fb753c5beb5b18070a",
+  "searches/TTS-0176/data/sample.csv": "ffe1ee633f347ae3882d1a7d787f277df288346c59bef1501a3e29fa5ecca236",
+  "searches/TTS-0176/data/stars.csv": "525da7fb6222f703f2b8a4fed736d253c809b8bed64b1a777b1dbf1045292e99"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-edgeon-orbits-s8",
+ "utc": "2026-12-05T02:21:43Z"
+}
