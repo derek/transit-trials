@@ -721,3 +721,18 @@ TTC-0042:   # Escort
     - Spectra over a few nights should show the faint pair's own lines moving every 4.15 days.
     - Each new TESS visit adds eclipse times to test the 113-day model.
   finish: Spectra showing the faint pair's own lines moving every 4.15 days would confirm the three-star system and weigh it.
+TTC-0043:   # Swarm
+  glance:
+    - ["17.4 days", "two K dwarfs circle each other"]
+    - ["505 days", "a third star circles that pair"]
+    - ["1.9 arcsec", "a fourth star, probably bound"]
+    - ["185", "light-years away"]
+  answers:
+    real: Gaia DR4 lists both orbits, and a fit of our own to Gaia's 108 separate position measurements, started from scratch, gave back the same 505-day and 17.4-day orbits.
+    what: At least three stars tight together (two orange dwarfs about 0.7 and 0.65 Suns, and a third of about a quarter to a third of a Sun), probably a fourth red dwarf 109 times the Earth-Sun distance out, and perhaps a second group of three 114 arcseconds away.
+    new: "Not new: Gaia DR4 publishes the orbits and a preprint proposes the seven-star count. What we add is a blind prediction test (4 of 6 right), an independent refit of the orbits and a TESS search that found no planet."
+  change_mind: If radial velocities show the second group moving unrelated to the first, the seven-star count is wrong; if Gaia's later data or spectra show only two stars in the 505-day orbit, the triple is wrong.
+  next:
+    - Radial velocities of both groups would show whether they are bound.
+    - Sharp imaging of the 0.4 and 1.9 arcsecond pairs would show them directly.
+  finish: Radial velocities of the red dwarfs of both groups, which would settle whether all seven stars belong together.

@@ -1,0 +1,14 @@
+[
+ {"id":"D1","claim":"DR4 holds a Gaia orbit or acceleration solution for this star","kind":"event","expected":true,"p":0.75,
+  "dr4_column":"nss_two_body_orbit or nss_acceleration_astro or nss_multiple_orbits has a row for the DR4 id"},
+ {"id":"D2","claim":"DR4 orbital period (if a two-body orbit exists), days","kind":"interval","lo":150,"hi":1800,"p":0.55,"near_fraction":0.1,
+  "dr4_column":"nss_two_body_orbit.period"},
+ {"id":"D3","claim":"DR4 parallax stays near the DR3 value, mas","kind":"interval","lo":17.5,"hi":18.6,"p":0.6,"near_fraction":0.02,
+  "dr4_column":"all_source_astrometry.parallax"},
+ {"id":"D4","claim":"DR4 single-star-fit RUWE is still above 2","kind":"event","expected":true,"p":0.8,
+  "dr4_column":"all_source_astrometry.ruwe > 2 (if the column is absent: unmeasured)"},
+ {"id":"T1","claim":"TESS shows a repeating spot pattern with a clear periodogram peak, period between 0.5 and 15 days","kind":"event","expected":true,"p":0.6,
+  "dr4_column":"TESS SPOC/QLP light curve, Lomb-Scargle peak with false-alarm probability under 1% (not a DR4 column; scored from our own run)"},
+ {"id":"T2","claim":"TESS shows eclipses or transit-like dips that survive the vetting tests (Weak candidate or better)","kind":"event","expected":true,"p":0.12,
+  "dr4_column":"TESS light curve through DIPLO deep test; tier Weak candidate or better (not a DR4 column; scored from our own run)"}
+]
