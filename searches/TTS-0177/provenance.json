@@ -1,0 +1,36 @@
+{
+ "archive": "Gaia DR4 bulk Parquet files (cdn.gea.esac.esa.int) for DR4 tables; TIC via MAST; SIMBAD/VizieR/ADS via tools/literature.py",
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "cfe7920f255bf827131e2a1af9b380f6de880132",
+ "inputs": {
+  "searches/TTS-0177/data/dr4_ids.csv": "f33587533842e3c0b807cb38495cb16bcffbf5d510147ca3d1e754cda76a0cfc",
+  "searches/TTS-0177/data/dr4_nss_acceleration_astro.csv": "63560578242f345bb88a267cd61127853818487a391bd18eff929846880a2505",
+  "searches/TTS-0177/data/sample.csv": "95a20c8feccedbd45e8acf5e4769dd812b078256babb2c388887ebaebe2ea4ed",
+  "searches/TTS-0177/data/twobody_match.csv": "a17ad6f63796ec23f61fe12e912d6d545e8a8916a74be813024f835702cbe522"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-nss-vs-eclipse-timing",
+ "tools": "DIPLO 0.5.0 (verdicts only); no calibration file used",
+ "unmeasured": "RUWE table, TRICERATOPS, ground surveys",
+ "utc": "2026-12-05T03:14:25Z"
+}
