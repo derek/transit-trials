@@ -1,1 +1,42 @@
-{"what": "fresh blind set A cheap-gate calls for DIPLO 0.7.1 (periodic_gates_v9, giant_gates_v2) and 0.8.0 (periodic_gates_v10, giant_gates_v3), one vet record per star judged by both", "diplo_commit": "6ade950b5e00e44ec4f6a5140b202dcdaab0ec5b", "diplo_branch": "claude/project-thread-lsmxzo (diplo PR 117)", "plan": "plans/plan_0.8.0.md", "plan_sha256": "150436ca0174df1297b035db256105a56cf62a01bf95bd0c2b4907617ba851bd", "run_finished_utc": "2026-12-05T23:36:27Z", "gaia_source": "ESA TAP returned HTTP 503; Heidelberg copy (same DR3) used", "model": "claude-opus-5-5", "totals": "project folder blind-test/FBS-A/graded/0.8.0/totals.json"}
+{
+ "calibration": {
+  "/tmp/giant_gates_v3.yaml": "11dbb37e2717855369c997a43df3fd6c045279796387f867a0c5c5ecd244af04",
+  "/tmp/periodic_gates_v10.yaml": "f6d08f61c9996a8c9a1004ce9bdd261056a39de397dab049944714392574d99e",
+  "calibration/giant_gates_v2.yaml": "34c94873b0029cc77bcabdbf01752b4cfcda0bc07ab47a6feff1cb9f7f23523a",
+  "calibration/periodic_gates_v9.yaml": "6346d351cdae00f70b95fba7763c43edad9418b7874ab16cedf665377a5e1908"
+ },
+ "command": [
+  "-c"
+ ],
+ "diplo_branch": "claude/project-thread-lsmxzo (diplo PR 117)",
+ "diplo_commit": "6ade950b5e00e44ec4f6a5140b202dcdaab0ec5b",
+ "gaia_source": "ESA TAP returned HTTP 503; Heidelberg copy (same DR3) used",
+ "git_dirty": true,
+ "git_sha": "17622bac2802b216553d906242095fe6b2da88af",
+ "inputs": {
+  "searches/TTS-0195/data/sample.csv": "1efee1c7d482878371456cf3bc066995c9be9a3a24e416911c22b6365dbf12f4",
+  "searches/TTS-0195/plans/plan_0.8.0.md": "150436ca0174df1297b035db256105a56cf62a01bf95bd0c2b4907617ba851bd"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.12",
+  "batman-package": "2.5.3",
+  "diplo": "0.7.1",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "plan": "plans/plan_0.8.0.md",
+ "plan_sha256": "150436ca0174df1297b035db256105a56cf62a01bf95bd0c2b4907617ba851bd",
+ "python": "3.13.18",
+ "run_finished_utc": "2026-12-05T23:36:27Z",
+ "totals": "project folder blind-test/FBS-A/graded/0.8.0/totals.json",
+ "utc": "2026-12-05T23:49:49Z",
+ "what": "fresh blind set A cheap-gate calls for DIPLO 0.7.1 (periodic_gates_v9, giant_gates_v2) and 0.8.0 (periodic_gates_v10, giant_gates_v3), one vet record per star judged by both"
+}
