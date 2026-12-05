@@ -120,6 +120,7 @@ sources:
     tests: []
     limits:
       - "Epoch radial velocities were not available from DataLink on 2 Dec 2026."
+      - "When DataLink fails, per-pass positions come from ESA's bulk files (Golden_sample/EpochAstrometryGoldenSample), which hold the same rows for most stars but not all; the kit records which source answered."
     access: "tools/blindkit.py"
     code: tools/blindkit.py
     hosts: [cdn.gea.esac.esa.int, gea.esac.esa.int]
