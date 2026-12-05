@@ -4323,6 +4323,36 @@
     - {label: Above the upside-down bar, n: 0}
   completeness: "Fakes found and passed: Jupiter-size 8/19 (23-64%), Saturn-size 3/19 (6-38%). Expected transits in the data from each star's DR4 tilt: 0.04. Source: searches/TTS-0179/numbers.json"
   source: searches/TTS-0179/README.md
+- id: gaia-dr4-edgeon-orbits-qlp-rerun-2026-12-05
+  number: TTS-0180
+  name: Do the Gaia DR4 wobble orbits we could not measure before hide eclipsing star pairs? (re-run of 205 stars on MIT's QLP light curves)
+  date: 2026-12-05
+  kind: stars
+  sample: "The 205 stars that slices 2 to 5 of the edge-on Gaia DR4 orbit hunt (periods under 30 days, within 2 degrees of edge-on, Gaia G 10.7-12.9) had to leave unmeasured because NASA's standard light curves did not cover them; 192 of the 205 have an MIT QLP light curve"
+  result: "34 of 192 measured stars dip in TESS at exactly Gaia's orbit period (upside down 8; about 7 expected by chance). 6 are already in the eclipsing-binary or variable-star lists, and of the 28 in none of the lists we checked, 9 hold up through the first round of checks; 3 of those 9 already have a spectroscopic orbit in Gaia DR3 at that period. They are leads for eclipsing pairs with a Gaia orbit, not candidates; TRICERATOPS and ground light curves were not run. 13 stars stay unmeasured (11 have no QLP light curve, 2 no sector with enough good readings). No planet candidate involved"
+  intro:
+    what: >-
+      A catch-up run for the search for star pairs that both wobble and eclipse. Gaia DR4 lists stars that move back and
+      forth on the sky because an unseen partner pulls on them. Earlier slices had to skip 205 of these stars because
+      NASA has no standard TESS light curve for them; this run measures them from MIT's full-frame light curves instead.
+    why: >-
+      A pair that both wobbles and eclipses is rare and valuable: the wobble gives the size and tilt of the orbit, the
+      eclipses give the sizes of the stars, and together they give the stars' true masses. Skipped stars are blind
+      spots: a clean negative from the earlier slices said nothing about them.
+    how: >-
+      Because Gaia already gives the period, we searched each star's light curve and asked whether a dip repeats at
+      exactly Gaia's period (or half of it). As honesty checks, we ran the same search on the light curves flipped upside
+      down, and measured how often a dip lands on made-up "decoy" periods by chance. Then we dropped stars already listed
+      as eclipsing or in NASA's lists, and ran the chance test, an eclipse count, a test of which star in the TESS pixels
+      dims, an odd-versus-even depth comparison, Gaia neighbour and spectroscopic-orbit checks and a literature look-up on
+      what was left.
+  funnel:
+    - {label: Stars searched, n: 192, note: "205 stars unmeasured in slices 2-5; 192 have an MIT QLP light curve (11 have none, 2 have no sector with enough good readings: unmeasured)"}
+    - {label: Dips at Gaia's period, n: 34, note: "upside down 8; about 7 expected by chance (decoy periods 3.4%)"}
+    - {label: In none of the lists we checked, n: 28, note: "5 catalogued eclipsing or variable stars and 1 with a known variable nearby removed"}
+    - {label: Hold up through the first round of checks, n: 9, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10 or flipped score at most half the real one, odd and even depths within 20% (or alternate dips at half Gaia's period), not in a crowded field; leads only"}
+  completeness: "Not measured with planted fake eclipses; chance rate from 3,840 decoy periods on real light curves (3.4%, 132 matches) and 3,840 upside down (0.6%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0180/data/numbers.json"
+  source: searches/TTS-0180/README.md
 - id: gj82-dr4-companion-check-2026-12-02
   number: TTS-0156
   name: Does Gaia DR4 see the giant planet suggested for GJ 82?
