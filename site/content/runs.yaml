@@ -4758,6 +4758,33 @@
     - {label: "Shuffled-scatter copies that fit as well as the real data", n: 0, note: "of 100: best copy improves chi-square by 9,043 against 22,114 for the real data"}
   completeness: "Not a search, so no fake-dip test. Errors come from 150 resamplings of the passes and cover the fit only, not scan-angle or timing errors; chi-square is 59 for 59 degrees of freedom. The fit does not use the eclipse timings, and a joint fit is not done (unmeasured, queued). The third star's light share depends on the three-star model's masses. Source: searches/TTS-0182/data/results.json"
   source: searches/TTS-0182/README.md
+- id: tts0183-jitter-dr4-epoch-orbit-2026-12-05
+  number: TTS-0183
+  name: "Jitter (EBLM J0629-67): our own orbit fit to Gaia DR4's star positions"
+  date: 2026-12-05
+  kind: stars
+  sample: "Follow-up, not a new search: one triple-star candidate, Jitter (case TTC-0004), and Gaia DR4's 92 position passes for it (69 usable); controls are 150 resamplings, 100 shuffled-scatter copies and 7 leave-one-year-out fits"
+  result: "Fitting an orbit ourselves, from scratch, to Gaia's individual positions gives a 903-day orbit with a 0.98 milliarcsecond loop, matching Gaia's own solution and the eclipse-timing orbit (907 days); the tilt (116.0 degrees) is 0.9 degrees above the model's range but inside our own error. The loop size says the third star gives about 4% of the light (2% to 7%), as the model assumed. The fit's chi-square is twice what noise gives, so its error bars are probably too small. Jitter's tier is unchanged"
+  intro:
+    what: >-
+      Jitter is a pair of stars, a bright F star and a small red dwarf, that eclipse each other every 18.3 days. The
+      eclipses arrive early and late on a 907-day cycle, which we read as a third star pulling the pair around. Gaia's new
+      data release (2 December 2026) published its own orbit for the star; here we fit the raw position measurements ourselves.
+    why: >-
+      Gaia's orbit is one team's fit. Fitting the same positions from scratch, without looking at Gaia's answer, shows
+      whether the orbit is really in the data. The size of the loop also says how much light the third star gives, which
+      the eclipses could not tell us. It is the third triple star we have done this for.
+    how: >-
+      We combine each of Gaia's 69 usable passes into one position along its scan direction, fit a moving, orbiting star
+      with the period free, then resample the passes, shuffle the leftover scatter as a control, and leave each year out
+      in turn. It is a one-star check, so there is no upside-down light-curve run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 167208380 (Jitter), Gaia DR4 5283302527088185344"}
+    - {label: Gaia passes with usable readings, n: 69, note: "of 92 (23 had no reading Gaia used); 2014.9 to 2020.0"}
+    - {label: "Orbit numbers inside the eclipse-timing forecast", n: 3, note: "period 903.1 d, eccentricity 0.529 and loop 0.98 mas (our resampling range for the period, 898 to 911, covers the model's 906 to 908); the tilt, 115.96 degrees, is 0.9 degrees above the model's 111.7 to 115.1"}
+    - {label: "Shuffled-scatter copies that fit as well as the real data", n: 0, note: "of 100: best copy improves chi-square by 10,311 against 24,420 for the real data"}
+  completeness: "Not a search, so no fake-dip test. Errors come from 150 resamplings of the passes and cover the fit only, not scan-angle or timing errors; chi-square is 118 for 57 degrees of freedom, so the errors are probably too small. The fit does not use the eclipse timings, and a joint fit is not done (unmeasured, queued). The third star's light share depends on the three-star model's masses. Source: searches/TTS-0183/data/results.json"
+  source: searches/TTS-0183/README.md
 - id: gaia-dr4-edgeon-orbits-eclipses-s2
   number: TTS-0169
   name: Do Gaia DR4's short wobble orbits hide eclipsing star pairs? (slice 2, the next 160 edge-on orbits)

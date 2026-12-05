@@ -1,0 +1,36 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_epoch_astrometry": "ESA bulk Parquet https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample region 9022 file _007 (Gaia DR4), read 5 Dec 2026 ~08:45 UTC",
+ "git_dirty": true,
+ "git_sha": "6066175308f86579643d0caa0cc1c34086cb001c",
+ "inputs": {
+  "searches/TTS-0183/data/boot_ccd_errors_only.json": "dfc0a3d52a16734466ee7d19cd2549759ea36d23b2420a5065e0c7fd5a8a71f1",
+  "searches/TTS-0183/data/boot_with_excess_noise.json": "683511995c0baff2c75c70bfb6ab0df22f463b1e3a8d9c4114ddee236bfe021f",
+  "searches/TTS-0183/data/dr4_epoch_astrometry_5283302527088185344.parquet": "d1a4fcbb664657adc5557f9460d190abbcbe92e01289c862892931ff2687a8f3",
+  "searches/TTS-0183/data/fit_ccd_errors_only.json": "3504c35df44cee63ccf5262b31b4a1574fe06f568c8b04b69554eca3ba0de7dd",
+  "searches/TTS-0183/data/fit_ccd_errors_only.log": "6ed3ecf6769c44e7c5c37684ac846b6902857329a3784e746131ac0d8cd6ae76",
+  "searches/TTS-0183/data/fit_with_excess_noise.json": "5ef1f63b29ec98ca1cd56e1b8f02d652b3e8b0980a92b5043e35609f370d4d1e",
+  "searches/TTS-0183/data/fit_with_excess_noise.log": "e29880cea92f405411830d2c5d7f129751ecd11c1ec31e8346b2646711ab143a",
+  "searches/TTS-0183/data/passes_ccd_errors_only.npz": "1a77349b08ac2403adbdb4faf781b2ea8014ca0a06b36687e73b1f5fc8e9b927",
+  "searches/TTS-0183/data/passes_with_excess_noise.npz": "b2c6d9c28e40286f2788436b35161b21b2f082569462a63c735adc45c3fc5a3c",
+  "searches/TTS-0183/data/results.json": "0a1937a410ebd2ce992ff53501268c53ae2d91d631cea563b60b3a4fa4751414"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s00_fetch.py; s01_load.py; s02_fit.py; s03_boot.py; s04_compare.py; s05_record.py",
+ "sample": "tts0183-jitter-dr4-epoch-orbit",
+ "unmeasured": 0,
+ "utc": "2026-12-05T08:42:31Z",
+ "verdict_runs": [
+  "2026-12-05_tts0183-jitter-dr4-epoch-orbit_c79b91"
+ ]
+}
