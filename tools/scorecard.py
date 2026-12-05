@@ -777,6 +777,10 @@ def main(argv=None):
                     '(use a fresh directory for each code version)')
     ap.add_argument('--shard', metavar='K/N', help='deep tier only: run slice K (from 0) of N and save it to --resume-dir, '
                     'without scoring (used by the deep scorecard workflow to run the slices on N machines)')
+    ap.add_argument('--fast-only', action='store_true',
+                    help='run only the fast tier and save its metrics to --out (the deep scorecard workflow runs this on its '
+                    'own machine beside the real-star slices)')
+    ap.add_argument('--fast-from', help='use the fast-tier metrics saved by --fast-only instead of running the fast tier again')
     ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
     ap.add_argument('--from-run', help='use the metrics of a finished run saved with --out (for example the artifact of '
                     'the "Deep scorecard against a DIPLO branch" workflow) instead of running again; the same '
@@ -790,10 +794,20 @@ def main(argv=None):
         _, sinfo = deep(a.procs, resume_dir=a.resume_dir, shard=(k, n))
         print(f"shard {k}/{n}: {sinfo['jobs']} jobs, {sinfo['unmeasured']} could not be measured (tried again in the merge step)")
         return 0
+    if a.fast_only:
+        if not a.out:
+            ap.error('--fast-only needs --out')
+        cur, info = fast(a.procs)
+        json.dump(dict(metrics=cur, info=info, seconds=round(time.time() - t0)), open(a.out, 'w'), indent=1, default=str)
+        print(f'fast tier saved to {a.out}')
+        return 0
     if a.from_run:
         saved = json.load(open(a.from_run))
         cur, info = saved['metrics'], saved['info']
         a.deep = 'deep' in info
+    elif a.fast_from:
+        saved = json.load(open(a.fast_from))                # the same numbers the fast tier gave on another machine
+        cur, info = saved['metrics'], saved['info']
     else:
         cur, info = fast(a.procs)
     if a.deep and not a.from_run:

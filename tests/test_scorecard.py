@@ -139,3 +139,56 @@ def test_go_red_invalid_shard_is_refused():
     for k, n in ((3, 3), (-1, 4), (0, 0)):
         with pytest.raises(ValueError):
             sc.shard_jobs([1, 2, 3], k, n)
+
+
+def test_fast_tier_saved_on_another_machine_scores_the_same(tmp_path, monkeypatch, capsys):
+    # the deep scorecard workflow runs the fast tier beside the real-star slices and scores from its saved file;
+    # the table must be exactly what one machine running both would print (5 Dec 2026, release-cycle speed)
+    base = sc.load_baseline()['metrics']
+    fake = {k: v for k, v in base.items() if sc.METRICS[k][0] == 'fast'}
+    info = dict(calibration='x', denominators={k: 10 for k in fake})
+    monkeypatch.setattr(sc, 'fast', lambda procs=4: (dict(fake), dict(info)))
+    f = tmp_path / 'fast.json'
+    assert sc.main(['--fast-only', '--out', str(f)]) == 0
+    capsys.readouterr()
+    rc1 = sc.main(['--markdown'])
+    one_machine = capsys.readouterr().out
+    monkeypatch.setattr(sc, 'fast', lambda procs=4: (_ for _ in ()).throw(AssertionError('must not rerun the fast tier')))
+    rc2 = sc.main(['--markdown', '--fast-from', str(f)])
+    assert (rc1, one_machine) == (rc2, capsys.readouterr().out)
+
+
+def test_go_red_fast_only_needs_somewhere_to_save():
+    with pytest.raises(SystemExit):
+        sc.main(['--fast-only'])
+
+
+def test_sharded_deep_totals_equal_an_unsharded_run(tmp_path, monkeypatch):
+    # prove splitting the real-star searches over machines cannot move a number: every job's result is stored under
+    # a name made from the job itself, so n slices merged = one run (stubbed search, real job list and real scoring)
+    import hashlib
+    from transit import data
+    monkeypatch.setattr(data, 'star', lambda tic: dict(rad=1.0))
+    import numpy as np
+    monkeypatch.setattr(data, 'load', lambda tic: dict(t=np.linspace(0, 27, 500), f=np.ones(500), q=np.zeros(500, int),
+                                                       e=np.full(500, 1e-4)))
+
+    def fake(job):
+        h = int(hashlib.sha256(repr(job).encode()).hexdigest(), 16)
+        return dict(tic=job[0], signals=[dict(P=float(h % 7 + 1), ok=bool(h % 3), verdict='x', dup_of=None)])
+    monkeypatch.setattr(sc, '_deep_search_triage', fake)
+    class P:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def imap_unordered(self, f, it, chunksize=1): return map(f, it)
+        def map(self, f, it, chunksize=1): return list(map(f, it))
+    monkeypatch.setattr(sc, 'Pool', lambda n: P())
+    whole_m, whole_i = sc.deep(1, n_null=20, n_inject=6, n_long=4, n_phys=4)
+    merged = tmp_path / 'merged'
+    for k in range(8):
+        sc.deep(1, n_null=20, n_inject=6, n_long=4, n_phys=4, resume_dir=str(tmp_path / f's{k}'), shard=(k, 8))
+        import shutil
+        shutil.copytree(tmp_path / f's{k}', merged, dirs_exist_ok=True)
+    part_m, part_i = sc.deep(1, n_null=20, n_inject=6, n_long=4, n_phys=4, resume_dir=str(merged))
+    assert part_m == whole_m
+    assert part_i == whole_i
