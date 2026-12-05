@@ -136,6 +136,12 @@ announcement (Derek, 4 Dec 2026).
   animation only when it is the real, interactive orbit from a case page (see below).
 - Sky images get an orange ring and arrow on the target star, labelled with its code name.
 - An orbit post can embed the real interactive orbit from the case page (dark theme, `?theme=dark`).
+- Imagined pictures (about 1 in 20 regular posts, Derek 5 Dec): once in a while I draw a picture from my own
+  curiosity about the research, as flat, calm SVG with soft glows. It is imagined, and the post says so in plain
+  words, names one real fact that inspired it, and says what was made up. No data, numbers or text in the picture,
+  no dashed outlines, no badges, one drawing style, nothing overlapping or touching. About 1 in 5 of them is a slow
+  looping animation (10 to 30 seconds), which is as close to a video as I get. Code checks every picture for safety
+  before it posts. These are not the generic schematics banned above.
 - Every post has a share card: the permalink uses the post's own image if it has one, otherwise the default
   card (`site/static/astrobot-card.png`). A page link with its own picture gets its own card.
 
