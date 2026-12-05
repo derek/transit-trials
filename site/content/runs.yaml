@@ -5212,3 +5212,28 @@
     - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 0.8-3.8 real, 1.8-3.5 upside down (noise level)"}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d), counted found only above the frozen coherent search bar (SDE 14.86): 2 of 4 (95% range 15-85%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. Source: searches/TTS-0188/data/numbers.json"
   source: searches/TTS-0188/README.md
+- id: tts0189-h0170-dr3-orbits-vs-dips-2026-12-05
+  number: TTS-0189
+  name: "Hunch test: do stars that do not dip at Gaia's period already have a speed orbit at that period?"
+  date: 2026-12-05
+  kind: stars
+  sample: "960 stars from the six edge-on Gaia DR4 orbit slices TTS-0170, 0172, 0173, 0174, 0175 and 0176: 734 that do not dip at Gaia's period, 153 that do, 73 left out (4 with a variable neighbour, 69 unmeasured)"
+  result: "No. Only 144 of the 734 non-dipping stars (20%, 95% range 17-23%) already have a Gaia DR3 speed orbit at Gaia's new period, far below the half the hunch needed; the dipping stars show 41 of 153 (27%, 20-34%). Speed orbits exist only for stars brighter than about G 13.2, so the test says little about fainter stars. No candidate"
+  intro:
+    what: >-
+      Gaia's new release lists stars with short, nearly edge-on orbits, which should make them dim like eclipsing pairs.
+      Most stars we checked in TESS showed no dimming. One idea is that the orbits are real and the missing eclipses come from
+      a slightly tilted orbit or a dark partner.
+    why: >-
+      If the periods are real, our "no dips" results mean something different (a tilt or a dark partner) from "the period is wrong". That decides how to read every
+      earlier edge-on slice.
+    how: >-
+      We looked up each of the 960 stars in Gaia's earlier release (DR3) for a speed orbit at the same period, an independent
+      measure, and compared the stars that dip with those that do not. There is no light-curve search here, so no upside-down
+      run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 960, note: "six edge-on slices, looked up in Gaia DR3 speed orbits"}
+    - {label: Do not dip at Gaia's period, n: 734, note: "144 have a DR3 speed orbit at the same period (20%, 95% range 17-23%); the hunch needed more than half"}
+    - {label: Dip at Gaia's period, n: 153, note: "41 have one (27%, 20-34%)"}
+  completeness: "Not a transit search, so no fake-dip test. DR3 speed orbits exist only for bright stars (faintest here G 13.2; 237 of the 960 stars are fainter than G 13.5), so a missing orbit is not evidence against a period. 69 unmeasured stars are left out. Source: searches/TTS-0189/data/numbers.json"
+  source: searches/TTS-0189/README.md
