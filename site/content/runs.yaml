@@ -5087,3 +5087,28 @@
     - {label: Hold up through the first round of checks, n: 3, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10 or flipped score at most half the real one, odd and even depths within 20% (or alternate dips at half Gaia's period); leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 2,060 decoy periods (2.1%, 95% range about 1.6-2.8%; SPOC 0.7%, QLP 2.3%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0176/data/numbers.json"
   source: searches/TTS-0176/README.md
+- id: tts0184-h0166-speed-only-variability-2026-12-05
+  number: TTS-0184
+  name: "Hunch test: are bright speed-only Gaia orbit stars mostly known pulsators or spinners?"
+  date: 2026-12-05
+  kind: stars
+  sample: "The 286 bright stars of TTS-0166 that Gaia lists with a short speed-only orbit, and a matched control of 285 ordinary bright dwarfs (same brightness and temperature, none on Gaia's list)"
+  result: "No. Only 18 of the 286 stars (6.3%, 95% range 4.0-9.7%) are already catalogued as pulsating or spinning variables, far below the one-third the hunch needed, and the control has 12 of 285 (4.2%, 2.4-7.2%), inside chance. Known pulsators and spinners do not explain why TESS saw only 2 transiting companions where about 68 were expected. No candidate"
+  intro:
+    what: >-
+      Gaia's new data release lists stars whose speed swings back and forth every few days, as if an unseen companion were
+      pulling on them. If all of those on 286 bright stars were Jupiter-sized, about 68 should also dim their star in front;
+      TESS saw 2. One idea is that pulsating or spotted, fast-spinning stars fake the swings.
+    why: >-
+      If most of these orbits are not companions, they should not be counted as hidden planets or brown dwarfs, and the
+      search for transits around them will keep coming up short. Knowing what they are saves search time.
+    how: >-
+      We looked up each of the 286 stars in the variable-star index (VSX) and in Gaia's own variability classes, and did the
+      same for 285 ordinary stars of matching brightness and temperature. There is no light-curve search, so no upside-down
+      run or planted fakes: the control is the comparison.
+  funnel:
+    - {label: Stars searched, n: 286, note: "the speed-only orbit stars, looked up in VSX and Gaia DR3; 285 matched control stars were looked up the same way"}
+    - {label: Orbit stars listed as pulsators or spinners, n: 18, note: "of 286 (6.3%, 95% range 4.0-9.7%); the hunch needed 95"}
+    - {label: Control stars listed as pulsators or spinners, n: 12, note: "of 285 (4.2%, 2.4-7.2%)"}
+  completeness: "Not a transit search, so no fake-dip test. Being unlisted is not proof of being steady: VSX and Gaia list only variability someone has already noticed, so this is a floor. The control is matched on brightness and temperature only. Source: searches/TTS-0184/data/numbers.json"
+  source: searches/TTS-0184/README.md

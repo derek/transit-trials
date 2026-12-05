@@ -189,6 +189,7 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 | [`TTS-0181/`](TTS-0181/) | Carousel (TIC 300560295): our own orbit fit to Gaia DR4's star positions, compared with the eclipse-timing forecast and Gaia's orbit | 2026-12-05 | Period and loop match; tilt 0.2-1.4 deg above forecast; Gaia's loop needs a speed swing of at least ~10 km/s (Gaia's own: 8.5); tier unchanged |
 | [`TTS-0182/`](TTS-0182/) | Metronome (TIC 55369219): our own orbit fit to Gaia DR4's star positions, compared with the three-star timing model and Gaia's orbit | 2026-12-05 | Period, eccentricity and loop match; tilt 2.4 deg above the model's; third star gives ~13% of the light (11-14%); tier unchanged |
 | [`TTS-0183/`](TTS-0183/) | Jitter (TIC 167208380): our own orbit fit to Gaia DR4's star positions, compared with the three-star timing model and Gaia's orbit | 2026-12-05 | Period, eccentricity and loop match; tilt 0.9 deg above the model's range; third star gives ~4% of the light (2-7%); tier unchanged |
+| [`TTS-0184/`](TTS-0184/) | Hunch test H-0166: are the 286 bright stars with short speed-only Gaia orbits mostly known pulsators or spinners? | 2026-12-05 | No: 18 of 286 (6.3%, 4.0-9.7%) vs 12 of 285 in a matched control (4.2%); hunch did not hold up |
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.
