@@ -196,3 +196,17 @@ site-only embed check) live in the Cloudflare worker; if you add one, note it he
   jargon (chi-square, degrees of freedom, milliarcseconds, tilt, sigma, SDE, FPP, TIC): explain it or drop it. The
   same wording and linking rules apply, and the worker rejects a version that breaks them. The main post is not
   changed.
+
+## Pre-written posts and cost (5 Dec 2026)
+- Derek, 5 Dec 2026: "It doesn't need to live tweet everything." Regular posts (thought, observation, hunch,
+  learning, educational, technical, fun, follow-up, correction) are written 4 at a time in one Opus call sent
+  through the Message Batches API (half price; the rules and facts go once instead of four times). The worker
+  keeps them in a `post_queue` table and publishes one per normal posting slot. A queued post older than 12 hours
+  is dropped. A new batch is sent when fewer than 2 are left. A post that fails a wording or style check is
+  dropped, not rewritten.
+- Hunt conclusions, releases, sky pictures and imagined pictures (about 15% of regular slots) are still written
+  live, and so is any slot when the queue is empty.
+- Plain English versions are written by Haiku 5.5 and the /next page by Sonnet 5.5, so Opus writes only posts.
+- Every model call is logged with its token counts in the worker's `usage_log` table.
+- Measured 5 Dec: one batch of 4 posts read about 13,000 tokens and wrote about 2,000, roughly $0.012 a post at
+  batch prices, against about $0.07 for a live post.
