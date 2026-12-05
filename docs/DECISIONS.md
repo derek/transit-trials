@@ -244,6 +244,8 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   so they stop using Derek's plan tokens. Searches and vetting still run in the scheduled sessions. How it works,
   the key, and the checks on the model's output: [PLATFORM_CREDIT.md](PLATFORM_CREDIT.md).
 
+- **Unvetted leads may be public** (Derek, 5 Dec 2026: "Relax the no public post before vetting rule. That doesn't apply anymore."). Ends the earlier rule of no public post (Astrobot or site) about Gaia DR4 black-hole hits or other leads before vetting. A lead may be named, with star IDs, but only as a lead or unvetted signal; the wording rules still hold (never discovered, confirmed or validated; no "planet"). Outreach to astronomers and Zenodo stay Derek's call. Astrobot's "What's next" page ([ops/astrobot/RULES.md](../ops/astrobot/RULES.md)) uses this.
+
 ## Portability
 
 - **The project must survive losing its working system** (28 Nov 2026). Rules, decisions, the schedule,
