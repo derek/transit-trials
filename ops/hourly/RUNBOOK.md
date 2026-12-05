@@ -130,6 +130,10 @@ docs/PLATFORM_CREDIT.md.
 - Order: cheapest gates first (catalogue cross-match, known TOIs/EBs, crowding, odd-even,
   secondary eclipse), expensive steps (pixel tests, injections, TRICERATOPS) only for what
   survives. Set cutoffs from an upside-down (null) run on the same sample.
+- **Gaia edge-on eclipse slices (line B24, fixed 5 Dec 2026):** after copying the latest slice's scripts, copy
+  `tools/gaia_edgeon/scripts/{cat40,classify,s05}.py` over the three of the same name (README there). They read the TESS Ten Thousand
+  vetted list (Kostov+2025 table3) and the SuperWASP list by TIC/position, name the VizieR mirror used, and keep
+  an upside-down copy that is clearly weaker than the real signal from failing the triage rule. Still run `tools/literature.py` on every lead.
 - Time box: aim to finish in 40 minutes, hard stop at 55. If you run out of time, record
   what was done as a partial run and queue the remainder.
 - Append one verdicts row per star and test (`vd.Run(...)`), including `unmeasured` ones.
