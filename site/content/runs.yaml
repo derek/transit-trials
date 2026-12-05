@@ -4865,6 +4865,34 @@
   completeness: "Not measured with planted fake eclipses; chance rate from 3,160 decoy periods (2.7%, 95% range about 2.2-3.3%; SPOC 1.1%, QLP 3.2%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0175/data/numbers.json"
   source: searches/TTS-0175/README.md
 
+- id: gaia-dr4-n6-cases-26-41
+  number: TTS-0178
+  name: Did the star itself dim when Gaia looked during a predicted dip? (Gaia DR4 check of the 16 newer cases)
+  date: 2026-12-05
+  kind: stars
+  sample: "The 16 cases TTC-0026 to TTC-0041 (Escort, TTC-0042, has its own Gaia DR4 checks), by their Gaia DR4 ids; dips and schedules measured from TESS"
+  result: "Gaia agrees with TESS wherever it could decide: for 8 cases (Waltz, Anchor, Beacon, Pendulum, Cinder, Chorus, Glare, Huddle, all eclipsing stars) the star was dimmer in Gaia's snapshots taken during a predicted dip, by about the TESS depth or more (12 of 20 measurable dips pass, none fails). The other 8 cases are unmeasured: no snapshot surely inside a dip, dip too shallow for Gaia, no TESS schedule, or too complicated to attempt. Information only: this test is not yet an official vetting test"
+  intro:
+    what: >-
+      An independent check, from Gaia's new data release (DR4, out 2 December 2026), that each case's dip comes from
+      the target star. Gaia measured each star's brightness a few dozen times between 2014 and 2020, on dates set by its
+      own scanning pattern, and some of those snapshots landed during a dip predicted from the TESS schedule.
+    why: >-
+      If the dip really is on the target, Gaia's snapshots taken during it should show the star dimmer, by about as much
+      as TESS saw. If Gaia sees nothing where TESS predicts a deep dip, the dip may come from a neighbouring star that
+      TESS's large pixels blurred in. It is a free second opinion from a different telescope.
+    how: >-
+      We measured each dip's schedule from the TESS light curves, carried it back to 2014-2020 with its error bar, and
+      kept only the Gaia snapshots that fall surely inside a dip. The rule was frozen before the release: a pass needs at
+      least two thirds of the TESS depth at more than 3 sigma, a fail needs less than a third; anything in between, or no
+      snapshot inside a dip, is unmeasured, never a pass. ESA's snapshot service was down, so the same Gaia DR4 data
+      was read from ESA's bulk files.
+  funnel:
+    - {label: Stars searched, n: 16, note: "cases TTC-0026 to TTC-0041; Gaia DR4 brightness snapshots found for all 16 in ESA's bulk files (DataLink service down)"}
+    - {label: With a Gaia snapshot surely inside a dip, n: 10, note: "Tandem, Limbo and Outsize had none, Mimic, Stutter and Quartet were not attempted; Sidecar and Tremor had one or two snapshots but their dips are too shallow to decide"}
+    - {label: Dip seen by Gaia (test N6 pass), n: 8, note: "12 of 20 measurable dips pass, none fails; Cinder rests on one snapshot"}
+  completeness: "Gaia DR4 epoch photometry from ESA's bulk Parquet files, 5 Dec 2026 03:41 UTC (ESA DataLink returned an empty reply). Of the 16 cases, 8 are unmeasured and none is a pass by default. The two ruled-out cases here (Outsize, Mimic) were unmeasured, so this run cannot tell how often the test would pass a dip that is really on another star. Source: searches/TTS-0178/data/n6_results.json"
+  source: searches/TTS-0178/README.md
 - id: gaia-dr4-nss-vs-eclipse-timing
   number: TTS-0177
   name: Does Gaia DR4 see the third stars our eclipse timing found? (cross-match of 2,614 timed eclipsing pairs)
