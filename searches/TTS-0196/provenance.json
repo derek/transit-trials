@@ -1,0 +1,46 @@
+{
+ "archive": "Gaia scout lists (ops/astrobot/dr4_scout); TIC via MAST; TESS SPOC and QLP via lccache; known-pair lists VizieR (Harvard copy)",
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "scripts/s01_tic.py",
+  "scripts/s02_search.py",
+  "scripts/s03_fold.py",
+  "scripts/s04_numbers.py",
+  "scripts/s05_eb.py",
+  "scripts/s06_lists.py",
+  "scripts/s08_00937.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "b5ee5cbd3dbc74205b920e4798d728dc37c241c8",
+ "inputs": {
+  "searches/TTS-0196/data/eb_checks.json": "33960a047dd456def79fa81cac8ec2e933a23582f53e7b6c09e0d4f4c9366198",
+  "searches/TTS-0196/data/fold.csv": "3c9e78917d1ab5099d88c2d3a2de3940b5d71fbe5dc25d2d0f078e97ee33c209",
+  "searches/TTS-0196/data/lists.txt": "884f71a0968acbc6057c7192c222c7deaca8eef877a64681868e8b260d0cd7b5",
+  "searches/TTS-0196/data/numbers.json": "79ea04d914e1f663778ed8a2629a100f704e19fa9d0a719c83a910ec3df669ea",
+  "searches/TTS-0196/data/s08_00937.json": "3e9e04da995452b48cb470b7abb37f58bfe6fb85af49693c46b57edb0ef82b22",
+  "searches/TTS-0196/data/sample.csv": "569c169a97bf36c9834c6fe3a8c72a9d6baad777b3304a45a832dfa3fc5c0392",
+  "searches/TTS-0196/data/search.jsonl": "308202d7e6e89c675b3fe7c812dd5d36fef181d5978d43c2eabe013ab43e6fd8",
+  "searches/TTS-0196/data/shortlist.csv": "0dd6ab81842429001a1876297d3cc478fea21c048a0c4b66f1cf2bb8566e6a09"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.6.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-troi-unlisted-clean-rows15-30",
+ "utc": "2026-12-05T19:54:38Z"
+}
