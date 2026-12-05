@@ -4297,6 +4297,32 @@
     - {label: Above the upside-down bar, n: 0}
   completeness: "Fakes found and passed: Jupiter-size 116/241 (42-54%), Saturn-size 78/241 (27-39%). Expected transits in the data from each star's DR4 tilt: 0.21. Source: searches/TTS-0155/numbers.json"
   source: searches/TTS-0155/README.md
+- id: gaia-dr4-lowmass-companions-tesscut-s2-2026-12-05
+  number: TTS-0179
+  name: Brown-dwarf and giant-planet companions from Gaia, part 3 (the last 30 stars, from TESS full-frame pictures)
+  date: 2026-12-05
+  kind: stars
+  sample: "The 30 Gaia DR3 hosts of companions under 80 Jupiter masses with neither a TESS-SPOC nor a QLP light curve; TESScut full-frame light curves for the 19 that TESS observed (11 were never in a TESS sector), transit times predicted from Gaia DR4 orbits"
+  result: "No transit found, and almost none was expected: about 0.04 transits should fall in the data even if every check were perfect. No dip passed the quality tests and beat the upside-down bar. Clean negative, not a strong limit"
+  intro:
+    what: >-
+      Brown dwarfs (failed stars, 13 to 80 times Jupiter's mass) and giant planets that Gaia found by the wobble they
+      cause in their star, checked for a dip when the companion passes in front.
+    why: >-
+      A transiting brown dwarf gives both its size and its mass, and few are known. Two earlier searches covered 482 of
+      these stars; these last 30 had no standard TESS light curve from NASA or MIT.
+    how: >-
+      We built light curves ourselves from TESS's full-frame pictures (TESScut), ran our single-dip finder on them and on
+      the same light curves flipped upside down (which sets the bar a real dip must clear), applied the frozen quality
+      tests, and checked whether any dip fell where Gaia DR4's orbit predicts a crossing. Fake Jupiter- and Saturn-size dips
+      planted in every light curve measured what we could catch.
+  funnel:
+    - {label: Stars searched, n: 19, note: "TESScut light curves, real and upside-down; 11 of the 30 were never in a TESS sector (not measured)"}
+    - {label: Dips found, n: 120, note: "strength above 5; most at the edge of a data gap"}
+    - {label: Passed quality checks, n: 1, note: "inside a predicted DR4 window but under the bar (3 upside-down dips also passed)"}
+    - {label: Above the upside-down bar, n: 0}
+  completeness: "Fakes found and passed: Jupiter-size 8/19 (23-64%), Saturn-size 3/19 (6-38%). Expected transits in the data from each star's DR4 tilt: 0.04. Source: searches/TTS-0179/numbers.json"
+  source: searches/TTS-0179/README.md
 - id: gj82-dr4-companion-check-2026-12-02
   number: TTS-0156
   name: Does Gaia DR4 see the giant planet suggested for GJ 82?
