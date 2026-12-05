@@ -294,3 +294,13 @@ def test_epoch_data_with_both_sources_failing_is_not_measured(monkeypatch, tmp_p
 
 def test_epoch_photometry_has_no_bulk_fallback(monkeypatch, tmp_path):
     assert _epoch_run(monkeypatch, tmp_path, False, 3, rt='EPOCH_PHOTOMETRY')['source'] == 'NOT MEASURED'
+
+
+def test_datalink_asks_for_the_data_structure_esa_still_serves(monkeypatch):
+    # ESA answers DATA_STRUCTURE=INDIVIDUAL with HTTP 500 "deprecated" (seen 2 Dec 2026); DATAMODEL_STANDARD worked.
+    import urllib.parse
+    seen = []
+    monkeypatch.setattr(bk, '_get', lambda url, **kw: (seen.append(bk.guard_url(url)), _R(b'<VOTABLE/>'))[1])
+    bk.datalink(5, 'EPOCH_ASTROMETRY')
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(seen[0]).query)
+    assert q['DATA_STRUCTURE'] == ['DATAMODEL_STANDARD'] and q['RETRIEVAL_TYPE'] == ['EPOCH_ASTROMETRY']

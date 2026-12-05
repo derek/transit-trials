@@ -283,7 +283,7 @@ def dr3_to_dr4(dr3_id, log=None):
 def datalink(source_id, retrieval_type, release='DR4', log=None):
     """Epoch data for one source from ESA DataLink (VOTable text)."""
     url = DATALINK + '?' + urllib.parse.urlencode(dict(RETRIEVAL_TYPE=retrieval_type, ID=f'Gaia {release} {int(source_id)}',
-          RELEASE=f'Gaia {release}', FORMAT='votable', VALID_DATA='false', DATA_STRUCTURE='INDIVIDUAL'))
+          RELEASE=f'Gaia {release}', FORMAT='votable', VALID_DATA='false', DATA_STRUCTURE='DATAMODEL_STANDARD'))   # 'INDIVIDUAL' is deprecated: ESA answers HTTP 500
     body = _get(url, timeout=300).content
     if not body.strip() or body.lstrip()[:5].lower() in (b'<!doc', b'<html'):
         raise IOError(f'DataLink {retrieval_type} for {source_id}: empty or an HTML page (not measured)')
