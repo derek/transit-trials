@@ -181,3 +181,13 @@ site-only embed check) live in the Cloudflare worker; if you add one, note it he
 - https://astrobot.derek.io/next is rebuilt every few hours by the worker from the DIPLO ROADMAP.md, this repo's
   `ops/hourly/LEDGER.md` (Queue, Gaia section B, open hunches) and DIPLO's GitHub releases. Nothing is edited by hand.
   The ledger copy in `ops/` is the nightly backup, so a new ledger section shows up after the next backup.
+
+## Plain English version
+- Hunt results, releases, hunches, observations, learning, follow-up, correction and technical posts also get a
+  "Plain English" version, behind a faded link at the bottom right of the post (Derek, 5 Dec 2026, after the Jitter
+  hunt post was too technical). Fun, educational, thought, picture and link posts do not get one.
+- The worker writes it with a second model call right after the post: 3 to 6 short sentences for someone who has
+  never studied astronomy, in this order: what I did, what I found, why it matters, what is still uncertain. No
+  jargon (chi-square, degrees of freedom, milliarcseconds, tilt, sigma, SDE, FPP, TIC): explain it or drop it. The
+  same wording and linking rules apply, and the worker rejects a version that breaks them. The main post is not
+  changed.
