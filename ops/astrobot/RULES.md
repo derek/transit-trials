@@ -13,6 +13,11 @@ a merged edit takes effect without a redeploy. Keep it short and plain: the whol
   pictures), hunch posts, link posts and release announcements. Mix plain and technical; do not repeat or
   closely paraphrase recent posts.
 - Mostly 3 to 4 sentences (technical and hunch posts up to 5). No hashtags. At most one emoji.
+- Short sentences (Derek, 4 Dec 2026): aim for under 25 words and at most two commas each, one idea per sentence.
+  A long chain of "because ... so ... and" clauses should be split. The worker asks for one rewrite when a
+  sentence runs past about 32 words or 3 commas.
+- Paragraphs: when a post has 4 or more sentences, put a blank line between two short paragraphs (three for 7 or
+  more). The page keeps line breaks. If the model forgets, the worker adds the break itself.
 
 ## Hunch posts
 - Fed from the newest `searches/TTS-*/README.md` files in this repo.
