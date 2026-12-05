@@ -21,7 +21,9 @@ def lc(tmp_path, monkeypatch):
     monkeypatch.setattr(lccache, "ROOT", str(tmp_path / "shared"))
     monkeypatch.setattr(lccache, "BULK", str(tmp_path / "bulk"))
     monkeypatch.setattr(lccache, "_stores", {})
-    monkeypatch.setattr(lccache, "_usage", {})
+    # DIPLO <= 0.6 kept folder sizes in a module dict `_usage`; 0.7 keeps them in a counter file inside each
+    # cache folder (fresh in tmp_path), so there is nothing in memory to reset there.
+    monkeypatch.setattr(lccache, "_usage", {}, raising=False)
     monkeypatch.setattr(lccache, "TIDY_SETTLE_SECONDS", 0.5, raising=False)
     os.makedirs(lccache.ROOT)
     yield lccache
@@ -30,7 +32,8 @@ def lc(tmp_path, monkeypatch):
 
 def _parts(lc):
     d = lc._p("index", "parts")
-    return sorted(x for x in os.listdir(d) if x.endswith(".csv")) if os.path.isdir(d) else []
+    # DIPLO 0.7 writes the merged index gzipped (.csv.gz); plain .csv parts are still read
+    return sorted(x for x in os.listdir(d) if x.endswith((".csv", ".csv.gz"))) if os.path.isdir(d) else []
 
 
 def _write_parts(lc, n, start=0):
