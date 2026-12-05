@@ -1,0 +1,26 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "diplo": "0.5.0",
+  "pandas": "3.1.1",
+  "requests": "2.32"
+ },
+ "run_command": "q.py; an.py",
+ "sample": "tts0189-h0170-dr3-orbits-vs-dips",
+ "unmeasured": 69,
+ "utc": "2026-12-05T15:05:00Z",
+ "sources": "Gaia DR3 nss_two_body_orbit and gaia_source via ESA TAP (gea.esac.esa.int), fetched 2026-12-05 ~14:55Z; edge-on slice tables from this repository",
+ "git_sha": "fd8682d0f44f89f89ba93615eb868a7a006adc65",
+ "python": "3.13",
+ "inputs": {
+  "data/merged.csv": "6d30989c22a447c0cecc9e749196d780c76e7cef100ea0ae8c0bea9344a80669",
+  "data/nss_by_id.csv": "1f4f7d8c2139a4f6ef93b7071c73dec5f1b07e43e275a33ab6d857b012cc6317",
+  "data/numbers.json": "5e9f34370d5f2821b2f438ec77c10218c7e43571ce8e26d2f32dc8ca0a01a8ff",
+  "data/pool.csv": "b80f9be0ae17cbdf69e107edd8ad02cfc875715e0d72ebfe42a14cb74b72697f"
+ }
+}
