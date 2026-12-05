@@ -1,6 +1,6 @@
 # Design: a deep-tier false-positive line for the scorecard
 
-**Status: design only (5 Dec 2026), nothing built or run.** Written for the validation-gaps audit
+**Status (5 Dec 2026, first run, partial): 11 of the 22 known false alarms were caught by the deep tests (95% range 31-69%, Wilson), 0 got through, 7 were not measured and 4 did not run.** Source: artifacts `deep-fp-star-*` of Actions runs 47533756749, 47538888292 and 47525058534, scored with `tools/deep_fp_line.py score`. The 7 not-measured stars have no usable TRICERATOPS result: their jobs lost the runner (stars 14, 16, 17, three tries) or reached the 6-hour job limit (stars 1, 20), so they count as not measured, never as caught. Read this as "nothing got through in the 11 we could measure", not as a rate for all 22. Rerun when TRICERATOPS checkpoints survive a lost runner (diplo PR 116). Written for the validation-gaps audit
 (thread "Find gaps in validation testing"). Adding a scorecard line is a testing-flow change
 ([AGENTS.md](../AGENTS.md)), so building it needs its own PR with the deep scorecard.
 
