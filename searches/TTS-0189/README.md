@@ -1,36 +1,36 @@
-# TTS-0189: blind exploration of TYC 7188-1606-1 (case TTC-0043, "Swarm")
+# TTS-0189: Do the stars that do not dip at Gaia's period already have a spectroscopic orbit at that period? (hunch test H-0170/0174/0175/0176)
 
-**Result: no planet-like signal in TESS; Gaia DR4 and our own refit show a multiple star: a 17.4-day pair, a 505-day third body, a probable fourth star at 1.9 arcsec, and a candidate second group of three stars 114 arcsec away (seven in all, from a preprint).** All of it is a lead, not a vetted find.
+**Result: the hunch did not hold up. Of 734 stars that do not dip at Gaia's period, 144 (20%, 95% range 17-23%) already have a Gaia DR3 spectroscopic orbit at the same period, far below the half the hunch needed. The 153 stars that do dip show 41 (27%, 20-34%), so the two groups differ little. No candidate, no change to any test.**
 
 ## The idea in plain words
-The project lead gave a star's catalogue name and asked for a blind look: no literature, SIMBAD names, NASA lists or papers until he said so. I turned the name into Gaia and TIC ids with id-only cross-match tables, wrote six predictions from Gaia DR3 numbers alone, sealed them (hashes in `docs/blind_tests/SEALS.csv`), and only then read TESS and Gaia DR4. the project lead unblinded after the first report and pointed me to the one paper he had been keeping back (a Zenodo preprint); the group 2 check followed.
+Gaia's new release lists stars whose position wobbles on a short orbit seen almost edge-on. Earlier runs (TTS-0170 to TTS-0176) looked in TESS for the eclipses such an orbit should cause, and most stars showed none. The hunch said the periods are probably real, and the missing eclipses come from the tilt or a dark partner, because 4 of 7 leads in TTS-0170 already had an independent speed (spectroscopic) orbit from Gaia's previous release (DR3) at the same period. This run checks that across all six slices: if the periods are real, most non-dipping stars should also have such a speed orbit.
 
-## What was done (`scripts/`, `data/`)
-1. Star by cross-match (ESA `tycho2tdsc_merge_best_neighbour`, `dr2_neighbourhood`, MAST TIC filter on the DR2 id), DR3 row via `tools/blindkit.py fetch-prior` (`data/stage1/`).
-2. Predictions sealed (`data/stage1/STAGE1.md`, `predictions.json`; scored by `tools/blindkit.py score`; `data/truth.json`).
-3. TESS (DIPLO 0.5.0, `periodic_gates_v8`): periodic search real and upside down (`scripts/blind_search.py`, `data/periodic_search.json`); the "already known?" lists and LAMOST were skipped on purpose (blind). 24 planted planets (`scripts/blind_inject.py`, `data/injections.json`). Lomb-Scargle spin periods per sector (`scripts/s05_numbers.py`).
-4. Gaia DR4 tables through the blind-test reader (`data/dr4/`); per-pass positions from ESA's bulk Parquet `Golden_sample/EpochAstrometryGoldenSample` (the same data as DataLink, which returned HTTP 500; the folder is not on the blind reader's list, so it was read outside it and logged) (`data/dr4/epoch_astrometry_*.parquet`).
-5. Own orbit refits from scratch with `ops/gaia-dr4/scripts/bh_gb5.py`: `s01_load.py` (per-pass points), `fit1.py` (one orbit), `fit2.py` (inner orbit in the leftovers, shuffled null), `fit3.py` (both together, leftover periodogram), `fitnb.py`/`fitnb2.py` (the red dwarf at 1.9 arcsec), `contam.py`. Scripts keep the paths they were run with (`/home/user/...`).
-6. Group 2 read from DR4 (`data/dr4/group2.csv`). `s05_numbers.py` recomputes every number into `data/numbers.json`; `s06_figures.py` draws the three figures.
+## What was done
+1. **Sample.** All 960 stars of TTS-0170, 0172, 0173, 0174, 0175 and 0176 (160 each; TTS-0171 is not an edge-on slice). The 175 stars of TTS-0169 to 0173 that were unmeasured the first time use their TTS-0180 QLP re-run label.
+2. **Groups.** Non-dipping = "no dips at Gaia period" (734). Dipping = uncatalogued eclipse leads, known eclipsing binaries and NASA-known stars (153). 4 stars with light from a known nearby variable and 69 still unmeasured stars (no usable light curve) are left out of both groups.
+3. **Look-up.** Gaia DR3 `nss_two_body_orbit` by source id (ESA archive). 959 of the 960 DR4 ids are also DR3 ids. A match is a DR3 orbit with period within 3% of Gaia's DR4 period (the 144 non-dipping matches all agree within 0.6%; doubling and halving added none). Written before looking.
+4. **Held up if** more than half of the non-dipping stars have a DR3 orbit at Gaia's period.
 
-## What we found (`data/numbers.json`)
-- TESS: scatter 0.03-0.07%; best real repeating-dip peak 9.1, upside-down 12.5, frozen bar 12.0: no signal. Fake planets: 16/24 found (95% range 47-82%); from 3 Earth radii up 12/13 (67-99%); under 3, 4/11 (15-65%). Spin-like pattern 8.4-9.2 d in 3 of 4 sectors.
-- DR4: 17.434 d double-lined orbit; 504.8 d astrometric orbit (a0 4.02 mas) and the 17.45 d orbit again in `nss_multiple_orbits`; RUWE 10.5.
-- Own refit: 505.03 d, e 0.44, a0 4.04 mas; inner 17.446 d found in the leftovers (gain 3,990 against at most 882 in 60 shuffled tries); chi-square per degree of freedom 9.5, so errors are too small by about 3x.
-- Star 4 (DR4 5448465052078627584): parallax 17.73, 1.92 arcsec away, sideways 2.4 km/s against about 6 km/s escape.
-- Group 2: two red dwarfs 0.43 arcsec apart, 114 arcsec away; one has a 477.3 d orbit (type OrbitalAlternativeAcceleration).
-- Blind score: 4 hits, 2 misses, Brier 0.123 over 6 predictions.
+## Result (`data/numbers.json`, `data/merged.csv`)
+| | Non-dipping | Dipping |
+|---|---|---|
+| Stars | 734 | 153 |
+| DR3 orbit at Gaia's period | 144 (20%, 95% 17-23%) | 41 (27%, 20-34%) |
+| Same, stars brighter than G 13.5 only | 144 of 575 (25%, 22-29%) | 41 of 132 (31%, 24-39%) |
+
+The hunch needed more than half. It got a fifth.
+
+## What this does not say
+DR3 spectroscopic orbits exist only for bright stars: the faintest star here with one is G 13.2, and 237 of the 960 stars are fainter than G 13.5, so for those the test cannot say anything (0 matches there tells us about the survey, not the stars). Among the brighter stars the share is 25%, still far below half. A missing DR3 orbit does not mean the period is wrong. So the test does not show these periods are wrong or that they are real; it only shows that most non-dipping stars have no earlier speed orbit to back them up. The small excess among dipping stars (27% vs 20%) lies inside overlapping ranges.
+
+## Hunch follow-up
+H-0170/0174/0175/0176: **did not hold up.** 144 of 734 non-dipping stars (20%, 95% range 17-23%; `data/numbers.json`) have a DR3 orbit at Gaia's period, against the more than half the hunch required.
 
 ## Hunch
-Hunch (not a finding): a bright star with RUWE above about 5 and an overluminous colour is a good place to look for compact multiples; here the two figures pointed straight at a triple. Test: count DR4 multiple-orbit solutions among stars with RUWE above 5 and G under 11.
+none this run.
 
 ## Suggested test improvements
-1. `blindkit fetch-prior`: look up the DR2 id automatically instead of assuming it equals the DR3 id (the first DR2 radial-velocity look-up used the wrong id).
-2. `blindkit`: a `resolve` command for name to Gaia id by cross-match only, listing neighbours within 5 arcsec with units (the `dr2_neighbourhood` distance is in milliarcseconds; I misread it as large).
-3. `blindkit`: strip or flag derived spectral-type text (`spectraltype_espels` in `ap_xp`), and add the bulk epoch-astrometry folder to its allow-list as the fall-back for DataLink.
-4. DIPLO: a blind config that marks the known-list and LAMOST steps "not run".
-5. DIPLO Gaia flags: add DR4 `nss_two_body_orbit` / `nss_multiple_orbits` as an information-only check, so a star like this is labelled a stellar multiple automatically.
-6. Blind predictions: name the table for each period (two-body versus multiple orbits); D2 was lost on that choice.
+none. (This run measured a catalogue overlap, not a gate.)
 
 ## Sources and files
-Gaia DR3 and DR4 (ESA bulk files and TAP, 5 Dec 2026; DataLink down: bulk Parquet used for epoch astrometry); TIC via MAST; TESS SPOC and QLP via lccache. The Zenodo preprint (doi 10.5281/zenodo.24843857) was read as a web page only. The full blind report is `cases/TTC-0043/REPORT.md`. Write-up by Claude (Sonnet 5.5), not by Haiku.
+Gaia DR3 `nss_two_body_orbit` and `gaia_source` via ESA TAP (gea.esac.esa.int), fetched 5 Dec 2026 about 14:55 UTC; no archive was down. Class labels come from the earlier slices' `data/stars.csv` and TTS-0180. Data: `data/`. Code: `scripts/` (`q.py` builds the pool and fetches orbits, `an.py` computes the table; edit the paths for another machine).

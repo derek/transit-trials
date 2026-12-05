@@ -1,0 +1,60 @@
+{
+ "archive": "Gaia DR3/DR4 via ESA bulk files and TAP; TIC via MAST; TESS SPOC and QLP via lccache",
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "scripts/blind_search.py 8",
+  "scripts/blind_inject.py",
+  "scripts/s01_load.py",
+  "scripts/fit1.py",
+  "scripts/fit2.py",
+  "scripts/fit3.py",
+  "scripts/s05_numbers.py",
+  "scripts/s06_figures.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "95fa29f2df33de9a81145c109b418ea83b2af13e",
+ "inputs": {
+  "searches/TTS-0190/data/dr4/dr4_all_source_astrometry.csv": "a3702f75c7a849d84b8e2d77795702a4050ffab7f4a6cc1a73d204cb83022897",
+  "searches/TTS-0190/data/dr4/dr4_all_source_photometry.csv": "1700eff6077789405b2dccf999a99749a6d8a398720beca64dea1081fb8e0cb9",
+  "searches/TTS-0190/data/dr4/dr4_all_source_rvs.csv": "4ef3a7d498813786a689db18bd695af094e39e13f2eafb67b8b4fcc32895e6bb",
+  "searches/TTS-0190/data/dr4/dr4_nss_masses.csv": "5343a7aadba008ad1bbba60942d8d8553aa3d1841ee43ab5a647ed2e71cda1d0",
+  "searches/TTS-0190/data/dr4/dr4_nss_multiple_orbits.csv": "ef224c9a7eaa1eeaebfc89d04c9c1d00b1ebf8c358a57ec1d46dfb00f707932d",
+  "searches/TTS-0190/data/dr4/dr4_nss_two_body_orbit.csv": "3ef968c467b39fab2fb2c5d0ded809370f30362d61e2ab34c3f797eb1012b812",
+  "searches/TTS-0190/data/dr4/epoch_astrometry_bulk.parquet": "8158bb098afe20b0dbc0729becb8b2c673de5ceed2b242bb3186fe6c37ec53f8",
+  "searches/TTS-0190/data/dr4/epoch_astrometry_neighbour.parquet": "134ed0f6d9aefa484fe868c579f65d9c4c7a2424733e9d3f354098b907a6fc8b",
+  "searches/TTS-0190/data/dr4/group2.csv": "bf6978069c56d506b3f22215c23f644500d0850cd58da5af20c5391d0a980705",
+  "searches/TTS-0190/data/fit1.json": "6fabe21a002b2cbd86acd055dc9ea853fbfb7db1ff183e60f2af439e1bb17e41",
+  "searches/TTS-0190/data/fit2.json": "be06bbe2570c26fae19c6e6ae8549f0be07992473f13502e98381aaea6622b97",
+  "searches/TTS-0190/data/fit3.json": "fec7014a464abc9318435091d5318d5cedce6a9a05420b4488ad511a103dd347",
+  "searches/TTS-0190/data/injections.json": "a7a37246260ed253bada12a650dc5ac3c479e8bfe713c10f1df7e3ff156e7242",
+  "searches/TTS-0190/data/numbers.json": "d04df6e364fcd1a690e2596a6669b7650f202cc42b3c6e2a765a623d744ddc3a",
+  "searches/TTS-0190/data/periodic_search.json": "7dc0166f430b1a675c0653cc1a99aed1beb23bc944a66fc5a722f61648f33116",
+  "searches/TTS-0190/data/stage1/STAGE1.md": "823c50182550b212a802faaa0a720186ac5a6490557b776865074a09eda69474",
+  "searches/TTS-0190/data/stage1/access_log.jsonl": "dc1de4cc7cec1ac4de276debb0163f6ddb703f4bbc4261d124563fe1a22158d1",
+  "searches/TTS-0190/data/stage1/dr3_gaia_source.json": "451861ba08b56790f434d82b16872fa11b0311ae98f3f27d3f574502fb457066",
+  "searches/TTS-0190/data/stage1/predictions.json": "4497ac56905302b7e4a813daef53234abf30a41ba85c4f896ac279328269c407",
+  "searches/TTS-0190/data/stage1/tic_basics.json": "fef700c067703f827bcad3edf72499cc0b22254a5a8eb5141e1244e94755ce0d",
+  "searches/TTS-0190/data/truth.json": "bb3d05e1efe9bd6ded22a649cea6744126177ce43ba9326d15108df8df8bef9c"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "blind-tyc-7188-1606-1",
+ "utc": "2026-12-05T14:23:19Z"
+}

@@ -1,9 +1,9 @@
-"""Recompute every headline number of TTS-0189 from the raw outputs in data/ (nothing copied from a summary). Writes data/numbers.json.
+"""Recompute every headline number of TTS-0190 from the raw outputs in data/ (nothing copied from a summary). Writes data/numbers.json.
 usage: python s05_numbers.py   (run from the repo root; needs the DIPLO venv for the TESS periodogram numbers)"""
 import json, math, numpy as np, pandas as pd
 from astropy.timeseries import LombScargle
 import lccache as lc
-D = 'searches/TTS-0189/data/'
+D = 'searches/TTS-0190/data/'
 def wilson(k, n, z=1.96):
     p = k / n; c = (p + z * z / (2 * n)) / (1 + z * z / n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n); return [round(c - h, 3), round(c + h, 3)]
 N = {}

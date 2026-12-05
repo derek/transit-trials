@@ -1,4 +1,4 @@
-> Case TTC-0043 "Swarm". The blind-test report below is kept as written; the two updates at the end (the system model and group 2) were added after the project lead released the blind. Data and scripts: [searches/TTS-0189](../../searches/TTS-0189/README.md). Project paths such as `blind-test/...` and `/mnt/project-files/...` in the text are on the project drive, not in this repository; the files that matter are copied to `searches/TTS-0189/data/`.
+> Case TTC-0043 "Swarm". The blind-test report below is kept as written; the two updates at the end (the system model and group 2) were added after the project lead released the blind. Data and scripts: [searches/TTS-0190](../../searches/TTS-0190/README.md). Project paths such as `blind-test/...` and `/mnt/project-files/...` in the text are on the project drive, not in this repository; the files that matter are copied to `searches/TTS-0190/data/`.
 
 # Blind exploration of TYC 7188-1606-1 (TIC 71670626, Gaia DR3/DR4 5448465052078103040)
 

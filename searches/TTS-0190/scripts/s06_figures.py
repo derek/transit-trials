@@ -26,7 +26,7 @@ ax[1].set_xscale('log'); ax[1].set_xlabel('period (days)'); ax[1].set_ylabel('pe
 ax[1].set_title('Slow repeating pattern at 8-9 days in three of four sectors (starspots or the pair, not separated)', loc='left', fontsize=9)
 fig.tight_layout(); fig.savefig(out + '/tess.png', dpi=150); plt.close(fig)
 # 2 Gaia orbit fit
-fit = json.load(open(sys.argv[1].replace('passes_noexs.npz', 'fit3.json'))) if False else json.load(open('/home/user/transit-trials/searches/TTS-0189/data/fit3.json'))
+fit = json.load(open(sys.argv[1].replace('passes_noexs.npz', 'fit3.json'))) if False else json.load(open('/home/user/transit-trials/searches/TTS-0190/data/fit3.json'))
 t_ref = float(np.mean(d['t'])); o, i = fit['outer'], fit['inner']
 M = G.design(d, o[0], o[1], o[2], t_ref); M2 = G.design(d, i[0], i[1], i[2], t_ref)[:, 5:]; MM = np.hstack([M, M2]); beta = np.array(fit['beta'])
 astro = M[:, :5] @ beta[:5]; outer = M[:, 5:9] @ beta[5:9]; inner = M2 @ beta[9:13]
@@ -39,7 +39,7 @@ ax[1].plot(yr, y - outer, 'k.', ms=4); ax[1].plot(yr, inner, 'r.', ms=3); ax[1].
 ax[2].plot(yr, y - outer - inner, 'k.', ms=4); ax[2].axhline(0, color='grey', lw=.5); ax[2].set_ylabel('mas'); ax[2].set_xlabel('year'); ax[2].set_title('Left over: 0.09 mas rms, about 3 times the quoted errors, no further orbit found', loc='left', fontsize=9)
 fig.tight_layout(); fig.savefig(out + '/gaia_orbits.png', dpi=150); plt.close(fig)
 # 3 sky layout
-P = pd.read_csv('/home/user/transit-trials/searches/TTS-0189/data/dr4/group2.csv'); a = pd.read_csv('/home/user/transit-trials/searches/TTS-0189/data/dr4/dr4_all_source_astrometry.csv').iloc[0]
+P = pd.read_csv('/home/user/transit-trials/searches/TTS-0190/data/dr4/group2.csv'); a = pd.read_csv('/home/user/transit-trials/searches/TTS-0190/data/dr4/dr4_all_source_astrometry.csv').iloc[0]
 nb_ra, nb_dec = 156.27497699081383, -32.762761699587045
 def off(ra, dec): return (ra - a.ra) * np.cos(np.radians(a.dec)) * 3600, (dec - a.dec) * 3600
 fig, ax = plt.subplots(1, 2, figsize=(9, 4.4))

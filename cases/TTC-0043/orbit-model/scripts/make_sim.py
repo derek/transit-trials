@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Orbit player data for TTC-0043 (Swarm): a 17.4-day pair and a 505-day third body, drawn as two fixed ellipses from Gaia DR4's
-orbit tables (searches/TTS-0189/data/numbers.json). Nothing here is a new measurement: a picture of the published orbits.
+orbit tables (searches/TTS-0190/data/numbers.json). Nothing here is a new measurement: a picture of the published orbits.
 Orbit 1 = the pair; orbit 2 = the third body round the pair. Phases and the sky rotation are not known, so they are arbitrary.
 Run from the repo root: python3 cases/TTC-0043/orbit-model/scripts/make_sim.py"""
 import json, os, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 G, RSUN = 2.959122082855911e-4, 1 / 215.032
-N = json.load(open(os.path.join(ROOT, 'searches/TTS-0189/data/numbers.json')))
+N = json.load(open(os.path.join(ROOT, 'searches/TTS-0190/data/numbers.json')))
 P1, e1 = N['dr4_two_body']['period'], N['dr4_two_body']['eccentricity']          # 17.434 d, 0.298 (spectroscopic)
 P2, e2 = N['dr4_multiple']['period'], N['dr4_multiple']['eccentricity']          # 504.8 d, 0.442 (astrometric)
 w1, w2 = np.radians(16.79), np.radians(65.17)                                    # DR4 arguments of periastron (two-body SB2 table; multiple-orbit table)
@@ -25,7 +25,7 @@ for t in T:
 src = 'cases/TTC-0043/orbit-model/data/best_fit_named.json'
 json.dump(dict(P1=P1, e1=e1, w1=w1, i1_deg=25.0, a1_Rsun=a1, R1=R1, R2=R2, m1=m1, m2=m2, m3=m3, i2_deg=float(np.degrees(i2)), P2=P2, e2=e2, w2=w2,
                Tp2=388.5, a2_AU=a2, light=L, l3=L[2], pair_only=False,
-               note='Written by cases/TTC-0043/orbit-model/scripts/make_sim.py from searches/TTS-0189/data/numbers.json. Periods and eccentricities and the outer tilt are from Gaia DR4; the pair tilt (25 degrees), masses, sizes and light shares are our estimates; phases are arbitrary. Days are BJD-2457000.'),
+               note='Written by cases/TTC-0043/orbit-model/scripts/make_sim.py from searches/TTS-0190/data/numbers.json. Periods and eccentricities and the outer tilt are from Gaia DR4; the pair tilt (25 degrees), masses, sizes and light shares are our estimates; phases are arbitrary. Days are BJD-2457000.'),
           open(os.path.join(ROOT, src), 'w'), indent=1)
 out = dict(tic=71670626, made_by='cases/TTC-0043/orbit-model/scripts/make_sim.py', source=src,
            note='Angles in radians; observer on +z. Inner sizes in solar radii, outer in AU, times in days (BJD-2457000). Two fixed ellipses (no gravity model): the periods, shapes and outer tilt are from Gaia DR4; phases and the sky rotation are arbitrary.',
