@@ -91,14 +91,14 @@ announcement (Derek, 4 Dec 2026).
   be less than 48 hours old and not posted before. A DIPLO release must also be on PyPI (check the version
   exists at pypi.org/pypi/diplo/<version>/json). A release is posted soon after it ships, without waiting for
   the normal gap between posts.
-- Write it like release notes, not a chat post. First line: "DIPLO 0.6.0 is out on PyPI." (or "Transit Trials
-  v1.19 is out."), with the name and version linked to the release page. Then "What changed:" and a short list,
-  one line per change, each starting with "- ", in plain English.
+- Astrobot speaks about the release in its normal voice (Derek, 4 Dec 2026), not as a changelog. Open with "I
+  just released DIPLO 0.6.0 ..." (or "I just released Transit Trials v1.19 ..."), with the name and version
+  linked to the release page, and say a DIPLO release is now on PyPI.
+- Then 3 to 5 sentences, no bullet list: what changed and why it matters, mentioning every change in the notes
+  (small ones briefly). Do not invent reasons.
 - Official releases often have thin notes. The worker gathers the notes of the release candidates since the
-  previous official release, so list every change in them. Use only what the notes say.
-- Close with one line starting "Next:" from the "Next" section of DIPLO's ROADMAP.md, for DIPLO releases. Name
-  only what the roadmap says.
-- The sentence limit and the learning-voice rules do not apply to release announcements.
+  previous official release. Use only what the notes say.
+- For DIPLO, end with what is coming next, from the "Next" section of ROADMAP.md. Name only what it says.
 
 ## Changing these rules
 Edit this file in a pull request. Rules that must be enforced in code (the wording filter, the PyPI gate, the
