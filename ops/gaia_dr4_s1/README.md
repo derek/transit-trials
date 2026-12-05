@@ -15,3 +15,9 @@ It moved here on 4 Dec 2026 because the cloud machine that ran it shuts down whe
 Run it from the Actions tab ("Gaia DR4 Search 1"); each of the 16 pieces uploads `ga0-NN.jsonl`.
 Data source: ESA's Gaia DR4 bulk files (cdn.gea.esac.esa.int, `Photometry/EpochPhotometry`).
 Output is resumable: re-running with an existing output file skips the stars already in it.
+
+## v2 (5 Dec 2026): cleaned light curves and planted transits
+The first run's upside-down control reached SNR 1300 because of stray points, so its 0 survivors meant little.
+`docs/gaia_dr4_s1/prereg_s1_v2_addendum.yaml` (written before the run) adds a cleaning step that treats real and
+upside-down copies the same (`lib/clean_v2.py`) and a check that puts fake transits into real light curves
+(`s1_v2_run.py`, `s1_v2_analyze.py`; workflow "Gaia DR4 Search 1 v2"). The files above are not edited.
