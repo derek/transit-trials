@@ -5112,3 +5112,31 @@
     - {label: Control stars listed as pulsators or spinners, n: 12, note: "of 285 (4.2%, 2.4-7.2%)"}
   completeness: "Not a transit search, so no fake-dip test. Being unlisted is not proof of being steady: VSX and Gaia list only variability someone has already noticed, so this is a floor. The control is matched on brightness and temperature only. Source: searches/TTS-0184/data/numbers.json"
   source: searches/TTS-0184/README.md
+- id: tts0185-h0169-tilted-orbits-2026-12-05
+  number: TTS-0185
+  name: "Hunch test: do Gaia orbits tilted a few degrees from edge-on still eclipse?"
+  date: 2026-12-05
+  kind: stars
+  sample: "160 stars drawn at random from 392 Gaia DR4 astrometric orbits of 10-30 days that are tilted 4-10 degrees from edge-on, are not on Gaia's eclipsing list and have Gaia magnitude 10.65-11.53 (the brightness of the edge-on slice TTS-0169)"
+  result: "Inconclusive. 11 of 157 measured stars (7.0%, 95% range 4.0-12.1%) dip in TESS at exactly Gaia's orbit period (upside down 1; about 1.8 expected by chance), against 27 of 139 (19%, 13.7-26.8%) for edge-on orbits of the same brightness. Tilt matters, but tilted orbits still beat chance. 2 are in NASA's lists, 2 are known variables, 7 are in none of the lists checked (leads for eclipsing pairs, not candidates). 3 stars have no TESS light curve (unmeasured). No planet candidate involved"
+  intro:
+    what: >-
+      Gaia's new data release lists stars that wobble on the sky because an unseen partner pulls on them. Our earlier
+      searches looked only at orbits seen almost exactly edge-on, where the two stars can pass in front of each other.
+      This run checks orbits tilted a few degrees away from edge-on.
+    why: >-
+      An earlier run noticed that edge-on orbits dip in TESS at Gaia's period much more often than chance. If that is because
+      of the tilt, tilted orbits should look no better than chance. Knowing how much the tilt matters tells us whether
+      the edge-on cut is the right way to pick the stars worth searching.
+    how: >-
+      We took 160 tilted orbits with the same brightness and period range as an earlier edge-on slice, searched each star's
+      TESS light curve for a dip that repeats at exactly Gaia's period (or half of it), and ran the same search on the light
+      curves flipped upside down. We also counted how often a dip lands on made-up decoy periods by chance, then looked up the
+      matches in the eclipsing-binary, variable-star and NASA lists.
+  funnel:
+    - {label: Stars searched, n: 160, note: "tilted Gaia DR4 orbits, G 10.65-11.53; 138 on NASA SPOC light curves, 19 on MIT QLP, 3 with neither (unmeasured)"}
+    - {label: Measured in TESS, n: 157}
+    - {label: Dips at Gaia's period, n: 11, note: "upside down 1; about 1.8 expected by chance (decoy periods 1.15%)"}
+    - {label: In none of the lists checked (leads), n: 7, note: "2 are in NASA's lists, 2 are known variables"}
+  completeness: "Not measured with planted fake eclipses; chance rate from 3,140 decoy periods (1.15%, 95% range 0.8-1.6%). The leads were not tested further: pixel test, odd/even, literature look-up and TRICERATOPS were not run (unmeasured). Source: searches/TTS-0185/data/numbers.json"
+  source: searches/TTS-0185/README.md
