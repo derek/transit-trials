@@ -201,3 +201,4 @@ renamed from `<name>-<date>/` on 28 Nov 2026; the full old -> new list is [`docs
 
 The hidden-third-star search scripts (`TTS-0002/`) expect the TESS light curves in a local `lc/` folder (not committed).
 The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-retest-2026-11-26/scripts/getlc.py` downloads them again.
+| [`TTS-0193/`](TTS-0193/) | TESS look at Gaia's seven brightest dark-heavy-partner stars (ledger B28f, hunch H-184010) | 2026-12-05 | Hunch held up: 7 of 7 stars look like ordinary variables or pairs (6 already in variable-star lists at the same period), no dark-partner lead (95% 65-100%); weak for small waves (1,000 ppm found 0 of 10); no candidate |
