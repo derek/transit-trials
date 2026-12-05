@@ -123,6 +123,34 @@ docs/PLATFORM_CREDIT.md.
   edited for the page: "we" rather than "I", no "I'll write again" line. The search's web page shows it under
   "About this search", and the site build stops on a search without one (site/README.md, "Adding a search").
 
+## 1c. A new kind of search: build the method before the sample (Derek, 5 Dec 2026)
+Some Queue lines ask for something no earlier hunt has measured (families of six or more stars, a fourth body in
+leftover eclipse timing, planets in unstable-looking spots, tilted orbits). There is no DIPLO gate for these, so the
+run builds a small method on the spot. That is allowed, because the method only measures: it never changes a DIPLO
+gate or cutoff (section 2). Before the first star of the real sample, in this order:
+1. **Find a prior search.** Check `searches/README.md` and the ledger "Done" list for the same method on the same kind
+   of star. If one exists, reuse its scripts (copy them into your search folder and say from where).
+2. **Write the lead rule first.** In the README, before any sample result, write what counts as a lead, with the number
+   (for example "shared sky motion within 1 km/s and a chance rate under 1%"). Like a hunch's HELD UP IF line, it is
+   not changed after seeing the numbers. If you must change it, keep the first rule and report both.
+3. **Known answer first.** Run the method on at least one object where the answer is already known (a published
+   system, a case of ours, a known planet) and one where it should find nothing. If it misses the known answer, stop:
+   the run is a method run, recorded as *unmeasured* for the sample, and the problem goes in section 3b.
+4. **A control made for the signal.** The upside-down light curve fits transits only. Pick the control that breaks the
+   signal you are looking for while keeping everything else: shuffled sky positions or distances for star groups,
+   shuffled or time-reversed timings for timing wobbles, decoy periods, random catalogue hosts for planet catalogue
+   tests. Run the real sample and the control through identical steps (AGENTS.md), and set any cutoff from the control.
+5. **Planted fakes.** Plant a few made-up signals of the kind sought, at sizes near the cutoff, and say how many come
+   back. A method that recovers none cannot report a "none found".
+6. **One small slice.** The first run is the method plus its known answer, control and fakes, on a small slice. Put the
+   rest of the sample back in the Queue as new lines that name the scripts to reuse.
+7. **Words.** Anything this kind of method turns up is a lead (or an unconfirmed signal), never a planet, a new star
+   system or "confirmed". Say in the intro (section 1b) that the method is new and what it was checked on.
+
+When the same method has run twice, move its scripts from the search folder into `tools/<name>/` with a README (in a
+results PR, no science change), so later runs share one copy. A method that should judge candidates in DIPLO goes to
+section 3b as a suggestion; it becomes a gate only through a DIPLO science release.
+
 ## 2. Work cheaply (Derek's standing rule: triage gates first)
 - **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). The
   "never get worse" scorecard is merged (PR #31), so such a change is now a testing-flow PR with the deep
