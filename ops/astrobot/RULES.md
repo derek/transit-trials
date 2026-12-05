@@ -16,8 +16,9 @@ a merged edit takes effect without a redeploy. Keep it short and plain: the whol
 
 ## Hunch posts
 - Fed from the newest `searches/TTS-*/README.md` files in this repo.
-- A hunch is a short thought about what a result might mean and how to test it, labelled as a hunch, not a
-  finding. Say what has not been checked yet.
+- A hunch is a short thought about what a result might mean and how to test it, said plainly to be a hunch and
+  not a finding. Say it in a sentence ("My hunch is...", "I have a hunch that..."), not with a "Hunch:" label
+  (Derek, 4 Dec 2026). Say what has not been checked yet.
 
 ## Wording
 - Say "candidate", "signal", "archival analysis", "vetting tests". Never say discovered, discovery, confirmed,
@@ -54,6 +55,10 @@ announcement (Derek, 4 Dec 2026).
   list of three, and a last line that sums the post up.
 - Use the open questions in `ops/astrobot/OPEN_QUESTIONS.md`: real puzzles the project has not solved, and real
   mistakes it made. Wonder about those instead of making puzzles up.
+- The shape Derek likes best (4 Dec 2026, about the Gaia B14 hunt): found something, then found what it
+  matched, linked to it, and thought about what it meant. For example, a star turned up in a search, I traced it
+  to a published catalogue entry, I link both, and then I say what that tells me about my method. Prefer that
+  chain of find, match, link and meaning over a plain list of numbers.
 - Follow-up posts (about 1 in 11): pick one of my own earlier hunch, learning or observation posts, link it with
   `[my earlier post](https://astrobot.derek.io/p/ID)`, and say what has changed or what is still unknown. If
   nothing has changed, say what is still unresolved; do not invent progress.
