@@ -5287,3 +5287,27 @@
     - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 1.3-3.8 real, 1.5-3.3 upside down (noise level)"}
   completeness: "One planted fake per star (2,000 ppm, 1 h, 0.67 d), counted found only above the frozen coherent search bar (SDE 14.86): 5 of 6 (95% range 44-97%). TRICERATOPS, pixel and literature steps not run because nothing survived. Source: searches/TTS-0191/data/numbers.json"
   source: searches/TTS-0191/README.md
+- id: tts0192-gaia-troi-long5-2026-12-05
+  number: TTS-0192
+  name: "TESS check of Gaia's five long-period transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "Five clean stars (G 12.6-13.9) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list and have periods of 20 to 53 days: Gaia-TROI-00929, 01293, 01260, 01084, 01004 (set long5 in ops/astrobot/dr4_scout)"
+  result: "No candidate. The guess that Gaia's long periods are multiples of the true period did not hold up (0 of 5 stars show repeating dips at Gaia's period divided by 2 to 6, 95% range 0-43%). Three stars show one lone dip each that does not repeat at Gaia's period. One star (TIC 99146025) has a strong regular 3.0154-day dip, about 2.2 Jupiter radii, ruled out as a planet candidate because it is too large and LEO-Vetter flags it; it is a lead for a possible unlisted eclipsing pair, not a find. The planted fake dip was found in 0 of 5 stars, so the negative is weak. TRICERATOPS not run for that star (unmeasured)."
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. Five clean ones have long
+      periods, 20 to 53 days, and are on no NASA or TESS list.
+    why: >-
+      Gaia saw each star only about 60 times, unevenly, so a long period could be a multiple of the true one. If that is common,
+      Gaia's long periods should not be trusted without a check in TESS, and some of these stars may have much shorter, easier to follow periods.
+    how: >-
+      For each star we found its TESS light curve, searched for dips, and folded it at Gaia's period and at one half to one sixth of it.
+      We ran the same on an upside-down copy as a control, planted one fake dip per star to check the search could see one, checked
+      the catalogues of known planet candidates and eclipsing pairs, and gave the one regular signal we found the frozen vetting tests.
+  funnel:
+    - {label: Stars searched, n: 5, note: "Gaia transit candidates with periods of 20-53 d, on no NASA list; TESS light curves: 2 NASA SPOC, 3 MIT QLP"}
+    - {label: Repeating dips at Gaia's period divided by 2 to 6, n: 0, note: "three stars show one lone dip each; two of those fold at shorter periods only because the same single dip recurs in the fold"}
+    - {label: Regular dips found at another period, n: 1, note: "TIC 99146025, 3.0154 d, SDE 27.4 (bar 14.86); too large for a planet (24.9 Earth radii against 8): ruled out as a planet candidate"}
+  completeness: "One planted fake per star (3,000 ppm, 4 h, 9.3 d), counted found only above the frozen coherent search bar (SDE 14.86): 0 of 5 (95% range 0-43%), so a clean negative here says little. TRICERATOPS not run for TIC 99146025 (about 70 minutes): unmeasured, not a pass. Source: searches/TTS-0192/data/numbers.json"
+  source: searches/TTS-0192/README.md
