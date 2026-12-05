@@ -5262,3 +5262,28 @@
     - {label: Orbits Gaia reports that our refit reproduced, n: 2, note: "505 days and 17.4 days; fitted from scratch from 108 per-pass positions"}
   completeness: "24 planted planets (1-50 days, 1-8 Earth radii) in the real light curve: 16 found (95% range 47-82%); from 3 Earth radii up, 12 of 13 (67-99%); under 3, 4 of 11 (15-65%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. The known-lists cross-match was kept closed during the blind. Source: searches/TTS-0190/data/numbers.json"
   source: searches/TTS-0190/README.md
+- id: tts0191-gaia-troi-ultrashort6-2026-12-05
+  number: TTS-0191
+  name: "TESS check of the six brightest ultra-short-period Gaia transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "Six clean stars (G 12.1-12.7) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list and have periods of 0.54 to 0.79 days: Gaia-TROI-00945, 00991, 01027, 01021, 01047, 01045 (set ultrashort6 in ops/astrobot/dr4_scout)"
+  result: "No dip at Gaia's period (or half, 1.5 or 2 times it) in any of the six; best signal-to-noise 3.8 at Gaia's period, no higher than the upside-down control, no secondary dip and no odd/even difference over 3 sigma. None is a known eclipsing pair, so the guess that these are half-period eclipsing pairs did not hold up (0 of 6, 95% range 0-39%). One star (Gaia-TROI-01045) is a fast pulsator or contact pair at 0.187 days and a weak measurement. No candidate"
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. About one in six of the
+      clean ones has a period under a day, far more than real planets that close should give. This run takes the six brightest
+      such stars that are on no NASA or TESS list.
+    why: >-
+      A pair of stars that eclipse each other can fool a dip finder into reporting half the true period. If that explains many of
+      Gaia's very short periods, we should not trust them as planets, and we learn how to screen the rest quickly.
+    how: >-
+      For each star we found its TESS light curve, searched for dips, and folded it at Gaia's period and at twice it to compare
+      alternate dips and look for a second, shallower dip. We ran the same on an upside-down copy as a control, planted one fake
+      planet per star to check the search could see one, and checked the catalogues of known eclipsing pairs.
+  funnel:
+    - {label: Stars searched, n: 6, note: "Gaia transit candidates with periods under 0.8 d, on no NASA list; TESS light curves: 5 NASA SPOC, 1 MIT QLP"}
+    - {label: Measured well, n: 5, note: "planted fake found in 5 of 6; the sixth is a fast pulsating star whose scatter hides a Gaia-sized dip"}
+    - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 1.3-3.8 real, 1.5-3.3 upside down (noise level)"}
+  completeness: "One planted fake per star (2,000 ppm, 1 h, 0.67 d), counted found only above the frozen coherent search bar (SDE 14.86): 5 of 6 (95% range 44-97%). TRICERATOPS, pixel and literature steps not run because nothing survived. Source: searches/TTS-0191/data/numbers.json"
+  source: searches/TTS-0191/README.md
