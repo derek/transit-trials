@@ -48,12 +48,11 @@ jobs:
           restore-keys: |
             lccache-deep-branch-
             lccache-known-answers-
-      - name: Log memory and load every 30 s (why do TRICERATOPS jobs lose their runner?)
+      - name: Run star (with a memory and load line every 60 s in this log, to see why runners are lost)
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          nohup bash -c 'while true; do date -u +%T; free -m | sed -n 2p; uptime; ps -eo rss,comm --sort=-rss | head -3; sleep 30; done' > "$RUNNER_TEMP/out/resources.log" 2>&1 &
-      - name: Run star
-        run: python3 -u tools/deep_fp_line.py run --shard ${{ matrix.k }} 22 --out "$RUNNER_TEMP/out" --budget-min 300
+          ( while true; do echo "RES $(date -u +%T) $(free -m | awk 'NR==2{print "used_mb="$3" avail_mb="$7}') load=$(cut -d' ' -f1 /proc/loadavg) top=$(ps -eo rss=,comm= --sort=-rss | head -1 | tr -s ' ')"; sleep 60; done ) &
+          python3 -u tools/deep_fp_line.py run --shard ${{ matrix.k }} 22 --out "$RUNNER_TEMP/out" --budget-min 300
       - uses: actions/upload-artifact@v4
         if: always()
         with:
