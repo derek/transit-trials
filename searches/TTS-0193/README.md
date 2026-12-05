@@ -68,7 +68,7 @@ dark heavy partner (95% range 65-100%); 6 of 7 are already in variable-star list
 ## Hunch
 Hunch: TIC 194923900 (Gaia 4050000537741625472) is an ordinary contact binary that no variable-star list has yet. TEST: look it up
 in the Gaia DR3 eclipsing-binary table and the ASAS-SN and ZTF variable catalogues (VizieR), and fold its TESS data at twice Gaia's
-period (2.034 d) for unequal minima. HELD UP IF a listed eclipsing class or two unequal minima appear at 1.017 or 2.034 d.
+period (2.034 d) for unequal minima. HELD UP IF: a listed eclipsing class or two unequal minima appear at 1.017 or 2.034 d.
 
 ## Suggested test improvements
 none. (The eclipse rule fired on upside-down copies of strongly variable stars; that is one run on 5 stars. If other hunts of big
