@@ -577,20 +577,27 @@ def _deep_search_triage(args):
         return dict(tic=tic, error=repr(e)[:300])
 
 
+def job_key(j):
+    """The name a deep job's saved result goes by (the same for every run of the same job)."""
+    import hashlib
+    return hashlib.sha256(json.dumps(j, sort_keys=True, default=float).encode()).hexdigest()[:24]
+
+
 def _indexed_job(ij):
-    return ij[0], _deep_search_triage(ij[1])
+    t = time.time()
+    r = _deep_search_triage(ij[1])
+    return ij[0], r, time.time() - t
 
 
 def _map_resumable(jobs, procs, resume_dir=None):
     """Pool.map over the deep jobs. With resume_dir, each finished job is written to a file named after the job
     and the code version, and a later run with the same directory picks up where a killed run stopped (cloud
     machines get reset during a 3-hour run). A job that could not be measured is never stored, so it is tried again."""
-    import hashlib
     if not resume_dir:
         with Pool(procs) as p:
             return p.map(_deep_search_triage, jobs, chunksize=1)
     os.makedirs(resume_dir, exist_ok=True)
-    key = lambda j: hashlib.sha256(json.dumps(j, sort_keys=True, default=float).encode()).hexdigest()[:24]
+    key = job_key
     res, todo = [None] * len(jobs), []
     for i, j in enumerate(jobs):
         path = os.path.join(resume_dir, key(j) + '.json')
@@ -599,22 +606,60 @@ def _map_resumable(jobs, procs, resume_dir=None):
         else:
             todo.append((i, j))
     with Pool(procs) as p:
-        for i, r in p.imap_unordered(_indexed_job, todo, chunksize=1):
+        for i, r, secs in p.imap_unordered(_indexed_job, todo, chunksize=1):
             res[i] = r
             if 'error' not in r:
                 path = os.path.join(resume_dir, key(jobs[i]) + '.json')
+                with open(path[:-5] + '.secs', 'w') as fh:        # how long it took: used only to share the jobs fairly
+                    fh.write(f'{secs:.1f}')
                 with open(path + '.tmp', 'w') as fh:
                     json.dump(r, fh, default=float)
                 os.replace(path + '.tmp', path)
     return res
 
 
-def shard_jobs(jobs, k, n):
-    """The jobs shard k (0-based) of n runs: every n-th job, so each shard gets a mix of the cheap and the slow kinds.
-    Together the n shards cover every job exactly once."""
+JOB_SECONDS = os.path.join(ROOT, 'tests', 'scorecard_job_seconds.json')
+
+
+def load_job_seconds(path=None):
+    """Measured seconds per deep job (job_key -> seconds), written by --write-costs from the finished slices of an
+    earlier scorecard. {} when there is no file: the jobs are then shared round-robin as before."""
+    try:
+        return json.load(open(path or JOB_SECONDS))
+    except (OSError, ValueError):
+        return {}
+
+
+def shard_jobs(jobs, k, n, costs=None):
+    """The jobs shard k (0-based) of n runs. Together the n shards cover every job exactly once, whichever way they are
+    shared (sharing never changes a number, only which machine runs a job).
+    With measured seconds for at least half of the jobs: the slowest are handed out first, each to the slice with the
+    least work so far (a job nobody timed counts as the median), so the slices finish together (5 Dec 2026: round-robin
+    left them 25 to 48 minutes apart). Otherwise every n-th job, so each shard gets a mix of the cheap and the slow."""
     if not (n >= 1 and 0 <= k < n):
         raise ValueError(f'shard {k}/{n} is not valid')
-    return [j for i, j in enumerate(jobs) if i % n == k]
+    costs = load_job_seconds() if costs is None else costs
+    try:
+        keys = [job_key(j) for j in jobs]
+    except TypeError:
+        keys = []
+    known = sorted(float(costs[x]) for x in keys if x in costs)
+    if not keys or len(known) * 2 < len(keys):
+        return [j for i, j in enumerate(jobs) if i % n == k]
+    typical = known[len(known) // 2]
+    w = [float(costs.get(x, typical)) for x in keys]
+    load, owner = [0.0] * n, {}
+    for i in sorted(range(len(jobs)), key=lambda i: (-w[i], i)):
+        m = min(range(n), key=lambda m: (load[m], m))
+        owner[i] = m; load[m] += w[i]
+    return [j for i, j in enumerate(jobs) if owner[i] == k]
+
+
+def write_costs(resume_dir, out):
+    """Collect the seconds each finished job took (the .secs files in resume_dir) into one file."""
+    d = {f[:-5]: float(open(os.path.join(resume_dir, f)).read()) for f in sorted(os.listdir(resume_dir)) if f.endswith('.secs')}
+    json.dump(d, open(out, 'w'), indent=0, sort_keys=True)
+    return len(d)
 
 
 def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None, shard=None):
@@ -777,6 +822,8 @@ def main(argv=None):
                     '(use a fresh directory for each code version)')
     ap.add_argument('--shard', metavar='K/N', help='deep tier only: run slice K (from 0) of N and save it to --resume-dir, '
                     'without scoring (used by the deep scorecard workflow to run the slices on N machines)')
+    ap.add_argument('--write-costs', metavar='FILE', help='write the seconds each finished deep job in --resume-dir took to '
+                    'FILE (tests/scorecard_job_seconds.json: used only to share the jobs between slices)')
     ap.add_argument('--fast-only', action='store_true',
                     help='run only the fast tier and save its metrics to --out (the deep scorecard workflow runs this on its '
                     'own machine beside the real-star slices)')
@@ -787,6 +834,11 @@ def main(argv=None):
                     'never-worse check applies')
     a = ap.parse_args(argv)
     t0 = time.time()
+    if a.write_costs:
+        if not a.resume_dir:
+            ap.error('--write-costs needs --resume-dir')
+        print(f'{write_costs(a.resume_dir, a.write_costs)} job timings written to {a.write_costs}')
+        return 0
     if a.shard:
         if not a.resume_dir:
             ap.error('--shard needs --resume-dir')
