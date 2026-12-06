@@ -110,6 +110,9 @@ def _fake_tool(monkeypatch):
     monkeypatch.setitem(sys.modules, 'triceratops', pkg)
     monkeypatch.setitem(sys.modules, 'triceratops.triceratops', mod)
     monkeypatch.setattr(vetters, '_patch_triceratops', lambda: None)
+    # DIPLO 0.7.1+ runs the repeated calc_probs side by side in child processes; the fake records what it saw in
+    # this process, so the runs go one after another here (the same code path DIPLO takes on one core)
+    monkeypatch.setenv('DIPLO_TRICERATOPS_WORKERS', '1')
 
 
 def _call(px):
