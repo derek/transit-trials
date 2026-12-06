@@ -11,7 +11,7 @@ on:
     paths: ['.github/workflows/deep-fp-line.yml']
 
 permissions:
-  contents: read
+  contents: write      # DIPLO 0.7.2 saves each finished TRICERATOPS run on the diplo-store branch
 
 jobs:
   star:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+        k: [1, 2, 4, 5, 8, 10, 14, 15, 16, 17, 20]   # the 11 stars not measured in the 5 Dec run (restore the full 0-21 list for a clean rerun)
     env:
       LCCACHE_DIR: /nonexistent
       MPLBACKEND: Agg
@@ -29,6 +29,8 @@ jobs:
       OPENBLAS_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       TT_MODEL: human-ci
+      DIPLO_STORE: github
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - run: echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
