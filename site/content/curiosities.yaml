@@ -128,3 +128,25 @@
   catalogues: Not checked.
   size: small
   status: open
+
+- id: C-0010
+  star: TIC 165428213
+  kind: eclipsing pair
+  noted: {date: 2026-12-06, search: TTS-0216}
+  what: An F star (7,200 K) with a red-dwarf companion on Gaia's 24.385-day orbit; TESS shows a flat-bottomed eclipse 11.4% deep lasting about 13 hours and a second eclipse 0.5-0.9% deep lasting about 5 hours at 0.318 of the orbit. Those timings point to a stretched orbit (eccentricity about 0.3 to 0.5), while Gaia's orbit gives 0.17.
+  question: Do Gaia's orbit and the eclipse timings really disagree on how stretched the orbit is, once Gaia's own errors (eccentricity and periastron angle from the DR4 orbit table) are taken into account?
+  evidence: searches/TTS-0216/README.md
+  catalogues: On none of the lists tools/prefilter.py reads (TOI, CTOI, T16, Gaia DR4 transit, eclipsing-pair and companion lists, Prsa and TESS Ten Thousand eclipsing pairs, SuperWASP, Gaia DR3 eclipsing pairs, VSX eclipsing types; VizieR Harvard and Heidelberg/ESA copies). SIMBAD not checked (both copies down).
+  size: small
+  status: open
+
+- id: C-0011
+  star: TIC 53417999
+  kind: eclipsing pair
+  noted: {date: 2026-12-06, search: TTS-0216}
+  what: A star VSX lists as pulsating (DSCT/GDOR) that also has two eclipses per 14.655-day Gaia orbit, 4.0-5.0% and 0.8-1.0% deep, 0.461 of the orbit apart, in TESS sectors 6 and 33.
+  question: Is it on any eclipsing-pair list we have not read (ASAS-SN, ZTF, SIMBAD), and are the pulsations on the eclipsed star (do they dim during eclipse)?
+  evidence: searches/TTS-0216/README.md
+  catalogues: VSX (VizieR Harvard) lists the Gaia DR3 star as DSCT|GDOR|SXPHE, not eclipsing; on none of the other lists tools/prefilter.py reads. SIMBAD not checked (both copies down).
+  size: small
+  status: open

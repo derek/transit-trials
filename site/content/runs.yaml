@@ -5926,3 +5926,27 @@
     - {label: Passed every cheap vetting test, n: 0, note: "pi Mensae c passes every test except 'already known'"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 24 found above the cutoff (95% range 45-74%), 19 passed every cheap test (33-63%). No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 147018085, 199574211 and 323485429 found under 1 in 4 fakes and count as unmeasured; TIC 42515308 and 261136679 drew no fakes. Source: searches/TTS-0215/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv"
   source: searches/TTS-0215/README.md
+- id: followup-tts0165-gaia-orbit-eclipses-2026-12-06
+  number: TTS-0216
+  name: "Second look at three Gaia-orbit stars whose TESS dips matched Gaia's period"
+  date: 2026-12-06
+  kind: stars
+  sample: "The three leads left open by TTS-0165: TIC 165428213 (24.385 d), TIC 53417999 (14.655 d) and TIC 192198579 (10.580 d), stars where Gaia DR4 measured an orbit and TESS dipped at the same period"
+  result: "No candidate: all three are pairs of stars eclipsing each other, each with a second, shallower eclipse. The main lead, TIC 165428213, has an eclipse 11.4% deep (TTS-0165 measured 1.8% because its cleaning step deleted the middle of the eclipse) and a companion of at least 0.49 solar masses from Gaia's orbit. On none of the lists checked; logged as curiosities C-0010 and C-0011."
+  intro:
+    what: >-
+      A second look at a star where Gaia measured a 24.4-day orbit and TESS caught three 2% dips at exactly that period,
+      plus two similar stars from the same earlier hunt.
+    why: >-
+      If the dips came from a small companion rather than a second star, it would be an interesting lead; an eclipsing
+      pair of stars that no list has is still worth noting.
+    how: >-
+      We used all the TESS data, measured each dip, looked for a second, shallower eclipse elsewhere in the orbit (a sign
+      of two stars), compared alternate dips, and repeated every step on the upside-down light curve.
+  funnel:
+    - {label: Stars searched, n: 3, note: "the three TTS-0165 leads, TESS-SPOC light curves, 3-5 sectors each"}
+    - {label: On a published list, n: 0, note: "tools/prefilter.py lists; SIMBAD unmeasured (both copies down)"}
+    - {label: Second eclipse seen on 3 or more passes, n: 3, note: "phases 0.318, 0.461, 0.527 of the orbit; none in the upside-down curve"}
+    - {label: Planet candidates, n: 0}
+  completeness: "TESS-SPOC only; ground-survey light curves and Gaia DR4 epoch photometry not run (not needed once second eclipses showed). Which star dims in TIC 192198579 is unmeasured. Source: searches/TTS-0216/data/eclipses_*.json, second_eclipse_165428213.json, second_check_others.json"
+  source: searches/TTS-0216/README.md
