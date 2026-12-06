@@ -5950,3 +5950,28 @@
     - {label: Planet candidates, n: 0}
   completeness: "TESS-SPOC only; ground-survey light curves and Gaia DR4 epoch photometry not run (not needed once second eclipses showed). Which star dims in TIC 192198579 is unmeasured. Source: searches/TTS-0216/data/eclipses_*.json, second_eclipse_165428213.json, second_check_others.json"
   source: searches/TTS-0216/README.md
+- id: curiosity-c0007-tic110107016-2026-12-06
+  number: TTS-0217
+  name: "Curiosity C-0007: is TIC 110107016 a pulsating star in an eclipsing pair?"
+  date: 2026-12-06
+  kind: stars
+  sample: "One star, TIC 110107016 (Gaia DR3 5614869299362677632, G 12.5), the oldest open curiosity on the Curiosities list"
+  result: "Explained: two different stars. The eclipses every 7.0608 days are on the target, but the 1.69-day wave is light from TIC 110106902, a brighter star 109 arcseconds away already listed as an eclipsing pair with a 1.6946-day period. With that light removed, the target's two dips per cycle are equal within 1.6 sigma, so the earlier unequal-dips reason for ruling it out came from the neighbour. It stays not a planet candidate (Gaia's speed measurements swing by about 200 km/s; the dips need a body about 1.6-1.9 Jupiter radii across) and is already on the T16 candidate list; hunch H-0217 re-checks it."
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a star with eclipses every 7.06 days and also a steady 1.69-day
+      brightness wave.
+    why: >-
+      Either one star both pulses and is eclipsed, or two different stars share the same TESS pixels, since half the light
+      there comes from neighbours.
+    how: >-
+      We check star catalogues first, then fit every TESS pixel with the eclipse shape and the wave shape to see which star
+      each comes from, and compare the two dips and each TESS sector.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 110107016, curiosity C-0007"}
+    - {label: On a variable-star or eclipsing-pair list, n: 0, note: "VSX, Gaia DR3 variability and eclipsing binaries, ASAS-SN, ZTF, TESS eclipsing binaries (VizieR Harvard), SIMBAD (Harvard); on T16 as a transit candidate"}
+    - {label: Eclipses on the target's position (pixel test), n: 1, note: "0.03 and 0.01 pixel from the target in sectors 61 and 88"}
+    - {label: Wave on the target's position, n: 0, note: "on TIC 110106902, a listed eclipsing pair 109 arcsec away"}
+    - {label: Planet candidates, n: 0}
+  completeness: "Four TESS sectors of QLP light curves (7, 34, 61, 88); pixel test on sectors 61 and 88. TESS pixels are 21 arcsec wide; a G 16.9 star 4.9 arcsec away cannot be separated from the target. Source: searches/TTS-0217/data/pixels.json, data/odd_even.json and data/catalogues_*.json"
+  source: searches/TTS-0217/README.md
