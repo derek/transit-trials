@@ -304,3 +304,46 @@ def test_datalink_asks_for_the_data_structure_esa_still_serves(monkeypatch):
     bk.datalink(5, 'EPOCH_ASTROMETRY')
     q = urllib.parse.parse_qs(urllib.parse.urlparse(seen[0]).query)
     assert q['DATA_STRUCTURE'] == ['DATAMODEL_STANDARD'] and q['RETRIEVAL_TYPE'] == ['EPOCH_ASTROMETRY']
+
+
+# ---- a seal counts only once it is on main (audit gap 6, 6 Dec 2026) -------------------------------------------------
+def _repo(tmp_path):
+    import subprocess
+    root = tmp_path / 'repo'
+    (root / 'docs' / 'blind_tests').mkdir(parents=True)
+    run = lambda *a: subprocess.run(['git', '-C', str(root), *a], check=True, capture_output=True)
+    run('init', '-q', '-b', 'main')
+    run('config', 'user.email', 'x@example.org'); run('config', 'user.name', 'x')
+    return root, run
+
+
+def test_seal_only_in_a_local_file_is_refused_and_counts_once_committed(tmp_path, monkeypatch):
+    root, run = _repo(tmp_path)
+    monkeypatch.setattr(bk, 'ROOT', str(root))
+    reg = str(root / 'docs' / 'blind_tests' / 'SEALS.csv')
+    pred = tmp_path / 'STAGE1.md'; pred.write_text('prediction')
+    bk.seal(str(pred), 'T1', seals=reg)
+    ok, lines = bk.seal_on_main('T1', seals=reg, ref='main', fetch=False)      # sealed locally, nothing committed
+    assert not ok and 'NOT on main' in lines[0]
+    run('add', '-A'); run('commit', '-q', '-m', 'seal')
+    ok, lines = bk.seal_on_main('T1', seals=reg, ref='main', fetch=False)
+    assert ok and 'on main since' in lines[0]
+    pred2 = tmp_path / 'predictions.json'; pred2.write_text('{}')
+    bk.seal(str(pred2), 'T1', seals=reg)                                       # a second file, not yet committed
+    ok, lines = bk.seal_on_main('T1', seals=reg, ref='main', fetch=False)
+    assert not ok and sum('NOT on main' in x for x in lines) == 1
+
+
+def test_no_seal_at_all_is_refused(tmp_path, monkeypatch):
+    root, run = _repo(tmp_path)
+    monkeypatch.setattr(bk, 'ROOT', str(root))
+    ok, lines = bk.seal_on_main('nothing', seals=str(root / 'docs' / 'blind_tests' / 'SEALS.csv'), ref='main', fetch=False)
+    assert not ok and 'no seal' in lines[0]
+
+
+def test_fetch_dr4_refuses_before_the_seal_is_on_main(monkeypatch, tmp_path):
+    monkeypatch.setattr(bk, 'seal_on_main', lambda test, **k: (False, [f'{test}: NOT on main']))
+    monkeypatch.setattr(bk, 'read_dr4', lambda *a, **k: pytest.fail('DR4 was read before the seal was on main'))
+    with pytest.raises(SystemExit) as e:
+        bk._main(['fetch-dr4', '123', '--test', 'T1', '--out', str(tmp_path)])
+    assert e.value.code == 2
