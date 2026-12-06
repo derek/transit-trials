@@ -38,8 +38,10 @@ SLOW_TESTS = (SCORECARD_TEST, 'tests/test_toolkit_search.py', 'tests/test_toolki
 
 # Folders and top-level files that the slow tests never read. Everything else counts as code.
 QUICK_DIRS = ('cases/', 'docs/', 'ops/', 'reviews/', 'site/')  # ops/: the nightly backup of project files (tools/backup_state.py)
+# searches/README.md is the table of searches that every hunt adds a row to; nothing in tools/ or the slow tests reads
+# it (checked 6 Dec 2026), yet until then it alone sent 50 of 85 pull requests in two days to the full suite.
 QUICK_FILES = ('README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'LICENSE-CC-BY-4.0.txt', 'CHANGELOG.md', '.zenodo.json',
-               'tests/test_site.py')
+               'tests/test_site.py', 'searches/README.md')
 SEARCH_ID = re.compile(r'searches/(TTS-\d{4})/')
 
 

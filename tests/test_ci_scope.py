@@ -30,6 +30,7 @@ def test_website_only_change_runs_website_tests():
     ['reviews/2026-11-27-ffi-detection-recheck.md'],
     ['ops/hourly/LEDGER.md', 'ops/verdicts/runs/r1/part-0001.csv.gz'],   # the nightly backup
     ['tests/test_gates_go_red.py'],                         # a fast test: it still runs in "quick"
+    ['searches/README.md', 'searches/TTS-0040/README.md'],  # a hunt's new row in the searches table
 ])
 def test_results_change_skips_only_the_slow_tests(paths):
     assert ci_scope.scope(paths, slow_ids=SLOW_IDS) == 'quick'
@@ -94,3 +95,14 @@ def test_auto_merge_still_runs_when_the_scorecard_job_is_skipped():
         cond = jobs[name]['if']
         assert '!cancelled()' in cond or 'always()' in cond, name
     assert "needs.tests.result == 'success'" in jobs['auto-merge']['if']
+
+
+def test_go_red_nothing_slow_reads_the_searches_table():
+    # searches/README.md is "quick" only because no slow test and nothing in tools/ reads it. If that changes,
+    # take it out of ci_scope.QUICK_FILES.
+    import pathlib
+    root = pathlib.Path(ci_scope.ROOT)
+    files = [root / p for p in ci_scope.SLOW_TESTS + ('tests/conftest.py',)] + list((root / 'tools').rglob('*.py'))
+    hits = [str(f.relative_to(root)) for f in files if f.name != 'ci_scope.py'
+            and 'searches/README' in f.read_text(encoding='utf-8')]
+    assert hits == []
