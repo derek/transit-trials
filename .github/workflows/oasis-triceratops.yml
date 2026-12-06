@@ -33,12 +33,17 @@ jobs:
         run: |
           pip install --require-hashes -r requirements.lock
           diplo-setup
+      - name: Extra swap (TRICERATOPS needed ~14 GB in TTS-0207; the first run here lost its runner when it started)
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 24G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
+          free -g
       - name: Deep tests with TRICERATOPS
         working-directory: searches/TTS-0210
         run: |
           set -o pipefail
           free -g
-          python scripts/s06_deep.py --tri 2>&1 | grep -v -i "warning\|pkg_resources" | tee logs/s06_triceratops.log
+          /usr/bin/time -v python scripts/s06_deep.py --tri 2>&1 | grep -v -i "warning\|pkg_resources" | tee logs/s06_triceratops.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
