@@ -65,6 +65,10 @@ another version). If `uv` is missing: `python3 -m venv /opt/dv && /opt/dv/bin/pi
 same `pip install --require-hashes -r requirements.lock`. The shared cache stays `/mnt/project-files/shared-data/`.
 `LCCACHE_INDEX_GZIP=1` keeps the merged shared index gzipped, so it fits under the 0.5 GB shared cap (2 Dec 2026).
 
+Then run `python3 tools/diplo_pin_bump.py nudge` (a few seconds). If a newer official DIPLO is on PyPI and no bump is
+open or running, it starts the pin-bump workflow, which GitHub's hourly schedule often skips (6 Dec 2026: 3 runs in
+23 hours). This run still uses the version pinned now; the next run picks up the new pin once CI merges the bump.
+
 ## 0c. Write-ups go through the Platform credit (Derek, 4 Dec 2026)
 The searching and judging stay in this session. The three pieces of prose a run writes (topic intro, search README,
 closing message) are drafted by Haiku on the Claude Platform credit, which does not use Derek's plan tokens:
