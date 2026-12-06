@@ -1,0 +1,36 @@
+{
+ "calibration": {},
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "e6bc9759040efd4fee1aa4707acbd21ac03a853d",
+ "inputs": {
+  "searches/TTS-0042/data/coverage.csv": "4cf535a9e55d4889b9d2d5f588d56d0aff75671865ec5491871023babffa26a0",
+  "searches/TTS-0042/data/sample_all.csv": "314af0b4347cb301cf470ab0d0e130858b42ae4719ec1ca56847c646d7665422",
+  "searches/TTS-0155/data/search.jsonl.gz": "943b6eaa05ef47a706d325dd8a3b77656bf8513341ec477bd1351e351e99f964",
+  "searches/TTS-0179/data/sectors.json": "2fcbb0ad4dc75cde280d08472102118738e6609119265f24a7d370e9bb055710"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_sectors.py; s02_count.py",
+ "sample": "tts0206-h0179-sector-counts",
+ "sources": "MAST TESScut sector service via shared lccache (sector lists cached up to 30 days)",
+ "unmeasured": 0,
+ "utc": "2026-12-06T10:41:08Z"
+}
