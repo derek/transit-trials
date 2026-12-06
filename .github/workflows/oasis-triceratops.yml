@@ -36,6 +36,7 @@ jobs:
       - name: Deep tests with TRICERATOPS
         working-directory: searches/TTS-0210
         run: |
+          set -o pipefail
           free -g
           python scripts/s06_deep.py --tri 2>&1 | grep -v -i "warning\|pkg_resources" | tee logs/s06_triceratops.log
       - uses: actions/upload-artifact@v4
