@@ -212,6 +212,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   explained, still odd or inconclusive). A curiosity never changes a planet verdict, gate or cutoff, and nothing goes to
   VSX or anyone outside without Derek. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) sections 1 and 3d.
 
+- **Hourly work split** (Derek, 6 Dec 2026, decision card in thread "Review and tighten the hunt runbook"): after the Gaia
+  focus ended (B28 finished with TTS-0208), hourly runs pick work by the UTC hour: 2 in 4 re-run old discards on the
+  current DIPLO (0.8 and later), 1 in 4 follow-ups (hunch tests, named leads, NASA leftovers once resumed), 1 in 4
+  curiosities. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 1.
+
 ## Website and README
 
 - **Case pages open with real pictures** (27 Nov 2026): a sky photo and the TESS view of the star, then

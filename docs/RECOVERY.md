@@ -11,6 +11,7 @@ and how to rebuild it from scratch. Written 28 Nov 2026.
 | --- | --- | --- |
 | `hourly-searches/RUNBOOK.md` | none needed: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) is the real copy; the project-folder file only points to it | |
 | `hourly-searches/LEDGER.md` (search queue, claims, results) | [ops/hourly/LEDGER.md](../ops/hourly/LEDGER.md), nightly | the "Done" lines can be rebuilt from `searches/README.md` and `site/content/runs.yaml` |
+| `hourly-searches/LEDGER_DONE_ARCHIVE.md` (older "Done" lines, moved nightly by `tools/ledger_archive.py` since 6 Dec 2026) | [ops/hourly/LEDGER_DONE_ARCHIVE.md](../ops/hourly/LEDGER_DONE_ARCHIVE.md), nightly | as for the ledger |
 | `hourly-searches/nasa-leftovers/` (pool of NASA-flagged stars never listed as candidates, batch claims and screens) | not backed up (pool.csv is about 21 MB) | `python3 tools/nasa_leftovers.py build` rebuilds the pool in the same order (fixed seed; stars that became TOIs since drop out). Claimed rows are in the ledger "Done" lines and each search README |
 | `hourly-searches/RUNNING` (lock file) | not backed up (it is a lock) | delete it if a run died holding it |
 | `discovery-gaia-dr4/` plan, notes, predictions, scripts | [ops/gaia-dr4/](../ops/gaia-dr4/), nightly | the project's own tables in `data/` are backed up; the public Gaia DR3 downloads are re-fetched (`scripts/fetch_dr3.py`, queries in PROCESS_NOTES.md) |
