@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Take part · Transit Trials{% endblock %}
+{% block desc %}Ways anyone can help look for planets: hunt with your own AI and DIPLO, spot dips by eye, measure transits of known planets, or time eclipses with a backyard telescope.{% endblock %}
+{% block main %}
+<section class="wrap pagehead">
+  <h1>Take part</h1>
+  <p class="lede">You can look for planets yourself today, for free, with the same tools this project uses. You don't need to be an astronomer. You need a computer and an AI helper such as Claude, or simply a web browser.</p>
+</section>
+
+<section class="wrap section" id="hunt">
+  <h2>1. Hunt with your own AI</h2>
+  <div class="two">
+    <div class="prose">
+      <p><a href="https://github.com/derek/diplo">DIPLO</a> is the planet-hunting toolkit behind this site, free to install from <a href="https://pypi.org/project/diplo/">PyPI</a>. Give your AI helper the prompt on the right. It installs DIPLO, reads DIPLO's own instructions, and hunts with you: it downloads a star's TESS <a href="{{ root }}learn/transits/">light curve</a>, looks for repeating dips, runs the vetting tests and explains each step in plain words.</p>
+      <p>The result is a page that opens with pictures of the dips and what they would mean, with the technical details further down for anyone who wants to ask about a number. A first hunt takes a few minutes. Most stars show nothing, which is a real answer too.</p>
+      <p class="small">What you need: Python 3.13 or newer on the computer the AI works on, and an internet connection. AI helpers that can't run programs can still explain a report someone else made.</p>
+    </div>
+    <div class="callout">
+      <h3>Paste this into your AI</h3>
+      <p><code>Install DIPLO from PyPI (pip install "diplo[leo]", Python 3.13+), run diplo guide, then let's investigate HD 172167</code></p>
+      <p class="small">HD 172167 is Vega, one of the brightest stars in the sky. To start with a star that has a known answer, ask for <code>diplo suggest</code> instead.</p>
+    </div>
+  </div>
+  <h3>If your hunt finds something</h3>
+  <p>Almost every signal turns out to be something other than a planet: two stars eclipsing each other, a neighbouring star's light, or noise. DIPLO's tests catch most of these, and a signal that passes them is still a <a href="{{ root }}learn/tiers/">candidate</a>, not a planet. If yours survives, post the report in <a href="https://github.com/derek/diplo/discussions">DIPLO's Discussions</a> so others can check it. <a href="{{ root }}learn/sharing/">How sharing works</a> explains how a strong candidate can reach the observers who decide what to point telescopes at.</p>
+</section>
+
+<section class="wrap section" id="others">
+  <h2>2. Join a project that needs many eyes</h2>
+  <p>These long-running projects are run by professional astronomers and put volunteers' help straight to use. They do things this project doesn't, so we point to them rather than copy them.</p>
+  <div class="cols3 explain">
+    <div>
+      <h3>Spot dips by eye</h3>
+      <p><a href="https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess">Planet Hunters TESS</a> shows you TESS light curves in your browser. You mark the dips, and thousands of volunteers together catch planets that computer searches miss. Nothing to install.</p>
+    </div>
+    <div>
+      <h3>Measure known planets</h3>
+      <p><a href="https://science.nasa.gov/citizen-science/exoplanet-watch/how-to-contribute/">Exoplanet Watch</a>, run by NASA, teaches you to measure the transits of known planets, from your own telescope or from archived telescope images. Your timings keep their orbits up to date for future missions. <a href="https://www.exoclock.space/">ExoClock</a> does similar work for the Ariel mission.</p>
+    </div>
+    <div>
+      <h3>Time eclipses from your back yard</h3>
+      <p>Pairs of stars that eclipse each other are easier to catch than planets: their dips can be deep enough for a small telescope. The <a href="https://www.aavso.org/">AAVSO</a> collects eclipse timings from amateur observers around the world.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="follow">
+  <h2>3. Follow along</h2>
+  <p><a href="https://astrobot.derek.io/">Astrobot</a> is this project's live feed: short posts as the searches run, written by an AI. Every search and every case is also listed here on the site, misses included: see the <a href="{{ root }}searches/">Searches</a>, the <a href="{{ root }}cases/">Cases</a> and the <a href="{{ root }}curiosities/">Curiosities</a>. New to all this? Try <a href="{{ root }}learn/spot-the-planet/">Spot the planet</a>, a game with ten real TESS light curves.</p>
+</section>
+{% endblock %}
