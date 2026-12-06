@@ -1,0 +1,96 @@
+schema: 1
+id: TIC 331695337
+name: Gaia-TROI-00902
+aka: TIC 331695337, Gaia DR3 1814742056157850112
+number: TTC-0044
+code_name: Oasis
+code_name_why: "A small patch of signal in a crowded field: the star is outshone by two brighter neighbours that water its dip down to a sixth of its size."
+kind: planet-candidate
+verdict: lead
+found: {date: 2026-12-06, run: oasis-which-star-2026-12-06}
+origin: external   # Gaia DR4 lists it as a transit candidate (vari_planetary_transit); TESS confirms the dip, Gaia found it first
+sources:
+  - label: "Gaia DR4 (ESA), vari_planetary_transit, Gaia-TROI-00902 (source 1814742056157850112)"
+    url: https://www.cosmos.esa.int/web/gaia/dr4
+    fetched: 2026-12-05
+    claim: "Lists the star as a transit-like candidate: period 1.78635 days, depth 15.8 mmag (about 1.46%), duration 0.109 days (2.6 hours), 21 points in transit."
+publication: {state: none}
+headline: "A star that dims by about 1% every 1.79 days. The dip is real and on this star, but its size (18 to 22 Earth radii) fits an inflated hot Jupiter or a small star equally well."
+summary: |
+  **Who found what:** Gaia's fourth data release (DR4) lists this faint F-type star as a candidate for
+  transits, with a dip every 1.786 days. Our hourly hunt (search TTS-0207) checked Gaia's unlisted candidates with
+  TESS and found the same period on its own. A first look made it seem small (a 0.16% dip, about 7 Earth radii), and
+  it was nicknamed Oasis.
+
+  **The dip is on this star.** TESS pixels are 21 arcseconds wide, and two brighter stars sit 23 and 32 arcseconds
+  away. Pictures of where light goes missing during the dips (difference images) in all five TESS sectors put the
+  source 1 to 10 arcseconds from Oasis, a small fraction of a pixel. A dip on either bright neighbour, or on any
+  fainter star nearby, fits clearly worse in every sector.
+
+  **But the dip is about 1%, not 0.16%.** Oasis gives only about a sixth of the light in the small box of pixels the
+  first look used; the neighbours give the rest. With their light removed, DIPLO measures a 0.98% dip. Gaia, which
+  sees Oasis apart from its neighbours, lists 1.46%. For a star 1.66 times the Sun's size that means a body 18 to 22
+  times Earth's width, 1.6 to 2 times Jupiter's.
+
+  That size fits two very different things. A gas giant this close to a hot star (about 2,200 K on its day side) can
+  be puffed up to nearly twice Jupiter's width. A small red-dwarf star is the same size. The light curve alone cannot
+  tell them apart: DIPLO's giant-planet gates all pass, the dip's length fits the star, and LEO-Vetter raises no flag,
+  but DIPLO's shape test (which would show a large body) and its own pixel test could not be measured, and there is a
+  hint (2.4 sigma, below the bar) of a second, shallow dip halfway round the orbit, which a small star would give.
+  Measuring the star's to-and-fro speed (radial velocity) would settle it: about 25 km/s for a small star, well under
+  1 km/s for a planet.
+
+  It stays an **Unconfirmed signal**. When in doubt, downgrade.
+status_line: "Unconfirmed signal. Gaia DR4's candidate first (Gaia-TROI-00902); the TESS dip is real and on this star, giant-sized (18-22 Earth radii): a puffed-up hot Jupiter or a small star. Not confirmed, not submitted anywhere."
+why_it_matters: "A lesson in crowded fields: a faint star's dip can look six times smaller than it is. The dip is real and on Oasis, so this is a check of a Gaia candidate rather than a new small planet."
+facts:
+  - {label: Period, value: "1.78636 days (DIPLO's search; Gaia lists 1.78635)", source: ../../searches/TTS-0210/data/numbers.json}
+  - {label: Dip depth on Oasis, value: "0.98 ± 0.04% (DIPLO, neighbours' light removed); 1.06-1.30% from the pixel fits; 1.46% in Gaia", note: "0.16% before the neighbours' light was removed", source: ../../searches/TTS-0210/data/numbers.json}
+  - {label: Size if on Oasis, value: "18 to 22 Earth radii (1.6 to 2 Jupiter radii)", note: "DIPLO's estimate 18.0; from Gaia's depth 21.9", source: ../../searches/TTS-0210/data/numbers.json}
+  - {label: Dip length, value: "2.9 hours, 53 dips in TESS sectors 15, 41, 55 and 82", source: ../../searches/TTS-0210/data/numbers.json}
+  - {label: Where the light goes missing, value: "1 to 10 arcseconds from Oasis in all 5 sectors (a TESS pixel is 21)", source: ../../searches/TTS-0210/data/locate.json}
+  - {label: Oasis's share of the light, value: "about 16% of the 3x3-pixel box", note: "neighbours G 12.71 at 23 arcsec and G 12.97 at 32 arcsec", source: ../../searches/TTS-0210/data/locate.json}
+  - {label: Star, value: "F-type, 6,280 K, 1.66 solar radii, 1.23 solar masses (TIC 8.2); Gaia G 14.32, about 1,600 parsecs away (parallax 0.63 mas)", source: ../../searches/TTS-0210/data/gaia_field.csv}
+tests:
+  - {test: known, outcome: info, result: "Not new: Gaia DR4 lists it as a transit candidate (Gaia-TROI-00902, 1.7864 days), which is how our hunt picked it (prefilter, searches/TTS-0210/data/prefilter.csv). On no TOI, CTOI, NASA, TESS eclipsing-binary or VSX list, and no NASA full-frame detection report (MAST, 6 Dec 2026). SIMBAD did not answer on either copy (not measured)."}
+  - {test: null_run, outcome: pass, result: "Search score 27.4 at 1.7864 days on the neighbours-removed light curve; the best upside-down peak scores 10.0, and every upside-down peak fails DIPLO's first gate (cutoff 14.86). (source: ../../searches/TTS-0210/data/gates_neighbours_removed.json)"}
+  - {test: pixels, label: "Right star? (our difference images)", outcome: pass, result: "Our own difference images (not DIPLO's frozen pixel test): in all 5 TESS sectors the missing light sits 1-10 arcsec from Oasis, and a dip on Oasis fits better than on any other star by Δχ² 29 to 284; the two bright neighbours fit worse by 43 to 350. (source: ../../searches/TTS-0210/data/locate.json)"}
+  - {test: pixels, label: "DIPLO's pixel test", outcome: unmeasured, result: "DIPLO's frozen pixel test could not line the cutouts up with Gaia's star positions in any of the 5 sectors (deep_tests_v10). Not measured is never a pass. (source: ../../searches/TTS-0210/logs/s06.log)"}
+  - {test: faint_neighbour, outcome: pass, result: "A fainter star would need a dip of 7-15% to make this signal (G 17.3-17.6 stars 21-24 arcsec away) and fits worse in every sector."}
+  - {test: odd_even, outcome: pass, result: "Odd dips 0.95%, even dips 1.01%, 0.4 sigma apart. (source: ../../searches/TTS-0210/data/numbers.json)"}
+  - {test: secondary, outcome: caveat, result: "Halfway round the orbit the light is 0.107 ± 0.044% lower: 2.4 sigma, below DIPLO's 3-sigma bar, so the gate passes. A small star behind Oasis would make a dip about this size; a hot giant planet a smaller one. (source: ../../searches/TTS-0210/data/numbers.json)"}
+  - {test: density, outcome: pass, result: "The dip's shape agrees with the star's density (fit 0.46, star 0.35 solar; impact parameter 0.40). (source: ../../searches/TTS-0210/logs/s06.log)"}
+  - {test: shape, outcome: unmeasured, result: "Light curve too noisy to rule out a large body (large-body Δχ² 6.1). Not measured is never a pass. (source: ../../searches/TTS-0210/logs/s06.log)"}
+  - {test: second_vetter, outcome: pass, result: "LEO-Vetter raises no false-alarm or false-positive flag. (source: ../../searches/TTS-0210/logs/s06.log)"}
+  - {test: holdout, outcome: info, result: "Recorded only: seen again in each held-out half (weaker half S/N 10.4 over 27 predicted dips, depth 0.74 of the other half)."}
+  - {test: seasons, outcome: pass, result: "Part of DIPLO's giant-planet gates (giant_gates_v2), all of which pass: each observing season shows the dip on its own."}
+  - {test: companion, outcome: info, result: "Gaia DR3 RUWE 1.03, no double image, no orbit, acceleration or eclipse listed. Gaia DR3's speed (15.3 ± 6.4 km/s from 22 visits) is too rough for a star this faint to show a 25 km/s swing: not measured."}
+  - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia DR3 eclipsing binary within 2 arcminutes."}
+  - {test: fpp, outcome: unmeasured, result: "TRICERATOPS is running in GitHub Actions on the neighbours-removed light curve; filled in when it finishes. Until then not measured, never a pass."}
+caveats:
+  - "Gaia's candidate, not our find: Gaia DR4 listed the 1.786-day dip first. What we add is that TESS sees it too, that it is on this star, and how deep it really is."
+  - "The first look (TTS-0207 and the public Oasis page) used a light curve diluted about 6 times by two brighter neighbours, so its 0.16% depth and its 'Saturn-to-Neptune size' were too small."
+  - "Our pixel test is our own fit, not DIPLO's frozen pixel test, which could not be measured."
+  - "The size depends on TIC's star radius (1.66 solar); Gaia DR3 publishes no radius of its own for this star."
+next_steps:
+  - "Radial velocities: about 25 km/s of swing for a small star, under 1 km/s for a giant planet. One or two spectra at opposite points of the orbit would settle it."
+  - "A ground-based light curve in a small aperture (the neighbours are 23-32 arcsec away) would measure the depth and shape without the dilution."
+follow_up:
+  - {who: professional, when: "any time", what: "Two radial-velocity spectra at quarter phases (a 4-metre-class telescope; Oasis is V about 14.5) to tell a small star from an inflated hot Jupiter."}
+  - {who: amateur, when: "when the star is up in the evening (about June to October from northern sites)", what: "A light curve with a 30-40 cm telescope, aperture under 15 arcsec: a 1% dip on a 14th-magnitude star is within reach, and it would measure the depth without the neighbours."}
+  - {who: data, when: "when Gaia DR4 per-visit speeds are served", what: "Check Gaia DR4's epoch radial velocities for a 1.786-day swing."}
+figures:
+  - {src: figures/fold.png, alt: "Folded TESS light curve: grey points scattered around zero, blue binned points dropping by about 1% for about 3 hours around the middle; dashed lines mark Gaia's 1.46% depth and the old 0.16%.", caption: "All 53 TESS dips folded on 1.7864 days, with the neighbours' light removed. The dip is about 1% deep (blue dotted line); Gaia lists 1.46% (orange); the first look's diluted 0.16% is the grey line."}
+  - {src: figures/difference_images.png, alt: "Ten small pixel maps in two rows. Top: TESS cutouts for sectors 14, 15, 41, 55 and 82 with Oasis circled in red and two neighbours in orange. Bottom: where light goes missing, a red patch on or right beside the red circle in every sector.", caption: "Top: TESS cutouts out of the dips (Oasis in red, the two brighter neighbours in orange). Bottom: where light goes missing during the dips, in units of its noise. The missing light sits on Oasis in every sector."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search TTS-0210 (pixel test and depth), href: ../../searches/TTS-0210/README.md}
+  - {label: Search TTS-0207 (first look), href: ../../searches/TTS-0207/README.md}
+history:
+  - {date: 2026-12-06, verdict: lead, why: "Dip real and on Oasis (difference images, 5 sectors), but about 1% deep once two brighter neighbours' light is removed: 18-22 Earth radii, an inflated hot Jupiter or a small star. Passes DIPLO's giant gates, density and LEO-Vetter; shape test and DIPLO's pixel test not measured; Gaia DR4 listed it first. When in doubt, downgrade."}
+versions:
+  - {version: "1.0", date: 2026-12-06, verdict: lead, pipeline: v1.21, why: "First version of the case."}
+literature:
+  checked: '2026-12-06'
+  searched: "Scripted look-up tools/literature.py on 6 Dec 2026 (literature/literature_lookup.json): ADS full text on the TIC number, VizieR by position across all catalogues (37 tables with a row at the star, all ordinary survey rows: brightness, spectra, distance), VSX (0 entries). SIMBAD names and references not measured (Harvard copy HTTP 504; the Strasbourg copy also failed in the prefilter). No paper points at the star. Gaia DR4's transit-candidate table lists it (see sources). Nothing found is never proof that a find is new."
+  items: []

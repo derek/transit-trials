@@ -736,3 +736,20 @@ TTC-0043:   # Swarm
     - Radial velocities of both groups would show whether they are bound.
     - Sharp imaging of the 0.4 and 1.9 arcsecond pairs would show them directly.
   finish: Radial velocities of the red dwarfs of both groups, which would settle whether all seven stars belong together.
+
+TTC-0044:   # Oasis
+  glance:
+    - ["1.79 days", "between dips"]
+    - ["about 1%", "of the star's light lost at each dip", "it looked like 0.16% before two brighter neighbours' light was removed"]
+    - ["18-22", "times Earth's width", "a puffed-up hot Jupiter or a small star"]
+    - ["5,200", "light-years away"]
+  answers:
+    real: The same 1.79-day dip shows up in every TESS sector checked (four in the light curve, a fifth in the pixel pictures) and in Gaia's own measurements, and nothing like it appears in the upside-down copy of the data.
+    here: In all five TESS sectors the missing light sits on Oasis itself; both brighter neighbours fit clearly worse.
+    what: Something 18 to 22 times Earth's width crosses the star; that fits a gas giant swollen by the heat of its star or a small red-dwarf star, and the data cannot yet say which.
+    new: "Not new: Gaia's fourth data release already lists it as a transit candidate. What we add is that TESS sees it too, that it is on this star, and that it is about six times deeper than the first look suggested."
+  change_mind: If the star's speed swings by tens of kilometres a second every 1.8 days, it is a small star and the signal is ruled out as a planet; a swing under 1 km/s would point to a giant planet.
+  next:
+    - Two spectra half an orbit apart would show whether a small star or a planet is pulling on it.
+    - A small-telescope light curve that leaves out the neighbours would measure the dip's true depth and shape.
+    - Gaia's own per-visit speeds, once they are served, could show the same swing.
