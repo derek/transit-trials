@@ -1,0 +1,38 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691"
+ },
+ "command": [
+  "-c"
+ ],
+ "diplo": "0.8.0",
+ "git_dirty": true,
+ "git_sha": "f3add1dac3a5b1044ee9ab6c869201d6a494ebe7",
+ "inputs": {
+  "searches/TTS-0213/data/old_signals.csv": "1818cadb81bbbe2d790ea2f88eaa0b71dadbfc80c111789ed4709f1982f322e4",
+  "searches/TTS-0213/data/sample.csv": "968784b93f84fe493fb27ce75b91fafa7927e57129eed18727235b398b18e804"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "rerun-g1oot-gdwarfs-south-cvz",
+ "unmeasured_stars_for_negative": [
+  30270183,
+  142142488
+ ],
+ "utc": "2026-12-06T19:02:16Z"
+}
