@@ -5748,3 +5748,30 @@
     - {label: Planet candidates, n: 0}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 3 of 18 stars (17%, 95% range 6-39%), so 'no dip' on the quiet stars is a weak negative. Our own cutout photometry is not corrected for neighbouring stars, and its aperture can sit off the target (TIC 332506555). TRICERATOPS and SIMBAD not measured. Source: searches/TTS-0208/data/numbers.json"
   source: searches/TTS-0208/README.md
+- id: fresh-blind-set-c
+  number: TTS-0209
+  name: Fresh blind set C (sealed planets and false positives on restless stars)
+  date: 2026-12-06
+  kind: planets
+  status: prepared
+  intro:
+    what: >-
+      A sealed set of 108 settled NASA candidates, most of them on restless stars (stars whose light wanders slowly by
+      a lot), built to grade the redesigned DIPLO 0.9, which tries to find small dips on such stars.
+    why: >-
+      The first version of 0.9 failed on fresh blind set A, which is now used up. Grading the redesign needs restless
+      stars nothing has seen, but only 7 never-used restless confirmed planets were left, so 40 more come from the
+      development half of the November answer key, whose light curves were never used, and are reported apart.
+    how: >-
+      Every star used anywhere in the project was left out. The restlessness of each remaining star was measured from
+      its TESS light curve without looking at any answer. The rules, sizes, frozen inputs and a seed taken from the
+      rules' own fingerprint were pushed first; then the stars were drawn and the answers sealed in the project folder
+      outside the repository. DIPLO has not been run on it.
+  sample: "108 TOIs: 47 confirmed planets on restless stars (7 never used, 40 from the answer key's development half), 31 confirmed false positives on restless stars, and a quiet-star control of 15 planets and 15 false positives; 187,309 used stars left out"
+  result: "Built and sealed, not yet graded. On 47 restless planets a gain of 6 with none lost is clear (p about 0.03); with 31 restless false positives none let through means under 10%. No restless confirmed planet or false positive is left for a later set"
+  funnel:
+    - {label: Stars drawn, n: 108, note: "every eligible restless star, plus 15 + 15 quiet ones; 187,309 used stars left out"}
+    - {label: Real planets, n: 62, note: "7 restless (never used), 40 restless (development half), 15 quiet"}
+    - {label: False positives, n: 46, note: "31 restless, 15 quiet"}
+  completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0209/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0209/README.md
