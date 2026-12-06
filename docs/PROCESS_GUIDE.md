@@ -201,6 +201,11 @@ Rejected in the same study (don't use as gates): RUWE > 1.4 (5.8% of planets los
 - **Completeness per run:** recover the known TOIs in *this* sample; don't quote another run's number (run 1: 52 of 58; run 2: 12 of 24; run 3: 68 of 102 in the top 5 peaks).
 - **Injection-recovery:** put fake transits into real light curves and run search plus gates (600 single transits in the single-transit run).
 - **Fresh stars (overfitting check, 29 Nov 2026):** once a month, score the current method on a newly drawn set of stars nothing has used (settled planets and false positives, upside-down stars, realistic fakes), with the rules and seed fixed first, and compare with the fixed scorecard ([FRESH_SCORECARD.md](FRESH_SCORECARD.md)). Fresh sets are never part of the ratchet and never used to choose between versions of a gate.
+- **Which gates fired, and which stars flipped (6 Dec 2026):** totals can stay the same while one star is gained and
+  another lost, or while a new gate is never reached. `tools/gate_coverage.py` lists, for each gate, the signals it
+  fails and how many it alone decides, the gates that fail nothing on the scorecard's stars, and every row whose
+  answer changed between two gate versions ([scorecards/README.md](../scorecards/README.md#which-gates-fired-and-which-stars-flipped-since-6-dec-2026)).
+  Report only; the scorecard stays the judge.
 
 Run `pytest tests` and `python3 tools/frozen.py` before trusting a change.
 

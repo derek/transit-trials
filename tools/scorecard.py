@@ -599,7 +599,9 @@ def _deep_search_triage(args):
             d['ok'], d['res'] = quality_pass(d['vet'], st, cal)
         pipeline.mark_duplicates(sig, prepped[0])
         for d in sig:
-            out.append(dict(P=d['vet']['P'], ok=bool(d['ok']), verdict=d['res'].verdict, dup_of=d['dup_of']))
+            # nonpass: every gate that did not pass (not only the first), for tools/gate_coverage.py (6 Dec 2026)
+            out.append(dict(P=d['vet']['P'], ok=bool(d['ok']), verdict=d['res'].verdict, dup_of=d['dup_of'],
+                            nonpass={g: o for g, o, _, _ in d['res'].outcomes if o != 'pass' and g not in KNOWN_GATES}))
         return dict(tic=tic, signals=out)
     except Exception as e:
         return dict(tic=tic, error=repr(e)[:300])
@@ -786,7 +788,10 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
                    long_tois=[dict(toi=t['toi'], **r) for t, r in zip(long_tois, rlt)],
                    long_inject=[dict(truth=j[2], **r) for j, r in zip(long_inj, rli)],
                    phys_inject=[dict(truth=j[2], **r) for j, r in zip(phys_inj, rph)],
-                   hard_known=[dict(toi=t['toi'], group=t['group'], **rhard[t['tic']]) for t in hard])
+                   hard_known=[dict(toi=t['toi'], group=t['group'], **rhard[t['tic']]) for t in hard],
+                   # kept for tools/gate_coverage.py (which gates catch upside-down signals and planted fakes); not scored here
+                   null=[dict(r, tic=t) for t, r in zip(null, rn)],
+                   inject=[dict(truth=j[2], **r) for j, r in zip(inj_jobs, ri)])
 
 
 # ---------------------------------------------------------------- comparison
