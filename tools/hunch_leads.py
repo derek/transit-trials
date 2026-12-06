@@ -11,6 +11,7 @@ ops/hourly/RUNBOOK.md section 3c.
 Ledger line formats (one line each, in the "Hunch leads" section of LEDGER.md):
     - H-0182 [open, small] (TTS-0182, Metronome tilt) HUNCH: ... TEST: ... HELD UP IF: ... (added 2026-12-05)
     - H-0182 [held up] tested in TTS-0190 (2026-12-07): numbers ... Astrobot: pending
+A lead that no TTS run raised (for example the Gaia DR4 scouting of 5 Dec 2026) takes a 6-digit id,\nscouting number + 3 digits (H-184001), so it never collides with a 4-digit TTS number.
 Status after the id is "open, small|large" or one of: held up, did not hold up, inconclusive.
 An unmeasured test is "inconclusive", never "held up"; when in doubt it is not "held up".
 """
@@ -22,7 +23,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_LEDGER = '/mnt/project-files/hourly-searches/LEDGER.md'
 SETTLED = ('held up', 'did not hold up', 'inconclusive')
-LINE = re.compile(r'^- (H-\d{4}(?:\s*/\s*(?:H-)?\d{4})*)\s*\[([^\]]+)\](.*)$')
+LINE = re.compile(r'^- (H-\d{4,6}(?:\s*/\s*(?:H-)?\d{4,6})*)\s*\[([^\]]+)\](.*)$')
 
 
 def parse_ledger(text):
@@ -32,7 +33,7 @@ def parse_ledger(text):
         m = LINE.match(raw)
         if not m:
             continue
-        ids = re.findall(r'(\d{4})', m.group(1))
+        ids = re.findall(r'(\d{4,6})', m.group(1))
         parts = [p.strip().lower() for p in m.group(2).split(',')]
         status = parts[0]
         out.append({'ids': ids, 'status': status, 'size': parts[1] if len(parts) > 1 else '',

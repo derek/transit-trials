@@ -1,0 +1,93 @@
+{
+ "set": "FBS-A",
+ "prereg_sha256": "4cec3ce06c7bbe647eb2b34a547d4811aec335edb0e4ac9ed88961a9fc65f7a2",
+ "seed": 5542872175976627812,
+ "toi_list_fetched_utc": "2026-12-05T15:47:35.378572+00:00",
+ "used_stars": 165832,
+ "used_by_source_top": {
+  "project-files hourly-searches": 108830,
+  "verdicts table (all runs but the TOI study)": 60879,
+  "repo cases/TTC-0012": 12831,
+  "repo searches/TTS-0005": 4558,
+  "repo searches/TTS-0072": 4557,
+  "repo cases/TTC-0007": 4434,
+  "repo searches/TTS-0013": 4386,
+  "repo searches/TTS-0081": 4157,
+  "repo searches/TTS-0084": 3757,
+  "repo searches/TTS-0089": 3357,
+  "repo searches/TTS-0093": 2957,
+  "repo searches/TTS-0177": 2614
+ },
+ "funnel_planets_fps": [
+  [
+   "settled TOIs in the two pools",
+   670,
+   672
+  ],
+  [
+   "planet or false positive disposition",
+   670,
+   672
+  ],
+  [
+   "same disposition in the live list",
+   670,
+   672
+  ],
+  [
+   "one TOI on the star",
+   544,
+   665
+  ],
+  [
+   "period 0.5-100 d, epoch and duration given",
+   520,
+   645
+  ],
+  [
+   "listed size under 30 Earth radii",
+   517,
+   573
+  ],
+  [
+   ">= 2 TESS-SPOC sectors",
+   466,
+   458
+  ],
+  [
+   "not used anywhere in the project",
+   169,
+   275
+  ]
+ ],
+ "wander_cutoff_ppm": 925.8,
+ "restless_unplaceable_no_light_curve": 0,
+ "eligible_by_stratum": {
+  "planets": {
+   "ordinary": 79,
+   "big_star": 52,
+   "restless": 29,
+   "long_transit": 9
+  },
+  "false_positives": {
+   "big_star": 176,
+   "ordinary": 51,
+   "restless": 36,
+   "long_transit": 12
+  }
+ },
+ "drawn_by_stratum": {
+  "false_positive/big_star": 20,
+  "false_positive/long_transit": 5,
+  "false_positive/ordinary": 20,
+  "false_positive/restless": 15,
+  "planet/big_star": 32,
+  "planet/long_transit": 8,
+  "planet/ordinary": 15,
+  "planet/restless": 25
+ },
+ "shortfalls": {},
+ "sample_sha256": "1efee1c7d482878371456cf3bc066995c9be9a3a24e416911c22b6365dbf12f4",
+ "answer_key_sha256": "27d3ab4f605ba57584e142f3adedd8c0953b58c35e29faccd0851a6c1316b183",
+ "n_stars": 140
+}

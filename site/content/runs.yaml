@@ -5087,3 +5087,383 @@
     - {label: Hold up through the first round of checks, n: 3, note: "target star dims, at least 3 eclipses, chance p 0.05 or less, upside-down p above 0.10 or flipped score at most half the real one, odd and even depths within 20% (or alternate dips at half Gaia's period); leads only"}
   completeness: "Not measured with planted fake eclipses; chance rate from 2,060 decoy periods (2.1%, 95% range about 1.6-2.8%; SPOC 0.7%, QLP 2.3%). Of the leads, TRICERATOPS, ground-survey light curves and eclipse-shape fits are unmeasured. Source: searches/TTS-0176/data/numbers.json"
   source: searches/TTS-0176/README.md
+- id: tts0184-h0166-speed-only-variability-2026-12-05
+  number: TTS-0184
+  name: "Hunch test: are bright speed-only Gaia orbit stars mostly known pulsators or spinners?"
+  date: 2026-12-05
+  kind: stars
+  sample: "The 286 bright stars of TTS-0166 that Gaia lists with a short speed-only orbit, and a matched control of 285 ordinary bright dwarfs (same brightness and temperature, none on Gaia's list)"
+  result: "No. Only 18 of the 286 stars (6.3%, 95% range 4.0-9.7%) are already catalogued as pulsating or spinning variables, far below the one-third the hunch needed, and the control has 12 of 285 (4.2%, 2.4-7.2%), inside chance. Known pulsators and spinners do not explain why TESS saw only 2 transiting companions where about 68 were expected. No candidate"
+  intro:
+    what: >-
+      Gaia's new data release lists stars whose speed swings back and forth every few days, as if an unseen companion were
+      pulling on them. If all of those on 286 bright stars were Jupiter-sized, about 68 should also dim their star in front;
+      TESS saw 2. One idea is that pulsating or spotted, fast-spinning stars fake the swings.
+    why: >-
+      If most of these orbits are not companions, they should not be counted as hidden planets or brown dwarfs, and the
+      search for transits around them will keep coming up short. Knowing what they are saves search time.
+    how: >-
+      We looked up each of the 286 stars in the variable-star index (VSX) and in Gaia's own variability classes, and did the
+      same for 285 ordinary stars of matching brightness and temperature. There is no light-curve search, so no upside-down
+      run or planted fakes: the control is the comparison.
+  funnel:
+    - {label: Stars searched, n: 286, note: "the speed-only orbit stars, looked up in VSX and Gaia DR3; 285 matched control stars were looked up the same way"}
+    - {label: Orbit stars listed as pulsators or spinners, n: 18, note: "of 286 (6.3%, 95% range 4.0-9.7%); the hunch needed 95"}
+    - {label: Control stars listed as pulsators or spinners, n: 12, note: "of 285 (4.2%, 2.4-7.2%)"}
+  completeness: "Not a transit search, so no fake-dip test. Being unlisted is not proof of being steady: VSX and Gaia list only variability someone has already noticed, so this is a floor. The control is matched on brightness and temperature only. Source: searches/TTS-0184/data/numbers.json"
+  source: searches/TTS-0184/README.md
+- id: tts0185-h0169-tilted-orbits-2026-12-05
+  number: TTS-0185
+  name: "Hunch test: do Gaia orbits tilted a few degrees from edge-on still eclipse?"
+  date: 2026-12-05
+  kind: stars
+  sample: "160 stars drawn at random from 392 Gaia DR4 astrometric orbits of 10-30 days that are tilted 4-10 degrees from edge-on, are not on Gaia's eclipsing list and have Gaia magnitude 10.65-11.53 (the brightness of the edge-on slice TTS-0169)"
+  result: "Inconclusive. 11 of 157 measured stars (7.0%, 95% range 4.0-12.1%) dip in TESS at exactly Gaia's orbit period (upside down 1; about 1.8 expected by chance), against 27 of 139 (19%, 13.7-26.8%) for edge-on orbits of the same brightness. Tilt matters, but tilted orbits still beat chance. 2 are in NASA's lists, 2 are known variables, 7 are in none of the lists checked (leads for eclipsing pairs, not candidates). 3 stars have no TESS light curve (unmeasured). No planet candidate involved"
+  intro:
+    what: >-
+      Gaia's new data release lists stars that wobble on the sky because an unseen partner pulls on them. Our earlier
+      searches looked only at orbits seen almost exactly edge-on, where the two stars can pass in front of each other.
+      This run checks orbits tilted a few degrees away from edge-on.
+    why: >-
+      An earlier run noticed that edge-on orbits dip in TESS at Gaia's period much more often than chance. If that is because
+      of the tilt, tilted orbits should look no better than chance. Knowing how much the tilt matters tells us whether
+      the edge-on cut is the right way to pick the stars worth searching.
+    how: >-
+      We took 160 tilted orbits with the same brightness and period range as an earlier edge-on slice, searched each star's
+      TESS light curve for a dip that repeats at exactly Gaia's period (or half of it), and ran the same search on the light
+      curves flipped upside down. We also counted how often a dip lands on made-up decoy periods by chance, then looked up the
+      matches in the eclipsing-binary, variable-star and NASA lists.
+  funnel:
+    - {label: Stars searched, n: 160, note: "tilted Gaia DR4 orbits, G 10.65-11.53; 138 on NASA SPOC light curves, 19 on MIT QLP, 3 with neither (unmeasured)"}
+    - {label: Measured in TESS, n: 157}
+    - {label: Dips at Gaia's period, n: 11, note: "upside down 1; about 1.8 expected by chance (decoy periods 1.15%)"}
+    - {label: In none of the lists checked (leads), n: 7, note: "2 are in NASA's lists, 2 are known variables"}
+  completeness: "Not measured with planted fake eclipses; chance rate from 3,140 decoy periods (1.15%, 95% range 0.8-1.6%). The leads were not tested further: pixel test, odd/even, literature look-up and TRICERATOPS were not run (unmeasured). Source: searches/TTS-0185/data/numbers.json"
+  source: searches/TTS-0185/README.md
+- id: tts0186-gaia-troi-bright14-rows1-5-2026-12-05
+  number: TTS-0186
+  name: "TESS check of five bright Gaia transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "Five of the brightest clean stars (G 11.6-11.9) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list: Gaia-TROI-00932, 00891, 01265, 00884, 01128 (rows 1-5 of set bright14 in ops/astrobot/dr4_scout)"
+  result: "No dip at Gaia's period (or 1/3, 1/2, 2/3, 3/2, 2, 3 times it) in the four stars TESS measures well; the upside-down curve scores as high as the real one. A planted fake planet was found in those four. The fifth star (Gaia-TROI-01128) has only 24 days of usable data and the fake was missed: unmeasured. No candidate"
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. Nearly half are on no
+      NASA or TESS list. This run takes the five brightest clean ones and asks whether TESS sees the same dips.
+    why: >-
+      If Gaia's dippers are real, TESS should show them. If it does not, Gaia's period may be wrong or the signal noise, which
+      tells us how much to trust the other 463 unlisted stars before spending time on them.
+    how: >-
+      For each star we found its TESS light curve, searched it for dips at Gaia's period and at simple fractions and multiples of
+      it, and ran the same on an upside-down copy as a control. We planted one fake planet per star to check the search could
+      see one.
+  funnel:
+    - {label: Stars searched, n: 5, note: "Gaia transit candidates on no NASA list; TESS light curves: 4 NASA SPOC, 1 MIT QLP"}
+    - {label: Measured well, n: 4, note: "planted fake found in all 4; the fifth has only 24 days of data and is unmeasured"}
+    - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise over the 7 periods tried: 3.1-4.2 real, 2.8-3.8 upside down (noise level)"}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d): 4 of 5 found (95% range 38-96%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. Source: searches/TTS-0186/data/numbers.json"
+  source: searches/TTS-0186/README.md
+- id: tts0187-gaia-troi-bright14-rows6-10-2026-12-05
+  number: TTS-0187
+  name: "TESS check of five more bright Gaia transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "Five more of the brightest clean stars (G 11.9-12.0) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list: Gaia-TROI-00889, 00980, 01289, 00893, 01292 (rows 6-10 of set bright14 in ops/astrobot/dr4_scout)"
+  result: "No dip at Gaia's period (or 1/3, 1/2, 2/3, 3/2, 2, 3 times it) in any of the five stars; the upside-down curve scores about as high as the real one, and a planted fake planet was found in all five. With the first five (TTS-0186) that is 0 of 9 measured stars (95% range 0-30%). No candidate"
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. Nearly half are on no
+      NASA or TESS list. This run takes the next five of the brightest clean ones and asks whether TESS sees the same dips.
+    why: >-
+      If Gaia's dippers are real, TESS should show them. If it does not, Gaia's period may be wrong or the signal noise, which
+      tells us how much to trust the other unlisted stars before spending time on them.
+    how: >-
+      For each star we found its TESS light curve, searched it for dips at Gaia's period and at simple fractions and multiples of
+      it, and ran the same on an upside-down copy as a control. We planted one fake planet per star to check the search could
+      see one.
+  funnel:
+    - {label: Stars searched, n: 5, note: "Gaia transit candidates on no NASA list; TESS light curves: 4 NASA SPOC, 1 MIT QLP"}
+    - {label: Measured well, n: 5, note: "planted fake found in all 5"}
+    - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 1.8-3.6 real, 1.6-2.9 upside down (noise level)"}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d): 5 of 5 found (95% range 57-100%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. Source: searches/TTS-0187/data/numbers.json"
+  source: searches/TTS-0187/README.md
+- id: tts0188-gaia-troi-bright14-rows11-14-2026-12-05
+  number: TTS-0188
+  name: "TESS check of the last four bright Gaia transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "The last four of the 14 brightest clean stars (G 12.1-12.3) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list: Gaia-TROI-00945, 01243, 01082, 00975 (rows 11-14 of set bright14 in ops/astrobot/dr4_scout)"
+  result: "No dip at Gaia's period (or 1/3, 1/2, 2/3, 3/2, 2, 3 times it) in any of the four stars; at Gaia's own period the real curve scores no higher than the upside-down one in 2 of 4 and at most 3.8 in all. A planted fake was found in only 2 of 4 (the other two are noisy QLP curves), so only those two count as well measured. Whole bright14 set: 0 of 11 well-measured stars dip (95% range 0-26%), 0 of 13 if the two weak ones are counted. No candidate"
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. Nearly half are on no
+      NASA or TESS list. This run takes the last four of the 14 brightest clean ones and asks whether TESS sees the same dips.
+    why: >-
+      If Gaia's dippers are real, TESS should show them. If it does not, Gaia's period may be wrong or the signal noise, which
+      tells us how much to trust the other unlisted stars before spending time on them.
+    how: >-
+      For each star we found its TESS light curve, searched it for dips at Gaia's period and at simple fractions and multiples of
+      it, and ran the same on an upside-down copy as a control. We planted one fake planet per star to check the search could
+      see one.
+  funnel:
+    - {label: Stars searched, n: 4, note: "Gaia transit candidates on no NASA list; TESS light curves: 2 NASA SPOC, 2 MIT QLP"}
+    - {label: Measured well, n: 2, note: "planted fake found in 2 of 4; the two noisy QLP stars (point scatter 2,200 and 3,600 ppm) are weak measurements"}
+    - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 0.8-3.8 real, 1.8-3.5 upside down (noise level)"}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d), counted found only above the frozen coherent search bar (SDE 14.86): 2 of 4 (95% range 15-85%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. Source: searches/TTS-0188/data/numbers.json"
+  source: searches/TTS-0188/README.md
+- id: tts0189-h0170-dr3-orbits-vs-dips-2026-12-05
+  number: TTS-0189
+  name: "Hunch test: do stars that do not dip at Gaia's period already have a speed orbit at that period?"
+  date: 2026-12-05
+  kind: stars
+  sample: "960 stars from the six edge-on Gaia DR4 orbit slices TTS-0170, 0172, 0173, 0174, 0175 and 0176: 734 that do not dip at Gaia's period, 153 that do, 73 left out (4 with a variable neighbour, 69 unmeasured)"
+  result: "No. Only 144 of the 734 non-dipping stars (20%, 95% range 17-23%) already have a Gaia DR3 speed orbit at Gaia's new period, far below the half the hunch needed; the dipping stars show 41 of 153 (27%, 20-34%). Speed orbits exist only for stars brighter than about G 13.2, so the test says little about fainter stars. No candidate"
+  intro:
+    what: >-
+      Gaia's new release lists stars with short, nearly edge-on orbits, which should make them dim like eclipsing pairs.
+      Most stars we checked in TESS showed no dimming. One idea is that the orbits are real and the missing eclipses come from
+      a slightly tilted orbit or a dark partner.
+    why: >-
+      If the periods are real, our "no dips" results mean something different (a tilt or a dark partner) from "the period is wrong". That decides how to read every
+      earlier edge-on slice.
+    how: >-
+      We looked up each of the 960 stars in Gaia's earlier release (DR3) for a speed orbit at the same period, an independent
+      measure, and compared the stars that dip with those that do not. There is no light-curve search here, so no upside-down
+      run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 960, note: "six edge-on slices, looked up in Gaia DR3 speed orbits"}
+    - {label: Do not dip at Gaia's period, n: 734, note: "144 have a DR3 speed orbit at the same period (20%, 95% range 17-23%); the hunch needed more than half"}
+    - {label: Dip at Gaia's period, n: 153, note: "41 have one (27%, 20-34%)"}
+  completeness: "Not a transit search, so no fake-dip test. DR3 speed orbits exist only for bright stars (faintest here G 13.2; 237 of the 960 stars are fainter than G 13.5), so a missing orbit is not evidence against a period. 69 unmeasured stars are left out. Source: searches/TTS-0189/data/numbers.json"
+  source: searches/TTS-0189/README.md
+- id: tts0190-blind-tyc-7188-1606-1-2026-12-05
+  number: TTS-0190
+  name: "Blind look at one star, TYC 7188-1606-1: TESS and Gaia DR4"
+  date: 2026-12-05
+  kind: stars
+  sample: "One star, TYC 7188-1606-1 (TIC 71670626, Gaia 5448465052078103040), chosen by the project lead and examined blind: no literature, SIMBAD names or NASA lists until the end; the group 2 stars (Gaia DR4 5448465189517583360 and 5448465189517583232) were checked after the blind was lifted"
+  result: "No planet-like signal in TESS (best repeating-dip score 9.1 against 12.5 from the upside-down copy; planted fakes of 3 Earth radii or more found 12 of 13). Gaia DR4 and our own refit show a 17.4-day pair, a 505-day third body and a probable fourth star at 1.9 arcsec; a preprint's second group of three stars 114 arcsec away is real in Gaia but not shown to be bound. Six sealed predictions: 4 hits, 2 misses, Brier 0.123. Lead, not a candidate planet"
+  intro:
+    what: >-
+      A blind test on one star: we were given only its catalogue name and told not to read any papers, name look-ups or NASA
+      lists until the end. We wrote down predictions first, sealed them with a hash, then read TESS and Gaia's new fourth data
+      release.
+    why: >-
+      It measures how good our independent reading of a star is, without knowing the answer, and how well our own orbit fits agree
+      with Gaia's published ones.
+    how: >-
+      We turned the name into Gaia and TESS ids with id-only cross-match tables, predicted what Gaia and TESS would show, sealed
+      the predictions, searched the TESS light curve for dips (real, upside down, and with planted fake planets), and refitted
+      Gaia's per-pass positions from scratch for the two orbits Gaia reports.
+  funnel:
+    - {label: Stars searched, n: 1, note: "one star chosen by the project lead, examined blind"}
+    - {label: Repeating dips above the upside-down noise, n: 0, note: "best real score 9.1, upside-down copy 12.5, frozen bar 12.0"}
+    - {label: Orbits Gaia reports that our refit reproduced, n: 2, note: "505 days and 17.4 days; fitted from scratch from 108 per-pass positions"}
+  completeness: "24 planted planets (1-50 days, 1-8 Earth radii) in the real light curve: 16 found (95% range 47-82%); from 3 Earth radii up, 12 of 13 (67-99%); under 3, 4 of 11 (15-65%). TRICERATOPS, pixel and odd/even tests not run because nothing survived. The known-lists cross-match was kept closed during the blind. Source: searches/TTS-0190/data/numbers.json"
+  source: searches/TTS-0190/README.md
+- id: tts0191-gaia-troi-ultrashort6-2026-12-05
+  number: TTS-0191
+  name: "TESS check of the six brightest ultra-short-period Gaia transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "Six clean stars (G 12.1-12.7) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list and have periods of 0.54 to 0.79 days: Gaia-TROI-00945, 00991, 01027, 01021, 01047, 01045 (set ultrashort6 in ops/astrobot/dr4_scout)"
+  result: "No dip at Gaia's period (or half, 1.5 or 2 times it) in any of the six; best signal-to-noise 3.8 at Gaia's period, no higher than the upside-down control, no secondary dip and no odd/even difference over 3 sigma. None is a known eclipsing pair, so the guess that these are half-period eclipsing pairs did not hold up (0 of 6, 95% range 0-39%). One star (Gaia-TROI-01045) is a fast pulsator or contact pair at 0.187 days and a weak measurement. No candidate"
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. About one in six of the
+      clean ones has a period under a day, far more than real planets that close should give. This run takes the six brightest
+      such stars that are on no NASA or TESS list.
+    why: >-
+      A pair of stars that eclipse each other can fool a dip finder into reporting half the true period. If that explains many of
+      Gaia's very short periods, we should not trust them as planets, and we learn how to screen the rest quickly.
+    how: >-
+      For each star we found its TESS light curve, searched for dips, and folded it at Gaia's period and at twice it to compare
+      alternate dips and look for a second, shallower dip. We ran the same on an upside-down copy as a control, planted one fake
+      planet per star to check the search could see one, and checked the catalogues of known eclipsing pairs.
+  funnel:
+    - {label: Stars searched, n: 6, note: "Gaia transit candidates with periods under 0.8 d, on no NASA list; TESS light curves: 5 NASA SPOC, 1 MIT QLP"}
+    - {label: Measured well, n: 5, note: "planted fake found in 5 of 6; the sixth is a fast pulsating star whose scatter hides a Gaia-sized dip"}
+    - {label: Dips at Gaia's period, n: 0, note: "best signal-to-noise at Gaia's own period 1.3-3.8 real, 1.5-3.3 upside down (noise level)"}
+  completeness: "One planted fake per star (2,000 ppm, 1 h, 0.67 d), counted found only above the frozen coherent search bar (SDE 14.86): 5 of 6 (95% range 44-97%). TRICERATOPS, pixel and literature steps not run because nothing survived. Source: searches/TTS-0191/data/numbers.json"
+  source: searches/TTS-0191/README.md
+- id: tts0192-gaia-troi-long5-2026-12-05
+  number: TTS-0192
+  name: "TESS check of Gaia's five long-period transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "Five clean stars (G 12.6-13.9) from Gaia's own list of transit candidates that are on no TOI, CTOI or NASA list and have periods of 20 to 53 days: Gaia-TROI-00929, 01293, 01260, 01084, 01004 (set long5 in ops/astrobot/dr4_scout)"
+  result: "No candidate. The guess that Gaia's long periods are multiples of the true period did not hold up (0 of 5 stars show repeating dips at Gaia's period divided by 2 to 6, 95% range 0-43%). Three stars show one lone dip each that does not repeat at Gaia's period. One star (TIC 99146025) has a strong regular 3.0154-day dip, about 2.2 Jupiter radii, ruled out as a planet candidate because it is too large and LEO-Vetter flags it; it is a lead for a possible unlisted eclipsing pair, not a find. The planted fake dip was found in 0 of 5 stars, so the negative is weak. TRICERATOPS not run for that star (unmeasured)."
+  intro:
+    what: >-
+      Gaia's space telescope lists about 1,000 stars that dim regularly, like a planet crossing in front. Five clean ones have long
+      periods, 20 to 53 days, and are on no NASA or TESS list.
+    why: >-
+      Gaia saw each star only about 60 times, unevenly, so a long period could be a multiple of the true one. If that is common,
+      Gaia's long periods should not be trusted without a check in TESS, and some of these stars may have much shorter, easier to follow periods.
+    how: >-
+      For each star we found its TESS light curve, searched for dips, and folded it at Gaia's period and at one half to one sixth of it.
+      We ran the same on an upside-down copy as a control, planted one fake dip per star to check the search could see one, checked
+      the catalogues of known planet candidates and eclipsing pairs, and gave the one regular signal we found the frozen vetting tests.
+  funnel:
+    - {label: Stars searched, n: 5, note: "Gaia transit candidates with periods of 20-53 d, on no NASA list; TESS light curves: 2 NASA SPOC, 3 MIT QLP"}
+    - {label: Repeating dips at Gaia's period divided by 2 to 6, n: 0, note: "three stars show one lone dip each; two of those fold at shorter periods only because the same single dip recurs in the fold"}
+    - {label: Regular dips found at another period, n: 1, note: "TIC 99146025, 3.0154 d, SDE 27.4 (bar 14.86); too large for a planet (24.9 Earth radii against 8): ruled out as a planet candidate"}
+  completeness: "One planted fake per star (3,000 ppm, 4 h, 9.3 d), counted found only above the frozen coherent search bar (SDE 14.86): 0 of 5 (95% range 0-43%), so a clean negative here says little. TRICERATOPS not run for TIC 99146025 (about 70 minutes): unmeasured, not a pass. Source: searches/TTS-0192/data/numbers.json"
+  source: searches/TTS-0192/README.md
+
+- id: tts0193-gaia-compact-companion-bright7-2026-12-05
+  number: TTS-0193
+  name: "TESS look at Gaia's seven brightest dark-heavy-partner stars"
+  date: 2026-12-05
+  kind: stars
+  sample: "Seven stars (G 10.5-13.0) from Gaia's list of 6,222 stars whose brightness seems to rise and fall twice per orbit, with a mass-ratio lower bound above 0.6 and RUWE under 1.4 (set compact_companion_bright7 in ops/astrobot/dr4_scout)"
+  result: "No candidate. The guess that these are ordinary pairs held up: 7 of 7 stars are not leads for a dark heavy partner (95% range 65-100%). Six of the seven are already in a variable-star list at the same star and period (five as eclipsing pairs, one as a spotted rotator); the seventh, TIC 194923900, is unlisted but has a 7% wave and overfills its Roche lobe, so it looks like an ordinary close pair. The check is weak for small waves (a 1,000 ppm wave was found in 0 of 10 tries) and cannot test the two long-period stars."
+  intro:
+    what: >-
+      Gaia lists stars that seem to be stretched into a slight egg shape by an unseen heavy partner, so their brightness
+      rises and falls twice per orbit. If the partner gives off no light, it could be a black hole or neutron star.
+    why: >-
+      Most such stars are ordinary pairs where the partner is just faint, so a dark heavy partner is rare and worth finding,
+      but only if the ordinary explanations are ruled out first.
+    how: >-
+      For each of the seven brightest, cleanest stars we found its TESS light curve, looked for a wave at Gaia's period
+      compared with random periods on the same star, and checked variable-star and eclipsing-pair lists for the same star and period.
+  funnel:
+    - {label: Stars searched, n: 7, note: "Gaia compact-companion stars, bright and clean; TESS light curves: 2 NASA SPOC, 5 MIT QLP"}
+    - {label: Large wave at Gaia's period, n: 4, note: "5-9% waves, the size seen in contact binaries; the two long-period stars cannot be tested this way"}
+    - {label: Not in any variable-star or eclipsing-pair list, n: 1, note: "TIC 194923900; large wave and overfills its Roche lobe: ordinary-looking, not a dark-partner lead"}
+    - {label: Leads for a dark heavy partner, n: 0}
+  completeness: "A pure wave added at twice Gaia's period to the one short-period star with no big wave of its own was found at 10,000 ppm in 7 of 10 tries, at 3,000 and 1,000 ppm in 0 of 10 (bar 10,066 ppm), so a small dark-partner wave would have been missed. The long-period stars (25 and 43 d) are not testable by this method. Source: searches/TTS-0193/data/inject.csv"
+  source: searches/TTS-0193/README.md
+
+- id: tts0194-gaia-unlisted-transit-rows15-30-2026-12-05
+  number: TTS-0194
+  name: "TESS check of twelve more Gaia transit candidates on no NASA list"
+  date: 2026-12-05
+  kind: stars
+  sample: "Twelve stars (G 12.28-12.55) from rows 15-30 of the scouting thread's clean list of Gaia transit candidates that are on no TOI, CTOI or NASA list (four more of the sixteen were already checked in TTS-0191)"
+  result: "No planet candidate. 11 stars were measured and 1 shows a dip at Gaia's period (9%, 95% range 2-38%): TIC 110107016 dips 0.7% every 3.530 d, but odd and even dips differ by 6.7 sigma and a second dip sits half a cycle later, so it is an eclipsing pair with Gaia's period half the real one (7.061 d), ruled out as a planet candidate and not in the eclipsing-pair lists we read. The other 10 show no dip at Gaia's period; four of those are weak measurements (24-53 day light curves, planted fake missed). One star has no light curve and is unmeasured."
+  intro:
+    what: >-
+      Gaia's space telescope lists about a thousand stars that seem to dim regularly, as if a planet crossed in front of them.
+      Roughly 470 of them are on no NASA or TESS candidate list, so nobody has checked them.
+    why: >-
+      If Gaia's list holds real planets that TESS never flagged, they would be new leads. If it mostly holds noise or
+      other kinds of stars, knowing that tells us how far to trust the list.
+    how: >-
+      For each star we fold TESS's light curve at the period Gaia gave and at simple fractions and multiples of it, in the real
+      data and in an upside-down copy (noise looks the same either way), and plant one made-up planet to check the test can
+      see a dip. A dip, if any, then gets odd/even and second-dip checks.
+  funnel:
+    - {label: Stars searched, n: 12, note: "Gaia transit candidates on no NASA list; TESS light curves: 6 NASA SPOC, 5 MIT QLP, 1 none (unmeasured)"}
+    - {label: Dip at Gaia's period in TESS, n: 1, note: "TIC 110107016, 6,890 ppm, signal-to-noise 28 (upside down 3.9)"}
+    - {label: Passes odd/even and second-dip checks, n: 0, note: "odd 4,950 vs even 8,140 ppm (6.7 sigma); true period 7.061 d with a second dip half a cycle later"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 6 of 11 measured stars; the 4 stars with 24-53 day light curves (and the eclipsing pair) missed it, so 'no dip' there only rules out dips above about 300-550 ppm. TRICERATOPS not run: no survivor. Source: searches/TTS-0194/data/numbers.json"
+  source: searches/TTS-0194/README.md
+- id: fresh-blind-set-a
+  number: TTS-0195
+  name: Fresh blind set A (sealed planets and false positives)
+  date: 2026-12-05
+  kind: planets
+  status: prepared
+  intro:
+    what: >-
+      A sealed set of 140 settled NASA candidates, 80 real planets and 60 false positives, that nothing in the
+      project had used, built to grade the next two DIPLO releases.
+    why: >-
+      The old blind test is spent, and a fix tested on stars its designers had seen proves little. The set holds
+      many planets on big old stars with long transits and on restless stars, the two kinds the next releases
+      are meant to stop losing.
+    how: >-
+      The rules, sizes and a random seed taken from the rules' own fingerprint were fixed and pushed first. The
+      stars were then drawn, the answers sealed in the project folder outside the repository, and the fingerprint
+      of the sealed key was recorded. DIPLO has not been run on it.
+  sample: "140 settled TOIs never used by any calibration, scorecard, case, hunt or earlier blind test: 80 planets (32 on big or old stars, 8 with long transits, 25 on restless stars, 15 ordinary) and 60 false positives (20, 5, 15, 20)"
+  result: "Built and sealed, not yet graded. Each release is graded once as a before and after comparison on the same stars; with 32 big-star planets a gain of 8 or more with none lost is clear (p about 0.008), and with 60 false positives none let through means under 5%"
+  funnel:
+    - {label: Stars drawn, n: 140, note: "80 planets from 169 eligible and 60 false positives from 275; 165,832 used stars left out"}
+    - {label: Real planets, n: 80, note: "32 big or old host, 8 long transit, 25 restless, 15 ordinary"}
+    - {label: False positives, n: 60, note: "20 big or old host, 5 long transit, 15 restless, 20 ordinary"}
+  completeness: "Not a search. Rules, quotas and grading are pre-registered (searches/TTS-0195/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0195/README.md
+- id: tts0197-h0172-mirror-phase-2026-12-05
+  number: TTS-0197
+  name: "Hunch test: does the upside-down check leave a mirror bump where the real dips are?"
+  date: 2026-12-05
+  kind: stars
+  sample: "The 13 stars in the Gaia edge-on orbit slices TTS-0169, TTS-0170 and TTS-0172 whose upside-down light curve matched Gaia's orbit period; 9 of them also have a real match and could be compared"
+  result: "Held up as a lead only. In 6 of the 9 testable stars (67%, 95% range 35-88%) the upside-down match sits within 0.05 of an orbit cycle of the real eclipses, against about 1 of 9 by chance; 8 of 72 shuffled pairings agreed (11%). The bump sits right beside the dip, so it may be a side effect of flattening the light curve, not a real echo. No candidate"
+  intro:
+    what: >-
+      Our searches run every light curve twice, once right way up and once upside down. The upside-down run is a control
+      that should find nothing. In three Gaia edge-on orbit slices it matched Gaia's orbit period in 13 stars, more than chance.
+      The idea: a real eclipse might leave a faint mirror bump at the same place in the orbit.
+    why: >-
+      If the control echoes real eclipses, then its matches are a clue that an eclipse is really there, and our noise
+      cutoffs, which are set from the control, may be slightly too strict for stars with very deep dips.
+    how: >-
+      For each star with both a real and an upside-down match, we compared where in the orbit each one sits, using the files
+      the earlier searches saved. Agreement within 0.05 of a cycle was written down as the bar before the run; random places
+      would agree with chance 0.10. No light curves were re-read.
+  funnel:
+    - {label: Stars searched, n: 13, note: "stars with an upside-down match at Gaia's period in slices 2-4; saved results re-read, no new light curves"}
+    - {label: Testable (a real match too), n: 9, note: "4 had no real match: unmeasured for this test"}
+    - {label: Upside-down match within 0.05 cycle of the real dips, n: 6, note: "67%, 95% range 35-88%; about 0.9 expected by chance; shuffled pairings 8 of 72 (11%)"}
+  completeness: "Not a transit search, so no fake-dip test. The comparison uses the search's own peak times, which can be off by a few hundredths of a cycle, and the flattening explanation was not tested. Source: searches/TTS-0197/data/phase_gaps.csv"
+  source: searches/TTS-0197/README.md
+
+- id: tts0196-gaia-rejected-transit-bright10-2026-12-05
+  number: TTS-0196
+  name: "TESS check of the ten brightest Gaia transit candidates that Gaia's own review rejected"
+  date: 2026-12-05
+  kind: stars
+  sample: "The ten brightest stars (G 9.0-11.5) among the 71 Gaia transit candidates that Gaia's reviewers marked REJECTED and that are on no TOI, CTOI or NASA list"
+  result: "No planet candidate. 6 of 10 stars dip at Gaia's period or a simple fraction of it (60%, 95% range 31-83%), and 5 of those are eclipsing pairs of stars (4 already in eclipsing-pair lists, 1 not in any list we read, so the rejections were right). The sixth, TIC 344947332, shows two 0.9% dips in one TESS sector and nothing convincing in later sectors: an unconfirmed signal, not tested further. 4 stars show no dip at Gaia's period."
+  intro:
+    what: >-
+      Gaia's space telescope lists about a thousand stars that seem to dim regularly, as if a planet crossed in front of them.
+      Gaia's own reviewers marked 71 of the ones that no NASA list carries as rejected.
+    why: >-
+      If a rejection was too strict, a real planet could be hiding among them. If TESS shows the rejected stars are
+      mostly pairs of stars, the reviewers' call is confirmed and we know how far to trust the list.
+    how: >-
+      For each of the ten brightest we fold TESS's light curve at the period Gaia gave and at simple fractions and
+      multiples, in the real data and in an upside-down copy (noise looks the same either way), and plant one made-up
+      planet to check the test can see a dip. Any dip then gets odd/even, second-dip and known-eclipsing-pair list checks.
+  funnel:
+    - {label: Stars searched, n: 10, note: "Gaia-rejected transit candidates on no NASA list; TESS light curves: 10 NASA SPOC (plus MIT QLP for one extra look)"}
+    - {label: "Dip at Gaia's period or a simple fraction in TESS", n: 6, note: "upside-down fold never above 5.6 signal-to-noise"}
+    - {label: "Passes odd/even, second-dip and known-pair checks", n: 0, note: "5 are eclipsing pairs; TIC 344947332 (two dips in one sector, not reproduced in later sectors) is only an unconfirmed signal and was not tested further"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 8 of 10 stars (missed in TIC 120674423 and in the eclipsing pair TIC 244352837). TRICERATOPS not run: no star survived the cheap tests. Source: searches/TTS-0196/data/numbers.json"
+  source: searches/TTS-0196/README.md
+
+- id: tts0198-gaia-unlisted-transit-rows31-46-2026-12-05
+  number: TTS-0198
+  name: "TESS check of twelve more Gaia transit candidates on no NASA list (rows 31-46)"
+  date: 2026-12-05
+  kind: stars
+  sample: "Twelve stars (G 12.56-12.85) from rows 31-46 of the scouting thread's clean list of Gaia transit candidates that are on no TOI, CTOI or NASA list (four more of the sixteen were already checked in TTS-0191 and TTS-0192)"
+  result: "No planet candidate; one unconfirmed signal. All 12 stars were measured and 3 dip at Gaia's period (25%, 95% range 9-53%). One is our own Vetted case Goliath (TIC 93622019), the known answer. TIC 87433458 shows a second dip half a cycle later (1,220 ppm, 6.8 sigma), most likely an eclipsing pair, ruled out as a planet candidate. TIC 210523180 dips 0.33% every 4.2738 d, Gaia's period, with no second dip and a LEO-Vetter pass, but it fails the flatness, giant-size and star-density tests (the last may come from a wrong star size), and its pixel and TRICERATOPS tests are unmeasured: an unconfirmed signal, not a candidate. The other 9 show no dip."
+  intro:
+    what: >-
+      Gaia's space telescope lists about a thousand stars that seem to dim regularly, as if a planet crossed in front of them.
+      About half of them are on no NASA or TESS candidate list, so nobody has checked them.
+    why: >-
+      In earlier checks of this list almost none of the stars dipped in TESS data, and the one that did was two stars eclipsing
+      each other. Twelve more stars show whether that pattern holds, and any real dip would be a new lead.
+    how: >-
+      For each star we fold TESS's light curve at the period Gaia gave and at simple fractions and multiples of it, in the real
+      data and in an upside-down copy (noise looks the same either way), and plant one made-up dip to check the test can see
+      one. A star that dips then gets DIPLO's vetting tests, an odd/even and second-dip check, and a look in NASA's and other
+      lists.
+  funnel:
+    - {label: Stars searched, n: 12, note: "Gaia transit candidates on no NASA list; TESS light curves: 4 NASA SPOC, 8 MIT QLP"}
+    - {label: Dip at Gaia's period in TESS, n: 3, note: "Goliath (TIC 93622019, our own case), TIC 87433458, TIC 210523180"}
+    - {label: New signals with no second dip, n: 1, note: "TIC 210523180; TIC 87433458 has a 1,220 ppm second dip (DIPLO G1_sec 6.8 sigma)"}
+    - {label: Pass DIPLO's cheap and deep tests, n: 0, note: "TIC 210523180 fails flatness (4.13 vs 3), giant size (10.3 vs 8) and star density; pixel and TRICERATOPS unmeasured"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 9 of 12 stars (75%, 95% range 47-91%); on TIC 205067995 (one 26-day sector) 'no dip' only rules out dips above about 670 ppm. Source: searches/TTS-0198/data/numbers.json"
+  source: searches/TTS-0198/README.md

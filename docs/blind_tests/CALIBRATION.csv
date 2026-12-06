@@ -4,3 +4,9 @@ gaia-2421123474787861120,2026-12-03,position-orbit-at-same-period,0.85,hit,1,nss
 gaia-2421123474787861120,2026-12-03,no-eclipses-no-EB-row,0.95,hit,1,vari_eclipsing_binary row and epoch photometry
 gaia-2421123474787861120,2026-12-03,third-body-exists,0.40,hit,1,nss_multiple_orbits outer orbit
 gaia-2421123474787861120,2026-12-03,neighbour-is-bound,0.35,hit,1,all_source_astrometry pmra/pmdec/parallax of neighbour
+blind-tyc-explore-1,2026-12-05,D1,0.75,hit,1,nss_two_body_orbit or nss_acceleration_astro or nss_multiple_orbits has a row for the DR4 id
+blind-tyc-explore-1,2026-12-05,D2,0.55,miss,0,nss_two_body_orbit.period
+blind-tyc-explore-1,2026-12-05,D3,0.6,hit,1,all_source_astrometry.parallax
+blind-tyc-explore-1,2026-12-05,D4,0.8,hit,1,all_source_astrometry.ruwe > 2 (if the column is absent: unmeasured)
+blind-tyc-explore-1,2026-12-05,T1,0.6,hit,1,"TESS SPOC/QLP light curve, Lomb-Scargle peak with false-alarm probability under 1% (not a DR4 column; scored from our own run)"
+blind-tyc-explore-1,2026-12-05,T2,0.12,miss,0,TESS light curve through DIPLO deep test; tier Weak candidate or better (not a DR4 column; scored from our own run)

@@ -1,0 +1,44 @@
+# Gaia DR4 Search 1, ADDENDUM v2 (written 2026-12-05 ~10:30 UTC, BEFORE the v2 run starts).
+# The original plan (discovery-gaia-dr4/PLAN.md "Search 1") and the 4 Dec run (GA0, TT PR #407) are not edited.
+# motivated_by: the 4 Dec result itself. The upside-down control reached SNR 1300 because of stray points, so the
+# cutoff was meaningless and 0 survivors said little. This addendum changes only the cleaning and adds a recovery
+# check. Everything else (search code gaiats.py, period range 0.4-20 d, durations from stellar density, the rule
+# "cutoff = highest upside-down SNR over the same stars", survivor = real SNR above cutoff and >= 4 in-transit points)
+# is as in v1. Hash of this file: written into the run's summary and the PR body; nothing here changes after the run starts.
+
+what_the_first_run_showed:
+  stars: "57,165 tier-1 stars; 55,030 measured, 2,135 unmeasured (no DR4 epoch photometry in the bulk files)."
+  cutoff_v1: 1300.1        # highest upside-down SNR; 1 real star above it (SNR 1453, depth 335%, no TIC): not a transit
+  reading: "weak negative: only absurd signals could pass; sensitivity never measured."
+
+change_1_cleaning:
+  v1: "drop only points brighter than 5 sigma, separately in each copy; the upside-down copy therefore kept the stray points the real copy lost."
+  v2: >
+    After the same 30-day running-median detrend and the same robust error inflation as v1, drop every point whose
+    deviation is 10 sigma or more, on either side, ONCE, and only then flip the light curve. The real and upside-down
+    copies hold exactly the same points (tests/test_gaia_s1_v2.py). Fewer than 20 points left = unmeasured.
+  why_10_not_5: >
+    A 5 sigma clip also throws away genuine deep dips (a 6% dip on a star with 1% scatter is 6 sigma); the test file
+    shows this on purpose. 10 sigma removes only stray points. Chosen from first principles and from one DR4 star list
+    sample of 6 stars, not by looking at which stars would survive. A clip-5 variant is run on the planted transits for
+    information only and is never used for survivors.
+  code: ops/gaia_dr4_s1/lib/clean_v2.py (prepare_v2), run by ops/gaia_dr4_s1/s1_v2_run.py with MODE=ga0.
+
+change_2_planted_planet_check:
+  what: "Fake transits are put into REAL DR4 light curves of 2,400 stars and searched exactly like the real run."
+  stars: "2,400 stars with the smallest sha256('20261205:pick:<source_id>') among the 57,165 (seed 20261205); chosen by hash of the id only, never by any result."
+  fake_transits: "one per star per depth, depths 0.3%, 1% and 3% (flux multiplied by 1 - depth inside a box); period log-uniform 0.5-10 d; start time uniform; length = central duration for the star's density."
+  searched_with: "v1 cleaning (cutoff 1300.1), v2 cleaning (cutoff from the v2 upside-down run), and a clip-5 variant for information."
+  counts_as_found: "SNR above the cutoff and >= 4 in-transit points. Reported with a 95% Wilson range, for all fakes and for the fakes that really had >= 4 snapshots inside the transit (a fake with fewer snapshots inside cannot be seen by any method)."
+  also_reported: "whether the true period (or half / double, within 0.2%) is the best or among the top 10 periods; information, not a gate."
+  code: ops/gaia_dr4_s1/s1_v2_run.py with MODE=inject; table by ops/gaia_dr4_s1/s1_v2_analyze.py.
+
+how_the_result_is_judged:
+  survivors: "real stars above the v2 cutoff with >= 4 in-transit points: listed as Unconfirmed signal leads at most (GA0b-GA8 not yet run), never as planets."
+  negative_wording: >
+    If the fakes at 1-3% depth are found rarely (the search sees only 1-2 snapshots in a transit), the write-up says the
+    negative covers only what the recovery table shows, and quotes the recovery range next to it.
+  not_done_here: "the 181 TESS-confirmed hot Jupiters and DR4's 1,007 transit candidates known-answer check from the original plan (needs a DR3 to DR4 id match); queued as a follow-up."
+  no_tuning: "The cutoff, clip and depths are not changed after seeing any result. A different clip would be a new addendum."
+
+where_it_runs: ".github/workflows/gaia-dr4-s1-v2.yml (GitHub Actions: 16 pieces for GA0, 8 for the planted transits, then the summary). ESA bulk files (cdn.gea.esac.esa.int) are the data source, as in v1."

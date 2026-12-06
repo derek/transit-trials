@@ -607,6 +607,13 @@ def load_cases(site, tests):
         if os.path.exists(oj):
             c['orbit_sim'] = check_orbit_sim(json.load(open(oj, encoding='utf-8')), folder)
             c['orbit_sim']['url'] = repo_href(site, folder, 'orbit-sim.json')
+        sj = os.path.join(d, 'system-sim.json')    # nested orbits of a system of three or more stars (TTC-0043)
+        c['system_sim'] = None
+        if os.path.exists(sj):
+            c['system_sim'] = json.load(open(sj, encoding='utf-8'))
+            c['system_sim']['url'] = repo_href(site, folder, 'system-sim.json')
+            if not c['system_sim'].get('panels') or not c['system_sim'].get('note'):
+                raise SchemaError(f'cases/{folder}/system-sim.json: needs "panels" and "note"')
         qj = os.path.join(d, 'quad-sim.json')
         c['quad_sim'] = None
         if os.path.exists(qj):
@@ -1127,7 +1134,7 @@ def copy_case_assets(cases, site):
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
-        for sim in ('orbit-sim.json', 'quad-sim.json'):
+        for sim in ('orbit-sim.json', 'quad-sim.json', 'system-sim.json'):
             oj = os.path.join(ROOT, 'cases', c['folder'], sim)
             if os.path.exists(oj):
                 shutil.copy(oj, os.path.join(dst, sim))
@@ -1283,7 +1290,7 @@ MEDIA_REASONS = {
         'pending': 'the player is not made yet; the note says what is missing',
     },
 }
-MULTI_STAR_KINDS = ('triple-star', 'eclipsing-binary', 'quadruple-star')    # Derek, 29 Nov 2026: every star system gets an animation
+MULTI_STAR_KINDS = ('triple-star', 'multiple-star', 'eclipsing-binary', 'quadruple-star')    # Derek, 29 Nov 2026: every star system gets an animation
 
 
 def check_case_media(cases, media):
@@ -1801,7 +1808,9 @@ def search_pace(runs):
 SOURCE_FIELDS = ('id', 'group', 'name', 'who', 'what', 'used_for', 'role', 'tests', 'limits', 'access', 'code', 'hosts', 'link')
 NOT_A_SOURCE = {'www.ivoa.net',   # XML namespace addresses, never fetched
                 'github.com',    # DIPLO's credit line (cli.CITE) names its repository; nothing is downloaded from it
-                'pypi.org'}      # tools/diplo_pin_bump.py reads DIPLO's list of releases; no science data
+                'pypi.org',      # tools/diplo_pin_bump.py reads DIPLO's list of releases; no science data
+                'api.github.com'}  # DIPLO 0.7.2 helpers (transit/fanout.py) start GitHub runs and share the project's own
+                                   # saved TRICERATOPS setup and checkpoints there; no outside science data
 
 
 def diplo_files():

@@ -192,3 +192,28 @@ def test_sharded_deep_totals_equal_an_unsharded_run(tmp_path, monkeypatch):
     part_m, part_i = sc.deep(1, n_null=20, n_inject=6, n_long=4, n_phys=4, resume_dir=str(merged))
     assert part_m == whole_m
     assert part_i == whole_i
+
+
+def test_shards_by_measured_seconds_finish_together_and_still_cover_every_job_once():
+    jobs = [(i, False, None) for i in range(60)]
+    costs = {sc.job_key(j): (400.0 if j[0] % 10 == 0 else 20.0 + j[0]) for j in jobs}          # a few slow jobs
+    for n in (4, 12):
+        parts = [sc.shard_jobs(jobs, k, n, costs) for k in range(n)]
+        assert sorted(j for p in parts for j in p) == sorted(jobs)
+        loads = [sum(costs[sc.job_key(j)] for j in p) for p in parts]
+        assert max(loads) < 1.25 * sum(loads) / n
+        assert parts == [sc.shard_jobs(jobs, k, n, costs) for k in range(n)]                 # the same answer every time
+    # too few timed jobs (or none): the old every-n-th sharing
+    assert sc.shard_jobs(jobs, 1, 4, {}) == [j for i, j in enumerate(jobs) if i % 4 == 1]
+    assert sc.shard_jobs(jobs, 1, 4, {sc.job_key(jobs[0]): 5.0}) == [j for i, j in enumerate(jobs) if i % 4 == 1]
+
+
+def test_job_timings_are_kept_next_to_each_saved_result(tmp_path, monkeypatch):
+    monkeypatch.setattr(sc, '_deep_search_triage', lambda j: dict(tic=j[0], signals=[]))
+    jobs = [(1, False, None), (2, False, None)]
+    sc._map_resumable(jobs, 1, str(tmp_path))
+    out = tmp_path / 'costs.json'
+    assert sc.write_costs(str(tmp_path), str(out)) == 2
+    assert set(json.load(open(out))) == {sc.job_key(j) for j in jobs}
+    again = sc._map_resumable(jobs, 1, str(tmp_path))                  # saved results are read back unchanged
+    assert [r['tic'] for r in again] == [1, 2] and all('secs' not in r for r in again)

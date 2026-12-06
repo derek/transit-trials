@@ -160,14 +160,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   where a number gets worse (it waits red, or the pin bump is labelled `hold`), and a missing MOTIVATED_BY row.
   The Mac test is now for 1.0 only. The outside-archive check retries and only warns. Off switch: the derek/diplo
   repository variable `RELEASE_BOT=off`, or `hold`/draft on one pull request.
-- **Always at least two DIPLO release threads open** (3 Dec 2026, Derek: "Add a process rule that opens a new
-  release when one is released. We should always have two release threads running", then "at least two. Might need
-  some patch releases"). The project keeps at least two working threads open, one per upcoming DIPLO release on the
-  [roadmap](https://github.com/derek/diplo/blob/main/ROADMAP.md) (named "Diplo 0.X"). When a release ships, the
-  coordinator opens a thread for the next roadmap release that has none, in the same turn, so building the next
-  change never waits on the release before it. Patch releases may add threads beyond the two. Each release thread
-  still follows the release rules: one science change per minor release, the deep scorecard with nothing worse, and
-  a release that builds on an unreleased one waits for it.
+- **Every DIPLO release gets its own thread** (5 Dec 2026, Derek: all releases, release candidates, official
+  releases and patches get their own threads; replaces the 3 Dec rule "always at least two release threads open"). Each
+  release candidate, each official release and each patch has one thread, named for it (for example "Diplo 0.7.1-rc1",
+  "Diplo 0.7.1"). When a release ships, the coordinator opens the thread for the next one in the same turn. Each
+  thread still follows the release rules: one science change per minor release, the deep scorecard with nothing worse,
+  and a release that builds on an unreleased one waits for it.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
@@ -202,6 +200,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   DR4 day"): the 4-a-day batches of stars NASA's full-frame search flagged but never listed (started 2 Dec) stop
   until a thread explains why batches 1-4 recovered only 2-12 of 40 planted planets. Their hourly slots take
   ordinary targets meanwhile (ops/hourly/RUNBOOK.md). Derek decides when they resume.
+- **A new kind of search builds its method before its sample** (5 Dec 2026; Derek asked whether the runbook could
+  create a method on the fly for exotic hunts such as star families of six or more, and said yes to the fix). The
+  hourly runbook's section 1c lists the steps: reuse a prior search, write the lead rule first, known answer first,
+  a control made for the signal, planted fakes, one small slice, lead wording. Such a method only measures; it
+  never changes a DIPLO gate ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md)).
 
 ## Website and README
 
