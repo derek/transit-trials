@@ -33,7 +33,21 @@ def test_baseline_only_moves_up():
         pytest.skip('no baseline on origin/main yet (the PR that adds it)')
     old = json.loads(old)['metrics']
     new = sc.load_baseline()['metrics']
-    assert sc.dominates(new, old), f'baseline lowered: {old} -> {new}'
+    assert sc.dominates(new, old, sc.accepted_tradeoffs()), f'baseline lowered: {old} -> {new}'
+
+
+def test_tradeoffs_are_exact_written_decisions():
+    for t in json.load(open(sc.TRADEOFFS))['tradeoffs']:
+        assert t['metric'] in sc.METRICS and t['decided'] and t['decision'] and t['why']
+        assert (t['to'] - t['from']) * sc.METRICS[t['metric']][1] < 0, 'a trade-off entry must be a step down'
+
+
+def test_go_red_tradeoff_allows_only_the_listed_step():
+    ok = {('small_fps_caught', 38, 37)}
+    assert sc.dominates({'small_fps_caught': 37}, {'small_fps_caught': 38}, ok)
+    assert not sc.dominates({'small_fps_caught': 36}, {'small_fps_caught': 38}, ok)      # further than accepted
+    assert not sc.dominates({'small_fps_caught': 36}, {'small_fps_caught': 37}, ok)      # a second, unlisted drop
+    assert not sc.dominates({'small_planets_kept': 51}, {'small_planets_kept': 52}, ok)  # another metric
 
 
 def test_every_baseline_metric_is_known():

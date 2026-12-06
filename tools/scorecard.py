@@ -18,7 +18,9 @@ Two tiers:
   python3 tools/scorecard.py --update-baseline   # write the new numbers; refused unless nothing is worse
 
 The baseline only ever moves up: tests/test_scorecard.py also checks that the committed baseline is no worse
-than the one on origin/main, so a pull request can't lower the bar by editing the file.
+than the one on origin/main, so a pull request can't lower the bar by editing the file. The one exception is a
+trade-off Derek accepted himself, listed in tests/scorecard_tradeoffs.json (metric, from, to, decision): only that
+exact step down is allowed (first used for DIPLO 0.8.0, 6 Dec 2026).
 """
 import argparse, glob, gzip, json, os, re, sys, time
 from multiprocessing import Pool
@@ -808,9 +810,22 @@ def compare(cur, base):
     return out
 
 
-def dominates(new, old):
-    """True when `new` is no worse than `old` on every metric `old` has (the ratchet rule)."""
-    return all(k in new and (new[k] - old[k]) * METRICS[k][1] >= 0 for k in old if k in METRICS)
+TRADEOFFS = os.path.join(ROOT, 'tests', 'scorecard_tradeoffs.json')
+
+
+def accepted_tradeoffs():
+    """Drops Derek accepted himself (tests/scorecard_tradeoffs.json): {(metric, from, to), ...}. Each entry allows
+    exactly one step down, from that value to that value; nothing else may ever go down."""
+    if not os.path.exists(TRADEOFFS):
+        return set()
+    return {(t['metric'], t['from'], t['to']) for t in json.load(open(TRADEOFFS))['tradeoffs']}
+
+
+def dominates(new, old, accepted=()):
+    """True when `new` is no worse than `old` on every metric `old` has (the ratchet rule), apart from a drop listed
+    exactly in `accepted` ((metric, from, to) triples, see accepted_tradeoffs())."""
+    return all(k in new and ((new[k] - old[k]) * METRICS[k][1] >= 0 or (k, old[k], new[k]) in accepted)
+               for k in old if k in METRICS)
 
 
 def range_text(k, c, denom=None):
@@ -910,7 +925,9 @@ def main(argv=None):
         return 1
     if a.update_baseline:
         new = dict(base['metrics']); new.update(cur)
-        if worse or not dominates(new, base['metrics']):
+        ok = accepted_tradeoffs()
+        if any((r[0], base['metrics'].get(r[0]), cur.get(r[0])) not in ok for r in worse) or \
+                not dominates(new, base['metrics'], ok):
             print('\nRefused: a metric is worse than the baseline. The baseline only moves up.'); return 1
         base['metrics'] = new
         base['updated'] = time.strftime('%Y-%m-%d')

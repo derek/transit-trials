@@ -1,0 +1,14 @@
+{
+ "note": "Scorecard drops Derek accepted himself. Each entry allows exactly one step down (tools/scorecard.py accepted_tradeoffs). Add an entry only for Derek's own decision; never remove or edit one.",
+ "tradeoffs": [
+  {
+   "metric": "small_fps_caught",
+   "from": 38,
+   "to": 37,
+   "diplo": "0.8.0",
+   "decided": "2026-12-06",
+   "decision": "Derek, project thread 'Diplo 0.8.0', 6 Dec 2026: 'Accept and release 0.8' (DIPLO), then 'Yes, record the trade and move' (Transit Trials). Record: https://github.com/derek/diplo/pull/117",
+   "why": "DIPLO 0.8.0 (periodic_gates_v10, flatness size bar 3% -> 10% of the dip): one more settled false positive (TOI-1047.01) passes the cheap gates, while small_planets_kept 52->54, deep_long_toi_pass 25->27 and deep_young_pass 4->6. DIPLO's deep tests still rule TOI-1047.01 out (shape fits the star, dip is on this star)."
+  }
+ ]
+}
