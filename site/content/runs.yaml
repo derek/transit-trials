@@ -5550,3 +5550,30 @@
     - {label: Planet candidates, n: 0}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 8 of 16 stars (50%, 95% range 28-72%); it was missed on the 7 stars with strong dips or variability of their own and on 2 more, so 'no dip' there only rules out dips above the depth listed in the README. Source: searches/TTS-0201/data/numbers.json"
   source: searches/TTS-0201/README.md
+- id: tts0202-h0173-updown-only-known-pairs
+  number: TTS-0202
+  name: "Hunch test: does the eclipse sorting rule throw away real eclipsing pairs?"
+  date: 2026-12-06
+  kind: stars
+  sample: "The 76 stars with a saved chance test in the first five Gaia edge-on orbit slices (TTS-0165, TTS-0169, TTS-0170, TTS-0172, TTS-0173); the 16 that the sorting rule dropped only because the upside-down copy also matched were checked against eclipsing-pair lists and the literature"
+  result: "Inconclusive, leaning no. Only 1 of the 16 dropped stars is a published eclipsing pair (6%, 95% range 1-28%; the hunch needed 3), and a looser upside-down rule would not rescue that one. The looser rule would let through 10 stars, none on an eclipsing-pair list, and no more upside-down signals than before (1 of 76 either way). SIMBAD did not answer, so the count may be incomplete. No candidate"
+  intro:
+    what: >-
+      Our Gaia edge-on orbit hunts sort stars with a simple rule: a dip at Gaia's period must beat chance, show at least three
+      eclipses, and must not also appear in an upside-down copy of the light curve. An earlier hunt guessed that this last
+      condition throws away real eclipsing pairs of stars.
+    why: >-
+      A sorting rule that drops real signals would make later hunts miss things. If the dropped stars are known eclipsing
+      pairs, the rule needs changing; if they are not, it is doing its job.
+    how: >-
+      We re-read the saved results of the first five slices, listed every star dropped only by the upside-down condition,
+      and looked each one up in variable-star and eclipsing-pair catalogues and the literature. We also counted how many
+      upside-down signals a looser rule would let through. The bar (at least 3 known pairs, no extra upside-down passes)
+      was written down before the test.
+  funnel:
+    - {label: Stars searched, n: 76, note: "saved chance tests of slices 1-5; no light curves re-read"}
+    - {label: Dropped only by the upside-down condition, n: 16, note: "29 pass the rule as it was"}
+    - {label: Published eclipsing pair, n: 1, note: "TIC 43770392 (IJspeert et al. 2021, 26.95 d); 95% range 1-28%; SIMBAD not reached"}
+    - {label: Rescued by a looser upside-down rule, n: 10, note: "none on an eclipsing-pair list; upside-down passes 1 of 76 before and after"}
+  completeness: "Not a transit search, so no fake-dip test. SIMBAD (both copies) did not answer for any star and two literature look-ups are unmeasured, so a published pair could be missing. Source: searches/TTS-0202/numbers.json"
+  source: searches/TTS-0202/README.md
