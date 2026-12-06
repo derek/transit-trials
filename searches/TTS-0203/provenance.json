@@ -1,0 +1,51 @@
+{
+ "archive": "Gaia scout lists (ops/astrobot/dr4_scout); TIC 8.2 via VizieR Harvard IV/39/tic82 (same release as MAST; kept from TTS-0201's scripts, MAST answered too this run); sectors via MAST TESScut; TESS SPOC and QLP via lccache; TOI/CTOI/TCE/T16/NASA lists via DIPLO known; TESS-SPOC FFI reports via MAST (answered 07:47Z); pair lists, VSX and Gaia DR3 via VizieR Harvard; SIMBAD not reached (Harvard timeout, Strasbourg 404)",
+ "calibration": {
+  "calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691",
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "scripts/s00_rows.py",
+  "scripts/s01_tic.py",
+  "scripts/s02_search.py",
+  "scripts/s03_fold.py",
+  "scripts/s04_numbers.py",
+  "scripts/s05_gates.py 10 41203815 323979120 300574106 76845107 186621049 749671",
+  "scripts/s06_lists.py",
+  "scripts/s07_eb.py (2 stars)",
+  "scripts/lit_wrap.py -> tools/literature.py (2 stars)",
+  "scripts/s08_verdicts.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "19c94880eeaf2394f868aa6a805c5a167a75b897",
+ "inputs": {
+  "searches/TTS-0203/data/fold.csv": "b9ae83ffbf8444aa12c246e6bccaef28449e8c2f2e7e19f547a78b79e1287ee1",
+  "searches/TTS-0203/data/gates_v10.json": "81bd90d93cd73658549d978a9f1a898c3c22e5ffcb280a8c2859748bc5ed7338",
+  "searches/TTS-0203/data/lists.json": "e611c61da8f2bfd5f557c1412836afee0d20b4635b774f81d612d0692876f796",
+  "searches/TTS-0203/data/numbers.json": "f054a0a972ce425d266800c9943615956328960f24fd46f5ea94f0c60a762280",
+  "searches/TTS-0203/data/rows79_94.csv": "55e21044127811e9e1ad75c62ce2fc056435c8b21fe03e46b137f57953b7ea48",
+  "searches/TTS-0203/data/sample.csv": "f154a0f4e1205b252f1a85f5562fcb2af34b0797aa759f284232c6077748d6f7",
+  "searches/TTS-0203/data/search.jsonl": "3198ede29f886316e5b2ace93c3107afab8a7ef47183e2ebc0f85d5077062004",
+  "searches/TTS-0203/data/shortlist.csv": "27047654ef9af2e550c5650cd65b24b9d70b5e4347152f579fa8b5139370e5e5"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-troi-unlisted-rows79-94",
+ "unmeasured": 1,
+ "utc": "2026-12-06T08:00:38Z"
+}
