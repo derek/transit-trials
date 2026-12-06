@@ -9,7 +9,9 @@ Runbook: ops/hourly/RUNBOOK.md sections 1 and 3d.
     python3 tools/curiosities.py next     # the next free id (C-NNNN)
     python3 tools/curiosities.py check    # exit 1 on a malformed entry, a banned word, or a follow-up README missing
 
-A run claims one by starting its ledger "Done" line with `CURIOSITY C-NNNN CLAIMED <UTC>` (as with `HUNCH TEST H-NNNN`).
+A run claims one with `python3 tools/hunt_queue.py claim C-NNNN --session <id> --pr` (since 6 Dec 2026: a small pull request
+adding hunts/claims/C-NNNN.md). Before that, a claim was a ledger "Done" line starting `CURIOSITY C-NNNN CLAIMED <UTC>`;
+`--ledger PATH` still reads those.
 The site build calls problems() too, so a bad entry stops the build.
 """
 import argparse
@@ -131,19 +133,24 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('cmd', choices=['list', 'next', 'check'])
     ap.add_argument('--file', default=DEFAULT_FILE)
-    ap.add_argument('--ledger', default=DEFAULT_LEDGER)
+    ap.add_argument('--ledger', default=None, help='also read claims from an old ledger file')
     a = ap.parse_args(argv)
     items = load(a.file)
     if a.cmd == 'next':
         print(next_id(items))
         return 0
     if a.cmd == 'list':
-        taken = set()
-        if os.path.exists(a.ledger):
-            with open(a.ledger, encoding='utf-8') as fh:
-                taken = claimed(fh.read())
-        else:
-            print(f'note: ledger not found at {a.ledger}; claims not checked', file=sys.stderr)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import hunt_queue
+        taken = hunt_queue.curiosity_claims()
+        if a.ledger is None and not os.path.isdir(os.path.join(ROOT, 'hunts', 'queue')):
+            a.ledger = DEFAULT_LEDGER   # before the switch-over the claims were ledger lines
+        if a.ledger:
+            if os.path.exists(a.ledger):
+                with open(a.ledger, encoding='utf-8') as fh:
+                    taken |= claimed(fh.read())
+            else:
+                print(f'note: ledger not found at {a.ledger}; its claims not checked', file=sys.stderr)
         for c in items:
             if c.get('status') == 'open':
                 tag = ' CLAIMED' if c['id'] in taken else ''

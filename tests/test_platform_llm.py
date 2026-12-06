@@ -70,3 +70,25 @@ def test_writeup_check_flags_made_up_numbers_and_banned_words():
     assert p.check_text('160 stars searched, 3 passed.', src) == []
     assert any('999' in x for x in p.check_text('999 stars searched.', src))
     assert any('banned' in x for x in p.check_text('A confirmed planet.', src))
+
+
+def test_queue_review_moves_change_only_priority_and_blocked_by(tmp_path):
+    import hunt_queue as hq
+    root = str(tmp_path / 'hunts')
+    for i, (slot, pri) in enumerate([('queue', 10), ('queue', 20), ('queue', 30)], 1):
+        hq.new_item('queue', {'id': f'Q-000{i}', 'title': f't{i}', 'slot': slot, 'priority': pri}, f'body {i}', root)
+    hq.new_item('queue', {'id': 'Q-0004', 'title': 'run', 'slot': 'queue', 'priority': 5}, 'body 4', root)
+    hq.claim_local(hq.get('Q-0004', root), 'session_a')
+    q = hq.load('queue', root)
+    bodies = {x['id']: x['_body'] for x in q}
+    applied, skipped = p.apply_queue_moves(hq, q, [
+        {'id': 'Q-0003', 'to': 'Q', 'after': 'TOP', 'why': 'new kind'},
+        {'id': 'Q-0001', 'to': 'W', 'after': 'END', 'why': 'waits for a fix'},
+        {'id': 'Q-0004', 'to': 'W', 'after': 'END'},            # go red: running items never move
+        {'id': 'Q-0002', 'to': 'Q', 'after': 'Q-0099'}], 's')  # go red: bad position
+    assert applied == ['Q-0003', 'Q-0001'] and [s[0] for s in skipped] == ['Q-0004', 'Q-0002']
+    after = {x['id']: x for x in hq.load('queue', root)}
+    assert after['Q-0003']['priority'] < after['Q-0002']['priority']
+    assert after['Q-0001']['blocked_by'].endswith('waits for a fix') and after['Q-0002']['blocked_by'] == ''
+    assert {k: v['_body'] for k, v in after.items()} == bodies       # no text changed
+    assert hq.problems(root) == []

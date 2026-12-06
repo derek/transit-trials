@@ -49,3 +49,12 @@ def test_no_done_section_moves_nothing(tmp_path):
     p = tmp_path / 'LEDGER.md'
     p.write_text('# ledger\n## Queue\n- a\n')
     assert la.run(str(p), keep=1)['moved'] == 0 and p.read_text() == '# ledger\n## Queue\n- a\n'
+
+
+def test_retired_ledger_is_left_alone(tmp_path):
+    p = tmp_path / 'LEDGER.md'
+    text = '# Hourly search ledger: RETIRED 6 Dec 2026\n' + LEDGER
+    p.write_text(text)
+    r = la.run(str(p), keep=1)
+    assert r['moved'] == 0 and 'retired' in r['note'] and p.read_text() == text
+    assert not (tmp_path / la.ARCHIVE_NAME).exists()

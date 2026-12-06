@@ -87,15 +87,24 @@ jobs:
             requirements.lock
             site/requirements.txt
       - name: Install the tested dependencies
+        if: needs.scope.outputs.scope != 'queue'
         run: |
           pip install --require-hashes -r requirements.lock
           diplo-setup          # the toolkit is the pinned DIPLO; this makes TRICERATOPS import under numpy 2
           pip install -r site/requirements.txt
+      - name: Install the queue check's dependencies (hunts/ only, no DIPLO)
+        if: needs.scope.outputs.scope == 'queue'
+        run: pip install pyyaml pytest
       - name: Tests (${{ needs.scope.outputs.scope }})
         run: pytest $(python3 tools/ci_scope.py --pytest-args "${{ needs.scope.outputs.scope }}") -q
+      - name: Hunt queue files well-formed
+        if: hashFiles('hunts/queue/*.md') != ''
+        run: python3 tools/hunt_queue.py check
       - name: Frozen cutoffs unchanged
+        if: needs.scope.outputs.scope != 'queue'
         run: python3 tools/frozen.py
       - name: Website builds
+        if: needs.scope.outputs.scope != 'queue'
         run: python3 site/build.py
 
   scorecard:

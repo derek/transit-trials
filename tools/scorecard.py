@@ -619,6 +619,22 @@ def _indexed_job(ij):
     return ij[0], r, time.time() - t
 
 
+def _read_saved(path):
+    """A saved job result, or None if there is none or it can't be read. A damaged file (two copies run together
+    when parallel slices are collected: diplo PRs 6 Dec 2026, "Extra data") is never trusted: the job is run again,
+    which can only reproduce the result, never change it."""
+    try:
+        with open(path) as fh:
+            r = json.load(fh)
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError) as e:
+        print(f'scorecard: ignoring a damaged saved result, running the job again: {os.path.basename(path)} ({e})',
+              file=sys.stderr)
+        return None
+    return r if isinstance(r, dict) else None
+
+
 def _map_resumable(jobs, procs, resume_dir=None):
     """Pool.map over the deep jobs. With resume_dir, each finished job is written to a file named after the job
     and the code version, and a later run with the same directory picks up where a killed run stopped (cloud
@@ -628,16 +644,21 @@ def _map_resumable(jobs, procs, resume_dir=None):
             return p.map(_deep_search_triage, jobs, chunksize=1)
     os.makedirs(resume_dir, exist_ok=True)
     key = job_key
-    res, todo = [None] * len(jobs), []
+    res, todo, same = [None] * len(jobs), [], {}
     for i, j in enumerate(jobs):
         path = os.path.join(resume_dir, key(j) + '.json')
-        if os.path.exists(path):
-            res[i] = json.load(open(path))
+        saved = _read_saved(path)
+        if saved is not None:
+            res[i] = saved
+        elif key(j) in same:                  # the same job listed twice is run once (its result fills both places)
+            same[key(j)].append(i)
         else:
+            same[key(j)] = [i]
             todo.append((i, j))
     with Pool(procs) as p:
         for i, r, secs in p.imap_unordered(_indexed_job, todo, chunksize=1):
-            res[i] = r
+            for m in same[key(jobs[i])]:
+                res[m] = r if m == i else json.loads(json.dumps(r, default=float))     # its own copy
             if 'error' not in r:
                 path = os.path.join(resume_dir, key(jobs[i]) + '.json')
                 with open(path[:-5] + '.secs', 'w') as fh:        # how long it took: used only to share the jobs fairly
@@ -673,6 +694,14 @@ def shard_jobs(jobs, k, n, costs=None):
         keys = [job_key(j) for j in jobs]
     except TypeError:
         keys = []
+    if keys and len(set(keys)) < len(keys):
+        # The same job can be listed twice (a star on two TOI lists; an injection whose star could not be looked up
+        # becomes a plain search). Each distinct job goes to one slice only: two slices saving the same file made the
+        # artifact download write one file twice at once, two copies run together (6 Dec 2026, diplo PR 138: 36 jobs).
+        first = {}
+        for j, x in zip(jobs, keys):
+            first.setdefault(x, j)
+        jobs, keys = list(first.values()), list(first)
     known = sorted(float(costs[x]) for x in keys if x in costs)
     if not keys or len(known) * 2 < len(keys):
         return [j for i, j in enumerate(jobs) if i % n == k]
