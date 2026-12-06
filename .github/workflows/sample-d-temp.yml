@@ -1,0 +1,58 @@
+# TEMPORARY (branch claude/project-thread-o4469m only, never merged): DIPLO diplo#131 sample D fits
+# (docs/star_dust/sample_d_RULE.md in derek/diplo). Delete with the branch.
+name: sample D fits (temp)
+on:
+  push:
+    branches: [claude/project-thread-o4469m]
+    paths: [.github/workflows/sample-d-temp.yml, ops/sample-d/**]
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: derek/diplo
+          ref: 54bbc6b251010ea2351d00451c1a5cb8d8a3e806
+          path: diplo-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install DIPLO at the PR head
+        run: pip install -q ./diplo-src && (diplo-setup || true)
+      - name: Fit
+        run: |
+          mkdir -p out
+          cd /tmp && python3 $GITHUB_WORKSPACE/diplo-src/scripts/star_dust_sample_c_fit.py ${{ matrix.k }} 12 $GITHUB_WORKSPACE/ops/sample-d/sample.csv $GITHUB_WORKSPACE/out || true
+      - name: Add TIC TeffFlag and Gaia GSP-Phot columns
+        run: |
+          mkdir -p outb
+          cd /tmp && python3 - <<'PY'
+          import json, glob, os
+          from transit import data
+          ws = os.environ['GITHUB_WORKSPACE']
+          for f in glob.glob(ws + '/out/fit_*.jsonl'):
+              out = open(f.replace('/out/', '/outb/'), 'w')
+              for l in open(f):
+                  r = json.loads(l)
+                  if r.get('st'):
+                      try:
+                          new = data.star(r['tic'])
+                          r['st']['teff_src'] = new.get('teff_src')
+                          for k, v in (new.get('gaia') or {}).items():
+                              if 'gspphot' in k: r['st'].setdefault('gaia', {})[k] = v
+                      except Exception as e:
+                          r['refresh_error'] = str(e)
+                  out.write(json.dumps(r, default=float) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-d-${{ matrix.k }}
+          path: outb/
