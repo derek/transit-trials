@@ -171,9 +171,11 @@ section 3b as a suggestion; it becomes a gate only through a DIPLO science relea
 - Follow the repo's `AGENTS.md` and `docs/PROCESS_GUIDE.md`. The toolkit is the installed DIPLO (`import transit`,
   `gates`, `lccache`, `vetting_gates`; the `diplo` command), plus the shared helpers in `tools/`.
 - **Skip stars already on a published list** before searching (Derek, 6 Dec 2026: any list, every Gaia DR4 candidate list
-  included). When `tools/prefilter.py` is on main (thread "Skip already-listed stars before hunting"), run it on the
-  sample first and keep its `already_listed.csv` in the search folder; until then run `known.for_star` on each star
-  before searching. In the B28 list, 5 of about 70 measured stars were already in Roth et al. 2026 (T16).
+  included). Run `python3 tools/prefilter.py sample.csv --out searches/TTS-NNNN/data` (needs a `tic` column; ~1.5 min
+  for 30 stars) and search the stars in `to_hunt.csv`, "unlisted" ones first, then "unlisted, partly unmeasured" ones.
+  Keep `already_listed.csv` and `prefilter_sources.json` in the search folder, and say in the README which lists were
+  not measured. Search a listed star only on purpose, labelled as a check of a known object. In the B28 list, 10 of the
+  36 stars that dipped were already on T16 or another list; the pre-filter flags all 10 (PR #528).
 - **Light curves: `tools/hunt_kit.py`** (6 Dec 2026). `hunt_kit.py sources sample.csv` says which stars have a TESS-SPOC
   or QLP light curve; `hunt_kit.py tesscut data/sources.json` makes our own full-frame light curves for the rest, with the
   aperture on the target's own pixel; `hk.load(tic, tesscut_dir)` gives the search the same curve, and
