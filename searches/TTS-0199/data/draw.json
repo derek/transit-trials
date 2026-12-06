@@ -1,0 +1,110 @@
+{
+ "set": "FBS-B",
+ "prereg_sha256": "f8afbcb2ee263d37f4f6b812449a5d811d2f060dae455b8b9c104e7733aaace0",
+ "seed": 17919748919016176951,
+ "toi_list_fetched_utc": "2026-12-05T15:47:35.378572+00:00",
+ "used_stars": 165982,
+ "used_by_source_top": {
+  "set A exclusion list (FBS-A, 5 Dec)": 165832,
+  "project-files hourly-searches": 108833,
+  "verdicts table (all runs but the TOI study)": 60889,
+  "repo cases/TTC-0012": 12831,
+  "repo searches/TTS-0005": 4558,
+  "repo searches/TTS-0072": 4557,
+  "repo cases/TTC-0007": 4434,
+  "repo searches/TTS-0013": 4386,
+  "repo searches/TTS-0081": 4157,
+  "repo searches/TTS-0084": 3757,
+  "repo searches/TTS-0089": 3357,
+  "repo searches/TTS-0093": 2957
+ },
+ "funnel_planets_fps": [
+  [
+   "settled TOIs in the two pools",
+   670,
+   672
+  ],
+  [
+   "planet or false positive disposition",
+   670,
+   672
+  ],
+  [
+   "same disposition in the live list",
+   670,
+   672
+  ],
+  [
+   "one TOI on the star",
+   544,
+   665
+  ],
+  [
+   "period 0.5-100 d, epoch and duration given",
+   520,
+   645
+  ],
+  [
+   "listed size under 30 Earth radii",
+   517,
+   573
+  ],
+  [
+   "not used anywhere in the project",
+   127,
+   324
+  ],
+  [
+   "planet confirmed in the NASA Exoplanet Archive at the TOI period",
+   117,
+   324
+  ],
+  [
+   ">= 2 sectors of TESS-SPOC full-frame, 2-minute or QLP light curves",
+   100,
+   318
+  ]
+ ],
+ "eligible_by_stratum": {
+  "planets": {
+   "gap_year": 55,
+   "north_y2": 26,
+   "other_lc": 17,
+   "short_span": 2
+  },
+  "false_positives": {
+   "gap_year": 117,
+   "other_lc": 103,
+   "north_y2": 71,
+   "short_span": 27
+  }
+ },
+ "drawn_by_stratum": {
+  "false_positive/gap_year": 25,
+  "false_positive/north_y2": 20,
+  "false_positive/other_lc": 25,
+  "false_positive/short_span": 10,
+  "planet/gap_year": 40,
+  "planet/north_y2": 21,
+  "planet/other_lc": 15,
+  "planet/short_span": 2
+ },
+ "left_after_draw": {
+  "planets": {
+   "other_lc": 2,
+   "north_y2": 5,
+   "gap_year": 15,
+   "short_span": 0
+  },
+  "false_positives": {
+   "other_lc": 78,
+   "north_y2": 51,
+   "gap_year": 92,
+   "short_span": 17
+  }
+ },
+ "shortfalls": {},
+ "sample_sha256": "973b67872ff73b824401b7edb770a293d670a027023331c20b9a13b004a6208b",
+ "answer_key_sha256": "f5d00135d4ad2ef54da31b44982eb22802b1f8985847007e1adbdde039828a83",
+ "n_stars": 158
+}

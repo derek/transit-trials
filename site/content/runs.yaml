@@ -5467,3 +5467,31 @@
     - {label: Planet candidates, n: 0}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 9 of 12 stars (75%, 95% range 47-91%); on TIC 205067995 (one 26-day sector) 'no dip' only rules out dips above about 670 ppm. Source: searches/TTS-0198/data/numbers.json"
   source: searches/TTS-0198/README.md
+- id: fresh-blind-set-b
+  number: TTS-0199
+  name: Fresh blind set B (sealed confirmed planets and false positives)
+  date: 2026-12-06
+  kind: planets
+  status: prepared
+  intro:
+    what: >-
+      A sealed set of 158 settled NASA candidates that nothing in the project had used: 78 planets confirmed both by
+      the TESS follow-up team and in NASA's Exoplanet Archive, and 80 confirmed false positives, built to grade three
+      DIPLO releases.
+    why: >-
+      Fresh blind set A is used up once DIPLO 0.9 is graded. The next three releases change the hold-out test, the
+      exposure times of the 2019-20 northern sky and which light curves are read, so the set is split by what data
+      each star has rather than by the kind of star.
+    how: >-
+      The rules, sizes, frozen inputs and a random seed taken from the rules' own fingerprint were fixed and pushed
+      first. The stars were then drawn, the answers sealed in the project folder outside the repository, and the
+      fingerprint of the sealed key was recorded. Each release will be graded twice, once on the known period and
+      once with DIPLO searching the star itself. DIPLO has not been run on it.
+  sample: "158 TOIs never used by any calibration, scorecard, case, hunt or earlier blind test (including set A): 78 confirmed planets (15 with only 2-minute or QLP light curves, 21 with 2019-20 northern full-frame data, 40 with a year or more between full-frame sectors, 2 within a year) and 80 confirmed false positives (25, 20, 25, 10)"
+  result: "Built and sealed, not yet graded. With 21 planets in the 2019-20 northern group a gain of 6 with none lost is clear (p about 0.03); with 80 false positives none let through means under 4%. About 22 eligible confirmed planets and 238 false positives are left for a later set"
+  funnel:
+    - {label: Stars drawn, n: 158, note: "78 planets from 100 eligible and 80 false positives from 318; 165,982 used stars left out"}
+    - {label: Real planets, n: 78, note: "15 only 2-minute or QLP data, 21 northern 2019-20 sectors, 40 a year or more apart, 2 within a year"}
+    - {label: False positives, n: 80, note: "25, 20, 25 and 10 in the same groups"}
+  completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0199/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0199/README.md

@@ -221,6 +221,8 @@ TTS-0057 failed its own pass mark (C1), which is what such a test is for.
 
 Its successor is **fresh blind set A** ([TTS-0195](../searches/TTS-0195/README.md), 5 Dec 2026): 140 never-used settled TOIs, sealed, graded once per release (0.8, then 0.9) by [GRADING.md](../searches/TTS-0195/GRADING.md).
 
+Then **fresh blind set B** ([TTS-0199](../searches/TTS-0199/README.md), 6 Dec 2026): 158 never-used TOIs, 78 planets confirmed both by TFOPWG and in the NASA Exoplanet Archive and 80 TFOPWG false positives, sealed, graded once per release and mode (0.10, 0.11, 0.13; `given` and `search` modes) by [GRADING.md](../searches/TTS-0199/GRADING.md).
+
 ## What this kit does not do
 
 - It does not check that a Stage 1 author *obeyed* the walls on the web or in memory; that is by honest disclosure
