@@ -1,0 +1,13 @@
+{
+ "tic": 150390490,
+ "signal": "P=1.24694 d, depth 89 ppm, SDE 106.6 (work/run/triage.jsonl, gzipped in data/triage.jsonl.gz)",
+ "cheap_tests_periodic_gates_v10": "all pass except G0b_tce (SPOC TCE at the same period); flatness G1_oot 2.72 (old v6 run: 3.36)",
+ "star": {"tmag": 8.28, "radius_rsun": 1.757, "teff_k": 6440, "contratio": 0.00166, "gaia_dr3_ruwe": 10.63, "source": "TIC 8.2 via DIPLO data.star; Gaia DR3 via VizieR Harvard I/355/gaiadr3"},
+ "nasa_lists": "not a TOI or CTOI (known.for_star, TOI/CTOI fetched 2026-12-06T17:28Z); 7 SPOC 2-min TCEs at 1.2458-1.2479 d (s0001, s0001-s0036, s0001-s0039, s0064, s0065, s0069, s0096)",
+ "spoc_difference_image_offset_arcsec": [98.83, 98.73, 98.70, 98.70, 98.69, 98.66, 98.66, 98.55],
+ "spoc_difference_image_offset_err_arcsec": 2.5,
+ "spoc_offset_note": "tce_dicco_msky from the SPOC bulk TCE files read by known.lists() (file date 2026-11-26T02:54:23Z); the eighth row (214.8 d TCE) is 2.79 +- 2.53 arcsec and is a different signal",
+ "neighbour": {"name": "ASASSN-V J062554.07-643339.7", "tic": 150361911, "sep_arcsec": 99.38, "vsx_type": "EA", "vsx_period_d": 1.2469, "V_mag": "12.65-12.89", "tess_eb_catalogue_period_d": 2.4938523, "tmag": 12.163,
+               "sources": "VizieR Harvard B/vsx/vsx and J/ApJS/258/16/tess-ebs (Prsa+2022), cone 130 arcsec, queried 2026-12-06 ~23:00Z"},
+ "verdict": "ruled out: the dip is the neighbour's eclipse light leaking into the target's aperture (period match and SPOC centroid offset match the neighbour's separation)"
+}
