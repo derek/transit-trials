@@ -1,0 +1,85 @@
+name: Deep false-positive line
+
+# On demand. Runs tools/deep_fp_line.py on the settled false positives that pass every cheap gate (docs/DEEP_FP_LINE.md):
+# deep tests first, TRICERATOPS only on those no kill test stopped. Each job stops starting TRICERATOPS
+# after 300 minutes and records the rest as unmeasured. One job per star (index k of 22), so a lost runner costs one
+# star, and a failed job can be re-run alone. Nothing goes to the verdicts table or the scorecard baseline.
+on:
+  workflow_dispatch:
+  push:                                   # so it can run from a draft branch before it is on main
+    branches: [claude/project-thread-8mf9bg]
+    paths: ['.github/workflows/deep-fp-line.yml']
+
+permissions:
+  contents: write      # DIPLO 0.7.2 saves each finished TRICERATOPS run on the diplo-store branch
+
+jobs:
+  star:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    env:
+      LCCACHE_DIR: /nonexistent
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      TT_MODEL: human-ci
+      DIPLO_STORE: github
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install the pinned DIPLO
+        run: |
+          pip install --require-hashes -r requirements.lock
+          diplo-setup
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/lccache
+          key: lccache-deep-fp-${{ github.run_id }}-${{ matrix.k }}
+          restore-keys: |
+            lccache-deep-branch-
+            lccache-known-answers-
+      - name: Run star (with a memory and load line every 60 s in this log, to see why runners are lost)
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          ( while true; do echo "RES $(date -u +%T) $(free -m | awk 'NR==2{print "used_mb="$3" avail_mb="$7}') load=$(cut -d' ' -f1 /proc/loadavg) top=$(ps -eo rss=,comm= --sort=-rss | head -1 | tr -s ' ')"; sleep 60; done ) &
+          python3 -u tools/deep_fp_line.py run --shard ${{ matrix.k }} 22 --out "$RUNNER_TEMP/out" --budget-min 300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-fp-star-${{ matrix.k }}
+          path: ${{ runner.temp }}/out
+          retention-days: 30
+  score:
+    needs: star
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      LCCACHE_DIR: /nonexistent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: |
+          pip install --require-hashes -r requirements.lock
+          diplo-setup
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: deep-fp-star-*
+          path: shards
+      - name: Merge and score
+        run: python3 -u tools/deep_fp_line.py score shards/* | tee -a "$GITHUB_STEP_SUMMARY"
