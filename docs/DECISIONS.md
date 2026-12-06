@@ -169,6 +169,9 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   "Diplo 0.7.1"). When a release ships, the coordinator opens the thread for the next one in the same turn. Each
   thread still follows the release rules: one science change per minor release, the deep scorecard with nothing worse,
   and a release that builds on an unreleased one waits for it.
+  When its release is on PyPI, the release thread runs `python3 tools/diplo_pin_bump.py nudge` so the Transit Trials
+  pin bump starts at once (6 Dec 2026: GitHub skipped most of the hourly pin-bump runs, so 0.9.0 waited 3 hours;
+  every hourly hunt runs the same nudge). The thread is done when the bump has merged or is held for Derek.
 - **Every DIPLO release has a code name** (6 Dec 2026, Derek: "Plateau style names"): one plain word that says
   what it changed (0.8.0 Plateau, 0.9.0 Haze), shown in the GitHub release title (`DIPLO 0.9.0 "Haze"`), the release
   notes, Strata and Astrobot's release post. Never a case code name, never reused. Release threads stay titled
