@@ -1,0 +1,62 @@
+{
+ "archive": "Gaia scout lists (ops/astrobot/dr4_scout); TIC 8.2 via VizieR Harvard IV/39/tic82; sectors and full-frame cutouts via MAST TESScut (lccache.tesscut; no QLP or TESS-SPOC file for any of the 18); TOI/CTOI/TCE/T16/NASA lists via DIPLO known; TESS-SPOC FFI reports via MAST; pair lists, VSX via VizieR Harvard; SIMBAD not reached (Harvard timeout, Strasbourg 404); Gaia DR3 via ESA (sync 503, async)",
+ "calibration": {
+  "calibration/deep_tests_v9.yaml": "54467ee9dd8c15f49813d5719f95ad327881e46d2d3355abe2f9d610b33539ed",
+  "calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691",
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "scripts/s00_rows.py",
+  "scripts/s01_tic.py",
+  "scripts/s01a_sectors.py",
+  "scripts/s01b_tesscut.py",
+  "scripts/s02_search.py",
+  "scripts/s03_fold.py",
+  "scripts/s04_numbers.py",
+  "scripts/s05_gates.py 10 (7 stars)",
+  "scripts/s06_lists.py",
+  "scripts/s07_eb.py (7 stars)",
+  "scripts/lit_wrap.py (7 stars)",
+  "scripts/s11_deep.py 332506555 (stopped before TRICERATOPS finished)",
+  "scripts/s12_aperture.py 332506555 28638278",
+  "scripts/s12b_neighbour.py 332506555 269.864161 39.330087",
+  "scripts/s08_verdicts.py"
+ ],
+ "diplo": "0.8.0",
+ "git_dirty": true,
+ "git_sha": "f40cd41f3822972fa3a78f65038a95dc75b8cb2d",
+ "inputs": {
+  "searches/TTS-0208/data/aperture_28638278.json": "c9dfeeb874a1bf0cda6f3d47aa146367fe42e3cd669e62bf1fa5bba98c30a002",
+  "searches/TTS-0208/data/aperture_332506555.json": "167cb3b0dfe80607a30c910fde9ff784becb37ec858b27baf25c7bc67b546498",
+  "searches/TTS-0208/data/deep_332506555.jsonl": "2fa1eacaec06b601eeeb5df6eec3bb8d6bb00163e7c26b3ba9f3a514acab9f0f",
+  "searches/TTS-0208/data/fold.csv": "ea9d8c982a995f0ae1af497bb38c7922b172fc9005c35fadf50a96cbeb47e0db",
+  "searches/TTS-0208/data/gates_v10.json": "b42f49dcc895d2cd5384632c30c4a25b9d4c3e92f25ea8b1cdebce170b960d4b",
+  "searches/TTS-0208/data/lists.json": "35f6f80652fec1ba2606b51cc50137b13ad663a6776bf65e486ba20ad26df417",
+  "searches/TTS-0208/data/neighbour_332506555.json": "511107f0594791ac92bd7ce1870f6feb3f253503ffd5ceeaeabdb2c30c5e3551",
+  "searches/TTS-0208/data/numbers.json": "6dfc672bbf4de5d46a062c641fbff0b5191ae2e7e3cf707b00188bddd98a6960",
+  "searches/TTS-0208/data/rows143_160.csv": "ccbed0e408aea2920791e43f60d9ca6ef59dcf876b8a570c01d60cca7e0b0ea2",
+  "searches/TTS-0208/data/sample.csv": "967997f000b1a7249ab026734190f49674069469aeeed3dfd4e54a5a534791a5",
+  "searches/TTS-0208/data/search.jsonl": "454908c9b464785dbd4641f4f79a1922e8f05b13abcdbc441c8f9ca588665c63",
+  "searches/TTS-0208/data/shortlist.csv": "ccbed0e408aea2920791e43f60d9ca6ef59dcf876b8a570c01d60cca7e0b0ea2",
+  "searches/TTS-0208/data/tesscut_sectors.json": "47447c62a9e692932b9b3e74df0b3f4379a10ddff1f28259b382d202ea6f9eee"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-06T15:00:55Z",
+ "verdicts_run": "2026-12-06_gaia-dr4-troi-unlisted-rows143-160_5c4411"
+}

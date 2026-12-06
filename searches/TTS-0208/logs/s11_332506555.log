@@ -1,0 +1,178 @@
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+star_fit_shape stellar.density_match pass 0.7173429151979933 | fit rho 1.04, star rho 1.64 (solar), b 0.59; the dip allows 0.38-2.85 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.14859394146464772 | the transit reads the star as 0.64 times its measured density (less dense); an orbit with eccentricity of at least 0.15 would explain that (1-sigma range 0.00 to 0.56). The density test assumes a circ
+star_fit_shape shape.radius_ratio unmeasured 5.167558797015772 | light curve too noisy to rule out a large body (large-k dchi2 5.2, V-minus-flat 8.9)
+pixels pixel.host pass 42.700222275600936 | target is the best host
+pixels pixel.centroid info 1.7072037950133474 | median offset over 8 sectors; median single-sector error 2.8"
+aperture pixel.aperture_growth info 0.9750998805161082 | Recorded only, not part of the verdict. Result: pass. 0.53 of the missing light is inside 1.0 px; a planted dip gives 0.54 on the target and 0.34 one pixel away (score 0.98 +- 0.04, 8 sectors)
+aperture pixel.neighbour_aperture info 0 | 8 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+leo pixel.faint_neighbour info 0 | 21 catalogued stars within dmag 7.2; 0 not excluded by the pixels
+leo vet.leo pass 17.840633434620134 | FA=False FP=False
+holdout holdout.split_half info 8.79 | Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 8.8 over 27 predicted dips, depth 0.86 of the fitted half
+gaia_flags gaia.ruwe info 0.99057156 | not flagged: ruwe = 0.9906
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.020490397 | not flagged: ipd_gof_harmonic_amplitude = 0.02049
+gaia_flags gaia.companion info 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 | not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 0.830402 | not flagged: our radius 0.806 vs Gaia FLAME 0.83 solar radii (3% apart, 0.6 sigma)
+gaia_flags stellar.gaia_teff info 5080.9233 | not flagged: TIC 5127 K vs Gaia GSP-Phot 5081 K (46 K apart)
+gaia_flags stellar.lamost_teff info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_logg info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_rv info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+kepler kepler.transit info None | not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None | not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None | not measured: Kepler and K2 never watched this star
+ffi_tce known.ffi_tce info 0 | no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T14:47:10Z)
+/opt/dv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+star_fit_shape stellar.density_match pass 0.7173429151979933 | fit rho 1.04, star rho 1.64 (solar), b 0.59; the dip allows 0.38-2.85 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.14859394146464772 | the transit reads the star as 0.64 times its measured density (less dense); an orbit with eccentricity of at least 0.15 would explain that (1-sigma range 0.00 to 0.56). The density test assumes a circ
+star_fit_shape shape.radius_ratio unmeasured 5.167558797015772 | light curve too noisy to rule out a large body (large-k dchi2 5.2, V-minus-flat 8.9)
+star_fit_shape stellar.density_match pass 0.7173429151979933 | fit rho 1.04, star rho 1.64 (solar), b 0.59; the dip allows 0.38-2.85 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.14859394146464772 | the transit reads the star as 0.64 times its measured density (less dense); an orbit with eccentricity of at least 0.15 would explain that (1-sigma range 0.00 to 0.56). The density test assumes a circ
+star_fit_shape shape.radius_ratio unmeasured 5.167558797015772 | light curve too noisy to rule out a large body (large-k dchi2 5.2, V-minus-flat 8.9)
+star_fit_shape stellar.density_match pass 0.7173429151979933 | fit rho 1.04, star rho 1.64 (solar), b 0.59; the dip allows 0.38-2.85 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.14859394146464772 | the transit reads the star as 0.64 times its measured density (less dense); an orbit with eccentricity of at least 0.15 would explain that (1-sigma range 0.00 to 0.56). The density test assumes a circ
+star_fit_shape shape.radius_ratio unmeasured 5.167558797015772 | light curve too noisy to rule out a large body (large-k dchi2 5.2, V-minus-flat 8.9)
+star_fit_shape stellar.density_match pass 0.7173429151979933 | fit rho 1.04, star rho 1.64 (solar), b 0.59; the dip allows 0.38-2.85 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.14859394146464772 | the transit reads the star as 0.64 times its measured density (less dense); an orbit with eccentricity of at least 0.15 would explain that (1-sigma range 0.00 to 0.56). The density test assumes a circ
+star_fit_shape shape.radius_ratio unmeasured 5.167558797015772 | light curve too noisy to rule out a large body (large-k dchi2 5.2, V-minus-flat 8.9)
+lccache: https://gea.esac.esa.int/tap-server/tap/sync did not answer (https://gea.esac.esa.int/tap-server/tap/sync -> HTTP 503); trying https://gea.esac.esa.int/tap-server/tap/async
+lccache: https://gea.esac.esa.int/tap-server/tap/sync did not answer (https://gea.esac.esa.int/tap-server/tap/sync -> HTTP 503); trying https://gea.esac.esa.int/tap-server/tap/async
+lccache: https://gea.esac.esa.int/tap-server/tap/sync did not answer (https://gea.esac.esa.int/tap-server/tap/sync -> HTTP 503); trying https://gea.esac.esa.int/tap-server/tap/async
+pixels pixel.host pass 42.700222275600936 | target is the best host
+pixels pixel.centroid info 1.7072037950133474 | median offset over 8 sectors; median single-sector error 2.8"
+pixels pixel.host pass 42.700222275600936 | target is the best host
+pixels pixel.centroid info 1.7072037950133474 | median offset over 8 sectors; median single-sector error 2.8"
+pixels pixel.host pass 42.700222275600936 | target is the best host
+pixels pixel.centroid info 1.7072037950133474 | median offset over 8 sectors; median single-sector error 2.8"
+aperture pixel.aperture_growth info 0.9750998805161082 | Recorded only, not part of the verdict. Result: pass. 0.53 of the missing light is inside 1.0 px; a planted dip gives 0.54 on the target and 0.34 one pixel away (score 0.98 +- 0.04, 8 sectors)
+aperture pixel.neighbour_aperture info 0 | 8 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them
+aperture pixel.aperture_growth info 0.9750998805161082 | Recorded only, not part of the verdict. Result: pass. 0.53 of the missing light is inside 1.0 px; a planted dip gives 0.54 on the target and 0.34 one pixel away (score 0.98 +- 0.04, 8 sectors)
+aperture pixel.neighbour_aperture info 0 | 8 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+aperture pixel.aperture_growth info 0.9750998805161082 | Recorded only, not part of the verdict. Result: pass. 0.53 of the missing light is inside 1.0 px; a planted dip gives 0.54 on the target and 0.34 one pixel away (score 0.98 +- 0.04, 8 sectors)
+aperture pixel.neighbour_aperture info 0 | 8 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them
+leo pixel.faint_neighbour info 0 | 21 catalogued stars within dmag 7.2; 0 not excluded by the pixels
+leo vet.leo pass 17.840633434620134 | FA=False FP=False
+leo pixel.faint_neighbour info 0 | 21 catalogued stars within dmag 7.2; 0 not excluded by the pixels
+leo vet.leo pass 17.840633434620134 | FA=False FP=False
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+holdout holdout.split_half info 8.79 | Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 8.8 over 27 predicted dips, depth 0.86 of the fitted half
+holdout holdout.split_half info 8.79 | Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 8.8 over 27 predicted dips, depth 0.86 of the fitted half
+leo pixel.faint_neighbour info 0 | 21 catalogued stars within dmag 7.2; 0 not excluded by the pixels
+leo vet.leo pass 17.840633434620134 | FA=False FP=False
+holdout holdout.split_half info 8.79 | Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 8.8 over 27 predicted dips, depth 0.86 of the fitted half
+gaia_flags gaia.ruwe info 0.99057156 | not flagged: ruwe = 0.9906
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.020490397 | not flagged: ipd_gof_harmonic_amplitude = 0.02049
+gaia_flags gaia.companion info 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 | not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 0.830402 | not flagged: our radius 0.806 vs Gaia FLAME 0.83 solar radii (3% apart, 0.6 sigma)
+gaia_flags stellar.gaia_teff info 5080.9233 | not flagged: TIC 5127 K vs Gaia GSP-Phot 5081 K (46 K apart)
+gaia_flags stellar.lamost_teff info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_logg info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_rv info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags gaia.ruwe info 0.99057156 | not flagged: ruwe = 0.9906
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.020490397 | not flagged: ipd_gof_harmonic_amplitude = 0.02049
+gaia_flags gaia.companion info 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 | not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 0.830402 | not flagged: our radius 0.806 vs Gaia FLAME 0.83 solar radii (3% apart, 0.6 sigma)
+gaia_flags stellar.gaia_teff info 5080.9233 | not flagged: TIC 5127 K vs Gaia GSP-Phot 5081 K (46 K apart)
+gaia_flags stellar.lamost_teff info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_logg info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_rv info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags gaia.ruwe info 0.99057156 | not flagged: ruwe = 0.9906
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.020490397 | not flagged: ipd_gof_harmonic_amplitude = 0.02049
+gaia_flags gaia.companion info 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 | not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 0.830402 | not flagged: our radius 0.806 vs Gaia FLAME 0.83 solar radii (3% apart, 0.6 sigma)
+gaia_flags stellar.gaia_teff info 5080.9233 | not flagged: TIC 5127 K vs Gaia GSP-Phot 5081 K (46 K apart)
+gaia_flags stellar.lamost_teff info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_logg info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_rv info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+pixels pixel.host pass 42.700222275600936 | target is the best host
+pixels pixel.centroid info 1.7072037950133474 | median offset over 8 sectors; median single-sector error 2.8"
+aperture pixel.aperture_growth info 0.9750998805161082 | Recorded only, not part of the verdict. Result: pass. 0.53 of the missing light is inside 1.0 px; a planted dip gives 0.54 on the target and 0.34 one pixel away (score 0.98 +- 0.04, 8 sectors)
+aperture pixel.neighbour_aperture info 0 | 8 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+leo pixel.faint_neighbour info 0 | 21 catalogued stars within dmag 7.2; 0 not excluded by the pixels
+leo vet.leo pass 17.840633434620134 | FA=False FP=False
+holdout holdout.split_half info 8.79 | Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 8.8 over 27 predicted dips, depth 0.86 of the fitted half
+kepler kepler.transit info None | not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None | not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None | not measured: Kepler and K2 never watched this star
+kepler kepler.transit info None | not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None | not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None | not measured: Kepler and K2 never watched this star
+ffi_tce ffi_tceknown.ffi_tce  known.ffi_tceinfo  info0  0|  |no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T14:47:10Z) 
+no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T14:47:10Z)
+/opt/dv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/opt/dv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+lccache: https://gea.esac.esa.int/tap-server/tap/sync did not answer (https://gea.esac.esa.int/tap-server/tap/sync -> HTTP 503); trying https://gea.esac.esa.int/tap-server/tap/async
+kepler kepler.transit info None | not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None | not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None | not measured: Kepler and K2 never watched this star
+ffi_tce known.ffi_tce info 0 | no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T14:47:10Z)
+/opt/dv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+gaia_flags gaia.ruwe info 0.99057156 | not flagged: ruwe = 0.9906
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.020490397 | not flagged: ipd_gof_harmonic_amplitude = 0.02049
+gaia_flags gaia.companion info 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 | not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 0.830402 | not flagged: our radius 0.806 vs Gaia FLAME 0.83 solar radii (3% apart, 0.6 sigma)
+gaia_flags stellar.gaia_teff info 5080.9233 | not flagged: TIC 5127 K vs Gaia GSP-Phot 5081 K (46 K apart)
+gaia_flags stellar.lamost_teff info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_logg info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_rv info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+kepler kepler.transit info None | not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None | not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None | not measured: Kepler and K2 never watched this star
+ffi_tce known.ffi_tce info 0 | no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T14:47:10Z)
+/opt/dv/lib/python3.13/site-packages/pytransit/contamination/contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
