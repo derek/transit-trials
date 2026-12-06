@@ -100,6 +100,6 @@ doubt, downgrade. It is also Gaia's candidate before it is ours.
 ## Sources and files
 Gaia DR3 field: ESA Gaia TAP (6 Dec 2026). TESS cutouts: MAST TESScut via the shared cache. TTS-0207's light curve:
 `/mnt/project-files/hourly-searches/outputs/TTS-0207/tesscut_lc/331695337.npz` (the neighbours-removed version is
-`data/oasis_neighbours_removed.npz`). TIC 8.2: VizieR Harvard copy (`scripts/tic_vizier.py`, from TTS-0207). Gaia DR4
+`data/oasis_neighbours_removed.npz`, not committed: rebuild with `scripts/s05_giant_gates.py`; project copy in hourly-searches/outputs/TTS-0210/). TIC 8.2: VizieR Harvard copy (`scripts/tic_vizier.py`, from TTS-0207). Gaia DR4
 transit list: prefilter's cached copy (Heidelberg TAP, fetched 6 Dec 15:20 UTC). Gaia DR3 RV: VizieR Harvard (I/355).
 DIPLO 0.8.0 in a fresh environment. Times: the analysis ran 6 Dec 2026, about 9:20-10:30 AM PT.
