@@ -1,0 +1,217 @@
+{
+ "clean_list": 160,
+ "clean_measured": 153,
+ "clean_not_measured": [
+  "Gaia-TROI-00030",
+  "Gaia-TROI-00904",
+  "Gaia-TROI-00922",
+  "Gaia-TROI-01073",
+  "Gaia-TROI-01076",
+  "Gaia-TROI-01087",
+  "Gaia-TROI-01124"
+ ],
+ "dips": 37,
+ "dips_ci95": [
+  18,
+  32
+ ],
+ "outcomes": {
+  "on another published list": 7,
+  "our own case (Goliath)": 1,
+  "signs of two stars": 9,
+  "giant-sized": 16,
+  "small, passes cheap tests": 4
+ },
+ "by_brightness": [
+  {
+   "G": "11.0-12.5",
+   "n": 26,
+   "dips": 0,
+   "dips_ci95": [
+    0,
+    13
+   ],
+   "fake_found": 15,
+   "fake_tried": 21,
+   "fake_ci95": [
+    50,
+    86
+   ],
+   "gaia_depth_median_ppm": 7812,
+   "light_curves": {
+    "spoc": 19,
+    "qlp": 7,
+    "tesscut": 0
+   }
+  },
+  {
+   "G": "12.5-13.0",
+   "n": 32,
+   "dips": 6,
+   "dips_ci95": [
+    9,
+    35
+   ],
+   "fake_found": 19,
+   "fake_tried": 32,
+   "fake_ci95": [
+    42,
+    74
+   ],
+   "gaia_depth_median_ppm": 7290,
+   "light_curves": {
+    "spoc": 12,
+    "qlp": 20,
+    "tesscut": 0
+   }
+  },
+  {
+   "G": "13.0-13.5",
+   "n": 23,
+   "dips": 4,
+   "dips_ci95": [
+    7,
+    37
+   ],
+   "fake_found": 10,
+   "fake_tried": 23,
+   "fake_ci95": [
+    26,
+    63
+   ],
+   "gaia_depth_median_ppm": 11299,
+   "light_curves": {
+    "spoc": 7,
+    "qlp": 16,
+    "tesscut": 0
+   }
+  },
+  {
+   "G": "13.5-14.0",
+   "n": 21,
+   "dips": 5,
+   "dips_ci95": [
+    11,
+    45
+   ],
+   "fake_found": 5,
+   "fake_tried": 21,
+   "fake_ci95": [
+    11,
+    45
+   ],
+   "gaia_depth_median_ppm": 10893,
+   "light_curves": {
+    "spoc": 0,
+    "qlp": 21,
+    "tesscut": 0
+   }
+  },
+  {
+   "G": "14.0-14.9",
+   "n": 51,
+   "dips": 22,
+   "dips_ci95": [
+    31,
+    57
+   ],
+   "fake_found": 13,
+   "fake_tried": 51,
+   "fake_ci95": [
+    16,
+    39
+   ],
+   "gaia_depth_median_ppm": 13063,
+   "light_curves": {
+    "spoc": 0,
+    "qlp": 4,
+    "tesscut": 47
+   }
+  }
+ ],
+ "by_light_curve": {
+  "spoc": {
+   "n": 38,
+   "dips": 0,
+   "fake_found": 25,
+   "fake_tried": 34,
+   "fake_ci95": [
+    57,
+    85
+   ]
+  },
+  "qlp": {
+   "n": 68,
+   "dips": 16,
+   "fake_found": 26,
+   "fake_tried": 67,
+   "fake_ci95": [
+    28,
+    51
+   ]
+  },
+  "tesscut": {
+   "n": 47,
+   "dips": 21,
+   "fake_found": 11,
+   "fake_tried": 47,
+   "fake_ci95": [
+    14,
+    37
+   ]
+  }
+ },
+ "by_gaia_depth": [
+  {
+   "ppm": "0-9210",
+   "n": 57,
+   "dips": 5,
+   "dips_ci95": [
+    4,
+    19
+   ]
+  },
+  {
+   "ppm": "9210-13815",
+   "n": 55,
+   "dips": 18,
+   "dips_ci95": [
+    22,
+    46
+   ]
+  },
+  {
+   "ppm": "13815-1000000000.0",
+   "n": 41,
+   "dips": 14,
+   "dips_ci95": [
+    22,
+    49
+   ]
+  }
+ ],
+ "ultra_short": {
+  "n": 27,
+  "dips": 0
+ },
+ "quiet_stars_expected_snr": {
+  "n": 113,
+  "at_least_20": 92,
+  "at_least_10": 101
+ },
+ "depth_ratio_median": 1.77,
+ "depth_ratio_over_3": [
+  "373806689",
+  "358463507",
+  "121931822",
+  "120592592",
+  "72182758",
+  "331695337",
+  "203009377",
+  "332506555"
+ ],
+ "rejected": {
+  "n": 10,
+  "dips": 5
+ }
+}
