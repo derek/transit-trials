@@ -102,6 +102,13 @@ docs/PLATFORM_CREDIT.md.
   active fresh scorecard set, or that is marked `large` (a thread takes those). The lead's own TEST and HELD UP IF
   lines are the plan: run the test as written, do not change what counts as "held up" after seeing the numbers.
   A hunch test never changes a gate or cutoff (section 2); it only measures.
+- **Curiosities (Derek, 6 Dec 2026), at most one run in four.** Odd things that are not planets (section 3d) are listed in
+  `site/content/curiosities.yaml`. If this run did not take a hunch lead and none of the last three hunt lines under
+  "Done" starts with `CURIOSITY`, take the oldest open `small` curiosity that is not marked CLAIMED
+  (`python3 tools/curiosities.py list`) instead of the Gaia focus or Queue line, and claim it by starting your "Done" line
+  with `CURIOSITY C-NNNN CLAIMED <UTC time>` before you start. With the hunch rule this gives roughly hunch, curiosity,
+  queue, queue. Skip a curiosity whose data are down (try another copy first, section 0 rule 6) or that is `large`.
+  How to follow one up: section 3d.
 - Until 2026-12-09: first take the first unclaimed [hourly] line under "Gaia focus" in `LEDGER.md`
   (section A only before 2026-12-02 12:00 UTC, section B only after). Otherwise:
 - Lines under "Thread work" and "Waiting" in `LEDGER.md` are not for hourly runs (big jobs for a
@@ -252,6 +259,44 @@ Until now only the Astrobot feed read hunches; no hunt did. Now each real hunch 
   "here is what I suspect and why" posts. So write for a general reader, and keep out anything that must not be
   public: an unvetted lead presented as a find. Since 5 Dec 2026 (Derek) unvetted leads and Gaia DR4 black-hole hits
   may be public, worded as leads or unvetted signals (star IDs allowed), never discovered, confirmed or validated.
+
+## 3d. Curiosities: odd things that are not planets (Derek, 6 Dec 2026)
+The hunts look for planets, but they also see eclipsing pairs no list has, dimming with an odd shape, periods that drift,
+flares on stars that should be quiet, a neighbour that pulses. These used to be noted in a README and dropped. Now they
+are kept in `site/content/curiosities.yaml` (shown on the site's Curiosities page), and runs follow them up (section 1).
+
+**Logging one (any hunt).** When your run rules out a signal that is still odd, add an entry in the same PR:
+- Only if something is unexplained or unlisted: a star that VSX or an eclipsing-pair list already has at the same period is
+  not a curiosity. At most two per run; pick the oddest.
+- `python3 tools/curiosities.py next` gives the id. Fill every field (the file header explains them): what was seen with
+  the numbers, the one question a follow-up should answer, the file that shows it, which catalogues were checked and which
+  copy answered (or "Not checked"), and `size` (small = fits one run with data in the cache).
+- The planet verdict does not change. A curiosity is never a candidate and never a reason to change a gate or cutoff.
+- If the question is already an open hunch lead, say so in `question` (as C-0006 does for H-0193).
+
+**Following one up (the claimed run).** Its own search folder `searches/TTS-NNNN/` and runs.yaml entry, as for any hunt.
+Cheapest first:
+1. **Is it already known?** VSX, SIMBAD, the Gaia DR3 variability tables (`vari_classifier_result`,
+   `vari_eclipsing_binary`), the TESS eclipsing-binary lists (Prsa 2022, TESS Ten Thousand), ASAS-SN and ZTF variable
+   lists, and `tools/literature.py`, within about 2 arcminutes. Use another copy when one is down (VizieR Harvard,
+   HEASARC) and say which answered. A match at the same period (or 2x, 1/2) is **already known**: name the catalogue.
+2. **Is it on this star?** TESS pixels are 21 arcseconds wide: check the contamination ratio and the brightest neighbours,
+   and where it matters the pixel test.
+3. **What is it?** Fold it, compare odd and even cycles, look at the shape (sharp eclipse, smooth wave, one-sided blip),
+   the frequency spectrum, and whether the period or depth changes from sector to sector.
+4. **Settle it**, and set `status` and `followed_up {date, search, outcome}` in the yaml:
+   - **already known**: on a list at the same period (name it);
+   - **explained**: an ordinary explanation fits, with the numbers (spotted star, ordinary pulsator, contact pair, a
+     neighbour's light);
+   - **still odd**: every ordinary explanation you tried failed, each with its number. Use this sparingly (when in doubt,
+     it is explained or inconclusive). Tell Derek in one short message (section 4) and add a Queue or hunch line for the
+     next step. Nothing goes to VSX or anyone outside the project without his go-ahead;
+   - **inconclusive**: the data could not answer (an outage, too few points). Never call a missing measurement explained.
+5. Write a `## Curiosity follow-up` section in the README (above "Suggested test improvements") naming the id, the
+   verdict, the numbers with the files they came from, and what was checked. Words: "unlisted" (on no list we checked),
+   never "new", "discovered" or "confirmed". `python3 tools/curiosities.py check` must pass before the PR (the site build
+   runs it too).
+6. A follow-up can raise a new curiosity or a hunch; log it the same way.
 
 ## 4. Tell Derek only when it matters
 - Clean negative or partial run: no message beyond the topic intro (section 1b); the ledger and PR are the record.
