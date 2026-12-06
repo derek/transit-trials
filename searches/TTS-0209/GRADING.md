@@ -1,4 +1,6 @@
-# How to grade DIPLO 0.9 on fresh blind set C (read once, follow exactly)
+# How to grade the restless-star release (planned 0.9) on fresh blind set C (read once, follow exactly)
+
+**Release number.** The set grades the restless-star change whatever number it ships under (planned 0.9, now 0.10.0 or later; [DEVIATIONS.md](DEVIATIONS.md)). Every "0.9" below means that release. The plan must contain the line `Change graded: restless-star small dips`.
 
 **In short.** The set is real TOIs, mostly confirmed planets and confirmed false positives on restless stars, with
 blind ids FB3-001 upward (count in `data/draw.json`). The answers are sealed. You run DIPLO on every star, write one
