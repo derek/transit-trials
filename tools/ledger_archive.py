@@ -5,7 +5,7 @@ In plain words: every hourly run reads /mnt/project-files/hourly-searches/LEDGER
 it the "Done" list of every run since 26 Nov, and each run paid to read all of it. This keeps the newest KEEP entries of
 "Done" in the ledger and appends the older ones, unchanged and in order, to LEDGER_DONE_ARCHIVE.md in the same folder.
 Nothing is deleted. A run that needs the old history (the "never repeat a search" check) searches the archive and
-searches/README.md with grep instead of reading them whole (ops/hourly/RUNBOOK.md section 1).
+the searches index (README.md in searches/) with grep instead of reading them whole (ops/hourly/RUNBOOK.md section 1).
 
 Other runs write the ledger at any time, so this writes only if the file did not change while it worked, writes the
 archive first, then swaps in the shorter ledger, then checks every moved entry is in the archive. The nightly backup
