@@ -39,9 +39,11 @@ sources:
       - "One pixel covers 21 arcseconds of sky, so the light of nearby stars is mixed in."
       - "Most stars get only one or two 27-day sectors at a time, so orbits longer than a few weeks show few dips."
       - "Some toolkit checks read SPOC light curves only, so stars with only QLP data get 'not measured' for them."
-    access: "lccache.lightcurve (SPOC full-frame, SPOC 2-minute, QLP)"
+    access: "lccache.lightcurve (SPOC full-frame, SPOC 2-minute, QLP); from DIPLO 0.7 the same files come from the AWS Open Data copy of MAST when MAST does not answer"
     code: tools/lccache.py
-    hosts: [archive.stsci.edu, mast.stsci.edu]
+    # stpubdata.s3.amazonaws.com: the same MAST files on AWS Open Data, which DIPLO 0.7 falls back to when MAST
+    # does not answer (same data release, the run says which copy it used)
+    hosts: [archive.stsci.edu, mast.stsci.edu, stpubdata.s3.amazonaws.com]
     link: {label: TESS at MAST, url: "https://archive.stsci.edu/missions-and-data/tess"}
 
   - id: tess-pixels
