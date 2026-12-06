@@ -1784,6 +1784,32 @@ def check_search_folders(runs, searches_dir=None):
 PACE_LABEL = re.compile(r'(Stars|Eclipsing binaries) (searched|timed)')
 
 
+curiolib = _load_tool('curiosities')   # odd non-planet finds the hunts follow up (ops/hourly/RUNBOOK.md 3d)
+CURIO_STATUS = {'open': ('v-lead', 'Open'), 'already known': ('v-established', 'Already known'),
+                'explained': ('v-survives', 'Explained'), 'still odd': ('v-weak', 'Still odd'),
+                'inconclusive': ('v-established', 'Inconclusive')}
+
+
+def load_curiosities(runs, path=None):
+    """site/content/curiosities.yaml, checked (tools/curiosities.py) and linked to the search pages that saw and settled each."""
+    items = curiolib.load(path or os.path.join(HERE, 'content', 'curiosities.yaml'))
+    bad = curiolib.problems(items, ROOT)
+    if bad:
+        raise SchemaError('site/content/curiosities.yaml:\n  - ' + '\n  - '.join(bad))
+    page = {}
+    for r in runs:
+        for f in [r['source']] + r.get('folders', []):
+            m = re.search(r'searches/(TTS-\d{4})', str(f))
+            if m:
+                page.setdefault(m.group(1), r['slug'])
+    for c in items:
+        c['badge'], c['label'] = CURIO_STATUS[c['status']]
+        c['noted_slug'] = page.get(c['noted']['search'])
+        fu = c.get('followed_up') or {}
+        c['followed_slug'] = page.get(fu.get('search')) if fu else None
+    return items
+
+
 def searched_runs(runs):
     """The runs that count as stars searched on the homepage: light-curve searches of fresh stars
     that have run. Both the headline count and the stars-a-day figure use this one list."""
@@ -2167,12 +2193,14 @@ def build():
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
     runs_new = newest_first(runs)
+    curiosities = load_curiosities(runs)
     # The homepage shows the highlights in the same order as the Cases page, so nothing is ranked twice.
     highlights = [c for c in ranked if c.get('highlight')]
     pubstates = {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
+        ('curiosities/index.html', 'curiosities.html', {'curiosities': curiosities}),
         ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates,
                                             'groups': case_groups(site, ranked),
                                             'case_map': case_map(case_groups(site, ranked))}),

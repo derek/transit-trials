@@ -205,6 +205,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   hourly runbook's section 1c lists the steps: reuse a prior search, write the lead rule first, known answer first,
   a control made for the signal, planted fakes, one small slice, lead wording. Such a method only measures; it
   never changes a DIPLO gate ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md)).
+- **Curiosities track** (Derek, 6 Dec 2026: "Feels like we spend a lot of time looking at planet candidates lately?"; he
+  chose one run in four on a decision card). Odd non-planet things a hunt rules out (unlisted eclipsing pairs, odd
+  dimming, drifting periods, flares, pulsating neighbours) are kept in `site/content/curiosities.yaml` and shown on the
+  site's Curiosities page; at most one hourly run in four takes the oldest open one and explains it (already known,
+  explained, still odd or inconclusive). A curiosity never changes a planet verdict, gate or cutoff, and nothing goes to
+  VSX or anyone outside without Derek. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) sections 1 and 3d.
 
 ## Website and README
 
