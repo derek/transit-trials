@@ -5775,3 +5775,28 @@
     - {label: False positives, n: 46, note: "31 restless, 15 quiet"}
   completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0209/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0209/README.md
+- id: hunch-h0180-edge-on-dip-share-vs-brightness
+  number: TTS-0211
+  name: "Hunch test: do fainter Gaia edge-on stars dip in TESS more often?"
+  date: 2026-12-06
+  kind: stars
+  sample: "All 1,280 stars of the nine Gaia DR4 edge-on orbit slices (TTS-0152 to TTS-0180) that were checked for TESS dips at Gaia's period; 1,189 of them measured"
+  result: "The hunch did not hold up. The brightest stars dip at Gaia's period most often: 94 of 410 under Gaia G 12.0 (23%, 95% range 19-27%) against 6 of 38 at G 14.0 and fainter (16%, 7-30%), and the share falls steadily to 11% at G 13.5-14.0. The ranges of the brightest and faintest groups overlap, and the direction is the opposite of the hunch. No planet candidate; no light curves were searched"
+  intro:
+    what: >-
+      Gaia lists stars whose wobble shows a companion on a nearly edge-on orbit, so it might also pass in front of its
+      star. An earlier check of 205 of them saw fainter stars dip in TESS more often, and we tested whether that holds
+      for all 1,280 stars checked so far.
+    why: >-
+      If brightness changes how often we see the dips, it tells us what our searches can and cannot see, rather than
+      something about the stars themselves.
+    how: >-
+      We pooled the saved results of all nine earlier hunts, split the stars by brightness and counted the share that
+      dip at Gaia's period, with a 95% range on each share. The rule for "held up" was written down before the count.
+  funnel:
+    - {label: Stars searched, n: 1280, note: "saved results of TTS-0152, 0169, 0170, 0172 to 0176 and the QLP re-run TTS-0180; no light curves re-read"}
+    - {label: Measured, n: 1189, note: "91 had no usable TESS light curve (54 of them fainter than G 14.0)"}
+    - {label: Dip at Gaia's period in TESS, n: 226}
+    - {label: Planet candidates, n: 0}
+  completeness: "Not a transit search, so no fake-dip test. The faintest group (G 14.0 and fainter) rests on 38 measured stars of 92. Source: searches/TTS-0211/data/bins.csv and numbers.json"
+  source: searches/TTS-0211/README.md

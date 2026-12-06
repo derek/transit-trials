@@ -1,0 +1,41 @@
+{
+ "calibration": {},
+ "command": [
+  "-c"
+ ],
+ "git_dirty": true,
+ "git_sha": "6a5538a456aa3fa453b6704cc7add1fee655bfe9",
+ "inputs": {
+  "searches/TTS-0152/data/stars.csv": "6bcacf2b7cf6052196cb4d1d72c167cc75dc1e88d526f6be129eecb9027495af",
+  "searches/TTS-0169/data/stars.csv": "089f7aee15fae0b6267b1fe8eacc62f674baa7c085de863dfcb9ab85bfaf8785",
+  "searches/TTS-0170/data/stars.csv": "1dbac36a3bd407c94571c187cc79e4c4bdf385a8a6dbce6cd2b5bd9a361f6039",
+  "searches/TTS-0172/data/stars.csv": "08b4703bb982a84ba5275bba37de99b27a7f2d7cb96d8f26755d424bee522802",
+  "searches/TTS-0173/data/stars.csv": "ab5eb3e3e0163f61d24069ca55c903a81a76c8186716d0ffe947f9c1725ee423",
+  "searches/TTS-0174/data/stars.csv": "0a25585817dd8a7ca28745e54f87fd2f24ffaf9f0c61b9e9d0654634cfb27e1c",
+  "searches/TTS-0175/data/stars.csv": "fc0abb647bb9d1aae420edb563402cfd5d8e23125c39bd084c963f823b9974a3",
+  "searches/TTS-0176/data/stars.csv": "525da7fb6222f703f2b8a4fed736d253c809b8bed64b1a777b1dbf1045292e99",
+  "searches/TTS-0180/data/stars.csv": "9d6198b61026912464f1d19ce2f9c4386602199458eeb3d750230459de1d7c5e"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "python3 searches/TTS-0211/scripts/pool.py",
+ "sample": "tts0211-h0180-edge-on-pooled",
+ "sources": "saved slice results only (no archive calls)",
+ "unmeasured": 91,
+ "utc": "2026-12-06T16:40:58Z"
+}
