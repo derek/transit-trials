@@ -1,8 +1,10 @@
 # Hourly search runbook
 
 Revised 6 Dec 2026 (thread "Review and tighten the hunt runbook", Derek chose the 2/1/1 split): fixed hour slots replace
-the Gaia focus, the lock has a heartbeat, the install and test steps are one command each, and runs read only the parts
-of the ledger they need.
+the Gaia focus, and the install and test steps are one command each. Revised again 6 Dec 2026 (thread "Replace the hunt
+ledger with per-lead files", Derek: "Yes"): **the ledger and its lock file are retired.** The work queue, hunches and
+suggested test improvements are one small file each in this repository's [hunts/](../../hunts/README.md) folder, a run
+claims its file with a small pull request, and the list of finished searches is built from the search READMEs.
 
 ## Standing rules (Derek): read these first
 1. **When in doubt, downgrade.** Every tier decision goes to the lower tier if the evidence is unclear.
@@ -14,13 +16,13 @@ of the ledger they need.
 4. **Never name the project lead** in anything public (site, README, runs.yaml, live feed, PR text): write "the project lead".
 5. **No TRICERATOPS in an hourly run** (6 Dec 2026). It takes about 70 minutes a star and needs about 14 GB of memory,
    so it never fits the 55-minute box (TTS-0207 was killed for memory). Record it as **unmeasured** in the verdicts table
-   and the README, and add the star to the "TRICERATOPS queue" line under "Thread work" in the ledger (create the line if
-   it is missing). An unfinished or skipped TRICERATOPS run is never a pass.
+   and the README, and add the star to the TRICERATOPS queue file (`python3 tools/hunt_queue.py list --all | grep
+   TRICERATOPS`; add a line to its text in your results PR). An unfinished or skipped TRICERATOPS run is never a pass.
 6. **If an archive times out or is down, use another copy of the same data** before calling a result unmeasured:
    ESA vs Heidelberg for Gaia, MAST vs another archive, VizieR mirrors, the bulk files, or the shared cache
    (`/mnt/project-files/shared-data/`). Use only a copy of the same data release, and say which source answered in the
-   README and the ledger "Done" line. Only when every source fails is it unmeasured (AGENTS.md, 3 Dec 2026).
-7. **Times in Pacific** in anything Derek reads (messages, README prose). Ledger lines and the lock keep UTC.
+   README and the queue file's `result`. Only when every source fails is it unmeasured (AGENTS.md, 3 Dec 2026).
+7. **Times in Pacific** in anything Derek reads (messages, README prose). Queue files and claims keep UTC.
 8. **No new Claude Platform spend.** Only the three short write-ups of section 0c use it.
 
 ## Schedule and where things live
@@ -28,26 +30,31 @@ A scheduled task ("Star Search", docs/SCHEDULE.md) starts a fresh session every 
 **This file (`ops/hourly/RUNBOOK.md`, main branch) is the one true copy**; change runs by changing it in a pull request
 (a results PR), not the task text. Where the task text and this file differ, this file wins: the task text is older.
 
-Working files stay in the project folder `/mnt/project-files/hourly-searches/`: the ledger `LEDGER.md` (several runs and
-threads write it, last write wins), its archive `LEDGER_DONE_ARCHIVE.md` (old "Done" lines, moved there nightly by
-`tools/ledger_archive.py`), and the lock file `RUNNING`. The nightly backup copies both ledger files to `ops/hourly/`;
-never edit those repo copies.
+The work list is **`hunts/` in this repository** ([hunts/README.md](../../hunts/README.md)): `hunts/queue/Q-NNNN.md`
+(one search or follow-up each), `hunts/hunches/H-NNNN.md` (hunch leads), `hunts/findings/F-NNNN.md` (suggested test
+improvements with the searches that saw them) and `hunts/claims/C-NNNN.md` (curiosity claims). Change them only with
+`python3 tools/hunt_queue.py` and only through pull requests. The old project-folder ledger
+(`/mnt/project-files/hourly-searches/LEDGER.md`) is frozen with a pointer at the top; never write to it. Its full text,
+with the old Done list and review log, is in `hunts/archive/`. The project folder still holds the shared cache, the
+re-run lists (`hourly-searches/reruns/`) and the NASA leftovers pool and claims.
 
-## 0. Only one run at a time
-The lock file `RUNNING` holds one line: `start=<UTC> session=<your session id> beat=<UTC>`.
-- **Live lock: stop quietly** (no message, no PR) if `beat` is under 30 minutes old and `start` under 100 minutes old.
-  A lock with no `beat=` (old format) is live while `start` is under 100 minutes old.
-- **Stale lock: take it over** otherwise, and note "stale lock taken over from <session>" in your ledger "Done" line.
-- To take the lock, write the line, re-read it about 10 s later (network folder; last write wins), and go on only if it
-  still holds your session id.
-- **Heartbeat.** Right after taking the lock, start a background loop that refreshes `beat=` every 10 minutes:
-  `(while sleep 600; do grep -q "session=$SID" "$LOCK" && sed -i "s/beat=[^ ]*/beat=$(date -u +%FT%H:%MZ)/" "$LOCK" || exit; done) &`
-  (run it with the Bash tool's background option). If the session is paused, the beat stops and the next run takes over.
-- **Check you still own the lock before every shared write**: the ledger "Done" edit, verdict rows, the push and the PR.
-  If `RUNNING` no longer holds your session id, another run took over while you were paused (the 11:42 UTC run of
-  6 Dec came back after 2 hours and duplicated TTS-0207). Then stop: mark any verdict rows you wrote with
-  `vd.supersede()`, push nothing, open no PR, and add one ledger "Done" line saying so.
-- Delete `RUNNING` when you finish, also when you stop early or fail (only if it still holds your id).
+## 0. Claim your work (one file, one run)
+There is no lock file any more (the old `RUNNING` file is retired). Several runs may overlap; what must not happen is two
+runs doing the same work, and the claim prevents that.
+- **Pick:** `python3 tools/hunt_queue.py next` prints the id this hour's slot takes (section 1) and why. It skips files
+  that are running, blocked, meant for a thread, or already have an open `claim:` pull request.
+- **Claim before you work:** `python3 tools/hunt_queue.py claim <ID> --session <your session id> --pr`. It opens a small
+  pull request "claim: ID" from a scratch copy of main (your checkout is untouched) that sets the file to `running`; CI
+  checks only `hunts/` (about a minute) and merges it. Exit 4 means another run claimed the same file a moment earlier:
+  run `next` again and claim what it gives. If the pull request cannot be opened (GitHub down), stop quietly: do not
+  work on an unclaimed file.
+- **A dead or paused run** leaves its file `running`; after 3 hours `next` offers it again, and the new claim is added
+  below the old one. When you come back after a long pause, check before every shared write (verdict rows, the push, the
+  PR) that main's copy of your file still has your session as the newest claim
+  (`git fetch -q origin main && git show origin/main:hunts/queue/<ID>.md | grep -A3 claims`). If another session's claim
+  is newer, that run took over (the 11:42 UTC run of 6 Dec came back after 2 hours and duplicated TTS-0207): mark any
+  verdict rows you wrote with `vd.supersede()`, push nothing and open no PR.
+- **Search numbers still race:** take `--next-search` just before committing and check open PRs (section 3).
 
 ## 0b. Install the toolkit (about 1 minute)
 If `/opt/dv/bin/python -c "import transit; print(transit.__version__)"` already prints the pinned version (the
@@ -60,7 +67,7 @@ uv venv -q -p 3.13 /opt/dv && VIRTUAL_ENV=/opt/dv uv pip install -q --require-ha
 export PATH=/opt/dv/bin:$PATH LCCACHE_INDEX_GZIP=1
 python3 -c "import transit; print(transit.__version__)"; grep '^diplo==' requirements.lock
 ```
-The two versions must match; if they do not, or `import transit` fails, stop and say so in the ledger (never run on
+The two versions must match; if they do not, or `import transit` fails, stop and say so in your topic message (never run on
 another version). If `uv` is missing: `python3 -m venv /opt/dv && /opt/dv/bin/pip install -U pip setuptools` and then the
 same `pip install --require-hashes -r requirements.lock`. The shared cache stays `/mnt/project-files/shared-data/`.
 `LCCACHE_INDEX_GZIP=1` keeps the merged shared index gzipped, so it fits under the 0.5 GB shared cap (2 Dec 2026).
@@ -78,44 +85,44 @@ from, the cutoffs, the upside-down result), then
 The tool still writes the draft, but it exits 3 and lists any number that is not in the input files or any banned word
 (discovered, confirmed, validated): fix the input or the text, never ship past that warning. Read the draft against the
 raw output before using it; a headline number still comes from the raw file, not from the draft (AGENTS.md). If the
-API is down or the key is missing, write the text yourself and say so in the ledger "Done" line. Setup and limits:
+API is down or the key is missing, write the text yourself and say so in the PR body. Setup and limits:
 docs/PLATFORM_CREDIT.md. Put the length limit in the input file too (intro: 80 words, section 1b).
 
 ## 1. Pick the target by the hour (Derek, 6 Dec 2026: 2 / 1 / 1)
-**Read only what you need from the ledger.** It is long and every run pays to read it. Run
-`grep -n '^## \|^### ' LEDGER.md` to find the sections, then read only: the section your slot uses (below), the
-"Hunch leads" heading lines, and the last 6 entries under "Done". To check a search is not a repeat, `grep` for its
-stars, sample or method in `LEDGER.md`, `LEDGER_DONE_ARCHIVE.md`, `searches/README.md` and `site/content/runs.yaml`
-(same method on the same kind of star in the same region or sample = a repeat); do not read those files whole.
+**Read only your own file.** `python3 tools/hunt_queue.py next` gives the id; read that one file (about 1-2 KB) and
+`python3 tools/hunt_queue.py done --last 6` (the newest finished searches, built from their READMEs). To check a search
+is not a repeat, `grep -ril` for its stars, sample or method in `searches/*/README.md`, `hunts/` and
+`site/content/runs.yaml` (same method on the same kind of star in the same region or sample = a repeat); do not read
+those files whole.
 
-The slot is the run's start hour (UTC) modulo 4:
+The slot is the run's start hour (UTC) modulo 4; `next` applies this table and the fall-through rules for you:
 
 | Slot | Hours (UTC) | Takes, in this order |
 |---|---|---|
-| 0: follow-ups | 00, 04, 08, 12, 16, 20 | NASA leftovers batch (08 and 20 only, once resumed); else a hunch lead or a follow-up line (below) |
-| 1: curiosities | 01, 05, 09, 13, 17, 21 | the oldest open `small` curiosity (section 3d); else as slot 2 |
-| 2 and 3: re-runs | the other 12 | the first unclaimed line under "Re-runs on the new DIPLO"; else the first unclaimed Queue line |
+| 0: follow-ups | 00, 04, 08, 12, 16, 20 | NASA leftovers batch (08 and 20 only, once unblocked); else a small hunch (`hunts/hunches/`) or a `follow-up` queue file, taking turns (below) |
+| 1: curiosities | 01, 05, 09, 13, 17, 21 | the oldest open `small` curiosity (section 3d) with no claim file; else as slot 2 |
+| 2 and 3: re-runs | the other 12 | the first free `rerun` queue file (lowest priority number); else the first free `queue` file |
 
-If the slot's own list is empty, or every line in it is blocked (data down after trying other copies, `large`, needs the
-active fresh scorecard set), fall through: slot 1 to slot 2, slot 0 and slot 2 to the first unclaimed Queue line. If the
-Queue is empty too, invent a genuinely different search and add it as a Queue line first. **Claim before you work:** add
-your "Done" line starting `CLAIMED <UTC>` (or `HUNCH TEST H-NNNN CLAIMED`, `CURIOSITY C-NNNN CLAIMED`, `RERUN CLAIMED`),
-and mark the source line CLAIMED, in one edit. Lines under "Thread work" and "Waiting" are never for hourly runs.
+If the slot's own list is empty, fall through: slot 1 to slot 2, slot 0 and slot 2 to the first free `queue` file. If
+the file `next` gives you turns out to be blocked once you read it (data down after trying other copies, too big, needs
+the active fresh scorecard set), set its `blocked_by` with one line saying why in a tiny PR (or in your results PR) and
+run `next` again. If nothing is free anywhere, invent a genuinely different search, add it with
+`python3 tools/hunt_queue.py new queue --title "..." --body "..."`, and claim it. Files with `who: thread` or a
+`blocked_by` (the old "Thread work" and "Waiting" lists) are never for hourly runs. Claim before you work (section 0).
 
-**Slot 0, follow-ups.** NASA leftovers are paused (3 Dec 2026, until DIPLO 0.9 at the earliest); while paused, the 08 and
-20 UTC runs are ordinary slot-0 runs. Otherwise look at the newest slot-0 line under "Done": if it was a `HUNCH TEST`, take
-the first Queue line that is a follow-up of a named star or lead (it says "Follow-up on" or "deep follow-up"), skipping
-one marked "after H-NNNN" while that hunch is still open; if not, take the oldest open `small` hunch lead
-(`python3 tools/hunch_leads.py list`) and run its TEST exactly as written (section 3c). A hunch test or follow-up never
+**Slot 0, follow-ups.** NASA leftovers are paused (3 Dec 2026; their queue file is blocked until the coordinator clears
+`blocked_by`); while paused, the 08 and 20 UTC runs are ordinary slot-0 runs. Otherwise slot 0 takes turns: after a hunch
+test it takes the first `follow-up` queue file (one marked "after H-NNNN" waits while that hunch is open), after a
+follow-up it takes the oldest open `small` hunch and runs its TEST exactly as written (section 3c). A hunch test or follow-up never
 changes a gate or cutoff; it only measures. A follow-up that needs TRICERATOPS does everything else and queues
 TRICERATOPS (rule 5).
 
 **Slots 2 and 3, re-runs of old discards (DIPLO 0.8 and later).** Past hunts ruled signals out with gates that have since
-changed (0.8.0 widened the flatness test G1_oot's size bar, for example). The ledger section "Re-runs on the new DIPLO"
-lists one past search per line, oldest discards first. If the section is missing or empty, the run builds it instead
-(that counts as the run): from the verdicts table, find signals that failed only a test that changed since their run's
-`code_version` (DIPLO's CHANGELOG says which), group them by search, write one line per search with the star count, and
-re-run the first slice in the time left. A re-run:
+changed (0.8.0 widened the flatness test G1_oot's size bar, for example). The queue files with `slot: rerun`
+list one past search each, oldest discards first (signal lists in `/mnt/project-files/hourly-searches/reruns/`). If none
+is open, the run builds the next set instead (that counts as the run): from the verdicts table, find signals that failed
+only a test that changed since their run's `code_version` (DIPLO's CHANGELOG says which), group them by search, add one
+`new queue --slot rerun` file per search with the star count, and re-run the first slice in the time left. A re-run:
 - uses the same stars and, where they still work, the same scripts (light curves through `tools/hunt_kit.py`), on the
   pinned DIPLO, with the upside-down run and planted fakes like any hunt;
 - reports, star by star, the old verdict next to the new one, and the cutoff from the new upside-down run;
@@ -123,7 +130,8 @@ re-run the first slice in the time left. A re-run:
   the old rows stay as the record of the old method;
 - calls a signal that now passes a lead to be vetted (cheap gates, pixel, LEO-Vetter, literature), never a new find.
 
-**NASA leftovers (when resumed).** `python3 tools/nasa_leftovers.py claim --session <id>` then
+**NASA leftovers (when resumed).** Its queue file stays open for good (one batch per run): do not claim or finish the
+file; the batch claim below is the claim. `python3 tools/nasa_leftovers.py claim --session <id>` then
 `python3 tools/nasa_leftovers.py screen START END`; search the chosen stars with DIPLO from scratch; plant both the usual
 1-4 Earth-radius fakes and 40 sized to each star's noise (`tools/snr_fakes.py`) and report both found fractions with
 their 95% ranges. Write "NASA's automatic search logged it, but it was never listed as a candidate", never "new
@@ -145,7 +153,7 @@ Some Queue lines ask for something no earlier hunt has measured (families of six
 leftover eclipse timing, planets in unstable-looking spots, tilted orbits). There is no DIPLO gate for these, so the
 run builds a small method on the spot. That is allowed, because the method only measures: it never changes a DIPLO
 gate or cutoff (section 2). Before the first star of the real sample, in this order:
-1. **Find a prior search.** Check `searches/README.md` and the ledger "Done" list for the same method on the same kind
+1. **Find a prior search.** Check `searches/README.md` and `python3 tools/hunt_queue.py done` for the same method on the same kind
    of star. If one exists, reuse its scripts: from `tools/` if they were moved there, else copy them into your search folder and say from where.
 2. **Write the lead rule first.** In the README, before any sample result, write what counts as a lead, with the number
    (for example "shared sky motion within 1 km/s and a chance rate under 1%"). Like a hunch's HELD UP IF line, it is
@@ -170,8 +178,8 @@ section 3b as a suggestion; it becomes a gate only through a DIPLO science relea
 
 ## 2. Work cheaply (Derek's standing rule: triage gates first)
 - **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). Such a change is a
-  testing-flow PR with the deep scorecard (AGENTS.md), which does not fit in an hour. Log any weakness under "Findings
-  for the regression-gate baseline scorecard" in `LEDGER.md` instead, and list it in the final report (section 3b).
+  testing-flow PR with the deep scorecard (AGENTS.md), which does not fit in an hour. Log any weakness as a finding
+  file instead (section 3b), and list it in the final report.
 - Follow the repo's `AGENTS.md` and `docs/PROCESS_GUIDE.md`. The toolkit is the installed DIPLO (`import transit`,
   `gates`, `lccache`, `vetting_gates`; the `diplo` command), plus the shared helpers in `tools/`.
 - **Skip stars already on a published list** before searching (Derek, 6 Dec 2026: any list, every Gaia DR4 candidate list
@@ -216,16 +224,21 @@ section 3b as a suggestion; it becomes a gate only through a DIPLO science relea
   by `tools/` gets an entry in `site/content/sources.yaml`. Don't touch `ops/` (the nightly backup owns it), except this
   runbook when you are deliberately changing it.
 - **Local checks (about 2 minutes):** `git fetch -q --tags origin`, then `pytest -q tests/test_site.py`,
-  `python3 tools/frozen.py`, `python3 tools/hunch_leads.py check` and `python3 tools/curiosities.py check`. Do not run
+  `python3 tools/frozen.py`, `python3 tools/hunt_queue.py check`, `python3 tools/hunch_leads.py check` and
+  `python3 tools/curiosities.py check`. Do not run
   the full `pytest tests` locally (it stalls for over 30 minutes on the slow simulated tests): CI runs the results-PR
   tests on the PR. If the run changed anything under `tools/` or `tests/`, also run those test files.
 - If you added or changed a process step, add it to `docs/PROCESS_GUIDE.md` in the same PR.
 - Before writing that NASA never detected a signal, also check NASA's full-frame (TESS-SPOC FFI) detection report at
   MAST (`known.ffi_check`); the bulk TCE lists cover 2-minute targets only (AGENTS.md).
-- Check you still hold the lock (section 0), then open the PR with `gh api repos/derek/transit-trials/pulls ...` (not
+- **Finish your queue file in the same PR:** commit your search work, `git pull --rebase origin main` (so your claim from
+  section 0 is in your copy), then `python3 tools/hunt_queue.py finish <ID> --session <id> --search TTS-NNNN --result
+  "one line: stars searched, outcome, data source used, minutes"` (a hunch also takes `--verdict`), and commit that. If
+  `finish` says the newest claim is another session's, stop (section 0). Then open the PR with `gh api repos/derek/transit-trials/pulls ...` (not
   `gh pr create`). CI merges it when tests pass. Open it as a **draft** if it makes a first public claim of a new
   candidate or sets a `publication` date: those wait for Derek.
-- Append a one-line result to "Done" in `LEDGER.md`: target, stars searched, outcome, PR, data source used, minutes.
+- An idea for a later run goes in as `python3 tools/hunt_queue.py new queue --title ... --body ...` in the same PR (one
+  file per idea; say which scripts to reuse). Never edit the frozen ledger.
 
 ## 3b. Suggested test improvements (Derek, 29 Nov 2026)
 Every hunt's final report (the search README and the closing thread message) ends with a short
@@ -240,13 +253,17 @@ Every hunt's final report (the search README and the closing thread message) end
   the cost is a hunch.
 - **Not a suggestion:** a change that would only rescue this run's own signal (that is the `motivated_by`
   trap, AGENTS.md); an outage, timeout or missing data (those are *unmeasured*, not a test weakness); a
-  weakness the ledger's findings list already has (add your numbers to that line instead of a new one); and
+  weakness that already has a finding file (add your numbers to it instead of a new one, below); and
   anything read off the active fresh scorecard set ([docs/FRESH_SCORECARD.md](../../docs/FRESH_SCORECARD.md)).
-- Copy each item to "Findings for the regression-gate baseline scorecard" in `LEDGER.md` as before.
+- **Each item becomes or joins a finding file** in the same PR: search `grep -il <gate or step> hunts/findings/*.md`;
+  if one already describes the weakness, `python3 tools/hunt_queue.py seen F-NNNN --search TTS-NNNN --note "<your
+  numbers, file>"` (this raises its `seen_count`); otherwise `python3 tools/hunt_queue.py new finding --title "..." --gate
+  <gate> --seen-in TTS-NNNN --body "<the item>"`. When `seen` prints a count of two or more, say so in the closing
+  message so the coordinator sees it.
 - **A hunt never changes a test itself** (section 2). The coordinator reads these lists and starts a fix thread
-  only for a weakness that shows up in two or more independent runs, or one whose cost to real planets is
-  clear on its own (known planets or several planted fakes lost, outside the 95% range). Everything else stays in
-  the ledger. A fix is a testing-flow PR: new calibration file, deep scorecard, nothing worse, and the
+  only for a weakness that shows up in two or more independent runs (`seen_count` 2 or more), or one whose cost to real planets is
+  clear on its own (known planets or several planted fakes lost, outside the 95% range). Everything else stays an open
+  finding file. A fix is a testing-flow PR: new calibration file, deep scorecard, nothing worse, and the
   `motivated_by` row when a particular star prompted it.
 
 ## 3c. What we think: a short "Hunch" section (Derek, 4 Dec 2026)
@@ -258,27 +275,26 @@ speed-only orbits on bright stars probably are not companions."
 - Say it is a **hunch, not a finding**, and keep the numbers tied to the run's own output (name the file).
 - If the run has no hunch, write "Hunch: none this run". Do not invent one.
 
-### Hunch leads in the ledger, and recording whether a hunch held up (Derek, 5 Dec 2026)
+### Hunch leads, and recording whether a hunch held up (Derek, 5 Dec 2026; files since 6 Dec)
 Until now only the Astrobot feed read hunches; no hunt did. Now each real hunch becomes a lead the hourly runs can test.
-- **When you write a real hunch, add its ledger line** under "Hunch leads > Open hunches" in
-  `/mnt/project-files/hourly-searches/LEDGER.md`, in the same edit as your "Done" line. Format, one line:
-  `- H-<your TTS number> [open, small|large] (TTS-NNNN, short name) HUNCH: <one sentence, with the counts> TEST: <a test that can run on public data, with the script or data to start from> HELD UP IF: <the result that would count, with the number or range, written now, before anyone tests it>. (added <date> by TTS-NNNN)`
+- **When you write a real hunch, add its hunch file** in your results PR:
+  `python3 tools/hunt_queue.py new hunch --id H-<your TTS number> --size small|large --raised-by TTS-NNNN --name "<short name>" --body "HUNCH: <one sentence, with the counts> TEST: <a test that can run on public data, with the script or data to start from> HELD UP IF: <the result that would count, with the number or range, written now, before anyone tests it>."`
   `small` = fits one hourly run (about 40 minutes, data already in the cache); `large` = needs a thread or a long run.
-  If the test is already a Queue line, say so in the lead and mark it `large` so nobody runs it twice. "Hunch: none this run" adds no line.
+  If the test is already a queue file, say so in the lead and mark it `large` so nobody runs it twice. "Hunch: none this run" adds no line.
 - **Do not add a lead for something a hunt cannot test** (a hunch about wording or Derek's choices), or one that
   reads off the active fresh scorecard set (AGENTS.md). Gaia DR4 black-hole hits may be leads too, worded as in rule 3.
-- **When a run tests a lead**, put `HUNCH TEST H-NNNN` at the start of its "Done" line, run the TEST exactly as written,
+- **When a run tests a lead** (it claimed the hunch file in section 0), run the TEST exactly as written,
   and add a `## Hunch follow-up` section to its README (above "Suggested test improvements") that names the lead
   (`H-NNNN`, the TTS that had the hunch), says the verdict and gives the numbers with the file they came from and a 95%
   range for any fraction from fewer than about 200 trials. Verdict words: **held up** (the HELD UP IF result happened),
   **did not hold up**, or **inconclusive** (the test was unmeasured, or the numbers are within the range of chance).
   **When in doubt, it is not "held up".** An outage or a missing value is `inconclusive`, never "held up".
-  Then move the lead's line to "Settled hunches":
-  `- H-NNNN [held up|did not hold up|inconclusive] tested in TTS-MMMM (date): <numbers>. Astrobot: pending`.
+  Then finish the hunch file: `python3 tools/hunt_queue.py finish H-NNNN --session <id> --search TTS-MMMM --verdict
+  "held up|did not hold up|inconclusive" --result "<numbers>"` (this sets `astrobot: pending`).
   "Held up" does not make the hunch a finding: it stays a lead until a result passes the vetting tests or a paper.
-- **A follow-up can raise a new hunch.** If the test suggests one, it gets its own README hunch and ledger line as above.
-- Before opening the PR, run `python3 tools/hunch_leads.py check` (exit 0 = every README hunch has a ledger line and
-  every settled line has a follow-up section). Exit 2 means the ledger could not be read: say so, do not skip it quietly.
+- **A follow-up can raise a new hunch.** If the test suggests one, it gets its own README hunch and hunch file as above.
+- Before opening the PR, run `python3 tools/hunch_leads.py check` (exit 0 = every README hunch has a hunch file and
+  every tested hunch has a follow-up section).
 - **Astrobot (ops/astrobot/RULES.md) posts the outcome.** Its "Hunch follow-up" rule reads your `## Hunch follow-up`
   section. Keep it plain and free of anything private, as for the Hunch section.
 - The scheduled task text needs no change: it sends every run to this file.
@@ -301,7 +317,8 @@ are kept in `site/content/curiosities.yaml` (shown on the site's Curiosities pag
 - The planet verdict does not change. A curiosity is never a candidate and never a reason to change a gate or cutoff.
 - If the question is already an open hunch lead, say so in `question` (as C-0006 does for H-0193).
 
-**Following one up (the claimed run).** Its own search folder `searches/TTS-NNNN/` and runs.yaml entry, as for any hunt.
+**Following one up (the claimed run).** `next` gives a curiosity id (C-NNNN) in slot 1; claim it like any file
+(`claim C-NNNN --session <id> --pr` adds `hunts/claims/C-NNNN.md`). Its own search folder `searches/TTS-NNNN/` and runs.yaml entry, as for any hunt.
 Cheapest first:
 1. **Is it already known?** VSX, SIMBAD, the Gaia DR3 variability tables (`vari_classifier_result`,
    `vari_eclipsing_binary`), the TESS eclipsing-binary lists (Prsa 2022, TESS Ten Thousand), ASAS-SN and ZTF variable
@@ -326,10 +343,10 @@ Cheapest first:
 6. A follow-up can raise a new curiosity or a hunch; log it the same way.
 
 ## 4. Tell Derek only when it matters
-- Clean negative or partial run: no message beyond the topic intro (section 1b); the ledger and PR are the record.
+- Clean negative or partial run: no message beyond the topic intro (section 1b); the queue file and PR are the record.
 - A candidate that survives every gate, a curiosity that stays "still odd", or anything that needs Derek's decision:
   one short plain-language message (he is not an astronomer), with the PR link and times in Pacific.
 - Never submit anything outside the project (ExoFOP, VSX, journals, email) without his go-ahead.
 - If the same failure (outage, CI red) hits 3 runs in a row, tell Derek once and say what it's waiting on.
 - GitHub Actions minutes are a budget. If CI refuses to start with a billing or spending-limit message, don't push again
-  to retry: leave the PR open, note it in the ledger line, and tell Derek once.
+  to retry: leave the PR open, say so in the queue file's result, and tell Derek once.

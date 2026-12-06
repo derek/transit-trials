@@ -6,14 +6,18 @@ credit. Searching and vetting did not move: they still run in the scheduled sess
 
 | Job | What moved | How |
 | --- | --- | --- |
-| Nightly ledger review (9:41 PM PT) | The whole review | `python3 tools/platform_llm.py ledger-review --apply` |
+| Nightly hunt-queue review (9:41 PM PT) | The whole review | `python3 tools/platform_llm.py queue-review --apply --pr` (the old `ledger-review --apply` runs it too since 6 Dec 2026) |
 | 4-hourly search | The topic intro, the search README and the closing message | `python3 tools/platform_llm.py writeup --kind intro\|readme\|closing --input FILE...` ([runbook section 0c](../ops/hourly/RUNBOOK.md)) |
 
 What did not move, and why: choosing a target, running the search and judging the result need a model that
 works through the files and tools, so they stay in the scheduled session.
 
 ## Rules the code enforces
-- **The model never rewrites the ledger.** It answers with a list of moves (line id, section, position, reason). The
+- **The model never rewrites a queue file** (since 6 Dec 2026). It answers with moves (id, Q or W, the id it goes
+  after, reason); the script changes only that file's `priority` and `blocked_by`, never moves running, done or thread
+  items, skips bad ids and positions, appends to `hunts/REVIEW_LOG.md` and opens one PR touching only `hunts/`. Stale
+  claims (running over 3 hours) are flagged.
+- **Before 6 Dec 2026: the model never rewrote the ledger.** It answers with a list of moves (line id, section, position, reason). The
   script applies them, never moves a `CLAIMED` line, skips any bad id or position, and writes only if the set of lines
   is unchanged except for a note in front of each moved line. It re-reads the ledger right before writing and again
   10 seconds later, keeps 14 backups in `/mnt/project-files/hourly-searches/backups/`, and waits for the `RUNNING` lock.

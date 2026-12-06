@@ -270,6 +270,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 
 - **Unvetted leads may be public** (Derek, 5 Dec 2026: "Relax the no public post before vetting rule. That doesn't apply anymore."). Ends the earlier rule of no public post (Astrobot or site) about Gaia DR4 black-hole hits or other leads before vetting. A lead may be named, with star IDs, but only as a lead or unvetted signal; the wording rules still hold (never discovered, confirmed or validated; no "planet"). Outreach to astronomers and Zenodo stay Derek's call. Astrobot's "What's next" page ([ops/astrobot/RULES.md](../ops/astrobot/RULES.md)) uses this.
 
+- **One file per lead instead of the ledger** (Derek, 6 Dec 2026: "Yes", to the coordinator's plan after the DIPLO
+  roadmap became Now / Next plus idea files). Queue jobs, hunch leads and suggested test improvements are files in
+  `hunts/`, with history and pull requests; a run claims one through a small PR; the Done list is generated from the
+  search READMEs; findings count the searches that saw them. The ledger is frozen with a pointer; its text is in
+  `hunts/archive/`.
+
 ## Portability
 
 - **The project must survive losing its working system** (28 Nov 2026). Rules, decisions, the schedule,
