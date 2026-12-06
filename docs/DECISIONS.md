@@ -38,8 +38,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   Zenodo record. **Derek uploads to Zenodo himself**; helpers only prepare the bundle. Never switch the
   repository on in Zenodo (that would make every release a permanent DOI). Bundles and their state:
   [RECOVERY.md](RECOVERY.md#zenodo-bundles).
-- **No ExoFOP submissions** (27 Nov 2026): ExoFOP needs a professional affiliation. The route for a Strong
-  candidate is [SHARING.md](SHARING.md), and only with Derek's go-ahead.
+- **ExoFOP is the goal for a Strong candidate** (Derek, 6 Dec 2026: "don't submit to ExoFOP is a bad rule";
+  replaces "No ExoFOP submissions", 27 Nov 2026). Recommending an ExoFOP community TOI (CTOI) is fine, in
+  helpers' write-ups and on pages. ExoFOP still takes a CTOI only once it is published in a refereed journal and
+  needs approved upload access (checked 6 Dec 2026), so the route is [SHARING.md](SHARING.md). Each actual
+  submission or contact stays Derek's call.
 - **No new papers on a helper's own initiative** (27 Nov 2026). Draft one only when Derek asks for that
   paper. Existing drafts (including Trinity's) stay untouched in the project folder `papers-private/`,
   out of the public repo.

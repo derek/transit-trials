@@ -40,7 +40,7 @@ Read this before changing anything. The process is in [docs/PROCESS_GUIDE.md](do
 
 ## Standing decisions, schedule and recovery
 Derek's standing choices, with dates and reasons, are in [docs/DECISIONS.md](docs/DECISIONS.md); read it before starting work. The short version:
-- **Zenodo:** flag Derek whenever a case or result looks worth a Zenodo record; **Derek uploads himself**. No ExoFOP. No outreach to astronomers without his go-ahead.
+- **Zenodo:** flag Derek whenever a case or result looks worth a Zenodo record; **Derek uploads himself**. ExoFOP (a community TOI) is the goal for a Strong candidate and fine to recommend (Derek, 6 Dec 2026); each submission is his call, by the route in [docs/SHARING.md](docs/SHARING.md). No outreach to astronomers without his go-ahead.
 - **Words:** say "vetting tests"; keep courtroom words out of new text. Use each case's code name (`code_name` in case.yaml) next to its catalogue id.
 - **Runs:** cheapest gates first; log every new or changed step in docs/PROCESS_GUIDE.md in the same PR; for runs over 10 minutes, ask Derek once on a decision card (Now / In 3 hours / Tonight from 8 PM Pacific / Helper's choice); no answer in 30 minutes, or nobody watching, means helper's choice: now if someone or something is waiting on it, else tonight ([docs/DECISIONS.md](docs/DECISIONS.md)).
 - **Website:** case pages open with the real sky and TESS pictures, then plain-language cards built from case.yaml; visual changes stay website-only PRs; show Derek samples before rolling out a new look.
