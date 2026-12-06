@@ -18,6 +18,9 @@ Rules it keeps (AGENTS.md):
 - it never deletes a copy: a file that disappears from the project folder stays here, listed
   under "gone from the source" so someone can look.
 
+Before copying, old "Done" lines of the ledger are moved to LEDGER_DONE_ARCHIVE.md beside it (tools/ledger_archive.py;
+--no-archive skips that), so the live ledger hourly runs read stays short.
+
 The project-folder copy stays the one that is edited (several runs write it at once); the repo copy
 is the dated backup. Recovery steps: docs/RECOVERY.md.
 """
@@ -37,7 +40,7 @@ MAX_BYTES = 5 * 1024 * 1024
 
 # (source folder in the project folder, file patterns, destination folder under ops/, recurse?)
 SOURCES = [
-    ('hourly-searches', ['LEDGER.md'], 'hourly', False),
+    ('hourly-searches', ['LEDGER.md', 'LEDGER_DONE_ARCHIVE.md'], 'hourly', False),
     ('discovery-gaia-dr4', ['PLAN.md', 'PROCESS_NOTES.md', 'companion_predictions.md'], 'gaia-dr4', False),
     ('discovery-gaia-dr4/scripts', ['*.py'], 'gaia-dr4/scripts', False),
     # the project's own derived tables; public catalogue downloads (NSS orbits 21 MB, TOI list) are re-fetched instead
@@ -166,7 +169,14 @@ def main(argv=None):
     ap.add_argument('--check', action='store_true', help='only report what would change')
     ap.add_argument('--project', default=PROJECT)
     ap.add_argument('--dest', default=DEST)
+    ap.add_argument('--no-archive', action='store_true', help='do not move old ledger "Done" lines first')
     a = ap.parse_args(argv)
+    ledger = os.path.join(a.project, 'hourly-searches', 'LEDGER.md')
+    if not a.no_archive and os.path.exists(ledger):
+        # keep the live ledger short before backing it up (tools/ledger_archive.py; ops/hourly/RUNBOOK.md section 1)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ledger_archive
+        print('ledger archive:', ledger_archive.run(ledger, check=a.check))
     res = run(a.project, a.dest, check=a.check)
     verb = 'would copy' if a.check else 'copied'
     print(f"{verb}: {len(res['new'])} new, {len(res['changed'])} changed; {len(res['same'])} unchanged")

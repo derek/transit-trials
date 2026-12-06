@@ -10,6 +10,8 @@ Shared code, one module per job. Cutoffs are never written in here; they come fr
 | `ml_opinion.py` | NASA's ExoMiner++ score for a case's signal (information only, the peer of TRICERATOPS): finds NASA's detection at our period, runs NASA's container, writes `data/ml_opinion.json` and the case.yaml lines |
 | `nasa_leftovers.py` | Chooses stars for the NASA leftovers hunts: stars NASA's full-frame search flagged that never became a TOI or CTOI. Its screen settings only pick which stars to search; DIPLO judges every signal ([PROCESS_GUIDE](../docs/PROCESS_GUIDE.md), Step 3) |
 | `blindkit.py` | Blind-test kit: reads only allow-listed Gaia tables, strips names from pre-DR4 inputs, seals predictions (SHA-256 registry in `docs/blind_tests/`), scores them by a fixed rule, keeps the calibration log ([docs/BLIND_TESTS.md](../docs/BLIND_TESTS.md)) |
+| `hunt_kit.py` | Hourly hunts' light curves: which stars have TESS-SPOC / QLP files, our own TESScut photometry on the target's pixel for the rest, and a loader so DIPLO's vetting sees the same curve (ops/hourly/RUNBOOK.md section 2). Measures only |
+| `ledger_archive.py` | Moves old "Done" lines of the hourly ledger into `LEDGER_DONE_ARCHIVE.md` beside it; run nightly by `backup_state.py` |
 | `provenance.py` | Writes `provenance.json` (git commit, input and cutoff hashes, packages, model) next to a run's output |
 | `lccache.py` | Snapshot of the project's shared download cache ([docs/data-cache.md](../docs/data-cache.md)) |
 | `verdicts.py`, `verdicts/tests.csv` | Snapshot of the shared test-results table and its fixed test names ([docs/verdicts.md](../docs/verdicts.md)) |

@@ -1,61 +1,69 @@
 # Hourly search runbook
 
-## Standing rules (Derek, 4 Dec 2026): read these first
+Revised 6 Dec 2026 (thread "Review and tighten the hunt runbook", Derek chose the 2/1/1 split): fixed hour slots replace
+the Gaia focus, the lock has a heartbeat, the install and test steps are one command each, and runs read only the parts
+of the ledger they need.
+
+## Standing rules (Derek): read these first
 1. **When in doubt, downgrade.** Every tier decision goes to the lower tier if the evidence is unclear.
-2. **Wording:** say *candidate*, *signal*, *archival analysis* or *vetting tests*. Never "discovered", "confirmed" or
-   "validated" (AGENTS.md). Never call anything a planet or give it a "b" name.
-3. **Gaia black-hole hits stay out of public text until vetted.** No topic intro, README, runs.yaml text, live-feed
-   post or ledger-quote naming a Gaia black-hole hit before the vetting tests are finished; Zenodo comes first and
-   outreach is Derek's call.
+2. **Wording:** say *candidate*, *signal*, *lead*, *archival analysis* or *vetting tests*. Never "discovered",
+   "confirmed" or "validated" (AGENTS.md). Never call anything a planet or give it a "b" name.
+3. **Unvetted leads may be public, worded as leads** (Derek, 5 Dec 2026; this replaced the 4 Dec "black-hole hits stay
+   private" rule). That includes Gaia DR4 black-hole hits: star ids allowed, always called a lead or unvetted signal.
+   Outreach, Zenodo and anything sent outside the project stay Derek's call.
 4. **Never name the project lead** in anything public (site, README, runs.yaml, live feed, PR text): write "the project lead".
-5. **TRICERATOPS runs locally** (the Modal route was never set up; do not use it). It takes about 70 minutes per star.
-   If it would not finish inside the time box (section 2), record that star's TRICERATOPS result as **unmeasured** in
-   the verdicts table and the README, and queue a follow-up line in the ledger. An unfinished or skipped TRICERATOPS
-   run is never a pass and never counts as "no false-positive risk".
+5. **No TRICERATOPS in an hourly run** (6 Dec 2026). It takes about 70 minutes a star and needs about 14 GB of memory,
+   so it never fits the 55-minute box (TTS-0207 was killed for memory). Record it as **unmeasured** in the verdicts table
+   and the README, and add the star to the "TRICERATOPS queue" line under "Thread work" in the ledger (create the line if
+   it is missing). An unfinished or skipped TRICERATOPS run is never a pass.
 6. **If an archive times out or is down, use another copy of the same data** before calling a result unmeasured:
-   ESA vs Heidelberg for Gaia, MAST vs another archive, the bulk files, or the shared cache
+   ESA vs Heidelberg for Gaia, MAST vs another archive, VizieR mirrors, the bulk files, or the shared cache
    (`/mnt/project-files/shared-data/`). Use only a copy of the same data release, and say which source answered in the
    README and the ledger "Done" line. Only when every source fails is it unmeasured (AGENTS.md, 3 Dec 2026).
+7. **Times in Pacific** in anything Derek reads (messages, README prose). Ledger lines and the lock keep UTC.
+8. **No new Claude Platform spend.** Only the three short write-ups of section 0c use it.
 
-## Schedule
-Derek asked (2026-11-26) for a new search on a fresh target each time. The cadence has changed several times
-(3 hours on 29 Nov, hourly on 30 Nov, every 4 hours on 3 Dec) and **since 4 Dec 2026 it is hourly again, at 37 past**
-(every hour at :37 UTC; the first one is 15:37 UTC, 7:37 AM Pacific). A scheduled task (docs/SCHEDULE.md) starts a
-fresh session each time and points it at this file. Because the cadence is shorter than a long hunt, **the step 0
-lock matters**: a run that finds a live lock stops quietly and the next one comes an hour later. The folder and file
-names say "hourly"; "hourly run" below means one of these runs.
+## Schedule and where things live
+A scheduled task ("Star Search", docs/SCHEDULE.md) starts a fresh session every hour at 37 past and points it here.
+**This file (`ops/hourly/RUNBOOK.md`, main branch) is the one true copy**; change runs by changing it in a pull request
+(a results PR), not the task text. Where the task text and this file differ, this file wins: the task text is older.
 
-**This file (`ops/hourly/RUNBOOK.md` in derek/transit-trials, main branch) is the one true copy
-since 28 Nov 2026.** `/mnt/project-files/hourly-searches/RUNBOOK.md` is only a pointer here. To
-change how hourly runs behave, change this file in a pull request (a results PR: CI runs the quick
-tests), not the scheduled task and not the pointer.
+Working files stay in the project folder `/mnt/project-files/hourly-searches/`: the ledger `LEDGER.md` (several runs and
+threads write it, last write wins), its archive `LEDGER_DONE_ARCHIVE.md` (old "Done" lines, moved there nightly by
+`tools/ledger_archive.py`), and the lock file `RUNNING`. The nightly backup copies both ledger files to `ops/hourly/`;
+never edit those repo copies.
 
-**Working files stay in the project folder:** the ledger `/mnt/project-files/hourly-searches/LEDGER.md`
-(several runs and threads claim lines in it, so it must be one shared, instantly-updated file) and
-the lock file `RUNNING` there. A nightly backup copies the ledger to `ops/hourly/LEDGER.md` in the
-repo; **never edit that repo copy**, it is overwritten each night. If the project folder is ever
-lost, restore the ledger from that copy (docs/RECOVERY.md).
+## 0. Only one run at a time
+The lock file `RUNNING` holds one line: `start=<UTC> session=<your session id> beat=<UTC>`.
+- **Live lock: stop quietly** (no message, no PR) if `beat` is under 30 minutes old and `start` under 100 minutes old.
+  A lock with no `beat=` (old format) is live while `start` is under 100 minutes old.
+- **Stale lock: take it over** otherwise, and note "stale lock taken over from <session>" in your ledger "Done" line.
+- To take the lock, write the line, re-read it about 10 s later (network folder; last write wins), and go on only if it
+  still holds your session id.
+- **Heartbeat.** Right after taking the lock, start a background loop that refreshes `beat=` every 10 minutes:
+  `(while sleep 600; do grep -q "session=$SID" "$LOCK" && sed -i "s/beat=[^ ]*/beat=$(date -u +%FT%H:%MZ)/" "$LOCK" || exit; done) &`
+  (run it with the Bash tool's background option). If the session is paused, the beat stops and the next run takes over.
+- **Check you still own the lock before every shared write**: the ledger "Done" edit, verdict rows, the push and the PR.
+  If `RUNNING` no longer holds your session id, another run took over while you were paused (the 11:42 UTC run of
+  6 Dec came back after 2 hours and duplicated TTS-0207). Then stop: mark any verdict rows you wrote with
+  `vd.supersede()`, push nothing, open no PR, and add one ledger "Done" line saying so.
+- Delete `RUNNING` when you finish, also when you stop early or fail (only if it still holds your id).
 
-## 0. Only one run at a time (skip if the previous run is still going)
-- Look at `/mnt/project-files/hourly-searches/RUNNING`. If it exists and its start time is
-  less than 100 minutes old, another run is still working: **stop now, quietly** (no message,
-  no PR). This keeps runs from piling up and costing double. A run is never queued for later: the
-  next one comes at its normal time.
-- A lock older than 100 minutes is left over from a run that crashed (runs stop by 55 minutes):
-  take it over, and note "stale lock taken over" in your ledger "Done" line.
-- Otherwise write `RUNNING` with the current UTC time and your session id, re-read it ~10 s
-  later (network folder; last write wins), and continue only if it still holds your id.
-- Delete `RUNNING` when you finish, also when you stop early or fail.
-
-## 0b. Install the toolkit (DIPLO, pinned)
-Since 30 Nov 2026 the toolkit is the DIPLO version pinned in `requirements.lock`, not a folder in `tools/`.
-Before searching, in the repository checkout: `pip install --require-hashes -r requirements.lock && diplo-setup`.
-`python3 -c "import transit; print(transit.__version__)"` must print the pinned version (0.1.0); if it does not,
-or `import transit` fails, stop and say so in the ledger (never run on another version). The shared cache stays
-`/mnt/project-files/shared-data/`, set by the same `LCCACHE_*` variables as before.
-Before any run, also `export LCCACHE_INDEX_GZIP=1` (from DIPLO 0.4.0, Derek's choice of 2 Dec 2026): the merged
-shared index is written gzipped, about 15x smaller, so it fits under the 0.5 GB shared cap. Every reader on
-0.4.0 takes both formats, so nothing is lost if a merge writes plain CSV instead.
+## 0b. Install the toolkit (about 1 minute)
+If `/opt/dv/bin/python -c "import transit; print(transit.__version__)"` already prints the pinned version (the
+environment's setup script may have installed it), skip to the `export` line. Otherwise, in the repository checkout,
+use this command first; the plain system `pip install` fails in the cloud containers
+(Debian's setuptools cannot build fbpca, memoization and oktopus), so do not try it:
+```bash
+uv venv -q -p 3.13 /opt/dv && VIRTUAL_ENV=/opt/dv uv pip install -q --require-hashes -r requirements.lock \
+  && /opt/dv/bin/diplo-setup && VIRTUAL_ENV=/opt/dv uv pip install -q -r site/requirements.txt pytest
+export PATH=/opt/dv/bin:$PATH LCCACHE_INDEX_GZIP=1
+python3 -c "import transit; print(transit.__version__)"; grep '^diplo==' requirements.lock
+```
+The two versions must match; if they do not, or `import transit` fails, stop and say so in the ledger (never run on
+another version). If `uv` is missing: `python3 -m venv /opt/dv && /opt/dv/bin/pip install -U pip setuptools` and then the
+same `pip install --require-hashes -r requirements.lock`. The shared cache stays `/mnt/project-files/shared-data/`.
+`LCCACHE_INDEX_GZIP=1` keeps the merged shared index gzipped, so it fits under the 0.5 GB shared cap (2 Dec 2026).
 
 ## 0c. Write-ups go through the Platform credit (Derek, 4 Dec 2026)
 The searching and judging stay in this session. The three pieces of prose a run writes (topic intro, search README,
@@ -67,68 +75,66 @@ The tool still writes the draft, but it exits 3 and lists any number that is not
 (discovered, confirmed, validated): fix the input or the text, never ship past that warning. Read the draft against the
 raw output before using it; a headline number still comes from the raw file, not from the draft (AGENTS.md). If the
 API is down or the key is missing, write the text yourself and say so in the ledger "Done" line. Setup and limits:
-docs/PLATFORM_CREDIT.md.
+docs/PLATFORM_CREDIT.md. Put the length limit in the input file too (intro: 80 words, section 1b).
 
-## 1. Pick a fresh target
-- **NASA leftovers batches are PAUSED (Derek, 3 Dec 2026).** Four batches in a row (TTS-0137, 0145, 0149, 0154) found
-  only 2-12 of 40 planted planets, so a clean negative there says little. Until a thread finds out why (ledger
-  "Thread work") and Derek resumes them, runs in the 02, 08, 14 and 20 UTC hours pick a target like any other run
-  (below). Do not claim a batch. The steps below are kept for when they resume. When they resume, they run at most
-  2 a day, in the 08 and 20 UTC runs, not every hour. Why recovery was low, and what changed in
-  the screen, is in docs/nasa_leftovers_fakes/README.md (3 Dec 2026). When they resume, plant two sets of fakes:
-  the usual 1-4 Earth radii, and 40 sized to each star's noise with `tools/snr_fakes.py` (in the work folder:
-  `python3 <repo>/tools/snr_fakes.py sample.csv K N PER SEED` writes run/snr_fakes_K.jsonl, then `--summary run/snr_fakes_*.jsonl`). Report both
-  found fractions with their 95% ranges; the second one says how weak a clean negative is.
-- *(Paused)* **NASA leftovers batch (Derek, 2 Dec 2026).** Once resumed, runs that start in the 08 or 20 UTC hour
-  (midnight and noon Pacific) take a NASA leftovers batch instead of anything below, Gaia focus included. These are stars
-  NASA's full-frame search (TESS-SPOC) flagged that never became a TOI or CTOI; Ember was one. Steps:
-  `python3 tools/nasa_leftovers.py claim --session <your session id>` prints the batch's pool rows, then
-  `python3 tools/nasa_leftovers.py screen START END` reads NASA's report for each star and writes
-  `/mnt/project-files/hourly-searches/nasa-leftovers/batch_START_END.json` with its planet-like stars (about 12 of
-  400). Search those stars with DIPLO from scratch, upside-down run included, like any other hunt; NASA's numbers
-  only chose them. Every survivor's NASA lists check will say NASA logged the dip: that is expected, so write
-  "NASA's automatic search logged it, but it was never listed as a candidate", never "new detection". Record the
-  pool rows in the ledger "Done" line and the search README. If `pool.csv` is missing, rebuild it with
-  `python3 tools/nasa_leftovers.py build` (about 5 minutes) before claiming.
-- Read `/mnt/project-files/hourly-searches/LEDGER.md`, project memory, `searches/README.md` and `site/content/runs.yaml`
-  in derek/transit-trials. Never repeat a search already listed there (same method on the
-  same kind of star in the same region/sample).
-- **Hunch leads (Derek, 5 Dec 2026), at most one run in four.** `LEDGER.md` has a section "Hunch leads": one line per
-  hunch that an earlier hunt wrote in its README (section 3c). First look at the last three hunt lines under "Done"
-  (skip review and thread lines). If none of them starts with `HUNCH TEST`, take the oldest open lead marked `small`
-  (`python3 tools/hunch_leads.py list`) instead of the Gaia focus or Queue line, and claim it by putting `CLAIMED <UTC time>`
-  at the start of its line (as for any ledger line) before you start. Otherwise skip hunch leads this run, so they never crowd out the queue.
-  Skip a lead whose data are down (try another copy of the data first, section 0 rule 6), whose test needs the
-  active fresh scorecard set, or that is marked `large` (a thread takes those). The lead's own TEST and HELD UP IF
-  lines are the plan: run the test as written, do not change what counts as "held up" after seeing the numbers.
-  A hunch test never changes a gate or cutoff (section 2); it only measures.
-- **Curiosities (Derek, 6 Dec 2026), at most one run in four.** Odd things that are not planets (section 3d) are listed in
-  `site/content/curiosities.yaml`. If this run did not take a hunch lead and none of the last three hunt lines under
-  "Done" starts with `CURIOSITY`, take the oldest open `small` curiosity that is not marked CLAIMED
-  (`python3 tools/curiosities.py list`) instead of the Gaia focus or Queue line, and claim it by starting your "Done" line
-  with `CURIOSITY C-NNNN CLAIMED <UTC time>` before you start. With the hunch rule this gives roughly hunch, curiosity,
-  queue, queue. Skip a curiosity whose data are down (try another copy first, section 0 rule 6) or that is `large`.
-  How to follow one up: section 3d.
-- Until 2026-12-09: first take the first unclaimed [hourly] line under "Gaia focus" in `LEDGER.md`
-  (section A only before 2026-12-02 12:00 UTC, section B only after). Otherwise:
-- Lines under "Thread work" and "Waiting" in `LEDGER.md` are not for hourly runs (big jobs for a
-  dedicated thread; ideas blocked on data or a fix). A nightly review keeps the Queue balanced.
-- Take the first idea under "Queue" in `LEDGER.md` that is not claimed. If the queue is
-  empty, invent a new one that is genuinely different and add it.
-- An idea too big for ~40 minutes: do one slice (one sky region, one magnitude range,
-  first N stars by brightness) and put the rest back in the queue as new lines.
-- Move the line to "Done" with `CLAIMED <UTC time>` before you start the work.
+## 1. Pick the target by the hour (Derek, 6 Dec 2026: 2 / 1 / 1)
+**Read only what you need from the ledger.** It is long and every run pays to read it. Run
+`grep -n '^## \|^### ' LEDGER.md` to find the sections, then read only: the section your slot uses (below), the
+"Hunch leads" heading lines, and the last 6 entries under "Done". To check a search is not a repeat, `grep` for its
+stars, sample or method in `LEDGER.md`, `LEDGER_DONE_ARCHIVE.md`, `searches/README.md` and `site/content/runs.yaml`
+(same method on the same kind of star in the same region or sample = a repeat); do not read those files whole.
 
-## 1b. Describe the topic first (Derek, 29 Nov 2026)
-- Right after claiming the line, post one short plain-language message in the run's thread describing the
-  topic (draft it with `writeup --kind intro`, section 0c): what kind of object or signal the hunt looks for, why it is interesting, and how the search works
-  (what the cheap tests and the upside-down check do). Derek is not an astronomer; no jargon without a
-  one-line explanation. This intro is the one message every run sends, even a run that ends as a clean
-  negative; after it, section 4 below decides whether to write again.
-- **Save the intro with the search (Derek, 30 Nov 2026).** Put the same intro in the search's entry in
-  `site/content/runs.yaml` as `intro: {what, why, how}` (what it looks for / why it matters / how it works),
-  edited for the page: "we" rather than "I", no "I'll write again" line. The search's web page shows it under
-  "About this search", and the site build stops on a search without one (site/README.md, "Adding a search").
+The slot is the run's start hour (UTC) modulo 4:
+
+| Slot | Hours (UTC) | Takes, in this order |
+|---|---|---|
+| 0: follow-ups | 00, 04, 08, 12, 16, 20 | NASA leftovers batch (08 and 20 only, once resumed); else a hunch lead or a follow-up line (below) |
+| 1: curiosities | 01, 05, 09, 13, 17, 21 | the oldest open `small` curiosity (section 3d); else as slot 2 |
+| 2 and 3: re-runs | the other 12 | the first unclaimed line under "Re-runs on the new DIPLO"; else the first unclaimed Queue line |
+
+If the slot's own list is empty, or every line in it is blocked (data down after trying other copies, `large`, needs the
+active fresh scorecard set), fall through: slot 1 to slot 2, slot 0 and slot 2 to the first unclaimed Queue line. If the
+Queue is empty too, invent a genuinely different search and add it as a Queue line first. **Claim before you work:** add
+your "Done" line starting `CLAIMED <UTC>` (or `HUNCH TEST H-NNNN CLAIMED`, `CURIOSITY C-NNNN CLAIMED`, `RERUN CLAIMED`),
+and mark the source line CLAIMED, in one edit. Lines under "Thread work" and "Waiting" are never for hourly runs.
+
+**Slot 0, follow-ups.** NASA leftovers are paused (3 Dec 2026, until DIPLO 0.9 at the earliest); while paused, the 08 and
+20 UTC runs are ordinary slot-0 runs. Otherwise look at the newest slot-0 line under "Done": if it was a `HUNCH TEST`, take
+the first Queue line that is a follow-up of a named star or lead (it says "Follow-up on" or "deep follow-up"), skipping
+one marked "after H-NNNN" while that hunch is still open; if not, take the oldest open `small` hunch lead
+(`python3 tools/hunch_leads.py list`) and run its TEST exactly as written (section 3c). A hunch test or follow-up never
+changes a gate or cutoff; it only measures. A follow-up that needs TRICERATOPS does everything else and queues
+TRICERATOPS (rule 5).
+
+**Slots 2 and 3, re-runs of old discards (DIPLO 0.8 and later).** Past hunts ruled signals out with gates that have since
+changed (0.8.0 widened the flatness test G1_oot's size bar, for example). The ledger section "Re-runs on the new DIPLO"
+lists one past search per line, oldest discards first. If the section is missing or empty, the run builds it instead
+(that counts as the run): from the verdicts table, find signals that failed only a test that changed since their run's
+`code_version` (DIPLO's CHANGELOG says which), group them by search, write one line per search with the star count, and
+re-run the first slice in the time left. A re-run:
+- uses the same stars and, where they still work, the same scripts (light curves through `tools/hunt_kit.py`), on the
+  pinned DIPLO, with the upside-down run and planted fakes like any hunt;
+- reports, star by star, the old verdict next to the new one, and the cutoff from the new upside-down run;
+- marks old rows with `vd.supersede()` only when the old gate was replaced because it was too strict (AGENTS.md); else
+  the old rows stay as the record of the old method;
+- calls a signal that now passes a lead to be vetted (cheap gates, pixel, LEO-Vetter, literature), never a new find.
+
+**NASA leftovers (when resumed).** `python3 tools/nasa_leftovers.py claim --session <id>` then
+`python3 tools/nasa_leftovers.py screen START END`; search the chosen stars with DIPLO from scratch; plant both the usual
+1-4 Earth-radius fakes and 40 sized to each star's noise (`tools/snr_fakes.py`) and report both found fractions with
+their 95% ranges. Write "NASA's automatic search logged it, but it was never listed as a candidate", never "new
+detection". Details: docs/PROCESS_GUIDE.md step 3 and docs/nasa_leftovers_fakes/README.md.
+
+The Gaia focus (28 Nov to 9 Dec) ended early: its last list, B28, finished on 6 Dec with TTS-0208. Gaia section lines
+still open are treated like Queue lines. An idea too big for about 40 minutes: do one slice and put the rest back in the
+Queue as new lines that name the scripts to reuse.
+
+## 1b. Describe the topic first, briefly (Derek, 29 Nov 2026)
+Right after claiming, post one plain-language message in the run's thread: **at most 80 words, three sentences**: what
+the hunt looks for, why it is interesting, how the search checks itself (cheap tests, upside-down copy, planted fakes).
+No jargon without a short explanation; Derek is not an astronomer. Draft it with `writeup --kind intro` (section 0c).
+This is the one message every run sends; section 4 decides whether to write again. Put the same text in the search's
+`site/content/runs.yaml` entry as `intro: {what, why, how}`, edited for the page ("we", not "I"); the site build needs it.
 
 ## 1c. A new kind of search: build the method before the sample (Derek, 5 Dec 2026)
 Some Queue lines ask for something no earlier hunt has measured (families of six or more stars, a fourth body in
@@ -136,7 +142,7 @@ leftover eclipse timing, planets in unstable-looking spots, tilted orbits). Ther
 run builds a small method on the spot. That is allowed, because the method only measures: it never changes a DIPLO
 gate or cutoff (section 2). Before the first star of the real sample, in this order:
 1. **Find a prior search.** Check `searches/README.md` and the ledger "Done" list for the same method on the same kind
-   of star. If one exists, reuse its scripts (copy them into your search folder and say from where).
+   of star. If one exists, reuse its scripts: from `tools/` if they were moved there, else copy them into your search folder and say from where.
 2. **Write the lead rule first.** In the README, before any sample result, write what counts as a lead, with the number
    (for example "shared sky motion within 1 km/s and a chance rate under 1%"). Like a hunch's HELD UP IF line, it is
    not changed after seeing the numbers. If you must change it, keep the first rule and report both.
@@ -159,46 +165,61 @@ results PR, no science change), so later runs share one copy. A method that shou
 section 3b as a suggestion; it becomes a gate only through a DIPLO science release.
 
 ## 2. Work cheaply (Derek's standing rule: triage gates first)
-- **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). The
-  "never get worse" scorecard is merged (PR #31), so such a change is now a testing-flow PR with the deep
-  scorecard (AGENTS.md), which does not fit in an hour. Log any weakness you find under "Findings for the
-  regression-gate baseline scorecard" in `LEDGER.md` instead, and list it in the final report (section 3b).
-- Clone derek/transit-trials (shallow) and follow its `AGENTS.md` and `docs/PROCESS_GUIDE.md`.
-  Use the installed DIPLO toolkit from step 0b (`import transit`, the `diplo` command) and the remaining shared
-  helpers in `tools/`. The scheduled task's own text still says "the shared toolkit in tools/": since 30 Nov 2026
-  that means the DIPLO pin (`tools/transit`, `gates.py`, `vetting_gates.py` and `lccache.py` now come from the
-  installed package).
-- Before testing any star, check the verdicts table (`import verdicts as vd`,
-  `/mnt/project-files/shared-data/verdicts/`); skip stars already settled for that test.
-  Get all data through the cache (`/mnt/project-files/shared-data/`, `import lccache`).
-- Order: cheapest gates first (catalogue cross-match, known TOIs/EBs, crowding, odd-even,
-  secondary eclipse), expensive steps (pixel tests, injections, TRICERATOPS) only for what
-  survives. Set cutoffs from an upside-down (null) run on the same sample.
-- **Gaia edge-on eclipse slices (line B24, fixed 5 Dec 2026):** after copying the latest slice's scripts, copy
-  `tools/gaia_edgeon/scripts/{cat40,classify,s05}.py` over the three of the same name (README there). They read the TESS Ten Thousand
-  vetted list (Kostov+2025 table3) and the SuperWASP list by TIC/position, name the VizieR mirror used, and keep
-  an upside-down copy that is clearly weaker than the real signal from failing the triage rule. Still run `tools/literature.py` on every lead.
-- Time box: aim to finish in 40 minutes, hard stop at 55. If you run out of time, record
-  what was done as a partial run and queue the remainder.
+- **An hourly run does not change search or vetting checks** (gates, cutoffs, toolkit vetting code). Such a change is a
+  testing-flow PR with the deep scorecard (AGENTS.md), which does not fit in an hour. Log any weakness under "Findings
+  for the regression-gate baseline scorecard" in `LEDGER.md` instead, and list it in the final report (section 3b).
+- Follow the repo's `AGENTS.md` and `docs/PROCESS_GUIDE.md`. The toolkit is the installed DIPLO (`import transit`,
+  `gates`, `lccache`, `vetting_gates`; the `diplo` command), plus the shared helpers in `tools/`.
+- **Skip stars already on a published list** before searching (Derek, 6 Dec 2026: any list, every Gaia DR4 candidate list
+  included). When `tools/prefilter.py` is on main (thread "Skip already-listed stars before hunting"), run it on the
+  sample first and keep its `already_listed.csv` in the search folder; until then run `known.for_star` on each star
+  before searching. In the B28 list, 5 of about 70 measured stars were already in Roth et al. 2026 (T16).
+- **Light curves: `tools/hunt_kit.py`** (6 Dec 2026). `hunt_kit.py sources sample.csv` says which stars have a TESS-SPOC
+  or QLP light curve; `hunt_kit.py tesscut data/sources.json` makes our own full-frame light curves for the rest, with the
+  aperture on the target's own pixel; `hk.load(tic, tesscut_dir)` gives the search the same curve, and
+  `with hk.loader_for_pipeline(tesscut_dir):` lets DIPLO's `triage_star` and `deep_periodic` vet that same curve. Do not
+  copy loader or TESScut scripts from older search folders: the TTS-0205..0208 copies put the aperture on the brightest
+  middle pixel, which can be a neighbour (TIC 332506555 read ~1,100 ppm there, ~15,000 ppm on its own pixel).
+  Keep the TESScut folder in place until the deep tests end (their worker processes reload the curve).
+- **Own-photometry depth check.** For a signal found in our own TESScut curve, compare its depth with the catalogue's
+  (Gaia's, a TOI's) or with a 1-pixel aperture on the target. A ratio outside about 0.5-2 means a neighbour's light is
+  mixed in: the signal is unmeasured until the pixel test settles where it is.
+- Before testing any star, check the verdicts table (`import verdicts as vd`, `/mnt/project-files/shared-data/verdicts/`)
+  and skip stars already settled for that test. Get all data through `lccache` (shared cache first).
+- Order: cheapest gates first (catalogue cross-match, known TOIs/EBs, crowding, odd-even, secondary eclipse); pixel tests,
+  injections and LEO-Vetter only for what survives; TRICERATOPS never here (rule 5). Set cutoffs from an upside-down
+  (null) run on the same sample. Gates: the newest `periodic_gates_vN` and `deep_tests_vN` shipped with the pinned DIPLO
+  (on 0.8.0: `periodic_gates_v10`, `deep_tests_v9`). Skip any signal row with a non-empty `dup_of` (it reuses a stronger
+  signal's dips). A giant-sized dip that fails only the size gate G3 is a lead, never a pass.
+- **Planted fakes decide what a negative means.** Report the found fraction of planted fakes per brightness bin (about
+  0.5 mag wide) with its 95% range. Stars in a bin where fewer than 1 in 4 fakes came back are **too faint to tell**:
+  list them as unmeasured for this search in the README and runs.yaml funnel, and do not count them in a clean negative
+  (TTS-0203..0208 found only 3-4 of 12-13 fakes at G 13.4-14.9).
+- **Gaia edge-on eclipse slices (line B24):** after copying the latest slice's scripts, copy
+  `tools/gaia_edgeon/scripts/{cat40,classify,s05}.py` over the three of the same name (README there).
+- **New kind of search:** section 1c. When a set of per-run scripts has been used twice, move it into `tools/` (as
+  `tools/hunt_kit.py` and `tools/gaia_edgeon/` were) in a results PR, so later runs share one copy.
+- Time box: aim to finish in 40 minutes, hard stop at 55. If you run out of time, record a partial run and queue the rest.
 - Append one verdicts row per star and test (`vd.Run(...)`), including `unmeasured` ones.
 
 ## 3. Record
-- Commit to a new branch in derek/transit-trials: the search folder
-  `searches/TTS-NNNN/` (plain-language README, provenance.json; the next number from
-  `python3 site/tools/new_case_ids.py --next-search`), a `runs.yaml` entry with the same `number:`,
-  and `cases/TTC-NNNN/` (`--next-case`) with `case.yaml` for anything that survives (layout since PR #125, 28 Nov 2026). Run `pytest tests` and
-  `python3 tools/frozen.py` first. Don't touch `ops/` in your PR (the nightly backup owns it), except
-  this runbook when you are deliberately changing it.
-- If you added or changed a process step, add it to `docs/PROCESS_GUIDE.md` in the same PR
-  (Derek's standing rule: log every new or changed step).
-- Start the run's `runs.yaml` funnel with "Stars searched" (it feeds the homepage's stars-per-day figure), and
-  if the run used an archive new to `tools/`, add it to `site/content/sources.yaml` (the build fails otherwise).
-- Before writing that NASA never detected a signal, also check NASA's full-frame (TESS-SPOC FFI) detection
-  report for the star at MAST; the toolkit reads only the TCE lists (see AGENTS.md).
-- Open the PR with `gh api repos/derek/transit-trials/pulls ...` (not `gh pr create`). CI
-  merges it automatically when tests pass. Open it as a **draft** instead if it makes a
-  first public claim of a new candidate or sets a `publication` date: those wait for Derek.
-- Append a one-line result to "Done" in `LEDGER.md`: target, stars searched, outcome, PR.
+- Commit to a new branch (`git checkout -B <branch>`; check `git status -sb`): the search folder `searches/TTS-NNNN/`
+  (plain-language README, provenance.json; number from `python3 site/tools/new_case_ids.py --next-search`, checked again
+  just before committing because numbers race), a `runs.yaml` entry with the same `number:` whose funnel starts with
+  "Stars searched", and `cases/TTC-NNNN/` (`--next-case`) with `case.yaml` for anything that survives. A new archive used
+  by `tools/` gets an entry in `site/content/sources.yaml`. Don't touch `ops/` (the nightly backup owns it), except this
+  runbook when you are deliberately changing it.
+- **Local checks (about 2 minutes):** `git fetch -q --tags origin`, then `pytest -q tests/test_site.py`,
+  `python3 tools/frozen.py`, `python3 tools/hunch_leads.py check` and `python3 tools/curiosities.py check`. Do not run
+  the full `pytest tests` locally (it stalls for over 30 minutes on the slow simulated tests): CI runs the results-PR
+  tests on the PR. If the run changed anything under `tools/` or `tests/`, also run those test files.
+- If you added or changed a process step, add it to `docs/PROCESS_GUIDE.md` in the same PR.
+- Before writing that NASA never detected a signal, also check NASA's full-frame (TESS-SPOC FFI) detection report at
+  MAST (`known.ffi_check`); the bulk TCE lists cover 2-minute targets only (AGENTS.md).
+- Check you still hold the lock (section 0), then open the PR with `gh api repos/derek/transit-trials/pulls ...` (not
+  `gh pr create`). CI merges it when tests pass. Open it as a **draft** if it makes a first public claim of a new
+  candidate or sets a `publication` date: those wait for Derek.
+- Append a one-line result to "Done" in `LEDGER.md`: target, stars searched, outcome, PR, data source used, minutes.
 
 ## 3b. Suggested test improvements (Derek, 29 Nov 2026)
 Every hunt's final report (the search README and the closing thread message) ends with a short
@@ -239,7 +260,7 @@ Until now only the Astrobot feed read hunches; no hunt did. Now each real hunch 
   `small` = fits one hourly run (about 40 minutes, data already in the cache); `large` = needs a thread or a long run.
   If the test is already a Queue line, say so in the lead and mark it `large` so nobody runs it twice. "Hunch: none this run" adds no line.
 - **Do not add a lead for something a hunt cannot test** (a hunch about wording or Derek's choices), or one that
-  reads off the active fresh scorecard set (AGENTS.md). Black-hole hits from Gaia DR4 stay out, as in rule 3.
+  reads off the active fresh scorecard set (AGENTS.md). Gaia DR4 black-hole hits may be leads too, worded as in rule 3.
 - **When a run tests a lead**, put `HUNCH TEST H-NNNN` at the start of its "Done" line, run the TEST exactly as written,
   and add a `## Hunch follow-up` section to its README (above "Suggested test improvements") that names the lead
   (`H-NNNN`, the TTS that had the hunch), says the verdict and gives the numbers with the file they came from and a 95%
@@ -300,16 +321,9 @@ Cheapest first:
 
 ## 4. Tell Derek only when it matters
 - Clean negative or partial run: no message beyond the topic intro (section 1b); the ledger and PR are the record.
-- A candidate that survives every gate, or anything that needs Derek's decision: one short
-  plain-language message (he is not an astronomer), with the PR link.
+- A candidate that survives every gate, a curiosity that stays "still odd", or anything that needs Derek's decision:
+  one short plain-language message (he is not an astronomer), with the PR link and times in Pacific.
 - Never submit anything outside the project (ExoFOP, VSX, journals, email) without his go-ahead.
-- If the same failure (outage, CI red) hits 3 runs in a row, tell Derek once and say what
-  it's waiting on.
-- GitHub Actions minutes are a budget (it ran out on 2026-11-27; Derek raised it). If CI refuses to start
-  with a billing or spending-limit message, don't push again to retry: leave the PR open, note it in the
-  ledger line, and tell Derek once.
-
-## Gates in use (updated 2026-11-27)
-Use the toolkit's current periodic gates (`periodic_gates_v6`, with the starspot-echo gate G1_echo, PR #73)
-and skip any signal row with a non-empty `dup_of` field (from pipeline.triage_star) as a candidate: it reuses
-a stronger signal's dips. A giant-sized dip that fails only the size gate G3 is a lead, never a pass.
+- If the same failure (outage, CI red) hits 3 runs in a row, tell Derek once and say what it's waiting on.
+- GitHub Actions minutes are a budget. If CI refuses to start with a billing or spending-limit message, don't push again
+  to retry: leave the PR open, note it in the ledger line, and tell Derek once.
