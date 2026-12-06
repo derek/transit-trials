@@ -19,7 +19,9 @@ Rules it keeps (AGENTS.md):
   under "gone from the source" so someone can look.
 
 Before copying, old "Done" lines of the ledger are moved to LEDGER_DONE_ARCHIVE.md beside it (tools/ledger_archive.py;
---no-archive skips that), so the live ledger hourly runs read stays short.
+--no-archive skips that), so the live ledger hourly runs read stays short. Since 6 Dec 2026 the ledger is retired (the
+queue, hunches and findings are files in hunts/), so that step leaves it alone; instead the backup writes
+ops/hourly/QUEUE.md, a one-page overview of hunts/ (tools/hunt_queue.py overview) that Astrobot's What's-next page reads.
 
 The project-folder copy stays the one that is edited (several runs write it at once); the repo copy
 is the dated backup. Recovery steps: docs/RECOVERY.md.
@@ -164,6 +166,23 @@ def run(project=PROJECT, dest=DEST, check=False):
     return res
 
 
+def write_overview(dest=DEST, check=False):
+    """ops/hourly/QUEUE.md from hunts/ (no project-folder source: it is built from the repo itself)."""
+    if not os.path.isdir(os.path.join(ROOT, 'hunts', 'queue')):
+        return 'no hunts/ folder'
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hunt_queue
+    text = hunt_queue.overview()
+    p = os.path.join(dest, 'hourly', 'QUEUE.md')
+    if os.path.exists(p) and open(p, encoding='utf-8').read() == text:
+        return 'unchanged'
+    if not check:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+    return 'would write' if check else 'written'
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--check', action='store_true', help='only report what would change')
@@ -178,6 +197,7 @@ def main(argv=None):
         import ledger_archive
         print('ledger archive:', ledger_archive.run(ledger, check=a.check))
     res = run(a.project, a.dest, check=a.check)
+    print('queue overview:', write_overview(a.dest, check=a.check))
     verb = 'would copy' if a.check else 'copied'
     print(f"{verb}: {len(res['new'])} new, {len(res['changed'])} changed; {len(res['same'])} unchanged")
     for k in ('new', 'changed'):
