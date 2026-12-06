@@ -1,0 +1,12 @@
+Plan written 2026-12-06 06:50 UTC before running any script (copied into README "Plan").
+Lead tested: H-0173 (TTS-0173). TEST and HELD UP IF exactly as in the ledger.
+Slices 1-5 = TTS-0165 (slice 1 leads from TTS-0152), TTS-0169, TTS-0170, TTS-0172, TTS-0173; saved chance-test files only.
+"Fails only the upside-down condition": real chance p <= 0.05, >= 3 eclipses at 3 sigma, upside-down chance p <= 0.10.
+"Known eclipsing pair": listed as an eclipsing binary in VSX, the TESS Ten Thousand vetted list (Kostov+2025 table3),
+the SuperWASP false-positive list, or the Gaia DR3 eclipsing-binary table, or named as an eclipsing (or eclipsing
+spectroscopic) binary by a paper found by tools/literature.py. A spectroscopic orbit alone (no eclipses) does not count.
+"Primary-depth-only match": the upside-down condition counts against a star only when the flipped dip at Gaia's period is
+deeper than half the real primary dip (limit 0.5, the same "clearly weaker" limit as tools/gaia_edgeon fix 2, not tuned).
+Cost: apply the old and new rules to every flipped copy (flipped copy as signal, real copy as control) on the same stars;
+"no more than the sample's null rate" = the new rule's flipped pass count is not above the old rule's flipped pass count.
+Held up if >= 3 known pairs AND that cost condition holds. Otherwise did not hold up; outage or unmeasured = inconclusive.

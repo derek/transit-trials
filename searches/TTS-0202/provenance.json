@@ -1,0 +1,21 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "git_dirty": true,
+ "git_sha": "68f0956c3f1fa0eaecfecb3043abe40be42dd87d",
+ "inputs": {},
+ "model": "claude-opus-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_collect.py; s02_lists.py; s02b_known_answer.py; lit_wrap.py (x16); s03_summary.py; s04_record.py",
+ "sample": "tts0202-h0173-updown-only",
+ "sources": "saved chance tests of TTS-0165/0169/0170/0172/0173; VizieR Harvard (T10K table3, SuperWASP, B/vsx, I/358/veb, literature cones); ADS; SIMBAD not reached (Harvard 504, Strasbourg 404)",
+ "unmeasured": 2,
+ "utc": "2026-12-06T07:00:49Z"
+}
