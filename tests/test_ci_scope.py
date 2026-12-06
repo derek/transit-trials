@@ -106,3 +106,13 @@ def test_go_red_nothing_slow_reads_the_searches_table():
     hits = [str(f.relative_to(root)) for f in files if f.name != 'ci_scope.py'
             and 'searches/README' in f.read_text(encoding='utf-8')]
     assert hits == []
+
+
+def test_hunt_queue_only_changes_get_the_queue_scope():
+    # a claim PR or the nightly queue review touches only hunts/: check those files, skip DIPLO and the suite
+    assert ci_scope.scope(['hunts/queue/Q-0042.md'], slow_ids=set()) == 'queue'
+    assert ci_scope.scope(['hunts/claims/C-0008.md', 'hunts/REVIEW_LOG.md'], slow_ids=set()) == 'queue'
+    # a results PR that also finishes its queue item is "quick", never "queue"
+    assert ci_scope.scope(['hunts/queue/Q-0042.md', 'searches/TTS-0300/README.md'], slow_ids=set()) == 'quick'
+    assert ci_scope.scope(['hunts/queue/Q-0042.md', 'tools/hunt_queue.py'], slow_ids=set()) == 'full'
+    assert 'test_hunt_queue.py' in ci_scope.pytest_args('queue')
