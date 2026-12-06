@@ -1,0 +1,36 @@
+{
+ "archive": "TESS-SPOC full-frame light curves (sectors 23, 49) and MAST TESScut via lccache (DIPLO 0.8.0); catalogue cones on VizieR Harvard (vizier.cfa.harvard.edu) 6 Dec 2026; SIMBAD unmeasured (Harvard, Strasbourg, unistra copies all failed)",
+ "calibration": {},
+ "command": [
+  "scripts/s01_lc.py",
+  "scripts/s02_fold.py",
+  "scripts/s03_pixels.py",
+  "scripts/s04_verdicts.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "e6cc315e7a0cbad56da5c6f1822de4c265938814",
+ "inputs": {
+  "searches/TTS-0210/data/fold_2P.png": "3398fe3981ce2dafc1338b172fffa4abc3ddf315066de66442edc932f916cf37",
+  "searches/TTS-0210/data/fold_by_sector.json": "905bf1d9dd0c5a32a6375339d6d775c9313742250d7efd08b631a960651fe7e1",
+  "searches/TTS-0210/data/lc_analysis.json": "ac82d790c34048e01daa09fb4556254c6b479f68b02af999b29a62147332b3bf",
+  "searches/TTS-0210/data/pixels.json": "13e419278a96532556ad233f9b6203c07585be28105d1c88c10630462fead1ad"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-06T15:45:36Z"
+}
