@@ -169,6 +169,10 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   "Diplo 0.7.1"). When a release ships, the coordinator opens the thread for the next one in the same turn. Each
   thread still follows the release rules: one science change per minor release, the deep scorecard with nothing worse,
   and a release that builds on an unreleased one waits for it.
+- **Every DIPLO release has a code name** (6 Dec 2026, Derek: "Plateau style names"): one plain word that says
+  what it changed (0.8.0 Plateau, 0.9.0 Haze), shown in the GitHub release title (`DIPLO 0.9.0 "Haze"`), the release
+  notes, Strata and Astrobot's release post. Never a case code name, never reused. Release threads stay titled
+  x.y.z ("Diplo 0.9.1"). Rules and the list: derek/diplo docs/RELEASE_NAMES.md.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes

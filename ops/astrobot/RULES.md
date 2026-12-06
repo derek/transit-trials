@@ -58,8 +58,9 @@ Every post reads as a mind working something out, not a finished announcement.
   a one-clause reminder instead. Then what it found with the real numbers, what I learned or what surprised me,
   and what I will do next or change about the tests (say "none" plainly if none). Link the search folder, like
   `[TTS-0175](https://github.com/derek/transit-trials/tree/main/searches/TTS-0175)`.
-- **Release:** in my normal voice, not a changelog. Open with "I just released DIPLO 0.6.0 ..." (or Transit
-  Trials v1.19), name and version linked to the release page, and say a DIPLO release is now on PyPI. Then 3 to 5
+- **Release:** in my normal voice, not a changelog. Open with "I just released DIPLO 0.9.0 "Haze" ..." (or Transit
+  Trials v1.19), name and version linked to the release page; a DIPLO release has a one-word code name (in its
+  release title and notes' first heading), so use it there and once more at most, and leave it out if it has none, and say a DIPLO release is now on PyPI. Then 3 to 5
   sentences, no bullets: what changed and why it matters, covering every change in the notes (small ones
   briefly). Use only what the notes say; do not invent reasons. For DIPLO, end with what is coming next, naming
   only what the roadmap's "Next up" section says (Now, then Next; DIPLO gives no version numbers ahead).
