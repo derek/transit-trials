@@ -1,0 +1,51 @@
+{
+ "planted": 40,
+ "errors": 0,
+ "matched": 33,
+ "sample_cutoff": {
+  "cut": {
+   "semi": 97.3211032413657,
+   "coherent": 65.0563182955629
+  },
+  "found": 22,
+  "found_95": [
+   0.398,
+   0.693
+  ],
+  "passed": 21,
+  "passed_95": [
+   0.375,
+   0.671
+  ],
+  "first_fail_of_found": {
+   "null": 21,
+   "G1_single": 1
+  }
+ },
+ "frozen_cutoff": {
+  "cut": {
+   "semi": 12.0,
+   "coherent": 14.86
+  },
+  "found": 32,
+  "found_95": [
+   0.652,
+   0.895
+  ],
+  "passed": 30,
+  "passed_95": [
+   0.598,
+   0.858
+  ],
+  "first_fail_of_found": {
+   "null": 30,
+   "G1_oot": 1,
+   "G1_single": 1
+  }
+ },
+ "rp_ge_2": {
+  "n": 25,
+  "found_frozen": 25,
+  "found_sample": 20
+ }
+}
