@@ -5775,3 +5775,28 @@
     - {label: False positives, n: 46, note: "31 restless, 15 quiet"}
   completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0209/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0209/README.md
+- id: oasis-which-star-2026-12-06
+  number: TTS-0210
+  name: "Oasis (TIC 331695337): which star makes the dip, and how deep is it really?"
+  date: 2026-12-06
+  kind: stars
+  sample: "One star: Oasis (TIC 331695337, Gaia-TROI-00902), the signal TTS-0207 left unconfirmed, and every Gaia star within 2.5 arcminutes"
+  result: "The dip is on Oasis: in all 5 TESS sectors the missing light sits 1-10 arcsec from it and every other star fits worse. But two brighter neighbours supply about 84% of the light in the first look's pixel box, so the real dip is about 1% (DIPLO 0.98%, Gaia 1.46%), not 0.16%: a body of 18-22 Earth radii, an inflated hot Jupiter or a small star. It passes DIPLO's giant-planet gates, the density test and LEO-Vetter; the shape test and DIPLO's own pixel test are not measured. Unconfirmed signal (case TTC-0044), and Gaia's candidate first."
+  intro:
+    what: >-
+      A follow-up of one star. Our hourly hunt found a clean 1.79-day dip on a faint star nicknamed Oasis, in TESS pixels
+      that it shares with two brighter stars. We check which of them actually dims, and by how much.
+    why: >-
+      TESS pixels are 21 arcseconds wide, so a neighbour's eclipse can look like a small planet on the target, and the
+      neighbours' light makes a real dip look smaller than it is. Both change what the signal can be.
+    how: >-
+      We compare TESS images taken during the dips with images taken just outside them, in each of five sectors, and fit
+      the missing light with each nearby Gaia star in turn. Then we remove the neighbours' light from the light curve and
+      run DIPLO's frozen gates and expensive tests again, unchanged.
+  funnel:
+    - {label: Stars searched, n: 1, note: "Oasis; 122 Gaia stars within 2.5 arcminutes modelled in the images"}
+    - {label: Dip on the target star (pixel test), n: 1, note: "our own difference images, 5 of 5 sectors; DIPLO's pixel test not measured"}
+    - {label: Pass DIPLO's giant-planet gates, n: 1, note: "18 Earth radii after the neighbours' light is removed"}
+    - {label: Planet candidates, n: 0, note: "unconfirmed signal: giant-sized, shape test not measured, Gaia listed it first"}
+  completeness: "A one-star follow-up, not a search: no planted fakes. DIPLO's pixel test and shape test not measured; SIMBAD not reached; Gaia DR3's radial velocity too rough to test a companion. Source: searches/TTS-0210/data/numbers.json"
+  source: searches/TTS-0210/README.md
