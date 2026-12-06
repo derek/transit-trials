@@ -5775,3 +5775,29 @@
     - {label: False positives, n: 46, note: "31 restless, 15 quiet"}
   completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0209/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0209/README.md
+- id: curiosity-c0006-tic194923900
+  number: TTS-0212
+  name: "Curiosity C-0006: what makes TIC 194923900's light rise and fall every day?"
+  date: 2026-12-06
+  kind: stars
+  sample: "One star, TIC 194923900 (Gaia DR3 4050000537741625472, G 12.2), the oldest open curiosity on the Curiosities list"
+  result: "Explained: a contact pair of stars with a 1.0170-day orbit, the same period Gaia gives. The light changes all the time by 15-18%, with two different low points per orbit (one pointed, one flat-bottomed) in all three TESS sectors, and the changing light is centred on the target to within about 2 arcseconds. On none of the variable-star lists checked; SIMBAD could not be checked. Not a planet signal. Hunch H-0193 held up."
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a bright star whose light rises and falls by several percent about
+      once a day, which no variable-star list we read includes.
+    why: >-
+      The likely answer is two stars orbiting so close they touch, which would make it ordinary but unlisted; the wave could
+      also come from a neighbouring star leaking into TESS's large pixels. Gaia lists the star as possibly having a dark
+      heavy partner, so knowing what it really is matters.
+    how: >-
+      We check more variable-star catalogues, look at whether the two low points in each cycle differ (a sign of two
+      stars), and fit every TESS pixel with the light curve's shape to see which star the changing light comes from.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 194923900, curiosity C-0006 (also hunch H-0193)"}
+    - {label: On a variable-star or eclipsing-pair list, n: 0, note: "VSX, Gaia DR3 variability and eclipsing binaries, ASAS-SN, TESS eclipsing binaries (VizieR Harvard copy); ZTF does not reach this far south; SIMBAD unmeasured"}
+    - {label: Contact pair (two different low points per orbit), n: 1, note: "1.0170 d; third-multiple rhythm 5.5-7.4 sigma in each of sectors 13, 91, 92"}
+    - {label: Changing light on the target's position (pixel test), n: 1, note: "0.09 and 0.12 pixel from the target in sectors 91 and 92"}
+    - {label: Planet candidates, n: 0}
+  completeness: "Three TESS sectors of QLP light curves (13 at 30 minutes, 91 and 92 at 200 seconds); pixel test on sectors 91 and 92. TESS pixels are 21 arcsec wide; the only stars within 6 arcsec are 6-7 magnitudes fainter. SIMBAD not measured (all three copies down); ZTF has no coverage here. Source: searches/TTS-0212/data/harmonics.json and data/pixels.json"
+  source: searches/TTS-0212/README.md

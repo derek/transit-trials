@@ -87,9 +87,10 @@
   what: A bright star with a large 1.017-day wave (about 7%). Gaia lists it as having a compact companion, yet the star would overfill the space its partner's pull allows, even with the lightest partner.
   question: Is it an ordinary contact pair of stars that no list has yet? (An open hunch lead, H-0193, asks the same; whichever runs first settles both.)
   evidence: searches/TTS-0193/README.md
-  catalogues: In no variable-star list we checked; the nearest listed star is 26 arcseconds away with another period.
+  catalogues: Not in VSX (60 arcseconds), the Gaia DR3 variability summary, classes, eclipsing binaries or compact companions, the ASAS-SN variable-star list or the TESS eclipsing-binary list (VizieR Harvard copy, TTS-0212); the ZTF list does not reach this far south; Gaia DR3 does not flag it variable. The nearest listed stars (OGLE eclipsing pairs 26 and 36 arcseconds away) have other periods. SIMBAD not checked (Harvard copy no reply, both Strasbourg copies HTTP 404 on 6 Dec 2026).
   size: small
-  status: open
+  status: explained
+  followed_up: {date: 2026-12-06, search: TTS-0212, outcome: "A contact pair of stars with a 1.0170-day orbit (Gaia's period): the light changes all the time by 15-18%, with two different low points per orbit, one pointed and one flat-bottomed, in all three TESS sectors. The changing light is centred on the target to within about 2 arcseconds. Unlisted."}
 
 - id: C-0007
   star: TIC 110107016
