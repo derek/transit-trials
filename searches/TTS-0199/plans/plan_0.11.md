@@ -23,7 +23,9 @@ after (reported in the deep-test outcome columns). A fair answer needs the count
 ## What is run
 
 - Mode `given`: the TOI period, epoch and duration from `data/sample.csv` go to `vet.measure` (`mode: given`); the
-  search score gate `G0_stat` and `G0b_known`, `G0b_tce` are left out. The exposure change does not touch the search, so
+  search score gate `G0_stat`, `G0b_known`, `G0b_tce` and the mirror test `G1_mirror` are left out (in `given` mode
+  there is no search mode to measure the mirror strength in, so that gate always says not measured; found in a smoke test on
+  Ember, a star outside the set, before any run on the set; same for both lines). The exposure change does not touch the search, so
   `search` mode is not run (GRADING.md allows this when a change cannot move it; say so in the report).
 - Cheap gates first (`periodic_gates_v10`, giant-sized signals by the giant gates, as sets A and TTS-0057). A star
   that fails a cheap gate is `ruled_out` for both lines (identical by construction) and gets no deep run.
