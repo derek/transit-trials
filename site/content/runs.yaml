@@ -5664,3 +5664,27 @@
     - {label: Planet candidates, n: 0}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 5 of 16 stars (31%, 95% range 14-56%), so 'no dip' on the quiet stars is a weak negative. Our own cutout photometry is not corrected for neighbouring stars. Pixel test, expensive tests, TRICERATOPS and literature look-up not measured (time box). Source: searches/TTS-0205/data/numbers.json"
   source: searches/TTS-0205/README.md
+- id: hunch-h0179-never-observed-leftovers
+  number: TTS-0206
+  name: "Hunch test: were the 11 never-observed Gaia companion hosts unusual?"
+  date: 2026-12-06
+  kind: stars
+  sample: "All 783 stars of the Gaia DR3 low-mass-companion sample (TTS-0042), grouped by the hunt that measured them: 512 with NASA TESS-SPOC light curves (TTS-0042), 241 with MIT QLP light curves (TTS-0155) and the last 30 leftovers (TTS-0179)"
+  result: "The hunch held up, but the test says little. None of the 753 other stars is missing from TESS's sky coverage (0 of 753, 95% range 0-0.5%) against 11 of the 30 leftovers (95% range 22-55%). The gap was close to certain beforehand, because a star needs at least one TESS sector to have a NASA or MIT light curve. All 11 never-observed stars of the 783 are leftovers, so no other TESS light-curve source could have covered them. No planet candidate; no light curves were searched"
+  intro:
+    what: >-
+      An earlier hunt looked for brown dwarfs and giant planets, found by the wobble they give their star in Gaia's data,
+      passing in front of 783 stars in TESS data. Of the last 30 stars, 11 had never been looked at by TESS at all.
+    why: >-
+      That hunt guessed that this, not a weak light-curve pipeline, is why those stars were left over. If it is true, no
+      better TESS data could have helped them, and the gap in the search is simply sky TESS has not watched.
+    how: >-
+      We read TESS's list of observed sectors (patches of sky) for every one of the 783 stars and compared how many were
+      never observed among the 753 other stars with 11 of 30 for the leftovers. The pass rule (a share clearly below 11 of
+      30) was written down before the count. No light curves were searched.
+  funnel:
+    - {label: Stars searched, n: 783, note: "TESS sector lists only (MAST TESScut sector service via the shared cache); no light curves re-read"}
+    - {label: Never in a TESS sector, n: 11, note: "all 11 among TTS-0179's 30 leftovers; 0 of the 753 others (95% range 0-0.5%)"}
+    - {label: Planet candidates, n: 0}
+  completeness: "Not a transit search, so no fake-dip test. All 783 sector lists were read, none unmeasured. The comparison was nearly guaranteed by how the groups were formed (a star with a TESS-SPOC or QLP light curve must lie in a sector), so 'held up' adds little evidence. Source: searches/TTS-0206/numbers.json"
+  source: searches/TTS-0206/README.md
