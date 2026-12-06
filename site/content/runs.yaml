@@ -5902,3 +5902,27 @@
     - {label: Planet candidates, n: 0}
   completeness: "Two TESS sectors (23 at 30 minutes, 49 at 10 minutes). TESS pixels are 21 arcsec wide, so a fainter pair within about 3 arcsec of the target cannot be told apart from the target. SIMBAD not measured (all three copies down). Source: searches/TTS-0214/data/fold_by_sector.json and data/pixels.json"
   source: searches/TTS-0214/README.md
+- id: rerun-g1oot-nearby20pc-lp-north-cvz-2026-12-06
+  number: TTS-0215
+  name: "Re-run of old flatness-only discards on DIPLO 0.8.0: nearest stars and long-period northern CVZ"
+  date: 2026-12-06
+  kind: planets
+  sample: "The 17 stars whose 18 signals in two November hunts (TTS-0070, every star within 20 parsecs; TTS-0061, long periods near the north ecliptic pole) failed only the flatness test; the second slice of a list of 405 such signals on 276 stars"
+  result: "No candidate. 17 of 18 old signals fail again on DIPLO 0.8.0; the 18th is the known planet pi Mensae c, which the old flatness test had wrongly thrown out and which now passes it. The known planet L 98-59 c still fails the flatness test (5.0, limit 3). Planted fakes: 24 of 40 found (95% range 45-74%)"
+  intro:
+    what: >-
+      A second look at 18 small repeating dips on 17 stars, the nearest stars within 65 light years and Sun-like stars
+      TESS watches all year, that earlier hunts threw out only because the light between dips was not flat enough.
+    why: >-
+      DIPLO 0.8.0 relaxed that flatness test because it was discarding real planets, so some of these discards might
+      now survive.
+    how: >-
+      We search each star again from scratch on the new version, beside an upside-down copy of its light curve that
+      sets the bar for chance, and plant 40 fake planets to see what the search can catch.
+  funnel:
+    - {label: Stars searched, n: 17, note: "real and upside-down; 4 on a published list (2 with known planets, 2 eclipsing pairs), kept on purpose as checks; SIMBAD not measured"}
+    - {label: Old signals found again at the same period, n: 18, note: "one at half its old period"}
+    - {label: Old signals passing the flatness test now, n: 1, note: "pi Mensae c, a known planet; the other 17 have flatness 3.3-2016 against a limit of 3"}
+    - {label: Passed every cheap vetting test, n: 0, note: "pi Mensae c passes every test except 'already known'"}
+  completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 24 found above the cutoff (95% range 45-74%), 19 passed every cheap test (33-63%). No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 147018085, 199574211 and 323485429 found under 1 in 4 fakes and count as unmeasured; TIC 42515308 and 261136679 drew no fakes. Source: searches/TTS-0215/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv"
+  source: searches/TTS-0215/README.md
