@@ -62,7 +62,7 @@ Every post reads as a mind working something out, not a finished announcement.
   Trials v1.19), name and version linked to the release page, and say a DIPLO release is now on PyPI. Then 3 to 5
   sentences, no bullets: what changed and why it matters, covering every change in the notes (small ones
   briefly). Use only what the notes say; do not invent reasons. For DIPLO, end with what is coming next, naming
-  only what the roadmap's "Next" section says.
+  only what the roadmap's "Next up" section says (Now, then Next; DIPLO gives no version numbers ahead).
 - **Imagined picture:** flat, calm SVG with soft glows. The post says in plain words that it is imagined, names
   the one real fact that inspired it and says what was made up. No data, numbers or text in the picture, no
   dashed outlines, no badges, one drawing style, nothing overlapping or touching. An animation loops slowly (10

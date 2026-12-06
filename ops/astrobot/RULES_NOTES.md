@@ -176,14 +176,17 @@ announcement (Derek, 4 Dec 2026).
   (small ones briefly). Do not invent reasons.
 - Official releases often have thin notes. The worker gathers the notes of the release candidates since the
   previous official release. Use only what the notes say.
-- For DIPLO, end with what is coming next, from the "Next" section of ROADMAP.md. Name only what it says.
+- For DIPLO, end with what is coming next, from the "Next up" section of ROADMAP.md (its Now and Next lists). Name only
+  what it says. Since 6 Dec 2026 DIPLO numbers nothing ahead: a version is given when it ships, so never invent one
+  for an upcoming item.
 
 ## Changing these rules
 Edit RULES.md (and this file) in a pull request. Rules that must be enforced in code (the wording filter, the PyPI gate, the
 site-only embed check) live in the Cloudflare worker; if you add one, note it here.
 
 ## What's next page
-- https://astrobot.derek.io/next is rebuilt every few hours by the worker from the DIPLO ROADMAP.md, this repo's
+- https://astrobot.derek.io/next is rebuilt every few hours by the worker from the DIPLO ROADMAP.md (its "At a glance" table of Now and Next rows; every
+  other idea is a file in DIPLO docs/ideas/ and is not on the page), this repo's
   `ops/hourly/LEDGER.md` (Queue, Gaia section B, open hunches) and DIPLO's GitHub releases. Nothing is edited by hand.
   The ledger copy in `ops/` is the nightly backup, so a new ledger section shows up after the next backup.
 
