@@ -102,15 +102,21 @@ python3 tools/blindkit.py seal predictions.json --test <name>
 
 1. The command appends a row to [`blind_tests/SEALS.csv`](blind_tests/SEALS.csv) and prints the hash line.
 2. **Post that line in the thread chat before the go.** The chat time is the first independent timestamp.
-3. **Commit `SEALS.csv`** (a one-line PR, or on the thread's open PR). Git's push time is the second.
+3. **Commit `SEALS.csv` and let it reach main** (a one-line PR, or on the thread's open PR). The first commit on main
+   that holds the row is the second timestamp; GitHub writes it when it merges, so nobody running the test can set it.
 4. Wait for Derek's go. Stage 2 starts only after it. (On 2 Dec the order was: write 01:26 UTC, go, DR4. Same here.)
+
+Since 6 Dec 2026 the tool enforces step 3: `fetch-dr4 --test <name>` and `score --log <name>` refuse until every seal
+of that test is on main (`python3 tools/blindkit.py proof <name>` shows each seal and the time it reached main). Two
+earlier seals (the HIP 72 star and BH-DR4) were written into the registry after the answers were opened; the
+evidence that their predictions came first is in [`blind_tests/SEAL_EVIDENCE.md`](blind_tests/SEAL_EVIDENCE.md).
 
 `python3 tools/blindkit.py verify STAGE1.md` later says whether the file still matches. A changed prediction is a new
 file name and a new, visible row; the tool refuses to reseal the same name.
 
 ### Stage 2: DR4, then scoring, then everything else
 
-1. `python3 tools/blindkit.py fetch-dr4 <DR4 source_id> --out stage2/ --epoch EPOCH_ASTROMETRY EPOCH_PHOTOMETRY`
+1. `python3 tools/blindkit.py fetch-dr4 <DR4 source_id> --test <name> --out stage2/ --epoch EPOCH_ASTROMETRY EPOCH_PHOTOMETRY`
    (the DR4 id is found through `dr3_to_dr4`, not by reusing the DR3 number).
 2. Score with the fixed rule (next section) **before** reading anything else about the star.
 3. Only then: ESA's announcement and candidate lists, SIMBAD, the literature look-up, other threads' work. Write down

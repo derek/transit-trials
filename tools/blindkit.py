@@ -1,11 +1,12 @@
 """Blind-test kit: read only what a blind test may see, seal the prediction, score it by a rule fixed in advance,
 and keep a calibration log. The protocol in plain words is docs/BLIND_TESTS.md; this file is the machinery.
 
-    python3 tools/blindkit.py fetch-dr4 <DR4 source_id> --out DIR            # allowlisted DR4 tables, nothing else
+    python3 tools/blindkit.py fetch-dr4 <DR4 source_id> --test NAME --out DIR  # allowlisted DR4 tables, only once NAME is sealed on main
     python3 tools/blindkit.py resolve <DR3 source_id> --out DIR              # DR4 id, DR2 id, close neighbours (units shown)
     python3 tools/blindkit.py fetch-prior <DR3 source_id> --out DIR          # DR3 / DR2 / Hipparcos, names stripped
     python3 tools/blindkit.py seal STAGE1.md --test NAME [--note TEXT]       # hash it, append a row to SEALS.csv
     python3 tools/blindkit.py verify STAGE1.md                               # does the file still match its seal?
+    python3 tools/blindkit.py proof NAME                                     # are NAME's seals on main, and since when?
     python3 tools/blindkit.py hashes DIR                                     # HASHES.txt for a multi-star set
     python3 tools/blindkit.py score predictions.json truth.json [--log TEST] # pre-registered scoring
     python3 tools/blindkit.py calibration                                    # Brier score and stated-vs-hit table
@@ -463,6 +464,42 @@ def verify(path, seals=None):
     return False, f'{name} CHANGED since it was sealed (now {h[:12]}, sealed {rows[-1]["sha256"][:12]})'
 
 
+def _git(*args):
+    import subprocess
+    r = subprocess.run(['git', '-C', ROOT, *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def seal_on_main(test, seals=None, ref='origin/main', fetch=True):
+    """(ok, lines). Every seal of `test` must already be in docs/blind_tests/SEALS.csv on the main branch of the
+    repository, not only in a local file (audit gap 6, 6 Dec 2026: two seals were written into the registry after the
+    answers were opened). The time that counts is the first commit on main that holds the row, which GitHub writes when
+    it merges, so it cannot be set by whoever ran the test. fetch: refresh `ref` from GitHub first (best effort)."""
+    rows = [r for r in _read_seals(seals) if r['test'] == test]
+    if not rows:
+        return False, [f'{test} has no seal in the registry: seal the prediction first (blindkit.py seal ... --test {test})']
+    if fetch:
+        _git('fetch', '-q', 'origin', ref.split('/', 1)[-1])
+    rel = os.path.relpath(seals or SEALS, ROOT)
+    commits = (_git('log', '--first-parent', '--reverse', '--format=%H %cI %cn', ref, '--', rel) or '').split('\n')
+    ok, lines = True, []
+    if (_git('rev-parse', '--is-shallow-repository') or '').strip() == 'true':
+        lines.append('(shallow copy of the repository: a seal older than its oldest commit shows that commit\'s time)')
+    for r in rows:
+        first = None
+        for c in filter(None, commits):
+            sha, when, who = c.split(' ', 2)
+            if r['sha256'] in (_git('show', f'{sha}:{rel}') or ''):
+                first = (sha, when, who); break
+        if first:
+            lines.append(f"{r['file']} ({r['sha256'][:12]}): on {ref} since {first[1]} (commit {first[0][:9]} by {first[2]})")
+        else:
+            ok = False
+            lines.append(f"{r['file']} ({r['sha256'][:12]}): NOT on {ref} yet. Push SEALS.csv and let its pull request merge, "
+                         f"then post the hash in the chat, before anything with the answers is opened.")
+    return ok, lines
+
+
 def write_hashes(folder, out='HASHES.txt'):
     """sha256sum-style list of every file under `folder` (relative paths, sorted), for a multi-star set. Skips the output
     file itself. The answer key is hashed like any other file; its contents are never read here beyond the hash."""
@@ -631,6 +668,7 @@ def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('fetch-dr4'); s.add_argument('source_id', type=int); s.add_argument('--out', required=True)
+    s.add_argument('--test', required=True, help='the blind test this is for: its seals must already be on main')
     s.add_argument('--tables', nargs='*', default=[t for t in DR4_ALLOWED if t != 'dr3_neighbourhood'])
     s.add_argument('--epoch', nargs='*', default=[], help='DataLink types: EPOCH_ASTROMETRY EPOCH_PHOTOMETRY EPOCH_RV')
     s.add_argument('--epoch-source', choices=['auto', 'datalink', 'bulk'], default='auto',
@@ -642,9 +680,18 @@ def _main(argv=None):
     s = sub.add_parser('verify'); s.add_argument('file')
     s = sub.add_parser('hashes'); s.add_argument('folder')
     s = sub.add_parser('score'); s.add_argument('predictions'); s.add_argument('truth'); s.add_argument('--log', metavar='TEST')
+    s = sub.add_parser('proof'); s.add_argument('test')
     sub.add_parser('calibration')
     a = ap.parse_args(argv)
 
+    if a.cmd in ('fetch-dr4', 'proof') or (a.cmd == 'score' and a.log):
+        ok, lines = seal_on_main(a.test if a.cmd != 'score' else a.log)
+        print('\n'.join(lines))
+        if not ok:
+            print('Refused: a blind test opens its answers only after its seal is on main (docs/BLIND_TESTS.md).')
+            sys.exit(2)
+        if a.cmd == 'proof':
+            return
     if a.cmd == 'fetch-dr4':
         log = Log(a.out)
         for t in a.tables:
