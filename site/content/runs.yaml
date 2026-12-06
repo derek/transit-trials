@@ -5717,3 +5717,34 @@
     - {label: Planet candidates, n: 0}
   completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 4 of 16 stars (25%, 95% range 10-49%), so 'no dip' on the quiet stars is a weak negative. Our own cutout photometry is not corrected for neighbouring stars. Pixel test, TRICERATOPS (ran out of memory) and SIMBAD look-up not measured. Source: searches/TTS-0207/data/numbers.json"
   source: searches/TTS-0207/README.md
+- id: gaia-troi-unlisted-rows143-160
+  number: TTS-0208
+  name: "TESS check of the last eighteen Gaia transit candidates on no NASA list (rows 143-160)"
+  date: 2026-12-06
+  kind: stars
+  sample: "The last eighteen stars (G 14.43-14.85) from rows 143-160 of the scouting thread's clean list of Gaia transit candidates that are on no TOI, CTOI or NASA list"
+  result: "No planet candidate. All 18 stars measured, all from our own TESS full-frame cutouts, and 7 dip at Gaia's period (95% range 20-61%); all 7 are giant-sized (about 10 to 15 Earth radii) or pair-like. TIC 332506555 first looked small and passed every cheap test, but measured on the target's own pixel its dip is about 1.5% deep, close to Gaia's, so it is a giant-sized lead. Over the whole list of 160, 36 of 141 measured stars dip, and the hunch that most of them are eclipsing star pairs did not hold up (4 of 38 checked)."
+  intro:
+    what: >-
+      Gaia's space telescope lists 1,007 stars that seem to dim regularly, as if something crossed in front of them; 468 are
+      on no NASA list, and a simple quality filter leaves 160. We check the last eighteen by brightness (Gaia G 14.43 to 14.85)
+      against TESS, which finishes the list.
+    why: >-
+      If Gaia's dips are real, TESS, which watches the same stars for weeks, should see them too, and a dip on no list could be
+      a new signal. Earlier slices of the same list found mostly star pairs, giant-sized bodies or stars already on another
+      list; finishing the list lets us give the overall count.
+    how: >-
+      For each star we fold TESS's light curve at the period Gaia gave and at simple fractions and multiples of it, in the
+      real data and in an upside-down copy where real dips cannot appear, and plant one made-up dip to check the test can
+      see one. These stars are too faint for NASA's and MIT's light-curve pipelines, so we made light curves from TESS's
+      full-frame images ourselves. A star that dips gets DIPLO's quick vetting tests, an odd/even and second-dip check, and
+      list checks; one that passes those gets the pixel test, the expensive tests and a literature look-up.
+  funnel:
+    - {label: Stars searched, n: 18, note: "Gaia transit candidates on no NASA list; our own TESS full-frame cutout light curves for all 18"}
+    - {label: Dip at Gaia's period in TESS, n: 7}
+    - {label: Not already on a published list, n: 7, note: "TIC 152368325 is named in the Gaia DR4 transit-candidate paper"}
+    - {label: Pass DIPLO's cheap tests, n: 1, note: "TIC 332506555; five more fail only giant size (10-15 Earth radii) and one is pair-like"}
+    - {label: Small enough once measured on the target's own pixel, n: 0, note: "TIC 332506555's dip is about 1.5% on the target pixel, not 0.1%: giant-sized"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 3 of 18 stars (17%, 95% range 6-39%), so 'no dip' on the quiet stars is a weak negative. Our own cutout photometry is not corrected for neighbouring stars, and its aperture can sit off the target (TIC 332506555). TRICERATOPS and SIMBAD not measured. Source: searches/TTS-0208/data/numbers.json"
+  source: searches/TTS-0208/README.md
