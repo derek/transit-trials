@@ -52,7 +52,7 @@ given mode cannot see a change to the search). The plan decides and says why.
 ## Scoring (the only step that opens the key)
 
 ```bash
-python3 searches/TTS-0207/scripts/score.py --release 0.9.0 --mode search \
+python3 searches/TTS-0209/scripts/score.py --release 0.9.0 --mode search \
     --results runs/0.9.0/calls_search_0.9.0.csv --before runs/0.9.0/calls_search_0.8.x.csv --plan plans/plan_0.9.0.md
 ```
 

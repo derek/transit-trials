@@ -1,10 +1,14 @@
-# TTS-0207: fresh blind set C (restless stars, sealed, for DIPLO 0.9)
+# TTS-0209: fresh blind set C (restless stars, sealed, for DIPLO 0.9)
 
 **Result:** a sealed set of 108 TOIs for grading the redesigned DIPLO 0.9 (small dips on restless stars): 47 confirmed
 planets on restless stars (7 never used anywhere, 40 from the development half of the November TOI answer key), 31
 confirmed false positives on restless stars, and a quiet-star control of 15 planets and 15 false positives. DIPLO has
 not been run on it. Built 6 Dec 2026, after 0.9's first version failed on fresh blind set A
 ([TTS-0195](../TTS-0195/README.md)), which is now spent.
+
+The rules were pushed under the folder name TTS-0207 (commit 04a8572) before the draw; another search took that
+number on main at the same time, so the folder was renamed TTS-0209 after the draw. No file content changed: the
+pre-registration's hash (and so the seed) is the same.
 
 | What | Where |
 | --- | --- |

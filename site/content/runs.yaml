@@ -5689,7 +5689,7 @@
   completeness: "Not a transit search, so no fake-dip test. All 783 sector lists were read, none unmeasured. The comparison was nearly guaranteed by how the groups were formed (a star with a TESS-SPOC or QLP light curve must lie in a sector), so 'held up' adds little evidence. Source: searches/TTS-0206/numbers.json"
   source: searches/TTS-0206/README.md
 - id: fresh-blind-set-c
-  number: TTS-0207
+  number: TTS-0209
   name: Fresh blind set C (sealed planets and false positives on restless stars)
   date: 2026-12-06
   kind: planets
@@ -5713,5 +5713,5 @@
     - {label: Stars drawn, n: 108, note: "every eligible restless star, plus 15 + 15 quiet ones; 187,309 used stars left out"}
     - {label: Real planets, n: 62, note: "7 restless (never used), 40 restless (development half), 15 quiet"}
     - {label: False positives, n: 46, note: "31 restless, 15 quiet"}
-  completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0207/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
-  source: searches/TTS-0207/README.md
+  completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0209/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0209/README.md
