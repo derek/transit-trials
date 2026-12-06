@@ -14,6 +14,7 @@ pre-registration's hash (and so the seed) is the same.
 | --- | --- |
 | Rules, strata, frozen inputs, seed rule, size and what the size can show | [prereg/PREREGISTRATION.md](prereg/PREREGISTRATION.md) |
 | How to grade 0.9 on it, once per mode | [GRADING.md](GRADING.md) |
+| Grades the restless-star change whatever its release number (dust fix took 0.9.0) | [DEVIATIONS.md](DEVIATIONS.md) |
 | Stars to run (blind ids FB3-001 to FB3-108, no labels) | [data/sample.csv](data/sample.csv) |
 | Draw counts: eligible, drawn, left in the pool | [data/draw.json](data/draw.json) |
 | Hashes of the rules, the sample and the sealed key | [prereg/HASHES.txt](prereg/HASHES.txt), `docs/blind_tests/SEALS.csv` |
