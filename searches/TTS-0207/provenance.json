@@ -1,0 +1,36 @@
+{
+ "answer_key_sha256_prefix": "9ad5afa5",
+ "calibration": {},
+ "command": [
+  "-c"
+ ],
+ "diplo_for_wander": "0.8.0",
+ "git_dirty": true,
+ "git_sha": "04a857215e9b89b5cca92d5f4885cf4858042dab",
+ "inputs": {
+  "searches/TTS-0207/data/sample.csv": "8920f8ac02b74b947b3f5187bfab351e966b3e3c5891036a73c549060864363d",
+  "searches/TTS-0207/prereg/PREREGISTRATION.md": "3e2aa00ce86da5bf242eb9818d83d2ad1222d5cf548dcde9634dbfaa6f5e841c"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "prereg_commit": "04a8572",
+ "python": "3.13.18",
+ "sealed_key": "/mnt/project-files/blind-test/FBS-C/sealed/answer_key.json",
+ "step": "draw of fresh blind set C (scripts/draw.py) from frozen inputs made by scripts/build_inputs.py and scripts/wander.py (project folder blind-test/FBS-C/inputs/, hashes in the preregistration)",
+ "toi_list_fetched_utc": "2026-12-05T15:47:35.378572+00:00",
+ "utc": "2026-12-06T15:16:53Z"
+}
