@@ -5875,3 +5875,30 @@
     - {label: Planet candidates, n: 0}
   completeness: "Not a transit search, so no fake-dip test. The faintest group (G 14.0 and fainter) rests on 38 measured stars of 92. Source: searches/TTS-0211/data/bins.csv and numbers.json"
   source: searches/TTS-0211/README.md
+- id: curiosity-c0005-tic92025383
+  number: TTS-0214
+  name: "Curiosity C-0005: what makes TIC 92025383's light swing every 4.5 hours?"
+  date: 2026-12-06
+  kind: stars
+  sample: "One star, TIC 92025383 (Gaia-TROI-01045, G 12.65), the oldest open curiosity on the Curiosities list"
+  result: "Explained: an eclipsing pair of stars with a 0.37346-day orbit (twice the 4.5-hour swing), with two unequal eclipses of 1.1% and 0.86%, centred on the target's position in TESS's images to within about 3 arcseconds. Not a pulsating star. On none of the variable-star or eclipsing-pair lists checked; SIMBAD could not be checked. Not a planet signal."
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a Sun-like star whose light rises and falls by about 0.6% every 4.5
+      hours, where Gaia had listed a possible planet transit at a different period.
+    why: >-
+      A fast swing like this can be a pulsating star or a pair of stars orbiting so close they touch; it can also be light
+      from a neighbouring star leaking into TESS's large pixels. Knowing which keeps the hunts from mistaking it for anything
+      else, and an eclipsing pair that no list has yet is worth noting.
+    how: >-
+      We check whether any variable-star or eclipsing-pair list already has it, look at its rhythm in TESS's light curve (a
+      pulsating star shows several unrelated rhythms; an eclipsing pair shows one rhythm with two dips per orbit), and compare
+      each TESS pixel during and between the dips to see which star the dimming comes from.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 92025383, curiosity C-0005"}
+    - {label: On a variable-star or eclipsing-pair list, n: 0, note: "VSX, Gaia DR3 variability and eclipsing binaries, ZTF, ASAS-SN, TESS eclipsing binaries (VizieR Harvard copy); SIMBAD unmeasured"}
+    - {label: Eclipsing pair (two unequal dips per orbit), n: 1, note: "0.37346 d; 10,950 vs 8,590 ppm in sector 49 (5.1 sigma)"}
+    - {label: Dimming on the target's position (pixel test), n: 1, note: "0.16 pixel from the target in sectors 23 and 49"}
+    - {label: Planet candidates, n: 0}
+  completeness: "Two TESS sectors (23 at 30 minutes, 49 at 10 minutes). TESS pixels are 21 arcsec wide, so a fainter pair within about 3 arcsec of the target cannot be told apart from the target. SIMBAD not measured (all three copies down). Source: searches/TTS-0214/data/fold_by_sector.json and data/pixels.json"
+  source: searches/TTS-0214/README.md

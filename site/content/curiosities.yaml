@@ -75,9 +75,10 @@
   what: Gaia listed a possible transit every 0.611 days. TESS instead shows the light swinging by about 0.6% every 0.187 days (4.5 hours), with no dip at Gaia's period.
   question: Is this a fast pulsating star or a contact pair of stars, and is the 4.5-hour wave on this star or a neighbour?
   evidence: searches/TTS-0191/README.md
-  catalogues: In no eclipsing-binary list and not in VSX within 120 arcseconds; SIMBAD not checked.
+  catalogues: Not in VSX, the Gaia DR3 variability classes, eclipsing binaries or compact companions, the ZTF periodic-variable list, the ASAS-SN variable-star list or the TESS eclipsing-binary list within 120 arcseconds (VizieR Harvard copy, TTS-0214); Gaia DR3 does not flag it variable. SIMBAD not checked (Harvard and both Strasbourg copies down on 6 Dec 2026).
   size: small
-  status: open
+  status: explained
+  followed_up: {date: 2026-12-06, search: TTS-0214, outcome: "An eclipsing pair of stars with a 0.37346-day orbit, twice the 4.5-hour swing: two unequal eclipses (1.1% and 0.86%) with flat bright stretches between, and every rhythm in the light curve is a multiple of that orbit, so not a pulsating star. The dimming is centred on the target's position to within about 3 arcseconds; it is probably a fainter pair of similar stars mixed with the Sun-like star's light. Unlisted."}
 
 - id: C-0006
   star: TIC 194923900
