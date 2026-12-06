@@ -4,7 +4,7 @@
 which the old flatness test had wrongly thrown out and which now passes it.** All 18 were found again at the same period
 (one at half of it). The 16 others fail the flatness test again (the light is not flat between the dips) and most
 fail other tests too; 12 of the 17 stars are on NASA's automatic detection lists (TESS-SPOC TCEs) at that period. A second known planet in the
-slice, L 98-59 c, still fails the flatness test on 0.8.0. Run 6 Dec 2026, 11:39 AM-12:10 PM Pacific, hourly run
+slice, L 98-59 c, still fails the flatness test on 0.8.0. Run 6 Dec 2026, 11:39 AM-12:01 PM Pacific, hourly run
 (re-run slot).
 
 ## What this was
