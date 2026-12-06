@@ -72,13 +72,19 @@ METRICS = {
     'deep_young_found':     ('deep', +1, 'confirmed planets around young, spotted stars (16, tests/data/hard_known_planets.csv) the real search finds'),
     'deep_young_pass':      ('deep', +1, 'confirmed young-star planets found AND passing every quality gate'),
     'deep_must_pass':       ('deep', +1, 'confirmed planets that must be found and pass every quality gate (pi Men c, TOI-1718 b)'),
+    # Derek, 6 Dec 2026: accuracy evidence should rest on professionally confirmed planets, not on TOIs that are still
+    # unconfirmed candidates. The same runs as deep_toi_* and deep_long_toi_*, counted for the TOIs NASA lists as
+    # confirmed (CP) or known (KP) planets only: 11 of the 24 and 9 of the 49. No new star and no new download.
+    'deep_confirmed_found': ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs (20 of 73) the real search finds again'),
+    'deep_confirmed_pass':  ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs found AND passing every quality gate'),
 }
 
 
 # How many trials each count is out of, where that is fixed: used only to print a 95% range next to the count.
 DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'deep_inject_found': 60, 'deep_inject_pass': 60,
          'deep_long_toi_found': 49, 'deep_long_toi_pass': 49, 'deep_long_inject_found': 40, 'deep_long_inject_pass': 40,
-         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2, 'syn_planets_found': 15, 'syn_planets_pass': 15,
+         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2,
+         'deep_confirmed_found': 20, 'deep_confirmed_pass': 20, 'syn_planets_found': 15, 'syn_planets_pass': 15,
          'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906,
          'single_fakes_pass': 1600}
 
@@ -179,7 +185,27 @@ def _jsonl(path):
 
 def _tois(path=TOI_RECOVERY):
     import csv
-    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period']), group=r.get('group')) for r in csv.DictReader(open(path))]
+    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period']), group=r.get('group'),
+                 disposition=r.get('disposition') or r.get('disp')) for r in csv.DictReader(open(path))]
+
+
+CONFIRMED = ('CP', 'KP')     # NASA TOI dispositions for a confirmed or already-known planet
+
+
+def confirmed_metrics(dinfo):
+    """deep_confirmed_found / _pass from the per-TOI results the deep tier saves (info['deep']['tois'] and
+    ['long_tois']): the same runs, counted only for TOIs whose NASA disposition is CP or KP. A run that failed
+    ('error') counts as neither found nor passed (it is already in `unmeasured`)."""
+    m = dict(deep_confirmed_found=0, deep_confirmed_pass=0)
+    for key, path in (('tois', TOI_RECOVERY), ('long_tois', LONG_TOIS)):
+        truth = {t['toi']: t for t in _tois(path)}
+        for r in dinfo.get(key, []):
+            t = truth.get(str(r.get('toi')))
+            if t is None or t['disposition'] not in CONFIRMED or 'error' in r:
+                continue
+            hits = [s for s in r.get('signals', []) if _match(s['P'], t['P'])]
+            m['deep_confirmed_found'] += bool(hits); m['deep_confirmed_pass'] += any(s['ok'] for s in hits)
+    return m
 
 
 def _noise15(L):
@@ -865,6 +891,8 @@ def main(argv=None):
     if a.deep and not a.from_run:
         dm, dinfo = deep(a.procs, resume_dir=a.resume_dir)
         cur.update(dm); info['deep'] = dinfo
+    if a.deep and 'deep_confirmed_found' not in cur:
+        cur.update(confirmed_metrics(info['deep']))      # also for a saved run from before these lines existed
     base = load_baseline()
     rows = compare(cur, base['metrics'])
     if a.out:
