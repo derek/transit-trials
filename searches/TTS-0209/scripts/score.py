@@ -1,6 +1,6 @@
-"""Score DIPLO 0.9 on fresh blind set C. The only code that opens the sealed answer key.
+"""Score the restless-star release (planned as 0.9; any number, see DEVIATIONS.md) on fresh blind set C. The only code that opens the sealed answer key.
 
-    python3 score.py --release 0.9.0 --mode given --results calls.csv --before calls_before.csv --plan plan_0.10.0.md
+    python3 score.py --release 0.10.0 --mode search --results calls.csv --before calls_before.csv --plan plan_0.10.0.md
 
 `calls*.csv` columns: blind_id, call (kept | ruled_out | not_settled), first_failed_gate (may be empty), and, where the
 plan asks for them, holdout (pass | fail | not_measured | not_run) and lc_source (which light curves were read).
@@ -13,7 +13,7 @@ Refuses to run if: the key's hash is not the one in prereg/HASHES.txt; a star ha
 three words; the plan's hash is not registered for this release in prereg/GRADING_PLANS.csv before the run; or this
 release has already been graded in this mode. Prints totals with Wilson ranges by stratum and by data tag, and for a
 paired run the counts that flipped. It never prints which star flipped: per-star lines go to the project folder
-(graded/<release>-<mode>/per_star.csv), to be opened only after 0.9 has been graded in both modes.
+(graded/<release>-<mode>/per_star.csv), to be opened only after both modes have been graded.
 """
 import argparse, csv, hashlib, json, math, os, sys
 from collections import Counter
@@ -25,6 +25,7 @@ OUT = '/mnt/project-files/blind-test/FBS-C/graded'
 CALLS = ('kept', 'ruled_out', 'not_settled')
 MODES = ('given', 'search')
 RESTLESS = ('restless', 'restless_dev')
+MARKER = 'Change graded: restless-star small dips'
 
 # Groups: the strata, both restless strata together, and tags that cut across them. Fresh and development-half
 # planets are always reported apart (prereg); 'restless_all' is the pooled line the size section is written for.
@@ -79,18 +80,20 @@ def read_calls(path, ids):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--release', required=True, help='a 0.9.x release: this set grades 0.9 only')
+    ap.add_argument('--release', required=True, help='the release that ships the restless-star change (any number)')
     ap.add_argument('--mode', required=True, choices=MODES)
     ap.add_argument('--results', required=True)
     ap.add_argument('--before', help='calls of the release before it, same mode (paired comparison)')
     ap.add_argument('--plan', required=True, help='the pass marks, written and registered before the run')
     a = ap.parse_args()
 
-    if not a.release.startswith('0.9'):
-        sys.exit('set C grades DIPLO 0.9 only (prereg)')
+    # The set grades the restless-star small-dip change, whatever release number it ships under (DEVIATIONS.md,
+    # 6 Dec 2026: the dust fix took 0.9.0). The registered plan must say so in this exact line.
+    if MARKER not in open(a.plan).read():
+        sys.exit(f'set C grades only the restless-star change: the plan must contain the line "{MARKER}"')
     if any(os.path.exists(os.path.join(OUT, d, 'totals.json')) for d in (os.listdir(OUT) if os.path.isdir(OUT) else [])
            if d.endswith('-' + a.mode)):
-        sys.exit(f'set C has already been graded in mode {a.mode}; it grades one 0.9 release once per mode')
+        sys.exit(f'set C has already been graded in mode {a.mode}; it grades one release once per mode')
     hashes = dict(l.split()[::-1] for l in open(os.path.join(FOLDER, 'prereg', 'HASHES.txt')) if l.strip() and not l.startswith('#'))
     if sha(KEY) != hashes.get('answer_key.json'):
         sys.exit('the answer key does not match its registered hash: refusing to score')
@@ -133,7 +136,7 @@ def main():
         totals['flipped_counts'] = flips
     os.makedirs(done, exist_ok=True)
     json.dump(totals, open(os.path.join(done, 'totals.json'), 'w'), indent=1)
-    with open(os.path.join(done, 'per_star.csv'), 'w', newline='') as fh:     # project folder only; open after 0.9 is graded in both modes
+    with open(os.path.join(done, 'per_star.csv'), 'w', newline='') as fh:     # project folder only; open after both modes are graded
         w = csv.writer(fh)
         w.writerow(['blind_id', 'tic', 'toi', 'label', 'stratum', 'source', 'call', 'first_failed_gate', 'holdout', 'lc_source'])
         for s in stars:
