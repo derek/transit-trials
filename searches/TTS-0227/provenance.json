@@ -1,0 +1,50 @@
+{
+ "archive": "TESS-SPOC FFI light curves sectors 1-13, 27-39, 61-69 via lccache/shared cache (DIPLO 0.11.1); VizieR Harvard and SIMBAD Harvard cones; Gaia DR4 gaia_source and nss_two_body_orbit via Heidelberg TAP; MAST TESS-SPOC FFI DV reports (known.ffi_check); DIPLO pixel test deep_tests_v14 (TESScut via lccache)",
+ "calibration": {},
+ "command": [
+  "scripts/s01_catalogues.py",
+  "scripts/s02_lightcurve.py",
+  "scripts/s03_period.py",
+  "scripts/s04_shape.py",
+  "scripts/s05_known.py",
+  "scripts/s06_pixels.py",
+  "scripts/s07_phasecurve.py",
+  "scripts/s08_gaia_dr4_rv.py",
+  "scripts/s09_gaia_dr4_orbit.py",
+  "scripts/s10_figure.py",
+  "scripts/s11_verdicts.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "75d79cf2f6333b1dea77387d69d5d1768a521f15",
+ "inputs": {
+  "data/catalogues_target.json": "f745d5e9d88779e235b42a4145a02fe029569ed7efe2e653aa603cbf85a5709e",
+  "data/gaia_dr4_orbit.json": "23b342dc73c38d58629a21562de7676a839db716831fa4a6d561f6381c95ed0c",
+  "data/gaia_dr4_rv.json": "9c5055e5c4cc9bc2e4e0df678485ac3d2664faffdb48d5188ed2da33cf4acfa0",
+  "data/known.json": "021ce45688dfdc909ccbbb64246926ea1f228973476255c4b4df98b66a5042cb",
+  "data/period.json": "c5dde0a3c844402dbf060bd2a790d787b55a2e51a4690ae9a562fdc917b0f8b5",
+  "data/phasecurve.json": "e86a570f18e160bf3a4d0e87e8b455ffdb6cc2252e702cfa9e789cd178bc23b6",
+  "data/pixels.json": "b0bc54c4b0802c8ce0a062d1e5d2b508ab16e9cbc77304bac144a499c7df499e",
+  "data/prefilter.csv": "0a66933592a7537bfdea098dac6d5129cc8a2b2cd55ee27eb1ecf36372a8d0da",
+  "data/prefilter_sources.json": "0b35bc28beca7aaceee957ab349186aa13afd11e460e67b2450c314c81262381",
+  "data/shape.json": "874e061108647570e5a5aefb78d51afb543d9e5f5fd11d0e40bac15a8ab10cb8"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.11.1",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "curiosity C-0009, TIC 372850612",
+ "utc": "2026-12-07T05:54:31Z"
+}
