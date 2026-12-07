@@ -66,7 +66,7 @@ tests:
   - {test: seasons, outcome: pass, result: "Part of DIPLO's giant-planet gates (giant_gates_v2), all of which pass: each observing season shows the dip on its own."}
   - {test: companion, outcome: info, result: "Gaia DR3 RUWE 1.03, no double image, no orbit, acceleration or eclipse listed. Gaia DR3's speed (15.3 ± 6.4 km/s from 22 visits) is too rough for a star this faint to show a 25 km/s swing: not measured."}
   - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia DR3 eclipsing binary within 2 arcminutes."}
-  - {test: fpp, outcome: unmeasured, result: "TRICERATOPS is running in GitHub Actions on the neighbours-removed light curve; filled in when it finishes. Until then not measured, never a pass."}
+  - {test: fpp, outcome: unmeasured, result: "Not measured, never a pass. Four tries in GitHub Actions gave no score: one stopped on a setup error, two lost their machine as TRICERATOPS started, and one running a single copy at a time had not finished after almost 6 hours in this crowded field. (source: ../../searches/TTS-0210/README.md)"}
 caveats:
   - "Gaia's candidate, not our find: Gaia DR4 listed the 1.786-day dip first. What we add is that TESS sees it too, that it is on this star, and how deep it really is."
   - "The first look (TTS-0207 and the public Oasis page) used a light curve diluted about 6 times by two brighter neighbours, so its 0.16% depth and its 'Saturn-to-Neptune size' were too small."

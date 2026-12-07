@@ -29,7 +29,7 @@ DIPLO 0.8.0 (the pinned version) and its frozen cutoffs, unchanged. Nothing was 
    and upside down) and DIPLO's frozen gates: `giant_gates_v2` (the list DIPLO uses for 8-22.4 Earth radii) and, for the
    record, `periodic_gates_v10` (`data/gates_neighbours_removed.json`).
 5. `s06_deep.py`: DIPLO `deep_periodic` with the frozen `deep_tests_v10` on that light curve (`data/deep_neighbours_removed.jsonl`);
-   the same with TRICERATOPS in GitHub Actions (`data/deep_neighbours_removed_triceratops.jsonl`).
+   the same with TRICERATOPS in GitHub Actions (not measured: see "TRICERATOPS" below).
 6. `../../tools/prefilter.py` (`data/prefilter.csv`) and the literature look-up (`cases/TTC-0044/literature/`).
 7. `s07_numbers.py`: headline numbers (`data/numbers.json`) and the folded light curve (`data/fold_neighbours_removed.png`).
 
@@ -78,8 +78,17 @@ answer on either copy (Strasbourg HTTP 404, Harvard 504), so its SIMBAD check is
 by about 23-31 km/s, a giant planet by under 1 km/s; Gaia DR3's numbers cannot tell. Not measured.
 
 ## TRICERATOPS
-Run in GitHub Actions (workflow run 47679577961), because it needs about 14 GB and 70 minutes. Result: pending at the
-time of writing; filled in below when it finishes.
+**Not measured** (never a pass). It was run in GitHub Actions, because a thread's cloud machine cannot hold it, and four tries
+gave no score:
+- run 47679577961 stopped at once (the neighbours-removed light curve was not in the checkout);
+- runs 47680335280 and 47681804830 lost their runner (exit 143) just as TRICERATOPS started four runs side by side, the
+  second even with 24 GB of extra swap;
+- run 47688111866 ran one TRICERATOPS run at a time (`DIPLO_TRICERATOPS_WORKERS=1`). Memory stayed at 5-7 GB of 16, but
+  TRICERATOPS had not finished after about 5 h 45 min, so the job hit its time limit (6 Dec, 10:55 AM to 4:45 PM PT).
+  The deep tests before it finished in about 5 minutes; their output matches `data/deep_neighbours_removed.jsonl`.
+The field is crowded (every Gaia star within 2.5 arcmin is a scenario TRICERATOPS has to compute), which is the most
+likely reason for the long run; this was not checked further. The tier does not depend on it: at 18-22 Earth radii a
+small star and an inflated giant planet look the same to TRICERATOPS too, and only radial velocities can tell them apart.
 
 ## Tier
 **Unconfirmed signal.** The dip is real, periodic and on Oasis, and passes every giant-planet gate that DIPLO applies, but
