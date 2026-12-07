@@ -1,0 +1,207 @@
+name: Fresh fakes bench
+
+# New fake planets in new stars for every DIPLO release (docs/FAKES_BENCH.md, tools/fakes_bench.py). Report only: it
+# blocks nothing and writes nothing to the repository or the verdicts table.
+#   - When the DIPLO pin moves on main: the commit before the pin bump against the commit with it, each with its own
+#     pinned DIPLO, tools and cutoff files, on the same freshly drawn stars with the same fakes.
+#   - By hand (Actions tab): any two Transit Trials commits, and optionally an unreleased DIPLO branch for the "after"
+#     line, to look at a science change before it ships.
+on:
+  push:
+    branches: [main]
+    paths: [requirements.lock]
+  workflow_dispatch:
+    inputs:
+      label:
+        description: 'what is being tested (a release number or code name); the stars are drawn from this'
+        required: true
+      before:
+        description: 'Transit Trials commit or branch for the "before" line'
+        required: true
+        default: 'main'
+      after:
+        description: 'Transit Trials commit or branch for the "after" line'
+        required: true
+        default: 'main'
+      after_diplo_ref:
+        description: 'optional derek/diplo branch, tag or commit to install over the pin in the "after" line'
+        required: false
+        default: ''
+      after_cal_files:
+        description: 'optional space-separated cutoff files to copy from that DIPLO ref (e.g. periodic_gates_v11.yaml)'
+        required: false
+        default: ''
+      fakes:
+        description: 'stars with a fake planet'
+        required: true
+        default: '100'
+      upside_down:
+        description: 'stars turned upside down'
+        required: true
+        default: '100'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fakes-bench-${{ github.event_name }}-${{ github.event.inputs.label || github.sha }}
+  cancel-in-progress: false
+
+env:
+  LCCACHE_DIR: /nonexistent
+  MPLBACKEND: Agg
+  NUMBA_NUM_THREADS: '1'
+  TT_MODEL: human-ci
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      go: ${{ steps.plan.outputs.go }}
+      before: ${{ steps.plan.outputs.before }}
+      after: ${{ steps.plan.outputs.after }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: plan
+        name: What to compare
+        env:
+          IN_LABEL: ${{ inputs.label }}
+          IN_BEFORE: ${{ inputs.before }}
+          IN_AFTER: ${{ inputs.after }}
+          IN_FAKES: ${{ inputs.fakes }}
+          IN_NULL: ${{ inputs.upside_down }}
+        run: |
+          pin() { git show "$1:requirements.lock" | sed -n 's/^diplo==\([0-9A-Za-z.]*\).*/\1/p' | head -1; }
+          if [ "${{ github.event_name }}" = "push" ]; then
+            new=$(pin HEAD); old=$(pin HEAD^1)
+            if [ "$new" = "$old" ]; then echo "DIPLO pin unchanged ($new): nothing to do"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            { echo "label=$new"; echo "before=$(git rev-parse HEAD^1)"; echo "after=$(git rev-parse HEAD)"; echo "fakes=100"; echo "null=100"; } >> "$GITHUB_OUTPUT"
+          else
+            { echo "label=$IN_LABEL"; echo "before=$IN_BEFORE"; echo "after=$IN_AFTER"; echo "fakes=$IN_FAKES"; echo "null=$IN_NULL"; } >> "$GITHUB_OUTPUT"
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+      - if: steps.plan.outputs.go == 'true'
+        run: echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+      - if: steps.plan.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - if: steps.plan.outputs.go == 'true'
+        name: Install the pinned toolkit
+        run: |
+          pip install --require-hashes -r requirements.lock
+          diplo-setup
+      - if: steps.plan.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/spoc-lists
+          key: spoc-target-lists-${{ github.run_id }}
+          restore-keys: spoc-target-lists-
+      - if: steps.plan.outputs.go == 'true'
+        name: Draw the stars
+        env:
+          LABEL: ${{ steps.plan.outputs.label }}
+          FAKES: ${{ steps.plan.outputs.fakes }}
+          UPSIDE: ${{ steps.plan.outputs.null }}
+        run: python3 tools/fakes_bench.py draw --label "$LABEL" --fakes "$FAKES" --upside-down "$UPSIDE" --out bench --cache "$RUNNER_TEMP/spoc-lists"
+      - if: steps.plan.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fakes-bench-sample
+          path: bench/
+          retention-days: 30
+
+  run:
+    needs: draw
+    if: needs.draw.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        line: [before, after]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.line == 'before' && needs.draw.outputs.before || needs.draw.outputs.after }}
+          path: line
+      - run: echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install this line's pinned toolkit
+        run: |
+          pip install --require-hashes -r line/requirements.lock
+      - if: matrix.line == 'after' && inputs.after_diplo_ref != ''
+        uses: actions/checkout@v4
+        with:
+          repository: derek/diplo
+          ref: ${{ inputs.after_diplo_ref }}
+          path: diplo-src
+      - if: matrix.line == 'after' && inputs.after_diplo_ref != ''
+        name: DIPLO from the branch, over the pin
+        env:
+          CAL_FILES: ${{ inputs.after_cal_files }}
+        run: |
+          pip install --no-deps ./diplo-src
+          for f in $CAL_FILES; do cp "diplo-src/calibration/$(basename "$f")" line/calibration/; done
+      - run: |
+          diplo-setup
+          python3 -c "import transit; print('DIPLO', transit.__version__)"
+      - uses: actions/download-artifact@v4
+        with:
+          name: fakes-bench-sample
+          path: bench
+      - name: Run slice ${{ matrix.shard }} of 4, line ${{ matrix.line }}
+        run: |
+          cp head/tools/fakes_bench.py line/tools/fakes_bench.py
+          cd line && python3 -u tools/fakes_bench.py run --dir ../bench --line ${{ matrix.line }} --shard ${{ matrix.shard }} --of 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fakes-bench-${{ matrix.line }}-${{ matrix.shard }}
+          path: bench/${{ matrix.line }}/
+          retention-days: 30
+
+  report:
+    needs: [draw, run]
+    if: always() && needs.draw.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fakes-bench-*
+          path: arts
+      - name: Put the slices together (one file at a time) and report
+        run: |
+          mkdir -p bench/before bench/after
+          cp arts/fakes-bench-sample/sample.csv arts/fakes-bench-sample/draw.json bench/
+          for d in arts/fakes-bench-before-* arts/fakes-bench-after-*; do
+            [ -d "$d" ] || continue
+            line=$(basename "$d" | cut -d- -f3)
+            cp "$d"/raw_*.json "bench/$line/" 2>/dev/null || true
+          done
+          python3 tools/fakes_bench.py report --dir bench --before before --after after >> "$GITHUB_STEP_SUMMARY"
+          cat bench/report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fakes-bench-report
+          path: |
+            bench/report.md
+            bench/report.json
+            bench/draw.json
+          retention-days: 90
