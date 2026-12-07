@@ -6425,3 +6425,27 @@
     - {label: Planet candidates, n: 0, note: "an eclipsing pair"}
   completeness: "One star, no planted fakes (not a detection search). Eclipse durations compared with a simple formula that ignores impact parameter (10% allowance). SIMBAD and Gaia's periastron time not checked. Source: searches/TTS-0236/data/gaia_vs_eclipses_165428213.json, eclipse_implied_orbit_165428213.json"
   source: searches/TTS-0236/README.md
+- id: pulse-variability-detector
+  number: TTS-0237
+  name: "Pulse: does DIPLO's new repeating-brightness detector hold up on 185 stars with settled answers?"
+  date: 2026-12-07
+  kind: stars
+  sample: "185 stars with settled answers, graded once: 76 eclipsing binaries, 24 spotted or rotating stars and 73 quiet stars measured (12 not measured)"
+  result: "Not trusted yet. False alarms on quiet stars fell from 84% (first try) to 5.5%, but 4 of the 5 pass marks written beforehand failed: binaries found 79% (bar 80%), right orbital period 54% (bar 65%). The detector does not ship."
+  intro:
+    what: >-
+      A test of a new detector that looks at a star's brightness and says whether it repeats, as eclipsing binary stars
+      and some pulsating or spotted stars do.
+    why: >-
+      The first try flagged almost every quiet star as variable. Before this detector can go in a star report, it has to
+      show it can tell quiet stars from variable ones on stars it has never seen.
+    how: >-
+      The pass marks were written first. The detector was tuned on one set of stars, then graded once on a second, sealed
+      set whose answers came from catalogues, with 95% ranges on every count.
+  funnel:
+    - {label: Stars searched, n: 185, note: "76 binaries, 24 spotted stars, 73 quiet stars measured; 12 not measured"}
+    - {label: Repeating signal found, n: 105, note: "60 of 76 binaries, 15 of 24 spotted stars, 4 of 73 quiet stars"}
+    - {label: Right orbital period, n: 41, note: "of 76 binaries (bar 65%)"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "One sealed set graded once; the quiet stars are assumed quiet (Gaia flags only), 12 stars had too little data. Source: searches/TTS-0237/README.md"
+  source: searches/TTS-0237/README.md
