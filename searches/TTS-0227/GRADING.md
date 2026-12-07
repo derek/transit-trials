@@ -1,0 +1,83 @@
+# How to grade a DIPLO release on fresh blind set D (read once, follow exactly)
+
+**In short.** The set is 281 real TOIs, confirmed planets and confirmed false positives, with blind ids FB4-001 upward
+(counts in `data/draw.json`). The answers are sealed. You run DIPLO on every star, write one call per star, and hand
+the calls to `scripts/score.py`. You get totals, never star names. The set has two **groups**, each graded once per
+mode by the first release whose plan names it, against the release before it. Then that group is spent.
+
+| Group | What it is for | Stars |
+|---|---|---|
+| `single` | one signal judged at a time; built for the search-mode fix (giant-sized signals reaching the giant gates, small planets left *not settled*) | planets and false positives in strata small, mid, giant, oversize |
+| `multi` | stars with two or more listed signals; built for Peel (test each weaker signal with the stronger ones taken out) | planets only, mostly the weaker signal on their star |
+
+## Before the run (step 1: write the pass marks)
+
+1. Write `plans/plan_<release>_<group>.md` **before** running anything. It must contain the line
+   `Groups graded: single` or `Groups graded: multi` (one group per plan), the headline mode (`given` or `search`),
+   which counts must improve and by how much, which must not get worse, and what is reported either way. Starting
+   points:
+   - **single:** planets kept goes up on `giant` (and `size:giant_or_oversize`), paired against the release before
+     (exact sign test on stars that flipped); false positives kept on `giant` and `oversize` stays within its 95% range
+     and none reaches *Strong candidate*; `small` reports its *not settled* count apart; `tag:ffi_2plus` on its own line.
+   - **multi:** planets kept goes up, paired; `other_signals_kept` goes up; `tag:weaker_signal` reported apart.
+   - Always: fresh and development-half planets reported apart (`fresh`, `dev_half`).
+2. Register it: add `release,plan_sha256,registered_utc` to `prereg/GRADING_PLANS.csv` in a commit or PR, then run.
+   `score.py` refuses a plan whose hash is not registered.
+
+## The two modes
+
+- **`given`** (as sets A, B and C): the TOI period, epoch and duration from `data/sample.csv` are handed to the vetting
+  step (`vet.measure`, `mode: given`). `G0_stat` and the "already on a NASA list" gates `G0b_known`, `G0b_tce` are left
+  out; every other gate and test runs. It cannot see a change to the search itself.
+- **`search`**: DIPLO's normal periodic search runs on the star, with every gate including `G0_stat`; only `G0b_known`
+  and `G0b_tce` are left out. *Kept* means a signal that reaches Vetted or Strong candidate (or passes every cheap gate,
+  for a cheap-gate grade) with a period within 1% of the TOI period. A kept signal at 2x or 1/2 the period is written
+  `kept` with `first_failed_gate` = `period_x2` or `period_half`; a kept signal at any other period does not count
+  (`ruled_out`, `first_failed_gate` = `missed_period`, the extra signal in a notes column). Many stars carry other
+  planets: a kept signal at another signal's period is still `missed_period` for this star, and is counted in
+  `other_signals_kept` instead (multi group: write, for every star, how many kept signals sit within 1% of a period
+  other than the sample's, or at 2x or 1/2 of one; `score.py` compares the sum with the key's other listed signals).
+
+Both changes this set was built for act on the search, so **`search` should be the headline**; the plan decides and
+says why.
+
+## The run
+
+3. Install the release and the release before it, each from its pinned wheel, in separate environments, with the
+   **same data cache**. Local saved data first, then the archives.
+4. Inputs: `data/sample.csv` only. It has no group, stratum, source, tag or label; do not look up the TOIs, their
+   dispositions or the star's other planets, and do not use anything about a star to choose a setting.
+5. Run **every** star (all 281), even when only one group is graded: the other group's calls are kept, not scored.
+   Cheapest gates first; deep tests on every star no cheap gate ruled out. Real data only. If the deep tests cannot be
+   run for the whole set in time, grade the **cheap-gate call** for every star and say so in the plan; never grade a
+   part of the set.
+6. Calls: `kept`, `ruled_out`, or `not_settled` (anything unmeasured, a crash, an outage, a timeout, or a star the
+   release cannot read: **never a pass, never dropped**). Save `runs/<release>/calls_<mode>_<release>.csv` with columns
+   `blind_id, call, first_failed_gate, other_signals_kept, lc_source`, and `provenance.json` next to it
+   (`tools/provenance.py`; pinned DIPLO version, config, model id).
+7. If a star's data cannot be fetched, try another copy of the same data first (rule of 3 Dec 2026), say which copy was
+   used, and only then write `not_settled`.
+
+## Scoring (the only step that opens the key)
+
+```bash
+python3 searches/TTS-0227/scripts/score.py --release 0.12.0 --groups single --mode search \
+    --results runs/0.12.0/calls_search_0.12.0.csv --before runs/0.12.0/calls_search_0.11.x.csv \
+    --plan plans/plan_0.12.0_single.md
+```
+
+It prints totals for the group: by source (fresh, development half), by stratum, by listed size, and for the tags
+(two or more TESS-SPOC full-frame sectors, weaker or deepest signal on the star, several signals on the star, big star,
+long transit), with Wilson ranges and the first failed gate counts, and counts of stars that flipped with an exact sign
+test. It writes `totals.json` and a per-star file to the project folder `blind-test/FBS-D/graded/<release>-<group>-<mode>/`.
+
+## Rules that keep the set honest
+
+- **One grade per group and mode.** The tool refuses a second.
+- **Totals only until both modes of the group are graded.** Nobody opens `per_star.csv` or looks at which stars flipped
+  before then.
+- **No tuning, ever.** A problem a grade shows is fixed on other stars, and this set cannot grade that fix.
+- **Report everything**: every stratum and tag, both classes, both modes run, misses included, with the 95% range; fresh
+  and development-half planets apart.
+- **"Not settled" is not a miss and not a hit**; it is its own count.
+- **A rescore after a fix is not a fresh blind test.** Say so in the headline.
