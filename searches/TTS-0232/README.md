@@ -1,8 +1,11 @@
-# H-184001: is the nearest wobble star fooled by its neighbour?
+# TTS-0232: H-184001, is the nearest Gaia DR4 wobble star (HD 121271A) fooled by its 2.24-arcsecond neighbour?
+
 
 **Result: held up (by the bar written beforehand). The wobble can be explained by the neighbour; whether it is, is not measured.** The star stays an Unconfirmed signal at most.
 
-Data: ESA Gaia TAP (gea.esac.esa.int, `gaiadr4.*`), 7 Dec 2026 (answered, no mirror needed); epoch photometry from the ESA bulk Parquet files (`searches/TTS-0224/scripts/s01_gaia_epochs.py`). Queries: `query_tap.sh`.
+Files: `data/` (neighbours_5arcsec.csv, orbit_row.csv, resolved_pair_row.csv, the two epoch-photometry Parquet files, brightness_check_output.txt); `scripts/` (query_tap.sh, s01_gaia_epochs.py + rr.py from TTS-0224, brightness_check.py, s03_record.py). The pair is 37.9 AU apart (Gaia's `nss_resolved_pair`).
+
+Data: ESA Gaia TAP (gea.esac.esa.int, `gaiadr4.*`), 7 Dec 2026 (answered, no mirror needed); epoch photometry from the ESA bulk Parquet files (`searches/TTS-0224/scripts/s01_gaia_epochs.py`). 
 
 | | Star (HD 121271A = GJ 1181 A) | Neighbour |
 |---|---|---|

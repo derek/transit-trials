@@ -13,7 +13,7 @@ It is an Unconfirmed signal, not on the Gaia team's own list: it is HD 121271A (
 Hunch H-184001 HELD UP (7 Dec 2026): the second star, 2.24 arcseconds away (G 11.4, flagged variable, poor position
 fit), gives about 9% of the pair's light, and it would only need to change by about 0.4% to fake the loop. Whether its
 light actually repeats every 2,001 days is not measured (Gaia covers under one cycle). So the wobble can be explained
-without a planet, not shown to be caused by the neighbour. Numbers: docs/hunch_results/H-184001/RESULT.md.
+without a planet, not shown to be caused by the neighbour. Numbers: searches/TTS-0232/README.md.
 
 ## 25 stars that wobble like giant planets, and the 10% trap
 After our own refit, 25 stars with companions of 1 to 12 Jupiter masses passed all seven wobble tests. The same test run
