@@ -11,7 +11,7 @@ Reads the changed file paths (one per line) on stdin and prints one word:
   full    anything else, or nothing to go on: run everything
 
 It fails towards "full". An empty list, a path it does not recognise, or any file under tools/,
-calibration/, .github/, a requirements file, a test data file, one of the slow tests themselves or a
+calibration/, .github/ (except a hand-run workflow, see hand_run_workflow below), a requirements file, a test data file, one of the slow tests themselves or a
 search folder named in tools/ or the slow tests means the whole suite runs. Case folders, reports,
 docs, the nightly ops/ backup and the website cannot change how a signal is found or judged, so they get "quick".
 
@@ -62,9 +62,70 @@ def slow_inputs(root=ROOT):
     return ids
 
 
-def _quick_ok(p, slow_ids):
+WORKFLOWS = '.github/workflows/'
+CI_WORKFLOW = WORKFLOWS + 'ci.yml'
+_ON_KEY = re.compile(r"""^(?:on|'on'|"on")\s*:\s*(.*)$""")
+_KEY = re.compile(r'^([A-Za-z_]+)\s*:')
+
+
+def workflow_triggers(text):
+    """The events that start a workflow (the keys of its top-level `on:`), or None when they can't be read for
+    certain. A small reader for the plain layouts only, so the scope job needs no YAML package; anything
+    unusual (anchors, quoted events, a second `on:`) gives None, which means the full suite."""
+    lines = [ln.rstrip() for ln in text.splitlines()]
+    starts = [i for i, ln in enumerate(lines) if _ON_KEY.match(ln)]
+    if len(starts) != 1:
+        return None
+    rest = _ON_KEY.match(lines[starts[0]]).group(1).split(' #')[0].strip()
+    if rest:                                    # on: push   or   on: [push, workflow_dispatch]
+        names = rest[1:-1].split(',') if rest.startswith('[') and rest.endswith(']') else [rest]
+        names = [n.strip() for n in names]
+        return set(names) if all(re.fullmatch(r'[a-z_]+', n) for n in names) else None
+    events, indent = set(), None
+    for ln in lines[starts[0] + 1:]:
+        if not ln.strip() or ln.lstrip().startswith('#'):
+            continue
+        depth = len(ln) - len(ln.lstrip())
+        if depth == 0:
+            break                               # the next top-level key: the `on:` block is over
+        if '\t' in ln[:depth]:
+            return None
+        indent = depth if indent is None else indent
+        if depth < indent:
+            return None
+        if depth == indent:
+            m = _KEY.match(ln.strip())
+            if not m:
+                return None
+            events.add(m.group(1))
+    return events or None
+
+
+def hand_run_workflow(p, root=ROOT):
+    """True for a workflow file that only a person (or a script) can start: its one trigger is
+    `workflow_dispatch`, and ci.yml does not name it. Such a file (a one-off grading or research run) is never run
+    by a push or a pull request and no check depends on it, so the slow tests cannot be changed by it; the quick
+    tests still check that it is valid YAML (tests/test_workflows_parse.py). ci.yml itself, any workflow ci.yml
+    starts or names, anything started by push, pull_request, schedule, workflow_run or workflow_call, a deleted
+    file and a file that can't be read all keep the full suite."""
+    name = p[len(WORKFLOWS):]
+    if not p.startswith(WORKFLOWS) or '/' in name or not name.endswith(('.yml', '.yaml')) or p == CI_WORKFLOW:
+        return False
+    try:
+        text = open(os.path.join(root, p), encoding='utf-8').read()
+        ci = open(os.path.join(root, CI_WORKFLOW), encoding='utf-8').read()
+    except (OSError, UnicodeDecodeError):
+        return False
+    if name in ci:
+        return False
+    return workflow_triggers(text) == {'workflow_dispatch'}
+
+
+def _quick_ok(p, slow_ids, root=ROOT):
     if p.startswith(QUICK_DIRS) or p in QUICK_FILES:
         return True
+    if p.startswith(WORKFLOWS):
+        return hand_run_workflow(p, root)
     if p.startswith('tests/'):
         # another fast test file: it still runs in "quick"; data files and the slow tests do not qualify
         return p.endswith('.py') and '/' not in p[len('tests/'):] and p not in SLOW_TESTS + ('tests/conftest.py',)
@@ -72,12 +133,12 @@ def _quick_ok(p, slow_ids):
     return bool(m) and m.group(1) not in slow_ids
 
 
-def scope(paths, slow_ids=None, draft=False):
-    sc = _scope(paths, slow_ids)
+def scope(paths, slow_ids=None, draft=False, root=ROOT):
+    sc = _scope(paths, slow_ids, root)
     return 'quick' if draft and sc == 'full' else sc
 
 
-def _scope(paths, slow_ids=None):
+def _scope(paths, slow_ids=None, root=ROOT):
     paths = [p.strip() for p in paths if p.strip()]
     if not paths:
         return 'full'
@@ -89,7 +150,7 @@ def _scope(paths, slow_ids=None):
     if all(p.startswith(SITE_ONLY) or p in SITE_FILES for p in paths):
         return 'site'
     slow_ids = slow_inputs() if slow_ids is None else slow_ids
-    if all(_quick_ok(p, slow_ids) for p in paths):
+    if all(_quick_ok(p, slow_ids, root) for p in paths):
         return 'quick'
     return 'full'
 
