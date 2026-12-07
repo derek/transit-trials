@@ -6355,3 +6355,24 @@
     - {label: Planet candidates, n: 0, note: "Unconfirmed signal at most; known visual binary"}
   completeness: "One star; no planted fakes or upside-down search. The 2,001-day brightness check is unmeasured: Gaia covers 0.92 of one cycle and the scatter is five times the quoted errors. Source: searches/TTS-0232/README.md"
   source: searches/TTS-0232/README.md
+- id: followup-tic178534327-flatness
+  number: TTS-0234
+  name: "Follow-up: TIC 178534327's 5.58-day dip, judged again on DIPLO 0.13.0"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 178534327, the 5.58-day dip left undecided in TTS-0149"
+  result: "Ruled out for now: the dip still fails the flatness test on the newest cutoffs (chi-square 6.90 against a limit of 3). Not a lead."
+  intro:
+    what: >-
+      A closer look at one star whose repeating 5.58-day dip passed every cheap test but one in an earlier search.
+    why: >-
+      The old search left it undecided, and the flatness test has been loosened since, so it may deserve a second look.
+    how: >-
+      We judged the saved dips again with the newest cutoffs shipped in the toolkit, cheapest tests first, and would
+      have gone on to the deeper tests only if it passed.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 178534327, saved search peaks from TTS-0149"}
+    - {label: Pass every cheap test on DIPLO 0.13.0, n: 0, note: "fails flatness: chi-square 6.90 vs limit 3 (red-noise version 4.62 vs 3)"}
+    - {label: Planet candidates, n: 0, note: "ruled out for now"}
+  completeness: "One star; no new search, planted fakes or upside-down run (the earlier TTS-0149 peaks were re-judged). Deep tests not run because a cheap test failed. Source: searches/TTS-0234/README.md"
+  source: searches/TTS-0234/README.md
