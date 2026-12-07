@@ -1,0 +1,134 @@
+{
+ "set": "FBS-E",
+ "prereg_sha256": "550402b31192f1e7a263f55151edfa14a3fb71569ceddc8b3a5c68ce31443859",
+ "seed": 6126024361247961575,
+ "toi_list_fetched_utc": "2026-12-06T17:28:13.465056+00:00",
+ "used_stars": 168390,
+ "lightly_touched_stars": 21594,
+ "funnel_planets_fps": [
+  [
+   "settled TOIs in the pools (holdout, dev half of the answer key, settled after it)",
+   1431,
+   1322
+  ],
+  [
+   "planet or false positive disposition",
+   1431,
+   1322
+  ],
+  [
+   "same disposition in the live list",
+   1431,
+   1322
+  ],
+  [
+   "period 0.5-100 d, epoch and duration given",
+   1375,
+   1273
+  ],
+  [
+   "listed size under 30 Earth radii",
+   1366,
+   1113
+  ],
+  [
+   ">= 0 TESS-SPOC full-frame sectors and >= 1 sectors of any TESS light curve",
+   1366,
+   1113
+  ],
+  [
+   "not used (never named, or only lightly touched: tools/blind_use.py)",
+   364,
+   385
+  ],
+  [
+   "planet confirmed in the NASA Exoplanet Archive at the TOI period",
+   327,
+   385
+  ],
+  [
+   "development-half rows kept only for ['planet']",
+   327,
+   69
+  ],
+  [
+   "one eligible TOI per star (seeded; weaker signal preferred on multi-signal stars)",
+   317,
+   69
+  ]
+ ],
+ "eligible_by_stratum": {
+  "planet": {
+   "giant_dev": 185,
+   "giant_light": 100,
+   "multi_dev": 8,
+   "small_dev": 8,
+   "small_light": 5,
+   "mid_dev": 4,
+   "multi_light": 4,
+   "mid_light": 2,
+   "oversize_light": 1
+  },
+  "false_positive": {
+   "giant": 34,
+   "giant_light": 20,
+   "mid": 9,
+   "oversize_light": 6
+  }
+ },
+ "drawn_by_stratum": {
+  "false_positive/giant": 34,
+  "false_positive/giant_light": 20,
+  "false_positive/mid": 9,
+  "false_positive/oversize_light": 6,
+  "planet/giant_dev": 60,
+  "planet/giant_light": 100,
+  "planet/mid_dev": 4,
+  "planet/mid_light": 2,
+  "planet/multi_dev": 8,
+  "planet/multi_light": 4,
+  "planet/oversize_light": 1,
+  "planet/small_dev": 8,
+  "planet/small_light": 5
+ },
+ "left_after_draw": {
+  "planet": {
+   "multi": 0,
+   "small": 0,
+   "mid": 0,
+   "giant": 0,
+   "oversize": 0,
+   "multi_light": 0,
+   "small_light": 0,
+   "mid_light": 0,
+   "giant_light": 0,
+   "oversize_light": 0,
+   "multi_dev": 0,
+   "small_dev": 0,
+   "mid_dev": 0,
+   "giant_dev": 125,
+   "oversize_dev": 0
+  },
+  "false_positive": {
+   "multi": 0,
+   "small": 0,
+   "mid": 0,
+   "giant": 0,
+   "oversize": 0,
+   "multi_light": 0,
+   "small_light": 0,
+   "mid_light": 0,
+   "giant_light": 0,
+   "oversize_light": 0,
+   "multi_dev": 0,
+   "small_dev": 0,
+   "mid_dev": 0,
+   "giant_dev": 0,
+   "oversize_dev": 0
+  }
+ },
+ "shortfalls": {},
+ "sample_sha256": "f2291ba52a0c964006c8a224e4dbe8823393876cad21986206569d33f1d5db64",
+ "answer_key_sha256": "45910f401d2250d878d9297b513c6094ee3e9fedcde225c4a2e23b48edd6515a",
+ "n_stars": 261
+}
