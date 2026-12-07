@@ -262,6 +262,32 @@ leaderboards (Dwork and others 2015; Blum and Hardt 2015).
 - **What it cannot promise.** Ten is a judgement, not a proof. Totals still tell a little each time, so a result on
   a much-used group weighs less than one on a fresh group, and the wear check is the guard.
 
+### What counts as used (from 7 Dec 2026)
+
+**In plain words.** A sealed set draws only stars the project has not used. Through set D, "used" meant "named
+anywhere": in the repository, the project files or the verdicts table. That is safe but wasteful. An audit on
+7 Dec 2026 found that of 1,286 stars with a confirmed planet on NASA's TOI list, 720 were really used, 317 were named
+nowhere (sets A to D drew from these) and **249 were only lightly touched**: named because a list was matched
+against them or because a different kind of study ran on them (eclipse or transit timing, a Kepler cross-check, a Gaia
+look-up). The transit search and its vetting tests never ran on those, and no setting was chosen with them. For
+false positives the counts are 650, 609 and 60. Derek chose to free the lightly touched stars for a set E.
+
+- [`tools/blind_use.py`](../tools/blind_use.py) sorts every named star into **used** or **lightly touched**. Both of
+  its lists are allow-lists: the places whose work was only a list match or a timing study, and the verdict-table
+  test families that do not judge a transit. Anything not on a list means *used*, so a new search folder or a new
+  test can only make a star used, never free it by accident (tested).
+- A lightly touched star may enter a sealed set. It is **always reported apart** from never-used stars, like the
+  development half, and the set's rules say how many of each it holds.
+- Adding a place or a test family to the allow-lists needs a reason in the file and a line here; it is never done
+  to make a particular set bigger.
+- What it cannot promise: the allow-list of places is by folder, and one project folder (`discovery-tess-planets`)
+  holds both timing work and old searches. Stars searched there have verdict rows and are caught by the row check;
+  a star searched there with no verdict row would slip through. None is known.
+- The counts above are before a set's own filters (period, size, enough TESS data, confirmed in the NASA Exoplanet
+  Archive), which kept about three quarters of set D's pool: expect roughly 190 planets.
+
+`python3 tools/blind_use.py count <each earlier set's inputs folder>` prints the totals and never a star.
+
 ### A fresh set every month, when there are enough new answers (from 6 Dec 2026)
 
 Each science release uses up part of a sealed set, and after set C almost no never-used settled TOIs are left. New
