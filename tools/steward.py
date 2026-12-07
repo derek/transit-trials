@@ -62,6 +62,9 @@ DRAFT_IDLE_H = 12             # a science draft with no push for this long has s
                               # at several releases a day, two days is far too long to notice)
 DRAFT_IDLE_OTHER_H = 48       # ... any other DIPLO draft (docs, ci, a parked note): the old two days
 QUEUED_STALL_MIN = 45         # a workflow run queued this long with no jobs never started (7 Dec 2026: diplo #150)
+STALE_REPORT_H = 3            # the steward's own last good report is older than this: runs were missed
+REVIEW_EVERY_H = 24           # the open-ended "does anything look wrong?" pass, once a day or when a self-check fires
+NO_CHECKS_MIN = 45            # a ready release pull request with no check at all this long after its last push
 RENUDGE_H = 12                # the same nudge again only after this long
 RENUDGE_DEREK_H = 24          # ... and a nudge only Derek can act on, once a day
 STARTED_KEEP_H = 7 * 24       # a started item counts as in flight this long, until its pull request opens
@@ -410,6 +413,10 @@ def run_problem(runs, now):
     return None
 
 
+BILLING_NOTE = ('if the run log says billing or spending limit, that is not a test failure: do not re-run or push '
+                'again, tell Derek once (AGENTS.md)')
+
+
 def stuck(repo, pr, files, checks, now, runs_problem=None):
     """Why this open pull request needs a nudge, or None."""
     labels = {lb['name'] for lb in pr.get('labels', [])}
@@ -417,13 +424,17 @@ def stuck(repo, pr, files, checks, now, runs_problem=None):
         return None
     idle = hours_since(pr.get('updated_at'), now) or 0
     age = hours_since(pr.get('created_at'), now) or 0
+    if runs_problem and pr.get('draft'):        # a draft's checks must start too (a release draft sits in the queue)
+        return f'{runs_problem}; suggested fix: re-run it, or merge main into the branch; {BILLING_NOTE}'
     if pr.get('draft'):
         science = not housekeeping(pr) and not is_release_pr(pr) and builds_something(files)
         if repo == 'derek/diplo' and idle > (DRAFT_IDLE_H if science else DRAFT_IDLE_OTHER_H):
             return f'draft with no activity for {idle:.0f} h'
         return None
     if runs_problem:
-        return f'{runs_problem}; suggested fix: re-run it, or push an empty merge of main'
+        return f'{runs_problem}; suggested fix: re-run it, or merge main into the branch; {BILLING_NOTE}'
+    if is_release_pr(pr) and checks == 'none' and idle * 60 > NO_CHECKS_MIN:
+        return f'release pull request: no check has started {idle * 60:.0f} min after its last update'
     if checks == 'failure':
         return 'a check failed'
     if is_release_pr(pr):
@@ -564,7 +575,7 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
                     ((pr_runs or {}).get(repo) or {}).get(pr['number']))
         if not why:
             continue
-        key = f"{repo}#{pr['number']}:{why.split(' for ')[0]}"
+        key = f"{repo}#{pr['number']}:{re.sub(r'\s*\d+ min.*$', '', why.split(' for ')[0])}"
         last = hours_since(nudged.get(key), now)
         wait = RENUDGE_DEREK_H if 'Derek' in why else RENUDGE_H
         if last is not None and last < wait:
@@ -584,7 +595,11 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
     fchanges = finding_changes(findings, ideas)
     again = revisits(ideas, findings, (state or {}).get('seen_counts'))
     new = findings_needing_ideas(findings, ideas, [p for r, p in open_prs if r == 'derek/diplo'])
+    checks_wrong = self_check(roadmap, ideas, open_prs, state, now)
+    since_review = hours_since((state or {}).get('last_review'), now)
+    review = bool(checks_wrong) or (since_review is not None and since_review >= REVIEW_EVERY_H)
     return {'time': now.isoformat(timespec='seconds'), 'limit': LIMIT, 'rehearsal': bool(rehearse),
+            'self_check': checks_wrong, 'daily_review': review,
             'building': building,
             'in_flight': [{'idea': p, 'why': w, 'waiting_to_ship': waiting.get(p)} for p, w in sorted(flight.items())],
             'start': [{'idea': p, 'title': t, 'code_name': c,
@@ -601,8 +616,29 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
             'new_ideas_waiting': max(0, len(new) - 1)}
 
 
+REVIEW_QUESTION = ('Ask yourself: does anything look wrong, missing or stuck that this report cannot see (a check that '
+                   'never started, a release that has not moved, a thread that went quiet, a number that looks too '
+                   'round or too small)? Look into it with `gh api`, then tell the coordinator what you found and a '
+                   'suggested fix. If nothing looks wrong, say nothing.')
+
+
+def self_check(roadmap, ideas, open_prs, state, now):
+    """Signs that the steward itself, not the project, has gone wrong: a quiet report that would be quiet by accident."""
+    out = []
+    if not open_prs:
+        out.append('no open pull requests in either repository (is GitHub answering with an empty list?)')
+    if not ideas:
+        out.append('no idea files were read from the DIPLO checkout')
+    if not [r for r in ideas_mod.glance(roadmap) if r[0] in ('Now', 'Next')]:
+        out.append("ROADMAP.md has no Now or Next rows (did its table format change?)")
+    last = hours_since((state or {}).get('last_ok'), now)
+    if last is not None and last > STALE_REPORT_H:
+        out.append(f'the last good report was {last:.0f} h ago: hourly runs were missed')
+    return out
+
+
 def quiet(report):
-    return not (report['start'] or report['nudge'] or report['bookkeeping'] or report['new_ideas']
+    return not (report.get('self_check') or report.get('daily_review') or report['start'] or report['nudge'] or report['bookkeeping'] or report['new_ideas']
                 or report['revisit'] or report['stalled_start'] or report['promote'] or report['findings'])
 
 
@@ -629,6 +665,11 @@ def markdown(report):
             out += [f"- {x['idea']}: {x['title']} (code name: {x['code_name'] or 'none yet, pick one'})",
                     '  Message for the coordinator, word for word:', '']
             out += ['  > ' + line if line else '  >' for line in x.get('message', '').splitlines()]
+    if report.get('self_check'):
+        out += ['', '## SELF-CHECK (the steward itself may be wrong)']
+        out += [f'- {x}' for x in report['self_check']]
+    if report.get('daily_review'):
+        out += ['', '## REVIEW', REVIEW_QUESTION]
     if report['nudge']:
         out += ['', '## NUDGE']
         out += [f"- {x['url']} {x['title']}: {x['why']}" for x in report['nudge']]
@@ -666,6 +707,9 @@ def update_state(state, report, now):
     for x in report['nudge'] + report.get('stalled_start', []):
         state['nudged'][x['key']] = now.isoformat(timespec='seconds')
     state['seen_counts'] = dict(report.get('seen_counts') or {})
+    state['last_ok'] = now.isoformat(timespec='seconds')
+    if report.get('daily_review') or not state.get('last_review'):
+        state['last_review'] = now.isoformat(timespec='seconds')
     old = [k for k, v in state['nudged'].items() if (hours_since(v, now) or 0) > 7 * 24]
     for k in old:
         del state['nudged'][k]
@@ -712,17 +756,16 @@ def gather(diplo, tt=ROOT):
             if repo == 'derek/diplo' or not pr.get('draft'):
                 files.setdefault(repo, {})[pr['number']] = [f['filename'] for f in
                                                            gh_pages(f"repos/{repo}/pulls/{pr['number']}/files", 3)]
-            if not pr.get('draft'):
-                runs = gh(f"repos/{repo}/commits/{pr['head']['sha']}/check-runs?per_page=100").get('check_runs', [])
-                checks.setdefault(repo, {})[pr['number']] = checks_state(runs)
-                wf = gh(f"repos/{repo}/actions/runs?head_sha={pr['head']['sha']}&per_page=100").get('workflow_runs', [])
-                for r in wf:      # a queued run's jobs are only fetched when it has waited long enough to matter
-                    if r.get('status') in ('queued', 'waiting', 'pending') and \
-                            (hours_since(r.get('created_at'), now_utc()) or 0) * 60 > QUEUED_STALL_MIN:
-                        r['job_count'] = gh(f"repos/{repo}/actions/runs/{r['id']}/jobs?per_page=1").get('total_count', 0)
-                problem = run_problem(wf, now_utc())
-                if problem:
-                    run_probs.setdefault(repo, {})[pr['number']] = problem
+            runs = gh(f"repos/{repo}/commits/{pr['head']['sha']}/check-runs?per_page=100").get('check_runs', [])
+            checks.setdefault(repo, {})[pr['number']] = checks_state(runs)
+            wf = gh(f"repos/{repo}/actions/runs?head_sha={pr['head']['sha']}&per_page=100").get('workflow_runs', [])
+            for r in wf:      # a queued run's jobs are only fetched when it has waited long enough to matter
+                if r.get('status') in ('queued', 'waiting', 'pending') and \
+                        (hours_since(r.get('created_at'), now_utc()) or 0) * 60 > QUEUED_STALL_MIN:
+                    r['job_count'] = gh(f"repos/{repo}/actions/runs/{r['id']}/jobs?per_page=1").get('total_count', 0)
+            problem = run_problem(wf, now_utc())
+            if problem:
+                run_probs.setdefault(repo, {})[pr['number']] = problem
     return roadmap, ideas, shipped, open_prs, files, checks, load_findings(tt), run_probs
 
 
@@ -778,11 +821,17 @@ def main(argv=None):
     state = {}
     if a.state and os.path.exists(a.state):
         state = json.load(open(a.state))
-    roadmap, ideas, shipped, open_prs, files, checks, findings, run_probs = gather(a.diplo)
+    try:
+        roadmap, ideas, shipped, open_prs, files, checks, findings, run_probs = gather(a.diplo)
+    except (subprocess.CalledProcessError, OSError, ValueError) as e:      # GitHub or the checkout did not answer
+        print(f'STEWARD: SELF-CHECK, the report could not be built ({type(e).__name__}: '
+              f'{(getattr(e, "stderr", None) or e)!s:.200}). Try once more after a minute; if it fails again tell the '
+              'coordinator, because a silent steward looks the same as a quiet one.')
+        return 2
     report = build_report(roadmap, ideas, shipped, open_prs, files, checks, findings, state, now, rehearse=a.rehearse,
                           pr_runs=run_probs)
     print(json.dumps(report, indent=1) if a.json else markdown(report))
-    if a.state and a.update_state and not a.rehearse and (not quiet(report) or report['seen_counts'] != state.get('seen_counts')):
+    if a.state and a.update_state and not a.rehearse:
         os.makedirs(os.path.dirname(os.path.abspath(a.state)), exist_ok=True)
         with open(a.state, 'w') as fh:
             json.dump(update_state(state, report, now), fh, indent=1)
