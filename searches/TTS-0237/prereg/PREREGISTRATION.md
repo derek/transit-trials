@@ -61,3 +61,10 @@ Reported with no bar: found and period right by group (detached, contact), by pe
   measured (too little data).
 * DIPLO code frozen at derek/diplo commit e50a5ac0672320bef481303186a21facbea472f6; `calibration/variability_v1.yaml`
   sha256 6b89356215e6e95df69916571a3b6726c723cb15623e24fa9ceab719875a147e.
+
+## Sealed set (drawn 7 Dec 2026, before it was run)
+185 stars with ids PS-001 to PS-185 shuffled (`data/sealed/inputs.csv`); the key (group and true period) is at
+`/mnt/project-files/blind-test/PULSE/sealed/answer_key.json` in the project files, never in the repository; sha256 in
+`data/sealed/key.sha256`: 9b7755546725840f27fb98ae1122989ac793042a52df38c8f7be80b5e2ba14e3. The first draw found no
+rotation variables (its Gaia filter was too narrow; `scripts/rot_supplement.py` added 25 from a disjoint part of the
+Gaia list and reshuffled every id); nobody opened the key.
