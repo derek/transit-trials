@@ -1,0 +1,119 @@
+{
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "bar": 14.86,
+ "null_signals_passing_other_gates": 1,
+ "stars": 40,
+ "stars_with_signal_above_cut": 12,
+ "signals_above_cut": 16,
+ "stars_on_rhythm": [
+  21618684,
+  99146025,
+  160551250,
+  402792725
+ ],
+ "n_on": 4,
+ "measurable": 40,
+ "too_faint": [],
+ "share_on_of_measurable": 0.1,
+ "ci95": [
+  0.04,
+  0.231
+ ],
+ "fakes_gaia_depth": {
+  "found": 65,
+  "tried": 80,
+  "errors": 0,
+  "by_G": {
+   "13.0-13.5": {
+    "found": 6,
+    "tried": 10,
+    "ci95": [
+     0.313,
+     0.832
+    ]
+   },
+   "13.5-14.0": {
+    "found": 9,
+    "tried": 10,
+    "ci95": [
+     0.596,
+     0.982
+    ]
+   },
+   "14.0-14.5": {
+    "found": 16,
+    "tried": 22,
+    "ci95": [
+     0.518,
+     0.868
+    ]
+   },
+   "<13.0": {
+    "found": 32,
+    "tried": 36,
+    "ci95": [
+     0.747,
+     0.956
+    ]
+   },
+   ">=14.5": {
+    "found": 2,
+    "tried": 2,
+    "ci95": [
+     0.342,
+     1.0
+    ]
+   }
+  }
+ },
+ "fakes_1_4_re": {
+  "found": 2,
+  "tried": 40,
+  "by_G": {
+   "13.0-13.5": {
+    "found": 0,
+    "tried": 5,
+    "ci95": [
+     0.0,
+     0.434
+    ]
+   },
+   "13.5-14.0": {
+    "found": 0,
+    "tried": 6,
+    "ci95": [
+     0.0,
+     0.39
+    ]
+   },
+   "14.0-14.5": {
+    "found": 1,
+    "tried": 16,
+    "ci95": [
+     0.011,
+     0.283
+    ]
+   },
+   "<13.0": {
+    "found": 1,
+    "tried": 12,
+    "ci95": [
+     0.015,
+     0.354
+    ]
+   },
+   ">=14.5": {
+    "found": 0,
+    "tried": 1,
+    "ci95": [
+     0.0,
+     0.793
+    ]
+   }
+  }
+ },
+ "reading": "inconclusive"
+}
