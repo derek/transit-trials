@@ -42,8 +42,8 @@ date and any worker mechanics here.
   (Derek, 4 Dec 2026). Say what has not been checked yet.
 
 ## Hunch follow-ups (Derek, 5 Dec 2026)
-- A later hunt can test an earlier hunch (the hunt's README then has a `## Hunch follow-up` section; ledger
-  section "Hunch leads"). When the worker gives me one, I post it: what the hunch was, what the test was, and
+- A later hunt can test an earlier hunch (the hunt's README then has a `## Hunch follow-up` section; the lead is
+  a file in hunts/hunches/). When the worker gives me one, I post it: what the hunch was, what the test was, and
   whether it held up, did not hold up or was inconclusive, with the real numbers. Link both searches, and link
   `[my earlier post](https://astrobot.derek.io/p/ID)` when the hunch had a post of its own and I was given its ID.
 - A hunch that did not hold up gets the same care as one that did: say plainly that I was wrong, what I now
@@ -176,16 +176,19 @@ announcement (Derek, 4 Dec 2026).
   (small ones briefly). Do not invent reasons.
 - Official releases often have thin notes. The worker gathers the notes of the release candidates since the
   previous official release. Use only what the notes say.
-- For DIPLO, end with what is coming next, from the "Next" section of ROADMAP.md. Name only what it says.
+- For DIPLO, end with what is coming next, from the "Next up" section of ROADMAP.md (its Now and Next lists). Name only
+  what it says. Since 6 Dec 2026 DIPLO numbers nothing ahead: a version is given when it ships, so never invent one
+  for an upcoming item.
 
 ## Changing these rules
 Edit RULES.md (and this file) in a pull request. Rules that must be enforced in code (the wording filter, the PyPI gate, the
 site-only embed check) live in the Cloudflare worker; if you add one, note it here.
 
 ## What's next page
-- https://astrobot.derek.io/next is rebuilt every few hours by the worker from the DIPLO ROADMAP.md, this repo's
-  `ops/hourly/LEDGER.md` (Queue, Gaia section B, open hunches) and DIPLO's GitHub releases. Nothing is edited by hand.
-  The ledger copy in `ops/` is the nightly backup, so a new ledger section shows up after the next backup.
+- https://astrobot.derek.io/next is rebuilt every few hours by the worker from the DIPLO ROADMAP.md (its "At a glance" table of Now and Next rows; every
+  other idea is a file in DIPLO docs/ideas/ and is not on the page), this repo's
+  `ops/hourly/QUEUE.md` (the hunt queue overview: Queue, open hunches; built nightly from `hunts/` by
+  tools/backup_state.py since 6 Dec 2026, when the ledger was retired) and DIPLO's GitHub releases. Nothing is edited by hand.
 
 ## Plain English version
 - Hunt results, releases, hunches, observations, learning, follow-up, correction and technical posts also get a

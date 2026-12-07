@@ -231,3 +231,39 @@ def test_job_timings_are_kept_next_to_each_saved_result(tmp_path, monkeypatch):
     assert set(json.load(open(out))) == {sc.job_key(j) for j in jobs}
     again = sc._map_resumable(jobs, 1, str(tmp_path))                  # saved results are read back unchanged
     assert [r['tic'] for r in again] == [1, 2] and all('secs' not in r for r in again)
+
+
+def test_a_damaged_saved_result_is_run_again_not_trusted(tmp_path, monkeypatch):
+    # 6 Dec 2026: the deep scorecard on diplo PR 138 crashed with "Extra data" on a saved result made of two copies
+    # run together. A damaged file must make the job run again (go red: json.load used to raise and end the run).
+    monkeypatch.setattr(sc, '_deep_search_triage', lambda j: dict(tic=j[0], signals=[]))
+    jobs = [(1, False, None), (2, False, None)]
+    sc._map_resumable(jobs, 1, str(tmp_path))
+    bad = tmp_path / (sc.job_key(jobs[0]) + '.json')
+    bad.write_text(bad.read_text() + bad.read_text())                 # two copies run together
+    (tmp_path / (sc.job_key(jobs[1]) + '.json')).write_text('{"tic": 2, "sig')   # cut off half way
+    again = sc._map_resumable(jobs, 1, str(tmp_path))
+    assert [r['tic'] for r in again] == [1, 2]
+    assert json.loads(bad.read_text())['tic'] == 1                     # and the file is written whole again
+
+
+def test_a_job_listed_twice_goes_to_one_slice_and_runs_once(tmp_path, monkeypatch):
+    # 6 Dec 2026 (diplo PR 138): 36 jobs were listed twice in the deep job list, two slices ran each and both saved the
+    # same file; collecting the slices then wrote that file twice at once, two copies run together. Go red: before
+    # this fix both copies of a job went to different slices.
+    jobs = [(i, False, None) for i in range(30)] + [(3, False, None), (7, False, None), (3, False, None)]
+    for costs in ({}, {sc.job_key(j): 10.0 + j[0] for j in jobs}):
+        for n in (4, 16):
+            parts = [sc.shard_jobs(jobs, k, n, costs) for k in range(n)]
+            flat = [j for p in parts for j in p]
+            assert sorted(flat) == sorted(set(jobs))                    # every distinct job once, on one slice
+    log = tmp_path / 'calls.txt'                                        # the jobs run in worker processes
+
+    def job(j):
+        with open(log, 'a') as fh:
+            fh.write(f'{j[0]}\n')
+        return dict(tic=j[0], signals=[])
+    monkeypatch.setattr(sc, '_deep_search_triage', job)
+    res = sc._map_resumable(jobs, 1, str(tmp_path / 'resume'))
+    assert [r['tic'] for r in res] == [j[0] for j in jobs]
+    assert sorted(map(int, log.read_text().split())) == sorted(j[0] for j in set(jobs))   # repeated jobs ran once each

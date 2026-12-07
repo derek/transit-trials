@@ -6,6 +6,7 @@ pull request that a person used to write by hand (e.g. PR #355). The deep scorec
 2026, "These are expensive tests, so we don't want to re-run them".
 
     python3 tools/diplo_pin_bump.py check                     # prints the version to move to, or nothing
+    python3 tools/diplo_pin_bump.py nudge                     # starts the workflow now if the pin is behind PyPI
     python3 tools/diplo_pin_bump.py apply --version 0.5.0 --diplo-src diplo-src --scorecard sc/ --body body.md
 
 `apply` copies and registers DIPLO's new cutoff files, moves the pin in requirements.in (the workflow then
@@ -141,6 +142,40 @@ def check():
     print(v or '')
 
 
+WORKFLOW = 'repos/derek/transit-trials/actions/workflows/diplo-pin-bump.yml'
+
+
+def nudge_decision(target, open_bumps, active_runs):
+    """Whether to start diplo-pin-bump.yml by hand, as (start, reason).
+
+    The workflow is scheduled hourly, but GitHub skips scheduled runs when it is busy: on 6 Dec 2026 it ran only
+    3 times in 23 hours, so DIPLO 0.9.0 waited about 3 hours for its bump and 0.10.0 longer. Hourly hunts and release
+    threads call `nudge` so a new release is picked up within the hour without a cross-repository token.
+    target: the version check() would move to ('' when the pin is newest); open_bumps: versions of open diplo-pin/*
+    pull requests; active_runs: how many runs of the workflow are queued or running."""
+    if not target:
+        return False, 'the pin is already the newest official release'
+    if target in open_bumps:
+        return False, f'the pin bump for {target} is already open (its CI merges it when green)'
+    if active_runs:
+        return False, 'a pin-bump run is already queued or running'
+    return True, f'the pin is behind PyPI ({target}): starting diplo-pin-bump.yml'
+
+
+def nudge():
+    import subprocess as sp
+    target = next_version(pinned(open(REQ_IN).read()), pypi_releases()) or ''
+    def gh(path, *extra):
+        return sp.run(['gh', 'api', path, *extra], capture_output=True, text=True, check=True).stdout
+    pulls = json.loads(gh('repos/derek/transit-trials/pulls?state=open&per_page=100'))
+    open_bumps = {p['head']['ref'][len('diplo-pin/'):] for p in pulls if p['head']['ref'].startswith('diplo-pin/')}
+    active = sum(json.loads(gh(f'{WORKFLOW}/runs?status={st}&per_page=5'))['total_count'] for st in ('queued', 'in_progress'))
+    start, why = nudge_decision(target, open_bumps, active)
+    print(why)
+    if start:
+        gh(f'{WORKFLOW}/dispatches', '-X', 'POST', '-f', 'ref=main')
+
+
 def apply(a):
     out = {}
     version = a.version
@@ -235,6 +270,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('check')
+    sub.add_parser('nudge', help='start the pin-bump workflow now if the pin is behind PyPI (needs gh)')
     p = sub.add_parser('apply')
     p.add_argument('--version', required=True)
     p.add_argument('--diplo-src', required=True, help='a checkout of derek/diplo at the release tag')
@@ -243,6 +279,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == 'check':
         check()
+    elif a.cmd == 'nudge':
+        nudge()
     else:
         if parse_version(a.version) is None:
             raise SystemExit(f'{a.version} is not an official version')

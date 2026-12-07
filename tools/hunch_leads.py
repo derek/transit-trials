@@ -1,4 +1,7 @@
-"""Hunch leads: every hunt's "Hunch" becomes a ledger line, and a later hunt records whether it held up.
+"""Hunch leads: every hunt's "Hunch" becomes a hunch file, and a later hunt records whether it held up.
+
+Since 6 Dec 2026 the leads are one file each, hunts/hunches/H-NNNN.md (tools/hunt_queue.py; hunts/README.md), not lines
+in the old project-folder ledger. This tool reads those files; `--ledger PATH` still reads an old ledger copy.
 
 Why: a hunch written in a search README used to go nowhere (only the Astrobot feed read it). Since 5 Dec 2026
 each real hunch gets one line under "Hunch leads" in the hourly ledger, with the test to run and what result
@@ -22,6 +25,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_LEDGER = '/mnt/project-files/hourly-searches/LEDGER.md'
+HUNCHES = os.path.join(ROOT, 'hunts', 'hunches')
 SETTLED = ('held up', 'did not hold up', 'inconclusive')
 LINE = re.compile(r'^- (H-\d{4,6}(?:\s*/\s*(?:H-)?\d{4,6})*)\s*\[([^\]]+)\](.*)$')
 
@@ -41,6 +45,24 @@ def parse_ledger(text):
     return out
 
 
+def parse_hunts(folder=HUNCHES):
+    """The same dicts as parse_ledger, from hunts/hunches/*.md (front matter + the lead text)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hunt_queue as hq
+    out = []
+    for h in hq.load('hunches', os.path.dirname(folder)):
+        ids = [re.sub(r'^H-', '', x) for x in [h['id']] + list(h.get('also') or [])]
+        done = h.get('status') == 'done'
+        status = (h.get('verdict') or '').lower() if done else ('open' if h.get('status') in ('open', 'running')
+                                                                 else 'dropped')
+        rest = re.sub(r'\s+', ' ', h['_body']).strip()
+        if done and not re.search(r'tested in TTS-\d{4}', rest) and h.get('tested_in'):
+            rest = f"tested in {h['tested_in']} " + rest
+        out.append({'ids': ids, 'status': status, 'size': h.get('size', ''), 'settled': status in SETTLED,
+                    'rest': rest, 'line': rest, 'file': h['_path']})
+    return out
+
+
 def line_problems(leads):
     """Malformed lines: an open lead needs its test and its pass condition; a settled one says where it was tested."""
     bad = []
@@ -50,11 +72,11 @@ def line_problems(leads):
             if not re.search(r'tested in TTS-\d{4}', ld['rest']):
                 bad.append(f'{tag}: settled line must say "tested in TTS-NNNN"')
         elif ld['status'] == 'open':
-            if 'TEST:' not in ld['rest'] or 'HELD UP IF:' not in ld['rest']:
+            if 'TEST:' not in ld['rest'] or 'HELD UP IF' not in ld['rest']:
                 bad.append(f'{tag}: open lead needs both "TEST:" and "HELD UP IF:"')
             if ld['size'] not in ('small', 'large'):
                 bad.append(f'{tag}: open lead needs a size, "open, small" or "open, large"')
-        else:
+        elif ld['status'] != 'dropped':
             bad.append(f'{tag}: unknown status [{ld["status"]}]')
     return bad
 
@@ -83,7 +105,7 @@ def readme_problems(leads, searches_dir, since):
         with open(path, encoding='utf-8') as f:
             sec = hunch_section(f.read())
         if has_real_hunch(sec) and m.group(1) not in covered:
-            bad.append(f'{name}: README has a hunch but the ledger has no H-{m.group(1)} line')
+            bad.append(f'{name}: README has a hunch but there is no hunts/hunches/H-{m.group(1)}.md (or ledger line)')
     for ld in leads:
         if not ld['settled']:
             continue
@@ -102,15 +124,19 @@ def readme_problems(leads, searches_dir, since):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('cmd', choices=['list', 'check'])
-    ap.add_argument('--ledger', default=DEFAULT_LEDGER)
+    ap.add_argument('--ledger', default=None, help='read an old ledger file instead of hunts/hunches/')
     ap.add_argument('--searches', default=os.path.join(ROOT, 'searches'))
     ap.add_argument('--since', type=int, default=166, help='first TTS number the rule applies to')
     a = ap.parse_args(argv)
-    if not os.path.exists(a.ledger):
-        print(f'unmeasured: ledger not found at {a.ledger}', file=sys.stderr)
-        return 2
-    with open(a.ledger, encoding='utf-8') as f:
-        leads = parse_ledger(f.read())
+    if a.ledger is None and os.path.isdir(HUNCHES):
+        leads = parse_hunts()
+    else:
+        path = a.ledger or DEFAULT_LEDGER
+        if not os.path.exists(path):
+            print(f'unmeasured: no hunts/hunches/ folder and no ledger at {path}', file=sys.stderr)
+            return 2
+        with open(path, encoding='utf-8') as f:
+            leads = parse_ledger(f.read())
     if a.cmd == 'list':
         for ld in leads:
             if ld['status'] == 'open':

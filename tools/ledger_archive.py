@@ -5,13 +5,16 @@ In plain words: every hourly run reads /mnt/project-files/hourly-searches/LEDGER
 it the "Done" list of every run since 26 Nov, and each run paid to read all of it. This keeps the newest KEEP entries of
 "Done" in the ledger and appends the older ones, unchanged and in order, to LEDGER_DONE_ARCHIVE.md in the same folder.
 Nothing is deleted. A run that needs the old history (the "never repeat a search" check) searches the archive and
-searches/README.md with grep instead of reading them whole (ops/hourly/RUNBOOK.md section 1).
+the searches index (README.md in searches/) with grep instead of reading them whole (ops/hourly/RUNBOOK.md section 1).
 
 Other runs write the ledger at any time, so this writes only if the file did not change while it worked, writes the
 archive first, then swaps in the shorter ledger, then checks every moved entry is in the archive. The nightly backup
 (tools/backup_state.py) runs it before copying, and copies the archive too.
 
     python3 tools/ledger_archive.py [--keep 30] [--check] [--ledger PATH]
+
+Since 6 Dec 2026 the ledger is retired (one file per lead in hunts/, tools/hunt_queue.py). A ledger whose first lines say
+"Hourly search ledger: RETIRED" is left untouched, so the nightly backup keeps a frozen copy and moves nothing.
 """
 import argparse
 import os
@@ -23,6 +26,7 @@ LEDGER = os.path.join(PROJECT, 'hourly-searches', 'LEDGER.md')
 ARCHIVE_NAME = 'LEDGER_DONE_ARCHIVE.md'
 DONE_HEAD = '## Done'
 KEEP = 30
+RETIRED = 'Hourly search ledger: RETIRED'   # 6 Dec 2026: the ledger moved to hunts/ in the repo and is frozen
 HEADER = ('# Hourly search ledger: archived "Done" lines\n\n'
           'Older entries of the "Done" list in LEDGER.md, moved here unchanged by tools/ledger_archive.py '
           '(oldest first). Search it with grep; do not edit it.\n')
@@ -77,6 +81,8 @@ def run(ledger=LEDGER, keep=KEEP, check=False):
     m0 = os.stat(ledger).st_mtime_ns
     with open(ledger) as fh:
         text = fh.read()
+    if RETIRED in text[:2000]:
+        return dict(moved=0, note='ledger retired (hunts/ in the repo replaced it); left untouched')
     new_text, moved = plan(text, keep)
     if new_text is None:
         return dict(moved=0, note='no "Done" section; nothing moved')

@@ -38,8 +38,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   Zenodo record. **Derek uploads to Zenodo himself**; helpers only prepare the bundle. Never switch the
   repository on in Zenodo (that would make every release a permanent DOI). Bundles and their state:
   [RECOVERY.md](RECOVERY.md#zenodo-bundles).
-- **No ExoFOP submissions** (27 Nov 2026): ExoFOP needs a professional affiliation. The route for a Strong
-  candidate is [SHARING.md](SHARING.md), and only with Derek's go-ahead.
+- **ExoFOP is the goal for a Strong candidate** (Derek, 6 Dec 2026: "don't submit to ExoFOP is a bad rule";
+  replaces "No ExoFOP submissions", 27 Nov 2026). Recommending an ExoFOP community TOI (CTOI) is fine, in
+  helpers' write-ups and on pages. ExoFOP still takes a CTOI only once it is published in a refereed journal and
+  needs approved upload access (checked 6 Dec 2026), so the route is [SHARING.md](SHARING.md). Each actual
+  submission or contact stays Derek's call.
 - **No new papers on a helper's own initiative** (27 Nov 2026). Draft one only when Derek asks for that
   paper. Existing drafts (including Trinity's) stay untouched in the project folder `papers-private/`,
   out of the public repo.
@@ -166,6 +169,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   "Diplo 0.7.1"). When a release ships, the coordinator opens the thread for the next one in the same turn. Each
   thread still follows the release rules: one science change per minor release, the deep scorecard with nothing worse,
   and a release that builds on an unreleased one waits for it.
+  When its release is on PyPI, the release thread runs `python3 tools/diplo_pin_bump.py nudge` so the Transit Trials
+  pin bump starts at once (6 Dec 2026: GitHub skipped most of the hourly pin-bump runs, so 0.9.0 waited 3 hours;
+  every hourly hunt runs the same nudge). The thread is done when the bump has merged or is held for Derek.
+- **Every DIPLO release has a code name** (6 Dec 2026, Derek: "Plateau style names"): one plain word that says
+  what it changed (0.8.0 Plateau, 0.9.0 Haze), shown in the GitHub release title (`DIPLO 0.9.0 "Haze"`), the release
+  notes, Strata and Astrobot's release post. Never a case code name, never reused. Release threads stay titled
+  x.y.z ("Diplo 0.9.1"). Rules and the list: derek/diplo docs/RELEASE_NAMES.md.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
@@ -259,6 +269,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   the key, and the checks on the model's output: [PLATFORM_CREDIT.md](PLATFORM_CREDIT.md).
 
 - **Unvetted leads may be public** (Derek, 5 Dec 2026: "Relax the no public post before vetting rule. That doesn't apply anymore."). Ends the earlier rule of no public post (Astrobot or site) about Gaia DR4 black-hole hits or other leads before vetting. A lead may be named, with star IDs, but only as a lead or unvetted signal; the wording rules still hold (never discovered, confirmed or validated; no "planet"). Outreach to astronomers and Zenodo stay Derek's call. Astrobot's "What's next" page ([ops/astrobot/RULES.md](../ops/astrobot/RULES.md)) uses this.
+
+- **One file per lead instead of the ledger** (Derek, 6 Dec 2026: "Yes", to the coordinator's plan after the DIPLO
+  roadmap became Now / Next plus idea files). Queue jobs, hunch leads and suggested test improvements are files in
+  `hunts/`, with history and pull requests; a run claims one through a small PR; the Done list is generated from the
+  search READMEs; findings count the searches that saw them. The ledger is frozen with a pointer; its text is in
+  `hunts/archive/`.
 
 ## Portability
 
