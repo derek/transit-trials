@@ -9,13 +9,17 @@ request until someone happened to look. An hourly scheduled task in the Transit 
 first. When it prints `STEWARD: quiet` the run stops at once (that is most hours, so most runs cost very little).
 Otherwise it lists what to do, and the run does it:
 
-- **START**: fewer than LIMIT science items are in flight, so the top Next item that is not in flight yet should get
-  its own science thread ("{Codename}: ..."). The run asks the project coordinator to open it.
+- **START**: fewer than LIMIT science items are still being built, so the top Next item that is not in flight yet
+  should get its own science thread ("{Codename}: ..."). The run asks the project coordinator to open it. An item
+  whose pull request is marked ready is built and only waiting its turn to ship (one science change per release):
+  it stays in flight, so it is never started twice, but it no longer takes one of the LIMIT slots (Derek, 7 Dec
+  2026). `start-message` prints the exact message for the coordinator; `--rehearse` shows what a free slot would
+  start without recording anything.
 - **NUDGE**: a pull request is stuck: green but unmerged for more than 3 hours, a failed check, a release pull
-  request open for more than 6 hours, a draft with no push for 2 days. (Workflow-file changes merge themselves since
+  request open for more than 6 hours, a science draft with no push for 12 hours (any other draft: 2 days). (Workflow-file changes merge themselves since
   7 Dec 2026, with the AUTOMERGE_TOKEN secret, so they are treated like any other pull request.)
 - **BOOKKEEPING**: an idea shipped (its code name is in a GitHub release title) but its file still says otherwise.
-- **STALLED START**: the steward asked for a science thread more than 2 days ago and no pull request has
+- **STALLED START**: the steward asked for a science thread more than 12 hours ago and no pull request has
   appeared. The item keeps its slot (up to 7 days) so nothing is started on top of a dead thread.
 - **PROMOTE**: fewer than NEXT_MIN science items are on the Next list, so the strongest waiting idea should move
   up: most hunt evidence (seen counts of the findings it answers), then the order of ROADMAP.md's "Waiting just
@@ -33,6 +37,8 @@ The script never merges, closes or edits a pull request, and never starts anythi
 the loaders are tested offline in tests/test_steward.py.
 
     python3 tools/steward.py report --diplo ../diplo [--state FILE] [--update-state] [--json]
+    python3 tools/steward.py report --diplo ../diplo --rehearse     # as if a slot were free; records nothing
+    python3 tools/steward.py start-message docs/ideas/<file>.md --diplo ../diplo [--in-use N]
     python3 tools/steward.py draft-idea F-NNNN --diplo ../diplo     # writes <diplo>/docs/ideas/<slug>.md
 """
 import argparse
@@ -45,14 +51,17 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-LIMIT = 3                     # science items in flight at once (Derek's token cut, 6 Dec 2026: two or three)
+LIMIT = 3                     # science items being built at once (Derek's token cut, 6 Dec 2026: two or three);
+                              # built items waiting to ship do not count (Derek, 7 Dec 2026)
 GREEN_STALL_H = 3             # a green, ready pull request should have merged within this
 RELEASE_STALL_H = 6           # a release pull request runs Trackway and the scorecard; longer than this is stuck
-DRAFT_IDLE_H = 48             # a science draft with no push for this long has stalled
+DRAFT_IDLE_H = 12             # a science draft with no push for this long has stalled (was 48 until 7 Dec 2026:
+                              # at several releases a day, two days is far too long to notice)
+DRAFT_IDLE_OTHER_H = 48       # ... any other DIPLO draft (docs, ci, a parked note): the old two days
 RENUDGE_H = 12                # the same nudge again only after this long
 RENUDGE_DEREK_H = 24          # ... and a nudge only Derek can act on, once a day
 STARTED_KEEP_H = 7 * 24       # a started item counts as in flight this long, until its pull request opens
-STARTED_STALL_H = 48          # ... and after this long with no pull request, the coordinator hears about it
+STARTED_STALL_H = 12          # ... and after this long with no pull request, the coordinator hears about it
 NEXT_MIN = 5                  # keep at least this many science items on the Next list
 SKIP_GATES = {'environment', 'helper script', 'search script', 'site', 'ledger'}   # Transit Trials' own tooling
 REPOS = ('derek/diplo', 'derek/transit-trials')
@@ -171,7 +180,8 @@ def builds_something(files):
 def in_flight(ideas, open_prs, pr_files, started, shipped, now):
     """The science ideas being built now: {path: why}. An idea is in flight when it is a science idea that has not
     shipped and (a) its file says status now, (b) its `pr:` is an open pull request, (c) an open, non-release pull
-    request in derek/diplo edits its file and changes more than docs, or (d) the steward started it less than STARTED_KEEP_H hours ago."""
+    request in derek/diplo edits its file and changes more than docs (or adds a new idea file and names no existing
+    one), or (d) the steward started it less than STARTED_KEEP_H hours ago."""
     open_nums = {pr['number'] for pr in open_prs}
     out = {}
 
@@ -191,13 +201,38 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
         files = pr_files.get(pr['number'], ())
         if is_release_pr(pr) or housekeeping(pr) or not builds_something(files):
             continue
-        for f in files:
-            if f.startswith(ideas_mod.IDEAS_DIR + '/') and science(f) and f not in out:
+        mine = [f for f in files if f.startswith(ideas_mod.IDEAS_DIR + '/') and science(f)]
+        for f in mine:
+            if f not in out:
                 out[f] = f"pull request #{pr['number']} edits it"
+        # A science pull request whose idea file is not on main yet (the thread wrote the idea itself) is being built
+        # all the same: count it once, by the first idea file it adds (Silhouette, diplo #171, 7 Dec 2026).
+        new = sorted(f for f in files if f.startswith(ideas_mod.IDEAS_DIR + '/') and f.endswith('.md')
+                     and not f.endswith('README.md') and f not in ideas)
+        if not mine and new and new[0] not in out:
+            out[new[0]] = f"pull request #{pr['number']} adds it"
     for p, when in (started or {}).items():
         h = hours_since(when, now)
         if science(p) and p not in out and h is not None and h < STARTED_KEEP_H:
             out[p] = f'started by the steward {h:.0f} h ago'
+    return out
+
+
+def waiting_to_ship(ideas, open_prs, pr_files, flight):
+    """The in-flight ideas that are built and only waiting their turn to ship: {path: pull request number}. That is
+    an idea whose pull request (its `pr:`, or the open pull request that edits its file and changes code) is marked
+    ready, not a draft: a science thread marks it ready only when it is built and graded (docs/STEWARD.md), and then
+    it waits behind the releases ahead of it. It costs nothing while it waits, so it does not take a slot."""
+    by_num = {pr['number']: pr for pr in open_prs}
+    out = {}
+    for p in flight:
+        num = (ideas.get(p) or {}).get('pr')
+        if num not in by_num:
+            num = next((pr['number'] for pr in open_prs
+                        if p in pr_files.get(pr['number'], ()) and not is_release_pr(pr) and not housekeeping(pr)
+                        and builds_something(pr_files.get(pr['number'], ()))), None)
+        if num in by_num and not by_num[num].get('draft'):
+            out[p] = num
     return out
 
 
@@ -298,9 +333,10 @@ def apply_finding_changes(changes, tt=ROOT, today=None):
     return len(changes)
 
 
-def to_start(roadmap, ideas, flight, limit=LIMIT):
-    """The Next items to start now, in roadmap order: as many as there are free slots."""
-    free = limit - len(flight)
+def to_start(roadmap, ideas, flight, limit=LIMIT, waiting=()):
+    """The Next items to start now, in roadmap order: as many as there are free slots. Items in `waiting` (built,
+    waiting to ship) are in flight, so they are never picked, but they do not use a slot."""
+    free = limit - len([p for p in flight if p not in waiting])
     if free <= 0:
         return []
     picks = []
@@ -314,6 +350,30 @@ def to_start(roadmap, ideas, flight, limit=LIMIT):
         if len(picks) == free:
             break
     return picks
+
+
+START_BRIEF = """\
+Brief for the new thread:
+- Read AGENTS.md in DIPLO and in Transit Trials, the idea file, docs/ideas/README.md and docs/RELEASE_NAMES.md. If
+  the idea has no `code_name:`, pick one by those rules (one plain word, never a case name).
+- Before building, check the evidence recurs (fix what recurs; nothing tuned to one star), and write the success bar
+  into the idea file BEFORE any grading. Grade on a sealed blind set with pre-declared bars (Transit Trials
+  docs/BLIND_TESTS.md and the fresh blind sets), never on Trackway's or a fresh scorecard's stars.
+- Switch it on only through a new frozen cutoff file and a new shipped config version. Open the pull request as a
+  draft, set `pr:` and `status: now` in the idea file, and add the `## Problem`, `## Why it mattered` and `## Fix`
+  sections. Mark it ready only when built and graded: that frees its slot, the review and the deep scorecard run,
+  and the bot ships it if nothing is worse. One science change per release: it waits in the queue behind the one
+  before.
+- Never poll long runs: wait for pull request notifications. Never hand-merge a diplo pull request while a release
+  check is in flight. Give times in Pacific time."""
+
+
+def start_message(path, title, code_name, in_use, limit=LIMIT):
+    """The message the run sends the coordinator for one START line, word for word (docs/STEWARD.md step 4)."""
+    name = code_name or '<Codename>'
+    pick = '' if code_name else ' (it has no code name yet: the thread picks one)'
+    return (f'A science slot is free ({in_use} of {limit} in use). Please start a thread titled '
+            f'"{name}: {title}" for `{path}`{pick}.\n\n{START_BRIEF}')
 
 
 # ------------------------------------------------------------------ stuck pull requests
@@ -338,7 +398,8 @@ def stuck(repo, pr, files, checks, now):
     idle = hours_since(pr.get('updated_at'), now) or 0
     age = hours_since(pr.get('created_at'), now) or 0
     if pr.get('draft'):
-        if repo == 'derek/diplo' and idle > DRAFT_IDLE_H:
+        science = not housekeeping(pr) and not is_release_pr(pr) and builds_something(files)
+        if repo == 'derek/diplo' and idle > (DRAFT_IDLE_H if science else DRAFT_IDLE_OTHER_H):
             return f'draft with no activity for {idle:.0f} h'
         return None
     if checks == 'failure':
@@ -460,12 +521,16 @@ def revisits(ideas, findings, last_counts):
 
 # ------------------------------------------------------------------ the report
 
-def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, findings, state, now):
+def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, findings, state, now, rehearse=False):
+    """`rehearse` answers "what would a free slot start?": START is worked out as if one slot were free. A rehearsal
+    is marked in the report and is never recorded in the state file."""
     started = (state or {}).get('started', {})
     nudged = (state or {}).get('nudged', {})
-    flight = in_flight(ideas, [p for r, p in open_prs if r == 'derek/diplo'],
-                       pr_files.get('derek/diplo', {}), started, shipped, now)
-    starts = to_start(roadmap, ideas, flight)
+    diplo_prs = [p for r, p in open_prs if r == 'derek/diplo']
+    flight = in_flight(ideas, diplo_prs, pr_files.get('derek/diplo', {}), started, shipped, now)
+    waiting = waiting_to_ship(ideas, diplo_prs, pr_files.get('derek/diplo', {}), flight)
+    building = len(flight) - len(waiting)
+    starts = to_start(roadmap, ideas, flight, max(LIMIT, building + 1) if rehearse else LIMIT, waiting)
     nudges = []
     ignore = set((state or {}).get('ignore', []))
     for repo, pr in open_prs:
@@ -495,9 +560,11 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
     fchanges = finding_changes(findings, ideas)
     again = revisits(ideas, findings, (state or {}).get('seen_counts'))
     new = findings_needing_ideas(findings, ideas, [p for r, p in open_prs if r == 'derek/diplo'])
-    return {'time': now.isoformat(timespec='seconds'), 'limit': LIMIT,
-            'in_flight': [{'idea': p, 'why': w} for p, w in sorted(flight.items())],
-            'start': [{'idea': p, 'title': t, 'code_name': c} for p, t, c in starts],
+    return {'time': now.isoformat(timespec='seconds'), 'limit': LIMIT, 'rehearsal': bool(rehearse),
+            'building': building,
+            'in_flight': [{'idea': p, 'why': w, 'waiting_to_ship': waiting.get(p)} for p, w in sorted(flight.items())],
+            'start': [{'idea': p, 'title': t, 'code_name': c,
+                       'message': start_message(p, t, c, building + n, LIMIT)} for n, (p, t, c) in enumerate(starts)],
             'nudge': nudges,
             'bookkeeping': [{'idea': p, 'code_name': n, 'version': v} for p, n, v in books],
             'stalled_start': stalls,
@@ -515,16 +582,29 @@ def quiet(report):
                 or report['revisit'] or report['stalled_start'] or report['promote'] or report['findings'])
 
 
+def slots_line(report):
+    n_wait = sum(1 for x in report['in_flight'] if x.get('waiting_to_ship'))
+    building = report.get('building', len(report['in_flight']) - n_wait)
+    return (f"{building} of {report['limit']} science slots in use"
+            + (f"; {n_wait} more built and waiting to ship" if n_wait else ''))
+
+
 def markdown(report):
     if quiet(report):
-        return f"STEWARD: quiet ({len(report['in_flight'])} of {report['limit']} science slots in use)"
-    out = [f"STEWARD: action ({len(report['in_flight'])} of {report['limit']} science slots in use)", '',
-           '## In flight']
-    out += [f"- {x['idea']}: {x['why']}" for x in report['in_flight']] or ['- none']
+        return f"STEWARD: quiet ({slots_line(report)})"
+    head = 'REHEARSAL, nothing recorded: START below is what a free slot would start' if report.get('rehearsal') \
+        else 'action'
+    out = [f"STEWARD: {head} ({slots_line(report)})", '', '## In flight']
+    out += [f"- {x['idea']}: {x['why']}"
+            + (f" (built: #{x['waiting_to_ship']} is ready and waiting to ship, so it uses no slot)"
+               if x.get('waiting_to_ship') else '')
+            for x in report['in_flight']] or ['- none']
     if report['start']:
         out += ['', '## START']
-        out += [f"- {x['idea']}: {x['title']} (code name: {x['code_name'] or 'none yet, pick one'})"
-                for x in report['start']]
+        for x in report['start']:
+            out += [f"- {x['idea']}: {x['title']} (code name: {x['code_name'] or 'none yet, pick one'})",
+                    '  Message for the coordinator, word for word:', '']
+            out += ['  > ' + line if line else '  >' for line in x.get('message', '').splitlines()]
     if report['nudge']:
         out += ['', '## NUDGE']
         out += [f"- {x['url']} {x['title']}: {x['why']}" for x in report['nudge']]
@@ -622,6 +702,12 @@ def main(argv=None):
     r.add_argument('--state', help='JSON file: what the steward started and nudged, and when')
     r.add_argument('--update-state', action='store_true', help='record this report in --state')
     r.add_argument('--json', action='store_true')
+    r.add_argument('--rehearse', action='store_true',
+                   help='show what START would do if a slot were free; never records anything')
+    sm = sub.add_parser('start-message', help='print the START message for one idea file')
+    sm.add_argument('idea', help='docs/ideas/<file>.md')
+    sm.add_argument('--diplo', required=True)
+    sm.add_argument('--in-use', type=int, default=LIMIT - 1, help='slots in use, for the first sentence')
     d = sub.add_parser('draft-idea')
     d.add_argument('finding')
     d.add_argument('--diplo', required=True)
@@ -648,13 +734,22 @@ def main(argv=None):
             fh.write(draft_idea(f, f['body'], now.strftime('%-d %b %Y')))
         print(f'{ideas_mod.IDEAS_DIR}/{slug}.md')
         return 0
+    if a.cmd == 'start-message':
+        roadmap = open(os.path.join(a.diplo, 'ROADMAP.md')).read()
+        i = ideas_mod.load(a.diplo).get(os.path.normpath(a.idea))
+        if not i:
+            sys.exit(f'{a.idea}: no such idea file in {a.diplo}')
+        title = next((ideas_mod.plain_title(what) for _, what, _, path in ideas_mod.glance(roadmap)
+                      if path == i['path']), i.get('title', i['path']))
+        print(start_message(i['path'], title, i.get('code_name'), a.in_use))
+        return 0
     state = {}
     if a.state and os.path.exists(a.state):
         state = json.load(open(a.state))
     roadmap, ideas, shipped, open_prs, files, checks, findings = gather(a.diplo)
-    report = build_report(roadmap, ideas, shipped, open_prs, files, checks, findings, state, now)
+    report = build_report(roadmap, ideas, shipped, open_prs, files, checks, findings, state, now, rehearse=a.rehearse)
     print(json.dumps(report, indent=1) if a.json else markdown(report))
-    if a.state and a.update_state and (not quiet(report) or report['seen_counts'] != state.get('seen_counts')):
+    if a.state and a.update_state and not a.rehearse and (not quiet(report) or report['seen_counts'] != state.get('seen_counts')):
         os.makedirs(os.path.dirname(os.path.abspath(a.state)), exist_ok=True)
         with open(a.state, 'w') as fh:
             json.dump(update_state(state, report, now), fh, indent=1)
