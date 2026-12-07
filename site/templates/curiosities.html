@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Curiosities · Transit Trials{% endblock %}
+{% block desc %}Odd things the planet hunts saw that are not planets: unlisted eclipsing pairs, strange waves and dips, and what each one turned out to be.{% endblock %}
+{% block main %}
+{% set open = curiosities|selectattr('status', 'equalto', 'open')|list %}
+{% set settled = curiosities|rejectattr('status', 'equalto', 'open')|list|reverse|list %}
+<section class="wrap pagehead">
+  <h1>Curiosities</h1>
+  <p class="lede">The searches look for planets, but they also come across other odd things: pairs of stars eclipsing each other that no list has, light that swings in a strange rhythm, dips with an odd shape. They are not planets, so they are ruled out as planet candidates, but they are still worth a closer look. Each one is listed here with the question it raises, and about one search in four picks the oldest open one and tries to explain it.</p>
+  <p class="small">"Unlisted" means it was on none of the catalogues we checked, not that nobody has seen it. Most curiosities turn out to be something ordinary, and those answers are listed too. Nothing here is sent to an outside catalogue without the project lead's go-ahead.</p>
+</section>
+
+<section class="wrap section" id="open">
+  <h2>Still waiting for a look ({{ open|length }})</h2>
+  {% if open %}<ul class="cards">
+    {% for c in open %}<li class="card" id="{{ c.id|lower }}">
+      <p><span class="badge {{ c.badge }}">{{ c.label }}</span> <span class="small">{{ c.id }} · {{ c.kind }}</span></p>
+      <h3>{{ c.star }}{% if c.aka is defined %} <span class="small">({{ c.aka }})</span>{% endif %}</h3>
+      <p>{{ c.what }}</p>
+      <p><strong>The question:</strong> {{ c.question }}</p>
+      <p class="small">Seen {{ c.noted.date }} in {% if c.noted_slug %}<a href="{{ root }}searches/{{ c.noted_slug }}/">{{ c.noted.search }}</a>{% else %}{{ c.noted.search }}{% endif %} · <a href="{{ site.repo }}/blob/main/{{ c.evidence }}">evidence</a> · Catalogues: {{ c.catalogues }}</p>
+    </li>{% endfor %}
+  </ul>{% else %}<p>None right now.</p>{% endif %}
+</section>
+
+<section class="wrap section" id="settled">
+  <h2>What they turned out to be ({{ settled|length }})</h2>
+  {% if settled %}<ul class="cards">
+    {% for c in settled %}<li class="card" id="{{ c.id|lower }}">
+      <p><span class="badge {{ c.badge }}">{{ c.label }}</span> <span class="small">{{ c.id }} · {{ c.kind }}</span></p>
+      <h3>{{ c.star }}{% if c.aka is defined %} <span class="small">({{ c.aka }})</span>{% endif %}</h3>
+      <p>{{ c.what }}</p>
+      <p><strong>Answer:</strong> {{ c.followed_up.outcome }}</p>
+      <p class="small">Seen {{ c.noted.date }} in {% if c.noted_slug %}<a href="{{ root }}searches/{{ c.noted_slug }}/">{{ c.noted.search }}</a>{% else %}{{ c.noted.search }}{% endif %}; looked at {{ c.followed_up.date }} in {% if c.followed_slug %}<a href="{{ root }}searches/{{ c.followed_slug }}/">{{ c.followed_up.search }}</a>{% else %}{{ c.followed_up.search }}{% endif %} · <a href="{{ site.repo }}/blob/main/{{ c.evidence }}">evidence</a></p>
+    </li>{% endfor %}
+  </ul>{% else %}<p>None yet.</p>{% endif %}
+</section>
+{% endblock %}

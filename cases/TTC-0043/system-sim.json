@@ -1,0 +1,167 @@
+{
+ "note": "Illustrative: only the 17.4 d and 505 d orbits are fitted (Gaia DR4); the other periods are estimated from separations and rough masses, with circular orbits and arbitrary starting phases.",
+ "overview": {
+  "field": {
+   "sep_arcsec": 114.0,
+   "pa_deg": 36.9,
+   "au": 6480
+  },
+  "group1": {
+   "star4_sep": 1.92,
+   "star4_pa": 22.2,
+   "star4_au": 109
+  },
+  "group2": {
+   "b_sep": 0.43,
+   "b_au": 24
+  }
+ },
+ "stars": [
+  [
+   "1",
+   "Larger K dwarf of the 17.4 d pair, 0.70 Suns",
+   "Gaia DR4 two-body orbit (two sets of spectral lines)",
+   "Gaia-published"
+  ],
+  [
+   "2",
+   "Smaller K dwarf of the pair, 0.65 Suns",
+   "Same orbit; our own refit agrees",
+   "Gaia-published"
+  ],
+  [
+   "3",
+   "Third body, about 0.28 Suns, 505 d",
+   "Gaia DR4 astrometric orbit; our refit agrees",
+   "Gaia-published; mass depends on a tilt"
+  ],
+  [
+   "4",
+   "Red dwarf at 1.92 arcsec",
+   "Gaia source with matching parallax and motion",
+   "Probably bound, not tested further"
+  ],
+  [
+   "5",
+   "Group 2 star A",
+   "Gaia DR4",
+   "Real; link to group 1 unproven"
+  ],
+  [
+   "6",
+   "A's companion, 477 d",
+   "Gaia DR4 lower-confidence orbit type",
+   "Candidate"
+  ],
+  [
+   "7",
+   "Group 2 star B",
+   "Gaia DR4, 0.43 arcsec from A",
+   "Real; link to group 1 unproven"
+  ]
+ ],
+ "panels": [
+  {
+   "title": "1 · The tight pair",
+   "fit": true,
+   "sub": "two K dwarfs, 0.70 and 0.65 Suns, circling each other",
+   "P": 17.434,
+   "e": 0.3,
+   "a": 0.145,
+   "m1": 0.7,
+   "m2": 0.65,
+   "c1": "#f5a65b",
+   "c2": "#e06a3a",
+   "l1": "larger",
+   "l2": "smaller",
+   "w": 0.6,
+   "halo": false,
+   "both": false
+  },
+  {
+   "title": "2 · A third star circles the pair",
+   "fit": true,
+   "sub": "the pair (seen as one dot) and a third body of about 0.28 Suns",
+   "P": 504.8,
+   "e": 0.44,
+   "a": 1.54,
+   "m1": 1.35,
+   "m2": 0.28,
+   "c1": "#f5c26b",
+   "c2": "#d94a3a",
+   "l1": "the pair",
+   "l2": "third body",
+   "w": 1.1,
+   "halo": true,
+   "both": false
+  },
+  {
+   "title": "3 · A fourth star, farther out",
+   "fit": false,
+   "sub": "a red dwarf 1.92 arcsec away (at least 109 AU), probably bound",
+   "P": 301000,
+   "e": 0,
+   "a": 109,
+   "m1": 1.63,
+   "m2": 0.25,
+   "c1": "#f5c26b",
+   "c2": "#c0462a",
+   "l1": "the three tight stars",
+   "l2": "star 4",
+   "w": 0,
+   "halo": true,
+   "both": false
+  },
+  {
+   "title": "4 · Group 2: star A and its companion",
+   "fit": false,
+   "sub": "Gaia lists a 477-day orbit for A (a lower-confidence solution; preprint candidate)",
+   "P": 477.3,
+   "e": 0.21,
+   "a": 1.06,
+   "m1": 0.39,
+   "m2": 0.3,
+   "c1": "#ff8a5b",
+   "c2": "#ffb89c",
+   "l1": "A",
+   "l2": "A's companion",
+   "w": 0.5,
+   "halo": false,
+   "both": false
+  },
+  {
+   "title": "5 · Group 2: twin B",
+   "fit": false,
+   "sub": "B is 0.43 arcsec (24 AU) from A and its companion",
+   "P": 39000,
+   "e": 0,
+   "a": 24,
+   "m1": 0.69,
+   "m2": 0.4,
+   "c1": "#ff8a5b",
+   "c2": "#ff8a5b",
+   "l1": "A + companion",
+   "l2": "B",
+   "w": 0,
+   "halo": true,
+   "both": false
+  },
+  {
+   "title": "6 · The two groups",
+   "fit": false,
+   "sub": "114 arcsec apart (6,480 AU). Bound? Unknown: needs radial velocities",
+   "P": 108000000.0,
+   "e": 0,
+   "a": 6480,
+   "m1": 1.9,
+   "m2": 1.2,
+   "c1": "#f5c26b",
+   "c2": "#ff8a5b",
+   "l1": "group 1 (4 stars)",
+   "l2": "group 2 (3 stars)",
+   "w": 0,
+   "halo": true,
+   "both": true
+  }
+ ]
+}

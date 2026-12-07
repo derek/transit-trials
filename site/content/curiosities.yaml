@@ -1,0 +1,167 @@
+# Curiosities: odd things the hunts saw that are not planets (started 6 Dec 2026).
+#
+# A planet hunt rules out many signals that are still interesting: an eclipsing pair no list has, a dimming with an
+# odd shape, a period that drifts, a star that flares when it should not. Before 6 Dec 2026 those were noted in a
+# README and dropped. Now each one gets an entry here, and about one hourly run in four picks the oldest open one
+# and tries to explain it. Rules: ops/hourly/RUNBOOK.md sections 1 and 3d. Check: python3 tools/curiosities.py check
+# (the site build runs the same check). Page: /curiosities/.
+#
+# One entry per curiosity, oldest first. Ids C-NNNN, never reused (python3 tools/curiosities.py next).
+#   id, star (catalogue id; several stars for a group), aka (optional), kind (one of KINDS in tools/curiosities.py),
+#   noted {date, search}  the search that saw it (TTS-NNNN; for an older run, the search number its folder has now),
+#   what       one or two plain sentences with the numbers: what was seen,
+#   question   the one question a follow-up should answer,
+#   evidence   repo path that shows it (a README or data file),
+#   catalogues what was checked and what answered, or "not checked" (say which copy answered, e.g. VizieR Harvard),
+#   size       small (fits one hourly run, data in the cache) or large (needs a thread),
+#   status     open | already known | explained | still odd | inconclusive,
+#   followed_up {date, search, outcome}  required once status is not open; outcome is one or two plain sentences.
+# Wording: "unlisted" (on no list we checked), never "new", "discovered", "confirmed" or "validated". Nothing here is
+# submitted anywhere (VSX, ExoFOP, journals) without the project lead's go-ahead.
+
+- id: C-0001
+  star: TIC 233075746
+  kind: spotted star
+  noted: {date: 2026-11-26, search: TTS-0019}
+  what: A faint red dwarf whose light rises and falls every 0.416 days (1-6 parts per thousand). The first look called it a likely close pair of stars.
+  question: Is it an eclipsing pair, or one spotted, fast-spinning star?
+  evidence: searches/TTS-0020/README.md
+  catalogues: VSX (HEASARC copy) lists it as a spotted variable, ZTF J180508.24+635337.3 (BY Dra type, 0.8322 d).
+  size: small
+  status: already known
+  followed_up: {date: 2026-11-26, search: TTS-0020, outcome: "Already in VSX as a spotted star with a 0.832-day spin, twice the search period. The wave's timing slides all the way round between sectors, as spots do."}
+
+- id: C-0002
+  star: TIC 233580770
+  kind: spotted star
+  noted: {date: 2026-11-26, search: TTS-0019}
+  what: A red dwarf 107 parsecs away with a smooth 0.3716-day wave (3-11 parts per thousand) and a second low point half a cycle later.
+  question: Is it an eclipsing pair, or one spotted, fast-spinning star?
+  evidence: searches/TTS-0020/README.md
+  catalogues: Not in VSX or the Gaia DR3 variability tables; SIMBAD and VizieR did not answer that day, so those were not checked.
+  size: small
+  status: explained
+  followed_up: {date: 2026-11-26, search: TTS-0020, outcome: "Most likely a spotted red dwarf spinning in 9 hours: the two low points are equal and the light is one smooth wave, not sharp eclipses. Gaia separately sees the star accelerate, so it probably has a companion on a long orbit."}
+
+- id: C-0003
+  star: TIC 353873238
+  kind: spotted star
+  noted: {date: 2026-11-26, search: TTS-0019}
+  what: A red dwarf 153 parsecs away with a weak 0.4808-day wave (0.4-1.7 parts per thousand) that also failed the second-eclipse check.
+  question: Is it a close pair of stars stretched by each other's pull, or one spotted star?
+  evidence: searches/TTS-0020/README.md
+  catalogues: Not in VSX, the Gaia DR3 variability tables or the TOI, CTOI and TCE lists; SIMBAD and VizieR did not answer that day.
+  size: small
+  status: explained
+  followed_up: {date: 2026-11-26, search: TTS-0020, outcome: "Most likely starspots on a spinning star. A very light companion stretching the star is not ruled out."}
+
+- id: C-0004
+  star: TIC 167249549, TIC 167416766, TIC 179575669
+  kind: pulsating star
+  noted: {date: 2026-11-27, search: TTS-0046}
+  what: A search for heartbeat stars (pairs on stretched orbits that blip once per orbit) left 4 signals on 3 hot stars that passed every check.
+  question: Are these heartbeat stars, or something more ordinary?
+  evidence: searches/TTS-0046/README.md
+  catalogues: VSX (HEASARC copy) and the Gaia DR3 eclipsing-binary table within 2 arcminutes; none is a known heartbeat star.
+  size: small
+  status: explained
+  followed_up: {date: 2026-11-27, search: TTS-0046, outcome: "All three are pulsating stars: folded at the search period the light is a regular wave, and the frequency spectrum shows one or two sharp pulsation peaks that the search lined up with."}
+
+- id: C-0005
+  star: TIC 92025383
+  aka: Gaia-TROI-01045
+  kind: pulsating star
+  noted: {date: 2026-12-05, search: TTS-0191}
+  what: Gaia listed a possible transit every 0.611 days. TESS instead shows the light swinging by about 0.6% every 0.187 days (4.5 hours), with no dip at Gaia's period.
+  question: Is this a fast pulsating star or a contact pair of stars, and is the 4.5-hour wave on this star or a neighbour?
+  evidence: searches/TTS-0191/README.md
+  catalogues: Not in VSX, the Gaia DR3 variability classes, eclipsing binaries or compact companions, the ZTF periodic-variable list, the ASAS-SN variable-star list or the TESS eclipsing-binary list within 120 arcseconds (VizieR Harvard copy, TTS-0214); Gaia DR3 does not flag it variable. SIMBAD not checked (Harvard and both Strasbourg copies down on 6 Dec 2026).
+  size: small
+  status: explained
+  followed_up: {date: 2026-12-06, search: TTS-0214, outcome: "An eclipsing pair of stars with a 0.37346-day orbit, twice the 4.5-hour swing: two unequal eclipses (1.1% and 0.86%) with flat bright stretches between, and every rhythm in the light curve is a multiple of that orbit, so not a pulsating star. The dimming is centred on the target's position to within about 3 arcseconds; it is probably a fainter pair of similar stars mixed with the Sun-like star's light. Unlisted."}
+
+- id: C-0006
+  star: TIC 194923900
+  aka: Gaia DR3 4050000537741625472
+  kind: unlisted variable
+  noted: {date: 2026-12-05, search: TTS-0193}
+  what: A bright star with a large 1.017-day wave (about 7%). Gaia lists it as having a compact companion, yet the star would overfill the space its partner's pull allows, even with the lightest partner.
+  question: Is it an ordinary contact pair of stars that no list has yet? (An open hunch lead, H-0193, asks the same; whichever runs first settles both.)
+  evidence: searches/TTS-0193/README.md
+  catalogues: Not in VSX (60 arcseconds), the Gaia DR3 variability summary, classes, eclipsing binaries or compact companions, the ASAS-SN variable-star list or the TESS eclipsing-binary list (VizieR Harvard copy, TTS-0212); the ZTF list does not reach this far south; Gaia DR3 does not flag it variable. The nearest listed stars (OGLE eclipsing pairs 26 and 36 arcseconds away) have other periods. SIMBAD not checked (Harvard copy no reply, both Strasbourg copies HTTP 404 on 6 Dec 2026).
+  size: small
+  status: explained
+  followed_up: {date: 2026-12-06, search: TTS-0212, outcome: "A contact pair of stars with a 1.0170-day orbit (Gaia's period): the light changes all the time by 15-18%, with two different low points per orbit, one pointed and one flat-bottomed, in all three TESS sectors. The changing light is centred on the target to within about 2 arcseconds. Unlisted."}
+
+- id: C-0007
+  star: TIC 110107016
+  aka: Gaia-TROI-01188
+  kind: eclipsing pair
+  noted: {date: 2026-12-05, search: TTS-0194}
+  what: Eclipses every 7.0608 days (twice Gaia's period), one 0.84% deep and one 0.58% half a cycle later, plus a strong 1.69-day wave in both the real and the upside-down light curve. Half the light in its TESS pixels comes from other stars.
+  question: Is this a pulsating star in an eclipsing pair, or are the eclipses and the wave on two different stars?
+  evidence: searches/TTS-0194/README.md
+  catalogues: Not in the TESS Ten Thousand eclipsing-pair list, the SuperWASP false-positive list (VizieR Harvard copy) or VSX within 8 arcseconds; the literature look-up found only a table listing. TTS-0217 (VizieR Harvard and SIMBAD Harvard copies answered) found no row for the target in VSX, the Gaia DR3 variability summary, classes, eclipsing binaries or compact companions, ASAS-SN, ZTF, the TESS eclipsing-binary list or SIMBAD; the pre-filter finds it on T16 (Roth et al. 2026) as a transit candidate at 3.5308 days. The neighbour making the wave, TIC 110106902, is listed as an eclipsing pair at 1.6946 days by ASAS-SN, Gaia DR3, VSX and SIMBAD.
+  size: small
+  status: explained
+  followed_up: {date: 2026-12-06, search: TTS-0217, outcome: "Two different stars. The eclipses are on the target's own pixel (centred under 1 arcsecond from it), but the 1.69-day wave is light leaking in from TIC 110106902, a brighter star 109 arcseconds away that is already listed as an eclipsing pair with a 1.6946-day period. With that light removed, the target's two dips per cycle are equal within 1.6 sigma, so the unequal-dips reason for ruling it out came from the neighbour; it stays not a planet candidate on other evidence, and hunch H-0217 re-checks it."}
+
+- id: C-0008
+  star: TIC 244352837
+  aka: Gaia-TROI-00907
+  kind: eclipsing pair
+  noted: {date: 2026-12-05, search: TTS-0196}
+  what: A bright star (Gaia G 11.2) dimming 5.3% every 4.2054 days; odd and even dips differ by 4.2 sigma, so it is a pair of stars eclipsing each other, not a planet.
+  question: Is the pair on any list we have not read (Gaia DR3 eclipsing binaries, ASAS-SN, ZTF), and does its period hold steady across the TESS sectors?
+  evidence: searches/TTS-0196/README.md
+  catalogues: Not in VSX, the Prsa TESS eclipsing-binary list, TESS Ten Thousand or SuperWASP.
+  size: small
+  status: already known
+  followed_up: {date: 2026-12-07, search: TTS-0221, outcome: "Already known as a pair. Gaia DR3 lists the star as a spectroscopic binary with a 4.20518-day orbit (VizieR I/357, speed swing 57 km/s), the same period as the eclipses, with an unseen partner of about 0.68 Sun masses; SIMBAD calls it a spectroscopic binary. Its eclipses are on no variable-star list we read (VSX, Gaia DR3 eclipsing binaries, ASAS-SN, ZTF, ATLAS). The rhythm is steady: 27 eclipses from 2019 to 2024 keep one 4.2052506-day schedule within about half a minute."}
+
+- id: C-0009
+  star: TIC 372850612
+  aka: Gaia-TROI-01163
+  kind: eclipsing pair
+  noted: {date: 2026-12-05, search: TTS-0196}
+  what: No dip at Gaia's 4.928-day period, but a very strong 2.61-day signal (search score 335 right way up, 260 upside down), so the light goes up as much as down.
+  question: Is the 2.61-day signal a pulsation or starspots on a spinning star, and is it on this star?
+  evidence: searches/TTS-0196/README.md
+  catalogues: "No row in VSX, Gaia DR3 variability classes or eclipsing binaries, ASAS-SN, ZTF, ATLAS or Prsa+2022 (VizieR Harvard copy, 7 Dec 2026); SIMBAD (Harvard copy) has survey rows only. Gaia DR4 nss_two_body_orbit (Heidelberg copy): SB2 orbit at 2.61294 d. NASA TESS-SPOC full-frame TCE at 1.30648 d (MAST)."
+  size: small
+  status: already known
+  followed_up: {date: 2026-12-07, search: TTS-0227, outcome: "Already known, and not a pulsation or spots: a pair of near-twin stars. Gaia DR4 lists it as a double-lined spectroscopic binary with a 2.61294-day orbit (speed swings 104 and 107 km/s, each star at least 1.26-1.28 Sun masses). TESS sees two equal 2.6% eclipses per orbit, one every 1.3065 days (25,028 and 25,235 ppm), steady in all 31 sectors from 2018 to 2023, plus a 1,055 ppm stretched-star wave between them. NASA's full-frame search also logged the dips at 1.30648 days. The eclipses are on no variable-star list we read."}
+
+- id: C-0010
+  star: TIC 165428213
+  kind: eclipsing pair
+  noted: {date: 2026-12-06, search: TTS-0216}
+  what: An F star (7,200 K) with a red-dwarf companion on Gaia's 24.385-day orbit; TESS shows a flat-bottomed eclipse 11.4% deep lasting about 13 hours and a second eclipse 0.5-0.9% deep lasting about 5 hours at 0.318 of the orbit. Those timings point to a stretched orbit (eccentricity about 0.3 to 0.5), while Gaia's orbit gives 0.17.
+  question: Do Gaia's orbit and the eclipse timings really disagree on how stretched the orbit is, once Gaia's own errors (eccentricity and periastron angle from the DR4 orbit table) are taken into account?
+  evidence: searches/TTS-0216/README.md
+  catalogues: On none of the lists tools/prefilter.py reads (TOI, CTOI, T16, Gaia DR4 transit, eclipsing-pair and companion lists, Prsa and TESS Ten Thousand eclipsing pairs, SuperWASP, Gaia DR3 eclipsing pairs, VSX eclipsing types; VizieR Harvard and Heidelberg/ESA copies). SIMBAD not checked (both copies down).
+  size: small
+  status: open
+
+- id: C-0011
+  star: TIC 53417999
+  kind: eclipsing pair
+  noted: {date: 2026-12-06, search: TTS-0216}
+  what: A star VSX lists as pulsating (DSCT/GDOR) that also has two eclipses per 14.655-day Gaia orbit, 4.0-5.0% and 0.8-1.0% deep, 0.461 of the orbit apart, in TESS sectors 6 and 33.
+  question: Is it on any eclipsing-pair list we have not read (ASAS-SN, ZTF, SIMBAD), and are the pulsations on the eclipsed star (do they dim during eclipse)?
+  evidence: searches/TTS-0216/README.md
+  catalogues: VSX (VizieR Harvard) lists the Gaia DR3 star as DSCT|GDOR|SXPHE, not eclipsing; on none of the other lists tools/prefilter.py reads. SIMBAD not checked (both copies down).
+  size: small
+  status: open
+
+- id: C-0012
+  star: TIC 99146025
+  aka: Gaia-TROI-01004
+  kind: eclipsing pair
+  noted: {date: 2026-12-05, search: TTS-0192}
+  what: A dip every 3.01534 days, 2.2% deep in TESS and 2.9% in Gaia, far too big for a planet (about 2.2 Jupiter widths). Gaia's list of possible transits has the star at 28.09 days, but Gaia's 3 dips from 2014-2019 all land within 0.4 hours of the 3.015-day TESS rhythm (TTS-0224), so Gaia's rhythm is off by a factor of 9.3.
+  question: Is it two stars eclipsing each other (a second, shallower eclipse half a cycle later, or unequal odd and even dips at twice the period), and why is Gaia's dip deeper than TESS's?
+  evidence: searches/TTS-0224/README.md
+  catalogues: Not a TOI, CTOI, SPOC TCE or T16 star (known.for_star, lists fetched 6 Dec 2026); not in Gaia DR4's eclipsing-pair list (Heidelberg TAP, 7 Dec 2026); not in the TESS eclipsing-binary catalogue, TESS Ten Thousand or SuperWASP; VSX (VizieR Harvard) lists only unrelated stars 55-110 arcseconds away (TTS-0192). On Gaia DR4's list of possible transits at the wrong period. SIMBAD not checked.
+  size: small
+  status: open

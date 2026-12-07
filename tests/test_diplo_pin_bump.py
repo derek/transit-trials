@@ -58,3 +58,12 @@ def test_mirrored_data(tmp_path):
     (d / 'tests/data/single_dip/scripts/build.py').write_text('code')   # scripts are not data
     assert pb.mirrored_data(str(d), str(t)) == ['tests/data/single_dip/control_coverage.csv',
                                                 'tests/data/single_dip/replay.csv.gz']
+
+
+def test_nudge_starts_only_when_behind_and_nothing_is_on_the_way():
+    d = pb.nudge_decision
+    assert d('', set(), 0)[0] is False                # pin is newest
+    assert d('0.10.0', {'0.10.0'}, 0)[0] is False     # its bump is already open
+    assert d('0.10.0', set(), 1)[0] is False          # a run is already going
+    assert d('0.10.0', {'0.9.0'}, 0)[0] is True       # an older open bump is superseded by the workflow
+    assert d('0.10.0', set(), 0)[0] is True

@@ -12,6 +12,13 @@ name: CI
 # If "tests" passes, the "auto-merge" job merges the pull request (merge
 # commit, same as before) and then starts the website deploy. Draft pull
 # requests and pull requests labelled "hold" are not merged.
+#
+# A pull request that changes a file in .github/workflows/ is merged with the
+# repository secret AUTOMERGE_TOKEN (Derek, 7 Dec 2026): GitHub's built-in
+# token is never allowed to change workflow files, so before that every such
+# pull request waited for Derek to merge it by hand. Everything else still
+# merges with the built-in token. Without the secret, a workflow-file pull
+# request fails to merge, as before, and a person merges it.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
@@ -87,15 +94,24 @@ jobs:
             requirements.lock
             site/requirements.txt
       - name: Install the tested dependencies
+        if: needs.scope.outputs.scope != 'queue'
         run: |
           pip install --require-hashes -r requirements.lock
           diplo-setup          # the toolkit is the pinned DIPLO; this makes TRICERATOPS import under numpy 2
           pip install -r site/requirements.txt
+      - name: Install the queue check's dependencies (hunts/ only, no DIPLO)
+        if: needs.scope.outputs.scope == 'queue'
+        run: pip install pyyaml pytest
       - name: Tests (${{ needs.scope.outputs.scope }})
         run: pytest $(python3 tools/ci_scope.py --pytest-args "${{ needs.scope.outputs.scope }}") -q
+      - name: Hunt queue files well-formed
+        if: hashFiles('hunts/queue/*.md') != ''
+        run: python3 tools/hunt_queue.py check
       - name: Frozen cutoffs unchanged
+        if: needs.scope.outputs.scope != 'queue'
         run: python3 tools/frozen.py
       - name: Website builds
+        if: needs.scope.outputs.scope != 'queue'
         run: python3 site/build.py
 
   scorecard:
@@ -166,6 +182,7 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      AUTOMERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
       GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number || inputs.pr }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -183,18 +200,33 @@ jobs:
       - name: Merge the pull request
         if: env.SKIP != 'true'
         # --match-head-commit: only merge the exact commit that was tested.
-        run: gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"
+        # The built-in token may not change workflow files, so a pull request that touches .github/workflows/ is
+        # merged with AUTOMERGE_TOKEN when the secret is set. A merge with that token is a normal push to main, so
+        # it starts the website deploy, release.yml and the Modal redeploy by itself (their own "on: push" rules):
+        # the steps below are then skipped, so nothing runs twice.
+        run: |
+          files=$(gh api "repos/$GH_REPO/pulls/$PR/files?per_page=100" --jq '.[].filename')
+          if echo "$files" | grep -q '^\.github/workflows/'; then
+            if [ -n "$AUTOMERGE_TOKEN" ]; then
+              echo "changes a workflow file: merging with AUTOMERGE_TOKEN"
+              GH_TOKEN="$AUTOMERGE_TOKEN" gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"
+              echo "PUSH_STARTS_WORKFLOWS=true" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "::warning::changes a workflow file and the AUTOMERGE_TOKEN secret is not set: the built-in token cannot merge it, a person must"
+          fi
+          gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"
       - name: Deploy the website
-        if: env.SKIP != 'true'
-        # A merge made by this job does not start other workflows by itself,
+        if: env.SKIP != 'true' && env.PUSH_STARTS_WORKFLOWS != 'true'
+        # A merge made by the built-in token does not start other workflows by itself,
         # so start the website deploy explicitly.
         run: gh workflow run site.yml --ref main
       - name: Make a release if the method changed
-        if: env.SKIP != 'true'
+        if: env.SKIP != 'true' && env.PUSH_STARTS_WORKFLOWS != 'true'
         # Same reason: start release.yml explicitly (tools/release.py, docs/VERSIONING.md).
         run: gh workflow run release.yml --ref main
       - name: Redeploy the Modal runner if it changed
-        if: env.SKIP != 'true'
+        if: env.SKIP != 'true' && env.PUSH_STARTS_WORKFLOWS != 'true'
         # Same reason: start modal-deploy.yml explicitly when the DIPLO pin, rules/ or the runner changed.
         run: |
           files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --paginate --jq '.[].filename')

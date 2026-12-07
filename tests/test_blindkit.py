@@ -188,3 +188,162 @@ def test_calibration_log_round_trip(tmp_path):
 def test_checked_in_calibration_log_reads():
     for r in bk.calibration_table():
         assert r['n'] >= 0
+
+
+# ---- id look-ups and the second source for epoch data (5 Dec 2026 blind test) ------------------------------------------
+_TAP = bk.GAIA_TAPS[0] + '?'
+
+
+@pytest.mark.parametrize('query', [
+    'SELECT * FROM gaiadr3.gaia_source WHERE source_id = 1',
+    'SELECT dr2_source_id FROM gaiadr3.dr2_neighbourhood WHERE dr3_source_id = 1 UNION SELECT main_id FROM basic',
+    'SELECT * FROM gaiadr4.gaia_exoplanet_candidates',
+    'SELECT n.dr2_source_id FROM gaiadr3.dr2_neighbourhood AS n JOIN gaiadr3.gaia_source AS g ON 1=1 WHERE dr3_source_id = 1',
+])
+def test_the_archive_query_service_answers_only_the_id_lookup(query):
+    import urllib.parse
+    with pytest.raises(bk.Blocked):
+        bk.guard_url(_TAP + urllib.parse.urlencode(dict(REQUEST='doQuery', QUERY=query)))
+
+
+@pytest.mark.parametrize('tap', bk.GAIA_TAPS)
+def test_the_id_lookup_passes_on_both_archive_copies(tap):
+    import urllib.parse
+    q = 'SELECT dr3_source_id,dr2_source_id,angular_distance,magnitude_difference FROM gaiadr3.dr2_neighbourhood WHERE dr3_source_id = 42'
+    url = tap + '?' + urllib.parse.urlencode(dict(REQUEST='doQuery', QUERY=q))
+    assert bk.guard_url(url) == url
+
+
+def test_bulk_epoch_folder_is_allowed_but_no_other_golden_sample_folder():
+    ok = bk.CDN + 'gdr4/Golden_sample/EpochAstrometryGoldenSample/_data_file_sizes.txt'
+    assert bk.guard_url(ok) == ok
+    with pytest.raises(bk.Blocked):
+        bk.guard_url(bk.CDN + 'gdr4/Golden_sample/SomethingElse/_data_file_sizes.txt')
+    with pytest.raises(bk.Blocked):                       # the epoch folder is not a table fetch-dr4 can be asked for
+        bk.check_table('EpochAstrometryGoldenSample')
+    assert set(bk.EPOCH_BULK) == {'EPOCH_ASTROMETRY'}      # photometry and RV have no second source: unmeasured
+
+
+class _R:
+    def __init__(self, content): self.content = content
+
+
+def test_dr2_neighbourhood_reports_both_units_nearest_first_and_falls_through_copies(monkeypatch):
+    calls = []
+
+    def fake_get(url, **kw):
+        bk.guard_url(url)
+        calls.append(url)
+        if url.startswith(bk.GAIA_TAPS[0]):
+            return _R(b'<html>busy</html>')                 # an HTML page is a failure, never an answer
+        return _R(b'dr3_source_id,dr2_source_id,angular_distance,magnitude_difference\n'
+                  b'7,9001,1920.52,-3.36\n7,9000,1.30,0.0\n')
+    monkeypatch.setattr(bk, '_get', fake_get)
+    rows, tap = bk.dr2_neighbourhood(7)
+    assert tap == bk.GAIA_TAPS[1] and len(calls) == 2
+    assert [r['dr2_source_id'] for r in rows] == [9000, 9001]
+    assert rows[1]['angular_distance_mas'] == pytest.approx(1920.52)
+    assert rows[1]['angular_distance_arcsec'] == pytest.approx(1.92052)          # the 1.9 arcsec companion, not "far away"
+
+
+def test_dr2_neighbourhood_with_every_copy_down_is_not_measured(monkeypatch):
+    def down(url, **kw):
+        raise IOError('HTTP 500')
+    monkeypatch.setattr(bk, '_get', down)
+    with pytest.raises(IOError, match='not measured'):
+        bk.dr2_neighbourhood(7)
+
+
+def test_fetch_prior_uses_the_cross_matched_dr2_id_not_the_dr3_id(monkeypatch, tmp_path):
+    seen = {}
+    monkeypatch.setattr(bk, 'dr3_gaia_source', lambda i, log=None: [])
+    monkeypatch.setattr(bk, 'dr3_nss_two_body', lambda i, log=None: [])
+    monkeypatch.setattr(bk, 'dr2_neighbourhood', lambda i, log=None: ([{'dr2_source_id': 9000, 'angular_distance_mas': 1.3,
+                                                                         'angular_distance_arcsec': 0.0013, 'magnitude_difference': 0.0}], 'x'))
+    monkeypatch.setattr(bk, 'dr2_with_rv', lambda i, log=None: seen.setdefault('dr2', i) and [])
+    bk._main(['fetch-prior', '7', '--out', str(tmp_path)])
+    assert seen['dr2'] == 9000
+
+
+def _epoch_run(monkeypatch, tmp_path, datalink_ok, bulk_rows, how='auto', rt='EPOCH_ASTROMETRY'):
+    import pandas as pd
+
+    def dl(*a, **k):
+        if datalink_ok: return b'<VOTABLE/>'
+        raise IOError('HTTP 500')
+    monkeypatch.setattr(bk, 'datalink', dl)
+    monkeypatch.setattr(bk, 'epoch_astrometry_bulk', lambda i, log=None: pd.DataFrame({'source_id': [i] * bulk_rows}))
+    bk._fetch_epoch(5, rt, str(tmp_path), how, bk.Log(str(tmp_path)))
+    return json.load(open(tmp_path / 'epoch_source.json'))[rt]
+
+
+def test_epoch_data_from_datalink_records_datalink(monkeypatch, tmp_path):
+    assert _epoch_run(monkeypatch, tmp_path, True, 3)['source'] == 'ESA DataLink'
+
+
+def test_epoch_data_falls_back_to_bulk_and_says_so(monkeypatch, tmp_path):
+    r = _epoch_run(monkeypatch, tmp_path, False, 3)
+    assert r['source'].startswith('ESA bulk Parquet') and 'HTTP 500' in r['failures'][0]
+    assert (tmp_path / 'dr4_epoch_astrometry_bulk.csv').exists()
+    assert 'epoch_source' in (tmp_path / 'access_log.jsonl').read_text()
+
+
+def test_epoch_data_with_both_sources_failing_is_not_measured(monkeypatch, tmp_path):
+    assert _epoch_run(monkeypatch, tmp_path, False, 0)['source'] == 'NOT MEASURED'      # star not in the golden sample
+
+
+def test_epoch_photometry_has_no_bulk_fallback(monkeypatch, tmp_path):
+    assert _epoch_run(monkeypatch, tmp_path, False, 3, rt='EPOCH_PHOTOMETRY')['source'] == 'NOT MEASURED'
+
+
+def test_datalink_asks_for_the_data_structure_esa_still_serves(monkeypatch):
+    # ESA answers DATA_STRUCTURE=INDIVIDUAL with HTTP 500 "deprecated" (seen 2 Dec 2026); DATAMODEL_STANDARD worked.
+    import urllib.parse
+    seen = []
+    monkeypatch.setattr(bk, '_get', lambda url, **kw: (seen.append(bk.guard_url(url)), _R(b'<VOTABLE/>'))[1])
+    bk.datalink(5, 'EPOCH_ASTROMETRY')
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(seen[0]).query)
+    assert q['DATA_STRUCTURE'] == ['DATAMODEL_STANDARD'] and q['RETRIEVAL_TYPE'] == ['EPOCH_ASTROMETRY']
+
+
+# ---- a seal counts only once it is on main (audit gap 6, 6 Dec 2026) -------------------------------------------------
+def _repo(tmp_path):
+    import subprocess
+    root = tmp_path / 'repo'
+    (root / 'docs' / 'blind_tests').mkdir(parents=True)
+    run = lambda *a: subprocess.run(['git', '-C', str(root), *a], check=True, capture_output=True)
+    run('init', '-q', '-b', 'main')
+    run('config', 'user.email', 'x@example.org'); run('config', 'user.name', 'x')
+    return root, run
+
+
+def test_seal_only_in_a_local_file_is_refused_and_counts_once_committed(tmp_path, monkeypatch):
+    root, run = _repo(tmp_path)
+    monkeypatch.setattr(bk, 'ROOT', str(root))
+    reg = str(root / 'docs' / 'blind_tests' / 'SEALS.csv')
+    pred = tmp_path / 'STAGE1.md'; pred.write_text('prediction')
+    bk.seal(str(pred), 'T1', seals=reg)
+    ok, lines = bk.seal_on_main('T1', seals=reg, ref='main', fetch=False)      # sealed locally, nothing committed
+    assert not ok and 'NOT on main' in lines[0]
+    run('add', '-A'); run('commit', '-q', '-m', 'seal')
+    ok, lines = bk.seal_on_main('T1', seals=reg, ref='main', fetch=False)
+    assert ok and 'on main since' in lines[0]
+    pred2 = tmp_path / 'predictions.json'; pred2.write_text('{}')
+    bk.seal(str(pred2), 'T1', seals=reg)                                       # a second file, not yet committed
+    ok, lines = bk.seal_on_main('T1', seals=reg, ref='main', fetch=False)
+    assert not ok and sum('NOT on main' in x for x in lines) == 1
+
+
+def test_no_seal_at_all_is_refused(tmp_path, monkeypatch):
+    root, run = _repo(tmp_path)
+    monkeypatch.setattr(bk, 'ROOT', str(root))
+    ok, lines = bk.seal_on_main('nothing', seals=str(root / 'docs' / 'blind_tests' / 'SEALS.csv'), ref='main', fetch=False)
+    assert not ok and 'no seal' in lines[0]
+
+
+def test_fetch_dr4_refuses_before_the_seal_is_on_main(monkeypatch, tmp_path):
+    monkeypatch.setattr(bk, 'seal_on_main', lambda test, **k: (False, [f'{test}: NOT on main']))
+    monkeypatch.setattr(bk, 'read_dr4', lambda *a, **k: pytest.fail('DR4 was read before the seal was on main'))
+    with pytest.raises(SystemExit) as e:
+        bk._main(['fetch-dr4', '123', '--test', 'T1', '--out', str(tmp_path)])
+    assert e.value.code == 2

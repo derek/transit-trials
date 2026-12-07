@@ -1,0 +1,51 @@
+{
+ "archive": "Gaia scout lists (ops/astrobot/dr4_scout); TIC 8.2 via VizieR Harvard IV/39/tic82 (MAST catalogue service hung 6 Dec ~05:45-06:30 UTC); sectors via MAST TESScut; TESS SPOC and QLP via lccache; TOI/CTOI/TCE/T16/NASA lists via DIPLO known; TESS-SPOC FFI reports not measured (MAST down); pair lists and VSX via VizieR Harvard; Gaia DR3 via ESA (Heidelberg 400)",
+ "calibration": {
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150",
+  "calibration/periodic_gates_v9.yaml": "6346d351cdae00f70b95fba7763c43edad9418b7874ab16cedf665377a5e1908"
+ },
+ "command": [
+  "scripts/s00_rows.py",
+  "scripts/s01_tic.py",
+  "scripts/s02_search.py",
+  "scripts/s03_fold.py",
+  "scripts/s04_numbers.py",
+  "scripts/s05_gates.py 9 263104481 63526031 332154665 402792725 268778755 253838865 285060655",
+  "scripts/s06_lists.py",
+  "scripts/s07_eb.py (3 stars)",
+  "tools/literature.py (3 stars)",
+  "scripts/s08_verdicts.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "6766422276546c3a2653f5b8b09bcbfa055ebc43",
+ "inputs": {
+  "searches/TTS-0201/data/fold.csv": "6b6a21f5b8f00a03ed0792eafbd8590aaeb0bfc1ce59578476551e46f0363583",
+  "searches/TTS-0201/data/gates_v9.json": "60274ee9f367f14bbf7bf23840a6671f957ad12182e6d8438000375535b1016c",
+  "searches/TTS-0201/data/lists.json": "6609791ab2b9f1a1544c8ac72bf30461e30b48ee435764b04a6514472477eaf2",
+  "searches/TTS-0201/data/numbers.json": "57443c3a770e4e59269da5457a2001be8269f1f110bd69368e6923251dfb0a68",
+  "searches/TTS-0201/data/rows63_78.csv": "507946b24f2b3da62d260693eadc59ce4d33b6f599b2bf3fa5f684dc35ea9380",
+  "searches/TTS-0201/data/sample.csv": "00f97e2f4d965dd6bc8991b83fc007574f074b834f1c71438bc877bcefd70721",
+  "searches/TTS-0201/data/search.jsonl": "85c19d1da4d51de12c7bd81c5b344aa37a9deca4e118edf898f9ea6d1ee8374e",
+  "searches/TTS-0201/data/shortlist.csv": "507946b24f2b3da62d260693eadc59ce4d33b6f599b2bf3fa5f684dc35ea9380"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.7.2",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-troi-unlisted-rows63-78",
+ "unmeasured": 0,
+ "utc": "2026-12-06T05:58:01Z"
+}

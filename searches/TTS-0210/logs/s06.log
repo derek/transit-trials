@@ -1,0 +1,36 @@
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+star_fit_shape stellar.density_match pass 0.6951230932272742 | fit rho 0.46, star rho 0.35 (solar), b 0.40; the dip allows 0.11-0.81 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.09178153923453315 | the transit reads the star as 1.32 times its measured density (denser); an orbit with eccentricity of at least 0.09 would explain that (1-sigma range 0.00 to 0.19). The density test assumes a circle.
+star_fit_shape shape.radius_ratio unmeasured 6.1343070637858546 | light curve too noisy to rule out a large body (large-k dchi2 6.1, V-minus-flat 43.9)
+pixels pixel.host unmeasured None | no sector with in-transit cutout data
+pixels pixel.centroid unmeasured None | 
+aperture pixel.aperture_growth info None | Recorded only, not part of the verdict. Result: not measured. no sector with usable in-transit cutout data
+aperture pixel.neighbour_aperture unmeasured None | no sector with usable in-transit cutout data
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+leo vet.leo pass 13.636021980198516 | FA=False FP=False
+holdout holdout.split_half info 10.39 | Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 10.4 over 27 predicted dips, depth 0.74 of the fitted half
+gaia_flags gaia.ruwe info 1.030157 | not flagged: ruwe = 1.03
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.012125912 | not flagged: ipd_gof_harmonic_amplitude = 0.01213
+gaia_flags gaia.companion info 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 | not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info None | not measured: Gaia DR3 publishes no FLAME radius for this star
+gaia_flags stellar.gaia_teff info None | not measured: Gaia DR3 publishes no usable temperature for this star
+gaia_flags stellar.lamost_teff info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_logg info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_rv info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+kepler kepler.transit info None | not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None | not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None | not measured: Kepler and K2 never watched this star
+ffi_tce known.ffi_tce info 0 | no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T11:45:16Z)
+DONE ('unmeasured', 'not measured: shape.radius_ratio, pixel.host') None

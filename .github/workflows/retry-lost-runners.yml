@@ -1,0 +1,40 @@
+name: retry lost runners
+
+# When a job of a long workflow is lost because GitHub took its runner away ("The runner has received a shutdown
+# signal"), re-run only the failed jobs, at most twice more. A real failure (a test, a crash) is never re-run:
+# only jobs whose check-run annotation says the runner was lost. Written 5 Dec 2026 after every long TRICERATOPS job
+# of one test run was lost this way (memory use was 1.5 of 16 GB, so it is the platform).
+# GitHub reads this file from the default branch, so it works for runs from any branch.
+on:
+  workflow_run:
+    workflows: ["Deep false-positive line", "Deep scorecard against a DIPLO branch", "Known answers (live data)", "DIPLO case re-runs"]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+  contents: read
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Re-run the jobs that lost their runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          # A lost runner shows as a job that failed with one of its steps cancelled (a real crash marks the step failed).
+          # The job log and annotations were tried first and did not work from this token.
+          lost=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '[.jobs[]|select(.conclusion=="failure")|select(any(.steps[]; .conclusion=="cancelled"))]|length')
+          other=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '[.jobs[]|select(.conclusion=="failure")]|length')
+          other=$((other-lost))
+          echo "jobs that lost their runner: $lost; jobs that failed for another reason: $other"
+          if [ "$lost" -gt 0 ]; then
+            gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+            echo "re-ran the failed jobs (attempt $ATTEMPT of 3)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

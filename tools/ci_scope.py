@@ -3,6 +3,8 @@
 
 Reads the changed file paths (one per line) on stdin and prints one word:
 
+  queue   every changed file is under hunts/ (a claim, a finished item, the nightly queue review): check those files
+          only (tests/test_hunt_queue.py and `hunt_queue.py check`), without installing DIPLO
   site    every changed file is website-only: run the website tests
   quick   nothing changed that the slow simulated-search tests read (SLOW_TESTS below): run every
           test except those (all known answers, go-red, frozen-cutoff and site tests still run)
@@ -37,9 +39,12 @@ SLOW_TESTS = (SCORECARD_TEST, 'tests/test_toolkit_search.py', 'tests/test_toolki
               'tests/test_toolkit_circumbinary.py')
 
 # Folders and top-level files that the slow tests never read. Everything else counts as code.
-QUICK_DIRS = ('cases/', 'docs/', 'ops/', 'reviews/', 'site/')  # ops/: the nightly backup of project files (tools/backup_state.py)
+QUICK_DIRS = ('cases/', 'docs/', 'ops/', 'reviews/', 'site/', 'hunts/')
+QUEUE_ONLY = ('hunts/',)  # the hunt queue files (tools/hunt_queue.py): nothing in tools/ or the tests reads them for science  # ops/: the nightly backup of project files (tools/backup_state.py)
+# searches/README.md is the table of searches that every hunt adds a row to; nothing in tools/ or the slow tests reads
+# it (checked 6 Dec 2026), yet until then it alone sent 50 of 85 pull requests in two days to the full suite.
 QUICK_FILES = ('README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'LICENSE-CC-BY-4.0.txt', 'CHANGELOG.md', '.zenodo.json',
-               'tests/test_site.py')
+               'tests/test_site.py', 'searches/README.md')
 SEARCH_ID = re.compile(r'searches/(TTS-\d{4})/')
 
 
@@ -79,6 +84,8 @@ def _scope(paths, slow_ids=None):
     for p in paths:
         if p.startswith('/') or '..' in p.split('/'):
             return 'full'
+    if all(p.startswith(QUEUE_ONLY) for p in paths):
+        return 'queue'
     if all(p.startswith(SITE_ONLY) or p in SITE_FILES for p in paths):
         return 'site'
     slow_ids = slow_inputs() if slow_ids is None else slow_ids
@@ -89,6 +96,8 @@ def _scope(paths, slow_ids=None):
 
 def pytest_args(sc):
     """Arguments for the main test job. In "full" the scorecard runs in a job of its own, side by side."""
+    if sc == 'queue':
+        return 'tests/test_hunt_queue.py tests/test_ci_scope.py'
     if sc == 'site':
         return 'tests/test_site.py tests/test_ci_scope.py'
     if sc == 'quick':

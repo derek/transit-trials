@@ -1,0 +1,36 @@
+{
+ "calibration": {
+  "/home/user/diplo/calibration/giant_gates_v2.yaml": "34c94873b0029cc77bcabdbf01752b4cfcda0bc07ab47a6feff1cb9f7f23523a",
+  "/home/user/diplo/calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691",
+  "/home/user/diplo/calibration/periodic_gates_v11.yaml": "8accdf0fbc4253c2a21e59c63d3029ffa4f305d0f3ca47612a9e76fcc73e6c4c"
+ },
+ "command": [
+  "-c"
+ ],
+ "diplo_branch": "claude/project-thread-c2bira",
+ "diplo_commit": "c699b6a",
+ "git_dirty": true,
+ "git_sha": "68f0956c3f1fa0eaecfecb3043abe40be42dd87d",
+ "inputs": {
+  "searches/TTS-0195/data/sample.csv": "1efee1c7d482878371456cf3bc066995c9be9a3a24e416911c22b6365dbf12f4",
+  "searches/TTS-0195/plans/plan_0.9.0.md": "a3584cf6a698c36b6082609d1e130a6829ea31a06c4a79fec4411da6adb16b44"
+ },
+ "model": "claude-opus-5-5",
+ "note": "0.8.0 calls re-made in this run; vs the 0.8 grade saved calls one first-failed-gate differs (FB-105 G4_dur -> G1_oot, both ruled_out): that grade judged giant-sized signals with giant_gates_v3, later dropped; 0.8.0 ships v2",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.12",
+  "batman-package": "2.5.3",
+  "diplo": "0.7.3",
+  "emcee": "3.1.6",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-06T06:28:17Z"
+}

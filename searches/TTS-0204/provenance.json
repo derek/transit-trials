@@ -1,0 +1,61 @@
+{
+ "archive": "Gaia scout lists (ops/astrobot/dr4_scout); TIC 8.2 via VizieR Harvard IV/39/tic82; sectors via MAST TESScut; TESS QLP via lccache; TOI/CTOI/TCE/T16/NASA lists via DIPLO known; TESS-SPOC FFI reports via MAST (answered 08:44Z); pair lists, VSX via VizieR Harvard; Gaia DR3 for pixel and deep tests via DIPLO's lccache copies; SIMBAD not reached (Harvard timeout, Strasbourg 404)",
+ "calibration": {
+  "calibration/deep_tests_v9.yaml": "54467ee9dd8c15f49813d5719f95ad327881e46d2d3355abe2f9d610b33539ed",
+  "calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691",
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "scripts/s00_rows.py",
+  "scripts/s01_tic.py",
+  "scripts/s02_search.py",
+  "scripts/s03_fold.py",
+  "scripts/s04_numbers.py",
+  "scripts/s05_gates.py 10 339045240 54788537 114150604 365662265 145460365",
+  "scripts/s06_lists.py",
+  "scripts/s07_eb.py (4 stars)",
+  "scripts/s09 neighbour cone (logs/s09_neighbours.log)",
+  "scripts/s10_pixel.py (3 stars)",
+  "scripts/s11_deep.py (3 stars)",
+  "scripts/lit_wrap.py -> tools/literature.py (5 stars)",
+  "scripts/s08_verdicts.py"
+ ],
+ "diplo": "0.8.0",
+ "git_dirty": true,
+ "git_sha": "7f90ee0cb6d8af66592fcd32cf301c04e76d9577",
+ "inputs": {
+  "searches/TTS-0204/data/deep_114150604.jsonl": "ee50595d1d5325e808aeba85b0d1fdb9ae1deba5bec0f3c467c28559f7e9eb94",
+  "searches/TTS-0204/data/deep_339045240.jsonl": "9bc797f0aec3f4522bb68a47d47fac23d952081cc8f6ee8d4f169b1eaeb77165",
+  "searches/TTS-0204/data/deep_54788537.jsonl": "1ccea934a8beeebdb16c10b5b2e2d3049a236c0ca981384751e2e35f2865e8c1",
+  "searches/TTS-0204/data/fold.csv": "56e6062004385cb76f3db3e2345db1d472208de1da87f84696588f57a945dbac",
+  "searches/TTS-0204/data/gates_v10.json": "c3d70685389bf723d2705c99144c35a4816f4d359cf1a10c4cd8f5c59d249d56",
+  "searches/TTS-0204/data/lists.json": "e0f66d7297fe9f17a3e11712d1afa9b2e383b0197521a6fd50ef2ae7cee4f45d",
+  "searches/TTS-0204/data/numbers.json": "f3f1be1852da0914042ece19812df14bc026bc528a90edfa7a02a7877602a669",
+  "searches/TTS-0204/data/pix_114150604.json": "7a9488fd556a888bc26c0b8c73eb45e4c32dd772d3b388146fd1aa056c3a1eb3",
+  "searches/TTS-0204/data/pix_339045240.json": "4685dce4b394ed200dc3b07ded30967f5814cc5e5124c3aa7eafe2bbb7222ba7",
+  "searches/TTS-0204/data/pix_54788537.json": "577de44e119f1786a4f520903dc47426684f1e75b106d3aec727ff4c4761b3d1",
+  "searches/TTS-0204/data/rows95_110.csv": "b364c59a9e2898aa90d68b76dda23c5ec92a2bd80bd316eb8bb99cf9bd9fb1c4",
+  "searches/TTS-0204/data/sample.csv": "542da675a236028c194a7cdc92261d52332b7eb04342722f3f10052f6830e024",
+  "searches/TTS-0204/data/search.jsonl": "1f6e3cec59f831410b006d07a0e1fea49822729fb3969ac7bb5cbae4b9306702",
+  "searches/TTS-0204/data/shortlist.csv": "4961a2bc4dfa3b70115f119576eb095e6eaaf289acb0a9f76750b2202a32b37b"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-06T08:57:00Z",
+ "verdicts_run": "2026-12-06_gaia-dr4-troi-unlisted-rows95-110_64de4d"
+}

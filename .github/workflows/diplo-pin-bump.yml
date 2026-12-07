@@ -1,7 +1,8 @@
 name: DIPLO pin bump
 
 # Opens the pull request that moves Transit Trials to a new official DIPLO release (Derek, 2 Dec 2026: DIPLO releases
-# itself, derek/diplo docs/RELEASING.md). Once a day, or by hand with a version. It does what PR #355 did by hand:
+# itself, derek/diplo docs/RELEASING.md). Once an hour (daily until 5 Dec 2026: DIPLO now releases several times a day,
+# so hunts were up to a day behind), or by hand with a version. It does what PR #355 did by hand:
 # new cutoff files copied and registered, DIPLO-built data the scorecard reads (tests/data/single_dip/) copied, the pin moved and re-locked, the deep scorecard record copied from DIPLO's
 # release pull request (not run again), the baseline raised if a number improved. tools/diplo_pin_bump.py does the
 # file work. Then CI runs the full suite on the branch and merges it when green, like any pull request. It is
@@ -9,7 +10,7 @@ name: DIPLO pin bump
 # or a new cutoff file names the star that prompted it and docs/MOTIVATED_BY.md has no row for it yet.
 on:
   schedule:
-    - cron: '37 16 * * *'        # 8:37 AM Pacific
+    - cron: '41 * * * *'         # hourly at :41 (the check is cheap: it stops in seconds when the pin is newest)
   workflow_dispatch:
     inputs:
       version:
@@ -48,8 +49,29 @@ jobs:
           v="${{ inputs.version }}"
           [ -n "$v" ] || v=$(python3 tools/diplo_pin_bump.py check)
           if [ -z "$v" ]; then echo "Pinned DIPLO is the newest official release: nothing to do"; exit 0; fi
+          # one pin bump at a time: a second one opened beside it would conflict on requirements.lock.
+          # An open bump for an OLDER release is closed as superseded, so the pin always heads for the newest release
+          # (6 Dec 2026: the 0.7.0 bump failed its tests and blocked 0.7.1 and 0.7.2 for hours). The new bump is
+          # rebuilt from main, so any fix merged there since is picked up. A bump labelled `hold` waits for a person.
+          open=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
+                 --jq '[.[] | select(.head.ref | startswith("diplo-pin/")) | "\(.number) \(.head.ref | ltrimstr("diplo-pin/")) \([.labels[].name] | index("hold") != null)"] | .[]')
+          while read -r num ver held; do
+            [ -n "$num" ] && [ -z "${{ inputs.version }}" ] || continue
+            if [ "$held" = "true" ]; then echo "Pin bump #$num ($ver) is on hold: waiting for a person"; exit 0; fi
+            if [ "$ver" = "$v" ]; then echo "Pin bump #$num is already moving to $v: waiting for it"; exit 0; fi
+            echo "Closing pin bump #$num ($ver): DIPLO $v is newer"
+            gh api "repos/${{ github.repository }}/issues/$num/comments" \
+              -f body="Superseded: DIPLO $v is out, so the pin-bump bot is moving straight to it in a new pull request (rebuilt from main)." > /dev/null
+            gh api -X PATCH "repos/${{ github.repository }}/pulls/$num" -f state=closed > /dev/null
+          done <<< "$open"
+          # a branch is only "done" when a pull request for it exists (open or merged). A branch left behind
+          # without one (the pull request step was refused) is retried: its contents are rebuilt from the release
           if git ls-remote --exit-code origin "refs/heads/diplo-pin/$v" > /dev/null; then
-            echo "Branch diplo-pin/$v already exists: its pull request is open or done"; exit 0
+            n=$(gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:diplo-pin/$v&state=all" --jq 'length')
+            if [ "$n" != "0" ]; then
+              echo "Branch diplo-pin/$v already has a pull request: nothing to do"; exit 0
+            fi
+            echo "Branch diplo-pin/$v exists with no pull request: rebuilding it and trying again"
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "Moving to DIPLO $v"
@@ -100,7 +122,8 @@ jobs:
           git checkout -b "$b"
           git add -A
           git commit -q -m "Move to DIPLO $v (pin-bump bot)" -m "Cutoff files: ${{ steps.apply.outputs.new_cal }}. Deep scorecard copied from DIPLO's release pull request, not run again. See the pull request."
-          git push -q origin "$b"
+          # --force only ever replaces this bot's own branch, and only when it has no pull request (checked above)
+          git push -q --force origin "$b"
           n=$(gh api repos/${{ github.repository }}/pulls -f title="Move to DIPLO $v" -f head="$b" -f base=main \
                 -F body=@"$RUNNER_TEMP/body.md" --jq .number)
           echo "Opened #$n"

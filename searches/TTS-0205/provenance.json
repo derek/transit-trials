@@ -1,0 +1,53 @@
+{
+ "archive": "Gaia scout lists (ops/astrobot/dr4_scout); TIC 8.2 via VizieR Harvard IV/39/tic82; sectors and full-frame cutouts via MAST TESScut (lccache.tesscut); TESS QLP via lccache (14 of 16 stars have no QLP or TESS-SPOC file: HTTP 404 at MAST); TOI/CTOI/TCE/T16/NASA lists via DIPLO known; TESS-SPOC FFI reports via MAST (answered 09:55Z); pair lists, VSX via VizieR Harvard",
+ "calibration": {
+  "calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691",
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "scripts/s00_rows.py",
+  "scripts/s01_tic.py",
+  "scripts/s01b_tesscut.py",
+  "scripts/s02_search.py (all 16, then the 14 TESScut stars)",
+  "scripts/s03_fold.py",
+  "scripts/s04_numbers.py",
+  "scripts/s05_gates.py 10 (9 stars)",
+  "scripts/s06_lists.py",
+  "scripts/s07_eb.py (9 stars)",
+  "scripts/s08_verdicts.py"
+ ],
+ "diplo": "0.8.0",
+ "git_dirty": true,
+ "git_sha": "072399dbeaed6d8352e78004f424fe46651c4f34",
+ "inputs": {
+  "searches/TTS-0205/data/dippers.txt": "a182676c75ab7df02b9a48efed7d8a8be88a0e4f420fe36a9679989cccbc35b0",
+  "searches/TTS-0205/data/fold.csv": "761566384fc24954332161dc45813b860324ec90bd47c83674ad105563b1dfeb",
+  "searches/TTS-0205/data/gates_v10.json": "920758a4b7d1c6c0646d2746485148cfcc03dea50bdb64a813f16d3af75f5884",
+  "searches/TTS-0205/data/lists.json": "2264b8bd25f4e77fca29acb9ce8488e5f6d5e44c9fd5f257db144c58cbcf6dec",
+  "searches/TTS-0205/data/numbers.json": "fce696fe9e531c45c31af54ab8fc8527e672a682b3c4fdaf49f117361101a043",
+  "searches/TTS-0205/data/rows111_126.csv": "fc5d2a5b0e02e43f072b6e3e8e9dbac9739e1f9d77237e8a6a4178c2519018c6",
+  "searches/TTS-0205/data/sample.csv": "5a4d1eb3cc3b10ab02b8e4d115e0220e8626dbdce30dff30cee96db4b078faa7",
+  "searches/TTS-0205/data/search.jsonl": "ad22506b02e80e627aa60e643a9ace8ab45613b011422e8b64031eefe76c2326",
+  "searches/TTS-0205/data/shortlist.csv": "fc5d2a5b0e02e43f072b6e3e8e9dbac9739e1f9d77237e8a6a4178c2519018c6",
+  "searches/TTS-0205/data/tesscut_sectors.json": "64e3702017d47e6b882b458eb28d2ec0d07061ec5df00045995317253aa65fee"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.8.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-06T10:03:44Z",
+ "verdicts_run": "2026-12-06_gaia-dr4-troi-unlisted-rows111-126_a7fd98"
+}

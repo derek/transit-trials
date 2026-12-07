@@ -1,0 +1,39 @@
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+star_fit_shape stellar.density_match fail 5.3688908415156416 | fit rho 0.30, star rho 1.56 (solar), b 0.29; the dip allows 0.15-0.56 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.5030587821182892 | the transit reads the star as 0.19 times its measured density (less dense); an orbit with eccentricity of at least 0.50 would explain that (1-sigma range 0.43 to 0.59). The density test assumes a circ
+star_fit_shape shape.radius_ratio unmeasured 4.825463691389814 | light curve too noisy to rule out a large body (large-k dchi2 4.8, V-minus-flat 4.2)
+pixels pixel.host pass 22.79214046649497 | target is the best host
+pixels pixel.centroid info 2.646631656418296 | median offset over 4 sectors; median single-sector error 23.9"
+aperture pixel.aperture_growth info None | Recorded only, not part of the verdict. Result: not measured. dip too weak in our own photometry (2.4 times the transit-free scatter; need 5)
+aperture pixel.neighbour_aperture unmeasured None | dip too weak in our own photometry (2.4 times the transit-free scatter; need 5)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+/opt/dv/lib/python3.13/site-packages/leo_vetter/individual.py:106: RuntimeWarning: divide by zero encountered in scalar divide
+  tlc.redchi2[i] = chi2 / (np.sum(fit_epoch) - 6)
+leo pixel.faint_neighbour info 0 | 20 catalogued stars within dmag 5.0; 0 not excluded by the pixels
+leo vet.leo fail 11.122852259232433 | FA=True FP=False
+holdout holdout.split_half info 0.79 | Recorded only, not part of the verdict. Result: fail. the dip is missing from held-out data: expected at S/N 7.5 over 16 predicted dips, measured 0.8
+gaia_flags gaia.ruwe info 0.9279575 | not flagged: ruwe = 0.928
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.026427906 | not flagged: ipd_gof_harmonic_amplitude = 0.02643
+gaia_flags gaia.companion info 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour info 0.0 | not flagged: 0 Gaia EB(s) within 2', none matches
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 1.5363088 | FLAGGED: our radius 0.957 vs Gaia FLAME 1.54 solar radii (38% apart, 12.4 sigma)
+gaia_flags stellar.gaia_teff info 6019.78 | FLAGGED: TIC 6578 K vs Gaia GSP-Phot 6020 K (558 K apart)
+gaia_flags stellar.lamost_teff info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_logg info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+gaia_flags stellar.lamost_rv info None | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+kepler kepler.transit info None | not measured: Kepler and K2 never watched this star
+kepler kepler.secondary info None | not measured: Kepler and K2 never watched this star
+kepler kepler.odd_even info None | not measured: Kepler and K2 never watched this star
+ffi_tce known.ffi_tce info 0 | no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T08:44:49Z)
+DONE ('fail', 'fit rho 0.30, star rho 1.56 (solar), b 0.29; the dip allows 0.15-0.56 (3 sigma); FA=True FP=False') already ruled out: fit rho 0.30, star rho 1.56 (solar), b 0.29; the dip allows 0.15-0.56 (3 sigma); FA=True FP=False

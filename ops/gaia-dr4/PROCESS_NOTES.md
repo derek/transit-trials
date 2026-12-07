@@ -271,3 +271,65 @@ Trinity: acceleration confirmed (JerkColour, significance 11). TIC 53820968: no 
 - Removed stale big CSVs from wobble/dr4_run (orbits/scored/side, ~1 GB, from the killed 2 Dec run; regenerable from bulk files with bulk_orbits.py + dayone_wobble.py) to respect the 10 GB project cap.
 
 ## 3 Dec 2026 06:55Z — W6 v1.1 approved by Derek (same noise fix as GB5 v1.1). Addendum wobble/prereg_wobble_v1_w6_addendum.md; known answers refit first.
+- 07:30Z W6 v1.1 acceptance (known answers): GJ 876 b, BD-17 63 b, HD 68638 A b, HD 91669 b, BD-00 4475 b, HIP 105707 b all PASS (period within 0.1-1.4 sigma of DPAC, shuffle null beaten, mass in range, jackknife holds; jitter 0.03-0.15 mas). DENIS J0823 b: refit holds (P 248.0 vs 248.3, dchi2 438 vs shuffle max 189) but W6 is UNMEASURED because its host (L dwarf) has no mass, same reason W1 is unmeasured for it. TYC 4998-437-1 b: DataLink dropped the connection -> retrying. Data wobble/dr4_run/w6v11_known.jsonl.
+- Leads (the 33) refit now as PROVISIONAL; whether DENIS-unmeasured satisfies acceptance 1 goes to Derek.
+- 07:48Z Derek: DENIS J0823 b's W6 (refit holds, mass unmeasured for lack of host mass) counts toward acceptance 1 ('Yes, count it'). Acceptance 1 then hinges on TYC 4998-437-1 b (retry running first in the leads batch).
+- 07:50Z TYC 4998-437-1 b W6 v1.1 PASS (P 558.6 vs 557.8, 0.2 sigma; shuffle beaten; 39.4 MJ; jackknife holds). Acceptance 1 MET. Leads' W6 now count, but no lead is Vetted until the 100-single-star control is run under v1.1 (acceptance 2).
+- 07:49Z Derek: run the 100-star W6 control ONLY if at least one of the 33 passes W6 (otherwise skip).
+- ~08:30Z W6 v1.1 on the 33 (planet range, not on Gaia team list): 23 pass, 7 fail (period disagrees or mass leaves range), 3 unmeasured (DataLink). 22 of the 23 also pass W4 -> could reach Vetted once the control is run. Table wobble/dr4_run/planet_range_33_w6v11.csv. Caveat: several pass with P near/over the 66-month baseline.
+- Control sample (Derek: run since a lead earned it): TAP down, so drawn from DR4 bulk files (scripts/w6_control_pick_bulk.py): 40 random astrometry files x 1 random row group (seed 20261202), same cuts as frozen cmd_control_ids (RUWE<1.4, parallax>5, in_gaia_source, not in fM<0.02 orbit table, G 9.9-16.6) -> pool 120, 100 drawn (wobble/dr4_run/control_ids_w6v11.csv). Sampling route differs from the TAP TOP-2000 query; cuts identical.
+- ~09:45Z ESA DataLink returning HTTP 500 / timeouts: lead retries and the control are waiting; re-check scheduled hourly.
+- ~10:15Z Data-source rule (Derek, 3 Dec): ESA DataLink down (500/timeouts); ARI TAP unreachable; MAST has no DR4 epoch astrometry (gaiadr3 only). FOUND: DR4 bulk copy of epoch astrometry at Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample (12,435 Parquet files, 3.5 TB, region-partitioned like the rest; range reads ~1-3 s/star). Check: HD 68638 A, bulk rows -> bh_gb5.transits_from_epoch_astrometry IDENTICAL to the DataLink VOTable (121 transits, max diff 0). dayone_bh.fetch_epoch_astrometry now falls back to it (DR4_BULK=1) or uses it first (EPOCH_BULK_FIRST=1); backup dayone_bh.py.pre-epochbulk-20261203. Source used for the 3 lead retries and the 100-star control: DR4 bulk epoch astrometry.
+- 10:23Z the 3 retried leads (bulk epoch astrometry) all PASS W6 v1.1 -> 26 pass / 7 fail of the 33. Control (100 stars, bulk epoch astrometry) started 10:23Z, ~4 h.
+- 12:30Z: the bulk 'golden sample' epoch astrometry is NOT complete: 21 of the first 61 control stars have no rows there (DataLink still down) -> unmeasured. Control coverage may be biased toward whatever the golden sample selects; to be noted with the summary.
+
+## 3 Dec 2026 13:56Z — W6 v1.1 control done; 25 planet-range stars pass W0-W6
+- Control summary (wobble/dr4_run/W6_CONTROL.md): 7 of 72 measured single stars beat all 200 shuffles (9.7%, Wilson 4.8-18.7%); 28 unmeasured (no rows in the bulk "golden sample", DataLink down). Of the 7, ~2 also hold the jackknife; the controls have no DPAC period, so W6's period-agreement part can't be tested on them. Reading: the shuffle part alone is a weak filter (~1 in 10 single stars pass); the period agreement with DPAC does most of the work.
+- 25 of the 33 planet-range stars not on the Gaia team list pass W0-W6 (planet_range_pass_W0_W6.csv). Control summary exists.
+- Expensive checks (prereg): SIMBAD down (CDS 404 page) -> literature unmeasured; ADS full-text search by source_id: 24/25 zero hits, 1 only in the CARMENES M-dwarf input catalogue (3232591299792476672). XP single-star fit and archival imaging NOT run; transit-window labels NOT run. So they stay "Weak candidate (W0-W6 pass, expensive checks pending)"; none called Vetted yet.
+
+## 3 Dec 2026 15:20Z — expensive checks on the 25 (Derek: "Yes")
+- Transit windows (label; dayone_wobble.py transits with TRANSIT_IDS filter, lccache from diplo 0.5.0 installed --no-deps): 16 measured, chance of transit 0-3.2% per conjunction, 0 usable TESS windows (all too wide or <1%); 9 unmeasured (OrbitalAlternative solutions lack t_periastron). wobble/dr4_run/planet_range_25_transits.csv.
+- Close companions from DR4 itself (NssResolvedPair / NssMultiplicity / OpticalPair via bulk): 3 of 25 have a bound resolved companion star just outside W5's 2" radius:
+  1581821822164588416 (2.78", dG 2.6, ResolvedPairLinear), 6176833914259261568 (2.25", dG 2.5, ResolvedPairACCELERATION), 6837602198819215488 (2.58", dG 3.8). No threshold for this exists in the prereg; flagged, not counted as a pass. For 6176833914259261568 (the nearest, P ~ the full baseline) the curved motion of the wide pair is a plausible non-planet explanation.
+- XP single-star fit: no code exists yet; not run. SIMBAD still down.
+
+## 3 Dec 2026 ~16:00Z — X1 red-excess check: calibration FAILED -> unmeasured (as pre-registered)
+- Method wobble/prereg_wobble_v1_xp_check.md (hashed 15:20Z before results); code scripts/wobble_xp_check.py; data wobble/dr4_run/xp_check_X1.csv. Inputs: DR4 ap_xp absmag_ks_gspphot/aks_gspphot (bulk) + 2MASS PSC Ks (IRSA TAP).
+- Reference: 90 control stars, centre -0.188 mag, sigma 0.065, cut 0.194. Known hosts: 4 of 8 FAIL (HD 68638 A, GJ 876, HD 91669, DENIS J0823; excess +0.02 to +0.10 vs control centre -0.19) -> by the rule X1 is unmeasured for every lead. Not re-tuned (would tune on the answer key). Likely cause: GSP-Phot's Ks prediction has an offset that depends on distance/type; the faint, distant control stars aren't like the nearby bright hosts.
+- Raw lead excesses (for the record, not judged): -1.03 to +0.06; 22 measured, 3 NaN. They sit in the same range as the known planet hosts.
+- Outcome: all 25 stay Weak candidate (W0-W6 pass; X1 unmeasured; 3 flagged for a resolved companion; literature partial). No Vetted.
+
+## 3 Dec 2026 ~18:20Z — Search 1 started (Derek: "Do it")
+- Stage GA0 only, tier 1 = 57,165 TESS-CVZ stars (search1_tier1/). Light curves: DR4 bulk Photometry/EpochPhotometry (7.1 TB, range reads; DataLink not needed). Runner scripts/s1_ga0_run.py: gaiats.prepare + gaiats.search (unchanged, P 0.4-20 d) on the real AND flux-inverted light curve of every star, same steps for both. Output search1_dr4/ga0.jsonl (resumable).
+- Duration grid needs star density: from abs_g via wobble_gates MG/mass table, R = M^0.8 (default 1.4 g/cc outside the table). Grid choice only, not a gate.
+- No DR3 has_epoch_photometry filter (that flag is DR3; DR4 has epoch photometry for all).
+- Cost: search ~3.3 s per light curve -> ~27 h on 4 cores. GA0 cutoff will be set from the inverted run's SNR distribution, then GA0b-GA8 on survivors.
+- 3 Dec 23:35Z: container restarted; the first S1 launch had written NOTHING in 5 h (chunk-wide source_id range read nearly every row group of 24 x 220 MB files per 200-star chunk). Fixed: per-star ranges for row-group skipping + filt_vals mask. Restarted 23:37Z.
+
+## 3 Dec 2026 23:50Z — SIMBAD literature check of the 25 (Harvard mirror; CDS main site 404)
+- File wobble/dr4_run/planet_range_25_simbad.csv. 20 of 25 in SIMBAD; none listed as planet host or with a companion paper on the wobble.
+- 6176833914259261568 = HD 121271A = GJ 1181 A, a known visual binary (WDS J13550-2905, RST 1755), in an astrometric mass-ratio study of resolved binaries (2021AJ....162..260). Combined with DR4's ResolvedPairAcceleration at 2.25": the wobble is most simply the binary. Downgrade per Derek's rule (Unconfirmed signal at most).
+- 2972995260148572160 = HD 31956B: component of a pair (flagged).
+- 3232591299792476672 = G 82-48 = GJ 3313: in the public HARPS RV database (Trifonov et al. 2020, A&A 636, A74) -> free archival RVs exist; possible decisive check.
+- HD 72936, HIP 51249 (LP 490-23), HD 94189: in Kervella et al. 2019 (Gaia DR2 proper-motion anomaly) - consistent with an unseen companion, says nothing about its mass class.
+
+## 2026-12-04 04:40Z GJ 3313 (DR4 3232591299792476672) HARPS RV check (Derek "1&2", #2)
+- Source: Trifonov+2020 HARPS RVBank via VizieR Harvard mirror (CDS ftp 404). Saved wobble/dr4_run/gj3313_harps_rvbank.tsv.
+- Only 6 HARPS RVs, 6 nights in Oct 2007 (BJD 2454397.9-2454403.8). rms 3.3 m/s, slope ~-0.3 +- 0.6 m/s/day, single-lined CCF (FWHM 3.27 km/s steady).
+- DR4 orbit predicts K = 157 m/s (a0 0.804 mas, i 53 deg, e 0.75, P 1755 d) but only ~0.3 m/s change across those 6 nights (orbital phase 0.90). Test cannot tell planet from star: UNMEASURED (not a pass). No visible second star in the spectrum is weak evidence only.
+- Tier unchanged: Weak candidate. Real test needs new RVs (one or two epochs, K~157 m/s is easy for HARPS/ESPRESSO-class).
+- 2026-12-04 12:16Z: Search 1 GA0 found dead with no saved output (container restarted; log stopped 00:00Z after 4/298 regions). Restarted from scratch.
+- 2026-12-04 14:40Z: Search 1 GA0 moved to GitHub Actions (cloud machine shuts down when idle): TT PR #407, workflow gaia-dr4-s1.yml, 16 pieces, artifacts ga0-NN.jsonl. Start it from the Actions tab once merged.
+
+## 2026-12-04 19:10Z Search 1 GA0 complete (GitHub Actions run 47357282394, TT PR #407)
+- Output: search1_dr4/gha/ga0-00..15.jsonl (16 pieces). 57,165 stars: 55,030 measured, 2,135 unmeasured (almost all "0 points": no DR4 epoch photometry in bulk).
+- Null cutoff (frozen rule: max upside-down SNR over the same sample) = 1300.1. Real stars above it: 1 (2265611402014658944, SNR 1453, P 1.303 d, n_in 3, depth 3.35 = nonsense, no TIC) -> fails GA0 ">=4 in-transit points". GA0 survivors: 0.
+- Real vs upside-down counts above SNR 10/20/50/100/300 logged in thread; the two runs look alike, so the strong "dips" are outliers/variability, not transits.
+- Reading: no candidate, but a WEAK negative: the cutoff is so high that only absurd signals could pass; known-answer recovery on this sample was not run (unmeasured). Suggested test improvement (needs addendum + Derek): clean single-point outliers identically in real and flipped curves before the search, then re-derive the cutoff; plus run the known-answer recovery (DR4 transit list / hot Jupiters) on the same pipeline.
+
+## 2026-12-05 Search 1 v2 (GA0 rerun, cleaned + planted transits) complete (TT PR #461, run 47506337366)
+- Addendum prereg_s1_v2_addendum.yaml (sha256 e670858e...f1047) written before the run. Data: ESA DR4 bulk files. Output: search1_dr4/v2/ (ga0v2-*.jsonl, inject-*.jsonl, summary.json/txt).
+- v2 cutoff (highest upside-down SNR, 10-sigma two-sided clip before flipping) = 22.7 (v1: 1300.1). 55,030 measured, 2,135 unmeasured (no epoch photometry). Survivors (real SNR > 22.7 and >= 4 in-transit points): 0. Real vs upside-down counts above SNR 6/10/15/20: 25,632/4,140/247/3 real vs 26,424/4,683/447/5 upside-down: no excess of real dips.
+- Planted transits (2,318 stars measured of 2,400): found at depth 0.3%: 0/2318; 1%: 13/2318 (0.6%, 95% 0.3-1.0%); 3%: 9/2318 (0.4%, 0.2-0.7%). Among fakes with >= 4 snapshots actually inside: 1%: 13/1074 (1.2%, 0.7-2.1%); 3%: 9/399 (2.3%, 1.2-4.2%). v1 cleaning found 0 at all depths (its 1300 bar). Clip-5 variant found 0 (it throws away the dips).
+- Reading: v2 fixes the cutoff but the search is still very insensitive: transits have ~1-2 snapshots inside and the cutoff (22.7) is far above the SNR a few in-dip points give. Negative covers only what the recovery table shows.

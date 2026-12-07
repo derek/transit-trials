@@ -1,0 +1,6 @@
+{
+ "source": "ESA Gaia TAP",
+ "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+ "query": "SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, phot_rp_mean_mag, bp_rp, ruwe, parallax, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 311.217080, 20.540520))*3600 AS sep FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 311.217080, 20.540520, 0.041667)) AND phot_g_mean_mag < 19 ORDER BY sep",
+ "n": 122
+}

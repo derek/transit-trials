@@ -37,8 +37,18 @@ files or project memory about the star, no DR4 data of any kind.
 ### Stage 1: gather inputs with the blind-mode reader
 
 ```bash
+python3 tools/blindkit.py resolve <DR3 source_id> --out stage1/
 python3 tools/blindkit.py fetch-prior <DR3 source_id> --out stage1/
 ```
+
+`resolve` does the id work first: the star's DR4 id (through DR4's `dr3_neighbourhood`), its DR2 id (through
+DR3's `dr2_neighbourhood`, on Heidelberg's copy of the archive or ESA's), and every other source each cross-match
+lists near it. **Both tables give `angular_distance` in milliarcseconds**; `resolve.json` and the printout give each
+distance in mas and in arcsec, so a value like 1920 reads as "1.9 arcsec, a possible companion", not "far away"
+(that misreading hid a 1.9 arcsec companion of the 5 Dec blind-test star at Stage 1). `fetch-prior` takes its DR2 id
+from the same look-up (the nearest row) instead of assuming it equals the DR3 id, which was wrong for that star;
+`--dr2-id` overrides it. The archive's query service is allowed for this one fixed id question and nothing else
+(tested).
 
 This reads DR3 `gaia_source` and `nss_two_body_orbit` and DR2 (with radial velocity) from ESA's bulk files, and the
 Hipparcos rows from NASA's HEASARC copy. It **strips every column that names the star** (HD and HIP numbers,
@@ -59,7 +69,9 @@ Stage 1 author may use that id and nothing else that identifies it.
 
 **DR4 tables a blind test may open** (the allow-list): `nss_two_body_orbit`, `nss_multiple_orbits`, `nss_masses`,
 `nss_acceleration_astro`, `all_source_astrometry`, `all_source_photometry`, `all_source_rvs`, `ap_xp`, and ESA
-DataLink epoch data (`EPOCH_ASTROMETRY`, `EPOCH_PHOTOMETRY`, `EPOCH_RV`). One addition to the list the coordinator gave:
+DataLink epoch data (`EPOCH_ASTROMETRY`, `EPOCH_PHOTOMETRY`, `EPOCH_RV`). Since 5 Dec 2026 the bulk copy of epoch
+astrometry (`Golden_sample/EpochAstrometryGoldenSample`) is allowed as a second source for that epoch data only, when
+DataLink fails (it returned HTTP 500 during the 5 Dec blind test); no other `Golden_sample` folder is. One addition to the list the coordinator gave:
 `dr3_neighbourhood`, an id-to-id cross-match with no names, because a star's DR4 number can differ from its DR3 number
 (GJ 82's did, TTS-0156): always go through `dr3_to_dr4`, never assume the numbers are equal.
 
@@ -90,15 +102,21 @@ python3 tools/blindkit.py seal predictions.json --test <name>
 
 1. The command appends a row to [`blind_tests/SEALS.csv`](blind_tests/SEALS.csv) and prints the hash line.
 2. **Post that line in the thread chat before the go.** The chat time is the first independent timestamp.
-3. **Commit `SEALS.csv`** (a one-line PR, or on the thread's open PR). Git's push time is the second.
+3. **Commit `SEALS.csv` and let it reach main** (a one-line PR, or on the thread's open PR). The first commit on main
+   that holds the row is the second timestamp; GitHub writes it when it merges, so nobody running the test can set it.
 4. Wait for Derek's go. Stage 2 starts only after it. (On 2 Dec the order was: write 01:26 UTC, go, DR4. Same here.)
+
+Since 6 Dec 2026 the tool enforces step 3: `fetch-dr4 --test <name>` and `score --log <name>` refuse until every seal
+of that test is on main (`python3 tools/blindkit.py proof <name>` shows each seal and the time it reached main). Two
+earlier seals (the HIP 72 star and BH-DR4) were written into the registry after the answers were opened; the
+evidence that their predictions came first is in [`blind_tests/SEAL_EVIDENCE.md`](blind_tests/SEAL_EVIDENCE.md).
 
 `python3 tools/blindkit.py verify STAGE1.md` later says whether the file still matches. A changed prediction is a new
 file name and a new, visible row; the tool refuses to reseal the same name.
 
 ### Stage 2: DR4, then scoring, then everything else
 
-1. `python3 tools/blindkit.py fetch-dr4 <DR4 source_id> --out stage2/ --epoch EPOCH_ASTROMETRY EPOCH_PHOTOMETRY`
+1. `python3 tools/blindkit.py fetch-dr4 <DR4 source_id> --test <name> --out stage2/ --epoch EPOCH_ASTROMETRY EPOCH_PHOTOMETRY`
    (the DR4 id is found through `dr3_to_dr4`, not by reusing the DR3 number).
 2. Score with the fixed rule (next section) **before** reading anything else about the star.
 3. Only then: ESA's announcement and candidate lists, SIMBAD, the literature look-up, other threads' work. Write down
@@ -147,7 +165,9 @@ probabilities, never to the tests themselves.
 | DR3 `nss_two_body_orbit` | ESA bulk CSV | Heidelberg TAP |
 | DR2 radial velocity | ESA bulk CSV (`gaia_source_with_rv`) | none needed: it is a cross-check |
 | Hipparcos | NASA HEASARC (`hipparcos`, `hipnewcat`), strip names | CDS VizieR, strip names |
-| Epoch astrometry and photometry | ESA DataLink | unmeasured; say so |
+| DR3 -> DR2 id (`resolve`, `fetch-prior`) | Heidelberg TAP, `dr2_neighbourhood` only | ESA TAP, same query; both down = unmeasured |
+| Epoch astrometry | ESA DataLink (`fetch-dr4 --epoch EPOCH_ASTROMETRY`) | ESA bulk Parquet `Golden_sample/EpochAstrometryGoldenSample` (same rows; most stars, not all). `epoch_source.json` and the access log say which answered |
+| Epoch photometry | ESA DataLink | unmeasured; say so |
 | Epoch radial velocities | none worked on 2 Dec (no retrieval type found) | unmeasured |
 
 ESA TAP returned 429 and CDS was down on 2 Dec. The bulk files and HEASARC answered on 2 Dec and in the live check of this kit on 3 Dec. A server outage is
@@ -204,6 +224,44 @@ The older pattern, which still suits testing our own method rather than an astro
 - **A re-score after a fix is not a fresh blind test.** Say so in the headline; only a new sample counts.
 
 TTS-0057 failed its own pass mark (C1), which is what such a test is for.
+
+Its successor is **fresh blind set A** ([TTS-0195](../searches/TTS-0195/README.md), 5 Dec 2026): 140 never-used settled TOIs, sealed, graded once per release (0.8, then 0.9) by [GRADING.md](../searches/TTS-0195/GRADING.md).
+
+Then **fresh blind set B** ([TTS-0199](../searches/TTS-0199/README.md), 6 Dec 2026): 158 never-used TOIs, 78 planets confirmed both by TFOPWG and in the NASA Exoplanet Archive and 80 TFOPWG false positives, sealed, graded once per release and mode (0.10, 0.11, 0.13; `given` and `search` modes) by [GRADING.md](../searches/TTS-0199/GRADING.md).
+
+Then **fresh blind set C** ([TTS-0209](../searches/TTS-0209/README.md), 6 Dec 2026): 108 TOIs for the redesigned
+restless-star change only.
+
+Then **fresh blind set D** ([TTS-0228](../searches/TTS-0228/README.md), 7 Dec 2026): 281 TOIs grouped by planet size
+(group `single`, for the search-mode fix) and planets on multi-planet stars (group `multi`, for Peel), each group graded
+once per mode by [GRADING.md](../searches/TTS-0228/GRADING.md). It used up every never-used confirmed planet; set E
+waits for newly settled TOIs.
+
+### A fresh set every month, when there are enough new answers (from 6 Dec 2026)
+
+Each science release uses up part of a sealed set, and after set C almost no never-used settled TOIs are left. New
+answers keep arriving: the TESS follow-up team settles TOIs every week, and the NASA Exoplanet Archive confirms planets.
+So a monthly scheduled task ("Seal a fresh blind set", [SCHEDULE.md](SCHEDULE.md)) does this, with no one watching:
+
+1. **Count first, open nothing.** Copy the newest set's `scripts/build_inputs.py` and `draw.py` into a scratch folder
+   (not the repo) and run only the eligibility count: TOIs now confirmed twice (CP/KP in the TOI list *and* in the
+   Exoplanet Archive's confirmed table at the same period) or settled false positives (TFOPWG FP), minus every star the
+   project has used (the same exclusion scan as set C, across every project folder, the verdicts table and both
+   repositories, plus every earlier set's sample and frozen inputs).
+2. **Too few: stop.** Under 40 planets or under 40 false positives eligible: write one line with the counts and the
+   date to `/mnt/project-files/blind-test/SUPPLY.md` and stop. Nothing is drawn, so nothing is spent.
+3. **Enough: build the next set the same way as set B.** Take the next search number and the next letter (set D,
+   FBS-D, blind ids FB4-NNN). Copy the newest set's PREREGISTRATION.md, list what differs at the top (supply, strata,
+   size), and commit and push the rules with `prereg/HASHES.txt` **before** drawing. Draw, seal the key in
+   `/mnt/project-files/blind-test/FBS-<letter>/sealed/` (never in the repo; never opened except by its `score.py`),
+   register the seal in `docs/blind_tests/SEALS.csv`, write GRADING.md and open one results PR (sample with blind ids
+   only, counts, hashes; runs.yaml entry; a line in this list above).
+4. **Which release it grades is not decided here.** The set says only which data groups it covers. A science thread
+   names its set and its bar in its plan before running anything, as now; the first thread to register a plan on a
+   group spends that group for its release.
+
+The same walls hold as for every set: DIPLO is never run on the set while it is built, no star or answer is named in
+the repo, and a re-score after a fix is not a fresh test.
 
 ## What this kit does not do
 

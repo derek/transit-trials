@@ -1,0 +1,100 @@
+name: Gaia DR4 Search 1 v2 (cleaned light curves + planted transits)
+
+# On demand only. Runs the 5 Dec 2026 addendum (docs/gaia_dr4_s1/prereg_s1_v2_addendum.yaml):
+#   ga0     the GA0 stage again on the 57,165 tier-1 stars with the v2 cleaning (16 pieces)
+#   inject  fake transits put into 2,400 real light curves, searched with the old and the new cleaning (8 pieces)
+#   summary cutoff, survivors and recovery table (summary.json), uploaded with the raw pieces
+# Data source: ESA's Gaia DR4 bulk files. Nothing is committed and nothing goes to the verdicts table.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ga0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      MODE: ga0
+      SHARD: ${{ matrix.shard }}
+      NSHARD: 16
+      NPROC: 4
+      DR4_BULK: 1
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install --require-hashes -r requirements.lock
+      - name: Run GA0 v2 on this piece
+        run: S1_OUT=$RUNNER_TEMP/ga0v2-$(printf %02d $SHARD).jsonl timeout 325m python3 ops/gaia_dr4_s1/s1_v2_run.py || echo "stopped early; partial output kept"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ga0v2-${{ matrix.shard }}
+          path: ${{ runner.temp }}/ga0v2-*.jsonl
+          retention-days: 30
+          if-no-files-found: warn
+  inject:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      MODE: inject
+      SHARD: ${{ matrix.shard }}
+      NSHARD: 8
+      NPROC: 4
+      N_INJECT: 2400
+      DR4_BULK: 1
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install --require-hashes -r requirements.lock
+      - name: Run the planted transits on this piece
+        run: S1_OUT=$RUNNER_TEMP/inject-$(printf %02d $SHARD).jsonl timeout 325m python3 ops/gaia_dr4_s1/s1_v2_run.py || echo "stopped early; partial output kept"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inject-${{ matrix.shard }}
+          path: ${{ runner.temp }}/inject-*.jsonl
+          retention-days: 30
+          if-no-files-found: warn
+  summary:
+    needs: [ga0, inject]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: pieces
+          merge-multiple: true
+      - name: Summary
+        run: |
+          sha256sum docs/gaia_dr4_s1/prereg_s1_v2_addendum.yaml | tee pieces/addendum.sha256
+          python3 ops/gaia_dr4_s1/s1_v2_analyze.py pieces > pieces/summary.json 2> pieces/summary.txt
+          cat pieces/summary.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s1v2-summary
+          path: |
+            pieces/summary.json
+            pieces/summary.txt
+            pieces/addendum.sha256
+          retention-days: 90

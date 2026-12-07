@@ -624,7 +624,7 @@ def scene_background(cv, c, star):
 def default_scene(c):
     if c['kind'] in ('planet-candidate', 'single-transit'):
         return 'planet'
-    if c['kind'] == 'triple-star':
+    if c['kind'] in ('triple-star', 'multiple-star'):
         return 'triple'
     if c['kind'] == 'eclipsing-binary':
         return 'pair'

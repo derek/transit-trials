@@ -18,7 +18,9 @@ Two tiers:
   python3 tools/scorecard.py --update-baseline   # write the new numbers; refused unless nothing is worse
 
 The baseline only ever moves up: tests/test_scorecard.py also checks that the committed baseline is no worse
-than the one on origin/main, so a pull request can't lower the bar by editing the file.
+than the one on origin/main, so a pull request can't lower the bar by editing the file. The one exception is a
+trade-off Derek accepted himself, listed in tests/scorecard_tradeoffs.json (metric, from, to, decision): only that
+exact step down is allowed (first used for DIPLO 0.8.0, 6 Dec 2026).
 """
 import argparse, glob, gzip, json, os, re, sys, time
 from multiprocessing import Pool
@@ -72,13 +74,19 @@ METRICS = {
     'deep_young_found':     ('deep', +1, 'confirmed planets around young, spotted stars (16, tests/data/hard_known_planets.csv) the real search finds'),
     'deep_young_pass':      ('deep', +1, 'confirmed young-star planets found AND passing every quality gate'),
     'deep_must_pass':       ('deep', +1, 'confirmed planets that must be found and pass every quality gate (pi Men c, TOI-1718 b)'),
+    # Derek, 6 Dec 2026: accuracy evidence should rest on professionally confirmed planets, not on TOIs that are still
+    # unconfirmed candidates. The same runs as deep_toi_* and deep_long_toi_*, counted for the TOIs NASA lists as
+    # confirmed (CP) or known (KP) planets only: 11 of the 24 and 9 of the 49. No new star and no new download.
+    'deep_confirmed_found': ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs (20 of 73) the real search finds again'),
+    'deep_confirmed_pass':  ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs found AND passing every quality gate'),
 }
 
 
 # How many trials each count is out of, where that is fixed: used only to print a 95% range next to the count.
 DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'deep_inject_found': 60, 'deep_inject_pass': 60,
          'deep_long_toi_found': 49, 'deep_long_toi_pass': 49, 'deep_long_inject_found': 40, 'deep_long_inject_pass': 40,
-         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2, 'syn_planets_found': 15, 'syn_planets_pass': 15,
+         'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2,
+         'deep_confirmed_found': 20, 'deep_confirmed_pass': 20, 'syn_planets_found': 15, 'syn_planets_pass': 15,
          'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906,
          'single_fakes_pass': 1600}
 
@@ -179,7 +187,27 @@ def _jsonl(path):
 
 def _tois(path=TOI_RECOVERY):
     import csv
-    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period']), group=r.get('group')) for r in csv.DictReader(open(path))]
+    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period']), group=r.get('group'),
+                 disposition=r.get('disposition') or r.get('disp')) for r in csv.DictReader(open(path))]
+
+
+CONFIRMED = ('CP', 'KP')     # NASA TOI dispositions for a confirmed or already-known planet
+
+
+def confirmed_metrics(dinfo):
+    """deep_confirmed_found / _pass from the per-TOI results the deep tier saves (info['deep']['tois'] and
+    ['long_tois']): the same runs, counted only for TOIs whose NASA disposition is CP or KP. A run that failed
+    ('error') counts as neither found nor passed (it is already in `unmeasured`)."""
+    m = dict(deep_confirmed_found=0, deep_confirmed_pass=0)
+    for key, path in (('tois', TOI_RECOVERY), ('long_tois', LONG_TOIS)):
+        truth = {t['toi']: t for t in _tois(path)}
+        for r in dinfo.get(key, []):
+            t = truth.get(str(r.get('toi')))
+            if t is None or t['disposition'] not in CONFIRMED or 'error' in r:
+                continue
+            hits = [s for s in r.get('signals', []) if _match(s['P'], t['P'])]
+            m['deep_confirmed_found'] += bool(hits); m['deep_confirmed_pass'] += any(s['ok'] for s in hits)
+    return m
 
 
 def _noise15(L):
@@ -571,50 +599,126 @@ def _deep_search_triage(args):
             d['ok'], d['res'] = quality_pass(d['vet'], st, cal)
         pipeline.mark_duplicates(sig, prepped[0])
         for d in sig:
-            out.append(dict(P=d['vet']['P'], ok=bool(d['ok']), verdict=d['res'].verdict, dup_of=d['dup_of']))
+            # nonpass: every gate that did not pass (not only the first), for tools/gate_coverage.py (6 Dec 2026)
+            out.append(dict(P=d['vet']['P'], ok=bool(d['ok']), verdict=d['res'].verdict, dup_of=d['dup_of'],
+                            nonpass={g: o for g, o, _, _ in d['res'].outcomes if o != 'pass' and g not in KNOWN_GATES}))
         return dict(tic=tic, signals=out)
     except Exception as e:
         return dict(tic=tic, error=repr(e)[:300])
 
 
+def job_key(j):
+    """The name a deep job's saved result goes by (the same for every run of the same job)."""
+    import hashlib
+    return hashlib.sha256(json.dumps(j, sort_keys=True, default=float).encode()).hexdigest()[:24]
+
+
 def _indexed_job(ij):
-    return ij[0], _deep_search_triage(ij[1])
+    t = time.time()
+    r = _deep_search_triage(ij[1])
+    return ij[0], r, time.time() - t
+
+
+def _read_saved(path):
+    """A saved job result, or None if there is none or it can't be read. A damaged file (two copies run together
+    when parallel slices are collected: diplo PRs 6 Dec 2026, "Extra data") is never trusted: the job is run again,
+    which can only reproduce the result, never change it."""
+    try:
+        with open(path) as fh:
+            r = json.load(fh)
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError) as e:
+        print(f'scorecard: ignoring a damaged saved result, running the job again: {os.path.basename(path)} ({e})',
+              file=sys.stderr)
+        return None
+    return r if isinstance(r, dict) else None
 
 
 def _map_resumable(jobs, procs, resume_dir=None):
     """Pool.map over the deep jobs. With resume_dir, each finished job is written to a file named after the job
     and the code version, and a later run with the same directory picks up where a killed run stopped (cloud
     machines get reset during a 3-hour run). A job that could not be measured is never stored, so it is tried again."""
-    import hashlib
     if not resume_dir:
         with Pool(procs) as p:
             return p.map(_deep_search_triage, jobs, chunksize=1)
     os.makedirs(resume_dir, exist_ok=True)
-    key = lambda j: hashlib.sha256(json.dumps(j, sort_keys=True, default=float).encode()).hexdigest()[:24]
-    res, todo = [None] * len(jobs), []
+    key = job_key
+    res, todo, same = [None] * len(jobs), [], {}
     for i, j in enumerate(jobs):
         path = os.path.join(resume_dir, key(j) + '.json')
-        if os.path.exists(path):
-            res[i] = json.load(open(path))
+        saved = _read_saved(path)
+        if saved is not None:
+            res[i] = saved
+        elif key(j) in same:                  # the same job listed twice is run once (its result fills both places)
+            same[key(j)].append(i)
         else:
+            same[key(j)] = [i]
             todo.append((i, j))
     with Pool(procs) as p:
-        for i, r in p.imap_unordered(_indexed_job, todo, chunksize=1):
-            res[i] = r
+        for i, r, secs in p.imap_unordered(_indexed_job, todo, chunksize=1):
+            for m in same[key(jobs[i])]:
+                res[m] = r if m == i else json.loads(json.dumps(r, default=float))     # its own copy
             if 'error' not in r:
                 path = os.path.join(resume_dir, key(jobs[i]) + '.json')
+                with open(path[:-5] + '.secs', 'w') as fh:        # how long it took: used only to share the jobs fairly
+                    fh.write(f'{secs:.1f}')
                 with open(path + '.tmp', 'w') as fh:
                     json.dump(r, fh, default=float)
                 os.replace(path + '.tmp', path)
     return res
 
 
-def shard_jobs(jobs, k, n):
-    """The jobs shard k (0-based) of n runs: every n-th job, so each shard gets a mix of the cheap and the slow kinds.
-    Together the n shards cover every job exactly once."""
+JOB_SECONDS = os.path.join(ROOT, 'tests', 'scorecard_job_seconds.json')
+
+
+def load_job_seconds(path=None):
+    """Measured seconds per deep job (job_key -> seconds), written by --write-costs from the finished slices of an
+    earlier scorecard. {} when there is no file: the jobs are then shared round-robin as before."""
+    try:
+        return json.load(open(path or JOB_SECONDS))
+    except (OSError, ValueError):
+        return {}
+
+
+def shard_jobs(jobs, k, n, costs=None):
+    """The jobs shard k (0-based) of n runs. Together the n shards cover every job exactly once, whichever way they are
+    shared (sharing never changes a number, only which machine runs a job).
+    With measured seconds for at least half of the jobs: the slowest are handed out first, each to the slice with the
+    least work so far (a job nobody timed counts as the median), so the slices finish together (5 Dec 2026: round-robin
+    left them 25 to 48 minutes apart). Otherwise every n-th job, so each shard gets a mix of the cheap and the slow."""
     if not (n >= 1 and 0 <= k < n):
         raise ValueError(f'shard {k}/{n} is not valid')
-    return [j for i, j in enumerate(jobs) if i % n == k]
+    costs = load_job_seconds() if costs is None else costs
+    try:
+        keys = [job_key(j) for j in jobs]
+    except TypeError:
+        keys = []
+    if keys and len(set(keys)) < len(keys):
+        # The same job can be listed twice (a star on two TOI lists; an injection whose star could not be looked up
+        # becomes a plain search). Each distinct job goes to one slice only: two slices saving the same file made the
+        # artifact download write one file twice at once, two copies run together (6 Dec 2026, diplo PR 138: 36 jobs).
+        first = {}
+        for j, x in zip(jobs, keys):
+            first.setdefault(x, j)
+        jobs, keys = list(first.values()), list(first)
+    known = sorted(float(costs[x]) for x in keys if x in costs)
+    if not keys or len(known) * 2 < len(keys):
+        return [j for i, j in enumerate(jobs) if i % n == k]
+    typical = known[len(known) // 2]
+    w = [float(costs.get(x, typical)) for x in keys]
+    load, owner = [0.0] * n, {}
+    for i in sorted(range(len(jobs)), key=lambda i: (-w[i], i)):
+        m = min(range(n), key=lambda m: (load[m], m))
+        owner[i] = m; load[m] += w[i]
+    return [j for i, j in enumerate(jobs) if owner[i] == k]
+
+
+def write_costs(resume_dir, out):
+    """Collect the seconds each finished job took (the .secs files in resume_dir) into one file."""
+    d = {f[:-5]: float(open(os.path.join(resume_dir, f)).read()) for f in sorted(os.listdir(resume_dir)) if f.endswith('.secs')}
+    json.dump(d, open(out, 'w'), indent=0, sort_keys=True)
+    return len(d)
 
 
 def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None, shard=None):
@@ -713,7 +817,10 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
                    long_tois=[dict(toi=t['toi'], **r) for t, r in zip(long_tois, rlt)],
                    long_inject=[dict(truth=j[2], **r) for j, r in zip(long_inj, rli)],
                    phys_inject=[dict(truth=j[2], **r) for j, r in zip(phys_inj, rph)],
-                   hard_known=[dict(toi=t['toi'], group=t['group'], **rhard[t['tic']]) for t in hard])
+                   hard_known=[dict(toi=t['toi'], group=t['group'], **rhard[t['tic']]) for t in hard],
+                   # kept for tools/gate_coverage.py (which gates catch upside-down signals and planted fakes); not scored here
+                   null=[dict(r, tic=t) for t, r in zip(null, rn)],
+                   inject=[dict(truth=j[2], **r) for j, r in zip(inj_jobs, ri)])
 
 
 # ---------------------------------------------------------------- comparison
@@ -737,9 +844,22 @@ def compare(cur, base):
     return out
 
 
-def dominates(new, old):
-    """True when `new` is no worse than `old` on every metric `old` has (the ratchet rule)."""
-    return all(k in new and (new[k] - old[k]) * METRICS[k][1] >= 0 for k in old if k in METRICS)
+TRADEOFFS = os.path.join(ROOT, 'tests', 'scorecard_tradeoffs.json')
+
+
+def accepted_tradeoffs():
+    """Drops Derek accepted himself (tests/scorecard_tradeoffs.json): {(metric, from, to), ...}. Each entry allows
+    exactly one step down, from that value to that value; nothing else may ever go down."""
+    if not os.path.exists(TRADEOFFS):
+        return set()
+    return {(t['metric'], t['from'], t['to']) for t in json.load(open(TRADEOFFS))['tradeoffs']}
+
+
+def dominates(new, old, accepted=()):
+    """True when `new` is no worse than `old` on every metric `old` has (the ratchet rule), apart from a drop listed
+    exactly in `accepted` ((metric, from, to) triples, see accepted_tradeoffs())."""
+    return all(k in new and ((new[k] - old[k]) * METRICS[k][1] >= 0 or (k, old[k], new[k]) in accepted)
+               for k in old if k in METRICS)
 
 
 def range_text(k, c, denom=None):
@@ -765,7 +885,36 @@ def load_baseline():
     return json.load(open(BASELINE))
 
 
+PLAN_ENV = 'TT_SCORECARD_LIGHTCURVE_CONFIG'
+
+
+def use_diplo_lightcurves(ref='quick'):
+    """Read every real star as DIPLO's newest quick config does (which light curves, and from which pipelines).
+
+    Since DIPLO's release Cadence a config can read more than the TESS-SPOC full-frame curves (2-minute and QLP
+    sectors, docs/CADENCE.md there), through data.plan.for_config. The scorecard calls data.load() itself, so without
+    this it would score a release on the old light curves and could not see such a change. With a DIPLO that has no
+    for_config (every release before Cadence) this does nothing, so the numbers are exactly the older ones.
+    Kept for the whole process; the environment variable carries it to worker processes however they are started."""
+    try:
+        from transit import data
+    except ImportError:
+        return None
+    make = getattr(getattr(data, 'plan', None), 'for_config', None)
+    if make is None:
+        return None
+    os.environ[PLAN_ENV] = ref
+    p = make(ref)
+    p.__enter__()
+    return p
+
+
+if os.environ.get(PLAN_ENV):          # a worker process started fresh (spawn/forkserver): same light curves as main
+    use_diplo_lightcurves(os.environ[PLAN_ENV])
+
+
 def main(argv=None):
+    use_diplo_lightcurves()
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--deep', action='store_true')
     ap.add_argument('--procs', type=int, default=4)
@@ -777,12 +926,23 @@ def main(argv=None):
                     '(use a fresh directory for each code version)')
     ap.add_argument('--shard', metavar='K/N', help='deep tier only: run slice K (from 0) of N and save it to --resume-dir, '
                     'without scoring (used by the deep scorecard workflow to run the slices on N machines)')
+    ap.add_argument('--write-costs', metavar='FILE', help='write the seconds each finished deep job in --resume-dir took to '
+                    'FILE (tests/scorecard_job_seconds.json: used only to share the jobs between slices)')
+    ap.add_argument('--fast-only', action='store_true',
+                    help='run only the fast tier and save its metrics to --out (the deep scorecard workflow runs this on its '
+                    'own machine beside the real-star slices)')
+    ap.add_argument('--fast-from', help='use the fast-tier metrics saved by --fast-only instead of running the fast tier again')
     ap.add_argument('--out', help='write the full scorecard (metrics + details) to this JSON file')
     ap.add_argument('--from-run', help='use the metrics of a finished run saved with --out (for example the artifact of '
                     'the "Deep scorecard against a DIPLO branch" workflow) instead of running again; the same '
                     'never-worse check applies')
     a = ap.parse_args(argv)
     t0 = time.time()
+    if a.write_costs:
+        if not a.resume_dir:
+            ap.error('--write-costs needs --resume-dir')
+        print(f'{write_costs(a.resume_dir, a.write_costs)} job timings written to {a.write_costs}')
+        return 0
     if a.shard:
         if not a.resume_dir:
             ap.error('--shard needs --resume-dir')
@@ -790,15 +950,27 @@ def main(argv=None):
         _, sinfo = deep(a.procs, resume_dir=a.resume_dir, shard=(k, n))
         print(f"shard {k}/{n}: {sinfo['jobs']} jobs, {sinfo['unmeasured']} could not be measured (tried again in the merge step)")
         return 0
+    if a.fast_only:
+        if not a.out:
+            ap.error('--fast-only needs --out')
+        cur, info = fast(a.procs)
+        json.dump(dict(metrics=cur, info=info, seconds=round(time.time() - t0)), open(a.out, 'w'), indent=1, default=str)
+        print(f'fast tier saved to {a.out}')
+        return 0
     if a.from_run:
         saved = json.load(open(a.from_run))
         cur, info = saved['metrics'], saved['info']
         a.deep = 'deep' in info
+    elif a.fast_from:
+        saved = json.load(open(a.fast_from))                # the same numbers the fast tier gave on another machine
+        cur, info = saved['metrics'], saved['info']
     else:
         cur, info = fast(a.procs)
     if a.deep and not a.from_run:
         dm, dinfo = deep(a.procs, resume_dir=a.resume_dir)
         cur.update(dm); info['deep'] = dinfo
+    if a.deep and 'deep_confirmed_found' not in cur:
+        cur.update(confirmed_metrics(info['deep']))      # also for a saved run from before these lines existed
     base = load_baseline()
     rows = compare(cur, base['metrics'])
     if a.out:
@@ -816,7 +988,9 @@ def main(argv=None):
         return 1
     if a.update_baseline:
         new = dict(base['metrics']); new.update(cur)
-        if worse or not dominates(new, base['metrics']):
+        ok = accepted_tradeoffs()
+        if any((r[0], base['metrics'].get(r[0]), cur.get(r[0])) not in ok for r in worse) or \
+                not dominates(new, base['metrics'], ok):
             print('\nRefused: a metric is worse than the baseline. The baseline only moves up.'); return 1
         base['metrics'] = new
         base['updated'] = time.strftime('%Y-%m-%d')

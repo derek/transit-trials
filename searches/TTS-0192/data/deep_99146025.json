@@ -1,0 +1,534 @@
+{
+ "tic": 99146025,
+ "source": "qlp",
+ "toolkit": "0.5.0",
+ "V": {
+  "P": 3.015330145737655,
+  "t0": 1492.8536668236084,
+  "dur_h": 3.159794123137088,
+  "depth_ppm": 20651.174720610168,
+  "snr": 106.89654872874581,
+  "sd": 0.0029512589639140376,
+  "sde": 27.44053860287218,
+  "search_mode": "coherent",
+  "search_iter": 0,
+  "depth": 0.02114163113940226,
+  "depth_e": 0.00018854901892906818,
+  "odd": 0.02104021056033134,
+  "odd_e": 0.00026291904530028015,
+  "even": 0.0212490176348894,
+  "even_e": 0.0002705414656561034,
+  "sec05": 0.0005786979681743354,
+  "sec05_e": 0.00019675059759426917,
+  "ntr": 24,
+  "max_ev_frac": 0.07873421108759301,
+  "depth_med_over_mean": 1.0232776557821939,
+  "oe_sig_scatter": 0.2601377071365037,
+  "season_snr": [
+   50.62,
+   79.56,
+   62.01
+  ],
+  "oot_chi2": 2.823947535896722,
+  "red_beta": 1.0698663627149374,
+  "oot_chi2_red": 2.4671613765367826,
+  "rotP": 1.5035391940939098,
+  "rotPow": 0.02028274951049184
+ },
+ "gates": [
+  "G3 Rp<8 Re",
+  [
+   [
+    "G0_stat",
+    "pass",
+    27.44053860287218,
+    "> 14.86"
+   ],
+   [
+    "G0b_known",
+    "pass",
+    3.015330145737655,
+    "no period match"
+   ],
+   [
+    "G0b_tce",
+    "pass",
+    3.015330145737655,
+    "no period match"
+   ],
+   [
+    "G1_depth",
+    "pass",
+    0.02114163113940226,
+    "> 0"
+   ],
+   [
+    "G1_snr",
+    "pass",
+    106.89654872874581,
+    "> 7"
+   ],
+   [
+    "G1_oe",
+    "pass",
+    0.2601377071365037,
+    "< 3"
+   ],
+   [
+    "G1_sec",
+    "pass",
+    2.941276800427829,
+    "< 3"
+   ],
+   [
+    "G1_oot",
+    "pass",
+    2.823947535896722,
+    "< 3"
+   ],
+   [
+    "G1_rot",
+    "pass",
+    1.5035391940939098,
+    "not P,2P,P/2 with power>0.05"
+   ],
+   [
+    "G1_echo",
+    "pass",
+    2.00549,
+    "P not n x or 1/n x spin (n 3-25, 1/n 3-4) within 0.0005 with power>0.05"
+   ],
+   [
+    "G1_single",
+    "pass",
+    0.07873421108759301,
+    "< 0.3"
+   ],
+   [
+    "G1b_consistency",
+    "pass",
+    1.0232776557821939,
+    "> 0.5"
+   ],
+   [
+    "G1_seasons",
+    "pass",
+    50.62,
+    "each > 2"
+   ],
+   [
+    "G2_ntr",
+    "pass",
+    24.0,
+    ">= 3"
+   ],
+   [
+    "G3_size",
+    "fail",
+    24.927615952418922,
+    "< 8"
+   ],
+   [
+    "G4_dur",
+    "pass",
+    0.8498752699184249,
+    "between [0.25, 2.0]"
+   ]
+  ]
+ ],
+ "checks": [
+  {
+   "test": "stellar.density_match",
+   "outcome": "unmeasured",
+   "value": null,
+   "cut": "< 3 sigma; b < 0.9",
+   "reason": "transit fit or star parameters missing",
+   "extra": {}
+  },
+  {
+   "test": "stellar.density_eccentric",
+   "outcome": "info",
+   "value": null,
+   "cut": "information only",
+   "reason": "not measured: transit fit or star parameters missing",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "shape.radius_ratio",
+   "outcome": "pass",
+   "value": 60.204939472740534,
+   "cut": "min dchi2(k>=0.3) > 9; V-flat dchi2 > 0",
+   "reason": "large body ruled out (large-k dchi2 60.2, V-minus-flat 382.5)",
+   "extra": {
+    "dchi2_large_k": {
+     "0.3": 60.204939472740534,
+     "0.4": 127.8322008191235,
+     "0.5": 203.4816089192168,
+     "0.6": 252.0210294761498,
+     "0.8": 250.47859842188382
+    },
+    "min_dchi2_large_k": 60.204939472740534,
+    "V_minus_flat_dchi2": 382.478114074303,
+    "flat_fraction": 0.6787558501779438
+   }
+  },
+  {
+   "test": "pixel.host",
+   "outcome": "unmeasured",
+   "value": null,
+   "cut": "target best host; others dchi2 > 9; control on target",
+   "reason": "no Gaia match for the target",
+   "extra": {}
+  },
+  {
+   "test": "pixel.centroid",
+   "outcome": "unmeasured",
+   "value": null,
+   "cut": "",
+   "reason": "",
+   "extra": {}
+  },
+  {
+   "test": "pixel.aperture_growth",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "Recorded only, not part of the verdict. Result: not measured. no Gaia match for the target",
+   "extra": {
+    "recorded_outcome": "unmeasured"
+   }
+  },
+  {
+   "test": "pixel.neighbour_aperture",
+   "outcome": "unmeasured",
+   "value": null,
+   "cut": "",
+   "reason": "no Gaia match for the target",
+   "extra": {}
+  },
+  {
+   "test": "vet.leo",
+   "outcome": "fail",
+   "value": 74.7257697784359,
+   "cut": "no FA/FP flag",
+   "reason": "FA=False FP=True",
+   "extra": {
+    "metrics": {
+     "MES": 74.7257697784359,
+     "N_transit": 24.0,
+     "SHP": 0.0598296251469935,
+     "DMM": 0.9402763454393296,
+     "CHI": 95.20862006388143,
+     "sig_pri": 74.81810490710424,
+     "sig_sec": 2.2853836928802864,
+     "Rp": 24.987453023267264
+    },
+    "FA": false,
+    "FP": true
+   }
+  },
+  {
+   "test": "holdout.split_half",
+   "outcome": "info",
+   "value": 37.14,
+   "cut": "both halves: S/N >= 3 and depth within x0.5-2.0 of the other half's fit",
+   "reason": "Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 37.1 over 12 predicted dips, depth 0.92 of the fitted half",
+   "extra": {
+    "split_btjd": 2242.1632080394156,
+    "n_transits": 24,
+    "earlier_predicts_later": {
+     "ok": true,
+     "P_fit": 3.015330145737651,
+     "t0_fit": 1492.8536668236084,
+     "depth_fit": 0.021692734100238885,
+     "depth_heldout": 0.01996354083036489,
+     "snr_heldout": 37.13813141360518,
+     "snr_expected": 40.354945877621695,
+     "n_transits": 12,
+     "ratio": 0.9202869835640057,
+     "n_null": 14
+    },
+    "later_predicts_earlier": {
+     "ok": true,
+     "P_fit": 3.0153301457376513,
+     "t0_fit": 2243.6764434208562,
+     "depth_fit": 0.020056321051653,
+     "depth_heldout": 0.02119450985162985,
+     "snr_heldout": 70.72971781189621,
+     "snr_expected": 66.93138639481779,
+     "n_transits": 12,
+     "ratio": 1.0567496300565573,
+     "n_null": 14
+    },
+    "recorded_outcome": "pass"
+   }
+  },
+  {
+   "test": "gaia.ruwe",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.ipd_multi_peak",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.ipd_harmonic",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.companion",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.eb_target",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.eb_neighbour",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.rv_epoch_scatter",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.variability",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row: https://gaia.ari.uni-heidelberg.de/tap/sync -> HTTP 400",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "gaia.pm_anomaly",
+   "outcome": "info",
+   "value": null,
+   "cut": "S/N <= 3",
+   "reason": "not measured: no Gaia DR3 row",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "stellar.gaia_radius",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "stellar.gaia_teff",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 row",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "stellar.lamost_teff",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 position",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "stellar.lamost_logg",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 position",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "stellar.lamost_rv",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: no Gaia DR3 position",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "kepler.transit",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: Kepler and K2 never watched this star",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "kepler.secondary",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: Kepler and K2 never watched this star",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "kepler.odd_even",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: Kepler and K2 never watched this star",
+   "extra": {
+    "flag": null
+   }
+  },
+  {
+   "test": "known.ffi_tce",
+   "outcome": "info",
+   "value": 0,
+   "cut": "information only",
+   "reason": "no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-05T16:52:43Z)",
+   "extra": {
+    "flag": false,
+    "fetched_utc": "2026-12-05T16:52:43Z",
+    "n_products": 0
+   }
+  }
+ ],
+ "details": {
+  "seconds": {
+   "star_fit_shape": 33.7,
+   "pixels": 0.0,
+   "aperture": 0.0,
+   "leo": 0.7,
+   "holdout": 0.1,
+   "gaia_flags": 0.0,
+   "kepler": 18.4,
+   "ffi_tce": 2.8
+  },
+  "star": null,
+  "fit": {
+   "ml": [
+    1492.852818585466,
+    3.0153384120107067,
+    0.140559152162667,
+    0.24582061258305699,
+    -0.2953617885645499,
+    0.41278816327329226,
+    0.19145460236863218,
+    -6.0440568923984594
+   ],
+   "lnl": 7203.260910055258,
+   "n": 1419,
+   "k": 0.14170367138210155,
+   "k_e": 0.0020080168994797004,
+   "b": 0.14676760468475777,
+   "b_e": 0.10493372796372671,
+   "rho": 0.5492689870105419,
+   "rho_e": 0.03707115703898961,
+   "t0": 1492.8528209507858,
+   "P": 3.0153384650437625,
+   "frac_grazing": 0.0,
+   "T14_h": 3.6354480050732856
+  },
+  "shape": {
+   "dchi2_large_k": {
+    "0.3": 60.204939472740534,
+    "0.4": 127.8322008191235,
+    "0.5": 203.4816089192168,
+    "0.6": 252.0210294761498,
+    "0.8": 250.47859842188382
+   },
+   "min_dchi2_large_k": 60.204939472740534,
+   "V_minus_flat_dchi2": 382.478114074303,
+   "flat_fraction": 0.6787558501779438
+  },
+  "pixels": {},
+  "aperture": {},
+  "holdout": {
+   "split_btjd": 2242.1632080394156,
+   "n_transits": 24,
+   "earlier_predicts_later": {
+    "ok": true,
+    "P_fit": 3.015330145737651,
+    "t0_fit": 1492.8536668236084,
+    "depth_fit": 0.021692734100238885,
+    "depth_heldout": 0.01996354083036489,
+    "snr_heldout": 37.13813141360518,
+    "snr_expected": 40.354945877621695,
+    "n_transits": 12,
+    "ratio": 0.9202869835640057,
+    "n_null": 14
+   },
+   "later_predicts_earlier": {
+    "ok": true,
+    "P_fit": 3.0153301457376513,
+    "t0_fit": 2243.6764434208562,
+    "depth_fit": 0.020056321051653,
+    "depth_heldout": 0.02119450985162985,
+    "snr_heldout": 70.72971781189621,
+    "snr_expected": 66.93138639481779,
+    "n_transits": 12,
+    "ratio": 1.0567496300565573,
+    "n_null": 14
+   }
+  }
+ },
+ "overall": [
+  "fail",
+  "FA=False FP=True"
+ ]
+}

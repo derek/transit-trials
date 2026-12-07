@@ -38,8 +38,11 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   Zenodo record. **Derek uploads to Zenodo himself**; helpers only prepare the bundle. Never switch the
   repository on in Zenodo (that would make every release a permanent DOI). Bundles and their state:
   [RECOVERY.md](RECOVERY.md#zenodo-bundles).
-- **No ExoFOP submissions** (27 Nov 2026): ExoFOP needs a professional affiliation. The route for a Strong
-  candidate is [SHARING.md](SHARING.md), and only with Derek's go-ahead.
+- **ExoFOP is the goal for a Strong candidate** (Derek, 6 Dec 2026: "don't submit to ExoFOP is a bad rule";
+  replaces "No ExoFOP submissions", 27 Nov 2026). Recommending an ExoFOP community TOI (CTOI) is fine, in
+  helpers' write-ups and on pages. ExoFOP still takes a CTOI only once it is published in a refereed journal and
+  needs approved upload access (checked 6 Dec 2026), so the route is [SHARING.md](SHARING.md). Each actual
+  submission or contact stays Derek's call.
 - **No new papers on a helper's own initiative** (27 Nov 2026). Draft one only when Derek asks for that
   paper. Existing drafts (including Trinity's) stay untouched in the project folder `papers-private/`,
   out of the public repo.
@@ -160,14 +163,19 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   where a number gets worse (it waits red, or the pin bump is labelled `hold`), and a missing MOTIVATED_BY row.
   The Mac test is now for 1.0 only. The outside-archive check retries and only warns. Off switch: the derek/diplo
   repository variable `RELEASE_BOT=off`, or `hold`/draft on one pull request.
-- **Always at least two DIPLO release threads open** (3 Dec 2026, Derek: "Add a process rule that opens a new
-  release when one is released. We should always have two release threads running", then "at least two. Might need
-  some patch releases"). The project keeps at least two working threads open, one per upcoming DIPLO release on the
-  [roadmap](https://github.com/derek/diplo/blob/main/ROADMAP.md) (named "Diplo 0.X"). When a release ships, the
-  coordinator opens a thread for the next roadmap release that has none, in the same turn, so building the next
-  change never waits on the release before it. Patch releases may add threads beyond the two. Each release thread
-  still follows the release rules: one science change per minor release, the deep scorecard with nothing worse, and
-  a release that builds on an unreleased one waits for it.
+- **Every DIPLO release gets its own thread** (5 Dec 2026, Derek: all releases, release candidates, official
+  releases and patches get their own threads; replaces the 3 Dec rule "always at least two release threads open"). Each
+  release candidate, each official release and each patch has one thread, named for it (for example "Diplo 0.7.1-rc1",
+  "Diplo 0.7.1"). When a release ships, the coordinator opens the thread for the next one in the same turn. Each
+  thread still follows the release rules: one science change per minor release, the deep scorecard with nothing worse,
+  and a release that builds on an unreleased one waits for it.
+  When its release is on PyPI, the release thread runs `python3 tools/diplo_pin_bump.py nudge` so the Transit Trials
+  pin bump starts at once (6 Dec 2026: GitHub skipped most of the hourly pin-bump runs, so 0.9.0 waited 3 hours;
+  every hourly hunt runs the same nudge). The thread is done when the bump has merged or is held for Derek.
+- **Every DIPLO release has a code name** (6 Dec 2026, Derek: "Plateau style names"): one plain word that says
+  what it changed (0.8.0 Plateau, 0.9.0 Haze), shown in the GitHub release title (`DIPLO 0.9.0 "Haze"`), the release
+  notes, Strata and Astrobot's release post. Never a case code name, never reused. Release threads stay titled
+  x.y.z ("Diplo 0.9.1"). Rules and the list: derek/diplo docs/RELEASE_NAMES.md.
 - **Keep the search queue balanced** (29 Nov 2026, Derek: "ensure things are prioritized correctly, and we aren't
   overweighting something"; asked for it nightly). The ledger's Queue holds only runnable lines, with themes
   alternating; blocked lines sit under "Waiting", big jobs under "Thread work" (hourly runs skip both); themes
@@ -202,6 +210,22 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   DR4 day"): the 4-a-day batches of stars NASA's full-frame search flagged but never listed (started 2 Dec) stop
   until a thread explains why batches 1-4 recovered only 2-12 of 40 planted planets. Their hourly slots take
   ordinary targets meanwhile (ops/hourly/RUNBOOK.md). Derek decides when they resume.
+- **A new kind of search builds its method before its sample** (5 Dec 2026; Derek asked whether the runbook could
+  create a method on the fly for exotic hunts such as star families of six or more, and said yes to the fix). The
+  hourly runbook's section 1c lists the steps: reuse a prior search, write the lead rule first, known answer first,
+  a control made for the signal, planted fakes, one small slice, lead wording. Such a method only measures; it
+  never changes a DIPLO gate ([ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md)).
+- **Curiosities track** (Derek, 6 Dec 2026: "Feels like we spend a lot of time looking at planet candidates lately?"; he
+  chose one run in four on a decision card). Odd non-planet things a hunt rules out (unlisted eclipsing pairs, odd
+  dimming, drifting periods, flares, pulsating neighbours) are kept in `site/content/curiosities.yaml` and shown on the
+  site's Curiosities page; at most one hourly run in four takes the oldest open one and explains it (already known,
+  explained, still odd or inconclusive). A curiosity never changes a planet verdict, gate or cutoff, and nothing goes to
+  VSX or anyone outside without Derek. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) sections 1 and 3d.
+
+- **Hourly work split** (Derek, 6 Dec 2026, decision card in thread "Review and tighten the hunt runbook"): after the Gaia
+  focus ended (B28 finished with TTS-0208), hourly runs pick work by the UTC hour: 2 in 4 re-run old discards on the
+  current DIPLO (0.8 and later), 1 in 4 follow-ups (hunch tests, named leads, NASA leftovers once resumed), 1 in 4
+  curiosities. Rules: [ops/hourly/RUNBOOK.md](../ops/hourly/RUNBOOK.md) section 1.
 
 ## Website and README
 
@@ -243,6 +267,29 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   write-ups of each search (topic intro, README, closing message) are written by Haiku through the Claude API,
   so they stop using Derek's plan tokens. Searches and vetting still run in the scheduled sessions. How it works,
   the key, and the checks on the model's output: [PLATFORM_CREDIT.md](PLATFORM_CREDIT.md).
+
+- **Unvetted leads may be public** (Derek, 5 Dec 2026: "Relax the no public post before vetting rule. That doesn't apply anymore."). Ends the earlier rule of no public post (Astrobot or site) about Gaia DR4 black-hole hits or other leads before vetting. A lead may be named, with star IDs, but only as a lead or unvetted signal; the wording rules still hold (never discovered, confirmed or validated; no "planet"). Outreach to astronomers and Zenodo stay Derek's call. Astrobot's "What's next" page ([ops/astrobot/RULES.md](../ops/astrobot/RULES.md)) uses this.
+
+- **One file per lead instead of the ledger** (Derek, 6 Dec 2026: "Yes", to the coordinator's plan after the DIPLO
+  roadmap became Now / Next plus idea files). Queue jobs, hunch leads and suggested test improvements are files in
+  `hunts/`, with history and pull requests; a run claims one through a small PR; the Done list is generated from the
+  search READMEs; findings count the searches that saw them. The ledger is frozen with a pointer; its text is in
+  `hunts/archive/`.
+
+- **DIPLO is a tool anyone can clone** (Derek, 6 Dec 2026: "Diplo is a tool, with the idea that it can be cloned by
+  anyone"). Anything about how this project runs its work (schedulers, the hourly steward, hunt queues, coordination,
+  thread rules) lives here in Transit Trials, never in derek/diplo. DIPLO keeps the toolkit, its tests, its release
+  tooling and its roadmap. First applied to the DIPLO steward ([STEWARD.md](STEWARD.md), `tools/steward.py`), moved
+  out of DIPLO before it merged.
+
+- **Workflow-file pull requests merge themselves too** (Derek, 7 Dec 2026: "How can I make those automatically go
+  through?"; he added the repository secret `AUTOMERGE_TOKEN` to both repositories the same night). GitHub's built-in
+  token may never change files in `.github/workflows/`, so until then every such pull request waited for Derek to
+  merge it by hand. Now CI here (`ci.yml`, job auto-merge) and the DIPLO release bot merge those with the secret, and
+  everything else with the built-in token, as before. All the other rules are unchanged: draft or `hold` stops a merge,
+  the DIPLO merge freeze and deep scorecard still apply. If the token expires or is removed, these pull requests fail
+  to merge (as before) and a person merges them; renew it in each repository's Settings > Secrets and variables >
+  Actions.
 
 ## Portability
 

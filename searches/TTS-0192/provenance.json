@@ -1,0 +1,47 @@
+{
+ "calibration": {
+  "calibration/deep_tests_v8.yaml": "f918079babb5b742c98845f7c870655fc2b234293ec82e40abed36042630e6c6",
+  "calibration/periodic_gates_v8.yaml": "e05dd20b6f15809bf9e5ed3dbb0850d5d747b94094b128aa33eb5434e1eca150"
+ },
+ "command": [
+  "scripts/s01_tic.py",
+  "scripts/s02_search.py",
+  "scripts/s03_fold.py",
+  "scripts/s04_events.py",
+  "scripts/s05_catalogues.py",
+  "scripts/s06_look.py",
+  "scripts/s07_eb_check.py",
+  "scripts/s08_gates_deep.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "ca275b9f7b8903440098edf794450d5298869c56",
+ "inputs": {
+  "searches/TTS-0192/data/catalogue_fetched.json": "8b5cb10d32ed4f5c5816dfbae6be1f370f521e1f30dfcdabcc166b2d6a05cd22",
+  "searches/TTS-0192/data/catalogues.csv": "138b5eea9d50a4d8770f76f5019a0fef40083e3fc0481125e69319ced8760584",
+  "searches/TTS-0192/data/deep_99146025.json": "54f88c9a6fa53e0852d0acaada64c5ce9643d945b6769bad7cf7c57ba65b1a8c",
+  "searches/TTS-0192/data/events.csv": "98d355b04612a2fcaa6cefa9474243a4c21c99082552cf6911eca9c08c8318e6",
+  "searches/TTS-0192/data/fold.csv": "34028580af34a75726cafb0d305b1c16874e5343e6bfe63b6223fff15a3aecbe",
+  "searches/TTS-0192/data/numbers.json": "fab627852f7553c3b28ce7e2886a96276fd5fdc996b6c2980252503f891a00c9",
+  "searches/TTS-0192/data/sample.csv": "c18820f2895f46391f5646132aaa39aa79786843a0cdbb9c9a0b0bd435183e39",
+  "searches/TTS-0192/data/search.jsonl": "8857f918946c6dc9d9a975d3b6bbf1e518a6a17d30033022cc504bb2192a82ea",
+  "searches/TTS-0192/data/shortlist.csv": "6a1a73ff7fbc415efac04835ab7650c7b9f51ffb4153f44eacb922f3949857d6"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.5.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-05T16:54:47Z"
+}

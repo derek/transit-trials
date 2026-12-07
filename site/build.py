@@ -607,6 +607,13 @@ def load_cases(site, tests):
         if os.path.exists(oj):
             c['orbit_sim'] = check_orbit_sim(json.load(open(oj, encoding='utf-8')), folder)
             c['orbit_sim']['url'] = repo_href(site, folder, 'orbit-sim.json')
+        sj = os.path.join(d, 'system-sim.json')    # nested orbits of a system of three or more stars (TTC-0043)
+        c['system_sim'] = None
+        if os.path.exists(sj):
+            c['system_sim'] = json.load(open(sj, encoding='utf-8'))
+            c['system_sim']['url'] = repo_href(site, folder, 'system-sim.json')
+            if not c['system_sim'].get('panels') or not c['system_sim'].get('note'):
+                raise SchemaError(f'cases/{folder}/system-sim.json: needs "panels" and "note"')
         qj = os.path.join(d, 'quad-sim.json')
         c['quad_sim'] = None
         if os.path.exists(qj):
@@ -1127,7 +1134,7 @@ def copy_case_assets(cases, site):
         cj = os.path.join(ROOT, 'cases', c['folder'], 'charts.json')
         if os.path.exists(cj):
             shutil.copy(cj, os.path.join(dst, 'charts.json'))
-        for sim in ('orbit-sim.json', 'quad-sim.json'):
+        for sim in ('orbit-sim.json', 'quad-sim.json', 'system-sim.json'):
             oj = os.path.join(ROOT, 'cases', c['folder'], sim)
             if os.path.exists(oj):
                 shutil.copy(oj, os.path.join(dst, sim))
@@ -1283,7 +1290,7 @@ MEDIA_REASONS = {
         'pending': 'the player is not made yet; the note says what is missing',
     },
 }
-MULTI_STAR_KINDS = ('triple-star', 'eclipsing-binary', 'quadruple-star')    # Derek, 29 Nov 2026: every star system gets an animation
+MULTI_STAR_KINDS = ('triple-star', 'multiple-star', 'eclipsing-binary', 'quadruple-star')    # Derek, 29 Nov 2026: every star system gets an animation
 
 
 def check_case_media(cases, media):
@@ -1777,6 +1784,32 @@ def check_search_folders(runs, searches_dir=None):
 PACE_LABEL = re.compile(r'(Stars|Eclipsing binaries) (searched|timed)')
 
 
+curiolib = _load_tool('curiosities')   # odd non-planet finds the hunts follow up (ops/hourly/RUNBOOK.md 3d)
+CURIO_STATUS = {'open': ('v-lead', 'Open'), 'already known': ('v-established', 'Already known'),
+                'explained': ('v-survives', 'Explained'), 'still odd': ('v-weak', 'Still odd'),
+                'inconclusive': ('v-established', 'Inconclusive')}
+
+
+def load_curiosities(runs, path=None):
+    """site/content/curiosities.yaml, checked (tools/curiosities.py) and linked to the search pages that saw and settled each."""
+    items = curiolib.load(path or os.path.join(HERE, 'content', 'curiosities.yaml'))
+    bad = curiolib.problems(items, ROOT)
+    if bad:
+        raise SchemaError('site/content/curiosities.yaml:\n  - ' + '\n  - '.join(bad))
+    page = {}
+    for r in runs:
+        for f in [r['source']] + r.get('folders', []):
+            m = re.search(r'searches/(TTS-\d{4})', str(f))
+            if m:
+                page.setdefault(m.group(1), r['slug'])
+    for c in items:
+        c['badge'], c['label'] = CURIO_STATUS[c['status']]
+        c['noted_slug'] = page.get(c['noted']['search'])
+        fu = c.get('followed_up') or {}
+        c['followed_slug'] = page.get(fu.get('search')) if fu else None
+    return items
+
+
 def searched_runs(runs):
     """The runs that count as stars searched on the homepage: light-curve searches of fresh stars
     that have run. Both the headline count and the stars-a-day figure use this one list."""
@@ -1801,7 +1834,10 @@ def search_pace(runs):
 SOURCE_FIELDS = ('id', 'group', 'name', 'who', 'what', 'used_for', 'role', 'tests', 'limits', 'access', 'code', 'hosts', 'link')
 NOT_A_SOURCE = {'www.ivoa.net',   # XML namespace addresses, never fetched
                 'github.com',    # DIPLO's credit line (cli.CITE) names its repository; nothing is downloaded from it
-                'pypi.org'}      # tools/diplo_pin_bump.py reads DIPLO's list of releases; no science data
+                'pypi.org',      # tools/diplo_pin_bump.py reads DIPLO's list of releases; no science data
+                'api.github.com',  # DIPLO 0.7.2 helpers (transit/fanout.py) start GitHub runs and share the project's own
+                                   # saved TRICERATOPS setup and checkpoints there; no outside science data
+                'derek.io'}        # DIPLO 0.8.0 transit/welcome.py names this project's website in a comment; never fetched
 
 
 def diplo_files():
@@ -2157,12 +2193,15 @@ def build():
                        icon=lambda n: Markup(icons[n]), outcomes=site['outcomes'])
 
     runs_new = newest_first(runs)
+    curiosities = load_curiosities(runs)
     # The homepage shows the highlights in the same order as the Cases page, so nothing is ranked twice.
     highlights = [c for c in ranked if c.get('highlight')]
     pubstates = {k: sum(1 for c in cases if c['publication']['state'] == k) for k in PUB_STATES}
     pages = [
         ('index.html', 'index.html', {'highlights': highlights}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
+        ('curiosities/index.html', 'curiosities.html', {'curiosities': curiosities}),
+        ('get-involved/index.html', 'get_involved.html', {}),
         ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates,
                                             'groups': case_groups(site, ranked),
                                             'case_map': case_map(case_groups(site, ranked))}),

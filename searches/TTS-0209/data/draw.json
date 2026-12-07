@@ -1,0 +1,114 @@
+{
+ "set": "FBS-C",
+ "prereg_sha256": "3e2aa00ce86da5bf242eb9818d83d2ad1222d5cf548dcde9634dbfaa6f5e841c",
+ "seed": 4479568756672931263,
+ "toi_list_fetched_utc": "2026-12-05T15:47:35.378572+00:00",
+ "used_stars": 187309,
+ "used_by_source_top": {
+  "set B exclusion list (FBS-B, 6 Dec)": 165982,
+  "set A exclusion list (FBS-A, 5 Dec)": 165832,
+  "project-files hourly-searches": 108859,
+  "verdicts table (all runs but the TOI study)": 60999,
+  "project-files discovery-tess-planets": 50041,
+  "repo cases/TTC-0012": 12831,
+  "repo searches/TTS-0005": 4558,
+  "repo searches/TTS-0072": 4557,
+  "repo cases/TTC-0007": 4434,
+  "repo searches/TTS-0013": 4386,
+  "repo searches/TTS-0081": 4157,
+  "repo searches/TTS-0084": 3757
+ },
+ "funnel_planets_fps": [
+  [
+   "settled TOIs in the pools (holdout, dev half of the answer key, settled after it)",
+   1431,
+   1322
+  ],
+  [
+   "planet or false positive disposition",
+   1431,
+   1322
+  ],
+  [
+   "same disposition in the live list",
+   1431,
+   1322
+  ],
+  [
+   "period 0.5-100 d, epoch and duration given",
+   1375,
+   1273
+  ],
+  [
+   "listed size under 30 Earth radii",
+   1366,
+   1113
+  ],
+  [
+   ">= 2 TESS-SPOC full-frame sectors",
+   1251,
+   888
+  ],
+  [
+   "not used anywhere in the project",
+   368,
+   460
+  ],
+  [
+   "planet confirmed in the NASA Exoplanet Archive at the TOI period",
+   346,
+   460
+  ],
+  [
+   "development-half rows kept only for ['planet']",
+   346,
+   162
+  ],
+  [
+   "one eligible TOI per star (seeded choice on multi-TOI stars)",
+   292,
+   161
+  ],
+  [
+   "restlessness measured (wander.py)",
+   292,
+   161
+  ]
+ ],
+ "wander_cutoff_ppm": 925.8,
+ "eligible_by_stratum": {
+  "planet": {
+   "quiet_dev": 207,
+   "restless_dev": 40,
+   "quiet": 38,
+   "restless": 7
+  },
+  "false_positive": {
+   "quiet": 130,
+   "restless": 31
+  }
+ },
+ "drawn_by_stratum": {
+  "false_positive/quiet": 15,
+  "false_positive/restless": 31,
+  "planet/quiet": 15,
+  "planet/restless": 7,
+  "planet/restless_dev": 40
+ },
+ "left_after_draw": {
+  "planet": {
+   "restless": 0,
+   "restless_dev": 0,
+   "quiet": 23
+  },
+  "false_positive": {
+   "restless": 0,
+   "restless_dev": 0,
+   "quiet": 115
+  }
+ },
+ "shortfalls": {},
+ "sample_sha256": "8920f8ac02b74b947b3f5187bfab351e966b3e3c5891036a73c549060864363d",
+ "answer_key_sha256": "9ad5afa5c81025b4e7290846b524cea6321c8d94886047eb11650c31c897596c",
+ "n_stars": 108
+}

@@ -39,9 +39,11 @@ sources:
       - "One pixel covers 21 arcseconds of sky, so the light of nearby stars is mixed in."
       - "Most stars get only one or two 27-day sectors at a time, so orbits longer than a few weeks show few dips."
       - "Some toolkit checks read SPOC light curves only, so stars with only QLP data get 'not measured' for them."
-    access: "lccache.lightcurve (SPOC full-frame, SPOC 2-minute, QLP)"
+    access: "lccache.lightcurve (SPOC full-frame, SPOC 2-minute, QLP); from DIPLO 0.7 the same files come from the AWS Open Data copy of MAST when MAST does not answer"
     code: tools/lccache.py
-    hosts: [archive.stsci.edu, mast.stsci.edu]
+    # stpubdata.s3.amazonaws.com: the same MAST files on AWS Open Data, which DIPLO 0.7 falls back to when MAST
+    # does not answer (same data release, the run says which copy it used)
+    hosts: [archive.stsci.edu, mast.stsci.edu, stpubdata.s3.amazonaws.com]
     link: {label: TESS at MAST, url: "https://archive.stsci.edu/missions-and-data/tess"}
 
   - id: tess-pixels
@@ -120,6 +122,7 @@ sources:
     tests: []
     limits:
       - "Epoch radial velocities were not available from DataLink on 2 Dec 2026."
+      - "When DataLink fails, per-pass positions come from ESA's bulk files (Golden_sample/EpochAstrometryGoldenSample), which hold the same rows for most stars but not all; the kit records which source answered."
     access: "tools/blindkit.py"
     code: tools/blindkit.py
     hosts: [cdn.gea.esac.esa.int, gea.esac.esa.int]
@@ -285,7 +288,7 @@ sources:
     name: "The literature: ADS, SIMBAD and published catalogues"
     who: "NASA's Astrophysics Data System (run by the Harvard-Smithsonian Center for Astrophysics); SIMBAD and VizieR from the Strasbourg astronomical data centre (CDS), read through Harvard's copies."
     what: "Every astronomy paper (ADS), every named object (SIMBAD), and the tables attached to papers (VizieR), such as the TESS eclipsing-binary catalogue (Prša et al. 2022) or lists of variable hot subdwarfs."
-    used_for: "The last novelty check before a find is called new: has anyone written about this star? A scripted look-up (tools/literature.py) searches ADS full text for every name of the star, SIMBAD's paper list, a VizieR position search in every catalogue plus a fixed list of binary and variable-star catalogues, and VSX. Its hits are pointers that a person reads; it never decides a verdict. Searches may add catalogues that suit their target stars. The Gaia edge-on eclipse hunts also check two lists by TIC number or position (TESS Ten Thousand vetted eclipsing binaries, SuperWASP false positives), falling back to the Strasbourg VizieR server when the Harvard copy does not answer."
+    used_for: "The last novelty check before a find is called new: has anyone written about this star? A scripted look-up (tools/literature.py) searches ADS full text for every name of the star, SIMBAD's paper list, a VizieR position search in every catalogue plus a fixed list of binary and variable-star catalogues, and VSX. Its hits are pointers that a person reads; it never decides a verdict. Searches may add catalogues that suit their target stars. The Gaia edge-on eclipse hunts also check two lists by TIC number or position (TESS Ten Thousand vetted eclipsing binaries, SuperWASP false positives), falling back to the Strasbourg VizieR server when the Harvard copy does not answer. Since 6 Dec 2026 every hunt first runs a pre-filter (tools/prefilter.py) on its star list: NASA's and published TESS lists, every Gaia DR4 candidate list, eclipsing-binary and variable-star catalogues on VizieR and SIMBAD object types. Stars already on a list are set aside (kept in the search folder, not deleted), so hunts spend their time on unlisted stars."
     role: not_new
     tests: [known]
     limits:
@@ -294,7 +297,7 @@ sources:
       - "VizieR's search across all catalogues sometimes times out on the Harvard copy; the run then records it as not measured and the fixed catalogue list still runs."
     access: "literature.lookup (information only), plus per-search scripts"
     code: tools/literature.py
-    hosts: [api.adsabs.harvard.edu, ui.adsabs.harvard.edu, simbad.harvard.edu, vizier.cfa.harvard.edu, vizier.cds.unistra.fr]
+    hosts: [api.adsabs.harvard.edu, ui.adsabs.harvard.edu, simbad.harvard.edu, simbad.cds.unistra.fr, vizier.cfa.harvard.edu, vizier.cds.unistra.fr]
     link: {label: NASA ADS, url: "https://ui.adsabs.harvard.edu/"}
 
   # ---------------------------------------------------------------- outside tools

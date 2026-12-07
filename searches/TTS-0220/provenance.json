@@ -1,0 +1,44 @@
+{
+ "archive": "TESS light curves via lccache (shared cache, then MAST) as in TTS-0147; Gaia via ESA TAP (the sync endpoint returned HTTP 503, the async endpoint of the same ESA archive answered); lists via tools/prefilter.py (VizieR Harvard, SIMBAD Harvard, Heidelberg/ESA Gaia TAP); NASA TESS-SPOC full-frame report from MAST, fetched 2026-12-07T00:56:43Z",
+ "calibration": {
+  "/opt/dv/lib/python3.13/site-packages/transit/_calibration/deep_tests_v13.yaml": "a1276ee1ff398ded964a74bd109e5e720adea0e87e69f23241472bea55011142",
+  "/opt/dv/lib/python3.13/site-packages/transit/_calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691"
+ },
+ "command": [
+  "scripts/deep.py",
+  "scripts/oddeven2p.py",
+  "scripts/record.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "553533f56c2a24e98db3a548678ce6edc5e33075",
+ "inputs": {
+  "../TTS-0147/data/triage.jsonl.gz": "79764569369240f851436b7f4dba988f2e08809df5b764b7c0ed705b19f229aa",
+  "data/already_listed.csv": "a0949e777900ecd9aad179b533341358762da43099c613c2d860495c890811fc",
+  "data/deep.json": "8a58e59f7efac191e72e64cc0c2448e64acc4cad784dc58684de0c39bbbf34e4",
+  "data/deep.log": "a68240dc945a03a18c1e891c7b9faaaa6bc8f1c4217e0ae41995d4e89c70a2a8",
+  "data/oddeven2p.json": "dd558086015a36ae47964b85a5201833d2d1b9c27f6a99f81e0c02fa5275c8be",
+  "data/prefilter.csv": "5d8788234b7458f89021b88d2b98a70e16270b5d6fd2f53bf246cf7746274595",
+  "data/prefilter_sources.json": "c2ffe7e06dbdd63cdbbf157ebb89ada5ff663bd27277105969ec068d3b5462bb",
+  "data/retriage.json": "429e42f425b7b4fc451c5686a5d0798c96605ad5787eaabb055f79d551de9934",
+  "data/sample.csv": "5b2272293040695fc419ed6e0edacb1c1f275683ba3d31ca8962125b1d384210",
+  "data/to_hunt.csv": "5d8788234b7458f89021b88d2b98a70e16270b5d6fd2f53bf246cf7746274595"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.10.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-07T00:57:46Z"
+}

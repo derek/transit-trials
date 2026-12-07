@@ -1,0 +1,60 @@
+# TTS-0180: Do the 205 edge-on Gaia DR4 orbits that earlier slices could not measure eclipse in TESS? (re-run on MIT's QLP light curves)
+
+**Result: 34 of the 192 stars we could measure dip in TESS at exactly Gaia's orbit period (17.7%, 95% range 13.0-23.7%; upside-down check: 8 of 192, 4.2%, range 2.1-8.0%; chance alone: about 7 stars). 6 of the 34 are already known to someone, 28 are in none of the lists we checked, and 9 of those 28 hold up through the first round of checks. They are leads for eclipsing pairs, not candidates.** "In none of the lists we checked" never means new. 13 stars stay unmeasured (11 have no QLP light curve in the archive, 2 have no sector with enough good readings). TRICERATOPS (about 70 minutes per star) was not run for any lead: **unmeasured**, never a pass. Wording, sources and caveats below.
+
+## The idea in plain words
+Gaia DR4 (released 2 December 2026) lists stars that it saw wobble on the sky because an unseen partner pulls on them. When the orbit is seen almost exactly edge-on and the two stars are close (orbits of 10-30 days), the stars may pass in front of each other, so the star dims once or twice every orbit. A pair that both wobbles and eclipses is valuable: the wobble gives the size and tilt of the orbit, the eclipses give the sizes of the stars, and together they give the stars' true masses.
+
+## What this run is
+Slices 2 to 5 of this hunt ([TTS-0169](../TTS-0169/), [TTS-0170](../TTS-0170/), [TTS-0172](../TTS-0172/), [TTS-0173](../TTS-0173/)) left 21, 51, 57 and 76 stars **unmeasured** (205 in all, G 10.66-12.87) because NASA's SPOC light curves did not cover them. TTS-0174 showed that MIT's QLP full-frame light curves (a second source of TESS data, read through the shared cache as source `qlp`) cover most such stars, and the ledger queued this re-run. Nothing new was sampled: the 205 stars are exactly the `unmeasured` rows of those four slices (`data/sample.csv`). 192 of them had a QLP light curve.
+
+## Method (scripts/; DIPLO 0.5.0, frozen `periodic_gates_v8`, nothing changed)
+Identical to [TTS-0174](../TTS-0174/README.md): the toolkit's periodic search on each QLP light curve, right way up and upside down with the same settings, periods 4.5-35 d, masking peaks above the frozen search cutoffs (semi 12.0, coherent 14.86; `scripts/srch_qlp.py`). A peak "matches" if it sits at Gaia's period, or half of it, within 1% or 3 Gaia errors; the chance rate comes from 20 made-up decoy periods per star, on the real and the upside-down curves alike. Then, on the matching stars: eclipsing-binary and variable-star lists (Prsa+2022 TESS list, VSX, TOI/CTOI/TCE lists at period ratios up to 10, and, new since 5 Dec 2026, the TESS Ten Thousand vetted list and the SuperWASP list by TIC number or position, `tools/gaia_edgeon/`), NASA's TESS-SPOC full-frame reports (fetched 5 Dec 2026 05:47 UTC, none for any of the 28 leads), the sorting rule of the earlier slices (chance p, upside-down condition, at least 3 eclipses, odd/even depths within 20%), the pixel test (which star dims), Gaia DR3 neighbours, Gaia DR3 eclipsing-binary rows and spectroscopic orbits, and `tools/literature.py` on the 17 stars that passed the sorting rule.
+
+## What we found (`data/stars.csv`, `data/leads_final.csv`, `data/numbers.json`)
+| Class | Stars |
+| --- | --- |
+| Dips at Gaia's period, already in a list (VSX eclipsing-binary rows: TIC 1201245974, 89856717, 313193986; VSX rotation-variable rows with a different period: 207720930, 156759660) | 5 |
+| Dips at Gaia's period, light from a known variable 92" away (VSX V0459 Mon) | 1 (TIC 237819241) |
+| Dips at Gaia's period, in none of the lists the classifier checked (leads) | 28 |
+| No dips at Gaia's period | 158 |
+| Unmeasured (no QLP light curve, or no sector with enough good readings) | 13 |
+
+Real stars matching: 34 of 192 (17.7%, 95% range 13.0-23.7%). Upside down: 8 of 192 (4.2%, 2.1-8.0%). Decoy periods matched in 132 of 3,840 windows on real curves (3.4%) and 23 of 3,840 upside down (0.6%), so about 7 real stars would match by chance and about 1 upside down. The 8 upside-down matches are more than that: six of them are stars that also dip for real (known eclipsing binaries or spotted stars, 207720930, 1201245974, 89856717, 156759660, and the leads 358456254 and 429570033), where a flipped eclipse train still gives a peak, and 231727238 and 100330577 match only upside down. Earlier slices: 40 of 142 (28%), 27 of 139 (19%), 28 of 109 (26%), 21 of 103 (20%), 18 of 84 (21%), 25 of 159 (16%). This run's rate sits in the middle of them, on the noisier QLP curves.
+
+**The 9 leads that hold up so far** (of 28; 17 passed the sorting rule). All are leads for eclipsing pairs only: depth is the eclipse depth, "target dims" is the pixel host test, "target share" is the target's share of the light inside 120" in the Gaia DR3 list. Every row here came from a QLP curve; the star was in the earlier slice shown.
+
+| TIC | Earlier slice | Gaia orbit (d) | TESS pattern | Eclipses (3 sigma+) | Depth | Length (h) | Odd / even depth | Gaia G | Target share | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 131850808 | 0170 | 27.208 | Gaia's period | 9 | 1.10% | 9.6 | 1.09% / 1.11% | 11.97 | 39% | Target dims (9 sectors). 89 neighbours within 120" |
+| 447101104 | 0170 | 21.034 | Gaia's period | 6 | 1.50% | 6.0 | 1.48% / 1.54% | 12.08 | 49% | Target dims (8 sectors). Cited in Gaia DR3 multiplicity and TESS Ten Thousand target-list rows only (no row in the vetted-EB table) |
+| 295777433 | 0172 | 27.096 | Gaia's period | 4 | 1.69% | 1.0 | 1.56% / 1.84% | 12.43 | 31% | Target dims (6 sectors). 251 neighbours; a VSX rotation variable 7" away has a different period |
+| 304922288 | 0172 | 25.214 | Half Gaia's period (12.6 d), only every other dip deep | 4 | 0.65% | 3.6 | -0.02% / 1.73% | 12.34 | 49% | Target dims (4 sectors). **Gaia DR3 already has a spectroscopic orbit at 25.206 d**, so the orbit is known; the eclipses are the new part |
+| 358456254 | 0172 | 12.109 | Half Gaia's period (6.05 d), alike | 63 | 0.78% | 3.6 | 0.86% / 0.69% | 12.49 | 73% | Target dims (17 sectors). Its upside-down copy also matches (chance p 0.007), so it passes the upside-down condition only through the "flipped score at most half the real score" part (flipped 33.7 vs real 174.7). ASAS-SN lists a rotation variable here at 14.36 d, not an eclipse period |
+| 15937470 | 0173 | 21.725 | Gaia's period | 3 | 2.19% | 9.6 | 2.37% / 2.10% | 12.59 | 26% | Target dims (2 sectors only). **Gaia DR3 spectroscopic orbit at 21.738 d.** Literature look-up: nothing found |
+| 429570033 | 0173 | 16.147 | Gaia's period | 7 | 2.91% | 3.6 | 2.91% / 2.91% | 12.68 | 67% | Target dims (7 sectors). **Gaia DR3 spectroscopic orbit at 16.144 d.**  Its upside-down copy also matches Gaia's period (flipped 25.4 vs real 96.3), but its upside-down chance p is 0.23, so the rule passes it either way. A Gaia DR3 eclipsing binary at 0.765 d lies 62" away |
+| 302069928 | 0173 | 13.283 | Gaia's period | 6 | 2.16% | 3.6 | 2.17% / 2.15% | 12.65 | 24% | Target dims (3 sectors). 30 neighbours |
+| 26954707 | 0173 | 18.014 | Half Gaia's period (9.0 d), only every other dip deep | 3 | 0.91% | 1.9 | 2.24% / 0.05% | 12.87 | 72% | Target dims (4 sectors). A VSX rotation variable (Gaia DR3 row, 4.05 d) sits at the star: not an eclipse period. Three eclipses only |
+
+**Downgraded or not supported (19 of the 28 leads), with the reason** (`data/leads_final.csv`):
+- Pixel test says the dip is on a faint neighbour, not the target: 299608149 (G 20.7, 2.7" away), 305466758 (G 20.4, 9.2"), 179734948 (G 17.4, 6.3").
+- Odd and even depths differ by more than 20%: 242528961 (30%), 340520000 (52%), 444669302 (24%).
+- Downgraded by hand, "when in doubt, downgrade": 375496897 (target holds 3% of the light, 259 neighbours) and 435110237 (11%, 358 neighbours), because the pixel test picking the target means little in such a crowd. They pass the other checks (5 deep 4.9% eclipses for 375496897; 9 eclipses at half Gaia's period for 435110237).
+- Not supported by the sorting rule (chance, upside-down match, or fewer than 3 eclipses): 315048338, 210412498, 308584160, 445645985, 301322615, 162289987, 214058795, 149299068, 94468029, 431606820, 266726774. None was checked further.
+
+## Not checked (so none of this is a result)
+TRICERATOPS (about 70 minutes per star): **unmeasured** for all 9 leads that hold up and the 8 downgraded ones. ASAS-SN, ZTF, KELT and WASP light curves for more eclipses, DR4 epoch photometry, and eclipse-shape fits were not tried. The 11 stars with no QLP light curve could still be tried from TESS full-frame pictures (TESScut), as TTS-0179 did. Earlier leads from TTS-0169 to 0176 were not re-tested. The three spectroscopic-orbit stars (304922288, 15937470, 429570033) are known binaries by their orbit; only the eclipses are what a TESS light curve adds.
+
+## Sources used
+Gaia DR4 orbit list: the 2 Dec 2026 bulk-file copy used by TTS-0152 (no new pull; `data/sample.csv` is the earlier slices' own sample rows). Gaia DR3 neighbours, eclipsing-binary rows and spectroscopic orbits: **ESA's Gaia archive** (gea.esac.esa.int TAP, 5 Dec 2026 about 05:50-06:05 UTC). ESA's plain DR3 eclipsing-binary query form answered HTTP 400 for these stars (`data/step2.csv`, column `dr3_eb_status`), so the join form in `s02b` was used, which answered for all 17; the spectroscopic-orbit query was a separate ESA query (`data/dr3_nss.csv`). The Heidelberg copy was not tried because ESA answered. TESS Ten Thousand and SuperWASP rows, VSX: **VizieR (Harvard copy)**. TESS light curves: **MIT QLP via MAST, read through `lccache` (source `qlp`)**; pixel tests use the TESS full-frame data through the same cache. Literature: `tools/literature.py` (ADS and VizieR), results in `literature/`. TIC matches: those of the earlier slices.
+
+## Verdicts
+One row per star and test is in the shared verdicts table (runs `2026-12-05_gaia-dr4-edgeon-orbits-s9_47c6d7` real and `_a7aed4` upside-down; the sample label says "s9" although this is a re-run of earlier slices' stars: the label was set by mistake and, because rows are never edited, it stays). The earlier `unmeasured` rows of slices 2-5 are not changed. TRICERATOPS is recorded as `unmeasured` for the 17 stars named above.
+
+## Hunch (not a finding)
+By brightness, the share of measured stars that dip at Gaia's period rises with Gaia G: 6 of 47 at G 10.7-12.0 (13%, 95% range 6-25%), 10 of 65 at 12.0-12.5 (15%, 9-26%) and 18 of 80 at 12.5-12.9 (23%, 15-33%) (`data/stars.csv` and `data/matches.csv`). The ranges overlap, so this is not a difference we can claim; TTS-0176 saw the opposite for fainter stars (24-28% falling to 9%). A test would be the same split on all earlier slices once their QLP re-runs are done.
+
+## Suggested test improvements
+1. **`final.py` writes a hard-coded date.** Weakness: the line `num['ffi_fetched_utc'] = '2026-12-04T22:47:57Z'` is copied from an earlier slice, so a README quoting `numbers.json` would give the wrong "fetched" time for NASA's TESS-SPOC full-frame reports (this run: corrected to 5 Dec 05:47 UTC by hand). **Clear** (seen in this run: the script gave the wrong time; the same line is in the saved scripts of earlier slices). Fix: read the time `ffi.py` writes into `ffi_check.csv`.
+2. **`s06.py` and `verdicts_rec.py` carry per-slice star lists and a sample name by hand** (the NOTE dict, `DR3SB1`, `KNOWN0`, `SAMPLE`). Weakness: stale entries (359849910 from TTS-0175) survive in the copy and a wrong sample label (this run's "s9") can be written into the verdicts table. **Likely** (a copy-and-edit step in every slice, and it went wrong once here). Fix: take them from `tools/gaia_edgeon/` arguments.
+3. **The 20% odd/even rule does not look at half-period patterns.** Stars with "every other dip deep" (304922288, 26954707) are exempt, so a single deep eclipse per orbit with the other one missing counts as holding up. **Unclear** (2 of 9 holds here; the earlier slices did the same).

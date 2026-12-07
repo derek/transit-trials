@@ -1,0 +1,137 @@
+{
+ "set": "FBS-D",
+ "prereg_sha256": "1c49f2ca2e375eebdc1800c5112021d8050a4cd47df0641c2080cad950e03c29",
+ "seed": 2038427256534556395,
+ "toi_list_fetched_utc": "2026-12-06T17:28:13.465056+00:00",
+ "used_stars": 187796,
+ "used_by_source_top": {
+  "set C exclusion list (FBS-C, 6 Dec)": 187309,
+  "set B exclusion list (FBS-B, 6 Dec)": 165982,
+  "set A exclusion list (FBS-A, 5 Dec)": 165832,
+  "project-files hourly-searches": 109020,
+  "verdicts table (all runs but the TOI study)": 61016,
+  "project-files discovery-tess-planets": 50041,
+  "repo cases/TTC-0012": 12831,
+  "repo searches/TTS-0005": 4558,
+  "repo searches/TTS-0072": 4557,
+  "repo cases/TTC-0007": 4434,
+  "repo searches/TTS-0013": 4386,
+  "repo searches/TTS-0081": 4157
+ },
+ "funnel_planets_fps": [
+  [
+   "settled TOIs in the pools (holdout, dev half of the answer key, settled after it)",
+   1431,
+   1322
+  ],
+  [
+   "planet or false positive disposition",
+   1431,
+   1322
+  ],
+  [
+   "same disposition in the live list",
+   1431,
+   1322
+  ],
+  [
+   "period 0.5-100 d, epoch and duration given",
+   1375,
+   1273
+  ],
+  [
+   "listed size under 30 Earth radii",
+   1366,
+   1113
+  ],
+  [
+   ">= 0 TESS-SPOC full-frame sectors and >= 1 sectors of any TESS light curve",
+   1366,
+   1113
+  ],
+  [
+   "not used anywhere in the project",
+   333,
+   439
+  ],
+  [
+   "planet confirmed in the NASA Exoplanet Archive at the TOI period",
+   306,
+   439
+  ],
+  [
+   "development-half rows kept only for ['planet']",
+   306,
+   145
+  ],
+  [
+   "one eligible TOI per star (seeded; weaker signal preferred on multi-signal stars)",
+   266,
+   145
+  ]
+ ],
+ "eligible_by_stratum": {
+  "planet": {
+   "giant_dev": 126,
+   "small_dev": 51,
+   "multi_dev": 25,
+   "mid_dev": 23,
+   "giant": 21,
+   "multi": 12,
+   "small": 6,
+   "oversize_dev": 1,
+   "mid": 1
+  },
+  "false_positive": {
+   "giant": 94,
+   "mid": 33,
+   "small": 12,
+   "oversize": 6
+  }
+ },
+ "drawn_by_stratum": {
+  "false_positive/giant": 60,
+  "false_positive/mid": 24,
+  "false_positive/oversize": 6,
+  "false_positive/small": 12,
+  "planet/giant": 21,
+  "planet/giant_dev": 39,
+  "planet/mid": 1,
+  "planet/mid_dev": 23,
+  "planet/multi": 12,
+  "planet/multi_dev": 25,
+  "planet/oversize_dev": 1,
+  "planet/small": 6,
+  "planet/small_dev": 51
+ },
+ "left_after_draw": {
+  "planet": {
+   "multi": 0,
+   "small": 0,
+   "mid": 0,
+   "giant": 0,
+   "oversize": 0,
+   "multi_dev": 0,
+   "small_dev": 0,
+   "mid_dev": 0,
+   "giant_dev": 87,
+   "oversize_dev": 0
+  },
+  "false_positive": {
+   "multi": 0,
+   "small": 0,
+   "mid": 9,
+   "giant": 34,
+   "oversize": 0,
+   "multi_dev": 0,
+   "small_dev": 0,
+   "mid_dev": 0,
+   "giant_dev": 0,
+   "oversize_dev": 0
+  }
+ },
+ "shortfalls": {},
+ "sample_sha256": "30d421e73079ac2a2a9d9baa1764b62b15d90a44773c3d46fee560e36a385961",
+ "answer_key_sha256": "5ee9589d798cc69e19cb72827230e01e39a2aa902e55dcf32ac2c514e467c1fd",
+ "n_stars": 281
+}

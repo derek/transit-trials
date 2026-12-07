@@ -158,7 +158,7 @@ def _stub(monkeypatch):
     t = np.linspace(2000, 2027, 2000)
     L = dict(t=t, f=np.ones_like(t), s=np.where(t < 2013.5, 40, 41))
     monkeypatch.setattr(pipeline.periodic, 'prep', lambda L, star=None: (L['t'], L['f'], 1e-3, None))
-    monkeypatch.setattr(star, 'measure', lambda st: {'rho': 1.0, 'rho_e': 0.1})
+    monkeypatch.setattr(star, 'measure', lambda st, **kw: {'rho': 1.0, 'rho_e': 0.1})
     monkeypatch.setattr(star, 'density_check', lambda fr, sm, cal: Check('stellar.density_match', PASS, 1.0))
     monkeypatch.setattr(fit, 'fit_periodic', lambda *a, **k: {'k': 0.05, 'P': 3.0002, 't0': 2000.31, 'rho': 1.1, 'rho_e': 0.1})
     monkeypatch.setattr(fit, 'shape_test', lambda fr: {})
@@ -183,7 +183,10 @@ def test_old_calibration_runs_exactly_as_before(monkeypatch):
     names = [c.test for c in checks]
     assert 'known.ffi_tce' not in names and 'stellar.density_eccentric' not in names
     (a, k), = calls
-    assert set(k) == {'validate_below'} and a[5] == VREC['P'] and a[6] == VREC['depth']
+    # DIPLO 0.7 also passes guard= (the placeholder-answer guard, switched on by a `degenerate` key): an old
+    # calibration file has none, so it must arrive as None and change nothing
+    assert set(k) - {'guard'} == {'validate_below'} and k.get('guard') is None
+    assert a[5] == VREC['P'] and a[6] == VREC['depth']
 
 
 def test_new_calibration_adds_the_checks_and_ties_the_score_to_the_fit(monkeypatch):
