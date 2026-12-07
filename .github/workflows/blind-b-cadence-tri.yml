@@ -2,6 +2,11 @@ name: Blind set B, Cadence, TRICERATOPS follow-up
 
 # Plan mark 5 of searches/TTS-0199/plans/plan_0.13.md: TRICERATOPS (DIPLO's repeated runs) on stars the Cadence grade
 # newly kept, with the after config. Blind ids only; no labels, no key. Started by hand.
+#
+# One star's 20 repeats are shared by `parts` machines (tools/tri_shard.py): side-by-side repeats lose a GitHub runner
+# (runs 47830660341, 47832392552) and one machine doing all 20 one at a time passes the time limit (47770024269). Each
+# machine does its share one at a time and saves each finished repeat; the `combine` job puts the answers back
+# together. A part that times out can be picked up again with resume_run (its saved repeats are not repeated).
 on:
   workflow_dispatch:
     inputs:
@@ -15,24 +20,36 @@ on:
         description: 'config after'
         required: true
         default: 'quick@11'
+      parts:
+        description: 'Machines that share one star''s 20 repeats (each does its share one at a time)'
+        required: false
+        default: '4'
+      resume_run:
+        description: 'Run id of an earlier run of this workflow: its saved repeats are picked up again (a part that timed out)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
+  actions: read      # to pick up the saved repeats of an earlier run
 
 jobs:
   list:
     runs-on: ubuntu-latest
     outputs:
       ids: ${{ steps.l.outputs.ids }}
+      shards: ${{ steps.l.outputs.shards }}
     steps:
       - id: l
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os
           print('ids=' + json.dumps([i for i in os.environ['IDS'].split(',') if i]))
+          print('shards=' + json.dumps(list(range(max(1, int(os.environ['PARTS']))))))
           P
         env:
           IDS: ${{ inputs.ids }}
+          PARTS: ${{ inputs.parts }}
 
   run:
     needs: list
@@ -40,16 +57,16 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 8
       matrix:
         id: ${{ fromJson(needs.list.outputs.ids) }}
+        shard: ${{ fromJson(needs.list.outputs.shards) }}
     env:
       MPLBACKEND: Agg
       NUMBA_NUM_THREADS: 1
-      # NUMBA_NUM_THREADS=1 alone makes DIPLO run TRICERATOPS's repeats one at a time (vetters.triceratops_workers):
-      # 20 repeats then pass the 350-minute limit (TT run 47770024269, 7 Dec 2026). Two side by side instead.
-      DIPLO_TRICERATOPS_WORKERS: 2   # 4 side by side ran the 16 GB runner out of memory (run 47830660341)
+      DIPLO_TRICERATOPS_WORKERS: 1   # one repeat at a time: side by side lost the runner twice
       DIPLO_TRICERATOPS_CHECKPOINT: out/checkpoints   # finished repeats survive a time limit (uploaded with out/)
+      TRI_SHARD: ${{ matrix.shard }}/${{ inputs.parts }}
       TT_MODEL: human-ci
       GRADE_AFTER: ${{ inputs.after }}
     steps:
@@ -57,6 +74,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Pick up this part's saved repeats from the earlier run
+        if: inputs.resume_run != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: blind-b-cadence-tri-${{ matrix.id }}-s${{ matrix.shard }}
+          path: out
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
       - run: |
           python -m pip install "diplo[leo] @ git+https://github.com/derek/diplo@${{ inputs.diplo }}"
           diplo-setup
@@ -66,6 +92,38 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: blind-b-cadence-tri-${{ matrix.id }}
+          name: blind-b-cadence-tri-${{ matrix.id }}-s${{ matrix.shard }}
           path: out/
+          retention-days: 30
+          include-hidden-files: false
+
+  combine:
+    needs: [list, run]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blind-b-cadence-tri-*-s*
+          path: parts
+      - name: Put the parts back together, one answer per star
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          mkdir -p combined
+          rc=0
+          for id in ${IDS//,/ }; do
+            python tools/tri_shard.py combine "combined/tri_${id}.json" parts/blind-b-cadence-tri-${id}-s*/tri_${id}_s*.json || rc=1
+          done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-b-cadence-tri-combined
+          path: combined/
           retention-days: 30

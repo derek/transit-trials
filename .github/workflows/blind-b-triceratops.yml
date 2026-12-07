@@ -44,8 +44,8 @@ jobs:
       MPLBACKEND: Agg
       NUMBA_NUM_THREADS: 1
       # NUMBA_NUM_THREADS=1 alone makes DIPLO run TRICERATOPS's repeats one at a time (vetters.triceratops_workers):
-      # 20 repeats then pass the 350-minute limit (TT run 47770024269, 7 Dec 2026). Two side by side instead.
-      DIPLO_TRICERATOPS_WORKERS: 2   # 4 side by side ran the 16 GB runner out of memory (run 47830660341)
+      # 20 repeats then pass the 350-minute limit (TT run 47770024269, 7 Dec 2026). One at a time (tools/tri_shard.py splits a star over several machines).
+      DIPLO_TRICERATOPS_WORKERS: 1   # side by side repeats lose the runner (runs 47830660341, 47832392552); see tools/tri_shard.py to split a star over machines
       DIPLO_TRICERATOPS_CHECKPOINT: out/checkpoints   # finished repeats survive a time limit (uploaded with out/)
       TT_MODEL: human-ci
       GRADE_TRICERATOPS: '1'
