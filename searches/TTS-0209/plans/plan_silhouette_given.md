@@ -9,7 +9,8 @@ Why this set grades this change and not the restless-star one it was drawn for: 
 7 Dec 2026.
 
 **Item under test:** `calibration/deep_tests_v15.yaml` in derek/diplo
-([PR 171](https://github.com/derek/diplo/pull/171), commit `1375d69`, config `quick@10`): a shape test
+([PR 171](https://github.com/derek/diplo/pull/171), commit `9df2963abb6b2e6f2892b5a08939efe8bebc110d`, config `quick@10`; first registered naming `1375d69`,
+which differs only in where one test file looks for the cutoff files): a shape test
 (`shape.radius_ratio`) that ran, did not fail and did not reach its pass mark holds the signal back only while a
 second star is possible, that is when `pixel.host` did not pass or any of `gaia.ruwe`, `gaia.ipd_multi_peak`,
 `gaia.ipd_harmonic`, `gaia.companion` is flagged or missing. Otherwise it is information.
