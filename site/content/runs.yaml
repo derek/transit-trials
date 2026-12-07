@@ -6330,3 +6330,28 @@
     - {label: Planet candidates, n: 0, note: "companion 0.24 Sun masses: a red dwarf"}
   completeness: "One star; the control is 2,000 scrambled copies of the speeds (99.9th percentile peak 0.34 against 0.69 real). Source: searches/TTS-0230/data/rv_result.json"
   source: searches/TTS-0230/README.md
+- id: hunch-h184001-gaia-neighbour
+  number: TTS-0232
+  name: "Hunch H-184001: is the nearest Gaia wobble star fooled by its neighbour?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, HD 121271A (GJ 1181 A, Gaia DR4 6176833914259261568), 16.8 parsecs away, and the one neighbour within 5 arcseconds"
+  result: "The hunch held up: a variable neighbour 2.24 arcseconds away gives 9.4% of the pair's light and would need to change by only 0.4% to fake the 0.89 milli-arcsecond wobble. Whether it repeats every 2,001 days is not measured, so the wobble can be explained without a planet but is not shown to come from the neighbour. Unconfirmed signal at most."
+  intro:
+    what: >-
+      A follow-up of one hunch: the nearest star on our Gaia list of possible planet wobbles has a second star 2.24
+      arcseconds away. We check whether that second star could be what makes the wobble.
+    why: >-
+      Gaia measured the bright star as if it were alone. A neighbour whose brightness changes slightly moves the
+      pair's combined light centre, which looks like a wobble.
+    how: >-
+      We read every Gaia source within 5 arcseconds, work out how much the neighbour's brightness would have to
+      change to move the light centre by the measured wobble, apply the bar written before the test, then look for a
+      2,001-day repeat in the neighbour's Gaia brightness measurements.
+  funnel:
+    - {label: Stars searched, n: 1, note: "HD 121271A, hunch H-184001"}
+    - {label: Neighbours within 5 arcseconds, n: 1, note: "Gaia DR4 6176833918555679488, 2.24 arcseconds, G 11.4, flagged variable, RUWE 2.28"}
+    - {label: Neighbour clears the pre-written bar, n: 1, note: "9.4% of the pair's light; needs a 0.42% brightness change"}
+    - {label: Planet candidates, n: 0, note: "Unconfirmed signal at most; known visual binary"}
+  completeness: "One star; no planted fakes or upside-down search. The 2,001-day brightness check is unmeasured: Gaia covers 0.92 of one cycle and the scatter is five times the quoted errors. Source: searches/TTS-0232/README.md"
+  source: searches/TTS-0232/README.md

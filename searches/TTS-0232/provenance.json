@@ -1,0 +1,33 @@
+{
+ "calibration": {},
+ "command": [
+  "searches/TTS-0232/scripts/s03_record.py"
+ ],
+ "gaia_epoch_photometry": "ESA bulk Parquet Photometry/EpochPhotometry, HTTP range reads",
+ "gaia_tap": "ESA TAP gea.esac.esa.int/tap-server, gaiadr4 schema (answered, no mirror needed)",
+ "git_dirty": true,
+ "git_sha": "56a24de7739b67ec1cb9e0d7e433d5174ac30c2c",
+ "inputs": {
+  "searches/TTS-0232/data/6176833914259261568.parquet": "331277b7b229e26fbd44d4cbb49933fc40b8836ec9da504d9094b6facab4bb8d",
+  "searches/TTS-0232/data/6176833918555679488.parquet": "e62285370b0c6402385b51d6e28d5b5e1410749ac2719034cfba7efdec1d29f2",
+  "searches/TTS-0232/data/brightness_check_output.txt": "a709ecb4de814aea031d2072c2e9640624ad8c8361a2faa09819a4d1d11d7177",
+  "searches/TTS-0232/data/neighbours_5arcsec.csv": "b07ef026da07a7dc02cf1c8bc29c3a07f90ea6e5809ad3a8de292654341e074f",
+  "searches/TTS-0232/data/orbit_row.csv": "4994f73b856c06b5d5aab9893d352cf49c04e5af9a31221974acc80e049de2e8",
+  "searches/TTS-0232/data/resolved_pair_row.csv": "438dc273971174fca85e8f25c3819ff685c414a0761d2844b941822651db2243"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "hunch-H-184001",
+ "unmeasured": 1,
+ "utc": "2026-12-07T18:15:57Z",
+ "verdict_runs": [
+  "2026-12-07_hunch-H-184001_ada78b"
+ ]
+}
