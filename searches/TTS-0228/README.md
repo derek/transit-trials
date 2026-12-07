@@ -1,4 +1,4 @@
-# TTS-0227: fresh blind set D (search mode by planet size, and multi-planet stars, sealed)
+# TTS-0228: fresh blind set D (search mode by planet size, and multi-planet stars, sealed)
 
 **Result:** a sealed set of 281 settled TOIs (179 confirmed planets, 102 confirmed false positives) that nothing in the
 project had used, ready to grade DIPLO's search-mode fix (group `single`) and Peel (group `multi`). DIPLO has not been
@@ -8,6 +8,7 @@ run on it. Built 7 Dec 2026, after fresh blind set B ([TTS-0199](../TTS-0199/REA
 | --- | --- |
 | Rules, strata, groups, frozen inputs, seed rule, size and what the size can show | [prereg/PREREGISTRATION.md](prereg/PREREGISTRATION.md) |
 | How to grade a release on it, once per group and mode | [GRADING.md](GRADING.md) |
+| Folder rename from TTS-0227 (hashes unchanged) | [DEVIATIONS.md](DEVIATIONS.md) |
 | Stars to run (blind ids FB4-001 to FB4-281, no labels) | [data/sample.csv](data/sample.csv) |
 | Draw counts: eligible, drawn, left in the pool | [data/draw.json](data/draw.json) |
 | Hashes of the rules, the sample and the sealed key | [prereg/HASHES.txt](prereg/HASHES.txt), `docs/blind_tests/SEALS.csv` |

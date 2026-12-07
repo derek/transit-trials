@@ -61,7 +61,7 @@ says why.
 ## Scoring (the only step that opens the key)
 
 ```bash
-python3 searches/TTS-0227/scripts/score.py --release 0.12.0 --groups single --mode search \
+python3 searches/TTS-0228/scripts/score.py --release 0.12.0 --groups single --mode search \
     --results runs/0.12.0/calls_search_0.12.0.csv --before runs/0.12.0/calls_search_0.11.x.csv \
     --plan plans/plan_0.12.0_single.md
 ```
