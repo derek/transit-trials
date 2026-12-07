@@ -6052,3 +6052,29 @@
     - {label: Planet candidates, n: 0}
   completeness: "One signal only, so no upside-down run or planted fakes in this run (TTS-0147 did both on the full sample). Pixel test and held-out test unmeasured; TRICERATOPS not run (not needed once ruled out). Source: searches/TTS-0220/data/deep.json"
   source: searches/TTS-0220/README.md
+- id: curiosity-c0008-tic244352837
+  number: TTS-0221
+  name: "Curiosity C-0008: is the eclipsing pair TIC 244352837 on any list, and does its 4.2-day rhythm hold steady?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 244352837 (Gaia DR3 1834764536559315712, G 11.2), the oldest open curiosity on the Curiosities list"
+  result: "Already known: Gaia DR3 lists it as a spectroscopic binary with a 4.20518-day orbit, the same period as the TESS eclipses, with an unseen partner of about 0.68 Sun masses. Its eclipses are on no variable-star list we read. The rhythm is steady: 23 eclipses from 2019 to 2022 fit one 4.2052506-day schedule within about 0.4 minutes, and 4 from 2024 land 0.3 minutes from the prediction. Planet verdict unchanged (ruled out in TTS-0196)"
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a bright star that dims by about 6% every 4.2 days because two stars
+      eclipse each other, yet no variable-star list we had read included it.
+    why: >-
+      We wanted to know whether another catalogue already has the pair, and whether its rhythm stays steady over five years,
+      since a drifting schedule can point to a third star.
+    how: >-
+      We check catalogues, with a wide search around the star to prove each one answers, then time every eclipse and compare
+      the timing spread with a shuffled control and with planted timing shifts.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 244352837, curiosity C-0008"}
+    - {label: On a variable-star or eclipsing-pair list, n: 0, note: "VSX, Gaia DR3 variability and eclipsing binaries, ASAS-SN, ZTF, ATLAS (VizieR Harvard)"}
+    - {label: On a binary-star orbit list at the same period, n: 1, note: "Gaia DR3 spectroscopic-binary orbits (VizieR I/357), 4.20518 d; SIMBAD type SB*"}
+    - {label: Eclipses timed, n: 27, note: "23 TESS-SPOC (sectors 14, 41, 54, 55) and 4 QLP (sector 81)"}
+    - {label: Timing changes found, n: 0, note: "curvature 0.4 sigma, sector-shuffle p 0.32; a 2-minute shift is caught 3 times in 4"}
+    - {label: Planet candidates, n: 0}
+  completeness: "Five TESS sectors 2019-2024. Timing test catches a 5-minute sector-to-sector shift 4 of 4 times, 2 minutes 3 of 4, 1 minute 2 of 4. The Prsa+2022 TESS list and ASAS-SN II cannot be cone-searched (TTS-0196 checked Prsa by TIC number). Source: searches/TTS-0221/data/timing.json, sensitivity.json, sector81_qlp.json and nss_and_controls.json"
+  source: searches/TTS-0221/README.md
