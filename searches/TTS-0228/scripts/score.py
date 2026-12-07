@@ -11,21 +11,26 @@ test failed; not_settled = anything unmeasured, a crash, an outage or a timeout.
 kept signal at the TOI period, see GRADING.md).
 
 Groups (prereg/PREREGISTRATION.md): `single` = every star in strata small, mid, giant, oversize (and their _dev
-strata), `multi` = every star in strata multi and multi_dev. Each group is graded once per mode, by one release; the
-plan must contain the line `Groups graded: <group>`. A run must give a call for every star in the set (the other
+strata), `multi` = every star in strata multi and multi_dev. Since 7 Dec 2026 grading is reusable (DEVIATIONS.md,
+docs/BLIND_TESTS.md): each group has ten grades per mode, every run of this script counts as one, and the per-star
+results are sealed. The plan must contain the line `Groups graded: <group>`. A run must give a call for every star in the set (the other
 group's calls are recorded but not scored).
 
 Refuses to run if: the key's hash is not the one in prereg/HASHES.txt; a star has no call or a call is not one of the
 three words; the plan's hash is not registered for this release in prereg/GRADING_PLANS.csv before the run; or the
-group has already been graded in this mode. Prints totals with Wilson ranges by stratum and tag, and for a paired run
-the counts that flipped. It never prints which star flipped: per-star lines go to the project folder
-(graded/<release>-<group>-<mode>/per_star.csv), to be opened only after both modes of that group have been graded.
+group is retired or has used its ten grades in this mode. Prints totals with Wilson ranges by stratum and tag, and for
+a paired run the counts that flipped. It never prints which star flipped: per-star lines go to the sealed folder
+(sealed/per_star/), which nobody opens until the group is retired (tools/blind_budget.py retire).
 """
 import argparse, csv, hashlib, json, math, os, sys
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(FOLDER, '..', '..', 'tools'))
+import blind_budget
+
+ROOT = '/mnt/project-files/blind-test/FBS-D'
 KEY = '/mnt/project-files/blind-test/FBS-D/sealed/answer_key.json'
 OUT = '/mnt/project-files/blind-test/FBS-D/graded'
 CALLS = ('kept', 'ruled_out', 'not_settled')
@@ -106,16 +111,13 @@ def main():
 
     if f'Groups graded: {a.groups}' not in open(a.plan).read():
         sys.exit(f'the plan must contain the line "Groups graded: {a.groups}"')
-    if any(os.path.exists(os.path.join(OUT, d, 'totals.json')) for d in (os.listdir(OUT) if os.path.isdir(OUT) else [])
-           if d.endswith(f'-{a.groups}-{a.mode}')):
-        sys.exit(f'group {a.groups} has already been graded in mode {a.mode}; each group is graded once per mode')
     hashes = dict(l.split()[::-1] for l in open(os.path.join(FOLDER, 'prereg', 'HASHES.txt')) if l.strip() and not l.startswith('#'))
     if sha(KEY) != hashes.get('answer_key.json'):
         sys.exit('the answer key does not match its registered hash: refusing to score')
     plans = list(csv.DictReader(open(os.path.join(FOLDER, 'prereg', 'GRADING_PLANS.csv'))))
     if not any(p['release'] == a.release and p['plan_sha256'] == sha(a.plan) for p in plans):
         sys.exit('this plan file is not registered for this release in prereg/GRADING_PLANS.csv (register it before the run)')
-    done = os.path.join(OUT, f'{a.release}-{a.groups}-{a.mode}')
+    grade_no, done, per_star = blind_budget.admit(ROOT, a.release, f'{a.groups}-{a.mode}')
 
     every = json.load(open(KEY))['stars']
     ids = [s['blind_id'] for s in every]
@@ -142,7 +144,7 @@ def main():
                 out[f'{g}/{lab}'] = row
         return out
 
-    totals = dict(release=a.release, groups=a.groups, mode=a.mode, results_sha256=sha(a.results), plan_sha256=sha(a.plan), now=tally(now))
+    totals = dict(release=a.release, groups=a.groups, mode=a.mode, grade_number=grade_no, grade_budget=blind_budget.BUDGET, results_sha256=sha(a.results), plan_sha256=sha(a.plan), now=tally(now))
     if old:
         totals['before_sha256'] = sha(a.before)
         totals['before'] = tally(old)
@@ -158,7 +160,8 @@ def main():
         totals['flipped_counts'] = flips
     os.makedirs(done, exist_ok=True)
     json.dump(totals, open(os.path.join(done, 'totals.json'), 'w'), indent=1)
-    with open(os.path.join(done, 'per_star.csv'), 'w', newline='') as fh:     # project folder only; open after both modes are graded
+    os.makedirs(os.path.dirname(per_star), exist_ok=True)
+    with open(per_star, 'w', newline='') as fh:     # sealed folder: nobody opens it until the group is retired
         w = csv.writer(fh)
         w.writerow(['blind_id', 'tic', 'toi', 'label', 'stratum', 'source', 'call', 'first_failed_gate', 'other_signals_kept'])
         for s in stars:

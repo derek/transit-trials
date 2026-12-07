@@ -35,7 +35,8 @@ have two or more listed signals in their own group:
 reaching the giant gates and small planets left *not settled*. A multi-planet group for Peel, where the weaker signal on
 the star is preferred and the key lists the star's other signals. Any TESS light curve is allowed (two or more TESS-SPOC
 full-frame sectors would have left 4 fresh giants instead of 21), with those stars reported on their own line. Each group
-is graded once per mode, by the first release whose plan names it.
+was to be graded once per mode, by the first release whose plan names it; since 7 Dec 2026 each group has ten grades
+per mode with its per-star results sealed ([DEVIATIONS.md](DEVIATIONS.md)).
 
 **Development half.** Only 40 never-used confirmed planets were left (21 giant, 12 multi, 6 small, 1 mid), too few to
 test small planets. So 139 planets come from the development half of the November TOI answer key (TTS-0011), as for
