@@ -209,7 +209,14 @@ jobs:
           if echo "$files" | grep -q '^\.github/workflows/'; then
             if [ -n "$AUTOMERGE_TOKEN" ]; then
               echo "changes a workflow file: merging with AUTOMERGE_TOKEN"
-              GH_TOKEN="$AUTOMERGE_TOKEN" gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"
+              # REST, like the DIPLO release bot: on a refusal GitHub names the permissions it wanted in the
+              # x-accepted-github-permissions header, printed here so a token problem says what to change.
+              if ! GH_TOKEN="$AUTOMERGE_TOKEN" gh api -i -X PUT "repos/$GH_REPO/pulls/$PR/merge" \
+                   -f merge_method=merge -f sha="$HEAD_SHA" > merge.out 2>&1; then
+                grep -iE '^(HTTP/|x-accepted-github-permissions|x-oauth-scopes|github-authentication-token-expiration)|"message"' merge.out || cat merge.out
+                echo "::error::AUTOMERGE_TOKEN could not merge: see the permissions GitHub asked for above"
+                exit 1
+              fi
               echo "PUSH_STARTS_WORKFLOWS=true" >> "$GITHUB_ENV"
               exit 0
             fi
