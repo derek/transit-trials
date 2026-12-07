@@ -1,0 +1,100 @@
+name: Blind set C, Silhouette (a shape test that cannot tell)
+
+# Runs the registered grading plan searches/TTS-0209/plans/plan_silhouette_given.md on fresh blind set C (108 stars, blind
+# ids only, no labels), given mode: DIPLO from the Silhouette branch, each star measured once and judged twice, by the
+# config before (a shape test that cannot tell always holds the signal back) and the config after (only while a
+# second star is possible). Writes call files as artifacts; nothing is committed and the sealed answer key is never
+# read here. Scored afterwards, once, by searches/TTS-0209/scripts/score.py. Started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      diplo:
+        description: 'derek/diplo commit to install (the Silhouette branch head named in the plan)'
+        required: true
+      before:
+        description: 'config before (deep_tests_v14)'
+        required: true
+        default: 'quick@9'
+      after:
+        description: 'config after (deep_tests_v15)'
+        required: true
+        default: 'quick@10'
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 1
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install DIPLO
+        run: |
+          python -m pip install "diplo[leo] @ git+https://github.com/derek/diplo@${{ inputs.diplo }}"
+          diplo-setup
+          python -c "import transit; print('DIPLO', transit.__version__)"
+      - name: One download folder
+        run: |
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - name: Run shard ${{ matrix.shard }} of 8
+        env:
+          GRADE_BEFORE: ${{ inputs.before }}
+          GRADE_AFTER: ${{ inputs.after }}
+        run: python searches/TTS-0209/runs/silhouette/run_grade.py out ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-c-silhouette-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 30
+
+  combine:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blind-c-silhouette-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Write the call files
+        run: |
+          python3 - <<'P'
+          import csv, glob, json
+          rows = [r for f in sorted(glob.glob('shards/raw_*.json')) for r in json.load(open(f))]
+          ids = [r['blind_id'] for r in csv.DictReader(open('searches/TTS-0209/data/sample.csv'))]
+          got = {r['blind_id']: r for r in rows}
+          print(len(got), 'of', len(ids), 'stars have a result')
+          for line in ('before', 'after'):
+              with open(f'calls_given_{line}.csv', 'w', newline='') as fh:
+                  w = csv.writer(fh); w.writerow(['blind_id', 'call', 'first_failed_gate', 'holdout', 'lc_source'])
+                  for i in ids:
+                      r = got.get(i)
+                      c = r[line] if r else dict(call='not_settled', first_failed_gate='unmeasured: shard missing')
+                      w.writerow([i, c['call'], c.get('first_failed_gate', ''), c.get('holdout', 'not_run'),
+                                  r.get('lc_source', 'none') if r else 'none'])
+          json.dump(rows, open('raw_all.json', 'w'))
+          P
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blind-c-silhouette-calls
+          path: |
+            calls_*.csv
+            raw_all.json
+          retention-days: 30
