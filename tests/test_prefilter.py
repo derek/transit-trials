@@ -147,7 +147,7 @@ def test_second_copy_is_used_when_the_first_is_down():
     r = check(down=('Heidelberg', 'VizieR Harvard', 'SIMBAD Strasbourg'))
     assert r['unmeasured'] == []
     assert r['sources'] == {'gaia_cone': 'ESA', 'vizier': 'VizieR Strasbourg', 'simbad': 'SIMBAD Harvard',
-                            'nasa': r['sources']['nasa']}
+                            'gaia_dr3_orbits': 'VizieR Strasbourg', 'nasa': r['sources']['nasa']}
 
 
 def test_every_copy_down_is_unmeasured_never_unlisted():
@@ -191,3 +191,70 @@ def test_a_dead_copy_is_skipped_after_two_failures():
     for _ in range(4):
         pf.simbad_types(10.0, -20.0, post=post)
     assert sum('unistra' in u for u in calls) == 2
+
+
+# ---------------------------------------------------------------- Gaia binary-star orbits (finding F-0019, 7 Dec 2026)
+
+VIZ_DR3_EB = ('#RESOURCE=yCat_1357\n#Name: I/357\n#Title: Gaia DR3 Part 3. Non-single stars (Gaia Collaboration, 2022)\n'
+              '#Name: I/357/tboeb\n#Title: Eclipsing binary orbits\nSource\tNSSmodel\tPer\n \t \td\n----\t----\t----\n'
+              '2045757832953814912\tEclipsingBinary\t4.20518\n\n')
+
+
+def with_orbits(orbits):
+    g = dict(EMPTY_GAIA); g['orbits'] = orbits
+    return g
+
+
+def test_a_gaia_dr4_orbit_is_a_flag_by_default_and_listed_only_with_skip_binaries():
+    g = with_orbits({SID: [('SB2', 2.612936)]})
+    r = pf.check_star(111, 10.0, -20.0, g, nasa(), viz_get(''), tap_post((CONE, EB_NONE, SIMBAD_NONE)), period=1.3065)
+    assert pf.status_of(r) == 'unlisted' and r['listed'] == []          # a planet hunt still searches it
+    assert r['binary'] == ['Gaia DR4 SB2 orbit P=2.6129 d (same period as the signal)']
+    r = pf.check_star(111, 10.0, -20.0, g, nasa(), viz_get(''), tap_post((CONE, EB_NONE, SIMBAD_NONE)),
+                      period=7.0, skip_binaries=True)
+    assert pf.status_of(r) == 'listed' and r['listed'] == ['Gaia DR4 SB2 orbit P=2.6129 d']
+
+
+def test_a_gaia_dr3_orbit_row_on_vizier_is_found():
+    r = pf.check_star(111, 10.0, -20.0, with_orbits({}), nasa(), viz_get(VIZ_DR3_EB),
+                      tap_post((CONE, EB_NONE, SIMBAD_NONE)), skip_binaries=True)
+    assert 'Gaia DR3 EclipsingBinary orbit P=4.2052 d' in r['listed'] and r['sources']['gaia_dr3_orbits'] == 'VizieR Harvard'
+
+
+def test_dr3_orbits_use_esa_tap_when_both_vizier_copies_are_down():
+    esa = ('gaiadr3.nss_two_body_orbit', 'nss_solution_type,period\nSB1,4.20518\n')
+    r = pf.check_star(111, 10.0, -20.0, with_orbits({}), nasa(), viz_get('', down=('VizieR Harvard', 'VizieR Strasbourg')),
+                      tap_post((CONE, EB_NONE, SIMBAD_NONE, esa)))
+    assert r['binary'] == ['Gaia DR3 SB1 orbit P=4.2052 d'] and r['sources']['gaia_dr3_orbits'] == 'ESA TAP (gaiadr3)'
+
+
+def test_orbit_lists_that_cannot_be_read_are_unmeasured_when_skipping_and_a_note_otherwise():
+    down = viz_get('', down=('VizieR Harvard', 'VizieR Strasbourg'))
+    post = tap_post((CONE, EB_NONE, SIMBAD_NONE))        # ESA answers no orbit columns: an error, not "no orbit"
+    r = pf.check_star(111, 10.0, -20.0, with_orbits(None), nasa(), down, post, skip_binaries=True)
+    assert pf.status_of(r) == 'unlisted, partly unmeasured'
+    assert any('Gaia DR4 orbits' in u for u in r['unmeasured']) and any('Gaia DR3 orbits' in u for u in r['unmeasured'])
+    pf._FAILS.clear()
+    r = pf.check_star(111, 10.0, -20.0, with_orbits(None), nasa(), down, post)
+    assert pf.status_of(r) == 'unlisted, partly unmeasured'          # the VizieR lists themselves are down too
+    assert any('known-binary check not measured' in n for n in r['notes'])
+    assert not any('orbits' in u for u in r['unmeasured'])
+
+
+def test_dr4_orbits_fall_back_to_answers_saved_in_the_shared_cache(tmp_path, monkeypatch):
+    monkeypatch.setenv('SHARED_DATA', str(tmp_path))
+    ok = tap_post((('nss_two_body_orbit', 'source_id,solution_type,period\n%d,"SB2",2.612936\n' % SID),))
+    found, copy = pf.gaia_dr4_orbits([SID, 43], ok)
+    assert found == {SID: [('SB2', 2.612936)], 43: []} and copy == 'Heidelberg'
+    pf._FAILS.clear()
+    dead = tap_post((), down=('Heidelberg', 'ESA'))
+    found, copy = pf.gaia_dr4_orbits([SID, 43], dead)
+    assert found == {SID: [('SB2', 2.612936)], 43: []} and copy.startswith('shared cache')
+    pf._FAILS.clear()
+    with pytest.raises(pf.Unmeasured):                   # an id nobody answered before stays unmeasured
+        pf.gaia_dr4_orbits([SID, 44], dead)
+
+
+def test_same_period_counts_one_two_or_half_the_orbit():
+    assert pf.same_period(2.612936, 1.3065) and pf.same_period(2.612936, 2.6130) and pf.same_period(2.0, 4.01)
+    assert not pf.same_period(2.612936, 4.928) and not pf.same_period(float('nan'), 1.0) and not pf.same_period(2.0, None)
