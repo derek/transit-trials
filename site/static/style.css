@@ -918,3 +918,37 @@ body.embed{padding:12px;margin:0}.embedfoot{margin:8px 0 0}
 .syswrap .sysnow { color: var(--muted); }
 .syswrap table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .syswrap th, .syswrap td { text-align: left; padding: 3px 8px 3px 0; vertical-align: top; }
+
+/* TESS vs Gaia page (learn/tess-vs-gaia/) */
+.gvt-hero { display: grid; gap: 20px; }
+.gvt-fig { margin: 0; padding: 14px; }
+.gvt-fig img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.gvt-fig figcaption { margin-top: 10px; color: var(--muted); font-size: .95rem; }
+.gvt-stats { margin-top: 0; }
+@media (max-width: 760px) { .gvt-stats { grid-template-columns: repeat(2, 1fr); } }
+.gvt-tl, .section figure { margin: 0; }
+.chart .gvt-snap { stroke: var(--s1); stroke-width: 1.4; opacity: .55; }
+.chart .gvt-hit { stroke: var(--bad); stroke-width: 3; }
+.chart .gvt-tess { fill: var(--s3); }
+.chart .gvt-err { stroke: var(--text); stroke-width: 1.6; }
+.swatch.gvt-sw-hit { background: var(--bad); } .swatch.gvt-sw-tess { background: var(--s3); } .swatch.gvt-sw-off { background: var(--card2); border: 1px solid var(--line); }
+.gvt-note { margin-top: 20px; border-left: 4px solid var(--warn); }
+.gvt-waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 420px; margin-bottom: 10px; }
+.gvt-waffle span { aspect-ratio: 1; border-radius: 5px; background: var(--card2); border: 1px solid var(--line); }
+.gvt-waffle span.on { background: var(--bad); border-color: var(--bad); }
+.gvt-table { border-collapse: collapse; width: 100%; margin-top: 24px; font-size: .95rem; }
+.gvt-table caption { text-align: left; margin-bottom: 6px; }
+.gvt-table th, .gvt-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.gvt-table th { color: var(--muted); font-weight: 600; font-size: .88rem; }
+.gvt-table .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gvt-next li { margin-bottom: .6em; }
+.gvt-tech h3 { margin-top: 0; }
+.gvt-scroll { overflow-x: auto; }
+.gvt-tl svg text { font-size: 13px; }
+@media (max-width: 600px) {
+  .gvt-table thead { display: none; }
+  .gvt-table tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .gvt-table td { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px; border: 0; padding: 3px 0; text-align: left; }
+  .gvt-table td.n { text-align: left; }
+  .gvt-table td::before { content: attr(data-l); color: var(--muted); font-size: .85rem; }
+}

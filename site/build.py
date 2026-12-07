@@ -1810,6 +1810,101 @@ def load_curiosities(runs, path=None):
     return items
 
 
+GVT_STAR = 99146025          # the lead example on the TESS vs Gaia page (TTS-0224)
+
+
+def _btjd_year(t):
+    """TESS time (BTJD = JD - 2457000; JD 2457000 is 8 Dec 2014, noon) as a decimal year."""
+    return 2014 + (341.5 / 365.25) + t / 365.25
+
+
+def _separate_dips(times, gap=1.0):
+    """How many separate dips a set of in-dip times belongs to (times more than `gap` days apart = separate)."""
+    ts = sorted(times)
+    return sum(1 for i, t in enumerate(ts) if i == 0 or t - ts[i - 1] > gap)
+
+
+def load_gaia_vs_tess(curiosities, root=None):
+    """Numbers for learn/tess-vs-gaia/, read from the searches' own result files (never typed in by hand).
+    TTS-0224 (one star), the pooled Gaia vs TESS numbers (TTS-0186 to TTS-0208), TTS-0225 (dip counts) and
+    TTS-0226 (free TESS search of the 40 three-dip stars)."""
+    root = root or ROOT
+    rd = lambda *p: json.load(open(os.path.join(root, *p), encoding='utf-8'))
+    one = rd('searches', 'TTS-0224', 'data', 'h0192_result.json')
+    eph = rd('searches', 'TTS-0224', 'data', 'tess_ephemeris.json')
+    with open(os.path.join(root, 'searches', 'TTS-0224', 'data', 'gaia_epochs_phased.csv'), encoding='utf-8') as fh:
+        snaps = list(csv.DictReader(fh))
+    with open(os.path.join(root, 'searches', 'TTS-0224', 'data', 'gaia_vari_planetary_transit.csv'), encoding='utf-8') as fh:
+        gaia_row = next(csv.DictReader(fh))
+    pooled = rd('ops', 'astrobot', 'dr4_scout', 'gaia_vs_tess', 'summary.json')
+    with open(os.path.join(root, 'ops', 'astrobot', 'dr4_scout', 'gaia_troi_not_on_nasa_toi_lists.csv'), encoding='utf-8') as fh:
+        unlisted = sum(1 for _ in csv.DictReader(fh))
+    count = rd('searches', 'TTS-0225', 'data', 'h0224_result.json')
+    free = rd('searches', 'TTS-0226', 'data', 'q0109_result.json')
+    null = rd('searches', 'TTS-0226', 'data', 'null_result.json')
+    with open(os.path.join(root, 'searches', 'TTS-0226', 'data', 'signals.csv'), encoding='utf-8') as fh:
+        sigs = list(csv.DictReader(fh))
+
+    # Timeline: every Gaia snapshot (the ones inside a TESS-predicted dip marked), and each stretch of TESS data
+    # (dips TESS timed, grouped where there is a gap of more than 20 days).
+    gaia_pts = [{'year': _btjd_year(float(s['btjd'])), 'hit': s['tess_in'] == 'True'} for s in snaps]
+    hits = sorted({round(p['year'], 2) for p in gaia_pts if p['hit']})
+    dips = sorted(d['tmid'] for d in eph['dips'])
+    spans, start, prev = [], dips[0], dips[0]
+    for t in dips[1:]:
+        if t - prev > 20:
+            spans.append((start, prev))
+            start = t
+        prev = t
+    spans.append((start, prev))
+    y0, y1 = 2014.5, 2026.5
+    W, H, ml, mr = 560, 170, 14, 14
+    X = lambda y: ml + (W - ml - mr) * (y - y0) / (y1 - y0)
+    tl = {'W': W, 'H': H, 'years': [{'x': round(X(y), 1), 'label': str(y)} for y in range(2015, 2027)],
+          'gaia': [{'x': round(X(p['year']), 1), 'hit': p['hit']} for p in gaia_pts],
+          'tess': [{'x': round(X(_btjd_year(a)) - 2, 1), 'w': round(max(4, X(_btjd_year(b)) - X(_btjd_year(a)) + 4), 1)} for a, b in spans],
+          'gaia_x': (round(X(_btjd_year(min(float(s['btjd']) for s in snaps))), 1), round(X(_btjd_year(max(float(s['btjd']) for s in snaps))), 1)),
+          'n_hit_dips': _separate_dips(float(s['btjd']) for s in snaps if s['tess_in'] == 'True')}
+
+    # The 4 of 40 stars whose TESS dips Gaia's dips land on, from TTS-0226's signal table.
+    status = {99146025: 'Too big for a planet; the star of this page', 21618684: 'Already on a published list (T16) at this rhythm',
+              402792725: 'Fails a cheap vetting test (dip depth varies)', 160551250: 'Fails a cheap vetting test; weakest match'}
+    on = []
+    for tic in free['stars_on_rhythm']:
+        r = next(r for r in sigs if int(r['tic']) == tic and r['on_rhythm'] == 'True')
+        on.append({'tic': tic, 'gaia': r['gaia'], 'gaia_P': float(r['gaia_period']), 'tess_P': float(r['P']),
+                   'chance': float(r['chance_per_dip']), 'status': status[tic]})
+    n_on = free['n_on']
+    waffle = [{'on': i < n_on} for i in range(free['stars'])]
+
+    def pct(k, n):
+        return round(100 * k / n)
+
+    nd, dp = count['non_dippers'], count['dippers']
+    curio = next((c for c in curiosities if str(GVT_STAR) in str(c.get('star', ''))), None)
+    return {
+        'one': {'tic': GVT_STAR, 'gaia_id': 'Gaia-TROI-01004', 'gaia_P': float(gaia_row['transit_period']), 'tess_P': one['tess_P'],
+                'ratio': one['gaia_period_over_tess'], 'n_snaps': one['n_epochs'], 'n_hit': one['gaia_in_on_tess_window'],
+                'n_hit_dips': tl['n_hit_dips'], 'chance': one['chance_per_point'], 'odds': round(1 / one['chance_per_point'] ** tl['n_hit_dips'], -3),
+                'n_dips_tess': eph['n_dips_timed'], 'tess_depth': one['tess_depth_ppt'], 'gaia_depth': one['their_mean_drop_ppt'],
+                'outside': one['outside_n'], 'hits_years': hits},
+        'timeline': tl,
+        'pooled': {'unlisted': unlisted, 'clean': pooled['clean_list'], 'measured': pooled['clean_measured'], 'dips': pooled['dips'],
+                   'dips_ci': pooled['dips_ci95'], 'no_dip': pooled['clean_measured'] - pooled['dips'], 'outcomes': pooled['outcomes']},
+        'count': {'nd_k': nd['k'], 'nd_n': nd['n'], 'nd_pct': pct(nd['k'], nd['n']), 'nd_lo': round(100 * nd['lo']), 'nd_hi': round(100 * nd['hi']),
+                  'd_k': dp['k'], 'd_n': dp['n'], 'd_pct': pct(dp['k'], dp['n']), 'd_lo': round(100 * dp['lo'], 1), 'd_hi': round(100 * dp['hi']),
+                  'ratio': count['ratio']},
+        'free': {'n': free['stars'], 'on': n_on, 'lo': round(100 * free['ci95'][0]), 'hi': round(100 * free['ci95'][1]),
+                 'pct': pct(n_on, free['stars']), 'fk': free['fakes_gaia_depth']['found'], 'fn': free['fakes_gaia_depth']['tried'],
+                 'fpct': pct(free['fakes_gaia_depth']['found'], free['fakes_gaia_depth']['tried']),
+                 'small_k': free['fakes_1_4_re']['found'], 'small_n': free['fakes_1_4_re']['tried'], 'stars_on': on},
+        'null': {'k': null['3 dips, no TESS dip']['k'], 'n': null['3 dips, no TESS dip']['n'],
+                 'ref_k': null['4+ dips, TESS dip']['k'], 'ref_n': null['4+ dips, TESS dip']['n']},
+        'waffle': waffle,
+        'curiosity': curio,
+    }
+
+
 def searched_runs(runs):
     """The runs that count as stars searched on the homepage: light-curve searches of fresh stars
     that have run. Both the headline count and the stars-a-day figure use this one list."""
@@ -2019,6 +2114,9 @@ LEARN = [
          'blurb': 'What Strong candidate, Vetted and Ruled out mean, and the 1.5% bar for the top step.'},
         {'slug': 'glossary', 'template': 'glossary.html', 'title': 'Glossary',
          'blurb': 'Plain meanings for the words used across the site.'}]},
+    {'title': 'Stories from the data', 'topics': [
+        {'slug': 'tess-vs-gaia', 'template': 'tess_vs_gaia.html', 'title': 'TESS vs Gaia',
+         'blurb': 'Two space telescopes, one list of dimming stars. When Gaia caught only three dips, how often was it right?'}]},
     {'title': 'How a find is tested', 'topics': [
         {'slug': 'vetting-tests', 'template': 'vetting_tests.html', 'title': 'Vetting tests',
          'blurb': 'Each test, the question it asks, and what a failure looks like.'},
@@ -2210,7 +2308,11 @@ def build():
     extra = {'pipeline': {'tk': toolkit}, 'safeguards': {'gates': load_gates(), 'tk': toolkit}, 'limits': {'tk': toolkit},
              'vetting-tests': {'used_tests': env_used}, 'test-grid': {'matrix': matrix}, 'data': {'src': sources},
              'ai-disclosure': {'models': ai_models_used()},
-             'sharing': {'pubstates': pubstates}, 'spot-the-planet': {'game': load_spot_game(tests)}}
+             'sharing': {'pubstates': pubstates}, 'spot-the-planet': {'game': load_spot_game(tests)},
+             'tess-vs-gaia': {'gvt': load_gaia_vs_tess(curiosities)}}
+    # The TTS-0224 picture leads the TESS vs Gaia page.
+    os.makedirs(os.path.join(OUT, 'learn', 'tess-vs-gaia'), exist_ok=True)
+    shutil.copy(os.path.join(ROOT, 'searches', 'TTS-0224', 'figure.png'), os.path.join(OUT, 'learn', 'tess-vs-gaia', 'tic99146025.png'))
     learn = copy.deepcopy(LEARN)
     topics = [t for g in learn for t in g['topics'] if not t.get('href')]
     for i, t in enumerate(topics):
