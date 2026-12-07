@@ -192,7 +192,8 @@ section 3b as a suggestion; it becomes a gate only through a DIPLO science relea
   included). Run `python3 tools/prefilter.py sample.csv --out searches/TTS-NNNN/data` (needs a `tic` column; ~1.5 min
   for 30 stars) and search the stars in `to_hunt.csv`, "unlisted" ones first, then "unlisted, partly unmeasured" ones.
   Keep `already_listed.csv` and `prefilter_sources.json` in the search folder, and say in the README which lists were
-  not measured. Search a listed star only on purpose, labelled as a check of a known object. In the B28 list, 10 of the
+  not measured. A `known_binary` entry (a Gaia binary-star orbit) is only a flag in a planet hunt: the star is
+  still searched, since a planet can orbit a pair, but a signal at the orbit's period (or 2x, 1/2) is the pair's eclipse. Search a listed star only on purpose, labelled as a check of a known object. In the B28 list, 10 of the
   36 stars that dipped were already on T16 or another list; the pre-filter flags all 10 (PR #528).
 - **Light curves: `tools/hunt_kit.py`** (6 Dec 2026). `hunt_kit.py sources sample.csv` says which stars have a TESS-SPOC
   or QLP light curve; `hunt_kit.py tesscut data/sources.json` makes our own full-frame light curves for the rest, with the
@@ -317,7 +318,8 @@ are kept in `site/content/curiosities.yaml` (shown on the site's Curiosities pag
 
 **Logging one (any hunt).** When your run rules out a signal that is still odd, add an entry in the same PR:
 - Only if something is unexplained or unlisted: a star that VSX or an eclipsing-pair list already has at the same period is
-  not a curiosity. At most two per run; pick the oddest.
+  not a curiosity, nor is one with a Gaia binary-star orbit at the same period (1x, 2x or 1/2; the pre-filter's
+  `known_binary` column, `--skip-binaries`). At most two per run; pick the oddest.
 - `python3 tools/curiosities.py next` gives the id. Fill every field (the file header explains them): what was seen with
   the numbers, the one question a follow-up should answer, the file that shows it, which catalogues were checked and which
   copy answered (or "Not checked"), and `size` (small = fits one run with data in the cache).
@@ -327,7 +329,9 @@ are kept in `site/content/curiosities.yaml` (shown on the site's Curiosities pag
 **Following one up (the claimed run).** `next` gives a curiosity id (C-NNNN) in slot 1; claim it like any file
 (`claim C-NNNN --session <id> --pr` adds `hunts/claims/C-NNNN.md`). Its own search folder `searches/TTS-NNNN/` and runs.yaml entry, as for any hunt.
 Cheapest first:
-1. **Is it already known?** VSX, SIMBAD, the Gaia DR3 variability tables (`vari_classifier_result`,
+1. **Is it already known?** Start with `python3 tools/prefilter.py star.csv --out searches/TTS-NNNN/data --skip-binaries`
+   (a `tic` column, and `period` = the curiosity's period): its `known_binary` column shows any Gaia DR3 or DR4
+   binary-star orbit, marked "same period as the signal" at 1x, 2x or 1/2 (7 Dec 2026, finding F-0019). Then VSX, SIMBAD, the Gaia DR3 variability tables (`vari_classifier_result`,
    `vari_eclipsing_binary`), the TESS eclipsing-binary lists (Prsa 2022, TESS Ten Thousand), ASAS-SN and ZTF variable
    lists, and `tools/literature.py`, within about 2 arcminutes. Use another copy when one is down (VizieR Harvard,
    HEASARC) and say which answered. A match at the same period (or 2x, 1/2) is **already known**: name the catalogue.

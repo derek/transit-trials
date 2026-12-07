@@ -26,12 +26,21 @@ Lists read, per star (each with a second copy when the first does not answer; th
      every VizieR catalogue near the star and counts tables whose title names planets, transits or eclipsing
      binaries (about 90 s a star, so off by default).
   4. SIMBAD (Strasbourg TAP, then Harvard TAP): object type planet (Pl, Pl?) or eclipsing binary (EB*, EB?).
+  5. Gaia binary-star orbits (added 7 Dec 2026, finding F-0019: two curiosity follow-ups in a row, TTS-0221 and
+     TTS-0227, were each settled by one Gaia orbit at the eclipse period): Gaia DR4 `nss_two_body_orbit` (every
+     solution type; Heidelberg TAP, then ESA TAP, then the answers this tool saved earlier in the shared cache) and
+     Gaia DR3's two-body orbits (VizieR I/357 tbo* tables, Harvard then Strasbourg, then ESA's gaiadr3 TAP). These
+     go in the `known_binary` column with the orbit's period (and "same period as the signal" when the star list has
+     a `period` within 1% of 1x, 2x or 1/2 of it). By default they are FLAGS ONLY: a planet can orbit a pair, so a
+     planet hunt still searches the star. `--skip-binaries` (curiosity follow-ups and curiosity logging) counts a
+     known binary as "listed", so the run is not spent re-identifying a known pair.
 
 A list that could not be read on any copy makes that star's answer partly UNMEASURED: it is never treated as
 "not listed". Such stars are hunted after the fully checked unlisted stars, and their status says which lists
 were missing, so a survivor's novelty is re-checked before any claim.
 
     python3 tools/prefilter.py stars.csv --out searches/TTS-NNNN/data
+    python3 tools/prefilter.py stars.csv --out searches/TTS-NNNN/data --skip-binaries   # curiosities
     # stars.csv needs a `tic` column; `ra`, `dec` (degrees) and `period` (days) are used when present.
     # Writes prefilter.csv (every star), to_hunt.csv (unlisted first), already_listed.csv, prefilter_sources.json.
 """
@@ -70,6 +79,15 @@ GAIA_LISTS = {
                         'Gaia DR4 wobble planet/low-mass companion candidate'),
 }
 
+# Gaia DR3 two-body orbit tables on VizieR (catalogue I/357), table -> Gaia solution type. Any row = a known pair.
+GAIA_DR3_ORBIT_TABLES = {
+    'I/357/tbosb1': 'SB1', 'I/357/tbosb1c': 'SB1C', 'I/357/tbosb2': 'SB2', 'I/357/tbosb2c': 'SB2C',
+    'I/357/tboeb': 'EclipsingBinary', 'I/357/tboes': 'EclipsingSpectro', 'I/357/tboasb1c': 'AstroSpectroSB1',
+    'I/357/tbooc': 'Orbital', 'I/357/tbooac': 'OrbitalAlternative', 'I/357/tbooavc': 'OrbitalAlternativeValidated',
+    'I/357/tbootsc': 'OrbitalTargetedSearch', 'I/357/tbootsvc': 'OrbitalTargetedSearchValidated',
+}
+SAME_PERIOD_TOL = 0.01       # a signal within 1% of 1x, 2x or 1/2 the orbit's period is "the same period"
+
 # VizieR table titles that make a row there "already listed". Fixed once, before running on any hunt list.
 LISTED_TITLE = re.compile(r'planet|transit|eclips|\bEBs?\b|\bTOIs?\b|exoplanet', re.I)
 NOT_LISTED_TITLE = re.compile(r'nebula|unvetted|target list|input catalog|targets? (?:list|observed)|'
@@ -107,8 +125,9 @@ def _try_copies(copies, fn):
     raise Unmeasured('; '.join(errs))
 
 
-def tap_csv(url, query, get=requests.post, timeout=TIMEOUT):
-    """Run one ADQL query on a TAP service; return a pandas DataFrame. An error page raises."""
+def tap_csv(url, query, get=requests.post, timeout=TIMEOUT, need=()):
+    """Run one ADQL query on a TAP service; return a pandas DataFrame. An error page, or an answer without the
+    columns in `need`, raises."""
     import pandas as pd
     r = get(url, data={'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'csv', 'QUERY': query}, timeout=timeout)
     if getattr(r, 'status_code', 200) != 200:
@@ -116,7 +135,11 @@ def tap_csv(url, query, get=requests.post, timeout=TIMEOUT):
     text = r.text
     if text.lstrip().startswith('<'):
         raise ValueError('not a CSV answer: ' + re.sub(r'\s+', ' ', text[:160]))
-    return pd.read_csv(io.StringIO(text))
+    df = pd.read_csv(io.StringIO(text))
+    lost = [c for c in need if c not in df.columns]
+    if lost:
+        raise ValueError('answer lacks column(s) ' + ', '.join(lost))
+    return df
 
 
 # ---------------------------------------------------------------- Gaia DR4
@@ -180,6 +203,104 @@ def gaia_ebs(source_ids, post=requests.post):
         for s, f in zip(df['source_id'], df['frequency']):
             found[int(s)] = (1.0 / f) if f and f == f else float('nan')
     return found, '+'.join(sorted(copies)) or 'no query needed'
+
+
+# ---------------------------------------------------------------- Gaia binary-star orbits
+
+def _orbit_cache_path():
+    d = _cache_dir()
+    return os.path.join(d, 'nss_two_body_orbit_answers.json') if d else None
+
+
+def _orbit_cache_load():
+    path = _orbit_cache_path()
+    if path and os.path.exists(path):
+        try:
+            with open(path) as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return {}
+    return {}
+
+
+def _orbit_cache_save(answers, copy):
+    """Keep every DR4 orbit answer (found or not) so a later run can use it when both TAP copies are down."""
+    path = _orbit_cache_path()
+    if not path:
+        return
+    old = _orbit_cache_load()
+    for sid, orbits in answers.items():
+        old[str(sid)] = dict(orbits=orbits, copy=copy, fetched=_now())
+    tmp = path + '.%d.tmp' % os.getpid()
+    try:
+        with open(tmp, 'w') as f:
+            json.dump(old, f)
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
+def gaia_dr4_orbits(source_ids, post=requests.post, cache=True):
+    """({source_id: [(solution_type, period)]}, copy) from Gaia DR4 nss_two_body_orbit, 400 ids a query. When no TAP
+    copy answers, ids answered before (shared cache) are used; any id still unanswered raises Unmeasured."""
+    ids = sorted({int(x) for x in source_ids})
+    found, copies = {i: [] for i in ids}, set()
+    try:
+        for i in range(0, len(ids), 400):
+            chunk = ids[i:i + 400]
+            q = ('SELECT source_id, solution_type, period FROM gaiadr4.nss_two_body_orbit WHERE source_id IN (%s)'
+                 % ', '.join(str(x) for x in chunk))
+            df, copy = _try_copies(GAIA_TAP, lambda url: tap_csv(url, q, post, need=('source_id', 'solution_type', 'period')))
+            copies.add(copy)
+            for sid, typ, per in zip(df['source_id'], df['solution_type'], df['period']):
+                found[int(sid)].append((str(typ).strip('"'), float(per) if per == per else float('nan')))
+    except Unmeasured as e:
+        saved = _orbit_cache_load() if cache else {}
+        if ids and all(str(i) in saved for i in ids):
+            return ({i: [tuple(o) for o in saved[str(i)]['orbits']] for i in ids},
+                    'shared cache (answers saved by earlier runs; TAP down: %s)' % str(e)[:120])
+        raise
+    copy = '+'.join(sorted(copies)) or 'no query needed'
+    if cache and ids:
+        _orbit_cache_save(found, copy + ' TAP')
+    return found, copy
+
+
+def gaia_dr3_orbits(ra, dec, radius=RADIUS_ARCSEC, get=requests.get, post=requests.post):
+    """([(solution_type, period)], copy) from Gaia DR3's two-body orbits within radius: VizieR I/357 (Harvard, then
+    Strasbourg), then ESA's gaiadr3.nss_two_body_orbit TAP (the same DR3 table; Heidelberg serves only DR4)."""
+    params = {'-c': f'{ra:.6f} {dec:+.6f}', '-c.rs': radius, '-out.max': 5,
+              '-source': ' '.join(GAIA_DR3_ORBIT_TABLES)}
+    try:
+        tables, copy = _vizier_query(params, get)
+        out = []
+        for name, cat, title, rows in tables:
+            if name in GAIA_DR3_ORBIT_TABLES:
+                for r in rows:
+                    per = (r.get('Per') or '').strip()
+                    out.append((GAIA_DR3_ORBIT_TABLES[name], float(per) if per else float('nan')))
+        return out, copy
+    except Unmeasured as e1:
+        q = ("SELECT nss_solution_type, period FROM gaiadr3.nss_two_body_orbit WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), "
+             "CIRCLE('ICRS', %.7f, %.7f, %.7f))" % (ra, dec, radius / 3600.0))
+        try:
+            df, copy = _try_copies(GAIA_TAP[1:], lambda url: tap_csv(url, q, post, need=('nss_solution_type', 'period')))
+        except Unmeasured as e2:
+            raise Unmeasured(f'{e1}; {e2}')
+        return [(str(t).strip('"'), float(p) if p == p else float('nan'))
+                for t, p in zip(df['nss_solution_type'], df['period'])], copy + ' TAP (gaiadr3)'
+
+
+def same_period(p_orbit, p_signal, tol=SAME_PERIOD_TOL):
+    """True when the signal's period is within tol of 1x, 2x or 1/2 of the orbit's (an eclipsing pair shows two
+    eclipses per orbit, so its dips can come every half orbit)."""
+    try:
+        p_orbit, p_signal = float(p_orbit), float(p_signal)
+    except (TypeError, ValueError):
+        return False
+    if not (p_orbit > 0 and p_signal > 0):
+        return False
+    return any(abs(p_signal / (k * p_orbit) - 1) < tol for k in (1.0, 2.0, 0.5))
 
 
 # ---------------------------------------------------------------- VizieR
@@ -329,10 +450,11 @@ def tic_positions(tics, get=requests.get, workers=4):
 # ---------------------------------------------------------------- one star
 
 def check_star(tic, ra, dec, gaia, known_for_star=None, get=requests.get, post=requests.post, radius=RADIUS_ARCSEC,
-               wide=False):
+               wide=False, period=None, skip_binaries=False):
     """Every list for one star. `gaia` = dict(transit=df, compact=df, wobble=df, ebs=dict or None) from prepare_gaia.
     Returns dict(tic, ra, dec, listed: list, notes: list, unmeasured: list, sources: dict)."""
-    out = dict(tic=int(tic), ra=ra, dec=dec, listed=[], notes=[], unmeasured=[], sources={}, gaia_source_id='')
+    out = dict(tic=int(tic), ra=ra, dec=dec, listed=[], notes=[], unmeasured=[], sources={}, gaia_source_id='',
+               binary=[])
     # 1. NASA + published TESS lists through DIPLO
     if known_for_star is None:
         out['unmeasured'].append('NASA/TOI/CTOI/T16 (DIPLO not importable)')
@@ -397,6 +519,29 @@ def check_star(tic, ra, dec, gaia, known_for_star=None, get=requests.get, post=r
                 out['listed'].append(f'SIMBAD {mid} [{ot}]')
     except Unmeasured as e:
         out['unmeasured'].append(f'SIMBAD ({str(e)[:160]})')
+    # 5. Gaia binary-star orbits (a flag; "listed" only with skip_binaries)
+    def orbit_label(release, typ, per):
+        lab = f'Gaia {release} {typ} orbit P={per:.5g} d'
+        if period is not None and same_period(per, period):
+            lab += ' (same period as the signal)'
+        return lab
+    missing = []
+    orbits = gaia.get('orbits')
+    if orbits is None:
+        missing.append('Gaia DR4 orbits')
+    elif out['gaia_source_id']:
+        out['binary'] += [orbit_label('DR4', t, p) for t, p in orbits.get(int(out['gaia_source_id']), [])]
+    try:
+        o3, copy = gaia_dr3_orbits(ra, dec, radius, get, post)
+        out['sources']['gaia_dr3_orbits'] = copy
+        out['binary'] += [orbit_label('DR3', t, p) for t, p in o3]
+    except Unmeasured as e:
+        missing.append(f'Gaia DR3 orbits ({str(e)[:120]})')
+    if skip_binaries:
+        out['listed'] += out['binary']
+        out['unmeasured'] += missing
+    elif missing:
+        out['notes'] += ['known-binary check not measured: ' + m for m in missing]
     return out
 
 
@@ -417,7 +562,8 @@ def status_of(r):
     return 'unlisted' if not r['unmeasured'] else 'unlisted, partly unmeasured'
 
 
-def run(stars, known_for_star=None, get=requests.get, post=requests.post, workers=4, cache=True, wide=False):
+def run(stars, known_for_star=None, get=requests.get, post=requests.post, workers=4, cache=True, wide=False,
+        skip_binaries=False):
     """stars: DataFrame with tic (+ ra, dec, period when known). Returns (results DataFrame, sources dict)."""
     import pandas as pd
     _FAILS.clear(); _CONES.clear()
@@ -452,14 +598,22 @@ def run(stars, known_for_star=None, get=requests.get, post=requests.post, worker
         gaia['ebs'], sources['gaia_dr4_eclipsing_binary'] = gaia_ebs(near_ids, post)
     except Unmeasured as e:
         gaia['ebs'], sources['gaia_dr4_eclipsing_binary'] = None, 'UNMEASURED ' + str(e)[:200]
+    try:
+        gaia['orbits'], sources['gaia_dr4_orbits'] = gaia_dr4_orbits(near_ids, post, cache)
+    except Unmeasured as e:
+        gaia['orbits'], sources['gaia_dr4_orbits'] = None, 'UNMEASURED ' + str(e)[:200]
+    sources['skip_binaries'] = skip_binaries
+    periods = stars['period'] if 'period' in stars else [None] * len(stars)
     rows = []
     with cf.ThreadPoolExecutor(workers) as ex:
-        futs = [ex.submit(check_star, t, ra, dec, gaia, known_for_star, get, post, RADIUS_ARCSEC, wide)
-                for t, ra, dec in zip(stars['tic'], stars['ra'], stars['dec'])]
+        futs = [ex.submit(check_star, t, ra, dec, gaia, known_for_star, get, post, RADIUS_ARCSEC, wide,
+                          (None if p is None or p != p else p), skip_binaries)
+                for t, ra, dec, p in zip(stars['tic'], stars['ra'], stars['dec'], periods)]
         for f in futs:
             rows.append(f.result())
     res = pd.DataFrame([dict(tic=r['tic'], status=status_of(r), listed_on=' | '.join(r['listed']),
                              notes=' | '.join(r['notes']), unmeasured=' | '.join(r['unmeasured']),
+                             known_binary=' | '.join(r['binary']),
                              gaia_dr4_source_id=r['gaia_source_id'],
                              copies_used=json.dumps({k: v for k, v in r['sources'].items() if k != 'nasa'}))
                         for r in rows])
@@ -496,6 +650,8 @@ def main(argv=None):
     ap.add_argument('--out', required=True, help='folder for prefilter.csv, to_hunt.csv, already_listed.csv')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--wide', action='store_true', help='also read every VizieR catalogue near each star (~90 s a star)')
+    ap.add_argument('--skip-binaries', action='store_true',
+                    help='count a Gaia DR3/DR4 binary-star orbit as "listed" (curiosities); default: flag only')
     a = ap.parse_args(argv)
     stars = pd.read_csv(a.stars)
     if 'tic' not in stars:
@@ -503,12 +659,14 @@ def main(argv=None):
             if c in stars:
                 stars = stars.rename(columns={c: 'tic'}); break
     stars = stars[pd.to_numeric(stars['tic'], errors='coerce').notna()]
-    res, sources = run(stars, _known_for_star(), workers=a.workers, wide=a.wide)
+    res, sources = run(stars, _known_for_star(), workers=a.workers, wide=a.wide, skip_binaries=a.skip_binaries)
     sources['vizier_wide'] = a.wide
     res = write(res, sources, a.out)
     n = res['status'].value_counts().to_dict()
     print('prefilter: %d stars: %d unlisted, %d unlisted but partly unmeasured, %d already listed -> %s'
           % (len(res), n.get('unlisted', 0), n.get('unlisted, partly unmeasured', 0), n.get('listed', 0), a.out))
+    nb = int((res['known_binary'].fillna('') != '').sum())
+    print('  known binary (Gaia orbit): %d star(s)%s' % (nb, ', counted as listed' if a.skip_binaries else ', flagged only'))
     for k, v in sources.items():
         print('  %s: %s' % (k, v))
 
