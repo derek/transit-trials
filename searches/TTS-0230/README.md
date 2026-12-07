@@ -1,4 +1,4 @@
-# TTS-0229: Curiosity C-0012, do Gaia's speed measurements show TIC 99146025's dip comes from a second star?
+# TTS-0230: Curiosity C-0012, do Gaia's speed measurements show TIC 99146025's dip comes from a second star?
 
 **Result: yes, it is two stars.** Gaia DR4 measured how fast TIC 99146025 (Gaia-TROI-01004) moves toward and away
 from us 84 times between September 2014 and November 2019. Searched on their own, with no TESS input, the speeds
@@ -23,7 +23,7 @@ Gaia's raw files rather than copy it, under a rule written before the fit (`data
    (`searches/TTS-0224/data/tess_ephemeris.json`) with an extra-scatter term; (d) the companion's mass from the swing,
    using the TIC v8.2 mass of the big star, 1.37 Sun masses with a 20% error (VizieR Harvard copy; the MAST catalogue
    service gave an empty answer), and an edge-on orbit (it eclipses). Output `data/rv_result.json`.
-3. `scripts/s03_figure.py`: `figure.png`. `scripts/s04_record.py`: verdicts rows (run `2026-12-07_curiosity-C-0012_bac95d`):
+3. `scripts/s03_figure.py`: `figure.png`. `scripts/s04_record.py`: verdicts rows (run `2026-12-07_curiosity-C-0012_cb64fc`):
    `gaia.dr4_rv_swing` fail (95% upper bound on K 29.5 km/s), `gaia.dr4_nss` information, and the verdict row.
 
 ## Numbers (`data/rv_result.json`)

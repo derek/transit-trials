@@ -2,7 +2,7 @@
 companion mass. Rule in data/RULE_WRITTEN_FIRST.md. Usage: s02_fit.py (from the repo root)."""
 import json, numpy as np, pyarrow.parquet as pq
 from scipy.optimize import minimize, brentq
-D = 'searches/TTS-0229/data/'
+D = 'searches/TTS-0230/data/'
 d = pq.read_table(D + 'gaia_dr4_epoch_rv_2931066178799941888.parquet').to_pandas()
 ok = d.rv_validity_flag & (d.outlier_status == 0) & d.radial_velocity.notna()
 t = d.obs_time_rv[ok].to_numpy() + 2455197.5 - 2457000.0          # BTJD (TCB vs TDB ~seconds, ignored)

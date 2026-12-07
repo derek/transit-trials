@@ -1,7 +1,7 @@
 """Figure: Gaia DR4 speeds folded on the TESS rhythm with the fitted wave, and the blind speed-only period search."""
 import json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, pyarrow.parquet as pq
 import importlib.util
-D = 'searches/TTS-0229/data/'; R = json.load(open(D + 'rv_result.json'))
+D = 'searches/TTS-0230/data/'; R = json.load(open(D + 'rv_result.json'))
 d = pq.read_table(D + 'gaia_dr4_epoch_rv_2931066178799941888.parquet').to_pandas()
 ok = d.rv_validity_flag & (d.outlier_status == 0) & d.radial_velocity.notna()
 t = d.obs_time_rv[ok].to_numpy() + 2455197.5 - 2457000.0; v = d.radial_velocity[ok].to_numpy(); e = d.radial_velocity_error[ok].to_numpy()
@@ -20,4 +20,4 @@ z = np.load('/tmp/rv/_plot.npz'); ax[1].plot(1/z['freqs'], z['pw'], lw=0.6, colo
 ax[1].axvline(P, color='#c93a1c', ls='--', lw=1); ax[1].text(P*1.05, 0.9*z['pw'].max(), 'TESS 3.015 d', color='#c93a1c', fontsize=9)
 ax[1].axhline(R['scrambled_p999'], color='grey', ls=':', lw=1); ax[1].text(0.32, R['scrambled_p999']+0.02, 'scrambled speeds: 1-in-1,000 level', fontsize=8, color='grey')
 ax[1].set_xlabel('period searched (days), speeds only, no TESS input'); ax[1].set_ylabel('share of scatter explained'); ax[1].set_title('Blind search of the speeds: strongest at %.4f d' % R['blind_best_P'])
-plt.tight_layout(); plt.savefig('searches/TTS-0229/figure.png', dpi=110); print('ok')
+plt.tight_layout(); plt.savefig('searches/TTS-0230/figure.png', dpi=110); print('ok')
