@@ -1,0 +1,17 @@
+{
+ "calibration": {"calibration/variability_v1.yaml (DIPLO, branch claude/project-thread-d6ww1f, commit e50a5ac)": "6b89356215e6e95df69916571a3b6726c723cb15623e24fa9ceab719875a147e"},
+ "command": ["searches/TTS-0237/scripts/run_set.py", "searches/TTS-0237/scripts/grade.py"],
+ "git_dirty": false,
+ "git_sha": "20ecae5567ad893410ccde090e1af9b3999c7fcc",
+ "inputs": {
+  "searches/TTS-0237/data/dev/sample.csv": "14dffca17b70e9de8292dc9b0b9f454cc510d697ba028b29b2a25421b1923b45",
+  "searches/TTS-0237/data/sealed/inputs.csv": "eb635903a5b58aebd15877ea1702f65602a63fcb2299b1562c5810f65ffbf6af",
+  "searches/TTS-0237/data/sealed/raw.jsonl": "1e8b226c480c3214ec9aba889c29fa78a01790275263ab1b97fed2fd56dbb5e8"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {"numpy": "2.5.5", "pyyaml": "6.0.3"},
+ "python": "3.13.18",
+ "sample": "pulse-sealed-185-stars",
+ "unmeasured": 12,
+ "utc": "2026-12-07T23:15:00Z"
+}
