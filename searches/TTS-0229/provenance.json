@@ -1,0 +1,55 @@
+{
+ "calibration": {
+  "/home/user/venv/lib/python3.13/site-packages/transit/_calibration/deep_tests_v14.yaml": "7249c9ff76f0a7d322faf14f9dff25c7645a9b5335fe63805044357d97bd2083",
+  "/home/user/venv/lib/python3.13/site-packages/transit/_calibration/single_transit_gates_v5.yaml": "669e85a858b5c37443e31b133d0fe697b53c34052c3994fa4c833436692a25ae"
+ },
+ "command": [
+  "-"
+ ],
+ "gaia_data": "ESA bulk Parquet files (NssTwoBodyOrbit, EpochAstrometryGoldenSample, EpochPhotometry, AllSourceRvs), read 7 Dec 2026",
+ "gates": "single_transit_gates_v5; deep_tests_v14 pixel test on the one survivor (no TRICERATOPS)",
+ "git_dirty": true,
+ "git_sha": "a2d65b737f635910dfc1f32ad3995d1de11eb62e",
+ "inputs": {
+  "searches/TTS-0229/data/events.csv": "7e7d311976eaca96a9f6e7daa4ab2997036aa236b20ec784b98eced083fe75e7",
+  "searches/TTS-0229/data/expected_per_star.csv": "3eb14d2fee89ad83c68f36c49edca19d148b23e83422694383420213b12d7072",
+  "searches/TTS-0229/data/fakes.csv": "0c105326961fadb045be6988057ae1e8a9b3dc3785e8233a44227aaf8e0eb6a0",
+  "searches/TTS-0229/data/lead_144818726/fitP_144818726.json": "0c11c25994077695d8a1a1fb77965bd2e017b2c80dbc87158a58ea7122ab3888",
+  "searches/TTS-0229/data/lead_144818726/fit_144818726.json": "57d81402cd3349224756e53db59620b2cbb5b46501ce5e07187c03e61dfe7ece",
+  "searches/TTS-0229/data/lead_144818726/gaia_all_source_rvs_144818726.json": "0f16fb5adbda18d16cfe6cfe9da4882556f17daa32371c2a8a72d75fc3619414",
+  "searches/TTS-0229/data/lead_144818726/gaia_epoch_astrometry.parquet": "03954cde7efe9f50f3d6e57f068ef3e3f1677a3e8916ea77f997def5a2bf12d5",
+  "searches/TTS-0229/data/lead_144818726/gaia_epoch_photometry_144818726.csv": "85e97aaa1207655cf11c3138e3d31e438db768a3328ef6e8a7f0295759a2da3d",
+  "searches/TTS-0229/data/lead_144818726/nasa_ffi_check.json": "0ca7a526edba7f3a8e15977bee55611354f3efb1391c42b2847cd07c56c872f3",
+  "searches/TTS-0229/data/lead_144818726/pixel_144818726.json": "03f79c2e7803be43c3ce5d7b8aeee3acebdcd8768ba64c3910e54cbbf8b6220c",
+  "searches/TTS-0229/data/lead_144818726/predict_144818726.json": "ecd77db1d96dffdd950626e7b50384a95e2333644167a156d91e061b7451d473",
+  "searches/TTS-0229/data/lead_144818726/shape_144818726.json": "dba42c6cbdcf52b616f3983e75a948c0424a50c5534c003115afc6e55f026acd",
+  "searches/TTS-0229/data/lead_144818726/submultiples_144818726.json": "e8cb722e0f81ea61da024ebe85086f162aa20afaca13e97b8f4c58babba3d66c",
+  "searches/TTS-0229/data/lead_144818726/tess_dip_lightcurve.csv": "bde9a57cb7ee5ce3e86b847954af8bc3ae31e3e62b7aae661e45bf66ac3c4901",
+  "searches/TTS-0229/data/not_searched_no_light_curve.csv": "b91d333592264e978b703507e1cfab143981a5ac8cb9ca934c10bcfccc11fe0f",
+  "searches/TTS-0229/data/run/gated.jsonl.gz": "1e9ab482d01b3df6f2baef481c18899fc47fdb06f3023095c5c78cbca9c282cc",
+  "searches/TTS-0229/data/run/inject.jsonl.gz": "844c5cf82cf57cfa29b51dedb5a50ea9d88bda221e0d2469984c0d59c19d2a00",
+  "searches/TTS-0229/data/run/search_all.jsonl.gz": "a9787e0d0669b56453a782d1eeb42c179973dcf213e81bcb095876fa195e1625",
+  "searches/TTS-0229/data/sample.csv": "43ea82b014ffbdc3f7148f7910f9a3df042121a90aa37085b6a82f0325a78aad"
+ },
+ "model": "claude-fable-5-2",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.11.2",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-wobble-single-dips",
+ "tess_data": "TESS-SPOC full-frame and QLP light curves, TESScut images (MAST) through lccache",
+ "unmeasured": 581,
+ "utc": "2026-12-07T08:21:24Z"
+}
