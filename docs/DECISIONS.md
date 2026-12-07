@@ -276,6 +276,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   search READMEs; findings count the searches that saw them. The ledger is frozen with a pointer; its text is in
   `hunts/archive/`.
 
+- **DIPLO is a tool anyone can clone** (Derek, 6 Dec 2026: "Diplo is a tool, with the idea that it can be cloned by
+  anyone"). Anything about how this project runs its work (schedulers, the hourly steward, hunt queues, coordination,
+  thread rules) lives here in Transit Trials, never in derek/diplo. DIPLO keeps the toolkit, its tests, its release
+  tooling and its roadmap. First applied to the DIPLO steward ([STEWARD.md](STEWARD.md), `tools/steward.py`), moved
+  out of DIPLO before it merged.
+
 ## Portability
 
 - **The project must survive losing its working system** (28 Nov 2026). Rules, decisions, the schedule,

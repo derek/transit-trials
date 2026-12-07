@@ -1,0 +1,182 @@
+"""The hourly DIPLO steward (tools/steward.py, docs/STEWARD.md): offline, no GitHub calls."""
+import datetime as dt
+import steward
+
+ideas = steward.ideas_mod
+
+NOW = dt.datetime(2026, 12, 7, 3, 0, tzinfo=dt.timezone.utc)
+ROADMAP = """
+| Stage | What it changes | State |
+| --- | --- | --- |
+| Now | [Pixels](docs/ideas/pixels.md) | Built |
+| Next | [Lockstep](docs/ideas/lock.md) | Built |
+| Next | [Peel](docs/ideas/peel.md) | Planned |
+| Next | [Spotlight](docs/ideas/spot.md) | Planned |
+| Next | [Kepler](docs/ideas/kepler.md) | Planned |
+| Ideas | Many | Not scheduled |
+"""
+
+
+def idea(path, **meta):
+    front = '\n'.join(f'{k}: {v}' for k, v in meta.items())
+    return ideas.parse(f'---\n{front}\n---\n\nSummary.\n', path)
+
+
+def all_ideas(**extra):
+    out = {p: idea(p, **m) for p, m in {
+        'docs/ideas/pixels.md': dict(status='now', code_name='Mosaic', pr=139),
+        'docs/ideas/lock.md': dict(status='next', code_name='Lockstep', pr=127),
+        'docs/ideas/peel.md': dict(status='next', code_name='Peel', findings='F-0012'),
+        'docs/ideas/spot.md': dict(status='next', findings='F-0013'),
+        'docs/ideas/kepler.md': dict(status='next'),
+        'docs/ideas/old.md': dict(status='now', code_name='Clearing', pr=146),
+        'docs/ideas/rest.md': dict(status='shelved', findings='F-0010'),
+    }.items()}
+    out.update(extra)
+    return out
+
+
+def pr(n, hours=1, draft=False, title='feat: x', ref='claude/x', labels=()):
+    t = (NOW - dt.timedelta(hours=hours)).isoformat()
+    return {'number': n, 'title': title, 'draft': draft, 'created_at': t, 'updated_at': t, 'head': {'ref': ref},
+            'labels': [{'name': x} for x in labels]}
+
+
+SHIPPED = steward.shipped_names(['DIPLO 0.11.1', 'DIPLO 0.11.0 "Clearing"', 'DIPLO 0.10.0 "Shutter"'])
+
+
+def test_shipped_names_reads_release_titles():
+    assert SHIPPED == {'Clearing': '0.11.0', 'Shutter': '0.10.0'}
+
+
+def test_shipped_idea_needs_bookkeeping_and_is_not_in_flight():
+    ids = all_ideas()
+    assert steward.bookkeeping(ids, SHIPPED) == [('docs/ideas/old.md', 'Clearing', '0.11.0')]
+    flight = steward.in_flight(ids, [pr(139), pr(127)], {}, {}, SHIPPED, NOW)
+    assert 'docs/ideas/old.md' not in flight
+    assert set(flight) == {'docs/ideas/pixels.md', 'docs/ideas/lock.md'}
+
+
+def test_open_pr_editing_an_idea_file_counts_as_in_flight():
+    flight = steward.in_flight(all_ideas(), [pr(150)], {150: ['docs/ideas/spot.md', 'tools/x.py']}, {}, SHIPPED, NOW)
+    assert flight['docs/ideas/spot.md'].startswith('pull request #150')
+    docs_only = steward.in_flight(all_ideas(), [pr(157)], {157: ['docs/ideas/spot.md', 'ROADMAP.md']}, {}, SHIPPED, NOW)
+    assert 'docs/ideas/spot.md' not in docs_only
+
+
+def test_release_pr_does_not_put_ideas_in_flight():
+    rel = pr(156, ref='release-please--branches--main')
+    flight = steward.in_flight(all_ideas(), [rel], {156: ['docs/ideas/kepler.md']}, {}, SHIPPED, NOW)
+    assert 'docs/ideas/kepler.md' not in flight
+
+
+def test_start_takes_top_next_not_in_flight_only_when_a_slot_is_free():
+    ids = all_ideas()
+    flight = steward.in_flight(ids, [pr(139), pr(127)], {}, {}, SHIPPED, NOW)
+    assert steward.to_start(ROADMAP, ids, flight) == [('docs/ideas/peel.md', 'Peel', 'Peel')]
+    three = steward.in_flight(ids, [pr(139), pr(127), pr(150)], {150: ['docs/ideas/spot.md', 'tools/transit/pixel.py']}, {}, SHIPPED, NOW)
+    assert steward.to_start(ROADMAP, ids, three) == []
+
+
+def test_started_item_stays_in_flight_until_its_pr_opens_then_expires():
+    ids = all_ideas()
+    recent = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=5)).isoformat()}
+    assert 'docs/ideas/peel.md' in steward.in_flight(ids, [], {}, recent, SHIPPED, NOW)
+    stale = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=72)).isoformat()}
+    assert 'docs/ideas/peel.md' not in steward.in_flight(ids, [], {}, stale, SHIPPED, NOW)
+
+
+def test_stuck_rules():
+    assert steward.stuck('derek/diplo', pr(1, hours=4), [], 'success', NOW).startswith('green but not merged')
+    assert steward.stuck('derek/diplo', pr(1, hours=2), [], 'success', NOW) is None
+    assert steward.stuck('derek/diplo', pr(1), [], 'failure', NOW) == 'a check failed'
+    assert steward.stuck('derek/diplo', pr(1), [], 'failure', NOW) is not None
+    assert steward.stuck('derek/diplo', pr(1, labels=['hold']), [], 'failure', NOW) is None
+    assert 'Derek' in steward.stuck('derek/diplo', pr(1), ['.github/workflows/x.yml'], 'pending', NOW)
+    assert steward.stuck('derek/diplo', pr(1, hours=60, draft=True), [], 'none', NOW).startswith('draft')
+    assert steward.stuck('derek/transit-trials', pr(1, hours=60, draft=True), [], 'none', NOW) is None
+    rel = pr(2, hours=7, title='chore(main): release 0.12.0', ref='release-please--x')
+    assert steward.stuck('derek/diplo', rel, [], 'pending', NOW).startswith('release pull request')
+
+
+def test_checks_state():
+    assert steward.checks_state([]) == 'none'
+    assert steward.checks_state([{'status': 'completed', 'conclusion': 'success'},
+                                 {'status': 'in_progress', 'conclusion': None}]) == 'pending'
+    assert steward.checks_state([{'status': 'completed', 'conclusion': 'failure'}]) == 'failure'
+    assert steward.checks_state([{'status': 'completed', 'conclusion': 'skipped'}]) == 'success'
+
+
+FINDING = """---
+id: F-0001
+title: 'Single-dip gates: cutoffs and checks that cost small planets'
+status: open
+gate: single_transit_gates
+seen_in:
+- TTS-0117
+- TTS-0042
+seen_count: 2
+fix: ''
+---
+- (TTS-0117) numbers here.
+"""
+
+
+def finding(**over):
+    meta, body = steward.split_front(FINDING)
+    meta.update(over)
+    meta['body'] = body
+    return meta
+
+
+def test_split_front_reads_lists_and_quotes():
+    meta, body = steward.split_front(FINDING)
+    assert meta['seen_in'] == ['TTS-0117', 'TTS-0042'] and meta['fix'] == [] and meta['seen_count'] == '2'
+    assert meta['title'].startswith('Single-dip') and body.strip().startswith('- (TTS-0117)')
+
+
+def test_findings_needing_ideas():
+    ids = all_ideas()
+    pick = lambda *fs, prs=(): [f['id'] for f in steward.findings_needing_ideas(list(fs), ids, list(prs))]  # noqa
+    assert pick(finding()) == ['F-0001']
+    assert pick(finding(seen_count='1')) == []                       # seen once: watch, not fix
+    assert pick(finding(gate='environment')) == []                   # Transit Trials' own tooling
+    assert pick(finding(status='done')) == []
+    assert pick(finding(fix='docs/ideas/x.md')) == []
+    assert pick(finding(id='F-0012')) == []                          # an idea file already names it
+    assert pick(finding(), prs=[pr(200, title='docs: new idea from hunt finding F-0001')]) == []
+
+
+def test_draft_idea_is_a_valid_idea_file():
+    f = finding()
+    text = steward.draft_idea(f, f['body'], '7 Dec 2026')
+    i = ideas.parse(text, 'docs/ideas/single-dip.md')
+    assert i['status'] == 'idea' and i['kind'] == 'science' and i['findings'] == 'F-0001'
+    assert 'TTS-0117' in text and 'hunts/findings/F-0001.md' in text
+    assert steward.slug_for(f['title'], {'single-dip-gates-cutoffs-and-checks-that.md'}).endswith('-2')
+
+
+def test_revisit_shelved_idea_only_when_its_finding_grew():
+    ids = all_ideas()
+    grown = [finding(id='F-0010', seen_count='2')]
+    assert steward.revisits(ids, grown, {'F-0010': 1}) == [('docs/ideas/rest.md', 'F-0010', 1, 2)]
+    assert steward.revisits(ids, grown, {'F-0010': 2}) == []
+    assert steward.revisits(ids, grown, {}) == []                    # first count is recorded silently
+
+
+def test_report_quiet_and_renudge_window():
+    ids = all_ideas()
+    prs = [('derek/diplo', pr(139)), ('derek/diplo', pr(127)), ('derek/diplo', pr(150))]
+    files = {'derek/diplo': {150: ['docs/ideas/spot.md', 'tools/transit/pixel.py']}}
+    rep = steward.build_report(ROADMAP, {k: v for k, v in ids.items() if k != 'docs/ideas/old.md'}, SHIPPED, prs,
+                               files, {}, [], {}, NOW)
+    assert steward.quiet(rep) and steward.markdown(rep).startswith('STEWARD: quiet')
+    prs.append(('derek/diplo', pr(151, hours=5)))
+    checks = {'derek/diplo': {151: 'success'}}
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, prs, files, checks, [finding()], {}, NOW)
+    assert rep['nudge'][0]['number'] == 151 and rep['bookkeeping'] and rep['new_ideas'][0]['finding'] == 'F-0001'
+    state = steward.update_state({}, rep, NOW)
+    again = steward.build_report(ROADMAP, ids, SHIPPED, prs, files, checks, [], state, NOW + dt.timedelta(hours=1))
+    assert again['nudge'] == []
+    later = steward.build_report(ROADMAP, ids, SHIPPED, prs, files, checks, [], state, NOW + dt.timedelta(hours=13))
+    assert later['nudge'] and '## NUDGE' in steward.markdown(later)
