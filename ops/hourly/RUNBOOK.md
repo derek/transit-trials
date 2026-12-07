@@ -95,6 +95,12 @@ is not a repeat, `grep -ril` for its stars, sample or method in `searches/*/READ
 `site/content/runs.yaml` (same method on the same kind of star in the same region or sample = a repeat); do not read
 those files whole.
 
+**Before redoing a fit or test on a star, check it was not already done** (7 Dec 2026: a Jitter run repeated TTS-0183).
+`grep -l "<star or code name>" hunts/hunches/*.md` and read the `tested_in:` field of each match, then open the
+`searches/TTS-NNNN/README.md` it names and any earlier TTS write-up the grep above found for that star. If the same
+fit or test was already run on the same data and DIPLO version, reuse its numbers (name the TTS folder and file) and
+only run what is new.
+
 The slot is the run's start hour (UTC) modulo 4; `next` applies this table and the fall-through rules for you:
 
 | Slot | Hours (UTC) | Takes, in this order |
