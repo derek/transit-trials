@@ -1,0 +1,67 @@
+name: Blind set D, Lifeboat, TRICERATOPS on newly kept stars
+
+# Plan mark 4 of searches/TTS-0228/plans/plan_lifeboat_single.md, label-blind (GRADING.md): TRICERATOPS on every star the grade
+# newly kept, with the after config. Blind ids only; no labels, no key. Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Blind ids, comma separated'
+        required: true
+      diplo:
+        description: 'derek/diplo commit to install'
+        required: true
+      after:
+        description: 'config after'
+        required: true
+        default: 'quick@10'
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.l.outputs.ids }}
+    steps:
+      - id: l
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os
+          print('ids=' + json.dumps([i for i in os.environ['IDS'].split(',') if i]))
+          P
+        env:
+          IDS: ${{ inputs.ids }}
+
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        id: ${{ fromJson(needs.list.outputs.ids) }}
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 1
+      TT_MODEL: human-ci
+      GRADE_AFTER: ${{ inputs.after }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install "diplo[leo] @ git+https://github.com/derek/diplo@${{ inputs.diplo }}"
+          diplo-setup
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - run: python searches/TTS-0228/runs/lifeboat/triceratops_one.py out ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-d-lifeboat-tri-${{ matrix.id }}
+          path: out/
+          retention-days: 30
