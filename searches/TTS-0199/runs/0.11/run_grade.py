@@ -5,6 +5,7 @@ TOI period given); a star that fails or cannot be measured there gets the same c
 other star gets pipeline.deep_periodic (no TRICERATOPS) twice, once per cutoff file, from the same loaded data.
 Calls: kept = deep tests pass; ruled_out = any kill/rule-out test fails; not_settled = anything unmeasured or a crash.
     python run_grade.py OUTDIR SHARD NSHARDS
+Follow-up (plan mark 4): GRADE_IDS=FB2-002,... GRADE_TRICERATOPS=1 runs TRICERATOPS too (repeated runs, as the deep cutoff file says).
 Reads only sample.csv (no labels, no strata). Never opens the sealed key.
 """
 import csv, json, math, os, sys, time
@@ -51,7 +52,7 @@ def one(s):
             try:
                 with open(cli.cal_path(fn)) as fh:
                     dcal = yaml.safe_load(fh)
-                checks, det = pipeline.deep_periodic(tic, V, dcal, run_triceratops=False, L=L, st=st)
+                checks, det = pipeline.deep_periodic(tic, V, dcal, run_triceratops=bool(os.environ.get('GRADE_TRICERATOPS')), L=L, st=st)
                 verdict, reason = pipeline.overall(checks, dcal)
                 tests = {x.test: x.outcome for x in checks}
                 ho = next((x.outcome for x in checks if 'holdout' in x.test), None)
@@ -59,6 +60,10 @@ def one(s):
                             first_failed_gate='' if verdict == 'pass' else reason[:200])
                 call['holdout'] = {'pass': 'pass', 'fail': 'fail', 'unmeasured': 'not_measured'}.get(ho, 'not_run')
                 call['tests'] = tests
+                tri = next((x for x in checks if x.test == 'fpp.triceratops'), None)
+                if tri is not None:
+                    call['triceratops'] = dict(outcome=tri.outcome, fpp=tri.value, reason=(tri.reason or '')[:200],
+                                               exposure_seconds=((tri.extra or {}).get('inputs') or {}).get('exposure_seconds'))
                 out[k] = call
             except Exception as e:
                 out[k] = dict(call='not_settled', first_failed_gate=f'unmeasured: {type(e).__name__}: {e}'[:200], holdout='not_run', tests={})
@@ -73,6 +78,9 @@ if __name__ == '__main__':
     od, shard, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     os.makedirs(od, exist_ok=True)
     S = [r for i, r in enumerate(csv.DictReader(open(SAMPLE))) if i % n == shard]
+    if os.environ.get('GRADE_IDS'):                     # the TRICERATOPS follow-up: only these blind ids (plan mark 4)
+        keep = set(os.environ['GRADE_IDS'].split(','))
+        S = [r for r in csv.DictReader(open(SAMPLE)) if r['blind_id'] in keep][shard::n]
     rows = []
     for s in S:
         t0 = time.time()

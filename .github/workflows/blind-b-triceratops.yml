@@ -1,0 +1,65 @@
+name: Blind set B, exposure-time fix, TRICERATOPS follow-up
+
+# Plan mark 4 of searches/TTS-0199/plans/plan_0.11.md: TRICERATOPS (repeated runs) on the stars the grade kept that have
+# sector 14-26 data, once with the old exposure table and once with the new. Blind ids only; no labels, no key.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Blind ids, comma separated'
+        required: true
+      diplo:
+        description: 'DIPLO version'
+        required: true
+        default: '0.10.0'
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.l.outputs.ids }}
+    steps:
+      - id: l
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os
+          print('ids=' + json.dumps([i for i in os.environ['IDS'].split(',') if i]))
+          P
+        env:
+          IDS: ${{ inputs.ids }}
+
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        id: ${{ fromJson(needs.list.outputs.ids) }}
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 1
+      TT_MODEL: human-ci
+      GRADE_TRICERATOPS: '1'
+      GRADE_IDS: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install "diplo[leo]==${{ inputs.diplo }}"
+          diplo-setup
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - run: python searches/TTS-0199/runs/0.11/run_grade.py out 0 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-b-tri-${{ matrix.id }}
+          path: out/
+          retention-days: 30
