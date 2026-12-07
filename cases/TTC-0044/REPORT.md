@@ -22,7 +22,7 @@ fourth data release listed this dip first; our part is checking it with TESS.
    copy of the data. The dip's length fits the star's density, and LEO-Vetter raises no flag. Two tests could not be
    measured: the shape test (is it a large body?) and DIPLO's own pixel test (it could not line up the TESS images).
    Halfway round the orbit there is a faint hint (2.4 sigma) of a second, shallow dip, the kind a small star would make.
-5. **TRICERATOPS** (the false-positive probability) runs in GitHub Actions; see the case page for the result.
+5. **TRICERATOPS** (the false-positive probability): not measured. Four tries in GitHub Actions gave no score (one setup error, two lost their machine, one ran out of time after almost 6 hours in this crowded field); details in [TTS-0210](../../searches/TTS-0210/README.md#triceratops).
 
 ## Planet or small star?
 A giant planet this close to a hot star would be heated to about 2,200 K and can swell to nearly twice Jupiter's width,
