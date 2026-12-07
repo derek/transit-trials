@@ -1,0 +1,106 @@
+schema: 1
+id: TIC 144818726
+name: TIC 144818726
+aka: Gaia DR4 5329080079547582336
+number: TTC-0045
+code_name: Encore
+code_name_why: "TESS saw the star dim once; Gaia's own brightness readings turned out to hold the same dip 17 orbits earlier, and a third showing is forecast."
+kind: single-transit
+verdict: lead
+found: {date: 2026-12-07, run: gaia-wobble-single-dips}
+origin: own
+publication: {state: none}
+headline: "A Sun-like star that dimmed by 1% for four hours in TESS and, 17 orbits earlier, in Gaia: a Jupiter-sized brown dwarf or very small star on the 75.8-day orbit that Gaia sees tugging the star. Not a planet."
+summary: |
+  **What was seen.** On 1 March 2021 TESS watched this Sun-like star dim by 0.95% for 4.2 hours, once. One dip says
+  little on its own. But Gaia sees the same star wobble on the sky every 75.7 days, pulled by a companion it cannot
+  see, and Gaia's own brightness readings hold exactly two low points out of 88: both on 5 September 2017, both about
+  1% low. The two dips are 1,288.8 days apart, which is 17 turns of **75.812 days**, the wobble period Gaia measured
+  on its own (75.68 ± 0.16 days).
+
+  **What it probably is.** The thing that crosses the star is about as wide as Jupiter, and Gaia's wobble says it
+  weighs 65 to 100 times as much as Jupiter. That is far too heavy for a planet: it is a brown dwarf (a failed star)
+  or one of the smallest real stars. Objects like this that both cross their star and are weighed by Gaia are useful
+  to astronomers, because size and weight are then both measured.
+
+  **What is not settled.** TESS has no second dip: at every other predicted time it was not looking, or the star sat
+  just off the camera. The dip is half as long as a circular orbit would give, so the orbit must be stretched, and
+  Gaia's positions allow that but pin it loosely. A timing test against made-up dip dates is only modest (1 in 10
+  made-up dates fit as well). So it is an **Unconfirmed signal** until the dip is seen a third time, on schedule.
+
+  **The forecast, written down before the date:** the next dip should be centred on **5 January 2027, 01:52 UTC**
+  (4 January, 5:52 PM Pacific), give or take 2 hours, and last 4.2 hours. TESS will not be pointing at the star then,
+  or at any of the following five dips, so it needs a telescope on the ground in the southern hemisphere.
+status_line: "Unconfirmed signal. One TESS dip plus the same dip in Gaia's brightness readings, spaced by Gaia's wobble period; a brown dwarf or very small star, not a planet. Not confirmed, not submitted anywhere."
+why_it_matters: "Two spacecraft and two kinds of measurement (dimming and wobble) point at the same 75.8-day companion, which turns one lonely dip into a forecast anyone with a small southern telescope can check."
+facts:
+  - {label: The TESS dip, value: "1 March 2021 (BTJD 2287.8551 ± 0.0005), sector 36: 0.946 ± 0.014% deep, 4.20 ± 0.06 hours long, flat-bottomed", source: ../../searches/TTS-0229/data/lead_144818726/shape_144818726.json}
+  - {label: The Gaia dip, value: "5 September 2017 (BTJD 999.021 and 999.095): two readings 1.02% and 0.81% low, out of 88 readings that otherwise scatter by 0.10%", source: ../../searches/TTS-0229/data/lead_144818726/gaia_epoch_photometry_144818726.csv}
+  - {label: Period, value: "75.8116 ± 0.0030 days (17 turns between the two dips)", note: "Gaia's wobble period: 75.68 ± 0.16 days in the catalogue, 75.80 ± 0.09 in our own fit of Gaia's positions", source: ../../searches/TTS-0229/data/lead_144818726/predict_144818726.json}
+  - {label: Size of the companion, value: "about 1.0 Jupiter radius (0.097 of the star's width)", source: ../../searches/TTS-0229/README.md}
+  - {label: Mass of the companion, value: "roughly 65 to 100 Jupiter masses, from Gaia's wobble", note: "63 in Gaia's catalogue (circular orbit), 67 to 99 in our fits depending on how stretched the orbit is", source: ../../searches/TTS-0229/data/lead_144818726/fitP_144818726.json}
+  - {label: Next dip, value: "5 January 2027, 01:52 UTC ± 2.0 hours (4 January, 5:52 PM Pacific), then every 75.8116 days", source: ../../searches/TTS-0229/data/lead_144818726/predict_144818726.json}
+  - {label: Star, value: "Sun-like, 6,133 K, 1.07 solar radii (TIC 8.2); Gaia G 10.6; 167 parsecs (about 545 light-years) away in Vela, RA 131.268, Dec -48.201", source: ../../searches/TTS-0229/README.md}
+tests:
+  - {test: known, outcome: pass, result: "No TOI, CTOI or NASA detection (lists fetched 6 Dec 2026), no TESS-SPOC full-frame detection report (MAST, 7 Dec 2026); not on Gaia DR4's transit, eclipsing-binary, compact-companion or wobble-candidate lists; not in VSX or the TESS eclipsing-binary catalogues. Gaia DR4 lists the 75.7-day wobble itself, but no dip. Five papers hold the star in a table and none reports dips or an orbit. Nothing found is never proof that a find is new. (source: ../../searches/TTS-0229/README.md)"}
+  - {test: null_run, outcome: pass, result: "The dip scores 63.2; the bar set by the same search on upside-down copies of all 1,426 light curves is 30.93, and no upside-down bump passes. (source: ../../searches/TTS-0229/numbers.json)"}
+  - {test: independent, label: "Gaia's own brightness readings", outcome: pass, result: "Gaia, a different spacecraft that sees this star apart from its neighbours, recorded the same 1% dimming on 5 Sept 2017 in two looks 1.8 hours apart, in its white, blue and red channels; every other reading is within 0.22% of normal. (source: ../../searches/TTS-0229/data/lead_144818726/gaia_epoch_photometry_144818726.csv)"}
+  - {test: independent, label: "Spacing against Gaia's wobble", outcome: pass, result: "The dips are 17 x 75.8116 days apart, inside Gaia's independently measured wobble period (75.68 ± 0.16 days); 16 or 18 turns would need 80.5 or 71.6 days, far outside it. Shorter periods (a half to a sixth) are ruled out by TESS data at the times they predict. (source: ../../searches/TTS-0229/data/lead_144818726/submultiples_144818726.json)"}
+  - {test: pixels, outcome: unmeasured, result: "DIPLO's pixel test (deep_tests_v14) cannot separate the target from a faint star 1.35 arcseconds away, so by its own rule it is not measured; every star farther than 4 arcseconds is ruled out. Not measured is never a pass. (source: ../../searches/TTS-0229/data/lead_144818726/pixel_144818726.json)"}
+  - {test: faint_neighbour, outcome: pass, result: "The 1.35-arcsecond neighbour (G 16.85) holds about 0.3% of the light, so even vanishing completely it could not make a 0.95% dip; and Gaia, which resolves the two, saw the dip on the target. (source: ../../searches/TTS-0229/README.md)"}
+  - {test: asteroid, outcome: pass, result: "No known asteroid near the star at the time of the TESS dip, and the frozen single-dip tests (camera common mode, coverage, flags, background, centroid, symmetry, quiet star, size, empty sky) all pass, 17 of 17. (source: ../../searches/TTS-0229/README.md)"}
+  - {test: density, label: "Length of the dip", outcome: caveat, result: "4.2 hours is half of what a circular 75.8-day orbit gives (8.7 hours). It needs a stretched orbit (eccentricity above 0.62) with the crossing near closest approach. Gaia's catalogue holds the orbit circular; our fit of Gaia's positions prefers a stretched one. (source: ../../searches/TTS-0229/data/lead_144818726/fitP_144818726.json)"}
+  - {test: physics, label: "Gaia orbit crosses at the dip?", outcome: caveat, result: "Circular orbit: no (crossings 13.6 days before and 24.3 days after the dip, tilt 100 degrees). Orbit shape left free: fits better (chi-square 86.6 against 117.2), edge-on (tilt 85 to 96 degrees), and an orbit with a crossing at the dip fits within 1.1 of the best. But only modestly special: 10% of 150 made-up dip dates fit as well (p = 0.10). (source: ../../searches/TTS-0229/data/lead_144818726/fitP_144818726.json)"}
+  - {test: holdout, outcome: unmeasured, result: "A forecast written before looking (dips in TESS sectors 61 and 89) could not be checked: the star sat just off the imaging area in both. Not measured. The next test is the dated forecast below. (source: ../../searches/TTS-0229/data/prediction_before_look.md)"}
+  - {test: gaia_rv_scatter, outcome: caveat, result: "Gaia's spectrograph sees the star's speed change far more than a planet could cause (goodness of fit 12.3). That is what the wobble says too: a heavy companion, not a planet. (source: ../../searches/TTS-0229/data/lead_144818726/gaia_all_source_rvs_144818726.json)"}
+  - {test: fpp, outcome: unmeasured, result: "TRICERATOPS was not run: it scores planet candidates, and this object is too heavy for that to be the question. Not measured, never a pass."}
+caveats:
+  - "Not a planet candidate: Gaia's wobble puts the companion at 65 to 100 Jupiter masses."
+  - "TESS shows one dip only. The second date comes from two Gaia brightness readings; the period was worked out from them, so a third dip on schedule is the first real test."
+  - "The orbit's shape is loosely pinned: Gaia's catalogue says circular, the dip's length needs it stretched, and resampled fits jump between circular and extreme. The mass range follows from that."
+  - "Sizes use TIC's star radius (1.07 solar)."
+  - "The artist's impression draws the companion as a small, cool star; it may equally be a brown dwarf."
+next_steps:
+  - "Watch the star through the 5 January 2027 window (and the ones after it); a dip on schedule confirms the rhythm, clear data over a whole window with no dip rules this reading out."
+  - "A joint fit of both dips and Gaia's positions with the orbit shape free, and Gaia DR4's per-visit speeds, would narrow the mass."
+follow_up:
+  - {who: amateur, when: "5 January 2027, about 21:45 UTC on the 4th to 06:00 UTC on the 5th (the window, with margins); then 21 March, 5 June, 20 August and 4 November 2027", what: "A light curve through the predicted window: a 1% dip lasting 4.2 hours on a magnitude 10.6 star, within reach of a 20-30 cm telescope. For 5 January the star is high over southern Africa for the first half of the window and over Chile for the second half; neither sees all of it (data/tess_and_sky.json)."}
+  - {who: professional, when: "any time", what: "A handful of radial-velocity spectra over one 75.8-day orbit would give the orbit's shape and the companion's mass directly (a swing of a few km/s on a bright Sun-like star)."}
+  - {who: data, when: "after each new TESS pointing plan or data release", what: "Check for new TESS coverage or public ground-survey data at a predicted time (queue item Q-0112). The current plan (to sector 134, late 2028) never puts the star on a camera."}
+figures:
+  - {src: figures/tess_dip.png, alt: "TESS brightness against time over 60 hours: blue points flat near zero, dropping by about 0.95% for four hours in the middle with steep sides and a flat bottom.", caption: "The one dip TESS saw, on 1 March 2021: 0.95% deep and 4.2 hours long (grey band), with a flat bottom."}
+  - {src: figures/gaia_dip.png, alt: "Two panels. Left: 88 Gaia brightness readings over five years, all within 0.25% of normal except two red points about 1% low at day 999. Right: the same readings lined up on the 75.81-day rhythm with the TESS dip in blue; the two red Gaia points sit inside the TESS dip.", caption: "Left: Gaia's 88 brightness readings; only the two on 5 September 2017 (red) are low. Right: lined up on the 75.81-day rhythm, they fall inside the TESS dip (blue). The period was chosen to centre them, so this picture shows that the depths agree, not that the timing was predicted."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search TTS-0229 (how it was found and tested), href: ../../searches/TTS-0229/README.md}
+  - {label: TESS pointing and night-sky check, href: data/tess_and_sky.json}
+history:
+  - {date: 2026-12-07, verdict: lead, why: "One TESS dip and the same dip in Gaia's brightness readings, 17 turns of Gaia's wobble period apart; about Jupiter-sized and 65-100 Jupiter masses, a brown dwarf or very small star. No second TESS dip, orbit shape loosely pinned, timing test p = 0.10. When in doubt, downgrade."}
+versions:
+  - {version: "1.0", date: 2026-12-07, verdict: lead, pipeline: v1.26, why: "First version of the case."}
+art:
+  scene: pair
+  stars: [{teff: 6133, radius: 1.07}, {mass: 0.08, radius: 0.10, unseen: true}]
+  source: REPORT.md
+literature:
+  checked: '2026-12-07'
+  searched: "Scripted look-up tools/literature.py on 7 Dec 2026 08:39 UTC (literature/literature_lookup.json), 27 of 27 look-ups answered: ADS full text on the TIC number and the star's other names, SIMBAD names and references, VizieR by position across all catalogues (71 tables with a row at the star, 3 of which may describe what it is), VSX (0 entries). Five papers hold the star in a table; none reports dips or a companion orbit. Nothing found is never proof that a find is new."
+  items:
+    - {label: "Medan & Lepine 2023, AJ 166, 218", url: "https://ui.adsabs.harvard.edu/abs/2023AJ....166..218M", id: 2023AJ....166..218M, says: "Lists the star among red candidate binaries within 200 parsecs: its Gaia and 2MASS colours suggest an unresolved cooler companion. No orbit or dip is given; the faint star 1.35 arcseconds away could explain the colour."}
+    - {label: "Kostov et al. 2025, ApJS 279, 50", url: "https://ui.adsabs.harvard.edu/abs/2025ApJS..279...50K", id: 2025ApJS..279...50K, says: "The star is in the TESS Ten Thousand project's list of about 900,000 unvetted targets (table 2), not in its vetted eclipsing-binary table."}
+    - {label: "Boettner et al. 2024, A&A 692, A150", url: "https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.150B", id: 2024A&A...692A.150B, says: "Holds the star in its all-sky target sample for estimating PLATO's planet yields, classed by Galactic population. A sample list, not a detection."}
+    - {label: "Ruiz-Dern et al. 2018, A&A 609, A116", url: "https://ui.adsabs.harvard.edu/abs/2018A%26A...609A.116R", id: 2018A&A...609A.116R, says: "Uses the star as one of many in a colour and temperature calibration; nothing about dips or companions."}
+    - {label: "Cantat-Gaudin et al. 2018, A&A 615, A49", url: "https://ui.adsabs.harvard.edu/abs/2018A%26A...615A..49C", id: 2018A&A...615A..49C, says: "Holds the star in its Tycho-Gaia tables for open clusters near the Sun; nothing about dips or companions."}
+predictions:
+  - id: P1
+    made: 2026-12-07
+    first_stated: {date: 2026-12-07, source: searches/TTS-0229/README.md}
+    check_by: 2027-01-12
+    when: "5 January 2027, 01:52 UTC (4 January, 5:52 PM Pacific)"
+    claim: "The star dims by about 0.95% (0.7 to 1.2%) for about 4.2 hours, with the middle of the dip between 23:52 UTC on 4 January and 03:52 UTC on 5 January 2027."
+    who: amateur
+    how: "A ground-based light curve good to about 0.3% covering the window. Clear data over the whole window (21:45 UTC to 06:00 UTC) with no dip counts against the 75.81-day reading; partial coverage with no dip is not measured. TESS is not pointing at the star then (data/tess_and_sky.json)."
+    basis: "TESS mid-dip time and the two low Gaia readings, 17 turns apart (searches/TTS-0229/data/lead_144818726/predict_144818726.json); depth and length from the TESS dip (shape_144818726.json)"
+    blind: full
+    blind_note: "No data from the night exist yet. The period itself was derived from the two dips, so this is its first test."
+    status: pending
