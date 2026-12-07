@@ -122,14 +122,15 @@
 - id: C-0009
   star: TIC 372850612
   aka: Gaia-TROI-01163
-  kind: pulsating star
+  kind: eclipsing pair
   noted: {date: 2026-12-05, search: TTS-0196}
   what: No dip at Gaia's 4.928-day period, but a very strong 2.61-day signal (search score 335 right way up, 260 upside down), so the light goes up as much as down.
   question: Is the 2.61-day signal a pulsation or starspots on a spinning star, and is it on this star?
   evidence: searches/TTS-0196/README.md
-  catalogues: Not checked.
+  catalogues: "No row in VSX, Gaia DR3 variability classes or eclipsing binaries, ASAS-SN, ZTF, ATLAS or Prsa+2022 (VizieR Harvard copy, 7 Dec 2026); SIMBAD (Harvard copy) has survey rows only. Gaia DR4 nss_two_body_orbit (Heidelberg copy): SB2 orbit at 2.61294 d. NASA TESS-SPOC full-frame TCE at 1.30648 d (MAST)."
   size: small
-  status: open
+  status: already known
+  followed_up: {date: 2026-12-07, search: TTS-0226, outcome: "Already known, and not a pulsation or spots: a pair of near-twin stars. Gaia DR4 lists it as a double-lined spectroscopic binary with a 2.61294-day orbit (speed swings 104 and 107 km/s, each star at least 1.26-1.28 Sun masses). TESS sees two equal 2.6% eclipses per orbit, one every 1.3065 days (25,028 and 25,235 ppm), steady in all 31 sectors from 2018 to 2023, plus a 1,055 ppm stretched-star wave between them. NASA's full-frame search also logged the dips at 1.30648 days. The eclipses are on no variable-star list we read."}
 
 - id: C-0010
   star: TIC 165428213
