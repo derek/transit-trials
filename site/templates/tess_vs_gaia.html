@@ -55,7 +55,12 @@
     <div><h3>The check</h3><p>Run the TESS rhythm back to 2014. Each of Gaia's dips had about a {{ (100 * o.chance)|round|int }}% chance of landing in a predicted dip by luck. All three did: about <a href="{{ R }}searches/TTS-0224/data/h0192_result.json">1 in {{ '{:,}'.format(o.odds|int) }}</a>. Gaia's other {{ o.outside }} snapshots, away from the dips, average out flat.</p></div>
   </div>
   <div class="card gvt-note">
-    <p><b>What it is:</b> not a planet. The thing passing in front is about 2.2 times Jupiter's width, far too big (<a href="{{ root }}searches/tts-0192/">ruled out in TTS-0192</a>), so most likely a small star eclipsing a bigger one. It is on no list of such pairs that we checked, which makes it {% if g.curiosity %}<a href="{{ root }}curiosities/#{{ g.curiosity.id|lower }}">a curiosity ({{ g.curiosity.id }})</a>{% else %}one of our <a href="{{ root }}curiosities/">curiosities</a>{% endif %}, not a find.</p>
+    {% set cur %}{% if g.curiosity %}<a href="{{ root }}curiosities/#{{ g.curiosity.id|lower }}">curiosity {{ g.curiosity.id }}</a>{% else %}one of our <a href="{{ root }}curiosities/">curiosities</a>{% endif %}{% endset %}
+    {% if g.rv %}
+    <p><b>What it is:</b> two stars, not a planet. Gaia also measured how fast the star moves toward and away from us. Those speeds swing by ±{{ '%.0f'|format(g.rv.K) }} km/s on the same 3.015-day rhythm, which needs a companion of about <a href="{{ R }}searches/TTS-0229/data/rv_result.json">{{ '%.2f'|format(g.rv.m2[1]) }} times the Sun's mass</a> ({{ '%.2f'|format(g.rv.m2[0]) }}–{{ '%.2f'|format(g.rv.m2[2]) }}): a small red dwarf star passing in front of a bigger one (<a href="{{ root }}searches/tts-0229/">TTS-0229</a>). It is on no list of such pairs that we checked; see {{ cur }}.</p>
+    {% else %}
+    <p><b>What it is:</b> not a planet. The thing passing in front is about 2.2 times Jupiter's width, far too big (<a href="{{ root }}searches/tts-0192/">ruled out in TTS-0192</a>), so most likely a small star eclipsing a bigger one. It is on no list of such pairs that we checked, which makes it {{ cur }}, not a find.</p>
+    {% endif %}
   </div>
 </section>
 
