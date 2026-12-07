@@ -6277,3 +6277,28 @@
     - {label: Planet candidates, n: 0}
   completeness: "31 TESS-SPOC full-frame sectors (1-13, 27-39, 61-69). A curiosity check of one star, so no planted fakes or upside-down search; the control for the stretched-star wave is a decoy period (-30 +- 117 ppm against 1,055 +- 35 ppm). Source: searches/TTS-0227/data/period.json, shape.json, phasecurve.json, gaia_dr4_orbit.json, known.json, catalogues_target.json"
   source: searches/TTS-0227/README.md
+- id: curiosity-c0012-tic99146025
+  number: TTS-0230
+  name: "Curiosity C-0012: do Gaia's speed measurements show TIC 99146025's dip comes from a second star?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 99146025 (Gaia DR4 2931066178799941888, Gaia-TROI-01004), whose 3.0153-day TESS dip is too big for a planet"
+  result: "Two stars: Gaia DR4's own speed measurements swing ±25.8 km/s on the same 3.0153-day rhythm, in step with the eclipses, so the companion is a red dwarf of 0.24 Sun masses (95% range 0.17-0.31), about 250 Jupiter masses. Not a planet."
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a star with a 2% dip every 3 days that Gaia lists as a possible
+      transit at the wrong rhythm. We check Gaia's measurements of how fast the star moves toward and away from us.
+    why: >-
+      The dip is too big for a planet, but only a speed measurement can say how heavy the thing passing in front is.
+      A planet tugs the star by about 0.1 km/s; a small star by tens of km/s.
+    how: >-
+      We read the star's 84 Gaia speed measurements from Gaia's bulk files, search them for a rhythm with no TESS
+      input, compare against 2,000 scrambled copies, then fit the swing at the TESS rhythm and work out the
+      companion's mass, under a rule written before the fit.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 99146025, curiosity C-0012"}
+    - {label: Gaia speed measurements used, n: 82, note: "of 84 (1 flagged invalid, 1 flagged outlier); Gaia DR4 bulk files, Sep 2014 - Nov 2019"}
+    - {label: Speed rhythm matching the TESS dip, n: 1, note: "3.01558 d from speeds alone; 0 of 2,000 scrambled copies as strong"}
+    - {label: Planet candidates, n: 0, note: "companion 0.24 Sun masses: a red dwarf"}
+  completeness: "One star; the control is 2,000 scrambled copies of the speeds (99.9th percentile peak 0.34 against 0.69 real). Source: searches/TTS-0230/data/rv_result.json"
+  source: searches/TTS-0230/README.md
