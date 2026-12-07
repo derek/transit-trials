@@ -6376,3 +6376,28 @@
     - {label: Planet candidates, n: 0, note: "ruled out for now"}
   completeness: "One star; no new search, planted fakes or upside-down run (the earlier TTS-0149 peaks were re-judged). Deep tests not run because a cheap test failed. Source: searches/TTS-0234/README.md"
   source: searches/TTS-0234/README.md
+- id: star-report-first-try
+  number: TTS-0235
+  name: "Star report, first try: 25 known eclipsing binaries and 25 control stars"
+  date: 2026-12-07
+  kind: stars
+  sample: "50 bright TESS stars: 25 eclipsing binaries from the TESS-EB catalogue (known periods) and 25 random bright dwarfs not on that list"
+  result: "Feasibility test of the proposed star report: the report format, Gaia companion flags and the already-listed check worked, but the repeating-brightness detector flagged 21 of 25 controls (65-94%) as well as 22 of 25 binaries (70-96%), so it is not trusted yet. Two controls turned out to be known binaries."
+  intro:
+    what: >-
+      A first try at a report that looks at any star, not just for planets: does it spot repeating brightness changes
+      and hidden companions, and does it know what is already on a published list?
+    why: >-
+      Planet hunting throws away much that is interesting about a star. Before building more detectors we need to
+      see how a report behaves on stars whose answer is already known.
+    how: >-
+      Twenty-five known eclipsing binaries and 25 random bright stars went through a repeating-signal search (with a
+      chance level from shuffled copies), Gaia companion flags and the pre-filter. Results are compared with the
+      catalogue periods, with 95% ranges.
+  funnel:
+    - {label: Stars searched, n: 50, note: "25 known eclipsing binaries, 25 control stars"}
+    - {label: Repeating signal above chance, n: 43, note: "22 of 25 binaries, 21 of 25 controls: chance level too weak"}
+    - {label: Right period named, n: 16, note: "of the 25 binaries"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "50 stars, no planted fakes; the control stars are assumed quiet, and two are known binaries. Source: searches/TTS-0235/README.md"
+  source: searches/TTS-0235/README.md
