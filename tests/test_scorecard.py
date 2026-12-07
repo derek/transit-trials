@@ -267,3 +267,28 @@ def test_a_job_listed_twice_goes_to_one_slice_and_runs_once(tmp_path, monkeypatc
     res = sc._map_resumable(jobs, 1, str(tmp_path / 'resume'))
     assert [r['tic'] for r in res] == [j[0] for j in jobs]
     assert sorted(map(int, log.read_text().split())) == sorted(j[0] for j in set(jobs))   # repeated jobs ran once each
+
+
+def test_scorecard_reads_stars_as_diplos_config_does(monkeypatch):
+    """DIPLO Cadence: the scorecard enters data.plan.for_config('quick') when the installed DIPLO has it, and does
+    nothing with an older DIPLO (so its numbers stay exactly the older ones)."""
+    from transit import data
+    monkeypatch.delenv(sc.PLAN_ENV, raising=False)
+    if not hasattr(data.plan if hasattr(data, 'plan') else None, 'for_config'):
+        assert sc.use_diplo_lightcurves() is None
+        assert sc.PLAN_ENV not in os.environ
+    entered = []
+
+    class FakePlan:
+        def __enter__(self):
+            entered.append(True)
+            return self
+
+    class FakeFactory:
+        @staticmethod
+        def for_config(ref):
+            assert ref == 'quick'
+            return FakePlan()
+    monkeypatch.setattr(data, 'plan', FakeFactory, raising=False)
+    assert isinstance(sc.use_diplo_lightcurves(), FakePlan) and entered == [True]
+    assert os.environ[sc.PLAN_ENV] == 'quick'
