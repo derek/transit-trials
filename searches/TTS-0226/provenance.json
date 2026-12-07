@@ -1,0 +1,61 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_data": "saved by TTS-0225 (ESA bulk EpochPhotometry; Heidelberg TAP vari_planetary_transit)",
+ "gates": "periodic_gates_v10, deep_tests_v14 (no TRICERATOPS)",
+ "git_dirty": true,
+ "git_sha": "3fba63e97f957217a12a192f7a99cf95310cce87",
+ "inputs": {
+  "searches/TTS-0225/data/epochs.parquet": "30b150921a936a3453073ffc75ee88d6930b6bbac5074037ed28e4e0ff81cb70",
+  "searches/TTS-0225/data/vpt.csv": "4df4ad340318c4d5911ee09d060232683b2815da43a55f8ce64c8921e24180d8",
+  "searches/TTS-0226/data/deep_390108346.jsonl": "22c48c2f13b18de3f09ad5c356f8eccddfc06c1aa087bfeec31bdcca4c34d985",
+  "searches/TTS-0226/data/null_check.csv": "81bac3ec80995dac1bef1c3a3cc65965c85a7a15325eadefac0eaadf308fb62d",
+  "searches/TTS-0226/data/null_result.json": "faff6a6956fccf8d7beabfec85ddad4b5004918c9c9c5fd29edb75cb6d562c24",
+  "searches/TTS-0226/data/q0109_result.json": "83a80ee6457ece77ca0a3147087fa75126f869f21352e6422efb9622ebe660b2",
+  "searches/TTS-0226/data/run/inject_0.jsonl.gz": "3bc65f53d32123b94694d706ec542b51c0f218aee8a6a21e2f32d51932240625",
+  "searches/TTS-0226/data/run/inject_1.jsonl.gz": "c09dbd08e619d96ad4f30d96c8341f2c737c1303d0d1542607e89e2d8e28b3e9",
+  "searches/TTS-0226/data/run/inject_gaia_0.jsonl.gz": "1c1ff0b8ca1b29f4e3f4e7d3b608bd4bd7b1a0b885725288795c9a9da141a344",
+  "searches/TTS-0226/data/run/inject_gaia_1.jsonl.gz": "56d7156623639aa5fea4054960184b51986e87e4050e23f29d203578ff02bdfb",
+  "searches/TTS-0226/data/run/search_0.jsonl.gz": "fdba1503149f2cf454a1fce9694612fc5aa41a521dda3fa5d3bf6700e21538b7",
+  "searches/TTS-0226/data/run/search_1.jsonl.gz": "26602d15c73566becbb60cc8c44a912d701d9fc1f5268344cfc2a69bfe85fa6d",
+  "searches/TTS-0226/data/run/search_2.jsonl.gz": "87650788e632df3ff27d0c5d03f7f4cc5fed94149dbcca6ea02e5c646c593df1",
+  "searches/TTS-0226/data/run/search_3.jsonl.gz": "64edcbdd8519131b508b5b5a1aa6bed1c4c925c86c1f5fe1709b58fdb81a3a87",
+  "searches/TTS-0226/data/run/search_inv_0.jsonl.gz": "d274ce4699a82de7b25106ebad7611a7c84defe9754a0d7cc9443b6393c93301",
+  "searches/TTS-0226/data/run/search_inv_1.jsonl.gz": "1d1cf332c30e12ecfa0920843efc6f8c208f447d05d8319a2441bf7633c2b1fd",
+  "searches/TTS-0226/data/run/search_inv_2.jsonl.gz": "9d97d34a9eada0f08a5d92906240d887297d3c2ea9a99b938d680f349c470286",
+  "searches/TTS-0226/data/run/search_inv_3.jsonl.gz": "a036a21447822b710ccb6a7dfc3fbf07f987642e0efd2332a0f065f25578026c",
+  "searches/TTS-0226/data/run/triage.jsonl.gz": "d7c75f1726f272701e9c485c37113fea7213577f8f9dc501356acb7c66778b48",
+  "searches/TTS-0226/data/run/triage_inv.jsonl.gz": "cc237df216ffe0784d4ed5ceaf5b050e844d2d34f8f78d232dfec754bcd5dfc9",
+  "searches/TTS-0226/data/sample.csv": "46bfa3dd928689821fdb6784a9eb97343be9505e0d5e0bb891523212d37e9080",
+  "searches/TTS-0226/data/signals.csv": "86d1c5c5dd5732d88ecd87d9b6b583500b89a9fc3ce5a0a76efa03220e757c37"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.11.1",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_null.py; s02_null_score.py; cd work: srch.py K 4; triage.py run; inject_run.py K 2 20 2260; inject_gaia.py K 2 2 2261; s03_analyse.py; s04_record.py; s05_deep.py 390108346 deep_tests_v14.yaml; s06_record_deep.py",
+ "sample": "tts0226-gaia-few-dip-free-search",
+ "tess_light_curves": "14 TESS-SPOC + 16 QLP via lccache, 10 TESScut via tools/hunt_kit.py (aperture on target)",
+ "unmeasured": 0,
+ "utc": "2026-12-07T05:47:58Z",
+ "verdict_runs": [
+  "2026-12-07_tts0226-gaia-few-dip-free-search_9958a2",
+  "2026-12-07_tts0226-gaia-few-dip-free-search_c62156",
+  "2026-12-07_tts0226-gaia-few-dip-deep-390108346_c595eb"
+ ]
+}

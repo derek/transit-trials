@@ -6174,3 +6174,52 @@
     - {label: Stars queued for a TESS search with no rhythm assumed, n: 40, note: "searches/TTS-0225/data/few_dip_non_dippers.csv"}
   completeness: "A comparison of two groups from an existing result, so no fake-dip test or upside-down copy; the chance level is the 95% Wilson ranges. Checked within brightness and Gaia-period ranges (small groups). Source: searches/TTS-0225/data/h0224_result.json, strata.json, period_strata.json, dip_counts.csv"
   source: searches/TTS-0225/README.md
+- id: gaia-troi-few-dip-free-tess-search
+  number: TTS-0226
+  name: "Gaia's 3-dip stars that TESS did not see: wrong rhythm, or no dip at all? (queue Q-0109)"
+  date: 2026-12-07
+  kind: planets
+  sample: "The 40 Gaia DR4 possible-transit stars from TTS-0225 that showed no TESS dip at Gaia's rhythm and whose rhythm rests on 3 Gaia dips, searched in TESS at every rhythm; plus an upside-down check of Gaia's own readings for all 153 stars"
+  result: "Mostly no dip at all: only 4 of 40 (10%, 95% range 4-23%) dip in TESS at another rhythm with Gaia's dips landing on it, while Gaia-sized fake dips came back 65 of 80 times. Of the 4, one is TIC 99146025, one is already on a published list and two fail cheap vetting tests. No candidate: the one signal passing every cheap test (TIC 390108346, 1.968 d) is ruled out by LEO-Vetter"
+  intro:
+    what: >-
+      Forty stars on Gaia's list of possible transits showed nothing in TESS at Gaia's rhythm, and Gaia's rhythm for each rests
+      on only 3 dips. We search them in TESS at every rhythm.
+    why: >-
+      Either Gaia picked the wrong rhythm and the dip is real elsewhere, as for TIC 99146025, or Gaia's 3 low readings are not a
+      real dip. The answer says how far Gaia's list can be trusted.
+    how: >-
+      DIPLO searches each star with an upside-down copy to set the bar and fake dips as deep as Gaia's planted at random
+      rhythms; we then check whether Gaia's dips land on anything TESS finds, against a rule written first.
+  funnel:
+    - {label: Stars searched, n: 40, note: "14 TESS-SPOC, 16 QLP, 10 our own TESScut light curves; real and upside-down"}
+    - {label: Stars with a TESS signal above the cutoff, n: 12, note: "16 signals; cutoffs 12.0 and 14.86 (frozen values held)"}
+    - {label: Stars where Gaia's dips land on a TESS rhythm, n: 4, note: "TIC 99146025, 21618684 (on T16), 402792725, 160551250; Gaia's rhythm wrong for all 4"}
+    - {label: Signals passing every cheap vetting test, n: 1, note: "TIC 390108346 at 1.968 d; ruled out by LEO-Vetter (false alarm)"}
+  completeness: "Fake dips as deep as Gaia lists, planted at 0.5-30 d: 65 of 80 found (95% range 71-88%), no brightness bin under 1 in 4. Small fakes (1-4 Earth radii): 2 of 40 (1-17%), so nothing is said about small planets. Upside-down Gaia: 3-dip stars' dips beat their best upside-down 'dip' in 29 of 40 (57-84%), against 31 of 35 for stars TESS confirms (74-96%). Source: searches/TTS-0226/data/q0109_result.json, null_result.json, signals.csv"
+  source: searches/TTS-0226/README.md
+- id: curiosity-c0009-tic372850612
+  number: TTS-0227
+  name: "Curiosity C-0009: is the strong 2.61-day signal on TIC 372850612 a pulsation, starspots or something else?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 372850612 (Gaia DR3 5478288617784841216, G 11.1), the oldest open curiosity on the Curiosities list"
+  result: "Already known, and not a pulsation or spots: a pair of near-twin stars. Gaia DR4 lists it as a double-lined spectroscopic binary with a 2.61294-day orbit; TESS sees two equal 2.6% eclipses per orbit (one every 1.3065 days), steady in all 31 sectors from 2018 to 2023, plus a smooth 1,055 ppm wave from the stretched stars. NASA's full-frame search also logged the dips. On no variable-star list we read. Planet verdict unchanged (no planet signal, TTS-0196)"
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: the bright star TIC 372850612 showed a strong brightness change every
+      2.61 days, not at the 4.93-day period Gaia suggested.
+    why: >-
+      We wanted to know whether pulsation, starspots or two stars eclipsing each other cause it, and whether it comes from
+      this star or a neighbour.
+    how: >-
+      We check variable-star lists, NASA's lists and Gaia, fold five years of TESS data one sector at a time, compare
+      against a decoy period, and run the pixel test that shows which star in the image dims.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 372850612, curiosity C-0009"}
+    - {label: On a variable-star or eclipsing-pair list, n: 0, note: "VSX, Gaia DR3 variability and eclipsing binaries, ASAS-SN, ZTF, ATLAS, Prsa+2022 (VizieR Harvard)"}
+    - {label: On a binary-star orbit list at the same period, n: 1, note: "Gaia DR4 double-lined spectroscopic binary, 2.61294 d (Heidelberg copy)"}
+    - {label: Logged by NASA's full-frame search, n: 1, note: "TESS-SPOC TCE at 1.30648 d, never a TOI"}
+    - {label: Planet candidates, n: 0}
+  completeness: "31 TESS-SPOC full-frame sectors (1-13, 27-39, 61-69). A curiosity check of one star, so no planted fakes or upside-down search; the control for the stretched-star wave is a decoy period (-30 +- 117 ppm against 1,055 +- 35 ppm). Source: searches/TTS-0227/data/period.json, shape.json, phasecurve.json, gaia_dr4_orbit.json, known.json, catalogues_target.json"
+  source: searches/TTS-0227/README.md
