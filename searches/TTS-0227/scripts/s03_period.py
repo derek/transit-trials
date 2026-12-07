@@ -3,7 +3,7 @@ amplitude, phase of maximum), fold at P and 2P (odd vs even halves), harmonic co
 upside-down curve as the control (a sinusoid looks the same both ways; an eclipse does not). Writes data/period.json."""
 import numpy as np, json
 from astropy.timeseries import LombScargle
-d = np.load('searches/TTS-0226/data/lc.npz'); t, f, s = d['t'], d['f'], d['s']
+d = np.load('searches/TTS-0227/data/lc.npz'); t, f, s = d['t'], d['f'], d['s']
 ok = np.isfinite(f) & np.isfinite(t); t, f, s = t[ok], f[ok], s[ok]
 # normalise each sector to its median (sectors have different offsets)
 fn = np.empty_like(f)
@@ -50,6 +50,6 @@ h1, h2 = prof[:50], prof[50:]
 out['fold_2P_half_minima_ppm'] = [float(np.nanmin(h1)*1e6), float(np.nanmin(h2)*1e6)]
 out['fold_2P_half_maxima_ppm'] = [float(np.nanmax(h1)*1e6), float(np.nanmax(h2)*1e6)]
 out['fold_2P_halves_rms_diff_ppm'] = float(np.nanstd(h1 - h2)*1e6)
-json.dump(out, open('searches/TTS-0226/data/period.json', 'w'), indent=1)
+json.dump(out, open('searches/TTS-0227/data/period.json', 'w'), indent=1)
 print('P_best', P, 'sector P median', out['P_sector_median'], 'range', out['P_sector_range'], 'amp range', out['amp1_range_ppm'])
 print('2P halves min', out['fold_2P_half_minima_ppm'], 'max', out['fold_2P_half_maxima_ppm'], 'rms diff', out['fold_2P_halves_rms_diff_ppm'])

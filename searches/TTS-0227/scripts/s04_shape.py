@@ -2,12 +2,12 @@
 anything at phase 0.5), odd vs even dips at 2*P1, depth per sector, and centroid shift in the dip vs out of it
 (c1, c2 = flux-weighted column/row) as a first is-it-on-this-star check. Writes data/shape.json."""
 import numpy as np, json
-d = np.load('searches/TTS-0226/data/lc.npz'); t, f, s, c1, c2 = d['t'], d['f'], d['s'], d['c1'], d['c2']
+d = np.load('searches/TTS-0227/data/lc.npz'); t, f, s, c1, c2 = d['t'], d['f'], d['s'], d['c1'], d['c2']
 ok = np.isfinite(f) & np.isfinite(t); t, f, s, c1, c2 = t[ok], f[ok], s[ok], c1[ok], c2[ok]
 fn = np.empty_like(f); x = np.empty_like(f); y = np.empty_like(f)
 for k in np.unique(s):
     m = s == k; fn[m] = f[m]/np.nanmedian(f[m]) - 1; x[m] = c1[m]-np.nanmedian(c1[m]); y[m] = c2[m]-np.nanmedian(c2[m])
-P = json.load(open('searches/TTS-0226/data/period.json'))['P_best']
+P = json.load(open('searches/TTS-0227/data/period.json'))['P_best']
 # epoch: phase of minimum in coarse fold
 ph = (t/P) % 1; b = np.linspace(0, 1, 401); i = np.digitize(ph, b)-1
 prof = np.array([np.nanmedian(fn[i == j]) for j in range(400)]); jmin = int(np.nanargmin(prof)); T0 = (b[jmin]+0.00125)*P
@@ -39,7 +39,7 @@ res = dict(P=P, T0_btjd=float(T0), depth_ppm=float(depth*1e6), fwhm_hours=fwhm_p
            depth_sector_median_ppm=float(np.median(D)), depth_sector_range_ppm=[float(D.min()), float(D.max())],
            depth_sector_std_ppm=float(np.std(D)),
            profile=[[round(float(a), 4), round(float(v)*1e6, 0)] for a, v in zip(mid, prof)])
-json.dump(res, open('searches/TTS-0226/data/shape.json', 'w'), indent=1)
+json.dump(res, open('searches/TTS-0227/data/shape.json', 'w'), indent=1)
 for k, v in res.items():
     if k not in ('profile', 'per_sector'): print(k, v)
 for p in per: print(p)

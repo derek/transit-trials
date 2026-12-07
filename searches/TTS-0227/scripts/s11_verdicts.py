@@ -2,11 +2,11 @@
 import sys, json, os
 sys.path.insert(0, '/mnt/project-files/shared-data')
 import verdicts as vd
-D = 'searches/TTS-0226/data/'
+D = 'searches/TTS-0227/data/'
 O = json.load(open(D + 'gaia_dr4_orbit.json'))['rows'][0]; S = json.load(open(D + 'shape.json')); C = json.load(open(D + 'phasecurve.json'))
 K = json.load(open(D + 'known.json'))
 run = vd.Run(sample='curiosity-C-0009', threshold_version='none (curiosity follow-up, measures only)',
-             code_version='searches/TTS-0226/scripts;diplo=0.11.1;model=claude-opus-5-5', source='searches/TTS-0226')
+             code_version='searches/TTS-0227/scripts;diplo=0.11.1;model=claude-opus-5-5', source='searches/TTS-0227')
 sid = 'P=2.6130d'
 run.add(372850612, 'novelty.known_object', 'fail', value=round(float(O['period']), 6), signal_id=sid,
         reason='Gaia DR4 nss_two_body_orbit SB2 (Heidelberg TAP): P %.6f +- %.6f d, K1 %.1f, K2 %.1f km/s, e %.3f +- %.3f; TESS dips every %.6f d = half that period (2x = %.6f d). On no variable-star list (VSX, Gaia DR3 vari, ASAS-SN, ZTF, ATLAS, Prsa+2022; VizieR Harvard); NASA TESS-SPOC FFI TCE at %.5f d (MAST)' %

@@ -1,4 +1,4 @@
-# TTS-0226: follow-up of curiosity C-0009, the 2.61-day signal on TIC 372850612
+# TTS-0227: follow-up of curiosity C-0009, the 2.61-day signal on TIC 372850612
 
 **Result: already known, and not a pulsation or spots: it is a pair of near-twin stars eclipsing each other.**
 TIC 372850612 (Gaia DR3 5478288617784841216, G 11.1, an F-type star about 424 parsecs away) dims by about 2.6% for
@@ -60,7 +60,7 @@ full-frame light curves through `lccache` and the shared cache: **31 sectors**, 
    pair is this star. The neighbours could not do it anyway: the nearest (21 arcsec, G 16.0) gives about 1% of the light,
    too little to fake a 2.6% dip, and the next ones (46 and 57 arcsec, G 14.1 and 13.8) would need 30%-deep eclipses of
    their own and a matching speed orbit in the target's spectrum. DIPLO's pixel test (`s06_pixels.py`, `data/pixels.json`, cutoffs deep_tests_v14) agrees: in 41 TESS image cut-outs the dimming fits best on the target itself, far better than on any of the 7 other Gaia stars within 1 arcminute (next best, the G 16.0 neighbour, is worse by a chi-squared of 962,158; pass needs over 9), and a planted control dip came back on the target too. The two neighbours bright enough in principle (G 14.1 and 13.8) are both excluded. The dimming centre sits 0.9 arcsec from the target on average (typical error 0.2 arcsec per sector; a TESS pixel is 21 arcsec).
-7. `s10_figure.py`: `figures/fold_true_period.png`. `s11_verdicts.py`: verdicts rows (run `2026-12-07_curiosity-C-0009_fc6b1d`):
+7. `s10_figure.py`: `figures/fold_true_period.png`. `s11_verdicts.py`: verdicts rows (run `2026-12-07_curiosity-C-0009_fb6695`):
    `novelty.known_object` fail (Gaia DR4 SB2 at the same period), `vet.odd_even` information (equal dips: twin stars),
    `stellar.ellipsoidal` information, `pixel.host` pass, `pixel.centroid` and `known.ffi_tce` information, and the verdict row.
 

@@ -2,7 +2,7 @@
 period ratios n/m up to 10) and known.ffi_check (TESS-SPOC full-frame detection reports at MAST). Writes data/known.json."""
 import json, inspect
 from transit import known
-P = json.load(open('searches/TTS-0226/data/period.json'))['P_best']
+P = json.load(open('searches/TTS-0227/data/period.json'))['P_best']
 out = {}
 for name, fn in (('for_star', known.for_star), ('ffi_check', known.ffi_check)):
     sig = inspect.signature(fn); print(name, sig)
@@ -14,4 +14,4 @@ for name, fn in (('for_star', known.for_star), ('ffi_check', known.ffi_check)):
     except Exception as e:
         r = dict(error=f'{type(e).__name__}: {e}'[:400])
     out[name] = r; print(name, json.dumps(r, default=str)[:1500])
-json.dump(out, open('searches/TTS-0226/data/known.json', 'w'), indent=1, default=str)
+json.dump(out, open('searches/TTS-0227/data/known.json', 'w'), indent=1, default=str)
