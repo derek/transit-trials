@@ -6001,3 +6001,29 @@
     - {label: On the target star, n: 0, note: "TIC 150390490's dip is a neighbour's eclipses 99 arcsec away (NASA centroid offset 98.7 +- 2.5 arcsec)"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 17 found above the cutoff (95% range 29-58%), 9 passed every cheap test (12-38%). No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 233093355, 229954300 and 394137224 found under 1 in 4 fakes and count as unmeasured; TIC 233051005, 233127429 and 219871477 drew no fakes. Gaia via ESA's queued service after its quick service answered 503. Source: searches/TTS-0218/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, lead_150390490.json"
   source: searches/TTS-0218/README.md
+- id: jitter-tilt-hunch-h0182
+  number: TTS-0219
+  name: "Jitter (EBLM J0629-67): does Gaia's tilt for the third star's orbit miss the eclipse-timing model's? (hunch H-0182)"
+  date: 2026-12-07
+  kind: stars
+  sample: "Hunch test, not a new search: one triple-star candidate, Jitter (case TTC-0004), and Gaia DR4's 69 usable position passes saved by TTS-0183; 300 fresh resamplings against the timing model's 2,000 saved answers and 9 sensitivity fits"
+  result: "Period (903 days) and loop size (0.98 milliarcseconds) agree with the eclipse-timing model; Gaia's tilt, 115.9 degrees, is 2.7 degrees above the model's 113.3 (95% range of the difference 0.8 to 4.7), so hunch H-0182 held up: three of three triples show Gaia's tilt above the timing model's. Three is too few to call the timing tilts biased, and the model's own sensitivity fits move its tilt by up to 3 degrees. Jitter's tier is unchanged"
+  intro:
+    what: >-
+      Jitter is a pair of stars that eclipse each other every 18.3 days while a third star swings them round every 907
+      days. Our eclipse-timing models for two similar triples got that outer orbit's period and size right but its tilt a
+      little low next to Gaia's star positions; Jitter is the third check.
+    why: >-
+      If the timing models always get the tilt wrong in the same direction, something in how they are built is off.
+      Jitter is the last of the three triples with a Gaia orbit.
+    how: >-
+      We refit Gaia's raw positions from scratch, resample them 300 times for an error range, and compare with the timing
+      model's 2,000 saved answers and its sensitivity fits. It is a one-star check, so there is no upside-down light-curve
+      run or planted fakes.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 167208380 (Jitter), Gaia DR4 5283302527088185344"}
+    - {label: Gaia passes with usable readings, n: 69, note: "of 92; data saved by TTS-0183 from ESA's bulk files"}
+    - {label: "Orbit numbers that agree with the timing model", n: 2, note: "period 902.9 d (897.3 to 909.8) against 905.7 to 907.7; loop 0.984 mas (0.955 to 1.032) against 0.88 to 1.04"}
+    - {label: "Model sensitivity fits whose tilt our range still misses", n: 9, note: "of 9: the difference stays above zero for all, from 2.1 degrees (second eclipses dropped) to 6.0 (eclipse times only)"}
+  completeness: "Not a search, so no fake-dip test. Our errors come from 300 resamplings of Gaia's passes and cover the fit only, not scan-angle or timing errors; the model's 2,000 saved answers cover its statistical spread only. A joint fit of timings and positions is not done (hunch lead H-0183). Source: searches/TTS-0219/data/tilt_test.json"
+  source: searches/TTS-0219/README.md
