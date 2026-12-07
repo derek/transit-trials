@@ -1,5 +1,10 @@
 # How to grade a DIPLO release on fresh blind set D (read once, follow exactly)
 
+**7 Dec 2026: reusable grading.** Each group now has **ten grades per mode** instead of one, and the per-star results
+are sealed until the group is retired ([DEVIATIONS.md](DEVIATIONS.md),
+[docs/BLIND_TESTS.md](../../docs/BLIND_TESTS.md#reusable-grading-from-7-dec-2026)). Where the text below says "once"
+or "spent", read it that way; the rules section at the end is the current one.
+
 **In short.** The set is 281 real TOIs, confirmed planets and confirmed false positives, with blind ids FB4-001 upward
 (counts in `data/draw.json`). The answers are sealed. You run DIPLO on every star, write one call per star, and hand
 the calls to `scripts/score.py`. You get totals, never star names. The set has two **groups**, each graded once per
@@ -69,13 +74,33 @@ python3 searches/TTS-0228/scripts/score.py --release 0.12.0 --groups single --mo
 It prints totals for the group: by source (fresh, development half), by stratum, by listed size, and for the tags
 (two or more TESS-SPOC full-frame sectors, weaker or deepest signal on the star, several signals on the star, big star,
 long transit), with Wilson ranges and the first failed gate counts, and counts of stars that flipped with an exact sign
-test. It writes `totals.json` and a per-star file to the project folder `blind-test/FBS-D/graded/<release>-<group>-<mode>/`.
+test. It writes `totals.json` to the project folder `blind-test/FBS-D/graded/<release>-<group>-<mode>/` and the per-star
+lines to the sealed folder `blind-test/FBS-D/sealed/per_star/`, and prints which grade of the ten this was.
+
+## TRICERATOPS on newly kept stars, without opening anything (7 Dec 2026)
+
+A plan that says "no false positive reaches *Strong candidate*" needs TRICERATOPS on the kept false positives, and
+nobody may know which stars those are. So the check is run **label-blind**:
+
+1. From your own two call files, list every star that is `kept` now (or, to save time, every star kept now that was
+   not kept before; say which in the plan). You know this without the key: it is your own calls, not the labels.
+2. Run TRICERATOPS on **all** of them, planets and false positives alike, the same way for each. Do not look anything
+   up about them.
+3. Add a column `tier` to the calls file: `strong_candidate`, `vetted`, or `not_measured` (TRICERATOPS failed, timed
+   out or was not run: never a pass). Leave it empty for stars that are not kept.
+4. `score.py` then prints `kept_tiers` for planets and for false positives in every line: how many kept stars of each
+   kind reached each tier. That count is the answer to the plan's mark; no star is named.
+
+Adding the tiers after a first scoring run means scoring again, which is one more of the ten grades. Better: finish
+TRICERATOPS first and score once.
 
 ## Rules that keep the set honest
 
-- **One grade per group and mode.** The tool refuses a second.
-- **Totals only until both modes of the group are graded.** Nobody opens `per_star.csv` or looks at which stars flipped
-  before then.
+- **Ten grades per group and mode** (reusable grading, 7 Dec 2026). Every run of `score.py` counts as one, a failed
+  or repeated one too; the tool refuses the eleventh. Say "grade N of 10" next to every result.
+- **Totals only, for as long as the group is active.** Nobody opens the sealed per-star files or looks at which stars
+  flipped. If anyone does, the group is retired on the spot: `python3 tools/blind_budget.py retire
+  /mnt/project-files/blind-test/FBS-D <group>-<mode> "why"`. Only a retired group's stars may be studied.
 - **No tuning, ever.** A problem a grade shows is fixed on other stars, and this set cannot grade that fix.
 - **Report everything**: every stratum and tag, both classes, both modes run, misses included, with the 95% range; fresh
   and development-half planets apart.

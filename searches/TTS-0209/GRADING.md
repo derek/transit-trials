@@ -2,6 +2,18 @@
 
 **Release number.** The set grades the restless-star change whatever number it ships under (planned 0.9, now 0.10.0 or later; [DEVIATIONS.md](DEVIATIONS.md)). Every "0.9" below means that release. The plan must contain the line `Change graded: restless-star small dips`.
 
+**7 Dec 2026: given mode now grades Silhouette.** The restless-star change is shelved, so the set's given-mode grade
+is spent once on DIPLO's Silhouette change (a shape test that cannot tell): [DEVIATIONS.md](DEVIATIONS.md),
+[plans/plan_silhouette_given.md](plans/plan_silhouette_given.md). Search mode is unchanged below.
+
+**7 Dec 2026: reusable grading.** The set now has **ten grades per mode** instead of one, and the per-star results
+are sealed until the set is retired ([DEVIATIONS.md](DEVIATIONS.md),
+[docs/BLIND_TESTS.md](../../docs/BLIND_TESTS.md#reusable-grading-from-7-dec-2026)). Where the text below says "once"
+or "spent", read it that way; the rules section at the end is the current one.
+
+Any change may be graded, within the budget, if its registered plan has a line `Change graded: <the change>` and
+says why these stars suit it.
+
 **In short.** The set is real TOIs, mostly confirmed planets and confirmed false positives on restless stars, with
 blind ids FB3-001 upward (count in `data/draw.json`). The answers are sealed. You run DIPLO on every star, write one
 call per star, and hand the calls to `scripts/score.py`. You get totals, never star names. The set grades the
@@ -60,13 +72,34 @@ python3 searches/TTS-0209/scripts/score.py --release 0.9.0 --mode search \
 
 It prints totals per stratum (`restless`, `restless_dev`, `restless_all`, `quiet`) and for cuts of the restless stars
 (one TOI or several on the star, not big and not long, depth under 1000 ppm) and the big-star and long-transit tags,
-with Wilson ranges, and counts of stars that flipped with an exact sign test. It writes `totals.json` and a per-star
-file to the project folder `blind-test/FBS-C/graded/<release>-<mode>/`.
+with Wilson ranges, and counts of stars that flipped with an exact sign test. It writes `totals.json` to the project
+folder `blind-test/FBS-C/graded/<release>-<mode>/` and the per-star lines to the sealed folder
+`blind-test/FBS-C/sealed/per_star/`, and prints which grade of the ten this was.
+
+## TRICERATOPS on newly kept stars, without opening anything (7 Dec 2026)
+
+A plan that says "no false positive reaches *Strong candidate*" needs TRICERATOPS on the kept false positives, and
+nobody may know which stars those are. So the check is run **label-blind**:
+
+1. From your own two call files, list every star that is `kept` now (or, to save time, every star kept now that was
+   not kept before; say which in the plan). You know this without the key: it is your own calls, not the labels.
+2. Run TRICERATOPS on **all** of them, planets and false positives alike, the same way for each. Do not look anything
+   up about them.
+3. Add a column `tier` to the calls file: `strong_candidate`, `vetted`, or `not_measured` (TRICERATOPS failed, timed
+   out or was not run: never a pass). Leave it empty for stars that are not kept.
+4. `score.py` then prints `kept_tiers` for planets and for false positives in every line: how many kept stars of each
+   kind reached each tier. That count is the answer to the plan's mark; no star is named.
+
+Adding the tiers after a first scoring run means scoring again, which is one more of the ten grades. Better: finish
+TRICERATOPS first and score once.
 
 ## Rules that keep the set honest
 
-- **One grade per mode, for 0.9 only.** The tool refuses a second and any other release.
-- **Totals only until both modes are graded.** Nobody opens `per_star.csv` or looks at which stars flipped before then.
+- **Ten grades per mode** (reusable grading, 7 Dec 2026). Every run of `score.py` counts as one, a failed or repeated
+  one too; the tool refuses the eleventh. Say "grade N of 10" next to every result.
+- **Totals only, for as long as the set is active.** Nobody opens the sealed per-star files or looks at which stars
+  flipped. If anyone does, that mode is retired on the spot: `python3 tools/blind_budget.py retire
+  /mnt/project-files/blind-test/FBS-C <mode> "why"`. Only a retired mode's stars may be studied.
 - **No tuning, ever.** A problem a grade shows is fixed on other stars, and this set cannot grade that fix.
 - **Report everything**: every stratum and cut, both classes, both modes run, misses included, with the 95% range; the
   fresh and development-half restless planets apart.

@@ -20,7 +20,7 @@ Rules for all three:
 - **Write the answer first, seal it, then look.** The seal is a SHA-256 of the prediction file.
 - **The scoring rule is fixed before the look.** No re-reading the rule after the answer is known.
 - **Report every item, misses included**, with a 95% range on any fraction from fewer than about 200 trials (Wilson).
-- **A blind sample is spent once it is scored.** Don't tune a test on it afterwards; check any fix on fresh stars
+- **A blind sample is spent once its answers are seen star by star.** Don't tune a test on it afterwards; check any fix on fresh stars
   (same rule as [FRESH_SCORECARD.md](FRESH_SCORECARD.md) and the TTS-0057 note).
 - **Unmeasured is not a miss and not a hit.** If DR4 has no value for a prediction, it is *unmeasured* and is left out
   of the counts and the Brier score, with its line kept in the report.
@@ -236,6 +236,31 @@ Then **fresh blind set D** ([TTS-0228](../searches/TTS-0228/README.md), 7 Dec 20
 (group `single`, for the search-mode fix) and planets on multi-planet stars (group `multi`, for Peel), each group graded
 once per mode by [GRADING.md](../searches/TTS-0228/GRADING.md). It used up every never-used confirmed planet; set E
 waits for newly settled TOIs.
+
+### Reusable grading (from 7 Dec 2026)
+
+**In plain words.** A sealed set used to be spent by one grade. What spends it is not the scoring but people reading
+which stars failed: the next fix is then shaped by those stars, and a second grade on them flatters it. If only
+totals ever come out, the same stars can grade several changes. Derek chose this on 7 Dec 2026, when no never-used
+confirmed planet was left and one grade per set had become the limit on DIPLO's science pace. It applies to sets C
+and D (their `DEVIATIONS.md`) and to every later set. The idea is the "reusable holdout" used for machine-learning
+leaderboards (Dwork and others 2015; Blum and Hardt 2015).
+
+- **Ten grades per group and mode.** Every run of a set's `score.py` counts, a failed or repeated one too.
+  [`tools/blind_budget.py`](../tools/blind_budget.py) counts them and refuses the eleventh (tested). Quote "grade N of
+  10" next to every result.
+- **Per-star results are sealed.** They are written to the set's `sealed/per_star/` folder in the project files and
+  nobody opens them, or works out which stars flipped, while the group is active.
+- **Totals only, against marks written first.** The plan with its pass marks is registered before the run, as before.
+- **A failed grade is fixed on other stars** (a retired set, the development half), never by trying variants against
+  the sealed set: each try is a grade.
+- **Retirement.** A group is retired when its budget is used, when anyone opens its per-star results, or when the
+  **wear check** fails: whenever a newer sealed set exists, a release graded on both is compared, and an older set
+  that does better with 95% ranges that do not overlap is retired. `python3 tools/blind_budget.py retire <set folder>
+  <group>-<mode> "why"` records it; `status` lists what is left. A retired group is never graded again, and only then
+  may its stars be studied.
+- **What it cannot promise.** Ten is a judgement, not a proof. Totals still tell a little each time, so a result on
+  a much-used group weighs less than one on a fresh group, and the wear check is the guard.
 
 ### A fresh set every month, when there are enough new answers (from 6 Dec 2026)
 

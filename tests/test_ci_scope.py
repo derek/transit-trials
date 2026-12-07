@@ -116,3 +116,82 @@ def test_hunt_queue_only_changes_get_the_queue_scope():
     assert ci_scope.scope(['hunts/queue/Q-0042.md', 'searches/TTS-0300/README.md'], slow_ids=set()) == 'quick'
     assert ci_scope.scope(['hunts/queue/Q-0042.md', 'tools/hunt_queue.py'], slow_ids=set()) == 'full'
     assert 'test_hunt_queue.py' in ci_scope.pytest_args('queue')
+
+
+# --- workflow files (7 Dec 2026) ---------------------------------------------------------------------------------
+# TT PR 598 added one hand-run grading workflow next to results files and got the full suite plus the scorecard
+# (about 20 minutes) for it. A workflow that only `workflow_dispatch` starts, and that ci.yml does not name, is
+# "quick"; every other workflow file still runs everything.
+
+CI_YML = "name: CI\non:\n  pull_request:\n  push:\njobs:\n  a:\n    steps:\n      - run: gh workflow run site.yml\n"
+HAND_RUN = ("# a grading run\nname: Blind C\n\non:\n  workflow_dispatch:\n    inputs:\n      diplo:\n"
+            "        required: true\n\npermissions:\n  contents: read\njobs:\n  a:\n    steps: []\n")
+
+
+def _repo(tmp_path, **files):
+    wf = tmp_path / '.github' / 'workflows'
+    wf.mkdir(parents=True)
+    (wf / 'ci.yml').write_text(CI_YML)
+    for name, text in files.items():
+        (wf / name.replace('_yml', '.yml')).write_text(text)
+    return str(tmp_path)
+
+
+def test_new_hand_run_workflow_with_results_files_is_quick(tmp_path):
+    root = _repo(tmp_path, blind_yml=HAND_RUN)
+    paths = ['.github/workflows/blind.yml', 'searches/TTS-0300/README.md', 'docs/PROCESS_GUIDE.md']
+    assert ci_scope.scope(paths, slow_ids=SLOW_IDS, root=root) == 'quick'
+    assert ci_scope.scope(['.github/workflows/blind.yml'], slow_ids=SLOW_IDS, root=root) == 'quick'
+    # one code file next to it is still enough for the full suite
+    assert ci_scope.scope(paths + ['tools/gates.py'], slow_ids=SLOW_IDS, root=root) == 'full'
+
+
+@pytest.mark.parametrize('text', [
+    HAND_RUN.replace('  workflow_dispatch:\n', '  workflow_dispatch:\n  push:\n    branches: [main]\n', 1),
+    HAND_RUN.replace('on:\n  workflow_dispatch:', 'on:\n  pull_request:\n  workflow_dispatch:'),
+    HAND_RUN.replace('on:\n  workflow_dispatch:', 'on:\n  schedule:\n    - cron: "1 2 * * *"\n  workflow_dispatch:'),
+    HAND_RUN + 'on:\n  push:\n',                                     # a second on: block
+    'on: [push, workflow_dispatch]\njobs: {}\n',
+    'on: push\njobs: {}\n',
+    'on:\n  workflow_run:\n    workflows: [CI]\njobs: {}\n',
+    'on:\n  workflow_call:\njobs: {}\n',
+    'on: {workflow_dispatch: {}, push: {}}\njobs: {}\n',             # a layout the reader does not know
+    'on: &x\n  workflow_dispatch:\njobs: {}\n',
+    'jobs: {}\n',                                                   # no trigger to read
+    '',
+])
+def test_go_red_a_workflow_that_anything_else_can_start_runs_the_full_suite(tmp_path, text):
+    root = _repo(tmp_path, other_yml=text)
+    assert ci_scope.scope(['.github/workflows/other.yml', 'docs/x.md'], slow_ids=SLOW_IDS, root=root) == 'full'
+
+
+def test_go_red_ci_itself_what_ci_names_and_missing_files_run_the_full_suite(tmp_path):
+    root = _repo(tmp_path, site_yml=HAND_RUN, blind_yml=HAND_RUN)
+    full = lambda p: ci_scope.scope([p], slow_ids=SLOW_IDS, root=root) == 'full'  # noqa: E731
+    assert full('.github/workflows/ci.yml')
+    assert full('.github/workflows/site.yml')          # hand-run, but ci.yml starts it
+    assert full('.github/workflows/deleted.yml')       # removed by the pull request: not on disk
+    assert full('.github/workflows/sub/blind.yml')
+    assert full('.github/workflows/blind.txt')
+    assert full('.github/scripts/helper.py')           # anything else under .github/
+    assert full('.github/dependabot.yml')
+    assert not full('.github/workflows/blind.yml')
+
+
+def test_trigger_reader_agrees_with_yaml_on_every_real_workflow():
+    """The small reader must give the same events as a real YAML parser for each workflow in this repository,
+    and the checks' own workflow must never count as hand-run."""
+    import pathlib
+    yaml = pytest.importorskip('yaml')
+    files = sorted((pathlib.Path(ROOT) / '.github' / 'workflows').glob('*.y*ml'))
+    assert files
+    for f in files:
+        doc = yaml.safe_load(f.read_text())
+        on = doc.get('on', doc.get(True))               # PyYAML reads a bare `on` as True
+        want = {on} if isinstance(on, str) else set(on)
+        assert ci_scope.workflow_triggers(f.read_text()) == want, f.name
+        rel = f'.github/workflows/{f.name}'
+        assert ci_scope.hand_run_workflow(rel) == (want == {'workflow_dispatch'} and f.name not in
+                                                   (pathlib.Path(ROOT) / ci_scope.CI_WORKFLOW).read_text()), f.name
+    for name in ('ci.yml', 'site.yml', 'release.yml', 'modal-deploy.yml', 'diplo-pin-bump.yml'):
+        assert ci_scope.scope([f'.github/workflows/{name}'], slow_ids=SLOW_IDS) == 'full', name

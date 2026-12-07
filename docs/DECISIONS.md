@@ -291,6 +291,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   to merge (as before) and a person merges them; renew it in each repository's Settings > Secrets and variables >
   Actions.
 
+- **Sealed blind sets are graded up to ten times, with per-star results sealed** (Derek, 7 Dec 2026, decision card
+  in thread "Find more blind test stars"). After set D no never-used confirmed planet was left, so one grade per set
+  had become the limit on DIPLO science. Rules: [BLIND_TESTS.md](BLIND_TESTS.md#reusable-grading-from-7-dec-2026).
+  He chose two more fixes at the same time: free the stars that were only named by a list match or a different
+  kind of study, after an audit, for a set E reported apart; and a fresh fake-planet bench on every release.
+
 ## Portability
 
 - **The project must survive losing its working system** (28 Nov 2026). Rules, decisions, the schedule,
