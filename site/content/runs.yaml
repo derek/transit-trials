@@ -6401,3 +6401,27 @@
     - {label: Planet candidates, n: 0, note: "not a planet search"}
   completeness: "50 stars, no planted fakes; the control stars are assumed quiet, and two are known binaries. Source: searches/TTS-0235/README.md"
   source: searches/TTS-0235/README.md
+- id: curiosity-c0010-tic165428213-2026-12-07
+  number: TTS-0236
+  name: "Curiosity C-0010: do Gaia's orbit and the eclipses of TIC 165428213 agree?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 165428213 (Gaia DR3 3917946000082103936, G 10.2), the oldest open curiosity on the Curiosities list"
+  result: "Explained: they agree. Gaia DR4 lists two orbits for this star at 24.39 days. Its speed-based orbit (eccentricity 0.534 plus or minus 0.047) matches the eclipse timings (which imply 0.50, 0.46 to 0.53); the astrometric orbit (0.166 plus or minus 0.277) has an error too wide to disagree. An eclipsing pair that Gaia already lists as a binary, not a planet candidate."
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a hot star and a small red companion whose eclipses looked timed
+      for a stretched orbit, while one Gaia orbit said nearly round.
+    why: >-
+      If Gaia's orbit shapes are wrong for stars like this, that tells us how far to trust Gaia's orbits when we check
+      planet candidates against them.
+    how: >-
+      We read every orbit Gaia lists for the star, measured when and how long each eclipse lasts in the TESS light curve
+      (with error bars), turned that into an orbit shape, and compared it with each Gaia orbit, with a random-orbit control.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 165428213, TESS-SPOC light curve, sectors 22, 45, 46, 49, 72"}
+    - {label: Gaia orbits found, n: 2, note: "one speed-based (SB1), one astrometric, same period"}
+    - {label: Orbits that agree with the eclipse timing, n: 2, note: "SB1 within 0.8 error bars in e; astrometric within 1.2 but too uncertain to test"}
+    - {label: Planet candidates, n: 0, note: "an eclipsing pair"}
+  completeness: "One star, no planted fakes (not a detection search). Eclipse durations compared with a simple formula that ignores impact parameter (10% allowance). SIMBAD and Gaia's periastron time not checked. Source: searches/TTS-0236/data/gaia_vs_eclipses_165428213.json, eclipse_implied_orbit_165428213.json"
+  source: searches/TTS-0236/README.md
