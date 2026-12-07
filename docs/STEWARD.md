@@ -1,0 +1,74 @@
+# The steward: starting the next science item by itself
+
+Releasing DIPLO is automatic (the release bot merges, scores and releases: derek/diplo
+[docs/RELEASING.md](https://github.com/derek/diplo/blob/main/docs/RELEASING.md)). Until
+7 Dec 2026 nothing *started* the next science item, noticed a stuck pull request or turned a recurring hunt finding
+into an idea file unless someone happened to look. The steward does that once an hour (Derek, 6 Dec 2026). It lives in Transit Trials, not in DIPLO: it is about how
+this project runs its work, and DIPLO stays a tool (Derek, 6 Dec 2026). It only reads DIPLO's ROADMAP.md and
+docs/ideas/ files, and opens docs pull requests there.
+
+It is two parts:
+
+- **`tools/steward.py`**, a plain script that reads DIPLO's roadmap and idea files, both repositories' open pull
+  requests and this project's hunt findings, and prints what needs doing. It never merges, closes, edits or starts
+  anything. Most hours it prints `STEWARD: quiet` and the run ends at once, so a quiet hour costs very little.
+- **An hourly scheduled task** in the Transit Trials project (name "DIPLO steward", listed in
+  [SCHEDULE.md](SCHEDULE.md)) that runs the script and follows the steps below. The task's own prompt only says
+  "follow docs/STEWARD.md on main", so the steps are changed here, by pull request.
+
+## What the script reports
+
+| Section | When | What the run does |
+| --- | --- | --- |
+| START | fewer than 3 science items in flight (Derek's token cut, 6 Dec 2026) | asks the coordinator to open a science thread for the top Next item not in flight |
+| NUDGE | a ready pull request green but unmerged for over 3 h; a failed check; a release pull request open over 6 h; a workflow-file change (only Derek can merge it); a diplo draft with no activity for 2 days | tells the coordinator; workflow-file items go to Derek |
+| BOOKKEEPING | an idea's code name is in a GitHub release title but its file is not marked released | opens the after-ship docs pull request |
+| REVISIT | a finding linked to a shelved idea was seen again | tells the coordinator (whether to redesign is its call) |
+| NEW IDEA | a hunt finding (`hunts/findings/F-NNNN.md`) is open, seen in 2 or more searches, about DIPLO, and no idea file names it in `findings:` | opens a pull request adding the idea file (one per hour) |
+
+"In flight" means a science idea that has not shipped and is on the Now list, has its `pr:` open, is edited by an
+open non-release pull request, or was started by the steward in the last 48 hours (until its pull request opens).
+Findings about Transit Trials' own tooling (`gate:` environment, helper script, search script) are not DIPLO ideas.
+The same nudge is repeated at most every 12 hours (every 24 for one only Derek can act on). What the steward
+started and nudged, and each finding's last seen count, are kept in `/mnt/project-files/steward/state.json`.
+
+## The run, step by step
+
+1. Get both repositories at `main` (a shallow clone is enough): derek/diplo and derek/transit-trials.
+2. In the transit-trials checkout run
+   `python3 tools/steward.py report --diplo <diplo checkout> --state /mnt/project-files/steward/state.json --update-state`.
+   If GitHub does not answer, try once more after a minute; if it still fails, stop quietly (next hour runs again).
+3. If the first line is `STEWARD: quiet`: resolve this thread without a reply and stop. Nothing else.
+4. **START.** Send the coordinator one message: "A science slot is free (N of 3 in use). Please start a thread titled
+   `<Codename>: <the goal in plain words>` for `docs/ideas/<file>.md`", followed by this brief for the new thread:
+   - Read AGENTS.md in DIPLO and here, the idea file, docs/ideas/README.md and docs/RELEASE_NAMES.md. If
+     the idea has no `code_name:`, pick one by those rules (one plain word, never a case name).
+   - Before building, check the evidence recurs (fix what recurs; nothing tuned to one star), and write the success
+     bar into the idea file **before** any grading. Grade on a sealed blind set with pre-declared bars
+     (docs/BLIND_TESTS.md here and the fresh blind sets), never on Trackway's or a fresh scorecard's stars.
+   - Switch it on only through a new frozen cutoff file and a new shipped config version. Open the pull request as a
+     draft, set `pr:` and `status: now` in the idea file, and add the `## Problem`, `## Why it mattered` and `## Fix`
+     sections. Mark it ready only when built and graded: then the Opus review and the deep scorecard run, and the
+     bot ships it if nothing is worse. One science change per release: it waits in the queue behind the one before.
+   - Never poll long runs: wait for pull request notifications. Never hand-merge a diplo pull request while a release
+     check is in flight. Give times in Pacific time.
+5. **NUDGE.** Send the coordinator one message listing every nudge with its link and reason. For items marked as
+   needing Derek (a workflow-file change), also post one short message in this thread to Derek: what to merge, with
+   the link. Never merge, re-run, close or push to a pull request yourself.
+6. **BOOKKEEPING.** Unless an open diplo pull request already does it, open one docs pull request on a new branch:
+   in the idea file set `status: released` and `released_as: X.Y.Z`; move its row from the At a glance table and the
+   Now / Next sections of ROADMAP.md to the Released table; add its row to docs/RELEASE_NAMES.md; if a Now slot is
+   free, move the top of Next up. Title: `docs: after-ship bookkeeping for X.Y.Z <Codename>`. Run DIPLO's
+   `python3 -m pytest -q tests/test_ideas.py` first.
+7. **REVISIT.** Tell the coordinator which shelved idea's finding grew, with both counts and the finding's link.
+8. **NEW IDEA.** Run `python3 tools/steward.py draft-idea F-NNNN --diplo <diplo checkout>`. Replace the `PLAIN SUMMARY`
+   line with one plain paragraph (what goes wrong, what a fix would change; no "discovered", "confirmed" or
+   "validated"), and make the title plain. Read the docs/ideas files first: if an existing idea already covers the
+   finding, delete the new file and add `findings: F-NNNN` to that idea instead (a shelved one included). Leave
+   `status: idea`: the coordinator orders the Next list. Run DIPLO's `tests/test_ideas.py`, then open a docs pull
+   request in derek/diplo titled `docs: new idea from hunt finding F-NNNN` (the id in the title stops a second one).
+9. Finish: if anything went to Derek, leave this thread open; otherwise resolve it. Do not post summaries for work
+   that needs nothing from Derek.
+
+The steward never changes how a signal is found, measured or judged: it only starts threads that do, under the
+usual rules (AGENTS.md "Never" in both repositories).
