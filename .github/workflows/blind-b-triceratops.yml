@@ -43,6 +43,10 @@ jobs:
     env:
       MPLBACKEND: Agg
       NUMBA_NUM_THREADS: 1
+      # NUMBA_NUM_THREADS=1 alone makes DIPLO run TRICERATOPS's repeats one at a time (vetters.triceratops_workers):
+      # 20 repeats then pass the 350-minute limit (TT run 47770024269, 7 Dec 2026). One repeat per core instead.
+      DIPLO_TRICERATOPS_WORKERS: 4
+      DIPLO_TRICERATOPS_CHECKPOINT: out/checkpoints   # finished repeats survive a time limit (uploaded with out/)
       TT_MODEL: human-ci
       GRADE_TRICERATOPS: '1'
       GRADE_IDS: ${{ matrix.id }}
