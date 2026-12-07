@@ -57,3 +57,11 @@ def test_strong_candidate_bar():
     runs = [(0.005, 1e-4)] * 5
     assert ts.combine([part(runs, 'pass')] * 4)['reaches_strong_candidate_bar'] is True
     assert ts.combine([part([(0.005, 0.01)] * 5)] * 4)['reaches_strong_candidate_bar'] is False
+
+
+def test_a_lost_machine_is_flagged_and_never_a_pass():
+    good = part([(0.001, 1e-5)] * 5, outcome='pass')
+    r = ts.combine([good] * 3, expect=4)
+    assert r['measured'] and r['complete'] is False and r['n_runs'] == 15
+    assert r['reaches_strong_candidate_bar'] is False and r['why'].startswith('PARTIAL, 3 of 4')
+    assert ts.combine([good] * 4, expect=4)['complete'] is True
