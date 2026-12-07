@@ -5775,6 +5775,35 @@
     - {label: False positives, n: 46, note: "31 restless, 15 quiet"}
   completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0209/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0209/README.md
+- id: fresh-blind-set-d-2026-12-07
+  number: TTS-0228
+  name: Fresh blind set D (sealed planets and false positives by size, and multi-planet stars)
+  date: 2026-12-07
+  kind: planets
+  status: prepared
+  intro:
+    what: >-
+      A sealed set of 281 settled NASA candidates, confirmed planets and confirmed false positives, grouped by planet
+      size, plus planets on stars with more than one known transiting signal. It is built to grade the next two DIPLO
+      changes: keeping giant and small planets when DIPLO searches a star itself, and testing a weaker signal with the
+      stronger ones taken out.
+    why: >-
+      When DIPLO searched the stars of set B itself it kept almost none of the confirmed planets, and set B is now used
+      up. Fixing that, and the multi-planet change after it, needs stars nothing has seen, including giant planets and
+      giant-sized pairs of eclipsing stars to test the fix both ways.
+    how: >-
+      Every star used anywhere in the project was left out. The rules, sizes, frozen inputs and a seed taken from the
+      rules' own fingerprint were pushed first; then the stars were drawn and the answers sealed in the project folder
+      outside the repository. Only 40 never-used confirmed planets were left, so 139 more come from the development half
+      of the November answer key, whose light curves were never used, and are reported apart. DIPLO has not been run on it.
+  sample: "281 TOIs: 179 confirmed planets (40 never used, 139 from the answer key's development half; 60 giant-sized, 57 small, 37 on multi-planet stars) and 102 confirmed false positives (66 giant-sized or larger); 187,796 used stars left out"
+  result: "Built and sealed, not yet graded. 60 giant planets against 66 giant-sized false positives: a gain of 6 giants with none lost is clear (p about 0.03), and none of the 66 let through means under 5.5%. No never-used confirmed planet is left for a later set"
+  funnel:
+    - {label: Stars drawn, n: 281, note: "every eligible planet but 87 development-half giants, and 102 of 145 false positives; 187,796 used stars left out"}
+    - {label: Real planets, n: 179, note: "40 never used, 139 development half; 37 on multi-planet stars"}
+    - {label: False positives, n: 102, note: "66 giant-sized or larger, 24 mid, 12 small"}
+  completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0228/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0228/README.md
 - id: oasis-which-star-2026-12-06
   number: TTS-0210
   name: "Oasis (TIC 331695337): which star makes the dip, and how deep is it really?"
