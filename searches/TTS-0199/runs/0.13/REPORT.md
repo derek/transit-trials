@@ -38,6 +38,10 @@ positive kept before or after.
    10; reported here, not used either way.
 5. **Met in the headline mode trivially** (no false positive kept). The one false positive newly kept in given mode
    (`other_lc`) has not had TRICERATOPS yet: queued as the follow-up before release.
+   **Follow-up, 7 Dec 2026: not measured.** The TRICERATOPS run on it (Actions run
+   [47770024269](https://github.com/derek/transit-trials/actions/runs/47770024269), given mode, after config) wrote
+   nothing for 5 h 43 min after the vetting step and was stopped at the job's 350-minute limit, so its false-positive
+   probability is *not measured* (never a pass). It needs a retry with progress logging before release.
 6. This file.
 
 ## Which light curves were read (after line, 158 stars)

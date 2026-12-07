@@ -5804,6 +5804,34 @@
     - {label: False positives, n: 102, note: "66 giant-sized or larger, 24 mid, 12 small"}
   completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0228/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0228/README.md
+- id: fresh-blind-set-e-2026-12-07
+  number: TTS-0231
+  name: Fresh blind set E (sealed planets and false positives, lightly touched stars freed)
+  date: 2026-12-07
+  kind: planets
+  status: prepared
+  intro:
+    what: >-
+      A sealed set of 261 settled NASA candidates, confirmed planets and confirmed false positives, grouped by planet
+      size (giants, small planets) plus planets on stars with more than one known transiting signal. It is built to
+      grade DIPLO's next science changes on stars the earlier sealed sets never held.
+    why: >-
+      Set D used up every confirmed planet that no part of the project had ever named, and a sealed set is only worth
+      something while nothing has been learned from its stars. An audit on 7 Dec 2026 found hundreds of confirmed-planet
+      stars that were only matched against a list or studied with a different method, where the transit search and its
+      vetting tests never ran. Those can be used if they are reported apart.
+    how: >-
+      The rules, sizes, frozen inputs and a seed taken from the rules' own fingerprint were pushed first; then the stars
+      were drawn and the answers sealed in the project folder outside the repository. Stars are labelled never named,
+      lightly touched or development half so a grade can compare them. DIPLO has not been run on it.
+  sample: "261 TOIs: 192 confirmed planets (112 lightly touched, 80 from the answer key's development half, none never named; 161 giant, 19 small or mid, 12 on multi-planet stars) and 69 confirmed false positives (43 never named, 26 lightly touched); 168,390 used stars left out"
+  result: "Built and sealed, not yet graded. 161 giant planets against 60 giant-sized false positives: none of the 60 let through means under 5%. The small and multi-planet groups (19 and 12 planets) can only show a large change. 125 development-half giants are left in reserve"
+  funnel:
+    - {label: Stars drawn, n: 261, note: "every eligible star but 125 development-half giants; 168,390 used stars left out, 21,594 lightly touched stars allowed"}
+    - {label: Real planets, n: 192, note: "112 lightly touched, 80 development half (56 also lightly touched)"}
+    - {label: False positives, n: 69, note: "43 never named, 26 lightly touched; 60 giant-sized or larger, 9 mid"}
+  completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0231/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0231/README.md
 - id: gaia-wobble-single-dips
   number: TTS-0229
   name: "Lonely dips on stars that Gaia sees wobble: does the dip fit Gaia's orbit, and when is the next one?"

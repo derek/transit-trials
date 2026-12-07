@@ -30,4 +30,7 @@ def main(od, bid):
 
 
 if __name__ == '__main__':
+    sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..', '..', '..')))
+    from tools import ci_progress   # progress lines + a stack dump every 20 min in the CI log (7 Dec 2026)
+    ci_progress.install()
     main(sys.argv[1], sys.argv[2])
