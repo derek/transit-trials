@@ -170,7 +170,8 @@ def test_revisit_shelved_idea_only_when_its_finding_grew():
 
 def test_report_quiet_and_renudge_window():
     ids = all_ideas()
-    prs = [('derek/diplo', pr(139)), ('derek/diplo', pr(127)), ('derek/diplo', pr(150))]
+    prs = [('derek/diplo', pr(139, draft=True)), ('derek/diplo', pr(127, draft=True)),
+           ('derek/diplo', pr(150, draft=True))]          # three still being built: every slot is in use
     files = {'derek/diplo': {150: ['docs/ideas/spot.md', 'tools/transit/pixel.py']}}
     rep = steward.build_report(ROADMAP, {k: v for k, v in ids.items() if k != 'docs/ideas/old.md'}, SHIPPED, prs,
                                files, {}, [], {}, NOW)
@@ -191,12 +192,14 @@ def test_docs_only_pr_is_not_building():
     assert steward.builds_something(['docs/ideas/peel.md', 'tools/transit/periodic.py'])
 
 
-def test_stalled_start_after_two_days_keeps_its_slot():
+def test_stalled_start_after_half_a_day_keeps_its_slot():
     ids = all_ideas()
     started = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=60)).isoformat()}
     flight = steward.in_flight(ids, [], {}, started, SHIPPED, NOW)
     assert 'docs/ideas/peel.md' in flight
     assert steward.stalled_starts(ids, flight, started, NOW) == [('docs/ideas/peel.md', 60.0)]
+    half_day = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=13)).isoformat()}   # 12 h since 7 Dec 2026
+    assert steward.stalled_starts(ids, steward.in_flight(ids, [], {}, half_day, SHIPPED, NOW), half_day, NOW)
     young = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=10)).isoformat()}
     assert steward.stalled_starts(ids, steward.in_flight(ids, [], {}, young, SHIPPED, NOW), young, NOW) == []
 
@@ -283,3 +286,87 @@ def test_workflow_file_pr_is_not_handed_to_derek():
                                {'derek/diplo': {127: 'success'}}, [], {}, NOW)
     hit = [x for x in rep['nudge'] if x['number'] == 127]
     assert hit and not hit[0]['needs_derek'] and hit[0]['why'].startswith('green but not merged')
+
+
+# ---- 7 Dec 2026 (Derek): the limit counts items still being built; shorter waits; START rehearsed
+
+def test_built_item_waiting_to_ship_uses_no_slot():
+    """Three items in flight, two of them with ready pull requests: only the draft is being built, so two slots are
+    free, but the waiting items are never started a second time. Go-red: with both as drafts nothing starts."""
+    ids = all_ideas()
+    files = {150: ['docs/ideas/spot.md', 'tools/transit/pixel.py']}
+    prs = [pr(139), pr(127), pr(150, draft=True)]
+    flight = steward.in_flight(ids, prs, files, {}, SHIPPED, NOW)
+    waiting = steward.waiting_to_ship(ids, prs, files, flight)
+    assert waiting == {'docs/ideas/pixels.md': 139, 'docs/ideas/lock.md': 127}
+    picks = [p for p, _, _ in steward.to_start(ROADMAP, ids, flight, waiting=waiting)]
+    assert picks == ['docs/ideas/peel.md', 'docs/ideas/kepler.md']
+    drafts = [pr(139, draft=True), pr(127, draft=True), pr(150, draft=True)]
+    flight = steward.in_flight(ids, drafts, files, {}, SHIPPED, NOW)
+    assert steward.waiting_to_ship(ids, drafts, files, flight) == {}
+    assert steward.to_start(ROADMAP, ids, flight, waiting={}) == []
+    # a ready pull request found through the idea file it edits (no pr: line) waits too
+    ready = [pr(150)]
+    flight = steward.in_flight(ids, ready, files, {}, SHIPPED, NOW)
+    assert steward.waiting_to_ship(ids, ready, files, flight)['docs/ideas/spot.md'] == 150
+
+
+def test_science_pr_adding_its_own_idea_file_is_in_flight_once():
+    """diplo #171 (Silhouette) added its idea file in the same pull request, so main had no file to count and the
+    steward saw a free slot that was not there."""
+    ids = all_ideas()
+    files = {171: ['docs/ideas/shape.md', 'tools/transit/fit.py'],
+             167: ['docs/ideas/kepler.md', 'docs/ideas/extra-one.md', 'docs/ideas/extra-two.md', 'tools/gates.py'],
+             172: ['docs/ideas/notes.md', 'docs/ideas/README.md']}
+    prs = [pr(171, draft=True), pr(167), pr(172, title='docs: a new idea')]
+    flight = steward.in_flight(ids, prs, files, {}, SHIPPED, NOW)
+    assert flight['docs/ideas/shape.md'] == 'pull request #171 adds it'
+    assert 'docs/ideas/kepler.md' in flight                       # #167 counts once, by the idea it edits
+    assert not any('extra' in p or 'notes' in p for p in flight)
+    assert steward.waiting_to_ship(ids, prs, files, flight) == {'docs/ideas/kepler.md': 167}
+
+
+def test_report_counts_building_and_waiting_and_rehearsal_records_nothing():
+    ids = {k: v for k, v in all_ideas().items() if k != 'docs/ideas/old.md'}
+    files = {'derek/diplo': {150: ['docs/ideas/spot.md', 'tools/transit/pixel.py'],
+                             154: ['docs/ideas/kepler.md', 'tools/transit/lc.py'],
+                             160: ['docs/ideas/peel.md', 'tools/transit/periodic.py']}}
+    prs = [('derek/diplo', pr(n, draft=d)) for n, d in ((139, False), (127, False), (150, True), (154, True), (160, True))]
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, prs, files, {}, [], {}, NOW)
+    assert rep['building'] == 3 and rep['start'] == [] and steward.quiet(rep)
+    assert steward.markdown(rep) == 'STEWARD: quiet (3 of 3 science slots in use; 2 more built and waiting to ship)'
+    # one draft fewer: a slot is free and START carries the message word for word
+    prs2 = [x for x in prs if x[1]['number'] != 160]
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, prs2, files, {}, [], {}, NOW)
+    assert [x['idea'] for x in rep['start']] == ['docs/ideas/peel.md']
+    msg = rep['start'][0]['message']
+    assert msg.startswith('A science slot is free (2 of 3 in use). Please start a thread titled "Peel: Peel" '
+                          'for `docs/ideas/peel.md`.')
+    assert 'BEFORE any grading' in msg and 'sealed blind set' in msg and 'as a\n  draft' in msg
+    assert '## START' in steward.markdown(rep) and '  > A science slot is free' in steward.markdown(rep)
+    state = steward.update_state({}, rep, NOW)
+    assert 'docs/ideas/peel.md' in state['started']
+    # and the hour after, the started item holds its slot: nothing is started on top of it
+    after = steward.build_report(ROADMAP, ids, SHIPPED, prs2, files, {}, [], state, NOW + dt.timedelta(hours=1))
+    assert after['start'] == [] and after['building'] == 3
+    # rehearsal with every slot full: shows what a free slot would start, marked, and main() never records it
+    files3 = {'derek/diplo': {**files['derek/diplo'], 154: ['docs/ideas/brand-new.md', 'tools/transit/lc.py']}}
+    live = steward.build_report(ROADMAP, ids, SHIPPED, prs, files3, {}, [], {}, NOW)
+    assert live['building'] == 3 and live['start'] == [] and not live['rehearsal']
+    full = steward.build_report(ROADMAP, ids, SHIPPED, prs, files3, {}, [], {}, NOW, rehearse=True)
+    assert full['rehearsal'] and [x['idea'] for x in full['start']] == ['docs/ideas/kepler.md']
+    assert steward.markdown(full).startswith('STEWARD: REHEARSAL, nothing recorded')
+
+
+def test_start_message_without_a_code_name_asks_the_thread_to_pick_one():
+    msg = steward.start_message('docs/ideas/spot.md', 'The pixel check', None, 1)
+    assert '"<Codename>: The pixel check"' in msg and 'picks one' in msg and '(1 of 3 in use)' in msg
+
+
+def test_draft_idle_is_half_a_day_for_science_and_two_days_for_the_rest():
+    sci = ['docs/ideas/spot.md', 'tools/transit/pixel.py']
+    assert steward.stuck('derek/diplo', pr(1, hours=13, draft=True), sci, 'none', NOW).startswith('draft')
+    assert steward.stuck('derek/diplo', pr(1, hours=11, draft=True), sci, 'none', NOW) is None
+    assert steward.stuck('derek/diplo', pr(1, hours=13, draft=True, title='ci: macs'), sci, 'none', NOW) is None
+    assert steward.stuck('derek/diplo', pr(1, hours=13, draft=True), ['docs/x.md'], 'none', NOW) is None
+    assert steward.stuck('derek/diplo', pr(1, hours=50, draft=True, title='ci: macs'), sci, 'none', NOW).startswith('draft')
