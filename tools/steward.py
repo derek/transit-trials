@@ -12,8 +12,8 @@ Otherwise it lists what to do, and the run does it:
 - **START**: fewer than LIMIT science items are in flight, so the top Next item that is not in flight yet should get
   its own science thread ("{Codename}: ..."). The run asks the project coordinator to open it.
 - **NUDGE**: a pull request is stuck: green but unmerged for more than 3 hours, a failed check, a release pull
-  request open for more than 6 hours, a workflow-file change that only Derek can merge, a draft with no push for
-  2 days.
+  request open for more than 6 hours, a draft with no push for 2 days. (Workflow-file changes merge themselves since
+  7 Dec 2026, with the AUTOMERGE_TOKEN secret, so they are treated like any other pull request.)
 - **BOOKKEEPING**: an idea shipped (its code name is in a GitHub release title) but its file still says otherwise.
 - **STALLED START**: the steward asked for a science thread more than 2 days ago and no pull request has
   appeared. The item keeps its slot (up to 7 days) so nothing is started on top of a dead thread.
@@ -201,22 +201,6 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
     return out
 
 
-def its_turn(pr, roadmap, ideas, flight, open_prs, files):
-    """May Derek be asked to hand-merge this diplo pull request now? Not while a release pull request (its checks)
-    is open, and, for a science pull request, not while a science item earlier in the roadmap's order (Now rows, then
-    Next rows) is still in flight: one science change ships at a time, in queue order (coordinator, 6 Dec 2026)."""
-    if any(r == 'derek/diplo' and is_release_pr(p) for r, p in open_prs):
-        return False
-    mine = {f for f in files.get(pr['number'], ()) if f in ideas} | \
-           {p for p, i in ideas.items() if i.get('pr') == pr['number']}
-    order = [path for _, _, _, path in ideas_mod.glance(roadmap)]
-    pos = [order.index(p) for p in mine if p in order]
-    if not pos:
-        return True                                   # not a roadmap item (ci: and the like): only the release rule
-    first = min(pos)
-    return not any(p in flight and p not in mine and order.index(p) < first for p in order)
-
-
 def stalled_starts(ideas, flight, started, now):
     """Items the steward started more than STARTED_STALL_H hours ago that are in flight only because of that
     (no Now status, no open pull request): [(path, hours)]."""
@@ -357,8 +341,6 @@ def stuck(repo, pr, files, checks, now):
         if repo == 'derek/diplo' and idle > DRAFT_IDLE_H:
             return f'draft with no activity for {idle:.0f} h'
         return None
-    if any(f.startswith('.github/workflows/') for f in files):
-        return 'changes a workflow file: only Derek can merge it'
     if checks == 'failure':
         return 'a check failed'
     if is_release_pr(pr):
@@ -492,9 +474,6 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
         why = stuck(repo, pr, pr_files.get(repo, {}).get(pr['number'], ()),
                     pr_checks.get(repo, {}).get(pr['number'], 'none'), now)
         if not why:
-            continue
-        if 'Derek' in why and repo == 'derek/diplo' and not its_turn(pr, roadmap, ideas, flight, open_prs,
-                                                                     pr_files.get(repo, {})):
             continue
         key = f"{repo}#{pr['number']}:{why.split(' for ')[0]}"
         last = hours_since(nudged.get(key), now)

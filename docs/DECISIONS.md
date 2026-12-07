@@ -282,6 +282,15 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   tooling and its roadmap. First applied to the DIPLO steward ([STEWARD.md](STEWARD.md), `tools/steward.py`), moved
   out of DIPLO before it merged.
 
+- **Workflow-file pull requests merge themselves too** (Derek, 7 Dec 2026: "How can I make those automatically go
+  through?"; he added the repository secret `AUTOMERGE_TOKEN` to both repositories the same night). GitHub's built-in
+  token may never change files in `.github/workflows/`, so until then every such pull request waited for Derek to
+  merge it by hand. Now CI here (`ci.yml`, job auto-merge) and the DIPLO release bot merge those with the secret, and
+  everything else with the built-in token, as before. All the other rules are unchanged: draft or `hold` stops a merge,
+  the DIPLO merge freeze and deep scorecard still apply. If the token expires or is removed, these pull requests fail
+  to merge (as before) and a person merges them; renew it in each repository's Settings > Secrets and variables >
+  Actions.
+
 ## Portability
 
 - **The project must survive losing its working system** (28 Nov 2026). Rules, decisions, the schedule,

@@ -93,7 +93,10 @@ def test_stuck_rules():
     assert steward.stuck('derek/diplo', pr(1), [], 'failure', NOW) == 'a check failed'
     assert steward.stuck('derek/diplo', pr(1), [], 'failure', NOW) is not None
     assert steward.stuck('derek/diplo', pr(1, labels=['hold']), [], 'failure', NOW) is None
-    assert 'Derek' in steward.stuck('derek/diplo', pr(1), ['.github/workflows/x.yml'], 'pending', NOW)
+    # workflow-file changes merge themselves since 7 Dec 2026 (AUTOMERGE_TOKEN): no longer a nudge for Derek
+    assert steward.stuck('derek/diplo', pr(1), ['.github/workflows/x.yml'], 'pending', NOW) is None
+    assert steward.stuck('derek/transit-trials', pr(1, hours=4), ['.github/workflows/x.yml'], 'success',
+                         NOW).startswith('green but not merged')
     assert steward.stuck('derek/diplo', pr(1, hours=60, draft=True), [], 'none', NOW).startswith('draft')
     assert steward.stuck('derek/transit-trials', pr(1, hours=60, draft=True), [], 'none', NOW) is None
     rel = pr(2, hours=7, title='chore(main): release 0.12.0', ref='release-please--x')
@@ -268,20 +271,15 @@ def test_ignored_pr_is_not_nudged():
     assert rep['nudge'] == []
 
 
-def test_workflow_file_pr_waits_for_its_turn_in_the_release_queue():
+def test_workflow_file_pr_is_not_handed_to_derek():
+    """Since 7 Dec 2026 a workflow-file pull request merges itself (AUTOMERGE_TOKEN), like any other."""
     ids = all_ideas()
     lock = pr(127, title='feat: same numbers on any processor')
-    files = {'derek/diplo': {127: ['.github/workflows/tests.yml', 'tools/x.py', 'docs/ideas/lock.md'],
-                             139: ['tools/pixels.py', 'docs/ideas/pixels.md']}}
-    # Mosaic (pixels, on Now) is ahead of Lockstep and still open: no ask to Derek yet
-    rep = steward.build_report(ROADMAP, ids, SHIPPED, [('derek/diplo', lock), ('derek/diplo', pr(139))], files, {}, [], {}, NOW)
+    files = {'derek/diplo': {127: ['.github/workflows/tests.yml', 'tools/x.py', 'docs/ideas/lock.md']}}
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, [('derek/diplo', lock)], files, {}, [], {}, NOW)
     assert not [x for x in rep['nudge'] if x['number'] == 127]
-    # Mosaic shipped (its PR gone, idea released): now it is Lockstep's turn
-    ids2 = dict(ids)
-    ids2['docs/ideas/pixels.md'] = idea('docs/ideas/pixels.md', status='released', released_as='0.12.0', code_name='Mosaic')
-    rep = steward.build_report(ROADMAP, ids2, SHIPPED, [('derek/diplo', lock)], files, {}, [], {}, NOW)
-    assert [x for x in rep['nudge'] if x['number'] == 127 and x['needs_derek']]
-    # ... but not while a release check is in flight
-    rel = pr(160, title='chore(main): release 0.12.0', ref='release-please--branches--main')
-    rep = steward.build_report(ROADMAP, ids2, SHIPPED, [('derek/diplo', lock), ('derek/diplo', rel)], files, {}, [], {}, NOW)
-    assert not [x for x in rep['nudge'] if x['number'] == 127]
+    old = pr(127, hours=5, title='feat: same numbers on any processor')
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, [('derek/diplo', old)], files,
+                               {'derek/diplo': {127: 'success'}}, [], {}, NOW)
+    hit = [x for x in rep['nudge'] if x['number'] == 127]
+    assert hit and not hit[0]['needs_derek'] and hit[0]['why'].startswith('green but not merged')
