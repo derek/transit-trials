@@ -9,10 +9,11 @@ Add an entry when a hunt finds a new DR4 object worth a post; drop one when a po
 ## The closest wobble candidate: Gaia DR4 6176833914259261568
 A star 16.8 parsecs away (G 8.9) wobbling on a 2,000-day (5.5-year) loop, as if tugged by something about 3.5 Jupiter
 masses. Our own refit of Gaia's raw positions agrees with Gaia (3.5 against 3.7) and it passes all seven wobble tests.
-It is a Weak candidate, not on the Gaia team's own list. A companion 2 to 3 arcseconds away is resolved in the images,
-and it could be the real tug. Source: wobble/dr4_run/planet_range_pass_W0_W6.csv, searches TTS-0151 onward.
-Hunch lead H-184001 (now in the ledger, not yet tested): the 2-3" neighbour, not a planet, makes the wobble. Test: compare the neighbour's brightness and
-separation with the size of the wobble. Held up if: the neighbour alone can shift the star's light centre by the loop size.
+It is an Unconfirmed signal, not on the Gaia team's own list: it is HD 121271A (GJ 1181 A), a known visual binary.
+Hunch H-184001 HELD UP (7 Dec 2026): the second star, 2.24 arcseconds away (G 11.4, flagged variable, poor position
+fit), gives about 9% of the pair's light, and it would only need to change by about 0.4% to fake the loop. Whether its
+light actually repeats every 2,001 days is not measured (Gaia covers under one cycle). So the wobble can be explained
+without a planet, not shown to be caused by the neighbour. Numbers: docs/hunch_results/H-184001/RESULT.md.
 
 ## 25 stars that wobble like giant planets, and the 10% trap
 After our own refit, 25 stars with companions of 1 to 12 Jupiter masses passed all seven wobble tests. The same test run
