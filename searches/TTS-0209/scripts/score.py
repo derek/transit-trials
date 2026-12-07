@@ -26,6 +26,9 @@ CALLS = ('kept', 'ruled_out', 'not_settled')
 MODES = ('given', 'search')
 RESTLESS = ('restless', 'restless_dev')
 MARKER = 'Change graded: restless-star small dips'
+# 7 Dec 2026 (DEVIATIONS.md): with the restless-star change shelved, the set's given-mode grade goes to DIPLO's
+# Silhouette change (a shape test that cannot tell). Given mode only; the search-mode grade stays as it was.
+MARKERS = {MARKER: MODES, 'Change graded: shape test that cannot tell (Silhouette)': ('given',)}
 
 # Groups: the strata, both restless strata together, and tags that cut across them. Fresh and development-half
 # planets are always reported apart (prereg); 'restless_all' is the pooled line the size section is written for.
@@ -89,8 +92,10 @@ def main():
 
     # The set grades the restless-star small-dip change, whatever release number it ships under (DEVIATIONS.md,
     # 6 Dec 2026: the dust fix took 0.9.0). The registered plan must say so in this exact line.
-    if MARKER not in open(a.plan).read():
-        sys.exit(f'set C grades only the restless-star change: the plan must contain the line "{MARKER}"')
+    plan_text = open(a.plan).read()
+    if not any(m in plan_text and a.mode in modes for m, modes in MARKERS.items()):
+        sys.exit('set C grades only the changes named in DEVIATIONS.md: the plan must contain one of these lines, '
+                 'in a mode it allows: ' + '; '.join(f'"{m}" ({", ".join(modes)})' for m, modes in MARKERS.items()))
     if any(os.path.exists(os.path.join(OUT, d, 'totals.json')) for d in (os.listdir(OUT) if os.path.isdir(OUT) else [])
            if d.endswith('-' + a.mode)):
         sys.exit(f'set C has already been graded in mode {a.mode}; it grades one release once per mode')
