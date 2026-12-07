@@ -2208,3 +2208,13 @@ def test_system_sim_page_has_player_and_data():
     assert 'id="system-sim"' in page and 'system.js' in page
     data = json.loads(read('cases', 'ttc-0043', 'system-sim.json'))
     assert len(data['panels']) == 6 and len(data['stars']) == 7 and data['note']
+
+
+def test_take_part_page_is_built_linked_and_names_nobody(built):
+    # 6 Dec 2026 ("Get involved" page, citizen-astronomy options doc): reachable from every page's menu, gives the
+    # paste-in DIPLO prompt, and like the rest of the site never names the project lead.
+    html = read('get-involved', 'index.html')
+    assert 'diplo guide' in html and 'pypi.org/project/diplo' in html
+    assert 'Planet Hunters TESS' in html and 'Exoplanet Watch' in html
+    assert 'Derek' not in html
+    assert 'href="../get-involved/"' in read('cases', 'index.html')

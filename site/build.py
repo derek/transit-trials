@@ -2201,6 +2201,7 @@ def build():
         ('index.html', 'index.html', {'highlights': highlights}),
         ('searches/index.html', 'searches.html', {'runs_new': runs_new}),
         ('curiosities/index.html', 'curiosities.html', {'curiosities': curiosities}),
+        ('get-involved/index.html', 'get_involved.html', {}),
         ('cases/index.html', 'cases.html', {'ranked': ranked, 'interest': interest_cfg, 'pubstates': pubstates,
                                             'groups': case_groups(site, ranked),
                                             'case_map': case_map(case_groups(site, ranked))}),
