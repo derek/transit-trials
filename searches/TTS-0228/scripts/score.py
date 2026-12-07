@@ -35,6 +35,9 @@ KEY = '/mnt/project-files/blind-test/FBS-D/sealed/answer_key.json'
 OUT = '/mnt/project-files/blind-test/FBS-D/graded'
 CALLS = ('kept', 'ruled_out', 'not_settled')
 MODES = ('given', 'search')
+# Optional calls column `tier`, for kept stars: the label-blind TRICERATOPS check of GRADING.md. Empty counts as
+# not_measured, which is never a pass.
+TIERS = ('strong_candidate', 'vetted', 'not_measured')
 GROUP_STRATA = {'single': ('small', 'mid', 'giant', 'oversize'), 'multi': ('multi',)}
 
 
@@ -96,6 +99,9 @@ def read_calls(path, ids):
     bad = [r['blind_id'] for r in rows.values() if r['call'] not in CALLS]
     if bad:
         sys.exit(f'{path}: call must be one of {CALLS}; bad rows e.g. {bad[:3]}')
+    bad = [r['blind_id'] for r in rows.values() if (r.get('tier') or '') not in ('',) + TIERS]
+    if bad:
+        sys.exit(f'{path}: tier must be empty or one of {TIERS}; bad rows e.g. {bad[:3]}')
     return rows
 
 
@@ -138,6 +144,9 @@ def main():
                     continue
                 row = dict(n=n, kept=kept, ruled_out=caught, not_settled=n - kept - caught,
                            kept_range=[round(x, 3) for x in wilson(kept, n)], first_failed=dict(ho))
+                if any('tier' in calls[s['blind_id']] for s in sel):     # sealed TRICERATOPS check (GRADING.md)
+                    row['kept_tiers'] = dict(Counter((calls[s['blind_id']].get('tier') or 'not_measured') for s in sel
+                                                     if calls[s['blind_id']]['call'] == 'kept'))
                 if a.groups == 'multi':
                     row['other_signals_kept'] = sum(int(calls[s['blind_id']].get('other_signals_kept') or 0) for s in sel)
                     row['other_signals_listed'] = sum(len(s['other_signals']) for s in sel)

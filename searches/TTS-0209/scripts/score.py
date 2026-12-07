@@ -29,6 +29,9 @@ KEY = '/mnt/project-files/blind-test/FBS-C/sealed/answer_key.json'
 OUT = '/mnt/project-files/blind-test/FBS-C/graded'
 CALLS = ('kept', 'ruled_out', 'not_settled')
 MODES = ('given', 'search')
+# Optional calls column `tier`, for kept stars: the label-blind TRICERATOPS check of GRADING.md. Empty counts as
+# not_measured, which is never a pass.
+TIERS = ('strong_candidate', 'vetted', 'not_measured')
 RESTLESS = ('restless', 'restless_dev')
 # The registered plan names the change it grades in a line that starts with this (DEVIATIONS.md: first the
 # restless-star small dips, then Silhouette in given mode; since 7 Dec 2026 any change, within the grade budget).
@@ -82,6 +85,9 @@ def read_calls(path, ids):
     bad = [r['blind_id'] for r in rows.values() if r['call'] not in CALLS]
     if bad:
         sys.exit(f'{path}: call must be one of {CALLS}; bad rows e.g. {bad[:3]}')
+    bad = [r['blind_id'] for r in rows.values() if (r.get('tier') or '') not in ('',) + TIERS]
+    if bad:
+        sys.exit(f'{path}: tier must be empty or one of {TIERS}; bad rows e.g. {bad[:3]}')
     return rows
 
 
@@ -123,6 +129,9 @@ def main():
                 ho = Counter(calls[s['blind_id']].get('holdout') or 'not_recorded' for s in sel)
                 out[f'{g}/{lab}'] = dict(n=n, kept=kept, ruled_out=caught, not_settled=n - kept - caught,
                                          kept_range=[round(x, 3) for x in wilson(kept, n)], holdout=dict(ho))
+                if any('tier' in calls[s['blind_id']] for s in sel):     # sealed TRICERATOPS check (GRADING.md)
+                    out[f'{g}/{lab}']['kept_tiers'] = dict(Counter((calls[s['blind_id']].get('tier') or 'not_measured')
+                                                                   for s in sel if calls[s['blind_id']]['call'] == 'kept'))
         return out
 
     totals = dict(release=a.release, mode=a.mode, grade_number=grade_no, grade_budget=blind_budget.BUDGET, results_sha256=sha(a.results), plan_sha256=sha(a.plan), now=tally(now))

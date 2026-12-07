@@ -93,9 +93,9 @@ def test_set_d_scoring_script_seals_per_star_and_stops_at_the_budget(tmp_path, m
     calls = tmp_path / 'calls.csv'
     with open(calls, 'w', newline='') as fh:
         w = csv.writer(fh)
-        w.writerow(['blind_id', 'call', 'first_failed_gate', 'other_signals_kept'])
+        w.writerow(['blind_id', 'call', 'first_failed_gate', 'other_signals_kept', 'tier'])
         for s in stars:
-            w.writerow([s['blind_id'], 'kept' if s['label'] == 'planet' else 'ruled_out', '', 0])
+            w.writerow([s['blind_id'], 'kept', '', 0, 'vetted' if s['label'] == 'planet' else ''])
     monkeypatch.setattr(m, 'KEY', str(key))
     monkeypatch.setattr(m, 'ROOT', str(root))
     monkeypatch.setattr(m, 'FOLDER', str(folder))
@@ -105,6 +105,9 @@ def test_set_d_scoring_script_seals_per_star_and_stops_at_the_budget(tmp_path, m
         m.main()
     out = capsys.readouterr().out
     assert '"grade_number": 10' in out and 'X-00' not in out                # totals only: no star is ever printed
+    last = json.load(open(root / 'graded' / 'r-single-search-g10' / 'totals.json'))['now']
+    assert last['group/planet']['kept_tiers'] == {'vetted': 3}              # the label-blind TRICERATOPS count
+    assert last['group/false_positive']['kept_tiers'] == {'not_measured': 3}   # an empty tier is never a pass
     graded = [os.path.join(dp, f) for dp, _, fn in os.walk(root / 'graded') for f in fn]
     assert len(graded) == bb.BUDGET and all(f.endswith('totals.json') for f in graded)
     assert len(os.listdir(root / 'sealed' / 'per_star')) == bb.BUDGET

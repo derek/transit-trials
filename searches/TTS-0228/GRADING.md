@@ -77,6 +77,23 @@ long transit), with Wilson ranges and the first failed gate counts, and counts o
 test. It writes `totals.json` to the project folder `blind-test/FBS-D/graded/<release>-<group>-<mode>/` and the per-star
 lines to the sealed folder `blind-test/FBS-D/sealed/per_star/`, and prints which grade of the ten this was.
 
+## TRICERATOPS on newly kept stars, without opening anything (7 Dec 2026)
+
+A plan that says "no false positive reaches *Strong candidate*" needs TRICERATOPS on the kept false positives, and
+nobody may know which stars those are. So the check is run **label-blind**:
+
+1. From your own two call files, list every star that is `kept` now (or, to save time, every star kept now that was
+   not kept before; say which in the plan). You know this without the key: it is your own calls, not the labels.
+2. Run TRICERATOPS on **all** of them, planets and false positives alike, the same way for each. Do not look anything
+   up about them.
+3. Add a column `tier` to the calls file: `strong_candidate`, `vetted`, or `not_measured` (TRICERATOPS failed, timed
+   out or was not run: never a pass). Leave it empty for stars that are not kept.
+4. `score.py` then prints `kept_tiers` for planets and for false positives in every line: how many kept stars of each
+   kind reached each tier. That count is the answer to the plan's mark; no star is named.
+
+Adding the tiers after a first scoring run means scoring again, which is one more of the ten grades. Better: finish
+TRICERATOPS first and score once.
+
 ## Rules that keep the set honest
 
 - **Ten grades per group and mode** (reusable grading, 7 Dec 2026). Every run of `score.py` counts as one, a failed
