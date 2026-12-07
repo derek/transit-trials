@@ -418,6 +418,17 @@ From the stellar re-test:
 - Measure every case's dip schedule the same way (per-sector dip times, straight line, errors scaled up by the scatter) and carry the catalogue's schedule back too; use the larger error plus the gap between the two.
 - A snapshot counts as in the dip only if it is inside it for every timing the errors allow (3 sigma, plus timing swings for triples). If the allowed range is as wide as the dip, it is *window too wide*: unmeasured, never a pass.
 
+- **A lonely dip on a star with a Gaia wobble orbit (7 Dec 2026, [TTS-0229](../searches/TTS-0229/README.md)).** When a single
+  dip passes the single-dip gates on a star for which Gaia DR4 lists a companion orbit, combine the two before saying anything:
+  (1) read Gaia's DR4 epoch photometry for the star (ESA bulk files, `searches/TTS-0229/scripts/s12`) and look for a second dip of
+  the same depth; a spacing that is a whole number of Gaia's orbit period gives the period, and shorter periods must be ruled
+  out against the TESS data; (2) fit Gaia's per-pass positions from scratch (`s09`, `s10`), then with the period fixed (`s13`),
+  and ask whether an orbit with a crossing at the dip time fits as well as the best one, against made-up dip times spread over
+  the orbit (the share of those that fit as well is the chance level); do not use the catalogue's circular shape alone, and
+  treat Gaia errors of 1e10 as "held fixed"; (3) compare the dip's length with what the orbit gives; (4) write the predicted
+  next dates (`s15`). TESScut may list a sector in which the star sits just off the imaging area: check the images before
+  counting it as data. A lonely dip stays an Unconfirmed signal until a dip is seen at a predicted time.
+
 ## Step 9. Reporting
 
 - Recompute every number from raw output and list its source (`numbers.md`).

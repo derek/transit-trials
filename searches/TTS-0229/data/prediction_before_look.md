@@ -17,3 +17,9 @@ Gaia DR4 lists a 75.68 +- 0.16 day orbit for this star (catalogue row); our own 
 Held up if: a dip about 0.9% deep and 3 to 5 hours long sits inside the window in each sector that has good data there.
 Did not hold up if: good data cover a whole window and show no such dip. Data missing in part of a window = not measured
 for that part. A dip elsewhere in the sector does not count.
+
+## Outcome (added after looking, 2026-12-07 about 09:20 UTC; the text above is unchanged)
+**Not measured.** TESScut lists sectors 61 and 89 for this position, but in both the star sits just off the imaging area of
+the chip: the cut-outs hold only non-imaging columns (no starlight) around the star's position (`scripts/s11`). No light
+curve can be made, so the prediction was neither held up nor refuted by TESS. Gaia's own brightness readings, looked at
+afterwards, show a dip 17 turns before the TESS one (README).

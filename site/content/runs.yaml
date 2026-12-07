@@ -5804,6 +5804,31 @@
     - {label: False positives, n: 102, note: "66 giant-sized or larger, 24 mid, 12 small"}
   completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0228/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0228/README.md
+- id: gaia-wobble-single-dips
+  number: TTS-0229
+  name: "Lonely dips on stars that Gaia sees wobble: does the dip fit Gaia's orbit, and when is the next one?"
+  date: 2026-12-07
+  kind: planets
+  sample: "2,007 stars whose Gaia DR4 wobble points to a companion under 80 Jupiter masses on an orbit that could line up with the star (1% chance or more); 1,426 have a TESS light curve"
+  result: "One lead, not a planet: TIC 144818726 dimmed 0.95% for 4.2 hours in TESS, Gaia's own brightness readings show the same dimming 17 orbits earlier, and the spacing (75.812 days) equals Gaia's wobble period. About Jupiter-sized and 65-100 Jupiter masses: a brown dwarf or one of the smallest stars. Unconfirmed signal until a third dip is seen; the next is predicted for 5 Jan 2027, 01:52 UTC, give or take 2 hours. No other unlisted dip above the cutoff"
+  intro:
+    what: >-
+      Gaia sees some stars wobble because an unseen companion pulls on them. If such an orbit is seen edge-on, the companion
+      crosses the star once per orbit and TESS may catch a single lonely dip.
+    why: >-
+      A lonely dip says little on its own. Gaia's orbit says when a crossing can happen and how long an orbit lasts, so the
+      two together can turn one dip into a prediction that can be checked.
+    how: >-
+      DIPLO searches each star for single dips with an upside-down copy to set the bar and fakes planted at Gaia's orbit; a
+      surviving dip is compared with our own fit of Gaia's positions and with Gaia's brightness readings.
+  funnel:
+    - {label: Stars searched, n: 1426, note: "971 TESS-SPOC, 455 QLP; real and upside-down; 581 more have no light curve (not measured)"}
+    - {label: Dips above SES 7, n: 2252, note: "2,203 upside-down bumps"}
+    - {label: Pass every vetting test except the cutoff, n: 21, note: "12 upside-down"}
+    - {label: Above the cutoff, n: 1, note: "TIC 144818726, SES 63.2; cutoffs 30.93 (short) and 16.08 (long); 0 upside-down"}
+    - {label: Planet candidates, n: 0, note: "the lead is a brown dwarf or small star, tier Unconfirmed signal"}
+  completeness: "Fake Jupiter-size crossings lasting as long as Gaia's orbits predict (median 23 hours): 501 of 1,426 found (35%, 95% range 33-38%); 60% under 10 hours, 17% over 24 hours, so the longest orbits are poorly covered. Source: searches/TTS-0229/numbers.json, data/fakes.csv"
+  source: searches/TTS-0229/README.md
 - id: oasis-which-star-2026-12-06
   number: TTS-0210
   name: "Oasis (TIC 331695337): which star makes the dip, and how deep is it really?"
