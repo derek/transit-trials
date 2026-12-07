@@ -1,6 +1,6 @@
 # Grading plan: a shape test that cannot tell (DIPLO change "Silhouette") on fresh blind set C, given mode
 
-Written 7 Dec 2026 08:03 UTC (12:03 AM Pacific), before any run of DIPLO on the set. The scorer's release key is
+Written 7 Dec 2026 08:02 UTC (12:02 AM Pacific), before any run of DIPLO on the set. The scorer's release key is
 `silhouette` (the roadmap gives a version number only when a change ships).
 
 Change graded: shape test that cannot tell (Silhouette)
