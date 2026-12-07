@@ -6198,3 +6198,28 @@
     - {label: Signals passing every cheap vetting test, n: 1, note: "TIC 390108346 at 1.968 d; ruled out by LEO-Vetter (false alarm)"}
   completeness: "Fake dips as deep as Gaia lists, planted at 0.5-30 d: 65 of 80 found (95% range 71-88%), no brightness bin under 1 in 4. Small fakes (1-4 Earth radii): 2 of 40 (1-17%), so nothing is said about small planets. Upside-down Gaia: 3-dip stars' dips beat their best upside-down 'dip' in 29 of 40 (57-84%), against 31 of 35 for stars TESS confirms (74-96%). Source: searches/TTS-0226/data/q0109_result.json, null_result.json, signals.csv"
   source: searches/TTS-0226/README.md
+- id: curiosity-c0009-tic372850612
+  number: TTS-0227
+  name: "Curiosity C-0009: is the strong 2.61-day signal on TIC 372850612 a pulsation, starspots or something else?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 372850612 (Gaia DR3 5478288617784841216, G 11.1), the oldest open curiosity on the Curiosities list"
+  result: "Already known, and not a pulsation or spots: a pair of near-twin stars. Gaia DR4 lists it as a double-lined spectroscopic binary with a 2.61294-day orbit; TESS sees two equal 2.6% eclipses per orbit (one every 1.3065 days), steady in all 31 sectors from 2018 to 2023, plus a smooth 1,055 ppm wave from the stretched stars. NASA's full-frame search also logged the dips. On no variable-star list we read. Planet verdict unchanged (no planet signal, TTS-0196)"
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: the bright star TIC 372850612 showed a strong brightness change every
+      2.61 days, not at the 4.93-day period Gaia suggested.
+    why: >-
+      We wanted to know whether pulsation, starspots or two stars eclipsing each other cause it, and whether it comes from
+      this star or a neighbour.
+    how: >-
+      We check variable-star lists, NASA's lists and Gaia, fold five years of TESS data one sector at a time, compare
+      against a decoy period, and run the pixel test that shows which star in the image dims.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 372850612, curiosity C-0009"}
+    - {label: On a variable-star or eclipsing-pair list, n: 0, note: "VSX, Gaia DR3 variability and eclipsing binaries, ASAS-SN, ZTF, ATLAS, Prsa+2022 (VizieR Harvard)"}
+    - {label: On a binary-star orbit list at the same period, n: 1, note: "Gaia DR4 double-lined spectroscopic binary, 2.61294 d (Heidelberg copy)"}
+    - {label: Logged by NASA's full-frame search, n: 1, note: "TESS-SPOC TCE at 1.30648 d, never a TOI"}
+    - {label: Planet candidates, n: 0}
+  completeness: "31 TESS-SPOC full-frame sectors (1-13, 27-39, 61-69). A curiosity check of one star, so no planted fakes or upside-down search; the control for the stretched-star wave is a decoy period (-30 +- 117 ppm against 1,055 +- 35 ppm). Source: searches/TTS-0227/data/period.json, shape.json, phasecurve.json, gaia_dr4_orbit.json, known.json, catalogues_target.json"
+  source: searches/TTS-0227/README.md
