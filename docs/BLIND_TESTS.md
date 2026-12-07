@@ -232,6 +232,11 @@ Then **fresh blind set B** ([TTS-0199](../searches/TTS-0199/README.md), 6 Dec 20
 Then **fresh blind set C** ([TTS-0209](../searches/TTS-0209/README.md), 6 Dec 2026): 108 TOIs for the redesigned
 restless-star change only.
 
+Then **fresh blind set D** ([TTS-0227](../searches/TTS-0227/README.md), 7 Dec 2026): 281 TOIs grouped by planet size
+(group `single`, for the search-mode fix) and planets on multi-planet stars (group `multi`, for Peel), each group graded
+once per mode by [GRADING.md](../searches/TTS-0227/GRADING.md). It used up every never-used confirmed planet; set E
+waits for newly settled TOIs.
+
 ### A fresh set every month, when there are enough new answers (from 6 Dec 2026)
 
 Each science release uses up part of a sealed set, and after set C almost no never-used settled TOIs are left. New
