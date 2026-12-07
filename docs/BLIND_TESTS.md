@@ -234,8 +234,12 @@ restless-star change only.
 
 Then **fresh blind set D** ([TTS-0228](../searches/TTS-0228/README.md), 7 Dec 2026): 281 TOIs grouped by planet size
 (group `single`, for the search-mode fix) and planets on multi-planet stars (group `multi`, for Peel), each group graded
-once per mode by [GRADING.md](../searches/TTS-0228/GRADING.md). It used up every never-used confirmed planet; set E
-waits for newly settled TOIs.
+once per mode by [GRADING.md](../searches/TTS-0228/GRADING.md). It used up every never-used confirmed planet.
+
+Then **fresh blind set E** ([TTS-0231](../searches/TTS-0231/README.md), 7 Dec 2026): 261 TOIs, the first set built with
+the used-versus-lightly-touched rule below. 192 confirmed planets (112 lightly touched, 80 development half, none never
+named) and 69 false positives, in groups `giant`, `small` and `multi` with ten grades each per mode
+([GRADING.md](../searches/TTS-0231/GRADING.md)). Only the `giant` group has the stars to show a small change.
 
 ### Reusable grading (from 7 Dec 2026)
 
