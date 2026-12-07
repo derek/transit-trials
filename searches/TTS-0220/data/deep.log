@@ -1,0 +1,49 @@
+toolkit 0.10.0 old verdict PASS
+RETRIAGE PASS []
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/opt/dv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+STEP star_fit_shape 197 [('stellar.density_match', 'fail'), ('stellar.density_eccentric', 'info'), ('shape.radius_ratio', 'unmeasured')]
+lccache: https://gea.esac.esa.int/tap-server/tap/sync did not answer (https://gea.esac.esa.int/tap-server/tap/sync -> HTTP 503); trying https://gea.esac.esa.int/tap-server/tap/async
+STEP pixels 766 [('pixel.host', 'unmeasured'), ('pixel.centroid', 'info')]
+STEP aperture 770 [('pixel.aperture_growth', 'info'), ('pixel.neighbour_aperture', 'unmeasured')]
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+STEP leo 780 [('pixel.faint_neighbour', 'info'), ('vet.leo', 'fail')]
+STEP holdout 780 [('holdout.split_half', 'info')]
+STEP gaia_flags 794 [('gaia.ruwe', 'info'), ('gaia.ipd_multi_peak', 'info'), ('gaia.ipd_harmonic', 'info'), ('gaia.companion', 'info'), ('gaia.eb_target', 'info'), ('gaia.eb_neighbour', 'info'), ('gaia.rv_epoch_scatter', 'info'), ('gaia.variability', 'info'), ('gaia.pm_anomaly', 'info'), ('stellar.gaia_radius', 'info'), ('stellar.gaia_teff', 'info'), ('stellar.lamost_teff', 'info'), ('stellar.lamost_logg', 'info'), ('stellar.lamost_rv', 'info')]
+STEP kepler 956 [('kepler.transit', 'info'), ('kepler.secondary', 'info'), ('kepler.odd_even', 'info')]
+STEP ffi_tce 957 [('known.ffi_tce', 'info')]
+CHECK stellar.density_match fail 7.006425678219563 | best shared density within 3 sigma (profile + star); b < 0.9 | fit rho 0.37, star rho 2.98 (solar), b 0.48; the dip allows 0.18-1.47 (3 sigma)
+CHECK stellar.density_eccentric info 0.6022140297317063 | information only | the transit reads the star as 0.12 times its measured density (less dense); an orbit with eccentricity of at least 0.60 would explain that (1-sigma range 0.48 to 0.81). The density test assumes a circle.
+CHECK shape.radius_ratio unmeasured 3.6952093875197534 | min dchi2(k>=0.3) > 9; V-flat dchi2 > 0 | light curve too noisy to rule out a large body (large-k dchi2 3.7, V-minus-flat 10.1)
+CHECK pixel.host unmeasured 129929.05248081975 | target best host; others dchi2 > 9; control on target | control (fake dip on target) not recovered on target
+CHECK pixel.centroid info 23.39876554548213 | arcsec | median offset over 41 sectors; median single-sector error 17.0"
+CHECK pixel.aperture_growth info None |  | Recorded only, not part of the verdict. Result: not measured. dip too weak in our own photometry (3.1 times the transit-free scatter; need 5)
+CHECK pixel.neighbour_aperture unmeasured None |  | dip too weak in our own photometry (3.1 times the transit-free scatter; need 5)
+CHECK pixel.faint_neighbour info 4 | 0 | 20 catalogued stars within dmag 8.2; 4 not excluded by the pixels
+CHECK vet.leo fail 7.14006519325325 | no FA/FP flag | FA=True FP=False
+CHECK holdout.split_half info None | both halves: S/N >= 3 and depth within x0.5-2.0 of the other half's fit | Recorded only, not part of the verdict. Result: not measured. not measured: the kept half alone does not give this signal back
+CHECK gaia.ruwe info 0.943618 | flag above 1.5754 | not flagged: ruwe = 0.9436
+CHECK gaia.ipd_multi_peak info 0.0 | flag above 16 | not flagged: ipd_frac_multi_peak = 0
+CHECK gaia.ipd_harmonic info 0.005275816 | flag above 0.0937 | not flagged: ipd_gof_harmonic_amplitude = 0.005276
+CHECK gaia.companion info 0 | non_single_star == 0 | not flagged: Gaia found no orbit, acceleration or eclipse
+CHECK gaia.eb_target info 0 | no Gaia EB at the transit period | not flagged: target not in the Gaia DR3 eclipsing-binary list
+CHECK gaia.eb_neighbour info 0.0 | vetting_gates_v1 gaia_eb_neighbour | not flagged: 0 Gaia EB(s) within 2', none matches
+CHECK gaia.rv_epoch_scatter info 3.754378739773821 | vetting_gates_v1 gaia_rv_scatter | not flagged: epoch scatter 3.75 km/s vs cut 8.4157
+CHECK gaia.variability info None |  | not flagged: phot_variable_flag = NOT_AVAILABLE
+CHECK gaia.pm_anomaly info None | S/N <= 3 | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+CHECK stellar.gaia_radius info 0.58887404 | within 3 sigma or 10% | not flagged: our radius 0.575 vs Gaia FLAME 0.589 solar radii (2% apart, 0.5 sigma)
+CHECK stellar.gaia_teff info 4100.061 | within 400 K | not flagged: TIC 3820 K vs Gaia GSP-Phot 4100 K (280 K apart)
+CHECK stellar.lamost_teff info None |  | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+CHECK stellar.lamost_logg info None |  | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+CHECK stellar.lamost_rv info None |  | not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec
+CHECK kepler.transit info None |  | not measured: Kepler and K2 never watched this star
+CHECK kepler.secondary info None |  | not measured: Kepler and K2 never watched this star
+CHECK kepler.odd_even info None |  | not measured: Kepler and K2 never watched this star
+CHECK known.ffi_tce info 0 | information only | no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-07T00:56:43Z)
+OVERALL fail fit rho 0.37, star rho 2.98 (solar), b 0.48; the dip allows 0.18-1.47 (3 sigma); FA=True FP=False
+DONE

@@ -6027,3 +6027,28 @@
     - {label: "Model sensitivity fits whose tilt our range still misses", n: 9, note: "of 9: the difference stays above zero for all, from 2.1 degrees (second eclipses dropped) to 6.0 (eclipse times only)"}
   completeness: "Not a search, so no fake-dip test. Our errors come from 300 resamplings of Gaia's passes and cover the fit only, not scan-angle or timing errors; the model's 2,000 saved answers cover its statistical spread only. A joint fit of timings and positions is not done (hunch lead H-0183). Source: searches/TTS-0219/data/tilt_test.json"
   source: searches/TTS-0219/README.md
+- id: deep-tests-tic230396132-2026-12-07
+  number: TTS-0220
+  name: "Deep tests on TIC 230396132, a faint 16-day dip on a red dwarf left open by TTS-0147"
+  date: 2026-12-07
+  kind: stars
+  sample: "Follow-up, not a new search: one red dwarf, TIC 230396132 (3,820 K, 0.58 Sun radii, about 97 pc), and the 16.037-day signal TTS-0147 found with DIPLO 0.4.0, re-checked on DIPLO 0.10.0"
+  result: "Ruled out: the dip lasts far too long for a body circling this small star (the dip's shape says the star would be 0.37 times the Sun's density; it is 2.98), and LEO-Vetter flags it as a false alarm. The pixel test could not say which star dims (unmeasured). No candidate"
+  intro:
+    what: >-
+      A closer look at one faint signal: a small red dwarf that seemed to dim by about 0.05% for six hours every 16 days
+      in an earlier search.
+    why: >-
+      It passed every cheap test, but only just cleared the noise bar, its dips looked too long for a planet on this
+      star, and most of the light in its pixels comes from neighbouring stars.
+    how: >-
+      We re-checked the signal on today's toolkit, then ran the expensive tests: a fit of the dip's shape against the
+      star's size, which pixel the dip comes from, LEO-Vetter, NASA's full-frame report and a held-out-data test.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 230396132, TESS light curves via lccache (shared cache, MAST)"}
+    - {label: On a published list, n: 0, note: "tools/prefilter.py; every list answered"}
+    - {label: Signals passing the quick gates on DIPLO 0.10.0, n: 1, note: "periodic_gates_v10"}
+    - {label: Signals passing the deep tests, n: 0, note: "fails star density and LEO-Vetter (deep_tests_v13)"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One signal only, so no upside-down run or planted fakes in this run (TTS-0147 did both on the full sample). Pixel test and held-out test unmeasured; TRICERATOPS not run (not needed once ruled out). Source: searches/TTS-0220/data/deep.json"
+  source: searches/TTS-0220/README.md
