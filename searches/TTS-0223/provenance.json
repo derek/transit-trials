@@ -6,10 +6,13 @@
   "-"
  ],
  "fake_seed": 2223,
- "gaia": "Gaia DR4 lists: Heidelberg and ESA TAP both HTTP 503 at times; retry on ESA (data/gaia_retry.csv); 10 stars unmeasured",
+ "gaia": "Gaia DR4 lists: Heidelberg and ESA TAP both HTTP 503 at 03:39-03:41Z; redone on ESA (data/gaia_retry.csv) and Heidelberg + cached lists (data/gaia_retry2.csv, gaia_bright_match.csv); all 20 measured, none listed",
  "git_dirty": true,
  "git_sha": "d57cb50dbca1ed7141c422690239cce67872f500",
  "inputs": {
+  "searches/TTS-0223/data/gaia_bright_match.csv": "4a2f8bca80b7a33d1ba7a1228993441a37c9634b54dac7aead39109a99396f9c",
+  "searches/TTS-0223/data/gaia_retry.csv": "90b4283976ede58bed6027a3e1ff7cd4751098701219486459045ca9289e0378",
+  "searches/TTS-0223/data/gaia_retry2.csv": "fb4001b4ac71a7f56f9247a904075eb19366fc48e1a0481bbc56352bded99fe5",
   "searches/TTS-0223/data/old_signals.csv": "a105da3afae59811bf196eb7542d0f7e1d3ff720d30ff2a87f15ac3219ac7896",
   "searches/TTS-0223/data/sample.csv": "fb435c38ae6325aedc5ad11555de79b0994780992b1b7e02272aa703cef3b387",
   "searches/TTS-0223/data/to_hunt.csv": "79662b2d31b316c1d2b2ab3679a02773a7a52fde944f4b3deb091b38bc44ee2e"

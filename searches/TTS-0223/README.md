@@ -20,15 +20,19 @@ tests are still `periodic_gates_v10`.
   catalogue (Prsa+2022) and was not searched. The other 19 are on no TOI, CTOI, known-planet, eclipsing-pair or SIMBAD
   planet/eclipsing list within 5 arcsec; several are NASA SPOC automatic detections (a note only). Copies that answered:
   `data/prefilter_sources.json` (TIC positions VizieR Harvard; SIMBAD Harvard; cached Gaia DR4 lists).
-- Gaia DR4 part of the pre-filter: both Gaia copies (Heidelberg and ESA) answered HTTP 503 at times during the
-  pre-filter. For the first 10 stars the position match and the cached Gaia DR4 lists were measured, but the
-  eclipsing-pair list was not; a second try on ESA's copy (`scripts/gaia_retry.py` -> `data/gaia_retry.csv`) measured it:
-  none of the 10 is on any Gaia DR4 transit, eclipsing-pair, dark-companion or wobble list. TIC 19976193 and 93716498 have
-  no Gaia DR4 source within 5 arcsec (probably bright stars that moved since the catalogue epoch; not checked further).
-  For the other 10 stars (TIC 140581045, 141824184, 167722419, 167724589, 207556694, 219096494, 219099369, 219117614,
-  219773961, 219785910) the retry ran out of time (each ESA query took about a minute; Heidelberg kept failing), so
-  **whether they are on a Gaia DR4 list is unmeasured**. They were searched anyway, labelled "unlisted, partly unmeasured"
-  as the runbook allows; it matters only if one of them survives, and none did.
+- Gaia DR4 part of the pre-filter: both Gaia copies (Heidelberg and ESA) answered HTTP 503 at 03:39-03:41 UTC
+  (7:39-7:41 PM Pacific), and `tools/prefilter.py` drops a copy for the rest of the run after two failures, so the
+  first pass left the Gaia DR4 check incomplete for all 20 stars. It was redone on the same Gaia DR4 data:
+  - first 10 stars: eclipsing-pair list checked on ESA's copy (`scripts/gaia_retry.py` -> `data/gaia_retry.csv`);
+  - other 10 stars: position match and eclipsing-pair list on Heidelberg's copy, transit, dark-companion and wobble
+    lists from the cached copies in the shared cache (`scripts/gaia_retry2.py` -> `data/gaia_retry2.csv`);
+  - TIC 19976193, 93716498 and 207556694 are bright, fast-moving nearby stars (369, 848 and 1650 milliarcseconds a
+    year) that have moved 6.5-29 arcsec since the TIC position's epoch: the 5 arcsec match found nothing for the first
+    two and only an unrelated faint neighbour (G 19.6) for the third. Matched again within 30 arcsec to the one star
+    brighter than G 10 there, at the distance its motion predicts, on Heidelberg's copy
+    (`scripts/gaia_bright_match.py` -> `data/gaia_bright_match.csv`).
+  **Result: none of the 20 stars is on a Gaia DR4 transit, eclipsing-pair, dark-companion or wobble list.** Both
+  weaknesses (no later retry, no motion correction) are in finding F-0018.
 - Search from scratch, 0.5-400 days, on the pinned DIPLO 0.11.1 (`scripts/srch.py`, copied from TTS-0222), on each light
   curve and on the same light curve turned upside down. TESS-SPOC light curves through `lccache` (shared cache first,
   MAST). No search errors.
@@ -124,4 +128,7 @@ old flatness discard found again still fails flatness by a wide margin, except o
 hunt cannot settle without changing the test.
 
 ## Suggested test improvements
-none
+- **Pre-filter's Gaia DR4 step (clear; new finding F-0018).** It gives up on a Gaia copy after two failures with no
+  later retry, and it matches stars at their year-2000 position, so fast-moving nearby stars are missed or matched to
+  the wrong star (3 of 20 stars here: TIC 19976193, 93716498, 207556694). Not a vetting test; it only decides which
+  stars a hunt skips. Cost of the fix: none to the science numbers.
