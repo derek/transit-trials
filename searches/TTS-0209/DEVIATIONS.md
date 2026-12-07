@@ -28,3 +28,25 @@ still belongs to the restless-star change if it is ever redesigned. The strata w
 for this change: the plan reports the 15 + 15 quiet controls apart from the restless stars, and the fresh and
 development-half restless planets apart, as the pre-registration requires. No star, quota or hash changed. Raised
 by the Silhouette thread, which had not opened the sample or the key.
+
+## 7 Dec 2026: reusable grading (the set has ten grades per mode, per-star results sealed)
+
+The pre-registration says the set is graded once, for one change, in each of two modes, and is then spent. After set D no never-used confirmed planet is left
+(project file `blind-test/SUPPLY.md`), so one grade per sealed group now limits how fast DIPLO's science can be
+checked. On 7 Dec 2026, 12:47 AM Pacific, Derek chose reusable grading (decision card, thread "Find more blind test
+stars"), before any grade of this set had been read star by star.
+
+What changes: the set may be graded up to **ten times per mode**. Every run of `scripts/score.py` counts,
+whichever release or change it grades, a failed or repeated one too; the tool counts them and refuses the eleventh
+(`tools/blind_budget.py`). The per-star results are written to the sealed folder (`sealed/per_star/`), not to the
+graded folder, and nobody opens them while the set is active. Silhouette's given-mode grade (plan registered 7 Dec 2026, 12:24 AM Pacific) is grade 1 of 10 in given mode. Any change may now be graded here, in either mode, if its plan has a line `Change graded: <the change>` and says why these stars suit it; the strata were drawn for restless stars and every plan reports them as the pre-registration requires.
+
+Why this is still honest: a set is used up when people learn which stars failed and then, even without meaning to,
+shape the next fix to those stars. Totals alone tell far less, so the same stars can grade several changes before
+that knowledge adds up. The budget of ten is a judgement, not a proof, so there is a wear check: when a newer sealed
+set exists, a release graded on both is compared, and if this set does better with 95% ranges that do not overlap,
+it is retired. A mode of the set is also retired when its budget is used or when anyone opens its per-star results. A
+retired mode is never graded again, and only then may its stars be studied.
+
+What does not change: the plan registered before the run, the two modes, totals only, no tuning, every line
+reported with its 95% range. No star, quota or hash changed. Rules: [docs/BLIND_TESTS.md](../../docs/BLIND_TESTS.md#reusable-grading-from-7-dec-2026).
