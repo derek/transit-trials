@@ -370,3 +370,32 @@ def test_draft_idle_is_half_a_day_for_science_and_two_days_for_the_rest():
     assert steward.stuck('derek/diplo', pr(1, hours=13, draft=True, title='ci: macs'), sci, 'none', NOW) is None
     assert steward.stuck('derek/diplo', pr(1, hours=13, draft=True), ['docs/x.md'], 'none', NOW) is None
     assert steward.stuck('derek/diplo', pr(1, hours=50, draft=True, title='ci: macs'), sci, 'none', NOW).startswith('draft')
+
+
+def test_stuck_checks_are_flagged():
+    """7 Dec 2026 (diplo #150): a run queued for hours with no jobs, or a startup failure, must be nudged."""
+    old = (NOW - dt.timedelta(minutes=60)).isoformat()
+    new = (NOW - dt.timedelta(minutes=10)).isoformat()
+    q = lambda created, jobs=0: {'name': 'deep scorecard', 'status': 'queued', 'created_at': created, 'job_count': jobs}
+    assert 'stuck in the queue for 60 min' in steward.run_problem([q(old)], NOW)
+    assert steward.run_problem([q(new)], NOW) is None                      # still within the grace time
+    assert steward.run_problem([q(old, jobs=3)], NOW) is None              # it has jobs: running, not stuck
+    assert steward.run_problem([{'status': 'completed', 'conclusion': 'success'}], NOW) is None
+    assert steward.run_problem([], NOW) is None
+    assert 'startup_failure' in steward.run_problem([{'name': 'tests', 'status': 'completed',
+                                                      'conclusion': 'startup_failure'}], NOW)
+    why = steward.stuck('derek/diplo', pr(1), [], 'none', NOW, 'workflow "x" stuck in the queue for 60 min with no jobs')
+    assert 're-run' in why and 'merge of main' in why
+    assert steward.stuck('derek/diplo', pr(1, draft=True), [], 'none', NOW, 'x') is None   # drafts are not in the queue
+    assert steward.stuck('derek/diplo', pr(1, labels=['hold']), [], 'none', NOW, 'x') is None
+
+
+def test_stuck_checks_reach_the_report_and_renudge_rules():
+    ids = all_ideas()
+    prs = [('derek/diplo', pr(150))]
+    prob = {'derek/diplo': {150: 'workflow "deep scorecard" stuck in the queue for 220 min with no jobs'}}
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, prs, {}, {}, [], {}, NOW, pr_runs=prob)
+    assert [n['number'] for n in rep['nudge']] == [150] and 'stuck in the queue' in rep['nudge'][0]['why']
+    state = steward.update_state({}, rep, NOW)
+    again = steward.build_report(ROADMAP, ids, SHIPPED, prs, {}, {}, [], state, NOW + dt.timedelta(hours=1), pr_runs=prob)
+    assert again['nudge'] == []                                            # once per RENUDGE_H, not hourly
