@@ -1880,10 +1880,10 @@ def load_gaia_vs_tess(curiosities, root=None):
     def pct(k, n):
         return round(100 * k / n)
 
-    rvp = os.path.join(root, 'searches', 'TTS-0229', 'data', 'rv_result.json')
+    rvp = os.path.join(root, 'searches', 'TTS-0230', 'data', 'rv_result.json')
     rv = None
-    if os.path.exists(rvp):     # Gaia DR4 speed measurements of the lead star (TTS-0229), shown once that search is in
-        r = rd('searches', 'TTS-0229', 'data', 'rv_result.json')
+    if os.path.exists(rvp):     # Gaia DR4 speed measurements of the lead star (TTS-0230), shown once that search is in
+        r = rd('searches', 'TTS-0230', 'data', 'rv_result.json')
         rv = {'K': r['K_kms'], 'K_err': r['K_err'], 'm2': r['M2_msun'], 'n': r['n_valid']}
     nd, dp = count['non_dippers'], count['dippers']
     curio = next((c for c in curiosities if str(GVT_STAR) in str(c.get('star', ''))), None)
