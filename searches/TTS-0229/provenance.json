@@ -1,0 +1,32 @@
+{
+ "calibration": {},
+ "command": [
+  "searches/TTS-0229/scripts/s04_record.py"
+ ],
+ "gaia_epoch_rv": "ESA bulk Parquet Spectroscopy/RvsEpochParametersSingle (cdn.gea.esac.esa.int), Gaia DR4, HTTP range reads",
+ "gaia_rv_orbit": "ESA bulk Parquet Spectroscopy/RvsTwoBodyOrbit: no row",
+ "git_dirty": true,
+ "git_sha": "41cecc95b4cf93dd36ca78f5dc5328b1d5285ee3",
+ "inputs": {
+  "searches/TTS-0224/data/tess_ephemeris.json": "bda915bfac3455bbe5ad3e7f7af52dfe628c13dda87202f715c4cfd8b80804b0",
+  "searches/TTS-0229/data/gaia_dr4_epoch_rv_2931066178799941888.parquet": "50af9bbd6690102a2e7629f15e65729754ffb7b2a7e90c07bea7e9703aa97af9",
+  "searches/TTS-0229/data/rv_result.json": "88b831b76f7005212492cd38b9ab618775ccce899a033f005bed8b007d9745a4",
+  "searches/TTS-0229/data/tic82_vizier_harvard.tsv": "d6d170e737520cf6997851a8730c1c97f0de88732edde50c844cc1becbf83f95"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "run_command": "s01_gaia_bulk.py Spectroscopy/RvsEpochParametersSingle 2931066178799941888 _data_file_sizes.txt data/...parquet; s02_fit.py; s03_figure.py; s04_record.py",
+ "sample": "curiosity-C-0012",
+ "tic": "TIC v8.2 (IV/39) via VizieR Harvard copy (MAST catalogue API gave an empty answer)",
+ "unmeasured": 0,
+ "utc": "2026-12-07T08:12:56Z",
+ "verdict_runs": [
+  "2026-12-07_curiosity-C-0012_bac95d"
+ ]
+}
