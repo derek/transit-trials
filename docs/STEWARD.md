@@ -21,7 +21,7 @@ It is two parts:
 | Section | When | What the run does |
 | --- | --- | --- |
 | START | fewer than 3 science items in flight (Derek's token cut, 6 Dec 2026) | asks the coordinator to open a science thread for the top Next item not in flight |
-| NUDGE | a ready pull request green but unmerged for over 3 h; a failed check; a release pull request open over 6 h; a workflow-file change (only Derek can merge it), but only when it is its turn: no release check in flight and no science item ahead of it in the roadmap still open; a diplo draft with no activity for 2 days | tells the coordinator; workflow-file items go to Derek |
+| NUDGE | a ready pull request green but unmerged for over 3 h; a failed check; a release pull request open over 6 h; a diplo draft with no activity for 2 days. Workflow-file changes are no longer special: since 7 Dec 2026 they merge themselves with the `AUTOMERGE_TOKEN` secret, so they are nudged only like any other pull request | tells the coordinator |
 | BOOKKEEPING | an idea's code name is in a GitHub release title but its file is not marked released | opens the after-ship docs pull request |
 | STALLED START | a science thread the steward asked for 2+ days ago has no pull request yet (the item keeps its slot up to 7 days) | tells the coordinator, once a day |
 | PROMOTE | fewer than 5 science items on the Next list | opens a roadmap pull request moving the strongest waiting idea up (most hunt evidence, then ROADMAP.md's "Waiting just behind these" order; skips ideas whose `needs:` have not shipped, conditional and shelved ones), one per hour |
@@ -58,8 +58,9 @@ started and nudged, and each finding's last seen count, are kept in `/mnt/projec
    - Never poll long runs: wait for pull request notifications. Never hand-merge a diplo pull request while a release
      check is in flight. Give times in Pacific time.
 5. **NUDGE.** Send the coordinator one message listing every nudge with its link and reason. For items marked as
-   needing Derek (a workflow-file change), also post one short message in this thread to Derek: what to merge, with
-   the link. Never merge, re-run, close or push to a pull request yourself.
+   needing Derek, also post one short message in this thread to Derek: what to do, with the link. (Workflow-file
+   changes used to be such items; since 7 Dec 2026 they merge themselves.) Never merge, re-run, close or push to a
+   pull request yourself.
 6. **BOOKKEEPING.** Unless an open diplo pull request already does it, open one docs pull request on a new branch:
    in the idea file set `status: released` and `released_as: X.Y.Z`; move its row from the At a glance table and the
    Now / Next sections of ROADMAP.md to the Released table; add its row to docs/RELEASE_NAMES.md; if a Now slot is
