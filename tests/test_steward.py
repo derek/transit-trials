@@ -1,5 +1,6 @@
 """The hourly DIPLO steward (tools/steward.py, docs/STEWARD.md): offline, no GitHub calls."""
 import datetime as dt
+import pathlib
 import steward
 
 ideas = steward.ideas_mod
@@ -82,7 +83,7 @@ def test_started_item_stays_in_flight_until_its_pr_opens_then_expires():
     ids = all_ideas()
     recent = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=5)).isoformat()}
     assert 'docs/ideas/peel.md' in steward.in_flight(ids, [], {}, recent, SHIPPED, NOW)
-    stale = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=72)).isoformat()}
+    stale = {'docs/ideas/peel.md': (NOW - dt.timedelta(days=8)).isoformat()}
     assert 'docs/ideas/peel.md' not in steward.in_flight(ids, [], {}, stale, SHIPPED, NOW)
 
 
@@ -180,3 +181,107 @@ def test_report_quiet_and_renudge_window():
     assert again['nudge'] == []
     later = steward.build_report(ROADMAP, ids, SHIPPED, prs, files, checks, [], state, NOW + dt.timedelta(hours=13))
     assert later['nudge'] and '## NUDGE' in steward.markdown(later)
+
+
+def test_docs_only_pr_is_not_building():
+    assert not steward.builds_something(['AGENTS.md', 'ROADMAP.md', 'docs/ideas/peel.md'])
+    assert steward.builds_something(['docs/ideas/peel.md', 'tools/transit/periodic.py'])
+
+
+def test_stalled_start_after_two_days_keeps_its_slot():
+    ids = all_ideas()
+    started = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=60)).isoformat()}
+    flight = steward.in_flight(ids, [], {}, started, SHIPPED, NOW)
+    assert 'docs/ideas/peel.md' in flight
+    assert steward.stalled_starts(ids, flight, started, NOW) == [('docs/ideas/peel.md', 60.0)]
+    young = {'docs/ideas/peel.md': (NOW - dt.timedelta(hours=10)).isoformat()}
+    assert steward.stalled_starts(ids, steward.in_flight(ids, [], {}, young, SHIPPED, NOW), young, NOW) == []
+
+
+WAITING = ROADMAP + """
+Waiting just behind these, in the ideas: [timing](docs/ideas/ttv.md) and [moons](docs/ideas/moons.md).
+"""
+
+
+def test_promote_strongest_evidence_then_waiting_order_and_needs():
+    ids = all_ideas(**{
+        'docs/ideas/ttv.md': idea('docs/ideas/ttv.md', status='idea'),
+        'docs/ideas/moons.md': idea('docs/ideas/moons.md', status='idea', needs='kepler'),
+        'docs/ideas/single.md': idea('docs/ideas/single.md', status='idea', findings='F-0001'),
+        'docs/ideas/quiet.md': idea('docs/ideas/quiet.md', status='idea'),
+        'docs/ideas/maybe.md': idea('docs/ideas/maybe.md', status='idea', findings='F-0005', conditional='yes'),
+    })
+    # Next holds 4 science items (lock, peel, spot, kepler): room for 1
+    assert steward.to_promote(WAITING, ids, {'F-0001': 6, 'F-0005': 9}, SHIPPED) == [('docs/ideas/single.md', 6)]
+    # room for 3: evidence first, then the waiting line; moons waits for kepler; quiet has no evidence
+    got = steward.to_promote(WAITING, ids, {'F-0001': 6}, SHIPPED, n_min=7)
+    assert got == [('docs/ideas/single.md', 6), ('docs/ideas/ttv.md', 0)]
+    assert steward.to_promote(WAITING, ids, {}, SHIPPED, n_min=4) == []
+    assert steward.waiting_order(WAITING) == ['docs/ideas/ttv.md', 'docs/ideas/moons.md']
+
+
+def test_findings_close_when_fix_ships_and_reopen_when_seen_again():
+    ids = {'docs/ideas/a.md': idea('docs/ideas/a.md', status='released', released_as='0.8.0', findings='F-0002'),
+           'docs/ideas/b.md': idea('docs/ideas/b.md', status='next', findings='F-0003'),
+           'docs/ideas/c.md': idea('docs/ideas/c.md', status='released', released_as='0.6.0', findings='F-0003')}
+    f2 = finding(id='F-0002', seen_count=3)
+    f3 = finding(id='F-0003', seen_count=3)
+    assert steward.finding_changes([f2, f3], ids) == [('F-0002', 'close', '0.8.0', 3)]   # F-0003 waits for b
+    done = finding(id='F-0002', status='done', fixed_in='0.8.0', fixed_at_count=3, seen_count=3)
+    assert steward.finding_changes([done], ids) == []
+    again = finding(id='F-0002', status='done', fixed_in='0.8.0', fixed_at_count=3, seen_count=4)
+    assert steward.finding_changes([again], ids) == [('F-0002', 'reopen', '0.8.0', 4)]
+    reopened = finding(id='F-0002', status='open', reopened='0.8.0', fixed_in='0.8.0', fix='DIPLO 0.8.0', seen_count=4)
+    assert steward.finding_changes([reopened], ids) == []                                  # no flip-flop
+    assert [f['id'] for f in steward.findings_needing_ideas([reopened], ids, [])] == ['F-0002']   # needs a new idea
+    assert steward.findings_needing_ideas([f2], ids, []) == []                              # about to close
+
+
+def test_apply_finding_changes_edits_files(tmp_path):
+    import shutil
+    root = pathlib.Path(__file__).resolve().parents[1]
+    (tmp_path / 'tools').mkdir()
+    shutil.copy(root / 'tools' / 'hunt_queue.py', tmp_path / 'tools')
+    (tmp_path / 'hunts' / 'findings').mkdir(parents=True)
+    (tmp_path / 'hunts' / 'findings' / 'F-0001.md').write_text(FINDING)
+    steward.apply_finding_changes([('F-0001', 'close', '0.8.0', 2)], tt=str(tmp_path), today='2026-12-07')
+    meta, body = steward.split_front((tmp_path / 'hunts' / 'findings' / 'F-0001.md').read_text())
+    assert meta['status'] == 'done' and meta['fixed_in'] == '0.8.0' and meta['fixed_at_count'] == '2'
+    assert 'Closed' in body
+
+
+def test_chore_and_docs_prs_never_count_as_in_flight():
+    files = {157: ['docs/ideas/peel.md', 'scripts/roadmap_after_ship.py', 'tests/test_x.py']}
+    chore = pr(157, title='chore: roadmap after-ship update runs itself')
+    assert 'docs/ideas/peel.md' not in steward.in_flight(all_ideas(), [chore], files, {}, SHIPPED, NOW)
+    feat = pr(157, title='feat: Peel takes strong signals out first')
+    assert 'docs/ideas/peel.md' in steward.in_flight(all_ideas(), [feat], files, {}, SHIPPED, NOW)
+    assert steward.housekeeping(pr(1, title='docs(ideas): x')) and not steward.housekeeping(pr(1, title='fix: y'))
+
+
+def test_ignored_pr_is_not_nudged():
+    prs = [('derek/transit-trials', pr(449, hours=30))]
+    checks = {'derek/transit-trials': {449: 'failure'}}
+    rep = steward.build_report(ROADMAP, all_ideas(), SHIPPED, prs, {}, checks, [], {}, NOW)
+    assert rep['nudge'] and rep['nudge'][0]['number'] == 449
+    rep = steward.build_report(ROADMAP, all_ideas(), SHIPPED, prs, {}, checks, [], {'ignore': ['derek/transit-trials#449']}, NOW)
+    assert rep['nudge'] == []
+
+
+def test_workflow_file_pr_waits_for_its_turn_in_the_release_queue():
+    ids = all_ideas()
+    lock = pr(127, title='feat: same numbers on any processor')
+    files = {'derek/diplo': {127: ['.github/workflows/tests.yml', 'tools/x.py', 'docs/ideas/lock.md'],
+                             139: ['tools/pixels.py', 'docs/ideas/pixels.md']}}
+    # Mosaic (pixels, on Now) is ahead of Lockstep and still open: no ask to Derek yet
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, [('derek/diplo', lock), ('derek/diplo', pr(139))], files, {}, [], {}, NOW)
+    assert not [x for x in rep['nudge'] if x['number'] == 127]
+    # Mosaic shipped (its PR gone, idea released): now it is Lockstep's turn
+    ids2 = dict(ids)
+    ids2['docs/ideas/pixels.md'] = idea('docs/ideas/pixels.md', status='released', released_as='0.12.0', code_name='Mosaic')
+    rep = steward.build_report(ROADMAP, ids2, SHIPPED, [('derek/diplo', lock)], files, {}, [], {}, NOW)
+    assert [x for x in rep['nudge'] if x['number'] == 127 and x['needs_derek']]
+    # ... but not while a release check is in flight
+    rel = pr(160, title='chore(main): release 0.12.0', ref='release-please--branches--main')
+    rep = steward.build_report(ROADMAP, ids2, SHIPPED, [('derek/diplo', lock), ('derek/diplo', rel)], files, {}, [], {}, NOW)
+    assert not [x for x in rep['nudge'] if x['number'] == 127]

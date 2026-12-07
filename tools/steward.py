@@ -15,6 +15,14 @@ Otherwise it lists what to do, and the run does it:
   request open for more than 6 hours, a workflow-file change that only Derek can merge, a draft with no push for
   2 days.
 - **BOOKKEEPING**: an idea shipped (its code name is in a GitHub release title) but its file still says otherwise.
+- **STALLED START**: the steward asked for a science thread more than 2 days ago and no pull request has
+  appeared. The item keeps its slot (up to 7 days) so nothing is started on top of a dead thread.
+- **PROMOTE**: fewer than NEXT_MIN science items are on the Next list, so the strongest waiting idea should move
+  up: most hunt evidence (seen counts of the findings it answers), then the order of ROADMAP.md's "Waiting just
+  behind these" line. Ideas whose `needs:` are not released yet, conditional ideas and shelved ones are skipped.
+- **FINDINGS**: a hunt finding whose answering ideas have all shipped is closed (`status: done`, `fixed_in:`,
+  `fixed_at_count:`); a closed finding seen again after that is reopened (`reopened: <version>`), because the fix did
+  not hold, and then counts as needing a new idea. `findings --apply` edits the files.
 - **REVISIT**: a finding linked to a shelved idea was seen again since the last report, so the shelved idea may be
   worth a redesign (the coordinator decides; nothing is started).
 - **NEW IDEA**: a Transit Trials hunt finding (hunts/findings/F-NNNN.md) has been seen in two or more searches and no
@@ -43,7 +51,9 @@ RELEASE_STALL_H = 6           # a release pull request runs Trackway and the sco
 DRAFT_IDLE_H = 48             # a science draft with no push for this long has stalled
 RENUDGE_H = 12                # the same nudge again only after this long
 RENUDGE_DEREK_H = 24          # ... and a nudge only Derek can act on, once a day
-STARTED_KEEP_H = 48           # a started item counts as in flight this long, until its pull request opens
+STARTED_KEEP_H = 7 * 24       # a started item counts as in flight this long, until its pull request opens
+STARTED_STALL_H = 48          # ... and after this long with no pull request, the coordinator hears about it
+NEXT_MIN = 5                  # keep at least this many science items on the Next list
 SKIP_GATES = {'environment', 'helper script', 'search script', 'site', 'ledger'}   # Transit Trials' own tooling
 REPOS = ('derek/diplo', 'derek/transit-trials')
 IN_FLIGHT_STATUS = {'next', 'now', 'idea'}
@@ -140,10 +150,22 @@ def is_release_pr(pr):
         str(pr.get('title', '')).startswith('chore(main): release')
 
 
+CODE_PATHS = ('tools/', 'calibration/', 'scripts/', 'tests/', 'benchmarks/', 'pyproject.toml')
+
+
+HOUSEKEEPING = ('chore', 'docs', 'ci', 'test', 'deps', 'queue', 'claim')
+
+
+def housekeeping(pr):
+    """A chore, docs, ci, test or deps pull request (by its conventional-commit title) never builds a science item,
+    even when it edits idea files, scripts and tests (diplo PR 157, 6 Dec 2026). Science pull requests are feat: or fix:."""
+    return bool(re.match(r'^(%s)(\(.*?\))?!?:' % '|'.join(HOUSEKEEPING), str(pr.get('title', '')).strip(), re.I))
+
+
 def builds_something(files):
-    """Does a pull request change more than the roadmap and docs? (A docs-only pull request that edits idea files,
-    such as roadmap bookkeeping or a new idea, is not building one.)"""
-    return any(not (f.startswith('docs/') or f in ('ROADMAP.md', 'README.md', 'CHANGELOG.md')) for f in files)
+    """Does a pull request change code, cutoffs or tests? (A docs-only pull request that edits idea files, such as
+    roadmap bookkeeping, a rule in AGENTS.md or a new idea, is not building one.)"""
+    return any(f.startswith(CODE_PATHS) for f in files)
 
 
 def in_flight(ideas, open_prs, pr_files, started, shipped, now):
@@ -167,7 +189,7 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
             out[p] = f"pull request #{i['pr']} is open"
     for pr in open_prs:
         files = pr_files.get(pr['number'], ())
-        if is_release_pr(pr) or not builds_something(files):
+        if is_release_pr(pr) or housekeeping(pr) or not builds_something(files):
             continue
         for f in files:
             if f.startswith(ideas_mod.IDEAS_DIR + '/') and science(f) and f not in out:
@@ -177,6 +199,119 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
         if science(p) and p not in out and h is not None and h < STARTED_KEEP_H:
             out[p] = f'started by the steward {h:.0f} h ago'
     return out
+
+
+def its_turn(pr, roadmap, ideas, flight, open_prs, files):
+    """May Derek be asked to hand-merge this diplo pull request now? Not while a release pull request (its checks)
+    is open, and, for a science pull request, not while a science item earlier in the roadmap's order (Now rows, then
+    Next rows) is still in flight: one science change ships at a time, in queue order (coordinator, 6 Dec 2026)."""
+    if any(r == 'derek/diplo' and is_release_pr(p) for r, p in open_prs):
+        return False
+    mine = {f for f in files.get(pr['number'], ()) if f in ideas} | \
+           {p for p, i in ideas.items() if i.get('pr') == pr['number']}
+    order = [path for _, _, _, path in ideas_mod.glance(roadmap)]
+    pos = [order.index(p) for p in mine if p in order]
+    if not pos:
+        return True                                   # not a roadmap item (ci: and the like): only the release rule
+    first = min(pos)
+    return not any(p in flight and p not in mine and order.index(p) < first for p in order)
+
+
+def stalled_starts(ideas, flight, started, now):
+    """Items the steward started more than STARTED_STALL_H hours ago that are in flight only because of that
+    (no Now status, no open pull request): [(path, hours)]."""
+    out = []
+    for p, when in sorted((started or {}).items()):
+        h = hours_since(when, now)
+        if h is not None and STARTED_STALL_H <= h < STARTED_KEEP_H and flight.get(p, '').startswith('started by'):
+            out.append((p, h))
+    return out
+
+
+def released(ideas, slug_or_path):
+    path = slug_or_path if slug_or_path.startswith(ideas_mod.IDEAS_DIR) else \
+        f'{ideas_mod.IDEAS_DIR}/{slug_or_path.strip()}.md'
+    i = ideas.get(path)
+    return i is not None and i['status'] == 'released'
+
+
+def evidence(idea, counts):
+    return sum(counts.get(f, 0) for f in re.findall(r'F-\d{4}', str(idea.get('findings', ''))))
+
+
+def waiting_order(roadmap):
+    """Idea paths linked on ROADMAP.md's "Waiting just behind these" line(s), in order."""
+    m = re.search(r'Waiting just behind these.*?(?:\n\n|\Z)', roadmap, re.S)
+    return [os.path.normpath(x) for x in re.findall(r'\]\((docs/ideas/[^)]+)\)', m.group(0))] if m else []
+
+
+def to_promote(roadmap, ideas, counts, shipped, n_min=NEXT_MIN):
+    """When the Next list holds fewer than n_min science items: the ideas to move up, strongest first."""
+    nxt = [path for stage, _, _, path in ideas_mod.glance(roadmap) if stage == 'Next' and path in ideas
+           and ideas[path]['kind'] == 'science' and ideas[path]['status'] not in ('released', 'shelved', 'done')
+           and not (ideas[path].get('code_name') in shipped)]
+    room = n_min - len(nxt)
+    if room <= 0:
+        return []
+    on_table = {path for _, _, _, path in ideas_mod.glance(roadmap)}
+    wait = waiting_order(roadmap)
+    pool = []
+    for p, i in ideas.items():
+        if p in on_table or i['kind'] != 'science' or i['status'] != 'idea' or i.get('conditional'):
+            continue
+        needs = [x for x in str(i.get('needs', '')).split(',') if x.strip()]
+        if any(not released(ideas, x) for x in needs):
+            continue
+        ev = evidence(i, counts)
+        rank = wait.index(p) if p in wait else len(wait)
+        if ev == 0 and p not in wait:
+            continue          # nothing says it matters yet: the coordinator picks those by hand
+        pool.append((-ev, rank, p))
+    return [(p, -ev) for ev, _, p in sorted(pool)[:room]]
+
+
+def finding_changes(findings, ideas):
+    """[(finding id, 'close' | 'reopen', version, count)] for hunt findings whose fix shipped or did not hold."""
+    links = {}
+    for p, i in ideas.items():
+        for f in re.findall(r'F-\d{4}', str(i.get('findings', ''))):
+            links.setdefault(f, []).append(i)
+    out = []
+    for f in findings:
+        fid, n = f.get('id'), int(f.get('seen_count') or 0)
+        linked = links.get(fid, [])
+        if f.get('status') == 'done' and f.get('fixed_in') and f.get('fixed_at_count') not in (None, '', []):
+            if n > int(f['fixed_at_count']):
+                out.append((fid, 'reopen', str(f['fixed_in']), n))
+            continue
+        if f.get('status') not in ('open', 'fixing') or not linked:
+            continue
+        if all(i['status'] == 'released' and i.get('released_as') for i in linked):
+            version = max((i['released_as'] for i in linked), key=lambda v: [int(x) for x in v.split('.')])
+            if str(f.get('reopened', '')) != version:
+                out.append((fid, 'close', version, n))
+    return out
+
+
+def apply_finding_changes(changes, tt=ROOT, today=None):
+    """Edit hunts/findings files for finding_changes() (keeps the hunt_queue file format)."""
+    sys.path.insert(0, os.path.join(tt, 'tools'))
+    import hunt_queue as hq
+    root = os.path.join(tt, 'hunts')
+    today = today or now_utc().strftime('%Y-%m-%d')
+    for fid, what, version, n in changes:
+        it = hq.get(fid, root)
+        if what == 'close':
+            it['status'], it['fixed_in'], it['fixed_at_count'] = 'done', version, n
+            it['fix'] = f'DIPLO {version}'
+            note = f'- ({today}, steward) Closed: the DIPLO idea that answers this shipped in {version}. A hunt that sees it again adds itself with `hunt_queue.py seen`, which reopens it.'
+        else:
+            it['status'], it['reopened'] = 'open', version
+            it.pop('fixed_at_count', None)
+            note = f'- ({today}, steward) Reopened: seen again ({n} searches) after the fix shipped in {version}, so the fix did not hold.'
+        it['_body'] = it['_body'].rstrip('\n') + '\n' + note + '\n'
+        hq.save(it)
+    return len(changes)
 
 
 def to_start(roadmap, ideas, flight, limit=LIMIT):
@@ -254,16 +389,19 @@ def split_front(text):
 
 
 def covered(ideas):
-    """Finding ids that some idea file names in its `findings:` line."""
+    """Finding ids that an idea file not yet released names in its `findings:` line. (An open finding whose only
+    ideas have shipped is either closed by finding_changes or was reopened because the fix did not hold: then it needs
+    a new idea.)"""
     out = set()
     for i in ideas.values():
-        out |= set(re.findall(r'F-\d{4}', str(i.get('findings', ''))))
+        if i['status'] != 'released':
+            out |= set(re.findall(r'F-\d{4}', str(i.get('findings', ''))))
     return out
 
 
 def findings_needing_ideas(findings, ideas, open_prs):
     """Open findings seen in two or more searches, about DIPLO, with no idea file yet: [finding meta]."""
-    have = covered(ideas)
+    have = covered(ideas) | {fid for fid, what, _, _ in finding_changes(findings, ideas) if what == 'close'}
     pending = set()
     for pr in open_prs:
         pending |= set(re.findall(r'F-\d{4}', pr.get('title', '')))
@@ -276,7 +414,7 @@ def findings_needing_ideas(findings, ideas, open_prs):
             n = 0
         if f.get('status') != 'open' or n < 2 or str(f.get('gate', '')).strip() in SKIP_GATES:
             continue
-        if fid in have or fid in pending or (f.get('fix') and f['fix'] not in ([], '')):
+        if fid in have or fid in pending or (f.get('fix') and f['fix'] not in ([], '') and not f.get('reopened')):
             continue
         out.append(f)
     return sorted(out, key=lambda f: f['id'])
@@ -347,10 +485,16 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
                        pr_files.get('derek/diplo', {}), started, shipped, now)
     starts = to_start(roadmap, ideas, flight)
     nudges = []
+    ignore = set((state or {}).get('ignore', []))
     for repo, pr in open_prs:
+        if f"{repo}#{pr['number']}" in ignore:
+            continue
         why = stuck(repo, pr, pr_files.get(repo, {}).get(pr['number'], ()),
                     pr_checks.get(repo, {}).get(pr['number'], 'none'), now)
         if not why:
+            continue
+        if 'Derek' in why and repo == 'derek/diplo' and not its_turn(pr, roadmap, ideas, flight, open_prs,
+                                                                     pr_files.get(repo, {})):
             continue
         key = f"{repo}#{pr['number']}:{why.split(' for ')[0]}"
         last = hours_since(nudged.get(key), now)
@@ -361,6 +505,15 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
                        'url': pr.get('html_url', f"https://github.com/{repo}/pull/{pr['number']}"), 'why': why,
                        'needs_derek': 'Derek' in why})
     books = bookkeeping(ideas, shipped)
+    counts = {f['id']: int(f.get('seen_count') or 0) for f in findings if f.get('id')}
+    stalls = []
+    for p, h in stalled_starts(ideas, flight, started, now):
+        key = f'stalled-start:{p}'
+        last = hours_since(nudged.get(key), now)
+        if last is None or last >= RENUDGE_DEREK_H:
+            stalls.append({'key': key, 'idea': p, 'hours': round(h)})
+    promote = to_promote(roadmap, ideas, counts, shipped)
+    fchanges = finding_changes(findings, ideas)
     again = revisits(ideas, findings, (state or {}).get('seen_counts'))
     new = findings_needing_ideas(findings, ideas, [p for r, p in open_prs if r == 'derek/diplo'])
     return {'time': now.isoformat(timespec='seconds'), 'limit': LIMIT,
@@ -368,6 +521,9 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
             'start': [{'idea': p, 'title': t, 'code_name': c} for p, t, c in starts],
             'nudge': nudges,
             'bookkeeping': [{'idea': p, 'code_name': n, 'version': v} for p, n, v in books],
+            'stalled_start': stalls,
+            'promote': [{'idea': p, 'evidence': e} for p, e in promote[:1]],   # one roadmap pull request per hour
+            'findings': [{'finding': f, 'change': w, 'version': v, 'seen_count': n} for f, w, v, n in fchanges],
             'revisit': [{'idea': p, 'finding': f, 'was': a, 'now': b} for p, f, a, b in again],
             'seen_counts': {f['id']: int(f.get('seen_count') or 0) for f in findings if f.get('id')},
             'new_ideas': [{'finding': f['id'], 'title': f.get('title', ''), 'seen_count': f.get('seen_count')}
@@ -377,7 +533,7 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
 
 def quiet(report):
     return not (report['start'] or report['nudge'] or report['bookkeeping'] or report['new_ideas']
-                or report['revisit'])
+                or report['revisit'] or report['stalled_start'] or report['promote'] or report['findings'])
 
 
 def markdown(report):
@@ -397,6 +553,15 @@ def markdown(report):
         out += ['', '## BOOKKEEPING']
         out += [f"- {x['idea']}: shipped as {x['version']} \"{x['code_name']}\", file not marked released"
                 for x in report['bookkeeping']]
+    if report['stalled_start']:
+        out += ['', '## STALLED START']
+        out += [f"- {x['idea']}: thread asked for {x['hours']} h ago, no pull request yet" for x in report['stalled_start']]
+    if report['promote']:
+        out += ['', '## PROMOTE']
+        out += [f"- {x['idea']}: move to Next (hunt evidence: seen {x['evidence']}x)" for x in report['promote']]
+    if report['findings']:
+        out += ['', '## FINDINGS']
+        out += [f"- {x['finding']}: {x['change']} (DIPLO {x['version']}, seen {x['seen_count']}x)" for x in report['findings']]
     if report['revisit']:
         out += ['', '## REVISIT']
         out += [f"- {x['idea']} (shelved): finding {x['finding']} seen {x['now']}x, was {x['was']}x at the last report"
@@ -415,7 +580,7 @@ def update_state(state, report, now):
     state.setdefault('nudged', {})
     for x in report['start']:
         state['started'][x['idea']] = now.isoformat(timespec='seconds')
-    for x in report['nudge']:
+    for x in report['nudge'] + report.get('stalled_start', []):
         state['nudged'][x['key']] = now.isoformat(timespec='seconds')
     state['seen_counts'] = dict(report.get('seen_counts') or {})
     old = [k for k, v in state['nudged'].items() if (hours_since(v, now) or 0) > 7 * 24]
@@ -481,8 +646,18 @@ def main(argv=None):
     d = sub.add_parser('draft-idea')
     d.add_argument('finding')
     d.add_argument('--diplo', required=True)
+    fc = sub.add_parser('findings', help='close findings whose fix shipped, reopen ones seen again')
+    fc.add_argument('--diplo', required=True)
+    fc.add_argument('--apply', action='store_true', help='edit hunts/findings files (else only list)')
     a = ap.parse_args(argv)
     now = now_utc()
+    if a.cmd == 'findings':
+        ch = finding_changes(load_findings(), ideas_mod.load(a.diplo))
+        for fid, what, v, n in ch:
+            print(f'{fid}: {what} (DIPLO {v}, seen {n}x)')
+        if a.apply and ch:
+            apply_finding_changes(ch)
+        return 0
     if a.cmd == 'draft-idea':
         f = next((x for x in load_findings() if x.get('id') == a.finding), None)
         if not f:

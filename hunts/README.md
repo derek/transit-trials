@@ -41,6 +41,11 @@ it), `result` (one line).
 `seen_count` reaches 2, or sooner when one run's cost to real planets is clear (RUNBOOK section 3b). A new run that sees
 the same weakness adds its numbers with `hunt_queue.py seen F-NNNN --search TTS-NNNN --note "..."` instead of starting a
 new file.
+The hourly steward ([../docs/STEWARD.md](../docs/STEWARD.md)) keeps findings and DIPLO's idea files in step: an idea
+answers a finding by listing it in `findings:`. When a finding is seen twice and no idea answers it, the steward opens
+one. When every idea that answers it has shipped, it closes the finding (`status: done`, `fixed_in`, `fixed_at_count`).
+A closed finding that a later hunt adds to with `seen` is reopened (`reopened: <version>`): the fix did not hold, and
+the steward opens a new idea for it.
 
 ## Claiming
 
