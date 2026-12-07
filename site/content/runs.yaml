@@ -6078,3 +6078,27 @@
     - {label: Planet candidates, n: 0}
   completeness: "Five TESS sectors 2019-2024. Timing test catches a 5-minute sector-to-sector shift 4 of 4 times, 2 minutes 3 of 4, 1 minute 2 of 4. The Prsa+2022 TESS list and ASAS-SN II cannot be cone-searched (TTS-0196 checked Prsa by TIC number). Source: searches/TTS-0221/data/timing.json, sensitivity.json, sector81_qlp.json and nss_and_controls.json"
   source: searches/TTS-0221/README.md
+- id: rerun-g1oot-young-moving-groups-s2
+  number: TTS-0222
+  name: "Re-run of old flatness-only discards on DIPLO 0.11.0: young stars in the Pleiades, Taurus and Sco-Cen"
+  date: 2026-12-07
+  kind: planets
+  sample: "The 17 young stars whose 24 signals in TTS-0087 (Pleiades, Taurus and the Scorpius-Centaurus groups) failed only the flatness test; the next slice of a list of 405 such signals on 276 stars"
+  result: "No candidate. 23 of 24 old signals found again and all 23 still fail the flatness test (8 to 235 against a limit of 3): spots and pulsation on these young stars, not planets. 1 not measured. Planted fakes: 11 of 40 found (95% range 16-43%)"
+  intro:
+    what: >-
+      A second look at 24 old signals on 17 young stars in the Pleiades, Taurus and Scorpius-Centaurus that an earlier
+      hunt threw out only because the light between dips was not flat enough.
+    why: >-
+      DIPLO has since made that flatness test fairer to real planets, so these discards deserve a second look; young
+      stars are spotty, so most are probably starspots.
+    how: >-
+      We search each star again from scratch on the new version, beside an upside-down copy of its light curve that sets
+      the bar for chance, and plant 40 fake planets to see what the search can and cannot catch.
+  funnel:
+    - {label: Stars searched, n: 17, note: "real and upside-down; none on a published list"}
+    - {label: Old signals found again at the same period, n: 23, note: "TIC 122162363 (23.7 d) not found again: unmeasured"}
+    - {label: Old signals passing the flatness test now, n: 0, note: "smallest flatness value 8.1 against a limit of 3"}
+    - {label: New signals passing every cheap vetting test, n: 0, note: "51 new signals above the cutoff on 14 stars, none passed"}
+  completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 11 found above the cutoff (95% range 16-43%), 2 passed every cheap test (1-17%). No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 122162363, 125737046, 147883533, 148087359, 253085110, 295777692 and 405461432 found under 1 in 4 fakes and count as unmeasured; TIC 261993378 and 385509282 drew no fakes. Source: searches/TTS-0222/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
+  source: searches/TTS-0222/README.md

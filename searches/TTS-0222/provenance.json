@@ -1,0 +1,59 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v10.yaml": "cd2d5779c91dd7f055ade70af2d0a67c770f18cddb4c1e7dd6c71d1ceb33e691"
+ },
+ "command": [
+  "-"
+ ],
+ "gaia": "lccache default Gaia copies (no outage noticed)",
+ "git_dirty": true,
+ "git_sha": "74187c5aab8b7e6afb3b4894466fc80606c64415",
+ "inputs": {
+  "searches/TTS-0222/data/old_signals.csv": "743b3bb97d57a6f6c96f58fd2f69b37fb82090ae5d8f224a82539517f724c251",
+  "searches/TTS-0222/data/sample.csv": "6b3c3135cac796be30bcb4a8263f50b931cbe136cca534bc8fb675445d29f5e0",
+  "searches/TTS-0222/data/to_hunt.csv": "d2aae5c5f3074f645a072d58b7a889509b7617328b6fade95ee1f907bf42aadf"
+ },
+ "light_curves": "TESS-SPOC light curves via DIPLO data.load and lccache (shared cache first, MAST)",
+ "model": "claude-opus-5-5",
+ "no_fakes_drawn": [
+  261993378,
+  385509282
+ ],
+ "old_run": "2026-11-30_young-moving-groups-s2_28f11f (searches/TTS-0087)",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.11.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "rerun-g1oot-young-moving-groups-s2",
+ "superseded_by_mistake": [
+  "2026-12-07_rerun-g1oot-subgiant-young-af-north_e5a171",
+  "2026-12-07_rerun-g1oot-subgiant-young-af-north_211462"
+ ],
+ "unmeasured_stars_for_negative": [
+  122162363,
+  125737046,
+  147883533,
+  148087359,
+  253085110,
+  295777692,
+  405461432
+ ],
+ "utc": "2026-12-07T02:53:55Z",
+ "verdict_runs": [
+  "2026-12-07_rerun-g1oot-young-moving-groups-s2_fa9125",
+  "2026-12-07_rerun-g1oot-young-moving-groups-s2_c6b3f8",
+  "2026-12-07_rerun-g1oot-young-moving-groups-s2_fb3eda"
+ ]
+}
