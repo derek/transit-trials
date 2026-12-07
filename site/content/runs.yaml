@@ -6150,3 +6150,27 @@
     - {label: Other Gaia snapshots inside a predicted dip, n: 0, note: "of 128"}
   completeness: "Not a search, so no fake-dip test or upside-down copy; the chance level is the 5.2% window per dip (3 dips: about 1 in 7,000). TESS timing error carried back to Gaia's dates is under 2 minutes. Depth check: Gaia 28.6 +- 0.8 ppt against TESS QLP 22.1 ppt (more than 3 sigma apart, cause not measured). Source: searches/TTS-0224/data/h0192_result.json, colour_and_count.json, tess_ephemeris.json"
   source: searches/TTS-0224/README.md
+- id: gaia-troi-few-dips-hunch-h0224
+  number: TTS-0225
+  name: "Gaia's possible transits that TESS did not see: do they rest on only 3 Gaia dips? (hunch H-0224)"
+  date: 2026-12-07
+  kind: planets
+  sample: "Hunch test, not a new search: the 153 clean Gaia DR4 possible-transit stars already checked in TESS (TTS-0192 to TTS-0208), with their 15,418 Gaia brightness snapshots read from ESA's bulk files"
+  result: "Hunch H-0224 held up: 40 of 116 stars with no TESS dip at Gaia's rhythm (34%, 95% range 26-44%) rest on only 3 separate Gaia dips, against 2 of 37 stars that did dip (5%, 1.5-18%). The gap holds within brightness and period ranges. It fits the idea that 3-dip rhythms are often false, but 3 low snapshots can also be noise; a TESS search of the 40 stars with no rhythm assumed is queued"
+  intro:
+    what: >-
+      Of 153 stars on Gaia's list of possible transits, only 37 showed a dip in TESS at the rhythm Gaia gave. We count how
+      many separate dips Gaia's own rhythm rests on for each star.
+    why: >-
+      With only 3 dips, Gaia can pick the wrong rhythm, as it did for TIC 99146025. If that is common, the stars that seemed to
+      fail in TESS may still dip, just at another rhythm.
+    how: >-
+      We read Gaia's own snapshots from its bulk files, count the dips for every star, and compare stars that dipped in TESS
+      with those that did not, against a pass mark written down first, then check brightness and period are not the cause.
+  funnel:
+    - {label: Stars searched, n: 153, note: "clean Gaia DR4 possible transits checked in TESS by TTS-0192 to TTS-0208; all 153 had Gaia snapshots"}
+    - {label: No TESS dip at Gaia's rhythm, n: 116, note: "40 rest on 3 Gaia dips (34%, 95% range 26-44%)"}
+    - {label: TESS dip at Gaia's rhythm, n: 37, note: "2 rest on 3 Gaia dips (5%, 1.5-18%)"}
+    - {label: Stars queued for a TESS search with no rhythm assumed, n: 40, note: "searches/TTS-0225/data/few_dip_non_dippers.csv"}
+  completeness: "A comparison of two groups from an existing result, so no fake-dip test or upside-down copy; the chance level is the 95% Wilson ranges. Checked within brightness and Gaia-period ranges (small groups). Source: searches/TTS-0225/data/h0224_result.json, strata.json, period_strata.json, dip_counts.csv"
+  source: searches/TTS-0225/README.md
