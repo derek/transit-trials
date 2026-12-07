@@ -6473,3 +6473,26 @@
     - {label: New signals passing every cheap vetting test, n: 0, note: "30 signals above the cutoff not on NASA's lists, on 12 stars; none passed"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 10 found above the cutoff (95% range 14-40%), all 10 passed every cheap test. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 219808429, 219865895, 229738220, 229762720, 229775860, 229784742, 230129363, 230130277, 233051005, 233538482, 233580734 and 233738926 sit in brightness bins that found under 1 in 4 fakes and count as unmeasured; TIC 233576389 drew no fakes. Source: searches/TTS-0238/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
   source: searches/TTS-0238/README.md
+- id: pulse-second-try
+  number: TTS-0239
+  name: "Pulse, second try: graded once on 225 fresh stars with settled answers"
+  date: 2026-12-07
+  kind: stars
+  sample: "225 stars with settled answers, never used: 80 eclipsing binaries, 25 spotted or rotating stars and 120 quiet stars"
+  result: "Closer, not trusted yet. Binaries found 91% and orbit right 71% (both over their bars), but 7.5% of quiet stars were flagged against a bar of 5%, so the all-marks-must-hold rule fails it. First try: 79%, 54% and 5.5%."
+  intro:
+    what: >-
+      A second test of a detector that says whether a star's brightness repeats, as eclipsing binary stars do.
+    why: >-
+      The first try failed its pass marks. The detector was reworked on the stars of the first test and had to pass the
+      same marks on stars it had never seen.
+    how: >-
+      Pass marks unchanged and pushed before the run; the answers stayed sealed; the detector was frozen first and the new
+      set graded once, with 95% ranges.
+  funnel:
+    - {label: Stars searched, n: 225, note: "80 binaries, 25 spotted stars, 120 quiet stars; all measured"}
+    - {label: Repeating signal found, n: 90, note: "73 of 80 binaries, 8 of 25 spotted stars, 9 of 120 quiet stars"}
+    - {label: Right orbital period, n: 57, note: "of 80 binaries (bar 65%)"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "One sealed set graded once; quiet stars are assumed quiet from Gaia flags and some flagged ones may be real variables. Source: searches/TTS-0239/README.md"
+  source: searches/TTS-0239/README.md
