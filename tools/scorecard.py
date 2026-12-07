@@ -41,6 +41,10 @@ LONG_TOIS = os.path.join(ROOT, 'searches', 'TTS-0053', 'data', 'long_tois.csv')
 # stars, and pi Men c and TOI-1718 b, confirmed planets the flatness gate (v6) ruled out in long light curves. Frozen list: add rows with a
 # new baseline, never remove one.
 HARD_KNOWN = os.path.join(ROOT, 'tests', 'data', 'hard_known_planets.csv')
+# Confirmed planets on stars with two or more confirmed planets (added 7 Dec 2026, before DIPLO's Peel is graded):
+# 30 stars the project had already used (none in a blind set or the fresh scorecard), every NASA CP/KP TOI on them.
+# How the list was drawn: tests/data/multi_planet_tois.README.md. Frozen list: add rows with a new baseline, never remove one.
+MULTI_PLANETS = os.path.join(ROOT, 'tests', 'data', 'multi_planet_tois.csv')
 PERIOD_TOL = 0.003
 KNOWN_GATES = ('G0b_known', 'G0b_tce')     # "already known" is not a quality judgement; ignored for known answers
 
@@ -77,6 +81,11 @@ METRICS = {
     # Derek, 6 Dec 2026: accuracy evidence should rest on professionally confirmed planets, not on TOIs that are still
     # unconfirmed candidates. The same runs as deep_toi_* and deep_long_toi_*, counted for the TOIs NASA lists as
     # confirmed (CP) or known (KP) planets only: 11 of the 24 and 9 of the 49. No new star and no new download.
+    # Stars with several confirmed planets (7 Dec 2026): a weaker planet is searched for and tested next to a stronger
+    # one's dips. Set before DIPLO's Peel (test each weaker signal with the stronger ones taken out) is graded.
+    'deep_multi_found':     ('deep', +1, 'confirmed planets on stars with 2+ confirmed planets (MULTI_N on 30 stars, tests/data/multi_planet_tois.csv) the real search finds'),
+    'deep_multi_pass':      ('deep', +1, 'confirmed planets on multi-planet stars found AND passing every quality gate'),
+    'deep_multi_weaker_pass': ('deep', +1, 'the same, leaving out the planet with the deepest dips on each star (MULTI_W planets): the ones tested next to a stronger signal'),
     'deep_confirmed_found': ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs (20 of 73) the real search finds again'),
     'deep_confirmed_pass':  ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs found AND passing every quality gate'),
 }
@@ -89,6 +98,34 @@ DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'dee
          'deep_confirmed_found': 20, 'deep_confirmed_pass': 20, 'syn_planets_found': 15, 'syn_planets_pass': 15,
          'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906,
          'single_fakes_pass': 1600}
+
+
+def _multi():
+    """The multi-planet list: [{toi, tic, P, weaker}], weaker = not the deepest listed dip on its star."""
+    import csv
+    return [dict(toi=r['toi'], tic=int(r['tic']), P=float(r['period']), weaker=r['weaker'] == '1')
+            for r in csv.DictReader(open(MULTI_PLANETS))]
+
+
+def multi_metrics(multi, by_tic):
+    """deep_multi_* from one search result per star (by_tic). Returns (metrics, stars that could not be measured)."""
+    m = dict(deep_multi_found=0, deep_multi_pass=0, deep_multi_weaker_pass=0)
+    for t in multi:
+        r = by_tic[t['tic']]
+        if 'error' in r:
+            continue
+        hits = [s for s in r['signals'] if _match(s['P'], t['P'])]
+        ok = any(s['ok'] for s in hits)
+        m['deep_multi_found'] += bool(hits); m['deep_multi_pass'] += ok; m['deep_multi_weaker_pass'] += ok and t['weaker']
+    return m, sum('error' in by_tic[x] for x in {t['tic'] for t in multi})
+
+
+if os.path.exists(MULTI_PLANETS):
+    DENOM.update(deep_multi_found=len(_multi()), deep_multi_pass=len(_multi()),
+                 deep_multi_weaker_pass=sum(t['weaker'] for t in _multi()))
+    for _k in ('deep_multi_found', 'deep_multi_pass', 'deep_multi_weaker_pass'):
+        METRICS[_k] = METRICS[_k][:2] + (METRICS[_k][2].replace('MULTI_N', str(DENOM['deep_multi_found']))
+                                         .replace('MULTI_W', str(DENOM['deep_multi_weaker_pass'])),)
 
 # Upside-down results of searches run on stars the frozen cutoffs were NOT derived from (the 500-star calibration
 # null and its re-runs are left out on purpose). Frozen list: add a search with a new baseline, never edit old ones.
@@ -752,13 +789,18 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
         [int(r['tic']) for r in csv.DictReader(open(NULL500))][100:300], n_phys)]
     hard = _tois(HARD_KNOWN)
     hard_tics = sorted({t['tic'] for t in hard})              # one search per star, however many planets it has
+    multi = _multi()
+    multi_tics = sorted({t['tic'] for t in multi})            # one search per star, as for the young-star planets
     jobs = ([(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
-            + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj + [(t, False, None) for t in hard_tics])
+            + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj + [(t, False, None) for t in hard_tics]
+            + [(t, False, None) for t in multi_tics])
     if shard:
         mine = shard_jobs(jobs, *shard)
         out = _map_resumable(mine, procs, resume_dir)
         return {}, dict(shard=list(shard), jobs=len(mine), unmeasured=sum('error' in r for r in out))
     res = _map_resumable(jobs, procs, resume_dir)
+    rmulti = dict(zip(multi_tics, res[len(res) - len(multi_tics):]))
+    res = res[:len(res) - len(multi_tics)]
     rhard = dict(zip(hard_tics, res[len(res) - len(hard_tics):]))
     res = res[:len(res) - len(hard_tics)]
     a, b, c, d = len(tois), len(null), len(inj_jobs), len(long_tois)
@@ -768,7 +810,8 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
     m = dict(deep_toi_found=0, deep_toi_pass=0, deep_null_false_alarms=0, deep_inject_found=0, deep_inject_pass=0,
              deep_long_toi_found=0, deep_long_toi_pass=0, deep_long_inject_found=0, deep_long_inject_pass=0,
              deep_phys_inject_found=0, deep_phys_inject_pass=0, deep_young_found=0, deep_young_pass=0, deep_must_pass=0)
-    unmeasured = 0
+    mm, unmeasured = multi_metrics(multi, rmulti)
+    m.update(mm)
     for t in hard:
         r = rhard[t['tic']]
         if 'error' in r:
@@ -818,6 +861,7 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
                    long_inject=[dict(truth=j[2], **r) for j, r in zip(long_inj, rli)],
                    phys_inject=[dict(truth=j[2], **r) for j, r in zip(phys_inj, rph)],
                    hard_known=[dict(toi=t['toi'], group=t['group'], **rhard[t['tic']]) for t in hard],
+                   multi=[dict(toi=t['toi'], weaker=t['weaker'], **rmulti[t['tic']]) for t in multi],
                    # kept for tools/gate_coverage.py (which gates catch upside-down signals and planted fakes); not scored here
                    null=[dict(r, tic=t) for t, r in zip(null, rn)],
                    inject=[dict(truth=j[2], **r) for j, r in zip(inj_jobs, ri)])
