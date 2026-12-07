@@ -262,10 +262,11 @@ Every hunt's final report (the search README and the closing thread message) end
   weakness that already has a finding file (add your numbers to it instead of a new one, below); and
   anything read off the active fresh scorecard set ([docs/FRESH_SCORECARD.md](../../docs/FRESH_SCORECARD.md)).
 - **Each item becomes or joins a finding file** in the same PR: search `grep -il <gate or step> hunts/findings/*.md`;
-  if one already describes the weakness, `python3 tools/hunt_queue.py seen F-NNNN --search TTS-NNNN --note "<your
+  if one already describes the weakness, even a closed one (`status: done`), `python3 tools/hunt_queue.py seen F-NNNN --search TTS-NNNN --note "<your
   numbers, file>"` (this raises its `seen_count`); otherwise `python3 tools/hunt_queue.py new finding --title "..." --gate
   <gate> --seen-in TTS-NNNN --body "<the item>"`. When `seen` prints a count of two or more, say so in the closing
-  message so the coordinator sees it.
+  message so the coordinator sees it. Adding to a closed finding is how a fix that did not hold shows up: the steward
+  reopens it ([docs/STEWARD.md](../../docs/STEWARD.md)).
 - **A hunt never changes a test itself** (section 2). The coordinator reads these lists and starts a fix thread
   only for a weakness that shows up in two or more independent runs (`seen_count` 2 or more), or one whose cost to real planets is
   clear on its own (known planets or several planted fakes lost, outside the 95% range). Everything else stays an open

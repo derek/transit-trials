@@ -23,6 +23,9 @@ It is two parts:
 | START | fewer than 3 science items in flight (Derek's token cut, 6 Dec 2026) | asks the coordinator to open a science thread for the top Next item not in flight |
 | NUDGE | a ready pull request green but unmerged for over 3 h; a failed check; a release pull request open over 6 h; a workflow-file change (only Derek can merge it); a diplo draft with no activity for 2 days | tells the coordinator; workflow-file items go to Derek |
 | BOOKKEEPING | an idea's code name is in a GitHub release title but its file is not marked released | opens the after-ship docs pull request |
+| STALLED START | a science thread the steward asked for 2+ days ago has no pull request yet (the item keeps its slot up to 7 days) | tells the coordinator, once a day |
+| PROMOTE | fewer than 5 science items on the Next list | opens a roadmap pull request moving the strongest waiting idea up (most hunt evidence, then ROADMAP.md's "Waiting just behind these" order; skips ideas whose `needs:` have not shipped, conditional and shelved ones), one per hour |
+| FINDINGS | every idea answering a hunt finding has shipped (close it), or a closed finding was seen again (reopen it: the fix did not hold) | `tools/steward.py findings --apply`, one `hunts/` pull request |
 | REVISIT | a finding linked to a shelved idea was seen again | tells the coordinator (whether to redesign is its call) |
 | NEW IDEA | a hunt finding (`hunts/findings/F-NNNN.md`) is open, seen in 2 or more searches, about DIPLO, and no idea file names it in `findings:` | opens a pull request adding the idea file (one per hour) |
 
@@ -60,14 +63,25 @@ started and nudged, and each finding's last seen count, are kept in `/mnt/projec
    Now / Next sections of ROADMAP.md to the Released table; add its row to docs/RELEASE_NAMES.md; if a Now slot is
    free, move the top of Next up. Title: `docs: after-ship bookkeeping for X.Y.Z <Codename>`. Run DIPLO's
    `python3 -m pytest -q tests/test_ideas.py` first.
-7. **REVISIT.** Tell the coordinator which shelved idea's finding grew, with both counts and the finding's link.
-8. **NEW IDEA.** Run `python3 tools/steward.py draft-idea F-NNNN --diplo <diplo checkout>`. Replace the `PLAIN SUMMARY`
+7. **STALLED START.** Tell the coordinator which item, how long ago the thread was asked for, and that no pull request
+   has appeared: it decides whether to nudge, restart or drop it.
+8. **PROMOTE.** Unless an open diplo pull request already does it, open one docs pull request moving the idea to
+   Next: `status: next` in its file, a Next row at the bottom of ROADMAP.md's At a glance table, and a line at the end
+   of "### Next, in order" (one plain sentence and a [More] link); take it off the "Waiting just behind these" line if
+   it is there. Title: `docs: move <title> to Next (steward)`. Tell the coordinator in the same message as anything
+   else, so it can reorder.
+9. **FINDINGS.** Run `python3 tools/steward.py findings --diplo <checkout> --apply`, then
+   `python3 tools/hunt_queue.py check` and `pytest -q tests/test_steward.py`, and open one pull request touching only
+   `hunts/` titled `queue: steward closes or reopens findings` (CI scope `queue` merges it). Reopened findings get a
+   new idea from the NEW IDEA step in a later hour.
+10. **REVISIT.** Tell the coordinator which shelved idea's finding grew, with both counts and the finding's link.
+11. **NEW IDEA.** Run `python3 tools/steward.py draft-idea F-NNNN --diplo <diplo checkout>`. Replace the `PLAIN SUMMARY`
    line with one plain paragraph (what goes wrong, what a fix would change; no "discovered", "confirmed" or
    "validated"), and make the title plain. Read the docs/ideas files first: if an existing idea already covers the
    finding, delete the new file and add `findings: F-NNNN` to that idea instead (a shelved one included). Leave
    `status: idea`: the coordinator orders the Next list. Run DIPLO's `tests/test_ideas.py`, then open a docs pull
    request in derek/diplo titled `docs: new idea from hunt finding F-NNNN` (the id in the title stops a second one).
-9. Finish: if anything went to Derek, leave this thread open; otherwise resolve it. Do not post summaries for work
+12. Finish: if anything went to Derek, leave this thread open; otherwise resolve it. Do not post summaries for work
    that needs nothing from Derek.
 
 The steward never changes how a signal is found, measured or judged: it only starts threads that do, under the
