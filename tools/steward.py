@@ -18,6 +18,9 @@ Otherwise it lists what to do, and the run does it:
 - **NUDGE**: a pull request is stuck: green but unmerged for more than 3 hours, a failed check, a release pull
   request open for more than 6 hours, a science draft with no push for 12 hours (any other draft: 2 days). (Workflow-file changes merge themselves since
   7 Dec 2026, with the AUTOMERGE_TOKEN secret, so they are treated like any other pull request.)
+- **Stuck checks** (a NUDGE too): a ready pull request whose head commit has a workflow run queued for more than 45
+  minutes with no jobs, or a run that failed at startup (`startup_failure`). Nothing else notices these: no check ever
+  appears, so the pull request just sits (diplo #150, 7 Dec 2026). The nudge suggests a re-run or an empty merge of main.
 - **BOOKKEEPING**: an idea shipped (its code name is in a GitHub release title) but its file still says otherwise.
 - **STALLED START**: the steward asked for a science thread more than 12 hours ago and no pull request has
   appeared. The item keeps its slot (up to 7 days) so nothing is started on top of a dead thread.
@@ -58,6 +61,7 @@ RELEASE_STALL_H = 6           # a release pull request runs Trackway and the sco
 DRAFT_IDLE_H = 12             # a science draft with no push for this long has stalled (was 48 until 7 Dec 2026:
                               # at several releases a day, two days is far too long to notice)
 DRAFT_IDLE_OTHER_H = 48       # ... any other DIPLO draft (docs, ci, a parked note): the old two days
+QUEUED_STALL_MIN = 45         # a workflow run queued this long with no jobs never started (7 Dec 2026: diplo #150)
 RENUDGE_H = 12                # the same nudge again only after this long
 RENUDGE_DEREK_H = 24          # ... and a nudge only Derek can act on, once a day
 STARTED_KEEP_H = 7 * 24       # a started item counts as in flight this long, until its pull request opens
@@ -390,7 +394,23 @@ def checks_state(runs):
     return 'success'
 
 
-def stuck(repo, pr, files, checks, now):
+def run_problem(runs, now):
+    """workflow runs of a pull request's head commit -> why the checks never ran, or None. A run that failed at
+    startup (`startup_failure`) never made any check; a run still queued after QUEUED_STALL_MIN minutes with no jobs
+    is stuck in the queue, so the required checks never start and nothing else says so (diplo #150, 7 Dec 2026).
+    `runs` are items of `actions/runs?head_sha=` (with `jobs` counted by the loader as `job_count`, or None)."""
+    for r in runs or []:
+        if r.get('conclusion') == 'startup_failure':
+            return f"workflow \"{r.get('name', 'run')}\" failed at startup (startup_failure)"
+    for r in runs or []:
+        if r.get('status') in ('queued', 'waiting', 'pending') and not r.get('job_count'):
+            m = (hours_since(r.get('created_at'), now) or 0) * 60
+            if m > QUEUED_STALL_MIN:
+                return f"workflow \"{r.get('name', 'run')}\" stuck in the queue for {m:.0f} min with no jobs"
+    return None
+
+
+def stuck(repo, pr, files, checks, now, runs_problem=None):
     """Why this open pull request needs a nudge, or None."""
     labels = {lb['name'] for lb in pr.get('labels', [])}
     if 'hold' in labels:
@@ -402,6 +422,8 @@ def stuck(repo, pr, files, checks, now):
         if repo == 'derek/diplo' and idle > (DRAFT_IDLE_H if science else DRAFT_IDLE_OTHER_H):
             return f'draft with no activity for {idle:.0f} h'
         return None
+    if runs_problem:
+        return f'{runs_problem}; suggested fix: re-run it, or push an empty merge of main'
     if checks == 'failure':
         return 'a check failed'
     if is_release_pr(pr):
@@ -521,7 +543,8 @@ def revisits(ideas, findings, last_counts):
 
 # ------------------------------------------------------------------ the report
 
-def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, findings, state, now, rehearse=False):
+def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, findings, state, now, rehearse=False,
+                 pr_runs=None):
     """`rehearse` answers "what would a free slot start?": START is worked out as if one slot were free. A rehearsal
     is marked in the report and is never recorded in the state file."""
     started = (state or {}).get('started', {})
@@ -537,7 +560,8 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
         if f"{repo}#{pr['number']}" in ignore:
             continue
         why = stuck(repo, pr, pr_files.get(repo, {}).get(pr['number'], ()),
-                    pr_checks.get(repo, {}).get(pr['number'], 'none'), now)
+                    pr_checks.get(repo, {}).get(pr['number'], 'none'), now,
+                    ((pr_runs or {}).get(repo) or {}).get(pr['number']))
         if not why:
             continue
         key = f"{repo}#{pr['number']}:{why.split(' for ')[0]}"
@@ -681,7 +705,7 @@ def gather(diplo, tt=ROOT):
     roadmap = open(os.path.join(diplo, 'ROADMAP.md')).read()
     ideas = ideas_mod.load(diplo)
     shipped = shipped_names(r.get('name', '') for r in gh_pages('repos/derek/diplo/releases', 1))
-    open_prs, files, checks = [], {}, {}
+    open_prs, files, checks, run_probs = [], {}, {}, {}
     for repo in REPOS:
         for pr in gh_pages(f'repos/{repo}/pulls?state=open', 2):
             open_prs.append((repo, pr))
@@ -691,7 +715,15 @@ def gather(diplo, tt=ROOT):
             if not pr.get('draft'):
                 runs = gh(f"repos/{repo}/commits/{pr['head']['sha']}/check-runs?per_page=100").get('check_runs', [])
                 checks.setdefault(repo, {})[pr['number']] = checks_state(runs)
-    return roadmap, ideas, shipped, open_prs, files, checks, load_findings(tt)
+                wf = gh(f"repos/{repo}/actions/runs?head_sha={pr['head']['sha']}&per_page=100").get('workflow_runs', [])
+                for r in wf:      # a queued run's jobs are only fetched when it has waited long enough to matter
+                    if r.get('status') in ('queued', 'waiting', 'pending') and \
+                            (hours_since(r.get('created_at'), now_utc()) or 0) * 60 > QUEUED_STALL_MIN:
+                        r['job_count'] = gh(f"repos/{repo}/actions/runs/{r['id']}/jobs?per_page=1").get('total_count', 0)
+                problem = run_problem(wf, now_utc())
+                if problem:
+                    run_probs.setdefault(repo, {})[pr['number']] = problem
+    return roadmap, ideas, shipped, open_prs, files, checks, load_findings(tt), run_probs
 
 
 def main(argv=None):
@@ -746,8 +778,9 @@ def main(argv=None):
     state = {}
     if a.state and os.path.exists(a.state):
         state = json.load(open(a.state))
-    roadmap, ideas, shipped, open_prs, files, checks, findings = gather(a.diplo)
-    report = build_report(roadmap, ideas, shipped, open_prs, files, checks, findings, state, now, rehearse=a.rehearse)
+    roadmap, ideas, shipped, open_prs, files, checks, findings, run_probs = gather(a.diplo)
+    report = build_report(roadmap, ideas, shipped, open_prs, files, checks, findings, state, now, rehearse=a.rehearse,
+                          pr_runs=run_probs)
     print(json.dumps(report, indent=1) if a.json else markdown(report))
     if a.state and a.update_state and not a.rehearse and (not quiet(report) or report['seen_counts'] != state.get('seen_counts')):
         os.makedirs(os.path.dirname(os.path.abspath(a.state)), exist_ok=True)
