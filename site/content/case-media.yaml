@@ -17,5 +17,8 @@ no_movie:
   TTC-0044:
     reason: too-shallow
     note: "Checked 6 Dec 2026: the stacked-transit movie (make_planet_movie.py, P 1.786358 d, t0 1711.5145) used Sector 82 (15 transits, 5,635 images) and found a 0.38% +- 0.17% dip in Oasis's 3x3 pixels, 2.3 sigma against the 5 needed. Oasis is faint (G 14.3) and gives only about 16% of those pixels' light, so its 1% dip is a 0.16% fade there, too small to see frame by frame. The difference images in searches/TTS-0210/data/diff_images.png show where the light goes missing instead."
+  TTC-0045:
+    reason: too-shallow
+    note: "Checked 7 Dec 2026: the single-dip movie (make_case_movie.py, Sector 36, dip at BTJD 2287.8551) measured a 0.99% fade in the target pixel against 0.13% frame noise, which the tool counts as too small to see frame by frame. The dip is plain in the light curve (cases/TTC-0045/figures/tess_dip.png)."
 
 no_orbit_player: {}   # every star system has one (29 Nov 2026)

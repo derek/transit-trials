@@ -753,3 +753,20 @@ TTC-0044:   # Oasis
     - Two spectra half an orbit apart would show whether a small star or a planet is pulling on it.
     - A small-telescope light curve that leaves out the neighbours would measure the dip's true depth and shape.
     - Gaia's own per-visit speeds, once they are served, could show the same swing.
+
+TTC-0045:   # Encore
+  glance:
+    - ["75.8 days", "between dips", "the same period at which Gaia sees the star wobble"]
+    - ["1%", "of the star's light lost for 4.2 hours", "seen once by TESS and once by Gaia"]
+    - ["65-100", "times Jupiter's weight", "a brown dwarf or very small star, not a planet"]
+    - ["4 Jan 2027", "next dip forecast, 5:52 PM Pacific", "give or take 2 hours"]
+  answers:
+    real: {lead: Probably, text: "TESS saw a clean 1% dip that nothing in the upside-down data imitates, and Gaia, a different spacecraft, recorded the same 1% dimming three and a half years earlier. A third dip on schedule would settle it."}
+    here: {lead: Very likely, text: "DIPLO's own pixel test could not be measured because of a faint star 1.35 arcseconds away, but that star is far too faint to make the dip, and Gaia saw the dimming on this star."}
+    what: {lead: "Not a planet", text: "Something as wide as Jupiter but 65 to 100 times heavier crosses the star on a stretched 75.8-day orbit; that is a brown dwarf or one of the smallest stars."}
+    new: No list or paper we read reports dips on this star; Gaia's fourth data release lists its wobble, but nobody has tied a dip to it.
+  change_mind: If good data cover the whole forecast window on 5 January 2027 (or a later one) and the star does not dim, the 75.8-day reading is wrong; a 1% dip on schedule would move it up from an unconfirmed signal.
+  next:
+    - Anyone with a small telescope in the southern hemisphere can watch for the forecast dip; southern Africa sees the first half of the window and Chile the second.
+    - A few spectra over one orbit would weigh the companion and show how stretched its orbit is.
+    - We keep checking for new TESS or survey data at the forecast times; TESS's current plan never points at the star.

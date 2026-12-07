@@ -1,0 +1,224 @@
+{
+ "tool": "tess-point 0.9.5.post1",
+ "star_on_a_tess_chip_in_sectors": [
+  8,
+  9,
+  35,
+  36,
+  62,
+  63
+ ],
+ "pointing_table_last_sector": 134,
+ "pointing_table_last_mid_jd": 2462013.5,
+ "dips": [
+  {
+   "turn": 28,
+   "mid_utc": "2027-01-05 01:52",
+   "nearest_sector": 112,
+   "days_from_that_sector_mid": 1.1,
+   "star_on_chip_then": false
+  },
+  {
+   "turn": 29,
+   "mid_utc": "2027-03-21 21:19",
+   "nearest_sector": 115,
+   "days_from_that_sector_mid": -6.6,
+   "star_on_chip_then": false
+  },
+  {
+   "turn": 30,
+   "mid_utc": "2027-06-05 16:52",
+   "nearest_sector": 117,
+   "days_from_that_sector_mid": 12.7,
+   "star_on_chip_then": false
+  },
+  {
+   "turn": 31,
+   "mid_utc": "2027-08-20 12:24",
+   "nearest_sector": 120,
+   "days_from_that_sector_mid": 10.0,
+   "star_on_chip_then": false
+  },
+  {
+   "turn": 32,
+   "mid_utc": "2027-11-04 07:51",
+   "nearest_sector": 123,
+   "days_from_that_sector_mid": 3.8,
+   "star_on_chip_then": false
+  },
+  {
+   "turn": 33,
+   "mid_utc": "2028-01-19 03:15",
+   "nearest_sector": 126,
+   "days_from_that_sector_mid": -5.4,
+   "star_on_chip_then": false
+  }
+ ],
+ "first_dip_sky": {
+  "note": "altitude of the star and of the Sun in degrees; window = mid-time +- 2.0 h uncertainty +- half of the 4.2 h dip",
+  "sites": {
+   "Sutherland, South Africa": {
+    "window_start": {
+     "utc": "2027-01-04 21:46",
+     "star_alt": 56,
+     "sun_alt": -33
+    },
+    "mid_minus_2h": {
+     "utc": "2027-01-04 23:52",
+     "star_alt": 73,
+     "sun_alt": -32
+    },
+    "mid": {
+     "utc": "2027-01-05 01:52",
+     "star_alt": 67,
+     "sun_alt": -19
+    },
+    "mid_plus_2h": {
+     "utc": "2027-01-05 03:52",
+     "star_alt": 48,
+     "sun_alt": 2
+    },
+    "window_end": {
+     "utc": "2027-01-05 05:58",
+     "star_alt": 28,
+     "sun_alt": 27
+    }
+   },
+   "Windhoek area, Namibia": {
+    "window_start": {
+     "utc": "2027-01-04 21:46",
+     "star_alt": 47,
+     "sun_alt": -41
+    },
+    "mid_minus_2h": {
+     "utc": "2027-01-04 23:52",
+     "star_alt": 63,
+     "sun_alt": -42
+    },
+    "mid": {
+     "utc": "2027-01-05 01:52",
+     "star_alt": 61,
+     "sun_alt": -28
+    },
+    "mid_plus_2h": {
+     "utc": "2027-01-05 03:52",
+     "star_alt": 45,
+     "sun_alt": -5
+    },
+    "window_end": {
+     "utc": "2027-01-05 05:58",
+     "star_alt": 24,
+     "sun_alt": 22
+    }
+   },
+   "Cerro Tololo, Chile": {
+    "window_start": {
+     "utc": "2027-01-04 21:46",
+     "star_alt": 0,
+     "sun_alt": 24
+    },
+    "mid_minus_2h": {
+     "utc": "2027-01-04 23:52",
+     "star_alt": 16,
+     "sun_alt": -1
+    },
+    "mid": {
+     "utc": "2027-01-05 01:52",
+     "star_alt": 35,
+     "sun_alt": -22
+    },
+    "mid_plus_2h": {
+     "utc": "2027-01-05 03:52",
+     "star_alt": 55,
+     "sun_alt": -35
+    },
+    "window_end": {
+     "utc": "2027-01-05 05:58",
+     "star_alt": 71,
+     "sun_alt": -35
+    }
+   },
+   "Reunion": {
+    "window_start": {
+     "utc": "2027-01-04 21:46",
+     "star_alt": 62,
+     "sun_alt": -42
+    },
+    "mid_minus_2h": {
+     "utc": "2027-01-04 23:52",
+     "star_alt": 56,
+     "sun_alt": -23
+    },
+    "mid": {
+     "utc": "2027-01-05 01:52",
+     "star_alt": 38,
+     "sun_alt": 1
+    },
+    "mid_plus_2h": {
+     "utc": "2027-01-05 03:52",
+     "star_alt": 18,
+     "sun_alt": 28
+    },
+    "window_end": {
+     "utc": "2027-01-05 05:58",
+     "star_alt": -1,
+     "sun_alt": 56
+    }
+   },
+   "Siding Spring, Australia": {
+    "window_start": {
+     "utc": "2027-01-04 21:46",
+     "star_alt": 24,
+     "sun_alt": 32
+    },
+    "mid_minus_2h": {
+     "utc": "2027-01-04 23:52",
+     "star_alt": 6,
+     "sun_alt": 58
+    },
+    "mid": {
+     "utc": "2027-01-05 01:52",
+     "star_alt": -6,
+     "sun_alt": 81
+    },
+    "mid_plus_2h": {
+     "utc": "2027-01-05 03:52",
+     "star_alt": -10,
+     "sun_alt": 66
+    },
+    "window_end": {
+     "utc": "2027-01-05 05:58",
+     "star_alt": -6,
+     "sun_alt": 39
+    }
+   },
+   "La Palma, Canary Islands": {
+    "window_start": {
+     "utc": "2027-01-04 21:46",
+     "star_alt": -14,
+     "sun_alt": -43
+    },
+    "mid_minus_2h": {
+     "utc": "2027-01-04 23:52",
+     "star_alt": 2,
+     "sun_alt": -70
+    },
+    "mid": {
+     "utc": "2027-01-05 01:52",
+     "star_alt": 11,
+     "sun_alt": -80
+    },
+    "mid_plus_2h": {
+     "utc": "2027-01-05 03:52",
+     "star_alt": 12,
+     "sun_alt": -55
+    },
+    "window_end": {
+     "utc": "2027-01-05 05:58",
+     "star_alt": 3,
+     "sun_alt": -27
+    }
+   }
+  }
+ }
+}
