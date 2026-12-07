@@ -248,3 +248,40 @@ def test_apply_finding_changes_edits_files(tmp_path):
     meta, body = steward.split_front((tmp_path / 'hunts' / 'findings' / 'F-0001.md').read_text())
     assert meta['status'] == 'done' and meta['fixed_in'] == '0.8.0' and meta['fixed_at_count'] == '2'
     assert 'Closed' in body
+
+
+def test_chore_and_docs_prs_never_count_as_in_flight():
+    files = {157: ['docs/ideas/peel.md', 'scripts/roadmap_after_ship.py', 'tests/test_x.py']}
+    chore = pr(157, title='chore: roadmap after-ship update runs itself')
+    assert 'docs/ideas/peel.md' not in steward.in_flight(all_ideas(), [chore], files, {}, SHIPPED, NOW)
+    feat = pr(157, title='feat: Peel takes strong signals out first')
+    assert 'docs/ideas/peel.md' in steward.in_flight(all_ideas(), [feat], files, {}, SHIPPED, NOW)
+    assert steward.housekeeping(pr(1, title='docs(ideas): x')) and not steward.housekeeping(pr(1, title='fix: y'))
+
+
+def test_ignored_pr_is_not_nudged():
+    prs = [('derek/transit-trials', pr(449, hours=30))]
+    checks = {'derek/transit-trials': {449: 'failure'}}
+    rep = steward.build_report(ROADMAP, all_ideas(), SHIPPED, prs, {}, checks, [], {}, NOW)
+    assert rep['nudge'] and rep['nudge'][0]['number'] == 449
+    rep = steward.build_report(ROADMAP, all_ideas(), SHIPPED, prs, {}, checks, [], {'ignore': ['derek/transit-trials#449']}, NOW)
+    assert rep['nudge'] == []
+
+
+def test_workflow_file_pr_waits_for_its_turn_in_the_release_queue():
+    ids = all_ideas()
+    lock = pr(127, title='feat: same numbers on any processor')
+    files = {'derek/diplo': {127: ['.github/workflows/tests.yml', 'tools/x.py', 'docs/ideas/lock.md'],
+                             139: ['tools/pixels.py', 'docs/ideas/pixels.md']}}
+    # Mosaic (pixels, on Now) is ahead of Lockstep and still open: no ask to Derek yet
+    rep = steward.build_report(ROADMAP, ids, SHIPPED, [('derek/diplo', lock), ('derek/diplo', pr(139))], files, {}, [], {}, NOW)
+    assert not [x for x in rep['nudge'] if x['number'] == 127]
+    # Mosaic shipped (its PR gone, idea released): now it is Lockstep's turn
+    ids2 = dict(ids)
+    ids2['docs/ideas/pixels.md'] = idea('docs/ideas/pixels.md', status='released', released_as='0.12.0', code_name='Mosaic')
+    rep = steward.build_report(ROADMAP, ids2, SHIPPED, [('derek/diplo', lock)], files, {}, [], {}, NOW)
+    assert [x for x in rep['nudge'] if x['number'] == 127 and x['needs_derek']]
+    # ... but not while a release check is in flight
+    rel = pr(160, title='chore(main): release 0.12.0', ref='release-please--branches--main')
+    rep = steward.build_report(ROADMAP, ids2, SHIPPED, [('derek/diplo', lock), ('derek/diplo', rel)], files, {}, [], {}, NOW)
+    assert not [x for x in rep['nudge'] if x['number'] == 127]

@@ -153,6 +153,15 @@ def is_release_pr(pr):
 CODE_PATHS = ('tools/', 'calibration/', 'scripts/', 'tests/', 'benchmarks/', 'pyproject.toml')
 
 
+HOUSEKEEPING = ('chore', 'docs', 'ci', 'test', 'deps', 'queue', 'claim')
+
+
+def housekeeping(pr):
+    """A chore, docs, ci, test or deps pull request (by its conventional-commit title) never builds a science item,
+    even when it edits idea files, scripts and tests (diplo PR 157, 6 Dec 2026). Science pull requests are feat: or fix:."""
+    return bool(re.match(r'^(%s)(\(.*?\))?!?:' % '|'.join(HOUSEKEEPING), str(pr.get('title', '')).strip(), re.I))
+
+
 def builds_something(files):
     """Does a pull request change code, cutoffs or tests? (A docs-only pull request that edits idea files, such as
     roadmap bookkeeping, a rule in AGENTS.md or a new idea, is not building one.)"""
@@ -180,7 +189,7 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
             out[p] = f"pull request #{i['pr']} is open"
     for pr in open_prs:
         files = pr_files.get(pr['number'], ())
-        if is_release_pr(pr) or not builds_something(files):
+        if is_release_pr(pr) or housekeeping(pr) or not builds_something(files):
             continue
         for f in files:
             if f.startswith(ideas_mod.IDEAS_DIR + '/') and science(f) and f not in out:
@@ -190,6 +199,22 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
         if science(p) and p not in out and h is not None and h < STARTED_KEEP_H:
             out[p] = f'started by the steward {h:.0f} h ago'
     return out
+
+
+def its_turn(pr, roadmap, ideas, flight, open_prs, files):
+    """May Derek be asked to hand-merge this diplo pull request now? Not while a release pull request (its checks)
+    is open, and, for a science pull request, not while a science item earlier in the roadmap's order (Now rows, then
+    Next rows) is still in flight: one science change ships at a time, in queue order (coordinator, 6 Dec 2026)."""
+    if any(r == 'derek/diplo' and is_release_pr(p) for r, p in open_prs):
+        return False
+    mine = {f for f in files.get(pr['number'], ()) if f in ideas} | \
+           {p for p, i in ideas.items() if i.get('pr') == pr['number']}
+    order = [path for _, _, _, path in ideas_mod.glance(roadmap)]
+    pos = [order.index(p) for p in mine if p in order]
+    if not pos:
+        return True                                   # not a roadmap item (ci: and the like): only the release rule
+    first = min(pos)
+    return not any(p in flight and p not in mine and order.index(p) < first for p in order)
 
 
 def stalled_starts(ideas, flight, started, now):
@@ -460,10 +485,16 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
                        pr_files.get('derek/diplo', {}), started, shipped, now)
     starts = to_start(roadmap, ideas, flight)
     nudges = []
+    ignore = set((state or {}).get('ignore', []))
     for repo, pr in open_prs:
+        if f"{repo}#{pr['number']}" in ignore:
+            continue
         why = stuck(repo, pr, pr_files.get(repo, {}).get(pr['number'], ()),
                     pr_checks.get(repo, {}).get(pr['number'], 'none'), now)
         if not why:
+            continue
+        if 'Derek' in why and repo == 'derek/diplo' and not its_turn(pr, roadmap, ideas, flight, open_prs,
+                                                                     pr_files.get(repo, {})):
             continue
         key = f"{repo}#{pr['number']}:{why.split(' for ')[0]}"
         last = hours_since(nudged.get(key), now)

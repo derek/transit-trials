@@ -21,7 +21,7 @@ It is two parts:
 | Section | When | What the run does |
 | --- | --- | --- |
 | START | fewer than 3 science items in flight (Derek's token cut, 6 Dec 2026) | asks the coordinator to open a science thread for the top Next item not in flight |
-| NUDGE | a ready pull request green but unmerged for over 3 h; a failed check; a release pull request open over 6 h; a workflow-file change (only Derek can merge it); a diplo draft with no activity for 2 days | tells the coordinator; workflow-file items go to Derek |
+| NUDGE | a ready pull request green but unmerged for over 3 h; a failed check; a release pull request open over 6 h; a workflow-file change (only Derek can merge it), but only when it is its turn: no release check in flight and no science item ahead of it in the roadmap still open; a diplo draft with no activity for 2 days | tells the coordinator; workflow-file items go to Derek |
 | BOOKKEEPING | an idea's code name is in a GitHub release title but its file is not marked released | opens the after-ship docs pull request |
 | STALLED START | a science thread the steward asked for 2+ days ago has no pull request yet (the item keeps its slot up to 7 days) | tells the coordinator, once a day |
 | PROMOTE | fewer than 5 science items on the Next list | opens a roadmap pull request moving the strongest waiting idea up (most hunt evidence, then ROADMAP.md's "Waiting just behind these" order; skips ideas whose `needs:` have not shipped, conditional and shelved ones), one per hour |
@@ -30,9 +30,11 @@ It is two parts:
 | NEW IDEA | a hunt finding (`hunts/findings/F-NNNN.md`) is open, seen in 2 or more searches, about DIPLO, and no idea file names it in `findings:` | opens a pull request adding the idea file (one per hour) |
 
 "In flight" means a science idea that has not shipped and is on the Now list, has its `pr:` open, is edited by an
-open non-release pull request, or was started by the steward in the last 48 hours (until its pull request opens).
+open pull request that changes code, cutoffs or tests and is not a release, chore, docs, ci, test or deps pull request
+(by its title), or was started by the steward in the last 7 days (until its pull request opens).
 Findings about Transit Trials' own tooling (`gate:` environment, helper script, search script) are not DIPLO ideas.
-The same nudge is repeated at most every 12 hours (every 24 for one only Derek can act on). What the steward
+The same nudge is repeated at most every 12 hours (every 24 for one only Derek can act on). A pull request listed under `ignore` in the state file (`"derek/transit-trials#449"`) is never nudged: the
+coordinator adds one it has already handed to Derek. What the steward
 started and nudged, and each finding's last seen count, are kept in `/mnt/project-files/steward/state.json`.
 
 ## The run, step by step
