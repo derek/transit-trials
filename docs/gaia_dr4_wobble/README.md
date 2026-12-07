@@ -1,5 +1,7 @@
 # Giant planets and brown dwarfs from Gaia's wobble: our frozen DR4 search plans (Searches 5 and 6)
 
+**Update 5 Dec 2026:** the DR4 run has happened. Results for the giant-planet range are in [DR4_RESULTS.md](DR4_RESULTS.md). The text below is the plan as written on 30 Nov, before DR4 came out.
+
 Written 30 Nov 2026, before Gaia DR4 comes out (2 Dec 2026). Nobody in the project has seen DR4 data. The cuts were
 designed on Gaia DR3, where some answers are known, and are frozen in `prereg_gp_v1.yaml` (Search 5, companions
 under 13 Jupiter masses) and `prereg_bd_v1.yaml` (Search 6, 13 to 80 Jupiter masses). Their SHA-256 hashes are in
@@ -62,6 +64,8 @@ DR3 has no raw positions, so W6 can't run and Weak candidate is the best any sta
 | `wobble_transits.py`, `test_wobble_transits.py` | The TESS transit-window check and its self-test |
 | `dayone/dayone_wobble.py` | The release-day runner (reads the Search 4 runner in `../gaia_dr4_black_holes/dayone/`) |
 | `HASHES.txt` | SHA-256 of the frozen files |
+| [`DR4_RESULTS.md`](DR4_RESULTS.md), `dr4_planet_range_leads.csv` | The 25 giant-planet-range stars from the DR4 run that are not on Gaia's list: plan, method, per-star table, what is unknown |
+| `dr4_run/` | The W5 v1.1 and W6 v1.1 addenda and the red-excess check plan, approved before each rerun |
 
 These are reference copies. The working copies run from the project files (`discovery-gaia-dr4/`), whose paths the
 scripts use.
