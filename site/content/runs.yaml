@@ -6126,3 +6126,27 @@
     - {label: New signals passing every cheap vetting test, n: 0, note: "38 signals above the cutoff not on NASA's lists, on 16 stars; none passed"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 22 found above the cutoff (95% range 40-69%), all 22 passed every cheap test. Two upside-down signals passed the other tests but scored below the frozen cutoff, so the cutoffs stayed at 12.0 and 14.86. TIC 20319492, 15502880 and 52256020 found under 1 in 4 fakes and count as unmeasured; TIC 31270674 drew no fakes. Source: searches/TTS-0223/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
   source: searches/TTS-0223/README.md
+- id: gaia-troi-01004-timing-hunch-h0192
+  number: TTS-0224
+  name: "TIC 99146025 (Gaia-TROI-01004): do Gaia's dips fall on the 3.015-day TESS rhythm? (hunch H-0192)"
+  date: 2026-12-07
+  kind: stars
+  sample: "Hunch test, not a new search: one star, TIC 99146025, with its 132 Gaia DR4 brightness snapshots (2014-2019, read from ESA's bulk files) and 24 TESS dips (MIT QLP, 2019-2026)"
+  result: "Hunch H-0192 held up: all 4 snapshots Gaia's own rhythm puts in a dip (3 separate dips, 2014-2019) land within 0.4 hours of where the 3.01534-day TESS rhythm puts mid-dip; chance about 1 in 7,000. Gaia's 28.09-day period is a false rhythm that also fits its 3 dips. Gaia's dip is deeper than TESS's (28.6 against 22.1 parts per thousand). The star stays ruled out as a planet candidate (too big, TTS-0192)"
+  intro:
+    what: >-
+      Gaia lists a dip every 28 days on TIC 99146025, but TESS sees the same kind of dip every 3.015 days. An earlier search
+      guessed Gaia simply picked the wrong rhythm.
+    why: >-
+      If it is the same dip, Gaia's few dimmed snapshots from 2014 to 2019 must sit exactly where the TESS rhythm, run
+      backwards, says a dip was happening. That also shows how Gaia's short look can pick a false rhythm.
+    how: >-
+      We timed all 24 TESS dips, carried the rhythm back to Gaia's dates and checked where Gaia's dimmed snapshots fall,
+      against a pass mark written down first and the 5% chance of a lucky landing per dip.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 99146025, Gaia DR4 2931066178799941888"}
+    - {label: Gaia snapshots in a dip on Gaia's own rhythm, n: 4, note: "from 3 separate dips; Gaia's table says 12 points in transit, we find 4 within one dip length"}
+    - {label: Of those on the TESS 3.015-day rhythm, n: 4, note: "offsets -0.30, +0.06, -0.40 and +1.38 hours (the last on the dip's edge); window +-1.9 hours"}
+    - {label: Other Gaia snapshots inside a predicted dip, n: 0, note: "of 128"}
+  completeness: "Not a search, so no fake-dip test or upside-down copy; the chance level is the 5.2% window per dip (3 dips: about 1 in 7,000). TESS timing error carried back to Gaia's dates is under 2 minutes. Depth check: Gaia 28.6 +- 0.8 ppt against TESS QLP 22.1 ppt (more than 3 sigma apart, cause not measured). Source: searches/TTS-0224/data/h0192_result.json, colour_and_count.json, tess_ephemeris.json"
+  source: searches/TTS-0224/README.md
