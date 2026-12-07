@@ -1,0 +1,37 @@
+# Periodic-transit triage gates, version 11: v10 with exact math (the same digits on any processor). Every cutoff as v10.
+# FROZEN once registered. Never edit; add v12 instead.
+name: periodic_gates
+version: 11
+status: "current from the DIPLO release that ships it, once its deep scorecard passes; v10 stays the record for searches run before."
+motivated_by: "Two Trackway upside-down stars (benchmarks/set_v2.yaml), found by the DIPLO 0.8.1 thread, 5-6 Dec 2026: TIC 198492127 gained an 86.78-day signal above the search cutoff only on AMD EPYC 7763 machines, and TIC 219166768's top period was 68.66126 d on the 7763 and 68.661918 d on AVX-512 machines (run 47604097020). The causes were traced on these two stars (docs/SAME_NUMBERS.md); no number in this file was chosen from them: every cutoff is v10's, and exact math has no setting to tune. Under v11 every machine gives the 7763's 68.66126 d for TIC 219166768 and no 86.78-day signal for TIC 198492127 (run 47606737629); neither counts as evidence for v11 (Transit Trials docs/MOTIVATED_BY.md)."
+cleaning:
+  keep_deep_dips: true
+  exact_math: true
+changes_from_v10:
+  - "cleaning.exact_math: the box search without fast math (transit.exact.bls), peaks ranked with a stable sort, and the spin-period periodograms computed exactly (transit.exact.ls_power) instead of astropy's BLAS-based fast method. The same digits on any processor (docs/SAME_NUMBERS.md). Every gate and cutoff identical to v10."
+scores:
+  - "Deep scorecard (diplo PR 127, run 47710790909 on commit 3c39fb6, 6 Dec 2026): all 30 metrics the same as the baseline (counts only; per-star changes not shown there)."
+  - "Same digits across processors (scripts/same_numbers.py, 4 upside-down Trackway stars, the two that prompted the change among them): before, 3 AMD EPYC 7763 (AVX2) machines differed from 5 AVX-512 machines (AMD EPYC 9V74/9V45, Intel Xeon 6975P) on 2 stars (run 47604097020); after, all 8 GitHub machines identical (run 47606737629: 7 AMD EPYC 9V74/9V45, 1 EPYC 7763; no GitHub Intel machine was drawn), and identical to a local Intel Xeon and an emulated 7763."
+  - "Not measured: ARM (Apple, Graviton) and x86 without FMA; the deep tests and TRICERATOPS; Transit Trials' per-case re-runs."
+  - "The flatness evidence for v10's own change is in periodic_gates_v10.yaml; every gate here is v10's."
+known_object_match:
+  max_n_m: 10
+  tolerance: 0.003
+gates:
+  - {id: G0_stat,   label: "G0 search statistic above null", field: sde,   op: ">",  cut_by: {key: search_mode, cuts: {semi: 12.0, coherent: 14.86}}}
+  - {id: G0b_known, label: "G0b not TOI/CTOI/known planet"}
+  - {id: G0b_tce,   label: "G0b not SPOC TCE"}
+  - {id: G1_depth,  label: "G1 depth>0",                 field: depth,          op: ">",  cut: 0}
+  - {id: G1_snr,    label: "G1 SNR>7",                   field: snr,            op: ">",  cut: 7}
+  - {id: G1_oe,     label: "G1 odd-even<3sig (scatter errors)", field: oe_sig_scatter, op: "<", cut: 3}
+  - {id: G1_sec,    label: "G1 secondary<3sig",          field: sec_sig,        op: "<",  cut: 3}
+  - {id: G1_oot,    label: "G1 OOT chi2<3 (or red<3 and leftovers <10% of dip)", field: oot_chi2, op: "<", cut: 3, rel_cut: 0.10}
+  - {id: G1_rot,    label: "G1 not rotation",            rot_tolerance: 0.01, rot_min_power: 0.05}
+  - {id: G1_echo,   label: "G1 not a starspot echo (n x or 1/n x spin)", multiples: [3, 25], fractions: [3, 4], tolerance: 0.0005, min_power: 0.05}
+  - {id: G1_mirror, label: "G1 not a wave (same period as strong the other way up)", ratio: 0.5, floor: 7.0, window_steps: 3, skip_notch_reach: true}
+  - {id: G1_single, label: "G1 no single event>max(30%,1.5/N)", field: max_ev_frac, op: "<",  cut: 0.3, cut_per_transit: 1.5}
+  - {id: G1b_consistency, label: "G1b median/mean transit depth>0.5", field: depth_med_over_mean, op: ">", cut: 0.5}
+  - {id: G1_seasons,label: "G1 >=2 seasons, each SNR>2", min_seasons: 2, cut: 2}
+  - {id: G2_ntr,    label: "G2 >=3 transits",            field: ntr,            op: ">=", cut: 3}
+  - {id: G3_size,   label: "G3 Rp<8 Re",                 field: rp_re,          op: "<",  cut: 8}
+  - {id: G4_dur,    label: "G4 duration ratio 0.25-2",   field: dur_ratio,      op: "between", cut: [0.25, 2.0]}
