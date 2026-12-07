@@ -885,7 +885,36 @@ def load_baseline():
     return json.load(open(BASELINE))
 
 
+PLAN_ENV = 'TT_SCORECARD_LIGHTCURVE_CONFIG'
+
+
+def use_diplo_lightcurves(ref='quick'):
+    """Read every real star as DIPLO's newest quick config does (which light curves, and from which pipelines).
+
+    Since DIPLO's release Cadence a config can read more than the TESS-SPOC full-frame curves (2-minute and QLP
+    sectors, docs/CADENCE.md there), through data.plan.for_config. The scorecard calls data.load() itself, so without
+    this it would score a release on the old light curves and could not see such a change. With a DIPLO that has no
+    for_config (every release before Cadence) this does nothing, so the numbers are exactly the older ones.
+    Kept for the whole process; the environment variable carries it to worker processes however they are started."""
+    try:
+        from transit import data
+    except ImportError:
+        return None
+    make = getattr(getattr(data, 'plan', None), 'for_config', None)
+    if make is None:
+        return None
+    os.environ[PLAN_ENV] = ref
+    p = make(ref)
+    p.__enter__()
+    return p
+
+
+if os.environ.get(PLAN_ENV):          # a worker process started fresh (spawn/forkserver): same light curves as main
+    use_diplo_lightcurves(os.environ[PLAN_ENV])
+
+
 def main(argv=None):
+    use_diplo_lightcurves()
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--deep', action='store_true')
     ap.add_argument('--procs', type=int, default=4)
