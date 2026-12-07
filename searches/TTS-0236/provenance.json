@@ -1,0 +1,39 @@
+{
+ "archive": "TESS-SPOC light curve saved by TTS-0216; Gaia DR4 nss_two_body_orbit via ESA TAP (Heidelberg 503); lists via tools/prefilter.py",
+ "calibration": {},
+ "command": [
+  "scripts/s01_timing.py",
+  "scripts/s02_compare.py",
+  "scripts/s03_eclipse_e.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "5fe1705b5cfa93e8f105906c5f287145ba3cb219",
+ "inputs": {
+  "searches/TTS-0236/data/already_listed.csv": "f9586e940e3c2b40d138b0767812e106f85b1faab75e54821e867a8b31eea715",
+  "searches/TTS-0236/data/eclipse_implied_orbit_165428213.json": "895d6dcbbb215d92ea8239d6e0ad2948ef1fa53585807e89137090de371c4d76",
+  "searches/TTS-0236/data/eclipse_timing_165428213.json": "5c43843c90c194e08a585cb9e9d42ec6317e4d373e3a22f872166bc530bf6e5b",
+  "searches/TTS-0236/data/gaia_vs_eclipses_165428213.json": "6c9012e56f204ab2cc766898653fbcec4a4cbf878ccbe291cc1f80616ffb0f7b",
+  "searches/TTS-0236/data/nss_two_body_orbit_165428213.csv": "0e8e6972afd2a0426671937adca1bec75f423c2e15b8ba69a459bc432d405c8e",
+  "searches/TTS-0236/data/prefilter.csv": "f9586e940e3c2b40d138b0767812e106f85b1faab75e54821e867a8b31eea715",
+  "searches/TTS-0236/data/prefilter_sources.json": "f641e88f9be4223018638985bab32209007ece2468c2c2db301884c0e3ab065e"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.13.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "curiosity-C-0010",
+ "utc": "2026-12-07T21:47:30Z"
+}
