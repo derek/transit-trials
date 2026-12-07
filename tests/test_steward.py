@@ -385,8 +385,7 @@ def test_stuck_checks_are_flagged():
     assert 'startup_failure' in steward.run_problem([{'name': 'tests', 'status': 'completed',
                                                       'conclusion': 'startup_failure'}], NOW)
     why = steward.stuck('derek/diplo', pr(1), [], 'none', NOW, 'workflow "x" stuck in the queue for 60 min with no jobs')
-    assert 're-run' in why and 'merge of main' in why
-    assert steward.stuck('derek/diplo', pr(1, draft=True), [], 'none', NOW, 'x') is None   # drafts are not in the queue
+    assert 're-run' in why and 'merge main' in why
     assert steward.stuck('derek/diplo', pr(1, labels=['hold']), [], 'none', NOW, 'x') is None
 
 
@@ -399,3 +398,41 @@ def test_stuck_checks_reach_the_report_and_renudge_rules():
     state = steward.update_state({}, rep, NOW)
     again = steward.build_report(ROADMAP, ids, SHIPPED, prs, {}, {}, [], state, NOW + dt.timedelta(hours=1), pr_runs=prob)
     assert again['nudge'] == []                                            # once per RENUDGE_H, not hourly
+
+
+def test_stuck_drafts_release_without_checks_and_billing_note():
+    prob = 'workflow "x" failed at startup (startup_failure)'
+    d = steward.stuck('derek/diplo', pr(1, draft=True), [], 'none', NOW, prob)
+    assert 'startup_failure' in d and 'tell Derek once' in d
+    rel = pr(2, hours=2, ref='release-please--branches--main', title='chore(main): release 0.12.0')
+    assert steward.stuck('derek/diplo', rel, [], 'none', NOW).startswith('release pull request: no check has started')
+    assert steward.stuck('derek/diplo', rel, [], 'pending', NOW) is None
+
+
+def test_self_check_and_daily_review():
+    ids = all_ideas()
+    prs = [('derek/diplo', pr(150))]
+    fresh = {'last_ok': NOW.isoformat(), 'last_review': NOW.isoformat()}
+    ok = steward.build_report(ROADMAP, ids, SHIPPED, prs, {}, {}, [], fresh, NOW + dt.timedelta(hours=1))
+    assert not ok['self_check'] and not ok['daily_review']
+    # first run ever (no keys in the state): nothing fires, so existing quiet hours stay quiet
+    assert not steward.build_report(ROADMAP, ids, SHIPPED, prs, {}, {}, [], {}, NOW)['daily_review']
+    stale = steward.build_report(ROADMAP, ids, SHIPPED, prs, {}, {}, [], fresh, NOW + dt.timedelta(hours=5))
+    assert 'missed' in stale['self_check'][0] and stale['daily_review'] and not steward.quiet(stale)
+    empty = steward.build_report(ROADMAP, ids, SHIPPED, [], {}, {}, [], fresh, NOW)
+    assert any('no open pull requests' in x for x in empty['self_check'])
+    daily = steward.build_report(ROADMAP, ids, SHIPPED, prs, {}, {}, [], fresh, NOW + dt.timedelta(hours=25))
+    assert daily['daily_review'] and '## REVIEW' in steward.markdown(daily)
+    st = steward.update_state(fresh, daily, NOW + dt.timedelta(hours=25))
+    assert steward.hours_since(st['last_review'], NOW + dt.timedelta(hours=25)) == 0
+    assert steward.update_state({}, ok, NOW)['last_ok'] and steward.update_state({}, ok, NOW)['last_review']
+
+
+def test_no_checks_nudge_key_is_stable_across_hours():
+    rel = pr(2, hours=2, ref='release-please--branches--main', title='chore(main): release 0.12.0')
+    a = steward.build_report(ROADMAP, all_ideas(), SHIPPED, [('derek/diplo', rel)], {}, {}, [], {}, NOW)
+    state = steward.update_state({}, a, NOW)
+    later = dt.datetime.fromtimestamp(NOW.timestamp() + 1800, dt.timezone.utc)
+    b = steward.build_report(ROADMAP, all_ideas(), SHIPPED, [('derek/diplo', pr(2, hours=2.5, ref=rel['head']['ref'], title=rel['title']))],
+                             {}, {}, [], state, later)
+    assert a['nudge'] and b['nudge'] == []      # same problem 30 min later is not nudged again

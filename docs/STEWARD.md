@@ -22,6 +22,8 @@ It is two parts:
 | --- | --- | --- |
 | START | fewer than 3 science items still being built (Derek's token cut, 6 Dec 2026). An item whose pull request is marked ready is built and only waiting its turn to ship: it uses no slot (Derek, 7 Dec 2026) | asks the coordinator to open a science thread for the top Next item not in flight, with the message the script prints |
 | NUDGE | a ready pull request green but unmerged for over 3 h; a failed check; a release pull request open over 6 h; a ready pull request with a workflow run queued over 45 min with no jobs, or one that failed at startup (`startup_failure`; both mean the checks never ran, so the suggested fix is a re-run or an empty merge of main; 7 Dec 2026); a diplo science draft with no activity for 12 hours (2 days until 7 Dec 2026; any other diplo draft still gets 2 days). Workflow-file changes are no longer special: since 7 Dec 2026 they merge themselves with the `AUTOMERGE_TOKEN` secret, so they are nudged only like any other pull request | tells the coordinator |
+| SELF-CHECK | the steward itself looks wrong: no open pull requests in either repository, no idea files read, no Now/Next rows in ROADMAP.md, or the last good report is over 3 h old (missed runs). GitHub not answering at all prints a one-line `STEWARD: SELF-CHECK` and exits | the run looks into it and tells the coordinator what it found and a suggested fix (below) |
+| REVIEW | once every 24 h on a quiet hour, and whenever a SELF-CHECK fires | the run asks itself "does anything look wrong, missing or stuck that this report cannot see?" and tells the coordinator only if it finds something |
 | BOOKKEEPING | an idea's code name is in a GitHub release title but its file is not marked released | opens the after-ship docs pull request |
 | STALLED START | a science thread the steward asked for 12+ hours ago has no pull request yet (2 days until 7 Dec 2026; the item keeps its slot up to 7 days) | tells the coordinator, once a day |
 | PROMOTE | fewer than 5 science items on the Next list | opens a roadmap pull request moving the strongest waiting idea up (most hunt evidence, then ROADMAP.md's "Waiting just behind these" order; skips ideas whose `needs:` have not shipped, conditional and shelved ones), one per hour |
@@ -51,7 +53,8 @@ started and nudged, and each finding's last seen count, are kept in `/mnt/projec
 2. In the transit-trials checkout run
    `python3 tools/steward.py report --diplo <diplo checkout> --state /mnt/project-files/steward/state.json --update-state`.
    If GitHub does not answer, try once more after a minute; if it still fails, stop quietly (next hour runs again).
-3. If the first line is `STEWARD: quiet`: resolve this thread without a reply and stop. Nothing else.
+3. If the first line starts `STEWARD: SELF-CHECK`, GitHub or a checkout failed twice: tell the coordinator in one message
+   (a silent steward looks the same as a quiet one) and stop. If the first line is `STEWARD: quiet`: resolve this thread without a reply and stop. Nothing else.
 4. **START.** Send the coordinator the message printed under START, word for word (`tools/steward.py start-message
    docs/ideas/<file>.md --diplo <checkout>` prints it again). It reads "A science slot is free (N of 3 in use).
    Please start a thread titled `<Codename>: <the goal in plain words>` for `docs/ideas/<file>.md`", followed by this
@@ -67,6 +70,10 @@ started and nudged, and each finding's last seen count, are kept in `/mnt/projec
      run, and the bot ships it if nothing is worse. One science change per release: it waits in the queue behind the one before.
    - Never poll long runs: wait for pull request notifications. Never hand-merge a diplo pull request while a release
      check is in flight. Give times in Pacific time.
+4b. **SELF-CHECK and REVIEW.** For each SELF-CHECK line, find out why with `gh api` and the state file, then tell the
+   coordinator what you found and a suggested fix. For REVIEW, answer the printed question honestly: look at what the
+   report cannot see, tell the coordinator only if something is wrong, and otherwise say nothing. A billing or
+   spending-limit refusal is not a test failure: do not re-run or push again, tell Derek once.
 5. **NUDGE.** Send the coordinator one message listing every nudge with its link and reason. For items marked as
    needing Derek, also post one short message in this thread to Derek: what to do, with the link. (Workflow-file
    changes used to be such items; since 7 Dec 2026 they merge themselves.) Never merge, re-run, close or push to a
