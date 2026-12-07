@@ -229,6 +229,35 @@ Its successor is **fresh blind set A** ([TTS-0195](../searches/TTS-0195/README.m
 
 Then **fresh blind set B** ([TTS-0199](../searches/TTS-0199/README.md), 6 Dec 2026): 158 never-used TOIs, 78 planets confirmed both by TFOPWG and in the NASA Exoplanet Archive and 80 TFOPWG false positives, sealed, graded once per release and mode (0.10, 0.11, 0.13; `given` and `search` modes) by [GRADING.md](../searches/TTS-0199/GRADING.md).
 
+Then **fresh blind set C** ([TTS-0209](../searches/TTS-0209/README.md), 6 Dec 2026): 108 TOIs for the redesigned
+restless-star change only.
+
+### A fresh set every month, when there are enough new answers (from 6 Dec 2026)
+
+Each science release uses up part of a sealed set, and after set C almost no never-used settled TOIs are left. New
+answers keep arriving: the TESS follow-up team settles TOIs every week, and the NASA Exoplanet Archive confirms planets.
+So a monthly scheduled task ("Seal a fresh blind set", [SCHEDULE.md](SCHEDULE.md)) does this, with no one watching:
+
+1. **Count first, open nothing.** Copy the newest set's `scripts/build_inputs.py` and `draw.py` into a scratch folder
+   (not the repo) and run only the eligibility count: TOIs now confirmed twice (CP/KP in the TOI list *and* in the
+   Exoplanet Archive's confirmed table at the same period) or settled false positives (TFOPWG FP), minus every star the
+   project has used (the same exclusion scan as set C, across every project folder, the verdicts table and both
+   repositories, plus every earlier set's sample and frozen inputs).
+2. **Too few: stop.** Under 40 planets or under 40 false positives eligible: write one line with the counts and the
+   date to `/mnt/project-files/blind-test/SUPPLY.md` and stop. Nothing is drawn, so nothing is spent.
+3. **Enough: build the next set the same way as set B.** Take the next search number and the next letter (set D,
+   FBS-D, blind ids FB4-NNN). Copy the newest set's PREREGISTRATION.md, list what differs at the top (supply, strata,
+   size), and commit and push the rules with `prereg/HASHES.txt` **before** drawing. Draw, seal the key in
+   `/mnt/project-files/blind-test/FBS-<letter>/sealed/` (never in the repo; never opened except by its `score.py`),
+   register the seal in `docs/blind_tests/SEALS.csv`, write GRADING.md and open one results PR (sample with blind ids
+   only, counts, hashes; runs.yaml entry; a line in this list above).
+4. **Which release it grades is not decided here.** The set says only which data groups it covers. A science thread
+   names its set and its bar in its plan before running anything, as now; the first thread to register a plan on a
+   group spends that group for its release.
+
+The same walls hold as for every set: DIPLO is never run on the set while it is built, no star or answer is named in
+the repo, and a re-score after a fix is not a fresh test.
+
 ## What this kit does not do
 
 - It does not check that a Stage 1 author *obeyed* the walls on the web or in memory; that is by honest disclosure
