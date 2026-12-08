@@ -1,0 +1,42 @@
+# TTS-0255: Fastest-moving stars in Gaia DR4
+
+**Result: no trustworthy fast star found. The "fast" stars are mostly an artifact of small parallaxes, and the one known-answer check we could try did not work.**
+
+Date: 8 Dec 2026 (PT, run 11 PM 7 Dec to 8 AM 8 Dec). Sources: ESA Gaia archive TAP (`gea.esac.esa.int/tap-server`, `gaiadr4.gaia_source`), answered every query; no fallback needed. SIMBAD at CDS gave a 404 page, so the Harvard copy (`simbad.cfa.harvard.edu`) was used for the name look-up. No DIPLO code was used (pure Gaia astrometry).
+
+## What was done
+1. **Selection (in ADQL, ESA archive):** DR4 stars with a Gaia radial velocity, parallax/error > 5, RUWE < 1.4, RV error < 10 km/s, at least 10 RV transits, RVS spectrum S/N > 15, expected RV S/N > 5, RV goodness-of-fit < 4, and a Sun-relative speed above 400 km/s. Result: 85,011 stars (`scripts/slice.py`, `slice2.py`; the archive cuts sync answers at 50,000 rows, so the sky was sliced by source id; slices that hit a power-of-two row cap were re-cut finer).
+   With only light cuts (no RV quality gates) 360,477 stars pass at Sun-relative 500 km/s; the quality gates alone remove most of those.
+2. **Speed with errors (`scripts/speeds.py`, `speeds2.py`):** Monte Carlo (600 draws per star) over parallax (plus 0.01 mas extra systematic), proper motion (with correlation) and RV, into Galactic coordinates (Sun at 8.122 kpc, speed (12.9, 245.6, 7.78) km/s). Distance prior d² exp(-d/L) with L = 3 kpc (6 kpc checked). A star is "fast" if the 2.5% lower end of its speed is above 550 km/s (a flat, conservative escape speed; the true value is lower far from the centre).
+3. **Controls:** (a) shuffle RVs within 20-degree sky cells and redo everything; (b) shift every parallax by a plausible zero-point offset.
+
+## Numbers (all from `data/*.csv`, produced by the scripts here)
+| Condition | stars with lower 95% speed > 550 km/s |
+|---|---|
+| Parallaxes as published | 400 of 85,011 |
+| RVs shuffled between stars (null) | 430 |
+| Parallax +0.017 mas (the DR3 zero-point size) | 48 |
+| Parallax +0.030 mas | 8 |
+
+- The shuffled-RV null gives as many "fast" stars as the real data (430 vs 400, same counts to within noise), and 99.8% of the flagged stars have a sideways speed larger than their RV. So their speed comes from proper motion divided by a tiny parallax (0.05 to 0.07 mas), not from anything the RV says.
+- 70% of the flagged stars lie within 30 degrees of the Galactic centre (55% of the whole sample does), at G about 12.5 to 13.9, parallax S/N 5 to 10. A parallax measured slightly too small in a crowded field turns an ordinary bulge star into a 1,000 km/s one. Selecting on S/N > 5 and a high speed picks exactly those.
+- A parallax shift of 0.017 mas removes 88% of them. The DR4 zero point is not known to us; this is the main uncertainty and it decides the whole result. Under the pessimistic rule we judge by the less favourable credible zero point.
+- The 8 stars that survive +0.030 mas are listed first in `data/robust_to_zero_point_48.csv` (48 survive +0.017). **None is called a candidate:** nothing in the 8 has been checked for binarity, a better photometric distance, or published lists. Prior-art look-up (SIMBAD, published hypervelocity and runaway lists) was **not done: unmeasured**.
+
+## Known-answer check: not passed
+- S5-HVS1 and the other fast stars in the Brown et al. list are far fainter than Gaia's RVS limit, so a Gaia-RV search cannot see them. Not measured here.
+- HD 271791 (hyper-runaway, G 12.2, Gaia source 5284151216932205312): its DR4 row has no `radial_velocity`, and its parallax is -0.010 +/- 0.006 mas, so this selection drops it. The method did not recover the one RVS-bright known answer it was tested on. The pipeline is therefore **not validated on any known fast star**; every "fast star" statement above is a statement about the selection, not a find.
+
+## Not done (unmeasured, not a pass)
+- TESS cross-check of survivors (nothing survives the zero-point shift convincingly).
+- Binary check on the RV (RV variability flags, `rv_assumed_sb2`, `fraction_double_lined` are in the pulled files but not used).
+- Orbit back-tracing to the Galactic centre or a cluster.
+- Photometric distances to settle which small parallaxes are wrong.
+- Gaia DR3 as a second release for the same stars.
+- Stars faint in RVS, or with only parallax and proper motion plus a spectroscopic RV from another survey.
+
+## Suggested test improvements
+1. Use DR4's own zero-point correction (or a published one) once its recipe is known; our result swings from 400 to 8 on that alone.
+2. Fit distance with a Gaia photometric (G, colour, extinction) prior instead of a plain density prior.
+3. Add a known-answer set that actually has Gaia RVs (published Gaia-RV runaways) before trusting any new fast star.
+4. A null that breaks the parallax (shuffling RV did not test the part that drives the result).
