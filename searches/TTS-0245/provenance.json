@@ -1,0 +1,40 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "gaia_dr4": "Heidelberg TAP nss_two_body_orbit",
+ "git_dirty": true,
+ "git_sha": "c8b95e5dfa3aa72baffe27009f19f8fbbf6b6c7b",
+ "inputs": {
+  "searches/TTS-0245/data/analysis.json": "e32bb43e7de967708fc427887806d08408a399ccf5c932912142d7c1d507845e",
+  "searches/TTS-0245/data/gaia_dr4_orbit_row.csv": "61b72f5218ffdb8ce6fed9501c0a30b81e0dc78a8d6619e47f501dbdf9c299b4",
+  "searches/TTS-0245/data/gaia_orbit_check.json": "c1447acf8b6fab9f430a2ad3a64f9435ad98e4ace59e70fc931eefb257fed185",
+  "searches/TTS-0245/data/pulse_in_eclipse.json": "0240de0f5d791e14a95b98d2c73381574139f4763c6c998e89adfd61597b1116"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.13.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "curiosity-C-0011",
+ "simbad": "SIMBAD Harvard copy (Strasbourg 404)",
+ "tic": "TIC v8.2 (IV/39) via VizieR Harvard copy",
+ "unmeasured": 1,
+ "utc": "2026-12-08T01:46:24Z",
+ "verdict_runs": [
+  "2026-12-08_curiosity-C-0011_a55c86"
+ ]
+}

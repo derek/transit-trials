@@ -6618,3 +6618,28 @@
     - {label: Planet candidates, n: 0, note: "not a planet search"}
   completeness: "One sealed set graded once; Kepler's quiet list does not cover periods under 0.2 days, and TESS blends neighbouring stars. Source: searches/TTS-0244/README.md"
   source: searches/TTS-0244/README.md
+- id: curiosity-c0011-tic53417999
+  number: TTS-0245
+  name: "Curiosity C-0011: does the pulsating star TIC 53417999 also eclipse, and which star pulses?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 53417999 (HD 295284, Gaia DR3 3106398254331985152), a pulsating F star with two eclipses every 14.655 days"
+  result: "Two stars eclipsing each other, on an orbit Gaia DR4 already measures: the speed swing of 31.5 km/s needs a companion of about 0.65 Sun masses (assuming a 1.8 Sun host). Not on any eclipsing-pair list we read. Which star pulses is not measured: pulse strength in the eclipse is 0.89 ± 0.52 of normal (chance range 0.65-1.42). Not a planet."
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a star that catalogues call a pulsator but that dims twice every
+      14.7 days, as if two stars were eclipsing each other.
+    why: >-
+      If the pulsations get weaker when one star hides part of the other, they come from the star being eclipsed. That
+      is a rare way to learn what is happening inside a pulsating star.
+    how: >-
+      We check variable-star and eclipsing-pair lists, compare Gaia's own orbit for the star with the eclipses, then fit the
+      pulse rhythms outside the eclipses and measure their strength inside, against 281 random windows without an eclipse.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 53417999, curiosity C-0011"}
+    - {label: On a variable-star or eclipsing-pair list, n: 0, note: "VSX lists only a Gaia pulsator class; Gaia DR3 eclipsing binaries, ASAS-SN, ZTF, ATLAS: no row (VizieR Harvard); SIMBAD Harvard: ordinary star"}
+    - {label: On a binary-star orbit list at the same period, n: 1, note: "Gaia DR4 spectroscopic orbit, 14.65533 d (Heidelberg copy)"}
+    - {label: Pulse strength measured in the eclipse, n: 0, note: "0.89 ± 0.52 of normal; cannot tell which star pulses"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One star, two TESS-SPOC sectors (6 and 33), 4,488 points; the control for the pulse test is 281 random windows without an eclipse (95% range 0.65-1.42). A curiosity check, so no planted fakes or upside-down search. Source: searches/TTS-0245/data/pulse_in_eclipse.json, gaia_orbit_check.json"
+  source: searches/TTS-0245/README.md
