@@ -25,8 +25,11 @@ Question: could a heavy "dark" companion be a hidden multiple-star system, or do
 - **Cautions, not finds**: Gaia 4104288482014341760 (conf 2, P 547 d) has a G 14.6 neighbour 4.8" away at parallax 0.462 vs 0.454; 5523827331394385536 (conf 2) has a G 10.5 neighbour 1.9" away at 0.403 vs 0.366, and its fit already failed to reproduce Gaia's orbit (blend likely). Neither is one of the Gaia team's confidence-1 black holes. None of the 20 confidence-1 stars has a believable co-moving companion. Data: `data/neighbours.json`.
 - Not tested: a second star closer than ~1.5" (blended), Gaia RV-trend and acceleration terms.
 
+## Follow-ups
+Bigger control for BH25/BH6 and the radial-velocity check are in [TTS-0256](../TTS-0256/README.md) (BH25 p 0.022, BH6 p 0.067 with 1,000 shuffles; no trend or extra scatter in 13 clean RV fits).
+
 ## Not done / next
-Tests used linear drift only; the 8 stars without epoch data and 4 unreproduced fits are unmeasured; set of stars is confidence 1-2 (1-3 Msun floors for conf 3 not read). A bigger control (1000 shuffles) for BH25 and BH6 is cheap if wanted.
+Tests used linear drift only; the 8 stars without epoch data and 4 unreproduced fits are unmeasured; set of stars is confidence 1-2 (1-3 Msun floors for conf 3 not read). Confidence-3 rows and the 8 stars without epoch data are untested.
 
 ## Suggested test improvements
 None for DIPLO (this is Gaia-side). Hunch for later: DR4 radial velocities of the same stars could show an inner pair as extra scatter; not tried.
