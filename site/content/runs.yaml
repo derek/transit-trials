@@ -6825,3 +6825,26 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: no black-hole-pair candidate"}
   completeness: "Linear-drift test only; injection grid of 128 setups on two real stars' scan times, 64 stable. Source: searches/TTS-0253/README.md"
   source: searches/TTS-0253/README.md
+
+- id: tts0256-bh-pair-rv-followup-2026-12-08
+  number: TTS-0256
+  name: "Radial-velocity check of the black-hole-pair stars"
+  date: 2026-12-08
+  kind: stars
+  sample: "The same 38 Gaia DR4 dark-companion stars as TTS-0253; 20 have enough Gaia radial-velocity measurements"
+  result: "No signal. 13 stars fit a single dark companion cleanly, including 5 of the Gaia team's top black holes, and none shows a trend or extra scatter. Seven weaker-list stars do not fit one dark companion (mostly bright, probably variable or with a visible companion); 18 stars not measured."
+  intro:
+    what: >-
+      A check of whether the speeds Gaia measured for stars circling a dark companion hint at a second star or a black-hole pair.
+    why: >-
+      A hidden second star or inner pair would add a slow drift or extra wobble to the star's speed.
+    how: >-
+      We fixed each orbit's period and shape to Gaia's solution, fitted the speeds, and looked at the leftovers for a trend against shuffled copies.
+  funnel:
+    - {label: Stars searched, n: 38, note: "same list as TTS-0253"}
+    - {label: With enough valid speeds, n: 20, note: "18 not measured"}
+    - {label: Clean single-companion fit, n: 13, note: "7 weaker-list stars do not fit"}
+    - {label: Trend beyond the shuffled control, n: 0, note: "smallest p 0.10"}
+    - {label: Planet candidates, n: 0, note: "Not applicable"}
+  completeness: "Linear trend and scatter only; also a 1,000-shuffle re-run of the orbit-twist test for Gaia-BH25 and Gaia-BH6. Source: searches/TTS-0256/README.md"
+  source: searches/TTS-0256/README.md
