@@ -57,6 +57,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 3                     # science items being built at once (Derek's token cut, 6 Dec 2026: two or three);
                               # built items waiting to ship do not count (Derek, 7 Dec 2026)
 GREEN_STALL_H = 3             # a green, ready pull request should have merged within this
+RELEASE_RED_H = 1             # a release pull request's required check red this long is named (8 Dec 2026, diplo 0.17.0)
 RELEASE_STALL_H = 6           # a release pull request runs Trackway and the scorecard; longer than this is stuck
 DRAFT_IDLE_H = 12             # a science draft with no push for this long has stalled (was 48 until 7 Dec 2026:
                               # at several releases a day, two days is far too long to notice)
@@ -417,7 +418,7 @@ BILLING_NOTE = ('if the run log says billing or spending limit, that is not a te
                 'again, tell Derek once (AGENTS.md)')
 
 
-def stuck(repo, pr, files, checks, now, runs_problem=None):
+def stuck(repo, pr, files, checks, now, runs_problem=None, red=None):
     """Why this open pull request needs a nudge, or None."""
     labels = {lb['name'] for lb in pr.get('labels', [])}
     if 'hold' in labels:
@@ -435,6 +436,12 @@ def stuck(repo, pr, files, checks, now, runs_problem=None):
         return f'{runs_problem}; suggested fix: re-run it, or merge main into the branch; {BILLING_NOTE}'
     if is_release_pr(pr) and checks == 'none' and idle * 60 > NO_CHECKS_MIN:
         return f'release pull request: no check has started {idle * 60:.0f} min after its last update'
+    if is_release_pr(pr) and red:
+        names = ', '.join(f"{n} (red {h:.0f} h)" for n, h in sorted(red.items()) if h >= RELEASE_RED_H)
+        if names:
+            return (f'release pull request blocked by a red required check: {names}. Find the pull request that fixes '
+                    'it: DIPLO merges a fix to check scripts, tests, workflows or docs during the freeze by itself '
+                    '(docs/RELEASING.md); a fix under tools/ needs the `release-fix` label')
     if checks == 'failure':
         return 'a check failed'
     if is_release_pr(pr):
@@ -555,7 +562,7 @@ def revisits(ideas, findings, last_counts):
 # ------------------------------------------------------------------ the report
 
 def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, findings, state, now, rehearse=False,
-                 pr_runs=None):
+                 pr_runs=None, pr_red=None):
     """`rehearse` answers "what would a free slot start?": START is worked out as if one slot were free. A rehearsal
     is marked in the report and is never recorded in the state file."""
     started = (state or {}).get('started', {})
@@ -572,7 +579,8 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
             continue
         why = stuck(repo, pr, pr_files.get(repo, {}).get(pr['number'], ()),
                     pr_checks.get(repo, {}).get(pr['number'], 'none'), now,
-                    ((pr_runs or {}).get(repo) or {}).get(pr['number']))
+                    ((pr_runs or {}).get(repo) or {}).get(pr['number']),
+                    ((pr_red or {}).get(repo) or {}).get(pr['number']))
         if not why:
             continue
         key = f"{repo}#{pr['number']}:{re.sub(r'\s*\d+ min.*$', '', why.split(' for ')[0])}"
@@ -745,11 +753,28 @@ def load_findings(tt=ROOT):
     return out
 
 
+RELEASE_GATES = ('release checks', 'trackway', 'deep scorecard')     # DIPLO's required statuses on a release pull request
+
+
+def red_gates(statuses, now):
+    """Commit statuses (newest first, as GitHub lists them) -> {gate name: hours its newest state has been
+    failure/error}. Check runs do not show these: Trackway and the deep scorecard are statuses, which is why a red
+    Trackway on release 0.17.0 sat unnoticed for nine hours."""
+    seen, out = set(), {}
+    for s in statuses or []:
+        c = s.get('context')
+        if c in RELEASE_GATES and c not in seen:
+            seen.add(c)
+            if s.get('state') in ('failure', 'error'):
+                out[c] = hours_since(s.get('updated_at') or s.get('created_at'), now) or 0
+    return out
+
+
 def gather(diplo, tt=ROOT):
     roadmap = open(os.path.join(diplo, 'ROADMAP.md')).read()
     ideas = ideas_mod.load(diplo)
     shipped = shipped_names(r.get('name', '') for r in gh_pages('repos/derek/diplo/releases', 1))
-    open_prs, files, checks, run_probs = [], {}, {}, {}
+    open_prs, files, checks, run_probs, red = [], {}, {}, {}, {}
     for repo in REPOS:
         for pr in gh_pages(f'repos/{repo}/pulls?state=open', 2):
             open_prs.append((repo, pr))
@@ -763,10 +788,15 @@ def gather(diplo, tt=ROOT):
                 if r.get('status') in ('queued', 'waiting', 'pending') and \
                         (hours_since(r.get('created_at'), now_utc()) or 0) * 60 > QUEUED_STALL_MIN:
                     r['job_count'] = gh(f"repos/{repo}/actions/runs/{r['id']}/jobs?per_page=1").get('total_count', 0)
+            if is_release_pr(pr):
+                sts = gh(f"repos/{repo}/commits/{pr['head']['sha']}/statuses?per_page=100")
+                got = red_gates(sts, now_utc())
+                if got:
+                    red.setdefault(repo, {})[pr['number']] = got
             problem = run_problem(wf, now_utc())
             if problem:
                 run_probs.setdefault(repo, {})[pr['number']] = problem
-    return roadmap, ideas, shipped, open_prs, files, checks, load_findings(tt), run_probs
+    return roadmap, ideas, shipped, open_prs, files, checks, load_findings(tt), run_probs, red
 
 
 def main(argv=None):
@@ -822,14 +852,14 @@ def main(argv=None):
     if a.state and os.path.exists(a.state):
         state = json.load(open(a.state))
     try:
-        roadmap, ideas, shipped, open_prs, files, checks, findings, run_probs = gather(a.diplo)
+        roadmap, ideas, shipped, open_prs, files, checks, findings, run_probs, red = gather(a.diplo)
     except (subprocess.CalledProcessError, OSError, ValueError) as e:      # GitHub or the checkout did not answer
         print(f'STEWARD: SELF-CHECK, the report could not be built ({type(e).__name__}: '
               f'{(getattr(e, "stderr", None) or e)!s:.200}). Try once more after a minute; if it fails again tell the '
               'coordinator, because a silent steward looks the same as a quiet one.')
         return 2
     report = build_report(roadmap, ideas, shipped, open_prs, files, checks, findings, state, now, rehearse=a.rehearse,
-                          pr_runs=run_probs)
+                          pr_runs=run_probs, pr_red=red)
     print(json.dumps(report, indent=1) if a.json else markdown(report))
     if a.state and a.update_state and not a.rehearse:
         os.makedirs(os.path.dirname(os.path.abspath(a.state)), exist_ok=True)
