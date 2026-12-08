@@ -1,4 +1,4 @@
-# TTS-0240: Pulse third try, the same detector graded on stars Kepler had already checked
+# TTS-0241: Pulse third try, the same detector graded on stars Kepler had already checked
 
 **Result: failed, and worse than the second try. Pulse flagged 28 of 300 Kepler-checked quiet stars (9.3%, 95% range 6.5-13.2%) against a mark of 5%, and missed both orbital-period marks; it passed two of the five marks.** Kepler watched these stars for four years and found no repeating variation in the quiet ones, so the idea behind this try (that Gaia's "quiet" labels caused the second try's failure) is not supported. Graded once on 8 Dec 2026 by [`scripts/grade.py`](scripts/grade.py) (unchanged from TTS-0239) against [`prereg/PREREGISTRATION.md`](prereg/PREREGISTRATION.md), pushed before the draw. Second try: [TTS-0239](../TTS-0239/README.md).
 
@@ -33,6 +33,8 @@ Pulse finds real binaries well (87%), but in fainter stars in a crowded field it
 - Check where the signal comes from: DIPLO's pixel tests can say whether a repeating signal is centred on the star or on a neighbour. A Pulse result should say "from this star" only when that check passes.
 - Report a signal under 0.2 days or one that explains under 10% of the variation as "weak, unconfirmed".
 - Grade the next try on stars with a crowding number from TESS-SPOC (CROWDSAP) reported, so the result can be split by crowding.
+
+Renumbered from TTS-0240 on 8 Dec 2026 (another search took that number first); the pre-registration was pushed under the old folder name in commit edf2c8a.
 
 Files: `scripts/` (draw.py, run_set.py, grade.py), `data/exclude_tics.csv` (stars of earlier Pulse sets), `data/sealed/` (inputs, key hash, raw results, grade.json, per_star.csv).
 Catalogues: VizieR copy at vizier.cfa.harvard.edu (Strasbourg was down), NASA Exoplanet Archive (`keplerstellar`, `cumulative`), MAST TIC.
