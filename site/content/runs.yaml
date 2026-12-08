@@ -6929,3 +6929,25 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: no fast-star candidate"}
   completeness: "Selection through ESA's archive only; known-answer check failed; no binary, TESS or prior-art check. Source: searches/TTS-0255/README.md"
   source: searches/TTS-0255/README.md
+
+- id: tts0260-bh-parallax-offset-2026-12-08
+  number: TTS-0260
+  name: "Does Gaia DR4's parallax offset change our black-hole search?"
+  date: 2026-12-08
+  kind: stars
+  sample: "The 18 Gaia DR4 dark-companion orbits that passed our orbit-quality and dark-mass tests in the day-one run"
+  result: "If DR4's parallaxes are about 0.052 mas too small for orbit solutions too, one of our Weak candidates (Gaia 5370984769776187008) falls below the dark-mass bar, and three already ruled-out stars would too. The known black holes BH1 to BH3 stay above it. Whether the offset applies to orbit solutions is not measured."
+  intro:
+    what: >-
+      A check of how a Gaia distance error would move our list of stars that circle a dark, heavy companion.
+    why: >-
+      Our black-hole test turns a star's distance into a mass, so a distance that is off changes how heavy the invisible companion looks.
+    how: >-
+      We rescaled each star's mass bound for the parallax offset measured on quasars in a companion search and counted how many fall below the cut.
+  funnel:
+    - {label: Stars searched, n: 18, note: "orbits that passed the day-one orbit-quality and dark-mass tests"}
+    - {label: Below the dark-mass bar at +0.052 mas, n: 4, note: "1 Weak candidate, 3 already ruled out"}
+    - {label: Known black holes lost, n: 0, note: "BH1, BH2 and BH3 stay above the bar"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: no planet candidate"}
+  completeness: "Rescaling of saved day-one numbers with an approximate bar; the offset for orbit solutions is not measured. Source: searches/TTS-0260/README.md"
+  source: searches/TTS-0260/README.md
