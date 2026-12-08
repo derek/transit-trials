@@ -6777,3 +6777,25 @@
     - {label: Stars listed, n: 100, note: stars in the 50 unlisted pairs of TTS-0251}
   completeness: Controls and refit not finished.
   source: searches/TTS-0254/
+- id: tts0253-bh-pair-dr4-2026-12-08
+  number: TTS-0253
+  name: "Looking for a black-hole pair inside Gaia DR4's dark-companion orbits"
+  date: 2026-12-08
+  kind: stars
+  sample: "30 Gaia DR4 stars that orbit an invisible heavy companion (the Gaia team's own confidence 1-2 list, periods over 300 days) with epoch positions available"
+  result: "No signal. 26 orbits reproduced; none twists the way an inner black-hole pair would (2 of 26 under p 0.05, 1.3 expected by luck). The simulation shows today's data could see a pair only around bright, near stars with a heavy, tight, tilted pair."
+  intro:
+    what: >-
+      A search for stars that circle two black holes instead of one, by looking for a slow twisting of the star's orbit.
+    why: >-
+      Black-hole pairs give off no light, so a star that circles them is one of the few ways Gaia could notice one.
+    how: >-
+      We refit each star's Gaia orbit from scratch, let the orbit twist, and compared with 100 shuffled copies per star; a computer simulation of a star around a pair showed how big the twist would be.
+  funnel:
+    - {label: Stars searched, n: 38, note: "Gaia team's dark-companion list, confidence 1-2, period over 300 d"}
+    - {label: With Gaia epoch positions, n: 30, note: "8 not in the bulk files = not measured"}
+    - {label: Orbit reproduced by our fit, n: 26, note: "4 not reproduced = not measured"}
+    - {label: Orbit twist beyond the shuffled control, n: 0, note: "best p 0.02 (BH25), 0.05 (BH6); 1.3 of 26 expected under 0.05"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: no black-hole-pair candidate"}
+  completeness: "Linear-drift test only; injection grid of 128 setups on two real stars' scan times, 64 stable. Source: searches/TTS-0253/README.md"
+  source: searches/TTS-0253/README.md
