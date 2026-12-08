@@ -73,14 +73,18 @@ jobs:
           IN_AFTER: ${{ inputs.after }}
           IN_FAKES: ${{ inputs.fakes }}
           IN_NULL: ${{ inputs.upside_down }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # actions/checkout needs a branch, a tag or a FULL commit id: a short id is read as a branch name (first
+          # run, 7 Dec 2026). Resolve whatever was typed to the full id here.
+          full() { gh api "repos/${{ github.repository }}/commits/$1" --jq .sha; }
           pin() { git show "$1:requirements.lock" | sed -n 's/^diplo==\([0-9A-Za-z.]*\).*/\1/p' | head -1; }
           if [ "${{ github.event_name }}" = "push" ]; then
             new=$(pin HEAD); old=$(pin HEAD^1)
             if [ "$new" = "$old" ]; then echo "DIPLO pin unchanged ($new): nothing to do"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
             { echo "label=$new"; echo "before=$(git rev-parse HEAD^1)"; echo "after=$(git rev-parse HEAD)"; echo "fakes=100"; echo "null=100"; } >> "$GITHUB_OUTPUT"
           else
-            { echo "label=$IN_LABEL"; echo "before=$IN_BEFORE"; echo "after=$IN_AFTER"; echo "fakes=$IN_FAKES"; echo "null=$IN_NULL"; } >> "$GITHUB_OUTPUT"
+            { echo "label=$IN_LABEL"; echo "before=$(full "$IN_BEFORE")"; echo "after=$(full "$IN_AFTER")"; echo "fakes=$IN_FAKES"; echo "null=$IN_NULL"; } >> "$GITHUB_OUTPUT"
           fi
           echo "go=true" >> "$GITHUB_OUTPUT"
       - if: steps.plan.outputs.go == 'true'
