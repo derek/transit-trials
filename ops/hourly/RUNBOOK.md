@@ -225,8 +225,10 @@ section 3b as a suggestion; it becomes a gate only through a DIPLO science relea
 
 ## 3. Record
 - Commit to a new branch (`git checkout -B <branch>`; check `git status -sb`): the search folder `searches/TTS-NNNN/`
-  (plain-language README, provenance.json; number from `python3 site/tools/new_case_ids.py --next-search`, checked again
-  just before committing because numbers race), a `runs.yaml` entry with the same `number:` whose funnel starts with
+  (plain-language README, provenance.json; number: **reserve it first** with `python3 tools/tts_reserve.py reserve --session <id>`, which prints a
+  TTS number nobody else can get (it pushes a tiny `claude/reserve-TTS-NNNN` branch; a taken number is refused and the
+  next one tried). Do this before you create the folder, and use that number everywhere, also in `H-<number>` hunch ids.
+  Never take `--next-search` or "highest + 1" by hand: parallel runs picked the same number three times, 6-7 Dec 2026), a `runs.yaml` entry with the same `number:` whose funnel starts with
   "Stars searched", and `cases/TTC-NNNN/` (`--next-case`) with `case.yaml` for anything that survives. A new archive used
   by `tools/` gets an entry in `site/content/sources.yaml`. Don't touch `ops/` (the nightly backup owns it), except this
   runbook when you are deliberately changing it.
