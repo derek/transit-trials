@@ -1,0 +1,36 @@
+# Which NASA/MIT light curves DIPLO reads for a star, sector by sector (release "Cadence", docs/CADENCE.md).
+# Read by transit/data.py inside a light-curve plan (configs that name `sources: lightcurve_sources_v2`).
+# Frozen: never edit; a change is lightcurve_sources_v3.yaml (calibration/REGISTRY.csv).
+# Version 2 (8 Dec 2026): v1 filled every sector TESS-SPOC lacked. Its deep scorecard got worse on stars TESS-SPOC
+# already covers (more 2-minute and QLP sectors bring correlated noise), so v2 reads other sources only for a star with
+# fewer than 2 usable TESS-SPOC sectors, the case this release was built and graded for. v1 never shipped.
+# Before this file DIPLO read only the TESS-SPOC full-frame light curves, so a star with no TESS-SPOC curve was
+# "not measured: no data" and a star with a few TESS-SPOC sectors was searched on those only, even when NASA's
+# 2-minute pipeline or MIT's Quick-Look Pipeline (QLP) had the other sectors.
+# Every search cutoff and test cutoff is unchanged: this file only says which light curve each sector comes from.
+motivated_by: "none: a roadmap item since 2 Dec 2026 (docs/ideas/two-minute-and-qlp-light-curves.md); no star prompted
+  it. Graded on Transit Trials blind set B, other_lc stratum (TTS-0199), with a plan registered before the run"
+label: NASA TESS-SPOC full-frame, SPOC 2-minute and QLP light curves, sector by sector
+# Per sector, the first source in this list with a usable curve is used; the others are not read for that sector.
+# TESS-SPOC first: every result on a sector TESS-SPOC covers is exactly the older one.
+order: [tess-spoc, spoc2min, qlp]
+use_other_sources_below_spoc_sectors: 2   # a star with 2 or more usable TESS-SPOC sectors is read from TESS-SPOC alone
+min_good_cadences: 10        # a sector with fewer good points (QUALITY 0, finite flux) counts as "none" (as before)
+spoc2min:
+  # 2-minute points are averaged into bins as long as that sector's full-frame exposure, so the exposure table below,
+  # the transit fit's smearing, TRICERATOPS's exposure time and the search's point density all stay as for full-frame
+  # data. Keeping the 2-minute resolution is a later step (docs/ideas), not this one.
+  flux: pdcsap_flux
+  bin_to_ffi_exposure: true
+  min_fill: 0.5              # a bin needs at least half its 2-minute points good (QUALITY 0, finite), else flagged
+ffi_exposure_seconds:        # the bin width per sector: the same table as deep_tests_v13/v14 (an archive fact)
+  - {last_sector: 26, seconds: 1800}
+  - {last_sector: 55, seconds: 600}
+  - {last_sector: null, seconds: 200}
+qlp:
+  # QLP's own corrected flux: KSPSAP_FLUX, renamed DET_FLUX in later sectors; per point, whichever is finite
+  # (as Transit Trials hunts TTS-0174/0180/0185 read it). Centroids from SAP_X / SAP_Y, background from SAP_BKG.
+  flux: [kspsap_flux, det_flux]
+  centroid: [sap_x, sap_y]
+# An archive outage on any source the star needs is "not measured" for the whole star (never a partial curve that
+# depends on which server answered). Each file is tried on its mirrors first (lccache: MAST, MAST download API, AWS).
