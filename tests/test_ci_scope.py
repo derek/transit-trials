@@ -97,6 +97,28 @@ def test_auto_merge_still_runs_when_the_scorecard_job_is_skipped():
     assert "needs.tests.result == 'success'" in jobs['auto-merge']['if']
 
 
+def test_auto_merge_reads_draft_state_live_and_never_merges_a_part_tested_draft_run():
+    """7 Dec 2026 (PR 630): a push and "ready for review" in the same second cancelled the ready run; the
+    surviving run's event still said draft, so a green pull request was never merged. The job now asks GitHub
+    for the state as it is, and a run that began as a draft merges only if it ran every test a ready pull
+    request needs."""
+    import yaml
+    jobs = yaml.safe_load(open(os.path.join(ROOT, '.github', 'workflows', 'ci.yml')))['jobs']
+    job = jobs['auto-merge']
+    assert 'pull_request.draft' not in job['if']
+    assert 'scope' in job['needs'] and 'tests' in job['needs']
+    first = job['steps'][0]
+    assert 'if' not in first                      # runs for pull requests and for the pin-bump start alike
+    for needed in ('.draft', '"$draft" = false', '"$held" = false', '"$sha" = "$HEAD_SHA"',
+                   '"$RAN_SCOPE" = "$READY_SCOPE"', 'SKIP=true'):
+        assert needed in first['run'], needed
+    for step in job['steps'][1:]:
+        assert "env.SKIP != 'true'" in step['if'], step['name']
+    scope_run = [s for s in jobs['scope']['steps'] if s.get('id') == 'scope'][0]['run']
+    assert 'ready_scope=$(git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py)' in scope_run
+    assert 'ready_scope' in jobs['scope']['outputs']
+
+
 def test_go_red_nothing_slow_reads_the_searches_table():
     # searches/README.md is "quick" only because no slow test and nothing in tools/ reads it. If that changes,
     # take it out of ci_scope.QUICK_FILES.
