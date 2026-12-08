@@ -41,7 +41,14 @@ def record(inputs=(), calibration=(), extra=None, model=None):
             pk[p] = metadata.version(p)
         except metadata.PackageNotFoundError:
             pass
+    rel = None
+    try:  # tools/hunt_diplo.py install saves which DIPLO release this environment runs, and its git commit
+        with open(os.path.join(sys.prefix, 'diplo-release.json')) as fh:
+            rel = json.load(fh)
+    except (OSError, ValueError):
+        pass
     return {
+        'diplo_release': rel,
         'utc': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'git_sha': _git('rev-parse', 'HEAD'),
         'git_dirty': bool(_git('status', '--porcelain')),
