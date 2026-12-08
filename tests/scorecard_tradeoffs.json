@@ -9,6 +9,33 @@
    "decided": "2026-12-06",
    "decision": "Derek, project thread 'Diplo 0.8.0', 6 Dec 2026: 'Accept and release 0.8' (DIPLO), then 'Yes, record the trade and move' (Transit Trials). Record: https://github.com/derek/diplo/pull/117",
    "why": "DIPLO 0.8.0 (periodic_gates_v10, flatness size bar 3% -> 10% of the dip): one more settled false positive (TOI-1047.01) passes the cheap gates, while small_planets_kept 52->54, deep_long_toi_pass 25->27 and deep_young_pass 4->6. DIPLO's deep tests still rule TOI-1047.01 out (shape fits the star, dip is on this star)."
+  },
+  {
+   "metric": "deep_null_false_alarms",
+   "from": 0,
+   "to": 1,
+   "diplo": "Peel (derek/diplo#177)",
+   "decided": "2026-12-08",
+   "decision": "Derek, project thread 'Peel', 8 Dec 2026, tapped 'Yes, accept all three' on the card 'Accept Peel's three small scorecard losses, so the release bot can ship it?' (the coordinator had decided to ship under his 5 Dec rule 'Ship if net better'). Record: https://github.com/derek/diplo/pull/177",
+   "why": "DIPLO Peel (periodic_gates_v12): the search takes each signal above its cutoff out and looks again. Five lines better on the same run (deep_multi_found 51->58, deep_multi_pass 34->38, deep_multi_weaker_pass 20->24, deep_inject_pass 51->52, deep_confirmed_found 18->19). One upside-down star (TIC 7903866) gains a third-pass signal at 235 days with 3 dips and a search score of 15.1 against the cutoff of 14.86; 95% range 0-5%. Follow-up: derek/diplo docs/ideas/peel-later-pass-costs.md."
+  },
+  {
+   "metric": "deep_long_toi_pass",
+   "from": 27,
+   "to": 26,
+   "diplo": "Peel (derek/diplo#177)",
+   "decided": "2026-12-08",
+   "decision": "Derek, project thread 'Peel', 8 Dec 2026, tapped 'Yes, accept all three' on the card 'Accept Peel's three small scorecard losses, so the release bot can ship it?' (the coordinator had decided to ship under his 5 Dec rule 'Ship if net better'). Record: https://github.com/derek/diplo/pull/177",
+   "why": "DIPLO Peel (periodic_gates_v12): the search takes each signal above its cutoff out and looks again. Five lines better on the same run (deep_multi_found 51->58, deep_multi_pass 34->38, deep_multi_weaker_pass 20->24, deep_inject_pass 51->52, deep_confirmed_found 18->19). TOI-7357.01 (60.35 days) is still found but fails the single-event test once a stronger 16-day signal's dips are taken out. Follow-up: derek/diplo docs/ideas/peel-later-pass-costs.md."
+  },
+  {
+   "metric": "deep_long_inject_found",
+   "from": 29,
+   "to": 28,
+   "diplo": "Peel (derek/diplo#177)",
+   "decided": "2026-12-08",
+   "decision": "Derek, project thread 'Peel', 8 Dec 2026, tapped 'Yes, accept all three' on the card 'Accept Peel's three small scorecard losses, so the release bot can ship it?' (the coordinator had decided to ship under his 5 Dec rule 'Ship if net better'). Record: https://github.com/derek/diplo/pull/177",
+   "why": "DIPLO Peel (periodic_gates_v12): the search takes each signal above its cutoff out and looks again. Five lines better on the same run (deep_multi_found 51->58, deep_multi_pass 34->38, deep_multi_weaker_pass 20->24, deep_inject_pass 51->52, deep_confirmed_found 18->19). One planted 145-day fake (TIC 149571559) is no longer listed. Follow-up: derek/diplo docs/ideas/peel-later-pass-costs.md."
   }
  ]
 }
