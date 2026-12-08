@@ -17,6 +17,14 @@ A star's wobble at the same period as the dips is a direct weighing of the objec
 - Only dips at the same period were weighed. Giants with no Gaia orbit (3,789 of 4,022) are not weighed at all: Gaia's silence is not a pass.
 - I read the literature only for the two brown-dwarf-size rows (above); the other 48 were not read. Nothing here was sent outside the project.
 
+## Step 2: does Gaia's RUWE separate stars from planets when there is no Gaia orbit? (rule: [RULE_STEP2_WRITTEN_FIRST.md](RULE_STEP2_WRITTEN_FIRST.md))
+**Result: partly. A RUWE above 1.12 is about 5 times as common among impostors (24%, 95% range 21-28%) as among confirmed or known giant planets (5%, 3.6-6.9%, by construction), so it passes the pre-written bar and may be used as a label that only lowers a tier. It catches under a quarter of impostors, so it is a weak extra, not a test.** RUWE is how badly Gaia's single-star position fit fails; a hidden heavy companion makes it jump. Source: ESA TAP cone look-ups (`gea.esac.esa.int`, answered), the source in 5 arcsec whose G magnitude is closest to the TESS magnitude ([s03_ruwe.py](scripts/s03_ruwe.py), [s03b_ruwe_fp.py](scripts/s03b_ruwe_fp.py), [s04_grade_ruwe.py](scripts/s04_grade_ruwe.py), [ruwe_grade.csv](ruwe_grade.csv)).
+- Planets: 678 KP/CP giants with a RUWE. Cutoff (95% of them below): 1.122, set from planets only.
+- Impostors: 553 FP giants (24%, 132 above) and 17 of the 46 heavy rows of step 1 that have a RUWE (29%, 5 above; the rest have no RUWE in DR4, as stars with an orbit solution often do, so "not measured").
+- Open candidates (PC/APC, 2,815 with a RUWE): 516 (18%, 17-20%) are above 1.122, which is about 3.5 times the planet rate: these are the ones the label would mark "heavy-looking wobble" (not a ruling out).
+- Cross-match could pick a neighbour at the wrong G; 2 of 4,022 TOIs had no Gaia source.
+- Not tested: whether RUWE adds anything once the standard DIPLO tests have already run (needs the deep scorecard); that is the next step if this goes into DIPLO.
+
 ## Tiers
 No Transit Trials case changes. Every one of the 50 is a TESS candidate that Gaia says is probably a binary star.
 
