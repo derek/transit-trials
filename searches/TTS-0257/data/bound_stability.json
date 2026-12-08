@@ -1,0 +1,76 @@
+{
+ "sep_arcsec": 15.101592088728689,
+ "dist_pc": 142.96538807954593,
+ "projected_AU": 2159.0049735840976,
+ "dv_sideways_kms": {
+  "B_drop3_2196": 0.7603671050097998,
+  "B_jitter_1266": 0.9943874211085846,
+  "B_ccd_1726": 0.8070144029507467,
+  "B_nss_orbital": 0.7359103923779905,
+  "B_nss_orbital_vs_A_nss": 0.735047456321666
+ },
+ "rv_A": -18.635038,
+ "rv_B_epoch_mean": -17.40072176881645,
+ "rv_B_epoch_err": 0.5266548176184236,
+ "rv_B_sb1": -17.291623795407496,
+ "mass_total_range": [
+  2.403,
+  2.524
+ ],
+ "bound_mc": {
+  "RV error as measured (0.6 km/s); r3D = projected (most generous)": {
+   "frac_bound": 0.44655,
+   "v3d_median": 1.4881236980163197,
+   "vesc_median": 1.4228160527667484
+  },
+  "RV error as measured (0.6 km/s); r3D = 1.26 x projected (typical)": {
+   "frac_bound": 0.32355,
+   "v3d_median": 1.4910945195056753,
+   "vesc_median": 1.2675636561443004
+  },
+  "RV error with B own orbit (2.5 km/s); r3D = projected (most generous)": {
+   "frac_bound": 0.31366,
+   "v3d_median": 2.0705374594575057,
+   "vesc_median": 1.4227716742632321
+  },
+  "RV error with B own orbit (2.5 km/s); r3D = 1.26 x projected (typical)": {
+   "frac_bound": 0.26403,
+   "v3d_median": 2.0677028714334034,
+   "vesc_median": 1.2676336043624787
+  }
+ },
+ "stability_B_inner_outer": [
+  {
+   "case": "B outer 1266 d (jitter-weighted)",
+   "m2_dark": 0.1433364303691247,
+   "a_in_AU": 0.11891513997982497,
+   "a_out_AU": 2.2638518770263203,
+   "peri_AU": 0.7017940818781594,
+   "ratio": 19.037541202999073,
+   "critical_ratio": 4.655465642173115,
+   "stable": true
+  },
+  {
+   "case": "B outer 1726 d (CCD errors)",
+   "m2_dark": 0.13818140426904765,
+   "a_in_AU": 0.11891513997982497,
+   "a_out_AU": 2.7779728017173175,
+   "peri_AU": 0.5222588867228556,
+   "ratio": 23.36096818444334,
+   "critical_ratio": 5.2793727704897035,
+   "stable": true
+  },
+  {
+   "case": "B outer 2196 d (3 passes dropped)",
+   "m2_dark": 0.15514511811239545,
+   "a_in_AU": 0.11891513997982497,
+   "a_out_AU": 3.280912531681895,
+   "peri_AU": 0.37402402861173595,
+   "ratio": 27.59036849503378,
+   "critical_ratio": 5.97074654575846,
+   "stable": true
+  }
+ ],
+ "A_orbit_AU": 0.14111531277658962,
+ "B_outer_apastron_AU_max": 6.187801034752054
+}
