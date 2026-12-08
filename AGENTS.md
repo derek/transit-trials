@@ -47,6 +47,7 @@ Derek's standing choices, with dates and reasons, are in [docs/DECISIONS.md](doc
 - **Website:** case pages open with the real sky and TESS pictures, then plain-language cards built from case.yaml; visual changes stay website-only PRs; show Derek samples before rolling out a new look.
 - **Be careful (28 Nov 2026):** before saying a fix "is in PR N", check PR N is still open and contains the commit (if it merged, open a new PR). Before asking for review, read the whole built page, including text the build writes itself (captions, cards), and check it for contradictions.
 - **DIPLO release threads (5 Dec 2026):** every DIPLO release gets its own thread: each release candidate, each official release and each patch (e.g. "Diplo 0.7.1-rc1", "Diplo 0.7.1"). When a release ships, the coordinator opens the next thread ([docs/DECISIONS.md](docs/DECISIONS.md)).
+- **Release-night lessons (8 Dec 2026, [docs/DECISIONS.md](docs/DECISIONS.md)):** run the deep scorecard on a DIPLO science draft early, before its queue slot; try new DIPLO workflow or release-script changes on a branch before a release depends on them; every Now/Next science idea has a `code_name:`.
 - Every scheduled job is listed in [docs/SCHEDULE.md](docs/SCHEDULE.md): add, change or remove its row when you create, change or finish one. What lives outside the repo and how to rebuild it (verdicts table, shared cache, ledger, Zenodo bundles): [docs/RECOVERY.md](docs/RECOVERY.md).
 
 ## Before you open a PR: classify it (the "never get worse" rule)
