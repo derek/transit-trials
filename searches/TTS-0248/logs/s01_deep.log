@@ -1,0 +1,43 @@
+/tmp/venv/lib/python3.13/site-packages/batman/tests.py:107: SyntaxWarning: invalid escape sequence '\ '
+  )   \     /   (
+/tmp/venv/lib/python3.13/site-packages/batman/tests.py:119: SyntaxWarning: invalid escape sequence '\/'
+  /_ \/ |__
+done star_fit_shape
+done pixels
+done aperture
+/tmp/venv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/tmp/venv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+done leo
+done holdout
+done gaia_flags
+done kepler
+done ffi_tce
+pass       stellar.density_match        0.8239583698 fit rho 0.60, star rho 0.77 (solar), b 0.30; the dip allows 0.22-0.80 (3 sigma)
+info       stellar.density_eccentric    0.0844325606 the transit reads the star as 0.78 times its measured density (less dense); an orbit with eccentricity of at least 0.08 would explain that (1-sigma ra
+pass       shape.radius_ratio           26.319025337 large body ruled out (large-k dchi2 26.3, V-minus-flat 112.3)
+unmeasured pixel.host                   None         no sector with in-transit cutout data
+unmeasured pixel.centroid               None         
+info       pixel.aperture_growth        None         Recorded only, not part of the verdict. Result: not measured. no sector with usable in-transit cutout data
+unmeasured pixel.neighbour_aperture     None         no sector with usable in-transit cutout data
+pass       vet.leo                      27.759232161 FA=False FP=False
+info       holdout.split_half           30.33        Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 30.3 over 12 predicted dips
+info       gaia.ruwe                    0.95856196   not flagged: ruwe = 0.9586
+info       gaia.ipd_multi_peak          0.0          not flagged: ipd_frac_multi_peak = 0
+info       gaia.ipd_harmonic            0.006764697  not flagged: ipd_gof_harmonic_amplitude = 0.006765
+info       gaia.companion               0            not flagged: Gaia found no orbit, acceleration or eclipse
+info       gaia.eb_target               0            not flagged: target not in the Gaia DR3 eclipsing-binary list
+info       gaia.eb_neighbour            0.0          not flagged: 0 Gaia EB(s) within 2', none matches
+info       gaia.rv_epoch_scatter        None         not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+info       gaia.variability             None         not flagged: phot_variable_flag = NOT_AVAILABLE
+info       gaia.pm_anomaly              None         not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+info       stellar.gaia_radius          1.1911122    not flagged: our radius 1.12 vs Gaia FLAME 1.19 solar radii (6% apart, 1.1 sigma)
+info       stellar.gaia_teff            5762.261     not flagged: TIC 5968 K vs Gaia GSP-Phot 5762 K (206 K apart)
+info       stellar.lamost_teff          None         not measured: outside the LAMOST sky (dec -40.6)
+info       stellar.lamost_logg          None         not measured: outside the LAMOST sky (dec -40.6)
+info       stellar.lamost_rv            None         not measured: outside the LAMOST sky (dec -40.6)
+info       kepler.transit               None         not measured: Kepler and K2 never watched this star
+info       kepler.secondary             None         not measured: Kepler and K2 never watched this star
+info       kepler.odd_even              None         not measured: Kepler and K2 never watched this star
+info       known.ffi_tce                0            no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T04:46:47Z)

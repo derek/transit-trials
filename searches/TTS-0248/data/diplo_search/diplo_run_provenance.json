@@ -1,0 +1,61 @@
+{
+ "tool": "diplo",
+ "version": "0.14.0",
+ "code_version": "transit@0.14.0",
+ "command": "diplo TIC106734003 --out /tmp/run/search --quiet",
+ "config": {
+  "name": "quick",
+  "version": 12,
+  "sha256": "e83726b73d595b9c98c23ee85b6e004f2a4740fbe8147c47eef5e2e0ad596295",
+  "shipped": true,
+  "extends": null,
+  "steps": [
+   "search",
+   "quick_tests",
+   "deep_tests"
+  ],
+  "cutoffs": {
+   "periodic": "periodic_gates_v11.yaml",
+   "deep": "deep_tests_v14.yaml",
+   "giant": "giant_gates_v3.yaml",
+   "lightcurve": "pixel_lightcurve_v1.yaml"
+  },
+  "rules": null,
+  "reporters": [
+   "plain-english",
+   "json"
+  ],
+  "files": [
+   "shipped: quick_v12.yaml"
+  ]
+ },
+ "started_utc": "2026-12-08T01:24:16+00:00",
+ "finished_utc": "2026-12-08T01:25:44+00:00",
+ "calibration": {
+  "periodic_gates_v11.yaml": "818826c6b5e963b4acb8f8108ad42282dc5fe8a091f2383e48a3899f788ad0a1",
+  "deep_tests_v14.yaml": "7249c9ff76f0a7d322faf14f9dff25c7645a9b5335fe63805044357d97bd2083",
+  "giant_gates_v3.yaml": "91946df682291eaebf7c6ec3e089359b8b9e56e9b2a92e20c2f4cc09a9104bb8",
+  "pixel_lightcurve_v1.yaml": "483584482938be3ddbdc5acec721c5a330f79d28c3107f390d5824cea019d8dc"
+ },
+ "calibration_dir": "/tmp/venv/lib/python3.13/site-packages/transit/_calibration",
+ "lists_fetched_utc": {
+  "toi": "2026-12-07T20:37:36.724426+00:00",
+  "ctoi": "2026-12-07T20:37:37.857962+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z",
+  "t16": "2026-11-26T20:49:44Z",
+  "nasa_ps": "2026-12-07T20:37:42.981585+00:00"
+ },
+ "python": "3.13.18",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "astropy": "8.0.3",
+  "numba": "0.68.1",
+  "batman-package": "2.5.3",
+  "triceratops": "1.1.0",
+  "leo-vetter": "1.2.0",
+  "wotan": "2.1.1",
+  "pandas": "2.3.3"
+ },
+ "cite": "Made with DIPLO 0.14.0 (Gathright, https://github.com/derek/diplo; how to cite: CITATION.cff there). Please also credit what DIPLO relies on: TESS data from MAST, Gaia (ESA), TRICERATOPS (Giacalone et al. 2021) and LEO-Vetter (Kunimoto et al. 2025)."
+}
