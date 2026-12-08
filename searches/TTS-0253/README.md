@@ -25,8 +25,16 @@ Question: could a heavy "dark" companion be a hidden multiple-star system, or do
 - **Cautions, not finds**: Gaia 4104288482014341760 (conf 2, P 547 d) has a G 14.6 neighbour 4.8" away at parallax 0.462 vs 0.454; 5523827331394385536 (conf 2) has a G 10.5 neighbour 1.9" away at 0.403 vs 0.366, and its fit already failed to reproduce Gaia's orbit (blend likely). Neither is one of the Gaia team's confidence-1 black holes. None of the 20 confidence-1 stars has a believable co-moving companion. Data: `data/neighbours.json`.
 - Not tested: a second star closer than ~1.5" (blended), Gaia RV-trend and acceleration terms.
 
+## Follow-ups (8 Dec, Derek: "1, 3")
+**Bigger control for the two near-chance stars** (1,000 shuffles each, `data/real_results_1000.json`): Gaia-BH25 p = 0.022 (drift gain 9.5; largest control 15.0), Gaia-BH6 p = 0.067 (8.7; largest control 20.7). With 26 stars tested, a p of 0.022 is expected by chance (best-of-26 corrected p about 0.4). Both stay "no signal".
+
+**Gaia DR4 radial velocities** (`scripts/s05_fetch_rv.py`, `s06_rv.py`; ESA bulk `RvsEpochParametersSingle`; `data/rv_results.csv`): 20 of 38 stars have at least 8 valid epochs; 18 do not (no or too few valid speeds) = **not measured**. Orbit shape from Gaia's period and eccentricity, time of periastron scanned, size and angle free; then a linear trend in the leftovers with a 2,000-shuffle control.
+- 13 stars fit the single dark companion cleanly (reduced chi2 0.3-2.6), including 5 of the Gaia team's confidence-1 black holes (BH2, BH3, BH12, BH15, BH26; reduced chi2 0.8-1.5). **None of the 13 shows a trend** (smallest p 0.10 across them all; 0 under 0.05). Recovered amplitudes match known values (BH2 25 km/s, BH3 57 km/s), so the method works.
+- 7 confidence-2 stars do **not** fit one dark companion: reduced chi2 7 to 897 (Gaia 2008025716301531392, 2013448099637948672, 4060423843624457728, 4104288482014341760, 5241913370370766848, 5334418414698679936, 5865791558052015872). Five of the seven are bright (G under 12.5), which suggests a star that is itself variable or a visible companion rather than a black-hole pair; 4104288482014341760 is also the one with the G 14.6 neighbour 4.8" away. Caution only: these were already the weaker half of Gaia's list. Not pursued.
+- Also looked up `nss_multiple_orbits`, `nss_acceleration_astro` and `nss_non_linear_spectro` on ESA TAP for the 38 stars: no rows (nothing to cross-check there).
+
 ## Not done / next
-Tests used linear drift only; the 8 stars without epoch data and 4 unreproduced fits are unmeasured; set of stars is confidence 1-2 (1-3 Msun floors for conf 3 not read). A bigger control (1000 shuffles) for BH25 and BH6 is cheap if wanted.
+Tests used linear drift only; the 8 stars without epoch data and 4 unreproduced fits are unmeasured; set of stars is confidence 1-2 (1-3 Msun floors for conf 3 not read). Confidence-3 rows and the 8 stars without epoch data are untested.
 
 ## Suggested test improvements
 None for DIPLO (this is Gaia-side). Hunch for later: DR4 radial velocities of the same stars could show an inner pair as extra scatter; not tried.
