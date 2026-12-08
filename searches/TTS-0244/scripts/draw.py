@@ -1,4 +1,4 @@
-"""Pulse third try (TTS-0242): draw the sealed Kepler-field set. Committed before the draw.
+"""Pulse third try (TTS-0244): draw the sealed Kepler-field set. Committed before the draw.
 
 Usage: python -I draw.py <work_dir> <key_out.json> <inputs_out.csv> <exclude.csv>...
 Truth comes from Kepler, which watched these stars for four years at about ten times TESS's precision:
