@@ -73,4 +73,4 @@ three-dip signal on a spotted bright star that the shape test rules out.
 - **Pixel host test names a star too faint to matter (hunch, now 2 stars).** TIC 371520835: `pixel.host` fails by naming a G 19.9 star as
   the host of a 412 ppm dip on a Tmag 5.49 star (14.4 magnitudes fainter; it cannot make that dip), `data/deep_371520835.jsonl`. Same
   pattern as TIC 8676350 (TTS-0140). Cost of "not measured" instead: no verdict changed here (the shape test failed too); the cost to real
-  planets is not measured. Added to F-0013.
+  planets is not measured. Added to F-0013, which the steward had closed as fixed in DIPLO 0.15.0 (this run is on 0.15.0, so the host-name part is not fixed).
