@@ -7032,3 +7032,24 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "No new search and no planted fakes, so sensitivity is not re-measured. Upside-down copies of the same 17 stars gave no passing signal. 6 signals on TIC 6418456, 159503663, 245763892 (no saved peaks) and 191489289 (no light curve in the archive) are unmeasured. Source: searches/TTS-0263/README.md"
   source: searches/TTS-0263/README.md
+- id: etv-round3-second-orbit
+  number: TTS-0265
+  name: "Eclipse timing round 3: a fourth body behind the probable third stars?"
+  date: 2026-12-08
+  kind: stars
+  sample: "9 eclipsing pairs with a probable or known third star (Chorus, BD+81 47, V919 Cep, HD 210055, HD 228426, Carousel, Metronome, Jitter, Trinity)"
+  result: "No second timing orbit in the 6 systems that could be tested; 3 (Carousel, Metronome, Jitter) are unmeasured because one light-travel orbit does not describe them."
+  intro:
+    what: >-
+      A look for a fourth body in the eclipse timing of nine star pairs that already have a third star.
+    why: >-
+      After the third star's pull is removed, a smaller leftover wobble would hint at another hidden companion.
+    how: >-
+      We re-timed every eclipse, fitted the third star, and checked the leftovers against scrambled copies and planted fake wobbles.
+  funnel:
+    - {label: Stars searched, n: 9, note: "all eclipses re-timed from the 2-minute TESS light curves"}
+    - {label: Could be tested for a second orbit, n: 6, note: "Carousel, Metronome and Jitter need the full three-star model: unmeasured"}
+    - {label: Second timing orbit beats the scrambled copies, n: 0, note: "none; planted wobbles of 0.4 to 3.2 minutes were recovered"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "Planted wobbles of 0.4 to 1.6 minutes (3.2 for two stars) come back; smaller ones would be missed. The Gaia DR4 comparison and the 160-period rescan were not done (queued). Source: searches/TTS-0265/README.md"
+  source: searches/TTS-0265/README.md
