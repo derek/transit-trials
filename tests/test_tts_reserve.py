@@ -60,7 +60,8 @@ def test_check_flags_main_collision_and_open_pr(tmp_path):
     git(work, 'add', '-A')
     git(work, 'commit', '-q', '-m', 'x')
     probs = tr.check('origin/main', root=str(work), prs={77: {'TTS-0020'}})
-    # TTS-0009 only had a file added inside an existing folder: that is a collision on main too
+    # TTS-0009 only had a file added inside an existing folder (a report, say): not a new search number
+    assert not any('TTS-0009' in p for p in probs)
     assert any('TTS-0020' in p and '#77' in p for p in probs)
     assert not any('TTS-0011' in p for p in probs)
 
@@ -73,3 +74,13 @@ def test_check_passes_for_a_fresh_reserved_number(tmp_path):
     git(work, 'add', '-A')
     git(work, 'commit', '-q', '-m', 'x')
     assert tr.check('origin/main', root=str(work), prs={}) == []
+
+
+def test_a_new_readme_in_a_number_main_already_has_is_a_collision(tmp_path):
+    work = make_repo(tmp_path)
+    git(work, 'checkout', '-q', '-b', 'feat')
+    (work / 'searches' / 'TTS-0011').mkdir()          # main's runs.yaml already uses TTS-0011
+    (work / 'searches' / 'TTS-0011' / 'README.md').write_text('y')
+    git(work, 'add', '-A')
+    git(work, 'commit', '-q', '-m', 'x')
+    assert any('TTS-0011' in p for p in tr.check('origin/main', root=str(work), prs={}))
