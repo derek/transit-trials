@@ -1,6 +1,6 @@
 # TTS-0258: The Swarm Method catalogue (results of the TTS-0254 groundwork)
 
-**Result: 50 groups of two Gaia sources side by side, each a multiple, on none of four prior-art lists. 13 hold in every cheap test we ran, 19 are doubtful, 18 are not settled. All stay Unconfirmed signals.** The 150 arcsec ring finds 228 pairs on the real sky against 3.2 per shifted sky (2.8 of those beyond 30 arcsec, against 38 real), and recovers Swarm with its far group (114 arcsec, sideways speed gap 0.53 km/s against a limit of 2.7). Our own refit of the 100 stars gave 59 orbits recovered, 28 trend only, 2 nothing beyond a straight line, 11 not measured (Gaia published no per-visit positions for them).
+**Result: 50 groups of two Gaia sources side by side, each a multiple (8 of them turned out to be on an older list, see TTS-0262; 42 are on none of the four). 13 hold in every cheap test we ran, 19 are doubtful, 18 are not settled. All stay Unconfirmed signals.** The 150 arcsec ring finds 228 pairs on the real sky against 3.2 per shifted sky (2.8 of those beyond 30 arcsec, against 38 real), and recovers Swarm with its far group (114 arcsec, sideways speed gap 0.53 km/s against a limit of 2.7). Our own refit of the 100 stars gave 59 orbits recovered, 28 trend only, 2 nothing beyond a straight line, 11 not measured (Gaia published no per-visit positions for them).
 
 The method, the 50 catalogue ids (`SWM-001` to `SWM-050`) and the star counts for each group are in [SWARM_METHOD.md](SWARM_METHOD.md); the table is also `data/swarm_catalog.csv`.
 

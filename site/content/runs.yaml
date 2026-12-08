@@ -6814,7 +6814,7 @@
     why: The first pass could not see companions farther than 30 arcsec, and it trusted Gaia's own orbit fits without refitting them.
     how: We pair Gaia's two orbit tables out to 150 arcsec, repeat the pairing on twelve shifted skies as the control, and refit each star's per-visit positions from scratch with a shuffled-copy null.
   sample: 100 stars in the 50 unlisted pairs of TTS-0251, and the full pairing out to 150 arcsec
-  result: 50 groups of two multiple Gaia sources on none of four prior-art lists; 13 hold in every cheap test, 19 are doubtful, 18 not settled. All stay Unconfirmed signals. The 150 arcsec ring finds 228 pairs against 3.2 per shifted sky.
+  result: 50 groups of two multiple Gaia sources (8 are on an older list, 42 on none of four; see TTS-0262); 13 hold in every cheap test, 19 are doubtful, 18 not settled. All stay Unconfirmed signals. The 150 arcsec ring finds 228 pairs against 3.2 per shifted sky.
   funnel:
     - {label: Stars searched, n: 100, note: stars in the 50 unlisted pairs of TTS-0251}
     - {label: Orbit recovered by our own refit, n: 59, note: "28 trend only, 2 flat, 11 not measured"}
@@ -6822,6 +6822,25 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
   completeness: "Refit of 11 stars not measured (no per-visit positions). Two rules added after seeing results, disclosed in SWARM_METHOD.md."
   source: searches/TTS-0258/
+- id: tts0262-swarm-prior-art-2026-12-08
+  number: TTS-0262
+  name: Prior-art check of the 50 Swarm groups
+  date: 2026-12-08
+  kind: stars
+  status: done
+  intro:
+    what: A check of whether each of the 50 Swarm groups is already on an older double-star or wide-binary list.
+    why: The first catalogue said none of the 50 was on an older list, but that figure came from a different, smaller run.
+    how: We asked the Washington Double Star catalogue, Tokovinin's Multiple Star Catalog, El-Badry's wide binaries and SB9 around each star and the pair's midpoint, after checking each list answers for a known star.
+  sample: The 50 Swarm groups (100 Gaia DR4 stars) of TTS-0258
+  result: 8 of the 50 have an entry in an older list within the search circle (6 Washington Double Star, 2 El-Badry); 42 are on none of the four. The earlier "all 50 on none" claim was wrong and is corrected.
+  funnel:
+    - {label: Stars searched, n: 100, note: "50 groups, both stars"}
+    - {label: Groups with an older-list entry nearby, n: 8, note: "6 WDS, 2 El-Badry, 0 MSC, 0 SB9; not hand-matched"}
+    - {label: Groups on none of the four lists, n: 42}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
+  completeness: "A hit means an entry within the search circle, not a confirmed match of the same pair. Source: searches/TTS-0262/README.md"
+  source: searches/TTS-0262/
 - id: tts0259-swarm-rv-recheck-2026-12-08
   number: TTS-0259
   name: Radial-velocity check of the Swarm catalogue
