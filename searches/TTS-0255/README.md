@@ -30,6 +30,12 @@ Quasars have a true parallax of zero, so their published parallaxes show Gaia's 
 - With the true parallax = published + 0.052 mas (0.059 as a second case), distance prior L 3 and 6 kpc, **0 stars have a lower 95% speed above 550 km/s and none has P(speed above 550) over 0.95**. Stars whose middle value alone is above 550: 16 (L 3 kpc) and 23 (L 6 kpc) at +0.052; 5 and 6 at +0.059. They are not distinguishable from noise-level speeds and are not followed up.
 - So the first-round "400 fast stars" were a parallax-offset artifact, as suspected. This is a null result for this selection, not proof no fast star exists: stars without a Gaia RV, fainter than the RVS limit, or with unreliable RVs are outside it.
 
+### Update (8 Dec, 10 AM PT): all 28 sky slices pulled
+`scripts/qso_offset_fill.py` pulled the missing slices (in quarter-slices, all answered). Now 203,350 Gaia reference-frame quasars (parallax error < 0.15 mas, RUWE < 1.4): weighted mean offset **-0.0526 +/- 0.0002 mas** (statistical only). Summary by brightness, latitude and longitude: `data/qso_offset_map_summary.csv` (the full quasar table is 12 MB, regenerate with the scripts).
+- By brightness: G 10-16: -0.060 (560 quasars); 16-17: -0.058; 17-18: -0.055; 18-19: -0.050; 19-21: -0.047. The offset grows more negative toward brighter stars, so for the G 12.5-14 stars flagged in round one it is likely -0.06 or larger (an extrapolation: almost no quasars are that bright). The correction used in the main test (+0.052, +0.059) already covers this and left 0 fast stars.
+- By sky: |b| < 10: -0.049, 10-20: -0.052, 20-40: -0.053, 40-60: -0.053, over 60: -0.053; by longitude: -0.050 (0-90), -0.054 (90-180), -0.055 (180-270), -0.051 (270-360). Weak sky dependence, about 0.005 mas.
+- Not measured: dependence on colour (red giants), which is the type flagged here, because the quasar table has no colour in this pull.
+
 ## Known-answer check: not passed
 - S5-HVS1 and the other fast stars in the Brown et al. list are far fainter than Gaia's RVS limit, so a Gaia-RV search cannot see them. Not measured here.
 - HD 271791 (hyper-runaway, G 12.2, Gaia source 5284151216932205312): its DR4 row has no `radial_velocity`, and its parallax is -0.010 +/- 0.006 mas, so this selection drops it. The method did not recover the one RVS-bright known answer it was tested on. The pipeline is therefore **not validated on any known fast star**; every "fast star" statement above is a statement about the selection, not a find.
