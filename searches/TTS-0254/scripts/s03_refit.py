@@ -59,7 +59,13 @@ def main():
                 r = G.refit(d, n_shuffle=N_SHUFFLE, n_starts=12, jackknife=False, processes=2)
                 rec.update(status='measured', period=r['period'], period_err=r['period_err'], e=r['e'], a0_mas=r['a0'], plx=r['plx'],
                            dchi2=r['dchi2'], shuffle_max_dchi2=r['shuffle_max_dchi2'], n_shuffle=r['n_shuffle'],
-                           orbit_recovered=bool(r['dchi2'] > r['shuffle_max_dchi2']))
+                           beats_shuffles=bool(r['dchi2'] > r['shuffle_max_dchi2']))
+                # Rule added 7 Dec 2026 after star 1136299607511249920 (motivated_by that star: its fit ran to a 281,000-day, e 0.98
+                # orbit, i.e. a smooth trend): an orbit counts only if it beats every shuffle AND closes inside the data
+                # (period under 1.5 x the time span, e under 0.95). Otherwise it is 'trend only'. Applied to every star alike.
+                ok_shape = rec['period'] < 1.5 * rec['baseline_d'] and rec['e'] < 0.95
+                rec['orbit_recovered'] = bool(rec['beats_shuffles'] and ok_shape)
+                rec['kind'] = 'orbit' if rec['orbit_recovered'] else ('trend only' if rec['beats_shuffles'] else 'nothing beyond a straight line')
         except Exception as e:      # noqa: BLE001
             rec.update(status='unmeasured', reason=f'{type(e).__name__}: {e}'[:300], trace=traceback.format_exc()[-400:])
         rec['seconds'] = round(time.time() - t0)
