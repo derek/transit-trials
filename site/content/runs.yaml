@@ -6496,3 +6496,27 @@
     - {label: Planet candidates, n: 0, note: "not a planet search"}
   completeness: "One sealed set graded once; quiet stars are assumed quiet from Gaia flags and some flagged ones may be real variables. Source: searches/TTS-0239/README.md"
   source: searches/TTS-0239/README.md
+- id: rerun-g1oot-revet-flatness-v7-s3
+  number: TTS-0240
+  name: "Re-run of old flatness-only discards on DIPLO 0.13.0: TTS-0088 re-vet set, stars 41-60"
+  date: 2026-12-07
+  kind: planets
+  sample: "Stars 41 to 60 (in file order) of the 73 whose signals in the TTS-0088 re-vet of 30 Nov still failed only the flatness test; 36 old signals; part of a list of 405 such signals on 276 stars"
+  result: "No candidate. 28 of 29 old signals on searched stars were found again and all still fail the flatness test (7.5 to 1,463 against a limit of 3); 1 was not found again; 7 on four stars already on published lists were not searched. Planted fakes: 17 of 40 found (95% range 29-58%); three stars sit in brightness bins that found none and are unmeasured"
+  intro:
+    what: >-
+      A second look at 36 old signals on 20 stars that an earlier, stricter version of the "is the light flat between
+      dips?" test threw out.
+    why: >-
+      DIPLO 0.8.0 made that test fairer because it was also discarding real planets, so some of these discards could
+      deserve a second look.
+    how: >-
+      We search each star again from scratch on the current toolkit (DIPLO 0.13.0), beside an upside-down copy of its
+      data that sets the bar for false alarms, and plant 40 made-up planets in its light to show what the search can find.
+  funnel:
+    - {label: Stars searched, n: 16, note: "real and upside-down; 4 skipped, already on published lists (CTOI, TOI 175, TOI 1773, NASA confirmed planets)"}
+    - {label: Old signals found again at the same period, n: 28, note: "of 29 on the searched stars; 1 not found again (unmeasured)"}
+    - {label: Old signals passing the flatness test now, n: 0, note: "the smallest flatness value is 7.5 against a limit of 3"}
+    - {label: New signals passing every cheap vetting test, n: 0, note: "54 signals above the cutoff not on NASA's lists, on 15 stars; none passed"}
+  completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 17 found above the cutoff (95% range 29-58%), 14 of them passed every cheap test. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 323246150, 356735215 and 258803900 sit in brightness bins that found none of the fakes and count as unmeasured; TIC 316627328 drew no fakes. Source: searches/TTS-0240/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
+  source: searches/TTS-0240/README.md
