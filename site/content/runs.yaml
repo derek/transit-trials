@@ -6668,3 +6668,27 @@
     - {label: Passing the deeper tests, n: 0, note: "TIC 371520835 fails the shape test (a V-shaped or large body fits better); the pixel test also failed, but on a very bright star it is not trusted"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 16 found above the cutoff (95% range 26-55%), 12 of them passed every cheap test. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 383648451, 391333587, 424463349 and 425085686 sit in the 8.0-8.5 brightness bin, which found 2 of 13, and count as unmeasured. TRICERATOPS not run (hourly rule). Source: searches/TTS-0246/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json, deep_371520835.jsonl"
   source: searches/TTS-0246/README.md
+
+- id: tts0248-tic106734003-full-vet-2026-12-08
+  number: TTS-0248
+  name: "Full vetting of TIC 106734003, a Gaia DR4 transit candidate already on the T16 list"
+  date: 2026-12-08
+  kind: stars
+  sample: "One star, TIC 106734003 (Gaia-TROI-01147, 8.1434 d, 0.7% dip, Sun-like star about 1,700 light-years away), already on the published T16 TESS list"
+  result: "Unconfirmed signal, not new (on T16). The dip is real in TESS (21 dips, signal-to-noise 48, same depth odd and even, no second dip) but fails the flatness test (5.4 vs 3) and its search score is below the star's chance level. TRICERATOPS false-positive probability 2.2% as shipped (0.8-4.2% over 20 runs) and 1.6% (0.2-3.7%) with a hand-widened pixel test, both above the 1.5% bar. Gaia speeds rule out a star (at most about 28 Jupiter masses at 95%), not a brown dwarf."
+  intro:
+    what: >-
+      A full check of one star whose dip every 8.14 days was flagged by Gaia and is already on a published TESS candidate list.
+    why: >-
+      A planet-sized dip on a Sun-like star is only interesting if it is not an eclipsing pair or a blend; the dip is also the
+      kind a brown dwarf makes, so we want every independent test we can run.
+    how: >-
+      The whole of DIPLO 0.14.0 on the star in two modes, then Gaia's own brightness, speed and position data and TRICERATOPS,
+      with the checks that failed or were not measured shown next to the ones that passed.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 106734003, light curve built by DIPLO from TESS images (NASA has none)"}
+    - {label: Dip at Gaia's period in TESS, n: 1, note: "21 dips, signal-to-noise 48"}
+    - {label: Passes the frozen quick tests, n: 0, note: "fails flatness 5.4 vs 3; score 13.3 below the chance level 14.9"}
+    - {label: Planet candidates, n: 0, note: "Unconfirmed signal; already on T16, so not new"}
+  completeness: "Pixel test as shipped: not measured (a G 9.6 star just outside its scene); a hand variant with the scene widened is labelled as such and cannot pass the star. No planted fakes were run for this single star. Gaia orbit and acceleration tables are empty, which is not evidence. Source: searches/TTS-0248/README.md"
+  source: searches/TTS-0248/README.md

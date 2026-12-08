@@ -1,0 +1,281 @@
+{
+ "V": {
+  "P": 8.143440213427645,
+  "t0": 1551.8759634299938,
+  "dur_h": 3.871063207660132,
+  "depth_ppm": 6142.21734769671,
+  "snr": 48.43403083380202,
+  "sd": 0.002025542113335942,
+  "sde": 13.301306955049121,
+  "search_mode": "coherent",
+  "search_iter": 0,
+  "depth": 0.007101076664433381,
+  "depth_e": 0.000125618789213444,
+  "odd": 0.007042030813756095,
+  "odd_e": 0.00018888277599790127,
+  "even": 0.007147906132212056,
+  "even_e": 0.00016821211676594185,
+  "sec05": -4.719319121071486e-05,
+  "sec05_e": 0.00012304292073416886,
+  "ntr": 21,
+  "max_ev_frac": 0.0922053623653408,
+  "depth_med_over_mean": 0.9674468919634206,
+  "oe_sig_scatter": 0.7069575709995359,
+  "season_snr": [
+   25.14,
+   20.07,
+   23.71,
+   26.06,
+   30.35
+  ],
+  "oot_chi2": 5.397559359217028,
+  "red_beta": 1.2319748972654772,
+  "oot_chi2_red": 3.5562616765315473,
+  "rotP": 13.811470195622794,
+  "rotPow": 0.10359744209646014,
+  "mirror_sde": 1.7908192847336273
+ },
+ "checks": [
+  {
+   "test": "stellar.density_match",
+   "outcome": "pass",
+   "value": 0.8239583698437682,
+   "cut": "best shared density within 3 sigma (profile + star); b < 0.9",
+   "reason": "fit rho 0.60, star rho 0.77 (solar), b 0.30; the dip allows 0.22-0.80 (3 sigma)"
+  },
+  {
+   "test": "stellar.density_eccentric",
+   "outcome": "info",
+   "value": 0.08443256062574708,
+   "cut": "information only",
+   "reason": "the transit reads the star as 0.78 times its measured density (less dense); an orbit with eccentricity of at least 0.08 would explain that (1-sigma range 0.00 to 0.21). The density test assumes a circle."
+  },
+  {
+   "test": "shape.radius_ratio",
+   "outcome": "pass",
+   "value": 26.31902533777884,
+   "cut": "min dchi2(k>=0.3) > 9; V-flat dchi2 > 0",
+   "reason": "large body ruled out (large-k dchi2 26.3, V-minus-flat 112.3)"
+  },
+  {
+   "test": "pixel.host",
+   "outcome": "unmeasured",
+   "value": null,
+   "cut": "target best host; others dchi2 > 9; control on target",
+   "reason": "no sector with in-transit cutout data"
+  },
+  {
+   "test": "pixel.centroid",
+   "outcome": "unmeasured",
+   "value": null,
+   "cut": "",
+   "reason": ""
+  },
+  {
+   "test": "pixel.aperture_growth",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "Recorded only, not part of the verdict. Result: not measured. no sector with usable in-transit cutout data"
+  },
+  {
+   "test": "pixel.neighbour_aperture",
+   "outcome": "unmeasured",
+   "value": null,
+   "cut": "",
+   "reason": "no sector with usable in-transit cutout data"
+  },
+  {
+   "test": "vet.leo",
+   "outcome": "pass",
+   "value": 27.75923216135834,
+   "cut": "no FA/FP flag",
+   "reason": "FA=False FP=False"
+  },
+  {
+   "test": "holdout.split_half",
+   "outcome": "info",
+   "value": 30.33,
+   "cut": "both halves: S/N >= 3 and depth within x0.5-2.0 of the other half's fit",
+   "reason": "Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 30.3 over 12 predicted dips, depth 1.06 of the fitted half"
+  },
+  {
+   "test": "gaia.ruwe",
+   "outcome": "info",
+   "value": 0.95856196,
+   "cut": "flag above 1.5754",
+   "reason": "not flagged: ruwe = 0.9586"
+  },
+  {
+   "test": "gaia.ipd_multi_peak",
+   "outcome": "info",
+   "value": 0.0,
+   "cut": "flag above 16",
+   "reason": "not flagged: ipd_frac_multi_peak = 0"
+  },
+  {
+   "test": "gaia.ipd_harmonic",
+   "outcome": "info",
+   "value": 0.006764697,
+   "cut": "flag above 0.0937",
+   "reason": "not flagged: ipd_gof_harmonic_amplitude = 0.006765"
+  },
+  {
+   "test": "gaia.companion",
+   "outcome": "info",
+   "value": 0,
+   "cut": "non_single_star == 0",
+   "reason": "not flagged: Gaia found no orbit, acceleration or eclipse"
+  },
+  {
+   "test": "gaia.eb_target",
+   "outcome": "info",
+   "value": 0,
+   "cut": "no Gaia EB at the transit period",
+   "reason": "not flagged: target not in the Gaia DR3 eclipsing-binary list"
+  },
+  {
+   "test": "gaia.eb_neighbour",
+   "outcome": "info",
+   "value": 0.0,
+   "cut": "vetting_gates_v1 gaia_eb_neighbour",
+   "reason": "not flagged: 0 Gaia EB(s) within 2', none matches"
+  },
+  {
+   "test": "gaia.rv_epoch_scatter",
+   "outcome": "info",
+   "value": null,
+   "cut": "vetting_gates_v1 gaia_rv_scatter",
+   "reason": "not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+  },
+  {
+   "test": "gaia.variability",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not flagged: phot_variable_flag = NOT_AVAILABLE"
+  },
+  {
+   "test": "gaia.pm_anomaly",
+   "outcome": "info",
+   "value": null,
+   "cut": "S/N <= 3",
+   "reason": "not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)"
+  },
+  {
+   "test": "stellar.gaia_radius",
+   "outcome": "info",
+   "value": 1.1911122,
+   "cut": "within 3 sigma or 10%",
+   "reason": "not flagged: our radius 1.12 vs Gaia FLAME 1.19 solar radii (6% apart, 1.1 sigma)"
+  },
+  {
+   "test": "stellar.gaia_teff",
+   "outcome": "info",
+   "value": 5762.261,
+   "cut": "within 400 K",
+   "reason": "not flagged: TIC 5968 K vs Gaia GSP-Phot 5762 K (206 K apart)"
+  },
+  {
+   "test": "stellar.lamost_teff",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: outside the LAMOST sky (dec -40.6)"
+  },
+  {
+   "test": "stellar.lamost_logg",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: outside the LAMOST sky (dec -40.6)"
+  },
+  {
+   "test": "stellar.lamost_rv",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: outside the LAMOST sky (dec -40.6)"
+  },
+  {
+   "test": "kepler.transit",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: Kepler and K2 never watched this star"
+  },
+  {
+   "test": "kepler.secondary",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: Kepler and K2 never watched this star"
+  },
+  {
+   "test": "kepler.odd_even",
+   "outcome": "info",
+   "value": null,
+   "cut": "",
+   "reason": "not measured: Kepler and K2 never watched this star"
+  },
+  {
+   "test": "known.ffi_tce",
+   "outcome": "info",
+   "value": 0,
+   "cut": "information only",
+   "reason": "no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-06T04:46:47Z)"
+  }
+ ],
+ "seconds": {
+  "star_fit_shape": 51.2,
+  "pixels": 26.5,
+  "aperture": 1.1,
+  "leo": 1.0,
+  "holdout": 0.1,
+  "gaia_flags": 8.8,
+  "kepler": 99.0,
+  "ffi_tce": 1.3
+ },
+ "star": {
+  "dist_pc": 508.2988637184933,
+  "dust_check": "TIC E(B-V) 0.05 vs 0.03 +- 0.04 from Gaia DR3 GSP-Phot (TIC temperature not from a spectrum) (0.6 sigma)",
+  "ebv": 0.028566105119187966,
+  "A_G": 0.07827112802657503,
+  "ebv_src": "second",
+  "method": "Gaia G + Andrae2018 BC(Teff), TIC Teff +-100 K, TIC mass +-10%, dust-corrected (E(B-V) 0.029 from Gaia DR3 GSP-Phot, the lower of it and the TIC's 0.054; A_G 0.08)",
+  "R": 1.1198107639468227,
+  "R_e": 0.061484669406192904,
+  "M": 1.0903929946843531,
+  "M_e": 0.1095417278431619,
+  "rho": 0.7686316365291288,
+  "rho_e": 0.1457669375991411,
+  "logrho": -0.11428174417320837,
+  "logrho_e": 0.08255793876328857,
+  "extinction_ignored": false
+ },
+ "pixels": {},
+ "fit": {
+  "ml": [
+   1551.8785871143841,
+   8.143435012979374,
+   0.07527703003387076,
+   0.25621731454657626,
+   -0.21571663215510906,
+   0.4559276577806102,
+   0.3126855326870217,
+   -6.882718697009588
+  ],
+  "lnl": 8705.843830449125,
+  "n": 1558,
+  "k": 0.07647293950087307,
+  "k_e": 0.0021460407738846735,
+  "b": 0.2968364023767772,
+  "b_e": 0.25563547807494114,
+  "rho": 0.5962795860848855,
+  "rho_e": 0.1500215453269646,
+  "t0": 1551.8783365148986,
+  "P": 8.143436351896266,
+  "frac_grazing": 0.0,
+  "T14_h": 4.508638366204092
+ }
+}

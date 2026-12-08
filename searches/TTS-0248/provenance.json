@@ -1,0 +1,41 @@
+{
+ "archive": "MAST TESScut/QLP via lccache; Gaia DR4 via ESA TAP (Heidelberg fallback not needed) and ESA bulk files; ExoFOP/NASA lists via DIPLO; ADS",
+ "calibration": {
+  "calibration/periodic_gates_v11.yaml": "818826c6b5e963b4acb8f8108ad42282dc5fe8a091f2383e48a3899f788ad0a1"
+ },
+ "command": [
+  "-"
+ ],
+ "diplo": "0.14.0",
+ "git_dirty": true,
+ "git_sha": "a9086cb624aca8c16119905a3ba25c35936d134a",
+ "inputs": {
+  "searches/TTS-0248/data/depth_compare.json": "3e6b4623f8e9a141c72368708c8b03321673371dce751b6cfb8cc37798f899b6",
+  "searches/TTS-0248/data/given_signal.json": "7f070b63f344a5f3548af3ef377cbd07d34f3f7c9e3f42340862083c7d91c9e7",
+  "searches/TTS-0248/data/pixels_hand_scene230.json": "bd9ca0c3b26cc069b08ac2ef84d567558c73b99e8cc179ffa18622711ed63bb9",
+  "searches/TTS-0248/data/rv_limit.json": "70b886b0888fc02c1a4387852cde193e7df8cef26511bc05b734b5908af3788c",
+  "searches/TTS-0248/data/triceratops/tri_frozen.json": "af6c4e23e2747db51ea2e8c37dd7e2e05e0bf2277d755d733df3207ffd0bb4b2",
+  "searches/TTS-0248/data/triceratops/tri_hand230.json": "7d841cf9135d87b37a431be29a97714705a55d0ff246d9b147c01c233330b61e",
+  "searches/TTS-0248/data/wobble_limit.json": "6191010333ca3e49b2ee8ad66c20fccf3052528a37199d5ecd5ad502b2974f65"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.12",
+  "batman-package": "2.5.3",
+  "diplo": "0.14.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "test": "full vetting TIC 106734003",
+ "tri_run": "github actions 47965782241",
+ "utc": "2026-12-08T03:53:33Z"
+}
