@@ -72,9 +72,9 @@ def main():
     swarm = [p for p in real if '5448465052078103040' in (p['m_id'], p['t_id'])]
     print('swarm pairs', swarm)
     ctrl = [s['pairs'] for s in summ[1:]]
-    json.dump(dict(ring_arcsec=150, summary=summ, control_mean=sum(ctrl) / len(ctrl), control_max=max(ctrl), swarm=swarm, gaia_source_used=sorted(srcs)),
+    json.dump(dict(ring_arcsec=150, summary=summ, control_mean=(sum(ctrl) / len(ctrl) if ctrl else None), control_max=(max(ctrl) if ctrl else None), swarm=swarm, gaia_source_used=sorted(srcs)),
               open('data/wide_summary.json', 'w'), indent=1)
-    print('controls mean', sum(ctrl) / len(ctrl), 'max', max(ctrl))
+    print('controls', ctrl)
 
 if __name__ == '__main__':
     main()
