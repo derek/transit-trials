@@ -436,3 +436,17 @@ def test_no_checks_nudge_key_is_stable_across_hours():
     b = steward.build_report(ROADMAP, all_ideas(), SHIPPED, [('derek/diplo', pr(2, hours=2.5, ref=rel['head']['ref'], title=rel['title']))],
                              {}, {}, [], state, later)
     assert a['nudge'] and b['nudge'] == []      # same problem 30 min later is not nudged again
+
+
+def test_release_pr_with_a_red_required_check_is_named():
+    t = (NOW - dt.timedelta(hours=3)).isoformat()
+    sts = [{'context': 'trackway', 'state': 'failure', 'updated_at': t},
+           {'context': 'trackway', 'state': 'success', 'updated_at': t},      # older, ignored
+           {'context': 'deep scorecard', 'state': 'pending', 'updated_at': t},
+           {'context': 'tests', 'state': 'failure', 'updated_at': t}]         # not a release gate
+    red = steward.red_gates(sts, NOW)
+    assert list(red) == ['trackway'] and round(red['trackway']) == 3
+    rel = pr(2, hours=1, title='chore(main): release 0.17.0', ref='release-please--x')
+    why = steward.stuck('derek/diplo', rel, [], 'success', NOW, red=red)
+    assert 'trackway (red 3 h)' in why and 'release-fix' in why
+    assert steward.stuck('derek/diplo', rel, [], 'success', NOW, red={'trackway': 0.4}) is None   # red under an hour
