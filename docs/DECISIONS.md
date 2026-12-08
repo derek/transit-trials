@@ -314,6 +314,12 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   4. **The after-ship roadmap pull request moves the next item up itself** and adds a placeholder
      RELEASE_IMPACT entry if the release left none (it broke twice, Spotlight and Cadence, with an empty Now list).
 
+- **Threads may mark ready without Derek** (Derek, 8 Dec 2026: "Threads may mark ready without me"). A thread that
+  built a pull request marks it ready itself when its own checks and tests are done; it need not wait for him.
+  Unchanged limits: no hand merges while a release check is in flight; no pushes or main merges to a science pull
+  request while its deep scorecard is running; drafts opened to ask Derek (a worse number, a first public claim) and
+  `hold` pull requests stay as they are until he says.
+
 ## Hunts run on the newest DIPLO
 
 - **Hunts use the newest official DIPLO from PyPI; the pin is for CI only** (8 Dec 2026, Derek: "Can hunts just use the
