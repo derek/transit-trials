@@ -1,0 +1,52 @@
+{
+ "B1": {
+  "count": 28,
+  "of": 300,
+  "rule": "at most 5% of quiet",
+  "range95_pct": [
+   6.5,
+   13.2
+  ],
+  "passed": false
+ },
+ "B2": {
+  "count": 68,
+  "of": 78,
+  "rule": "at least 80% of binaries found",
+  "range95_pct": [
+   78.0,
+   92.9
+  ],
+  "passed": true
+ },
+ "B3s": {
+  "count": 47,
+  "of": 78,
+  "rule": "at least 65% strict period",
+  "range95_pct": [
+   49.2,
+   70.4
+  ],
+  "passed": false
+ },
+ "B3l": {
+  "count": 60,
+  "of": 78,
+  "rule": "at least 80% lenient period",
+  "range95_pct": [
+   66.4,
+   84.9
+  ],
+  "passed": false
+ },
+ "B4": {
+  "count": 0,
+  "of": 25,
+  "rule": "at most 20% of rotators eclipse-like",
+  "range95_pct": [
+   0.0,
+   13.3
+  ],
+  "passed": true
+ }
+}
