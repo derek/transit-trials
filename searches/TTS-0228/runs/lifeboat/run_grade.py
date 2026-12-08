@@ -153,7 +153,9 @@ def one(s):
 if __name__ == '__main__':
     od, shard, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     os.makedirs(od, exist_ok=True)
-    S = [r for i, r in enumerate(csv.DictReader(open(SAMPLE))) if i % n == shard]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'tools'))
+    import shard_plan   # stars dealt by expected cost, not position (tools/shard_plan.py)
+    S = shard_plan.pick(list(csv.DictReader(open(SAMPLE))), shard, n)
     rows = []
     for s in S:
         t0 = time.time()

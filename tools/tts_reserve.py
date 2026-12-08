@@ -30,6 +30,7 @@ REPO = 'derek/transit-trials'
 PREFIX = 'claude/reserve-'
 TTS = re.compile(r'TTS-(\d{4})')
 FOLDER = re.compile(r'^searches/(TTS-\d{4})/')
+README = re.compile(r'^searches/(TTS-\d{4})/README\.md$')
 
 
 def _run(*args, cwd=ROOT, check=False):
@@ -97,7 +98,9 @@ def reserve(session, root=ROOT, remote='origin'):
 
 
 def folders_added(files):
-    return sorted({m.group(1) for f in files for m in [FOLDER.match(f)] if m})
+    """Search folders a change creates: the ones whose README.md it adds (every search folder has one). A report or
+    run file added to a folder that already exists (a graded blind set's runs/, say) is not a new search number."""
+    return sorted({m.group(1) for f in files for m in [README.match(f)] if m})
 
 
 def other_open_prs(my_branch=None):
