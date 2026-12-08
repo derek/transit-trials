@@ -1,0 +1,27 @@
+{
+ "archive": "Gaia DR4 gaia_source + nss_two_body_orbit via ESA TAP; RvsEpochParametersSingle via ESA bulk CDN (Heidelberg not needed)",
+ "calibration": {},
+ "command": [
+  "scripts/s01_gaia_bulk.py",
+  "scripts/s02_fetch.sh",
+  "scripts/s03_fit.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "dada4624c2825349fb5b563a04840fa9362c8ae7",
+ "inputs": {
+  "docs/gaia_dr4_wobble/dr4_planet_range_leads.csv": "a213bef8f3ce9782d1fb0de73da200aa48f9d6baa12ad267af23ec5dcb182578",
+  "searches/TTS-0241/RULE_WRITTEN_FIRST.md": "de65d9e39ae59c822265ebd3781b05870ff12b20e4e6cd6d10ebd89e1e08ad55",
+  "searches/TTS-0241/data/gaia_source_rv.csv": "667c61391b76b653e476932fec972d6edfa6720890fee6acc82ba441da21adc2",
+  "searches/TTS-0241/data/orbits.csv": "5ce075ce1e6ce10701cbcfcb62e8a5fbb990f0d4088a36b04b311982cdd3eea5",
+  "searches/TTS-0241/results.csv": "56fac2bd627ac0d670bc5b116eef973ef2b6b63af862203f910c323ea2bb0015"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-08T00:33:33Z"
+}
