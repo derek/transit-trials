@@ -6893,7 +6893,7 @@
   date: 2026-12-08
   kind: stars
   sample: "85,011 Gaia DR4 stars with a Gaia radial velocity, good astrometry (parallax over 5 times its error, RUWE under 1.4) and a speed over 400 km/s relative to the Sun"
-  result: "No trustworthy fast star. 400 stars look faster than 550 km/s, but shuffling the radial velocities gives 430, and a small plausible parallax shift cuts them to 48 (8 with a larger shift): the speeds come from tiny, uncertain distances near the Galactic centre. The one known fast star we tried to recover (HD 271791) is missing from the selection."
+  result: "No fast star. 400 stars look faster than 550 km/s, but shuffling the radial velocities gives 430. Quasars show Gaia DR4 parallaxes are about 0.052 mas too small; with that corrected, none of the 85,011 stars is fast. The one known fast star we tried to recover (HD 271791) is missing from the selection."
   intro:
     what: >-
       A search for stars moving fast enough to escape the Milky Way, which are thrown out by the central black hole or by an exploding companion.
@@ -6904,7 +6904,7 @@
   funnel:
     - {label: Stars searched, n: 85011, note: "Gaia DR4 with RV, quality cuts, Sun-relative speed over 400 km/s"}
     - {label: Fast by published parallax, n: 400, note: "lower 95% speed over 550 km/s; 430 with RVs shuffled"}
-    - {label: Still fast with a +0.017 mas zero point, n: 48, note: "8 with +0.030 mas"}
+    - {label: Still fast with the quasar-measured +0.052 mas offset, n: 0, note: "48 with +0.017 mas, 8 with +0.030 mas"}
     - {label: Checked against published lists, n: 0, note: "not measured"}
     - {label: Planet candidates, n: 0, note: "Not applicable: no fast-star candidate"}
   completeness: "Selection through ESA's archive only; known-answer check failed; no binary, TESS or prior-art check. Source: searches/TTS-0255/README.md"

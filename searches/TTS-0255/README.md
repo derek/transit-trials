@@ -1,6 +1,6 @@
 # TTS-0255: Fastest-moving stars in Gaia DR4
 
-**Result: no trustworthy fast star found. The "fast" stars are mostly an artifact of small parallaxes, and the one known-answer check we could try did not work.**
+**Result: no fast star found. The "fast" stars are an artifact of a Gaia DR4 parallax offset: measured on quasars it is about -0.052 mas, and with it corrected 0 of 85,011 stars are fast (lower 95% bound above 550 km/s). The one known-answer check we could try did not work.**
 
 Date: 8 Dec 2026 (PT, run 11 PM 7 Dec to 8 AM 8 Dec). Sources: ESA Gaia archive TAP (`gea.esac.esa.int/tap-server`, `gaiadr4.gaia_source`), answered every query; no fallback needed. SIMBAD at CDS gave a 404 page, so the Harvard copy (`simbad.cfa.harvard.edu`) was used for the name look-up. No DIPLO code was used (pure Gaia astrometry).
 
@@ -22,6 +22,13 @@ Date: 8 Dec 2026 (PT, run 11 PM 7 Dec to 8 AM 8 Dec). Sources: ESA Gaia archive 
 - 70% of the flagged stars lie within 30 degrees of the Galactic centre (55% of the whole sample does), at G about 12.5 to 13.9, parallax S/N 5 to 10. A parallax measured slightly too small in a crowded field turns an ordinary bulge star into a 1,000 km/s one. Selecting on S/N > 5 and a high speed picks exactly those.
 - A parallax shift of 0.017 mas removes 88% of them. The DR4 zero point is not known to us; this is the main uncertainty and it decides the whole result. Under the pessimistic rule we judge by the less favourable credible zero point.
 - The 8 stars that survive +0.030 mas are listed first in `data/robust_to_zero_point_48.csv` (48 survive +0.017). **None is called a candidate:** nothing in the 8 has been checked for binarity, a better photometric distance, or published lists. Prior-art look-up (SIMBAD, published hypervelocity and runaway lists) was **not done: unmeasured**.
+
+## Follow-up (8 Dec, 7 AM to 9 AM PT): the parallax offset, measured
+Quasars have a true parallax of zero, so their published parallaxes show Gaia's offset directly. From 26,513 Gaia reference-frame quasars with parallax error < 0.15 mas and RUWE < 1.4 (ESA archive, `scripts/qso_offset.py`, `data/qso_parallaxes.csv`; **only 8 of 28 sky slices answered**, the rest timed out or errored, so sky coverage is partial):
+- Weighted mean parallax **-0.0522 +/- 0.0006 mas** (statistical error only). By sky: |b| < 10: -0.048, 10-20: -0.053, 20-40: -0.053, over 40: -0.051. By brightness: G < 17 (only 612 quasars): -0.059; 17-18: -0.053; 18-19: -0.051; over 19: -0.045. That is three times the DR3 offset (-0.017).
+- Caveats: quasars are blue and faint (almost none brighter than G 17), while the flagged stars are G 12.5-14 and red; the offset depends on magnitude and colour, so -0.05 to -0.06 is an estimate for bright stars, not a measurement of them. It was not checked against a published DR4 recipe.
+- With the true parallax = published + 0.052 mas (0.059 as a second case), distance prior L 3 and 6 kpc, **0 stars have a lower 95% speed above 550 km/s and none has P(speed above 550) over 0.95**. Stars whose middle value alone is above 550: 16 (L 3 kpc) and 23 (L 6 kpc) at +0.052; 5 and 6 at +0.059. They are not distinguishable from noise-level speeds and are not followed up.
+- So the first-round "400 fast stars" were a parallax-offset artifact, as suspected. This is a null result for this selection, not proof no fast star exists: stars without a Gaia RV, fainter than the RVS limit, or with unreliable RVs are outside it.
 
 ## Known-answer check: not passed
 - S5-HVS1 and the other fast stars in the Brown et al. list are far fainter than Gaia's RVS limit, so a Gaia-RV search cannot see them. Not measured here.
