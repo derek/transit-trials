@@ -1,0 +1,110 @@
+name: Blind set C, Silhouette, TRICERATOPS on newly kept stars (split over machines)
+
+# Re-run of the stars whose one-machine TRICERATOPS did not finish (run 47792694772: two hit the 350-minute limit, one lost its
+# runner). Each star's 20 repeats are split over `parts` machines (tools/tri_shard.py), each one at a time, then put back
+# together (tri_tiers.py). Same calculation, same inputs, same tier rule as blind-c-silhouette-tri.yml. Label-blind: blind ids only.
+# Started by hand, once.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Blind ids, comma separated'
+        required: true
+      diplo:
+        description: 'derek/diplo commit to install'
+        required: true
+      after:
+        description: 'config after'
+        required: true
+        default: 'quick@10'
+      parts:
+        description: 'Machines that share one star''s repeats'
+        required: false
+        default: '4'
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.l.outputs.jobs }}
+      ids: ${{ steps.l.outputs.ids }}
+    steps:
+      - id: l
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os
+          ids = [i for i in os.environ['IDS'].split(',') if i]
+          n = int(os.environ['PARTS'])
+          print('jobs=' + json.dumps([dict(id=i, shard=k) for i in ids for k in range(n)]))
+          print('ids=' + json.dumps(ids))
+          P
+        env:
+          IDS: ${{ inputs.ids }}
+          PARTS: ${{ inputs.parts }}
+
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        job: ${{ fromJson(needs.list.outputs.jobs) }}
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 1
+      DIPLO_TRICERATOPS_WORKERS: 1             # side by side repeats lose the runner; the split is over machines
+      DIPLO_TRICERATOPS_CHECKPOINT: out/checkpoints
+      TRI_SHARD: ${{ matrix.job.shard }}/${{ inputs.parts }}
+      TT_MODEL: human-ci
+      GRADE_AFTER: ${{ inputs.after }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install "diplo[leo] @ git+https://github.com/derek/diplo@${{ inputs.diplo }}"
+          diplo-setup
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - run: python searches/TTS-0209/runs/silhouette/triceratops_one.py out ${{ matrix.job.id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-c-silhouette-tri-${{ matrix.job.id }}-s${{ matrix.job.shard }}
+          path: out/
+          retention-days: 30
+
+  combine:
+    needs: [list, run]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy pyyaml
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blind-c-silhouette-tri-*-s*
+          path: parts
+      - name: Put each star's shares back together and give its tier
+        env:
+          IDS: ${{ needs.list.outputs.ids }}
+          PARTS: ${{ inputs.parts }}
+        run: |
+          for id in $(python3 -c "import json,os;print(' '.join(json.loads(os.environ['IDS'])))"); do
+            python searches/TTS-0209/runs/silhouette/tri_tiers.py combined "$PARTS" "$id" parts/blind-c-silhouette-tri-${id}-s*/tri_${id}_s*.json || echo "$id: no shares delivered"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-c-silhouette-tri-combined
+          path: combined/
+          retention-days: 30
