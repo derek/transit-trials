@@ -6544,6 +6544,57 @@
     - {label: Planet candidates, n: 0, note: "tiers unchanged, none is a planet"}
   completeness: "25 stars, no planted fakes (not a detection search). Gaia speed errors of 0.2 to 3 km/s per visit cannot see a planet's swing. Source: searches/TTS-0241/results.csv"
   source: searches/TTS-0241/README.md
+
+- id: tts0242-gaia-rejected-rows11-30-2026-12-08
+  number: TTS-0242
+  name: "TESS check of twenty more Gaia transit candidates that Gaia's own review rejected (rows 11-30)"
+  date: 2026-12-08
+  kind: stars
+  sample: "Rejected stars 11 to 30 by brightness (G 11.5-12.7) among the 71 Gaia transit candidates that Gaia's reviewers marked REJECTED and that are on no TOI, CTOI or NASA list; checked on purpose, to test whether the rejected label picks out eclipsing pairs (hunch H-0195)"
+  result: "No planet candidate; the hunch is inconclusive. 19 of 20 stars were measured (one has no TESS data). 13 dip at Gaia's period or a simple fraction of it (68%, 95% range 46-85%), all 0.7-2.2% deep, and 12 of those show signs of two stars eclipsing each other (odd and even dips differ, or a second dip); 2 of the 12 are already in eclipsing-pair lists, 10 are in none we read. The 13th (TIC 279773873, 1.6% dip) is too big for a planet. Share that dip at Gaia's period and are pairs: 10 of 19 (53%, 32-73%), which flips to 37% if three borderline stars are dropped, so the bar of 40% is not clearly met."
+  intro:
+    what: >-
+      Gaia's space telescope lists about a thousand stars that seem to dim regularly, as if a planet crossed in front of them.
+      Gaia's own reviewers marked some of them as rejected, mostly because they look like two stars eclipsing each other.
+    why: >-
+      If the rejected label really picks out pairs of stars, we can trust it and skip those stars; if not, a real planet could
+      be hiding among them. An earlier check of the ten brightest found five pairs.
+    how: >-
+      For each of the next twenty we fold TESS's light curve at the period Gaia gave and at simple fractions of it, in the real
+      data and in an upside-down copy (noise looks the same either way), and plant one made-up dip to check the test can see
+      one. Any dip then gets odd/even, second-dip and known-eclipsing-pair list checks.
+  funnel:
+    - {label: Stars searched, n: 20, note: "Gaia-rejected transit candidates on no NASA list; TESS light curves: 13 NASA SPOC, 6 MIT QLP; 1 star has no TESS data"}
+    - {label: "Dip at Gaia's period or a simple fraction in TESS", n: 13, note: "upside-down fold at most 8 signal-to-noise at Gaia's period for 12 of them (one pair with a strong second dip, 37)"}
+    - {label: "No sign of two stars", n: 1, note: "TIC 279773873: 1.6% dip, about 1.9 Jupiter radii, too big for a planet and flagged as an eclipsing pair by Gaia; ruled out"}
+    - {label: Planet candidates, n: 0}
+  completeness: "One planted fake per star (2,000 ppm, 2.5 h, 3.3 d) was found in 9 of 19 stars (8 of the 10 misses sit on stars with a huge real dip); the 4 stars with no dip and a found fake are clean negatives, 2 stars with no dip and a missed fake are unmeasured, and 1 star has no TESS data. TRICERATOPS not run: nothing survived the cheap tests (unmeasured, never a pass). Source: searches/TTS-0242/data/numbers.json"
+  source: searches/TTS-0242/README.md
+- id: gaia-weighs-tess-giants-2026-12-08
+  number: TTS-0243
+  name: "Weighing TESS giant-planet candidates with Gaia: which are really stars?"
+  date: 2026-12-08
+  kind: stars
+  sample: "4,022 TESS candidates (TOIs) bigger than 8 Earth radii that are not marked false positive, matched to Gaia DR4 orbit solutions"
+  result: "50 have a Gaia orbit with the same period as the TESS dips; for 46 the implied companion is over 80 Jupiter masses (a star), for 2 it is 64 to 76 (brown-dwarf size, one already marked confirmed planet in ExoFOP), 2 are unmeasured, none is under 13. Gaia silence on the other 3,789 is not a pass."
+  intro:
+    what: >-
+      A check of every large TESS planet candidate against Gaia's wobble orbits, to see which ones Gaia says are too
+      heavy to be planets.
+    why: >-
+      A star or brown dwarf can look like a giant planet in TESS. If Gaia sees the star wobble at the same rhythm as
+      the dips, the size of the wobble weighs the object.
+    how: >-
+      We matched the candidates to Gaia's orbit list by position, kept orbits with the dips' own period, and turned
+      the wobble size into a minimum companion mass.
+  funnel:
+    - {label: Stars searched, n: 4022, note: "giant-sized TESS candidates, not already false positives"}
+    - {label: Gaia orbit at the dip period, n: 50, note: "233 have some Gaia orbit; the others are different, wider companions"}
+    - {label: Implied mass under 13 Jupiter masses, n: 0, note: "46 over 80, 2 at 64-76, 2 unmeasured"}
+    - {label: Planet candidates, n: 0, note: "not a planet search: it removes impostors"}
+  completeness: "Gaia only has orbits for a small share of stars, so silence proves nothing; star masses are catalogue values and the mass is a lower bound. Source: searches/TTS-0243/results.csv"
+  source: searches/TTS-0243/README.md
+
 - id: pulse-third-try-kepler
   number: TTS-0244
   name: "Pulse, third try: the same detector graded on 405 stars Kepler had already checked"
