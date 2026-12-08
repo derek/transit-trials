@@ -17,13 +17,16 @@ import run_grade as rg
 
 def main(od, bid):
     from transit import cli, config as C, data, periodic, pipeline, vet
+    from tools import tri_shard
     os.makedirs(od, exist_ok=True)
-    out = dict(blind_id=bid, config=rg.AFTER, tier='not_measured')
+    sh = tri_shard.parts_from_env()               # TRI_SHARD=i/n: this machine does its share of the repeats (7 Dec 2026)
+    out = dict(blind_id=bid, config=rg.AFTER, tier='not_measured', shard=sh)
     try:
         s = next(r for r in csv.DictReader(open(rg.SAMPLE)) if r['blind_id'] == bid)
         tic = int(s['tic'])
         cfg = C.load(rg.AFTER)
         dcal = yaml.safe_load(open(cli.cal_path(cfg.deep_cutoffs)))
+        tri_shard.apply(dcal)
         L = data.load(tic); st = data.star(tic)
         V = vet.measure(L, st, dict(P=float(s['P']), dur=float(s['dur_h']) / 24, mode='given'),
                         prepped=periodic.prep(L, star=st), mirror=periodic.prep(L, invert=True, star=st))
@@ -39,7 +42,8 @@ def main(od, bid):
                    triceratops=None if tri is None else dict(outcome=tri.outcome, value=tri.value, reason=tri.reason, extra=tri.extra))
     except Exception as e:                      # a crash or an outage is not measured, never a pass
         out['error'] = f'{type(e).__name__}: {e}'[:300]
-    json.dump(out, open(os.path.join(od, f'tri_{bid}.json'), 'w'), default=str, indent=1)
+    name = f'tri_{bid}.json' if sh is None else f'tri_{bid}_s{sh[0]}.json'      # one file per share when split
+    json.dump(out, open(os.path.join(od, name), 'w'), default=str, indent=1)
     print(bid, out['tier'], out.get('error', ''))
 
 
