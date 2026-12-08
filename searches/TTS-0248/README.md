@@ -16,7 +16,7 @@ the T16 list. Here the whole of DIPLO 0.14.0 was run on it, in "given period" mo
 not contact it, and nothing here goes outside the project.
 
 ## What was done (`scripts/`, `data/`)
-1. **DIPLO 0.14.0**, config `quick@12`, given and search modes (`data/diplo_given/`, `data/diplo_search/`). NASA has no light curve
+1. **DIPLO 0.14.0**, config `quick@12`, given and search modes (`data/diplo_given/`, `data/diplo_search/`; DIPLO's own provenance files there are named diplo_run_provenance.json). NASA has no light curve
    for this star (no 2-minute or full-frame SPOC curve), so DIPLO built one from the TESS images (7 sectors: 9, 10, 36, 63, 90, 99,
    100; `pixel_lightcurve_v1`). Both modes give the same lead signal; search mode also lists 2 weaker signals, both below chance level.
 2. **Deep tests** (`scripts/s01_deep.py` -> `data/deep_pixel_lc.json`). DIPLO's command line stops after the quick tests when one fails,
