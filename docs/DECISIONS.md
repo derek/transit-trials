@@ -297,6 +297,16 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   He chose two more fixes at the same time: free the stars that were only named by a list match or a different
   kind of study, after an audit, for a set E reported apart; and a fresh fake-planet bench on every release.
 
+## Hunts run on the newest DIPLO
+
+- **Hunts use the newest official DIPLO from PyPI; the pin is for CI only** (8 Dec 2026, Derek: "Can hunts just use the
+  latest version of DIPLO instead of pinned?"). Why: the pin lagged (0.13.0 pinned while 0.15.0 was out, because GitHub
+  skipped the hourly pin-bump schedule for 12 hours) and hunts ran on old science. How: `tools/hunt_diplo.py install`
+  after the lock install; the exact version and release commit go into `provenance.json` (`diplo_release`), the search README
+  and `code_version`, so results stay reproducible. The pin stays for CI, tests and the scorecard, where the same code must
+  give the same answer; removing it would make every PR's result depend on the day it ran. Fallback: PyPI or install
+  failure keeps the pin and records `source: pin`. The pin-bump bot also got a second hourly schedule (:11).
+
 ## Portability
 
 - **The project must survive losing its working system** (28 Nov 2026). Rules, decisions, the schedule,

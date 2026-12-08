@@ -478,6 +478,8 @@ Several threads commit here. Right before committing, run `git pull --rebase ori
 
 ---
 
+**Which DIPLO a hunt uses (8 Dec 2026).** Hunts install the newest official DIPLO with `tools/hunt_diplo.py install` and record its version and release commit in `provenance.json`; CI and the scorecard keep the pinned version ([DECISIONS.md](DECISIONS.md)).
+
 ## Known issues and limits
 
 A review of the method's statistical weak spots (one-sided scorecard, unstable false-positive probabilities, how null cutoffs are set), with proposed fixes, is in [METHOD_AUDIT.md](METHOD_AUDIT.md) (27 Nov 2026).

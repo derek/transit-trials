@@ -57,7 +57,7 @@ runs doing the same work, and the claim prevents that.
 - **Search numbers still race:** take `--next-search` just before committing and check open PRs (section 3).
 
 ## 0b. Install the toolkit (about 1 minute)
-If `/opt/dv/bin/python -c "import transit; print(transit.__version__)"` already prints the pinned version (the
+If `/opt/dv/bin/python -c "import transit; print(transit.__version__)"` already prints a version (the
 environment's setup script may have installed it), skip to the `export` line. Otherwise, in the repository checkout,
 use this command first; the plain system `pip install` fails in the cloud containers
 (Debian's setuptools cannot build fbpca, memoization and oktopus), so do not try it:
@@ -65,16 +65,23 @@ use this command first; the plain system `pip install` fails in the cloud contai
 uv venv -q -p 3.13 /opt/dv && VIRTUAL_ENV=/opt/dv uv pip install -q --require-hashes -r requirements.lock \
   && /opt/dv/bin/diplo-setup && VIRTUAL_ENV=/opt/dv uv pip install -q -r site/requirements.txt pytest
 export PATH=/opt/dv/bin:$PATH LCCACHE_INDEX_GZIP=1
-python3 -c "import transit; print(transit.__version__)"; grep '^diplo==' requirements.lock
+VIRTUAL_ENV=/opt/dv python3 tools/hunt_diplo.py install   # hunts run on the NEWEST official DIPLO (8 Dec 2026), not the pin
+python3 tools/hunt_diplo.py show                          # version, release commit, pinned version, source
 ```
-The two versions must match; if they do not, or `import transit` fails, stop and say so in your topic message (never run on
-another version). If `uv` is missing: `python3 -m venv /opt/dv && /opt/dv/bin/pip install -U pip setuptools` and then the
+**Hunts use the newest official DIPLO release, not the pin (Derek, 8 Dec 2026).** `requirements.lock` stays the pin for CI,
+the tests and the scorecard, where the same code must give the same answer every time. `hunt_diplo.py install` moves this
+environment to the newest official release below 1.0 on PyPI and saves its version and release commit; `provenance.py`
+copies that into every `provenance.json` (`diplo_release`). Put the `show` output (version and commit) in the search README
+and in each verdicts row's `code_version`. If `source` says `pin` (PyPI or the install failed, see `note`), the run used the
+pinned version: say so in the README, never claim latest. Do not mix versions inside one search: install once, then run.
+If `import transit` fails after the install, stop and say so in your topic message.
+If `uv` is missing: `python3 -m venv /opt/dv && /opt/dv/bin/pip install -U pip setuptools` and then the
 same `pip install --require-hashes -r requirements.lock`. The shared cache stays `/mnt/project-files/shared-data/`.
 `LCCACHE_INDEX_GZIP=1` keeps the merged shared index gzipped, so it fits under the 0.5 GB shared cap (2 Dec 2026).
 
 Then run `python3 tools/diplo_pin_bump.py nudge` (a few seconds). If a newer official DIPLO is on PyPI and no bump is
 open or running, it starts the pin-bump workflow, which GitHub's hourly schedule often skips (6 Dec 2026: 3 runs in
-23 hours). This run still uses the version pinned now; the next run picks up the new pin once CI merges the bump.
+23 hours). The pin only matters for CI and the scorecard now: this run already used the newest release.
 
 ## 0c. Write-ups go through the Platform credit (Derek, 4 Dec 2026)
 The searching and judging stay in this session. The three pieces of prose a run writes (topic intro, search README,
@@ -130,7 +137,7 @@ is open, the run builds the next set instead (that counts as the run): from the 
 only a test that changed since their run's `code_version` (DIPLO's CHANGELOG says which), group them by search, add one
 `new queue --slot rerun` file per search with the star count, and re-run the first slice in the time left. A re-run:
 - uses the same stars and, where they still work, the same scripts (light curves through `tools/hunt_kit.py`), on the
-  pinned DIPLO, with the upside-down run and planted fakes like any hunt;
+  newest DIPLO (section 0b), with the upside-down run and planted fakes like any hunt;
 - reports, star by star, the old verdict next to the new one, and the cutoff from the new upside-down run;
 - marks old rows with `vd.supersede()` only when the old gate was replaced because it was too strict (AGENTS.md); else
   the old rows stay as the record of the old method;
@@ -209,7 +216,7 @@ section 3b as a suggestion; it becomes a gate only through a DIPLO science relea
   and skip stars already settled for that test. Get all data through `lccache` (shared cache first).
 - Order: cheapest gates first (catalogue cross-match, known TOIs/EBs, crowding, odd-even, secondary eclipse); pixel tests,
   injections and LEO-Vetter only for what survives; TRICERATOPS never here (rule 5). Set cutoffs from an upside-down
-  (null) run on the same sample. Gates: the newest `periodic_gates_vN` and `deep_tests_vN` shipped with the pinned DIPLO
+  (null) run on the same sample. Gates: the newest `periodic_gates_vN` and `deep_tests_vN` shipped with the DIPLO the run installed (newest release, see section 0b)
   (on 0.8.0: `periodic_gates_v10`, `deep_tests_v9`). Skip any signal row with a non-empty `dup_of` (it reuses a stronger
   signal's dips). A giant-sized dip that fails only the size gate G3 is a lead, never a pass.
 - **Planted fakes decide what a negative means.** Report the found fraction of planted fakes per brightness bin (about
