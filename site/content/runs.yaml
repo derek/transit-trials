@@ -1169,6 +1169,27 @@
     - {label: Passed the gates, n: 0, note: "first failures: wavy light between flashes 143, second-eclipse check 71, other 4"}
   completeness: "24 fake heartbeats planted: 13 found, 0 passed the standard checks; with a heartbeat-specific check set 8 passed but all scored below that set's own noise cutoff. Every real signal above the cutoff is recorded as not measured"
   source: searches/TTS-0046/data/injections.jsonl
+- id: heartbeat-af-south-cvz-rerun
+  number: TTS-0264
+  name: Heartbeat stars near the south ecliptic pole, re-checked on DIPLO 0.17.0
+  date: 2026-12-08
+  kind: stars
+  sample: the same 210 hot (A and F type) stars as TTS-0046, saved search signals re-vetted with the newest planet-style checks
+  result: "No change: with the newest checks (periodic_gates_v11) no signal passes, and the heartbeat-specific check set gives the same 4 signals on 3 stars as in November, all pulsation-like. Still no heartbeat candidate."
+  intro:
+    what: >-
+      A second look at the heartbeat-star search of November: pairs of stars whose light flashes each time they swing close.
+    why: >-
+      One of the checks that threw out every signal then, the one for wavy light between events, has since been rewritten.
+    how: >-
+      We re-vetted the saved signals of all 210 stars with the newest checks, the same way for the real data and the upside-down copy.
+  funnel:
+    - {label: Stars searched, n: 210, note: "saved TTS-0046 search signals, real (brightenings) and upside-down (dips), re-vetted; no errors"}
+    - {label: Signals that stood out, n: 439, note: "on 133 stars, with planet checks (periodic_gates_v11); 164 were copies of a stronger signal"}
+    - {label: Not already known, n: 196, note: "79 share a period with a catalogued variable within 2 arcminutes"}
+    - {label: Passed the gates, n: 0, note: "first failures: wavy light between flashes 124, second-eclipse check 63, other 9"}
+  completeness: "The search itself was not re-run (saved signals from TTS-0046, found with older cleaning); no fake heartbeats re-planted. A heartbeat-specific check set still has no cutoff that separates heartbeats from pulsating stars."
+  source: searches/TTS-0264/README.md
 - id: hot-subdwarfs-s2b
   number: TTS-0047
   name: Eclipses and transits around hot subdwarf stars (faintest slice, G 15.5 and fainter)
