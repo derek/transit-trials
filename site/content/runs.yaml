@@ -6792,16 +6792,19 @@
   name: Wide pairs follow-up (150 arcsec ring and our own refit)
   date: 2026-12-07
   kind: stars
-  status: prepared
+  status: done
   intro:
     what: A follow-up of the search for stars with a solved Gaia orbit that sit beside another such star; it widens the ring to catch far companions like Swarm's, and refits Gaia's per-visit positions for the unlisted pairs.
     why: The first pass could not see companions farther than 30 arcsec, and it trusted Gaia's own orbit fits without refitting them.
     how: We pair Gaia's two orbit tables out to 150 arcsec, repeat the pairing on twelve shifted skies as the control, and refit each star's per-visit positions from scratch with a shuffled-copy null.
   sample: 100 stars in the 50 unlisted pairs of TTS-0251, and the full pairing out to 150 arcsec
-  result: Groundwork. The 150 arcsec ring recovers Swarm with its far group (114 arcsec) and returns 228 pairs on the real sky; controls and the refit are running in GitHub Actions.
+  result: 50 groups of two multiple Gaia sources on none of four prior-art lists; 13 hold in every cheap test, 19 are doubtful, 18 not settled. All stay Unconfirmed signals. The 150 arcsec ring finds 228 pairs against 3.2 per shifted sky.
   funnel:
-    - {label: Stars listed, n: 100, note: stars in the 50 unlisted pairs of TTS-0251}
-  completeness: Controls and refit not finished.
+    - {label: Stars searched, n: 100, note: stars in the 50 unlisted pairs of TTS-0251}
+    - {label: Orbit recovered by our own refit, n: 59, note: "28 trend only, 2 flat, 11 not measured"}
+    - {label: Groups holding in every cheap test, n: 13, note: "19 doubtful, 18 not settled"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
+  completeness: "Refit of 11 stars not measured (no per-visit positions). Two rules added after seeing results, disclosed in SWARM_METHOD.md."
   source: searches/TTS-0254/
 - id: tts0253-bh-pair-dr4-2026-12-08
   number: TTS-0253

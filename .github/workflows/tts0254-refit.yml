@@ -7,6 +7,11 @@ name: TTS-0254 refit of Gaia DR4 per-visit positions and wide-ring controls
 # searches/TTS-0254/scripts/s02_wide.py); nothing is committed and nothing goes to the verdicts table from here.
 on:
   workflow_dispatch:
+    inputs:
+      stars:
+        description: 'Optional: only refit these Gaia DR4 source ids (space separated); leave empty for all 100 and the controls'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -30,10 +35,11 @@ jobs:
       - name: Refit this piece
         env:
           SHARD: ${{ matrix.shard }}
+          ONLY: ${{ inputs.stars }}
         run: |
-          IDS=$(python3 -c "import json,os; s=json.load(open('searches/TTS-0254/data/unlisted_pairs.json'))['stars']; print(' '.join(s[int(os.environ['SHARD'])::10]))")
+          IDS=$(python3 -c "import json,os; s=(os.environ.get('ONLY') or '').split() or json.load(open('searches/TTS-0254/data/unlisted_pairs.json'))['stars']; print(' '.join(s[int(os.environ['SHARD'])::10]))")
           mkdir -p out
-          python3 searches/TTS-0254/scripts/s03_refit.py sizes.txt out/refit_${SHARD}.json $IDS
+          if [ -n "$IDS" ]; then python3 searches/TTS-0254/scripts/s03_refit.py sizes.txt out/refit_${SHARD}.json $IDS; else echo '{}' > out/refit_${SHARD}.json; fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -43,6 +49,7 @@ jobs:
           if-no-files-found: warn
 
   wide-controls:
+    if: ${{ inputs.stars == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:

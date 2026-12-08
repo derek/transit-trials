@@ -1,0 +1,5097 @@
+[
+ {
+  "id": "SWM-001",
+  "star_a": "1010496407638414208",
+  "star_b": "1010496407638414080",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 182.9,
+     "gaia_significance": 2.4,
+     "status": "SOLID",
+     "why": "our refit 183.1 d beats all shuffles",
+     "trend_only": true
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "1010496407638414208",
+    "n_passes": 73,
+    "baseline_d": 1882.2715079016102,
+    "status": "measured",
+    "period": 183.0784319013337,
+    "period_err": 0.30572273455206933,
+    "e": 0.2547707503449719,
+    "a0_mas": 0.49841582879824703,
+    "plx": 6.946156858827356,
+    "dchi2": 432.3304501240317,
+    "shuffle_max_dchi2": 188.76463964824228,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 52
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 441.59,
+     "gaia_significance": 12.9,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.26148397,
+     null,
+     0.06448718,
+     0.22297847
+    ]
+   ],
+   "refit": {
+    "source_id": "1010496407638414080",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 6
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 4.31,
+   "proj_au": 617,
+   "dist_pc": 143.1,
+   "parallax_sigma": 0.46,
+   "dv_tan": 1.14,
+   "v_esc": 2.4,
+   "deblended": [
+    0.13,
+    0.06
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-002",
+  "star_a": "1114978702659123328",
+  "star_b": "1114978698362637312",
+  "stars_solid": 4,
+  "stars_possible": 6,
+  "stars_possible_unmerged": 7,
+  "a": {
+   "companions": [
+    {
+     "period": 16.52,
+     "gaia_significance": 6.3,
+     "status": "POSSIBLE",
+     "why": "Gaia 17 d, our refit 1387 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 2058.8,
+     "gaia_significance": 15.0,
+     "status": "POSSIBLE",
+     "why": "Gaia 2059 d, our refit 1387 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 1386.86,
+     "gaia_significance": 0.0,
+     "status": "SOLID",
+     "why": "our refit only (Gaia lists no such period)"
+    }
+   ],
+   "masses": [
+    [
+     0.73171425,
+     null,
+     0.04180977,
+     null
+    ],
+    [
+     0.78133607,
+     null,
+     0.15059713,
+     0.17886771
+    ]
+   ],
+   "refit": {
+    "source_id": "1114978702659123328",
+    "n_passes": 104,
+    "baseline_d": 1862.2286453365068,
+    "status": "measured",
+    "period": 1386.8555971566743,
+    "period_err": 83.29524973323396,
+    "e": 0.7813096677809771,
+    "a0_mas": 2.754290519316231,
+    "plx": 7.13130978962652,
+    "dchi2": 732.2242218230639,
+    "shuffle_max_dchi2": 256.19899972849294,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 56
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 15.7,
+     "gaia_significance": 31.7,
+     "status": "SOLID",
+     "why": "our refit 15.7 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.93302816,
+     0.5895356,
+     0.52139103,
+     0.6667308
+    ]
+   ],
+   "refit": {
+    "source_id": "1114978698362637312",
+    "n_passes": 102,
+    "baseline_d": 1862.2286457966354,
+    "status": "measured",
+    "period": 15.704729816717313,
+    "period_err": 0.0031391245251981945,
+    "e": 0.24942342555135746,
+    "a0_mas": 0.31892140691520604,
+    "plx": 6.979456384250949,
+    "dchi2": 589.688155799011,
+    "shuffle_max_dchi2": 169.50117249063476,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 68
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 1.34,
+   "dv_3d": 1.58,
+   "sep_arcsec": 15.1,
+   "proj_au": 2157,
+   "dist_pc": 142.9,
+   "parallax_sigma": 0.79,
+   "dv_tan": 0.84,
+   "v_esc": 1.42,
+   "deblended": [
+    0.12,
+    0.06
+   ]
+  },
+  "grade": "Doubtful: bound_3d"
+ },
+ {
+  "id": "SWM-003",
+  "star_a": "1136299607511249920",
+  "star_b": "1136299607511249664",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 5989.54,
+     "gaia_significance": 0.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "1136299607511249920",
+    "n_passes": 104,
+    "baseline_d": 1863.73066403762,
+    "status": "measured",
+    "period": 281446.6837363633,
+    "period_err": 13.8985394318598,
+    "e": 0.979999999997182,
+    "a0_mas": 162.45945183493916,
+    "plx": 4.756603918476141,
+    "dchi2": 1427.9999041610522,
+    "shuffle_max_dchi2": 371.6074545583035,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 49
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 34.51,
+     "gaia_significance": 23.3,
+     "status": "SOLID",
+     "why": "our refit 34.5 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.9824892,
+     0.68209755,
+     0.61412257,
+     0.76019114
+    ]
+   ],
+   "refit": {
+    "source_id": "1136299607511249664",
+    "n_passes": 109,
+    "baseline_d": 1863.7306453258875,
+    "status": "measured",
+    "period": 34.50822521386312,
+    "period_err": 0.010881147021812773,
+    "e": 0.3437035788489034,
+    "a0_mas": 0.3011051317807225,
+    "plx": 4.755549777527676,
+    "dchi2": 514.6442050841493,
+    "shuffle_max_dchi2": 175.6334034778069,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 57
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 7.59,
+   "proj_au": 1596,
+   "dist_pc": 210.2,
+   "parallax_sigma": 0.08,
+   "dv_tan": 1.47,
+   "v_esc": 1.49,
+   "deblended": [
+    0.09,
+    0.08
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-004",
+  "star_a": "1312130242850029184",
+  "star_b": "1312130242850029440",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 92.04,
+     "gaia_significance": 100.8,
+     "status": "SOLID",
+     "why": "our refit 91.4 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.87749004,
+     0.55277336,
+     0.5448174,
+     0.5611242
+    ]
+   ],
+   "refit": {
+    "source_id": "1312130242850029184",
+    "n_passes": 86,
+    "baseline_d": 1894.2878891240637,
+    "status": "measured",
+    "period": 91.435541963362,
+    "period_err": 0.18585124812616105,
+    "e": 0.28638938314773155,
+    "a0_mas": 1.211894880735172,
+    "plx": 8.804545760364107,
+    "dchi2": 619.5638154510806,
+    "shuffle_max_dchi2": 259.16107370318974,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 77
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2307.57,
+     "gaia_significance": 37.9,
+     "status": "SOLID",
+     "why": "our refit 2113.1 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.31865796,
+     null,
+     0.07780098,
+     0.2915114
+    ]
+   ],
+   "refit": {
+    "source_id": "1312130242850029440",
+    "n_passes": 93,
+    "baseline_d": 1894.2878850431118,
+    "status": "measured",
+    "period": 2113.118959768918,
+    "period_err": 328.09574843100734,
+    "e": 0.6721373248558468,
+    "a0_mas": 5.090194820668685,
+    "plx": 8.35152714868219,
+    "dchi2": 769.5821351440367,
+    "shuffle_max_dchi2": 302.5865594897639,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 52
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 27.8,
+   "proj_au": 3202,
+   "dist_pc": 115.2,
+   "parallax_sigma": 0.53,
+   "dv_tan": 0.6,
+   "v_esc": 1.04,
+   "deblended": [
+    0.02,
+    0.19
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-005",
+  "star_a": "1766383056567927296",
+  "star_b": "1766383060863685376",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 1202.26,
+     "gaia_significance": 21.6,
+     "status": "SOLID",
+     "why": "our refit 1207.3 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "1766383056567927296",
+    "n_passes": 94,
+    "baseline_d": 1865.0283791949812,
+    "status": "measured",
+    "period": 1207.278282457092,
+    "period_err": 23.296750689806068,
+    "e": 0.5466673385188758,
+    "a0_mas": 0.9688175841617687,
+    "plx": 5.508699739425406,
+    "dchi2": 768.8300439720391,
+    "shuffle_max_dchi2": 262.84432344086656,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 40
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2076.72,
+     "gaia_significance": 3.4,
+     "status": "SOLID",
+     "why": "our refit 1953.9 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.57174987,
+     null,
+     0.034569908,
+     0.6452257
+    ]
+   ],
+   "refit": {
+    "source_id": "1766383060863685376",
+    "n_passes": 94,
+    "baseline_d": 1865.0283758156054,
+    "status": "measured",
+    "period": 1953.8682868048886,
+    "period_err": 420.13564631866603,
+    "e": 0.8573862033355014,
+    "a0_mas": 1.2923075943797502,
+    "plx": 5.543203003694506,
+    "dchi2": 522.9310915474651,
+    "shuffle_max_dchi2": 157.64642189829937,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 39
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {},
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-006",
+  "star_a": "1961681064973136384",
+  "star_b": "1961681064973138176",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1906.64,
+     "gaia_significance": 52.4,
+     "status": "SOLID",
+     "why": "our refit 1960.6 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.33291507,
+     null,
+     0.050068762,
+     0.53427714
+    ]
+   ],
+   "refit": {
+    "source_id": "1961681064973136384",
+    "n_passes": 99,
+    "baseline_d": 1804.0629912531172,
+    "status": "measured",
+    "period": 1960.5500778370977,
+    "period_err": 310.64366854086205,
+    "e": 0.5637625161954202,
+    "a0_mas": 6.669674220125511,
+    "plx": 18.54901525375152,
+    "dchi2": 664.140077535312,
+    "shuffle_max_dchi2": 261.7043211091813,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 56
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1455.33,
+     "gaia_significance": 208.6,
+     "status": "SOLID",
+     "why": "our refit 1455.6 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0352291,
+     0.066788435,
+     0.060582075,
+     0.07291582
+    ]
+   ],
+   "refit": {
+    "source_id": "1961681064973138176",
+    "n_passes": 107,
+    "baseline_d": 1891.2042252807048,
+    "status": "measured",
+    "period": 1455.6085645632984,
+    "period_err": 36.573606707758366,
+    "e": 0.3662616476985326,
+    "a0_mas": 2.6177233489463863,
+    "plx": 18.549925002609225,
+    "dchi2": 925.3915379223498,
+    "shuffle_max_dchi2": 241.19472610504715,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 57
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": true,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 21.44,
+   "proj_au": 1157,
+   "dist_pc": 54.0,
+   "parallax_sigma": 1.23,
+   "dv_tan": 0.64,
+   "v_esc": 1.63,
+   "deblended": [
+    0.3,
+    0.08
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-007",
+  "star_a": "2018772278575147392",
+  "star_b": "2018772209855667712",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 47.26,
+     "gaia_significance": 2.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "2018772278575147392",
+    "n_passes": 115,
+    "baseline_d": 1859.2560881051375,
+    "status": "measured",
+    "period": 47.240756129484495,
+    "period_err": 0.04758386008478237,
+    "e": 0.9761141360957917,
+    "a0_mas": 1.967157815945727,
+    "plx": 13.446669943944046,
+    "dchi2": 413.5892102394447,
+    "shuffle_max_dchi2": 213.31019163752705,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 56
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1218.07,
+     "gaia_significance": 14.8,
+     "status": "SOLID",
+     "why": "our refit 1228.1 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.38959882,
+     null,
+     0.0076154205,
+     0.28481784
+    ]
+   ],
+   "refit": {
+    "source_id": "2018772209855667712",
+    "n_passes": 113,
+    "baseline_d": 1859.25607450042,
+    "status": "measured",
+    "period": 1228.06545971825,
+    "period_err": 26.36278963816556,
+    "e": 0.3815310614081293,
+    "a0_mas": 0.45463604061061175,
+    "plx": 13.63733808027648,
+    "dchi2": 637.8871323629851,
+    "shuffle_max_dchi2": 194.08692517882776,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 66
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 12.18,
+   "proj_au": 907,
+   "dist_pc": 74.5,
+   "parallax_sigma": 3.39,
+   "dv_tan": 1.15,
+   "v_esc": 1.98,
+   "deblended": [
+    0.69,
+    0.54
+   ]
+  },
+  "grade": "Doubtful: same_distance, velocity_clean"
+ },
+ {
+  "id": "SWM-008",
+  "star_a": "2352051806437359744",
+  "star_b": "2352051810733178752",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 83.45,
+     "gaia_significance": 14.0,
+     "status": "SOLID",
+     "why": "our refit 83.9 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0529505,
+     null,
+     0.13727914,
+     null
+    ]
+   ],
+   "refit": {
+    "source_id": "2352051806437359744",
+    "n_passes": 73,
+    "baseline_d": 1797.6152148933018,
+    "status": "measured",
+    "period": 83.86360364691954,
+    "period_err": 0.3171380913894705,
+    "e": 0.3506957098428763,
+    "a0_mas": 0.18485913502104742,
+    "plx": 2.3027050440570833,
+    "dchi2": 261.8495930770086,
+    "shuffle_max_dchi2": 142.0007894458671,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 51
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1476.75,
+     "gaia_significance": 16.0,
+     "status": "SOLID",
+     "why": "our refit 1463.5 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.71233743,
+     null,
+     0.2639899,
+     0.8708211
+    ]
+   ],
+   "refit": {
+    "source_id": "2352051810733178752",
+    "n_passes": 68,
+    "baseline_d": 1797.6152134698386,
+    "status": "measured",
+    "period": 1463.531606308561,
+    "period_err": 67.03639425324627,
+    "e": 0.6514116156558932,
+    "a0_mas": 1.6019475583883027,
+    "plx": 2.243949721280474,
+    "dchi2": 397.8355343702365,
+    "shuffle_max_dchi2": 198.97485405370173,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 46
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 9.62,
+   "proj_au": 4177,
+   "dist_pc": 434.3,
+   "parallax_sigma": 0.53,
+   "dv_tan": 0.44,
+   "v_esc": 1.01,
+   "deblended": [
+    0.16,
+    0.29
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-009",
+  "star_a": "2499706292378631040",
+  "star_b": "2499706288084200832",
+  "stars_solid": 4,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 15.06,
+     "gaia_significance": 14.3,
+     "status": "POSSIBLE",
+     "why": "Gaia 15 d, our refit 1391 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 1394.38,
+     "gaia_significance": 76.6,
+     "status": "SOLID",
+     "why": "our refit 1390.5 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.90210426,
+     0.2054041,
+     0.17179804,
+     0.2671527
+    ],
+    [
+     1.1075084,
+     null,
+     0.25850207,
+     0.27329347
+    ]
+   ],
+   "refit": {
+    "source_id": "2499706292378631040",
+    "n_passes": 59,
+    "baseline_d": 1848.815989378428,
+    "status": "measured",
+    "period": 1390.5436907945552,
+    "period_err": 71.95432521388034,
+    "e": 0.1929146894090087,
+    "a0_mas": 4.124228092852581,
+    "plx": 7.584115594127147,
+    "dchi2": 558.422483147591,
+    "shuffle_max_dchi2": 269.00130164485535,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 46
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 306.99,
+     "gaia_significance": 121.4,
+     "status": "SOLID",
+     "why": "our refit 306.9 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.79261816,
+     0.32463852,
+     0.27358314,
+     0.3800248
+    ]
+   ],
+   "refit": {
+    "source_id": "2499706288084200832",
+    "n_passes": 58,
+    "baseline_d": 1827.3615219906283,
+    "status": "measured",
+    "period": 306.9443442253723,
+    "period_err": 0.8630279923478653,
+    "e": 0.5888071771251627,
+    "a0_mas": 2.036603925710595,
+    "plx": 7.601432755564045,
+    "dchi2": 515.1743750119666,
+    "shuffle_max_dchi2": 223.56058591941678,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 70
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "fail",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 4.52,
+   "dv_3d": 5.0,
+   "sep_arcsec": 3.45,
+   "proj_au": 451,
+   "dist_pc": 130.5,
+   "parallax_sigma": 1.07,
+   "dv_tan": 2.15,
+   "v_esc": 3.13,
+   "deblended": [
+    0.54,
+    0.52
+   ]
+  },
+  "grade": "Doubtful: bound_3d, velocity_clean"
+ },
+ {
+  "id": "SWM-010",
+  "star_a": "2526551074929893760",
+  "star_b": "2526551074929875456",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 2265.36,
+     "gaia_significance": 3.1,
+     "status": "POSSIBLE",
+     "why": "Gaia 2265 d, our refit 1923 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 1922.97,
+     "gaia_significance": 0.0,
+     "status": "SOLID",
+     "why": "our refit only (Gaia lists no such period)"
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "2526551074929893760",
+    "n_passes": 49,
+    "baseline_d": 1825.0840102700893,
+    "status": "measured",
+    "period": 1922.969160953827,
+    "period_err": 466.74227035134794,
+    "e": 0.5103149357503453,
+    "a0_mas": 2.0190300304532967,
+    "plx": 5.6216472970284554,
+    "dchi2": 452.6170345631873,
+    "shuffle_max_dchi2": 220.98077349845386,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 35
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 3353.22,
+     "gaia_significance": 1.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "2526551074929875456",
+    "n_passes": 46,
+    "baseline_d": 1825.0840039375419,
+    "status": "measured",
+    "period": 1287858.3561794392,
+    "period_err": 35.66133429914686,
+    "e": 0.9697410345102718,
+    "a0_mas": 1394.8549339108963,
+    "plx": 5.60313154349558,
+    "dchi2": 443.4948177659524,
+    "shuffle_max_dchi2": 270.8924988904861,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 36
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {},
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-011",
+  "star_a": "2763718305727188480",
+  "star_b": "2763718310021863936",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 97.78,
+     "gaia_significance": 19.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.8431497,
+     null,
+     0.32564926,
+     0.96534157
+    ]
+   ],
+   "refit": {
+    "source_id": "2763718305727188480",
+    "n_passes": 65,
+    "baseline_d": 1896.5373299132798,
+    "status": "measured",
+    "period": 1871.9171422162162,
+    "period_err": 130.22905167943395,
+    "e": 0.979999999999997,
+    "a0_mas": 1.6482560549817766,
+    "plx": 4.992188447679434,
+    "dchi2": 571.8100575627952,
+    "shuffle_max_dchi2": 294.9960648015471,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 51
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1247.52,
+     "gaia_significance": 14.9,
+     "status": "SOLID",
+     "why": "our refit 1202.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.67717946,
+     null,
+     0.11125857,
+     0.7895724
+    ]
+   ],
+   "refit": {
+    "source_id": "2763718310021863936",
+    "n_passes": 65,
+    "baseline_d": 1896.5373177843733,
+    "status": "measured",
+    "period": 1202.1826572959217,
+    "period_err": 22.07885055786937,
+    "e": 0.5516563824498862,
+    "a0_mas": 1.5566612316624193,
+    "plx": 4.479138506334549,
+    "dchi2": 617.6529800365211,
+    "shuffle_max_dchi2": 269.5228613409105,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 51
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "fail",
+   "same_distance": "fail",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 1.9,
+   "proj_au": 419,
+   "dist_pc": 221.3,
+   "parallax_sigma": 7.25,
+   "dv_tan": 4.32,
+   "v_esc": 3.33,
+   "deblended": [
+    0.97,
+    1.0
+   ]
+  },
+  "grade": "Doubtful: separation, same_distance, bound_sideways, velocity_clean"
+ },
+ {
+  "id": "SWM-012",
+  "star_a": "278601785327428480",
+  "star_b": "278601888406641408",
+  "stars_solid": 4,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 2.12,
+     "gaia_significance": 7.9,
+     "status": "POSSIBLE",
+     "why": "Gaia 2 d, our refit 1643 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 1635.43,
+     "gaia_significance": 201.9,
+     "status": "SOLID",
+     "why": "our refit 1643.4 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.70984626,
+     null,
+     0.052146986,
+     null
+    ],
+    [
+     0.7693755,
+     null,
+     0.48615688,
+     0.5089665
+    ]
+   ],
+   "refit": {
+    "source_id": "278601785327428480",
+    "n_passes": 60,
+    "baseline_d": 1740.031990091861,
+    "status": "measured",
+    "period": 1643.3670493189995,
+    "period_err": 193.8161793036393,
+    "e": 0.43600898041646985,
+    "a0_mas": 5.798868743269393,
+    "plx": 5.132966198366246,
+    "dchi2": 524.3499373135714,
+    "shuffle_max_dchi2": 218.21346186365452,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 61
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 405.72,
+     "gaia_significance": 189.4,
+     "status": "SOLID",
+     "why": "our refit 405.6 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.6190392,
+     1.2656983,
+     1.2303256,
+     1.3010653
+    ]
+   ],
+   "refit": {
+    "source_id": "278601888406641408",
+    "n_passes": 57,
+    "baseline_d": 1739.957987397814,
+    "status": "measured",
+    "period": 405.61591892364754,
+    "period_err": 2.17478817058859,
+    "e": 0.44092427925998917,
+    "a0_mas": 3.445112613863531,
+    "plx": 5.128471808912975,
+    "dchi2": 547.2568834645003,
+    "shuffle_max_dchi2": 273.45763851269515,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 46
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 20.88,
+   "proj_au": 4078,
+   "dist_pc": 195.3,
+   "parallax_sigma": 1.1,
+   "dv_tan": 1.12,
+   "v_esc": 1.34,
+   "deblended": [
+    0.31,
+    0.19
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-013",
+  "star_a": "3065157737833128960",
+  "star_b": "3065157733540755712",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1139.7,
+     "gaia_significance": 201.3,
+     "status": "SOLID",
+     "why": "our refit 1153.1 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1240453,
+     0.43369988,
+     0.41186208,
+     0.45608872
+    ]
+   ],
+   "refit": {
+    "source_id": "3065157737833128960",
+    "n_passes": 67,
+    "baseline_d": 1864.6955384840526,
+    "status": "measured",
+    "period": 1153.1268247263347,
+    "period_err": 25.220128235101026,
+    "e": 0.2958515387053789,
+    "a0_mas": 4.275125847215633,
+    "plx": 6.03978546214392,
+    "dchi2": 577.5160700158572,
+    "shuffle_max_dchi2": 224.3526020353226,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 46
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1216.59,
+     "gaia_significance": 4.0,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.2192542,
+     null,
+     0.02356033,
+     0.22842382
+    ]
+   ],
+   "refit": {
+    "source_id": "3065157733540755712",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 3
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 8.61,
+   "proj_au": 1434,
+   "dist_pc": 166.5,
+   "parallax_sigma": 1.56,
+   "dv_tan": 1.7,
+   "v_esc": 1.53,
+   "deblended": [
+    0.08,
+    0.12
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "SWM-014",
+  "star_a": "3159707147889695232",
+  "star_b": "3159707147889776768",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 8.68,
+     "gaia_significance": 39.4,
+     "status": "SOLID",
+     "why": "Gaia significance 39",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1207854,
+     0.9142142,
+     0.79625493,
+     1.0907942
+    ]
+   ],
+   "refit": {
+    "source_id": "3159707147889695232",
+    "n_passes": 93,
+    "baseline_d": 1732.6541379482628,
+    "status": "measured",
+    "period": 25.51959360618553,
+    "period_err": 0.027596169415478437,
+    "e": 0.979999999998411,
+    "a0_mas": 0.8129732765459462,
+    "plx": 7.600798239725751,
+    "dchi2": 503.4576687730472,
+    "shuffle_max_dchi2": 203.87282504910348,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 74
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2257.91,
+     "gaia_significance": 6.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.4533579,
+     null,
+     0.07169873,
+     0.40001303
+    ]
+   ],
+   "refit": {
+    "source_id": "3159707147889776768",
+    "n_passes": 90,
+    "baseline_d": 1732.5800804691658,
+    "status": "measured",
+    "period": 7157.919652260373,
+    "period_err": 99.75184699614937,
+    "e": 0.6581449942380692,
+    "a0_mas": 9.47355808884058,
+    "plx": 7.550252951422655,
+    "dchi2": 469.28258981964234,
+    "shuffle_max_dchi2": 195.1696169814764,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 49
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 21.12,
+   "proj_au": 2763,
+   "dist_pc": 130.8,
+   "parallax_sigma": 0.89,
+   "dv_tan": 0.41,
+   "v_esc": 1.32,
+   "deblended": [
+    0.03,
+    0.29
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-015",
+  "star_a": "3248342177520281984",
+  "star_b": "3248342216175515264",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 7.12,
+     "gaia_significance": 43.3,
+     "status": "SOLID",
+     "why": "Gaia significance 43",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.86947167,
+     null,
+     0.18342088,
+     null
+    ],
+    [
+     1.0586675,
+     null,
+     0.31942105,
+     0.39715514
+    ]
+   ],
+   "refit": {
+    "source_id": "3248342177520281984",
+    "n_passes": 73,
+    "baseline_d": 1847.0651451410206,
+    "status": "measured",
+    "period": 22.65986465423922,
+    "period_err": 0.011595411013256559,
+    "e": 0.9799999999999319,
+    "a0_mas": 1.4949363209444193,
+    "plx": 5.565090587056644,
+    "dchi2": 342.08977412098574,
+    "shuffle_max_dchi2": 195.93274447275002,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 38
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 571.91,
+     "gaia_significance": 51.3,
+     "status": "SOLID",
+     "why": "our refit 573.6 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.5697679,
+     null,
+     0.15573126,
+     0.4489225
+    ]
+   ],
+   "refit": {
+    "source_id": "3248342216175515264",
+    "n_passes": 73,
+    "baseline_d": 1847.0651377681786,
+    "status": "measured",
+    "period": 573.579770649842,
+    "period_err": 4.394678094473085,
+    "e": 0.4016840861306748,
+    "a0_mas": 1.5541849211646765,
+    "plx": 5.48613427004527,
+    "dchi2": 562.5910189722129,
+    "shuffle_max_dchi2": 229.16937240393617,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 38
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 21.1,
+   "proj_au": 3801,
+   "dist_pc": 180.2,
+   "parallax_sigma": 1.27,
+   "dv_tan": 0.69,
+   "v_esc": 1.03,
+   "deblended": [
+    0.13,
+    0.15
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-016",
+  "star_a": "3249623559539171840",
+  "star_b": "3249623525179433600",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 113.21,
+     "gaia_significance": 8.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.5281628,
+     null,
+     0.043036167,
+     0.4777338
+    ]
+   ],
+   "refit": {
+    "source_id": "3249623559539171840",
+    "n_passes": 80,
+    "baseline_d": 1843.8868839957179,
+    "status": "measured",
+    "period": 115.06631384138095,
+    "period_err": 0.40884779065245297,
+    "e": 0.9799999999996462,
+    "a0_mas": 0.5514675905192271,
+    "plx": 7.346688240462176,
+    "dchi2": 178.85034540312208,
+    "shuffle_max_dchi2": 97.8240552148132,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 54
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1190.14,
+     "gaia_significance": 34.3,
+     "status": "SOLID",
+     "why": "our refit 1192.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.49255696,
+     null,
+     0.09496649,
+     0.4020586
+    ]
+   ],
+   "refit": {
+    "source_id": "3249623525179433600",
+    "n_passes": 78,
+    "baseline_d": 1843.886884207745,
+    "status": "measured",
+    "period": 1192.229525717065,
+    "period_err": 9.812640148078566,
+    "e": 0.5586975786926786,
+    "a0_mas": 2.3431598307183132,
+    "plx": 7.359947864239029,
+    "dchi2": 838.700235885242,
+    "shuffle_max_dchi2": 328.2654297420888,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 53
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 7.09,
+   "proj_au": 968,
+   "dist_pc": 136.4,
+   "parallax_sigma": 1.04,
+   "dv_tan": 1.29,
+   "v_esc": 1.67,
+   "deblended": [
+    0.1,
+    0.05
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-017",
+  "star_a": "3468255463832341888",
+  "star_b": "3468255463832341632",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 535.32,
+     "gaia_significance": 72.5,
+     "status": "SOLID",
+     "why": "our refit 535.5 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.94310546,
+     null,
+     0.23162347,
+     1.0103278
+    ]
+   ],
+   "refit": {
+    "source_id": "3468255463832341888",
+    "n_passes": 67,
+    "baseline_d": 1812.2628642009388,
+    "status": "measured",
+    "period": 535.4560007614275,
+    "period_err": 4.357861840326638,
+    "e": 0.3338917254132749,
+    "a0_mas": 2.108640143795157,
+    "plx": 7.790796564772574,
+    "dchi2": 578.3574205110077,
+    "shuffle_max_dchi2": 260.5439765690485,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 49
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2140.53,
+     "gaia_significance": 66.9,
+     "status": "SOLID",
+     "why": "our refit 2191.4 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.9392036,
+     0.32376033,
+     0.28999496,
+     0.35917014
+    ]
+   ],
+   "refit": {
+    "source_id": "3468255463832341632",
+    "n_passes": 67,
+    "baseline_d": 1812.2628731414359,
+    "status": "measured",
+    "period": 2191.358622593373,
+    "period_err": 613.8499175621857,
+    "e": 0.34938719967468806,
+    "a0_mas": 6.271250369233363,
+    "plx": 7.781860765471482,
+    "dchi2": 733.0613305133876,
+    "shuffle_max_dchi2": 308.17438714731327,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 61
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 26.24,
+   "proj_au": 3365,
+   "dist_pc": 128.2,
+   "parallax_sigma": 1.17,
+   "dv_tan": 0.89,
+   "v_esc": 1.22,
+   "deblended": [
+    0.03,
+    0.5
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-018",
+  "star_a": "3543504944422004608",
+  "star_b": "3543504944422004864",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 396.7,
+     "gaia_significance": 11.9,
+     "status": "SOLID",
+     "why": "our refit 398.4 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.5085234,
+     null,
+     0.039593987,
+     0.45734546
+    ]
+   ],
+   "refit": {
+    "source_id": "3543504944422004608",
+    "n_passes": 58,
+    "baseline_d": 1894.221544825034,
+    "status": "measured",
+    "period": 398.3956115232324,
+    "period_err": 2.8866890953643485,
+    "e": 0.5746715719977912,
+    "a0_mas": 0.46171067707929386,
+    "plx": 6.701071623456629,
+    "dchi2": 343.4972625696247,
+    "shuffle_max_dchi2": 210.23958001393294,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 46
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 165.12,
+     "gaia_significance": 2.9,
+     "status": "SOLID",
+     "why": "our refit 165.7 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "3543504944422004864",
+    "n_passes": 59,
+    "baseline_d": 1894.2215448888355,
+    "status": "measured",
+    "period": 165.67359919706945,
+    "period_err": 0.9581449575196703,
+    "e": 0.3391904442319218,
+    "a0_mas": 0.4455731628364446,
+    "plx": 6.566238536698164,
+    "dchi2": 116.57580051549684,
+    "shuffle_max_dchi2": 71.17326756901537,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 44
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {},
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-019",
+  "star_a": "3677548090589504512",
+  "star_b": "3677548090589505152",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 758.64,
+     "gaia_significance": 162.8,
+     "status": "SOLID",
+     "why": "our refit 767.4 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.3702799,
+     0.42984846,
+     0.38602328,
+     0.47468948
+    ]
+   ],
+   "refit": {
+    "source_id": "3677548090589504512",
+    "n_passes": 42,
+    "baseline_d": 1821.8404963533385,
+    "status": "measured",
+    "period": 767.4372907405414,
+    "period_err": 14.022686521002807,
+    "e": 0.10377686586850414,
+    "a0_mas": 4.679895849141955,
+    "plx": 9.835934105404714,
+    "dchi2": 358.8419706912023,
+    "shuffle_max_dchi2": 197.19410831585336,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 69
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 25.4,
+     "gaia_significance": 3.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.6287245,
+     null,
+     0.019823097,
+     0.5078764
+    ]
+   ],
+   "refit": {
+    "source_id": "3677548090589505152",
+    "n_passes": 43,
+    "baseline_d": 1686.196521818085,
+    "status": "measured",
+    "period": 21.233120315271275,
+    "period_err": 0.03656788811837243,
+    "e": 0.9799999999991577,
+    "a0_mas": 0.10697783330060211,
+    "plx": 9.871200138272085,
+    "dchi2": 23.23596279691929,
+    "shuffle_max_dchi2": 22.010647138897802,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 41
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 13.44,
+   "proj_au": 1362,
+   "dist_pc": 101.3,
+   "parallax_sigma": 0.11,
+   "dv_tan": 1.41,
+   "v_esc": 1.87,
+   "deblended": [
+    0.0,
+    0.26
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-020",
+  "star_a": "3804439802678353664",
+  "star_b": "3804439806973915136",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 13.6,
+     "gaia_significance": 0.0,
+     "status": "SOLID",
+     "why": "our refit only (Gaia lists no such period)"
+    }
+   ],
+   "masses": [
+    [
+     0.9450214,
+     null,
+     0.09464266,
+     0.8481239
+    ]
+   ],
+   "refit": {
+    "source_id": "3804439802678353664",
+    "n_passes": 46,
+    "baseline_d": 1834.9056845420573,
+    "status": "measured",
+    "period": 13.595348865163539,
+    "period_err": 0.014407565567371189,
+    "e": 0.7254102680759127,
+    "a0_mas": 0.08351121080835308,
+    "plx": 6.620805792956899,
+    "dchi2": 27.073934968841677,
+    "shuffle_max_dchi2": 25.466211189191608,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 33
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1803.17,
+     "gaia_significance": 3.3,
+     "status": "SOLID",
+     "why": "our refit 1979.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.98268366,
+     null,
+     0.034456052,
+     1.1801476
+    ]
+   ],
+   "refit": {
+    "source_id": "3804439806973915136",
+    "n_passes": 50,
+    "baseline_d": 1868.9014122872613,
+    "status": "measured",
+    "period": 1979.2007097690325,
+    "period_err": 777.8710014642362,
+    "e": 0.5787496453418388,
+    "a0_mas": 1.0547016589608211,
+    "plx": 6.578364083333402,
+    "dchi2": 585.7533100680222,
+    "shuffle_max_dchi2": 342.2713634827637,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 35
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {},
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-021",
+  "star_a": "3855897702772946432",
+  "star_b": "3855897741427820416",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 994.06,
+     "gaia_significance": 27.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.8082731,
+     null,
+     0.038890157,
+     0.729105
+    ]
+   ],
+   "refit": {
+    "source_id": "3855897702772946432",
+    "n_passes": 66,
+    "baseline_d": 1869.9721628982943,
+    "status": "measured",
+    "period": 514129.60601976595,
+    "period_err": 64.73934903910597,
+    "e": 0.9799999999941605,
+    "a0_mas": 186.6605953943195,
+    "plx": 9.689996660665901,
+    "dchi2": 583.5028293239355,
+    "shuffle_max_dchi2": 228.6134883710169,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 52
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 324.72,
+     "gaia_significance": 165.9,
+     "status": "SOLID",
+     "why": "our refit 324.7 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.9383561,
+     null,
+     0.5333438,
+     0.8980095
+    ]
+   ],
+   "refit": {
+    "source_id": "3855897741427820416",
+    "n_passes": 65,
+    "baseline_d": 1869.9721570230129,
+    "status": "measured",
+    "period": 324.6724789135496,
+    "period_err": 1.8941980264293297,
+    "e": 0.1248394612488238,
+    "a0_mas": 3.815802694340237,
+    "plx": 9.699355722460615,
+    "dchi2": 611.9223594016552,
+    "shuffle_max_dchi2": 259.3327981722489,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 51
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 25.7,
+   "proj_au": 2648,
+   "dist_pc": 103.0,
+   "parallax_sigma": 0.74,
+   "dv_tan": 0.27,
+   "v_esc": 1.38,
+   "deblended": [
+    0.03,
+    0.0
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-022",
+  "star_a": "4173255138379329280",
+  "star_b": "4173255138381749376",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 1650.27,
+     "gaia_significance": 0.0,
+     "status": "SOLID",
+     "why": "our refit only (Gaia lists no such period)"
+    }
+   ],
+   "masses": [
+    [
+     0.66469216,
+     null,
+     0.04486475,
+     0.70781165
+    ]
+   ],
+   "refit": {
+    "source_id": "4173255138379329280",
+    "n_passes": 66,
+    "baseline_d": 1664.6415135226162,
+    "status": "measured",
+    "period": 1650.2665875066912,
+    "period_err": 290.6594148934767,
+    "e": 0.45438835144251116,
+    "a0_mas": 0.9662295137859798,
+    "plx": 7.808514915196802,
+    "dchi2": 520.3547793961043,
+    "shuffle_max_dchi2": 224.83325966937758,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 62
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 103.17,
+     "gaia_significance": 51.7,
+     "status": "SOLID",
+     "why": "our refit 103.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.73958236,
+     0.21662173,
+     0.18911633,
+     0.24265797
+    ]
+   ],
+   "refit": {
+    "source_id": "4173255138381749376",
+    "n_passes": 66,
+    "baseline_d": 1658.6882215681512,
+    "status": "measured",
+    "period": 103.20758634595211,
+    "period_err": 0.1883751026825398,
+    "e": 0.4519801141784704,
+    "a0_mas": 0.8151690387663637,
+    "plx": 7.805258920654603,
+    "dchi2": 547.0397453416564,
+    "shuffle_max_dchi2": 208.54396688037673,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 49
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 3.37,
+   "proj_au": 433,
+   "dist_pc": 128.4,
+   "parallax_sigma": 1.99,
+   "dv_tan": 0.26,
+   "v_esc": 2.86,
+   "deblended": [
+    0.68,
+    0.4
+   ]
+  },
+  "grade": "Doubtful: velocity_clean"
+ },
+ {
+  "id": "SWM-023",
+  "star_a": "4332825066191090560",
+  "star_b": "4332824963111875584",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 38.14,
+     "gaia_significance": 3.9,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.8053425,
+     null,
+     0.089444384,
+     0.18176208
+    ]
+   ],
+   "refit": {
+    "source_id": "4332825066191090560",
+    "n_passes": 59,
+    "baseline_d": 1688.7823693981857,
+    "status": "measured",
+    "period": 1270.7734015320689,
+    "period_err": 6.9075319361155545,
+    "e": 0.9534617381681416,
+    "a0_mas": 1.3564002945646811,
+    "plx": 9.035771851872942,
+    "dchi2": 235.07656313817583,
+    "shuffle_max_dchi2": 141.81615482168078,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 45
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 34.65,
+     "gaia_significance": 28.5,
+     "status": "SOLID",
+     "why": "our refit 34.7 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.9119375,
+     0.5653481,
+     0.44796875,
+     0.767117
+    ]
+   ],
+   "refit": {
+    "source_id": "4332824963111875584",
+    "n_passes": 61,
+    "baseline_d": 1688.782437576591,
+    "status": "measured",
+    "period": 34.654821502389005,
+    "period_err": 0.018912095256294646,
+    "e": 0.31889124191914175,
+    "a0_mas": 0.5347049181811498,
+    "plx": 8.897328886683567,
+    "dchi2": 436.12412304072024,
+    "shuffle_max_dchi2": 218.3690270064621,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 50
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 10.02,
+   "proj_au": 1125,
+   "dist_pc": 112.3,
+   "parallax_sigma": 1.65,
+   "dv_tan": 3.71,
+   "v_esc": 1.95,
+   "deblended": [
+    0.26,
+    0.11
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "SWM-024",
+  "star_a": "4426450714681115520",
+  "star_b": "4426450714681115904",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1910.46,
+     "gaia_significance": 4.0,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.39393184,
+     null,
+     0.05992533,
+     0.5245525
+    ]
+   ],
+   "refit": {
+    "source_id": "4426450714681115520",
+    "n_passes": 60,
+    "baseline_d": 1845.242719143605,
+    "status": "measured",
+    "period": 4567.864346121955,
+    "period_err": 42.86401993584457,
+    "e": 0.5811432584746502,
+    "a0_mas": 18.341621160686383,
+    "plx": 21.00662228872226,
+    "dchi2": 547.284304099079,
+    "shuffle_max_dchi2": 238.86063383045823,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 71
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 5.1,
+     "gaia_significance": 22.0,
+     "status": "SOLID",
+     "why": "Gaia significance 22",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.4427153,
+     0.2249203,
+     0.19064675,
+     0.2637353
+    ]
+   ],
+   "refit": {
+    "source_id": "4426450714681115904",
+    "n_passes": 60,
+    "baseline_d": 1845.316704317857,
+    "status": "measured",
+    "period": 12.724025459478502,
+    "period_err": 0.006777832934108484,
+    "e": 0.3754867551374812,
+    "a0_mas": 0.1849328018135706,
+    "plx": 20.88997102289683,
+    "dchi2": 119.24193510282907,
+    "shuffle_max_dchi2": 123.32924619120632,
+    "n_shuffle": 60,
+    "beats_shuffles": false,
+    "orbit_recovered": false,
+    "kind": "nothing beyond a straight line",
+    "seconds": 44
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 16.54,
+   "proj_au": 791,
+   "dist_pc": 47.9,
+   "parallax_sigma": 0.2,
+   "dv_tan": 1.24,
+   "v_esc": 1.74,
+   "deblended": [
+    0.32,
+    0.25
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-025",
+  "star_a": "4471050479718155904",
+  "star_b": "4471050479718159232",
+  "stars_solid": 4,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 47.43,
+     "gaia_significance": 12.9,
+     "status": "POSSIBLE",
+     "why": "Gaia 47 d, our refit 262 d disagree by more than 15%",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.92616856,
+     0.8514272,
+     0.7664391,
+     0.9373393
+    ],
+    [
+     1.7775958,
+     null,
+     0.28084576,
+     0.3276956
+    ]
+   ],
+   "refit": {
+    "source_id": "4471050479718155904",
+    "n_passes": 72,
+    "baseline_d": 1690.646175238399,
+    "status": "measured",
+    "period": 262.0861213666011,
+    "period_err": 1.1380677285778873,
+    "e": 0.5640943141563555,
+    "a0_mas": 1.3292217469801362,
+    "plx": 9.957333359642417,
+    "dchi2": 563.6326376944954,
+    "shuffle_max_dchi2": 219.17223322253193,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 37
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1314.73,
+     "gaia_significance": 274.6,
+     "status": "SOLID",
+     "why": "our refit 1317.6 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.59101576,
+     null,
+     0.16302031,
+     0.46635842
+    ]
+   ],
+   "refit": {
+    "source_id": "4471050479718159232",
+    "n_passes": 72,
+    "baseline_d": 1690.6461797733643,
+    "status": "measured",
+    "period": 1317.622818555864,
+    "period_err": 35.045647913620925,
+    "e": 0.19431894340475742,
+    "a0_mas": 4.746029572800986,
+    "plx": 9.889484247904022,
+    "dchi2": 874.1761340401894,
+    "shuffle_max_dchi2": 338.41324895795657,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 36
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 23.41,
+   "proj_au": 2367,
+   "dist_pc": 101.1,
+   "parallax_sigma": 0.28,
+   "dv_tan": 1.06,
+   "v_esc": 1.5,
+   "deblended": [
+    0.21
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-026",
+  "star_a": "4601925245687694208",
+  "star_b": "4601925314407171968",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 434.67,
+     "gaia_significance": 21.7,
+     "status": "SOLID",
+     "why": "our refit 442.3 d beats all shuffles",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.66612566,
+     null,
+     0.1878692,
+     0.64288837
+    ]
+   ],
+   "refit": {
+    "source_id": "4601925245687694208",
+    "n_passes": 90,
+    "baseline_d": 1894.9659863007373,
+    "status": "measured",
+    "period": 442.2825426271233,
+    "period_err": 4.459435643871186,
+    "e": 0.0627826656215921,
+    "a0_mas": 2.3956690543075063,
+    "plx": 8.688201029987958,
+    "dchi2": 544.1267236792432,
+    "shuffle_max_dchi2": 253.08195810486404,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 56
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2667.05,
+     "gaia_significance": 19.2,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2980369,
+     null,
+     0.64158815,
+     1.8938881
+    ]
+   ],
+   "refit": {
+    "source_id": "4601925314407171968",
+    "n_passes": 90,
+    "baseline_d": 1894.9659864704,
+    "status": "measured",
+    "period": 2979.4642729075945,
+    "period_err": 577.8576974825154,
+    "e": 0.9459875744839732,
+    "a0_mas": 15.003218882479345,
+    "plx": 8.773434627588767,
+    "dchi2": 1087.8665897821438,
+    "shuffle_max_dchi2": 360.5541985686382,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 58
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 26.97,
+   "proj_au": 3238,
+   "dist_pc": 120.1,
+   "parallax_sigma": 2.22,
+   "dv_tan": 4.1,
+   "v_esc": 1.41,
+   "deblended": [
+    0.05,
+    0.07
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "SWM-027",
+  "star_a": "4742712555663152128",
+  "star_b": "4742712555663152000",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 186.89,
+     "gaia_significance": 1.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "4742712555663152128",
+    "n_passes": 72,
+    "baseline_d": 1902.9928961886492,
+    "status": "measured",
+    "period": 187.89050684202363,
+    "period_err": 0.3913597496082412,
+    "e": 0.9799999999999934,
+    "a0_mas": 1.891426497819946,
+    "plx": 6.825456357444767,
+    "dchi2": 407.0125696728992,
+    "shuffle_max_dchi2": 174.92235735965482,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 52
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 318.92,
+     "gaia_significance": 51.0,
+     "status": "SOLID",
+     "why": "our refit 319.1 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0221381,
+     0.26396602,
+     0.24233453,
+     0.2854278
+    ]
+   ],
+   "refit": {
+    "source_id": "4742712555663152000",
+    "n_passes": 80,
+    "baseline_d": 1902.9928944985188,
+    "status": "measured",
+    "period": 319.07990385567854,
+    "period_err": 1.3927054521059763,
+    "e": 0.4553715251491067,
+    "a0_mas": 0.7203220549210901,
+    "plx": 6.835795607437798,
+    "dchi2": 643.3573891163253,
+    "shuffle_max_dchi2": 211.40928347842816,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 64
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 4.64,
+   "proj_au": 681,
+   "dist_pc": 146.7,
+   "parallax_sigma": 0.6,
+   "dv_tan": 1.26,
+   "v_esc": 2.28,
+   "deblended": [
+    0.15,
+    0.12
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-028",
+  "star_a": "4954464819997360896",
+  "star_b": "4954464854357099520",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 6401.13,
+     "gaia_significance": 2.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "4954464819997360896",
+    "n_passes": 100,
+    "baseline_d": 1840.0940306000844,
+    "status": "measured",
+    "period": 6097.337428953072,
+    "period_err": 0.2072985769935803,
+    "e": 0.6908041396154968,
+    "a0_mas": 5.451475982578611,
+    "plx": 7.535097971939478,
+    "dchi2": 1077.7996493299802,
+    "shuffle_max_dchi2": 310.88856082021937,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 56
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 3168.9,
+     "gaia_significance": 4.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.809071,
+     null,
+     0.27511042,
+     0.92354256
+    ]
+   ],
+   "refit": {
+    "source_id": "4954464854357099520",
+    "n_passes": 99,
+    "baseline_d": 1839.5127611090843,
+    "status": "measured",
+    "period": 8167.815560030828,
+    "period_err": 34.914562728435065,
+    "e": 0.6812072529810184,
+    "a0_mas": 19.122913599122704,
+    "plx": 7.536437392701669,
+    "dchi2": 923.830119491234,
+    "shuffle_max_dchi2": 259.866831126418,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 48
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 8.44,
+   "proj_au": 1101,
+   "dist_pc": 130.5,
+   "parallax_sigma": 2.06,
+   "dv_tan": 2.98,
+   "v_esc": 1.79,
+   "deblended": [
+    0.24,
+    0.11
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "SWM-029",
+  "star_a": "4978130467754999168",
+  "star_b": "4978130467754999040",
+  "stars_solid": 4,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 4.58,
+     "gaia_significance": 6.3,
+     "status": "POSSIBLE",
+     "why": "Gaia 5 d, our refit 2029 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 1973.27,
+     "gaia_significance": 20.5,
+     "status": "SOLID",
+     "why": "our refit 2028.9 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.94145393,
+     null,
+     0.07434151,
+     0.090303846
+    ],
+    [
+     0.54929477,
+     null,
+     0.31591114,
+     0.9489583
+    ]
+   ],
+   "refit": {
+    "source_id": "4978130467754999168",
+    "n_passes": 143,
+    "baseline_d": 1891.5510505858078,
+    "status": "measured",
+    "period": 2028.8609249135297,
+    "period_err": 235.7996462072196,
+    "e": 0.19190511362967108,
+    "a0_mas": 1.8846989561248948,
+    "plx": 7.514683801488497,
+    "dchi2": 1280.3799743021,
+    "shuffle_max_dchi2": 303.2044907457249,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 57
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 915.15,
+     "gaia_significance": 273.6,
+     "status": "SOLID",
+     "why": "our refit 911.4 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.5999148,
+     0.40293217,
+     0.38901284,
+     0.41665986
+    ]
+   ],
+   "refit": {
+    "source_id": "4978130467754999040",
+    "n_passes": 144,
+    "baseline_d": 1891.5510505075945,
+    "status": "measured",
+    "period": 911.3684952630935,
+    "period_err": 10.98120036801772,
+    "e": 0.1468045257603359,
+    "a0_mas": 3.5248616257330703,
+    "plx": 7.490426719199478,
+    "dchi2": 1276.168916515641,
+    "shuffle_max_dchi2": 271.7720030763887,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 89
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 7.25,
+   "proj_au": 966,
+   "dist_pc": 133.2,
+   "parallax_sigma": 1.46,
+   "dv_tan": 1.42,
+   "v_esc": 2.42,
+   "deblended": [
+    0.11,
+    0.0
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-030",
+  "star_a": "5092675905509776000",
+  "star_b": "5092675905509775872",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1917.67,
+     "gaia_significance": 1.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "5092675905509776000",
+    "n_passes": 116,
+    "baseline_d": 1743.6203901711763,
+    "status": "measured",
+    "period": 1577947.472719912,
+    "period_err": 0.1476941871251627,
+    "e": 0.9799999999733718,
+    "a0_mas": 613.1130182900247,
+    "plx": 6.259041562394552,
+    "dchi2": 1168.3728844403713,
+    "shuffle_max_dchi2": 292.42232772451143,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 41
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1280.73,
+     "gaia_significance": 84.9,
+     "status": "SOLID",
+     "why": "our refit 1270.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.6667567,
+     null,
+     0.13425453,
+     0.62806517
+    ]
+   ],
+   "refit": {
+    "source_id": "5092675905509775872",
+    "n_passes": 116,
+    "baseline_d": 1838.1255559724284,
+    "status": "measured",
+    "period": 1270.1627192761252,
+    "period_err": 37.69668925775203,
+    "e": 0.6601590107847941,
+    "a0_mas": 2.0619746657419626,
+    "plx": 6.247025249772948,
+    "dchi2": 525.5551217182717,
+    "shuffle_max_dchi2": 255.2984860583348,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 41
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 7.34,
+   "proj_au": 1171,
+   "dist_pc": 159.5,
+   "parallax_sigma": 0.19,
+   "dv_tan": 2.27,
+   "v_esc": 1.74,
+   "deblended": [
+    0.17,
+    0.17
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "SWM-031",
+  "star_a": "5330711239397558528",
+  "star_b": "5330711200738182912",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 25.42,
+     "gaia_significance": 6.2,
+     "status": "POSSIBLE",
+     "why": "Gaia 25 d, our refit 2231 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 2142.07,
+     "gaia_significance": 31.2,
+     "status": "SOLID",
+     "why": "our refit 2230.7 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.66655636,
+     null,
+     0.18672098,
+     1.04557
+    ],
+    [
+     0.8989938,
+     null,
+     0.34816682,
+     0.37814778
+    ]
+   ],
+   "refit": {
+    "source_id": "5330711239397558528",
+    "n_passes": 92,
+    "baseline_d": 1891.963267643965,
+    "status": "measured",
+    "period": 2230.666977126618,
+    "period_err": 588.6602170187914,
+    "e": 0.14041578548168576,
+    "a0_mas": 6.163417910280926,
+    "plx": 5.907850092488631,
+    "dchi2": 802.5590820663866,
+    "shuffle_max_dchi2": 277.83873838908073,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 55
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 873.68,
+     "gaia_significance": 0.9,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "5330711200738182912",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 6
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 29.86,
+   "proj_au": 5079,
+   "dist_pc": 170.1,
+   "parallax_sigma": 0.98,
+   "dv_tan": 0.3,
+   "v_esc": 0.84,
+   "deblended": [
+    0.21,
+    0.2
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-032",
+  "star_a": "5434238123230465664",
+  "star_b": "5434238127534396416",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 14.22,
+     "gaia_significance": 3.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.8440282,
+     null,
+     0.11572184,
+     1.1343906
+    ]
+   ],
+   "refit": {
+    "source_id": "5434238123230465664",
+    "n_passes": 218,
+    "baseline_d": 1873.6174387523317,
+    "status": "measured",
+    "period": 103.16958939721391,
+    "period_err": 0.5212740214775105,
+    "e": 0.9799999999999415,
+    "a0_mas": 0.09266070965317874,
+    "plx": 11.145091472230959,
+    "dchi2": 86.5559601261806,
+    "shuffle_max_dchi2": 68.28146215358379,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 84
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 744.91,
+     "gaia_significance": 4.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "5434238127534396416",
+    "n_passes": 182,
+    "baseline_d": 1873.6174344636495,
+    "status": "measured",
+    "period": 760.5478996391872,
+    "period_err": 8.984660596064895,
+    "e": 0.9799999999998892,
+    "a0_mas": 2.986903578442678,
+    "plx": 11.072053232722837,
+    "dchi2": 815.6527461604818,
+    "shuffle_max_dchi2": 244.08860440077433,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 63
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "fail",
+   "same_distance": "fail",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 1.3,
+   "proj_au": 119,
+   "dist_pc": 91.0,
+   "parallax_sigma": 6.82,
+   "dv_tan": 1.67,
+   "v_esc": 5.47,
+   "deblended": [
+    0.91,
+    1.0
+   ]
+  },
+  "grade": "Doubtful: separation, same_distance, velocity_clean"
+ },
+ {
+  "id": "SWM-033",
+  "star_a": "5454334691822546944",
+  "star_b": "5454334691822547584",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1768.76,
+     "gaia_significance": 140.2,
+     "status": "SOLID",
+     "why": "our refit 1805.7 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8007338,
+     0.39898378,
+     0.34093842,
+     0.4605333
+    ]
+   ],
+   "refit": {
+    "source_id": "5454334691822546944",
+    "n_passes": 99,
+    "baseline_d": 1894.5446597569216,
+    "status": "measured",
+    "period": 1805.6776779952756,
+    "period_err": 159.60802737624414,
+    "e": 0.16995929260546455,
+    "a0_mas": 5.851089112892567,
+    "plx": 5.529309836835262,
+    "dchi2": 868.5983494151034,
+    "shuffle_max_dchi2": 231.41195631930725,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 56
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 3557.5,
+     "gaia_significance": 10.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.716496,
+     null,
+     0.35532698,
+     0.822493
+    ]
+   ],
+   "refit": {
+    "source_id": "5454334691822547584",
+    "n_passes": 90,
+    "baseline_d": 1894.5446704244011,
+    "status": "measured",
+    "period": 3443.141708517231,
+    "period_err": 2837.0599998961065,
+    "e": 0.4630768078070872,
+    "a0_mas": 8.605324407738886,
+    "plx": 5.51222097889616,
+    "dchi2": 851.9966567673479,
+    "shuffle_max_dchi2": 272.42553969067956,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 49
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.01,
+   "dv_3d": 3.63,
+   "sep_arcsec": 6.52,
+   "proj_au": 1183,
+   "dist_pc": 181.5,
+   "parallax_sigma": 1.14,
+   "dv_tan": 3.02,
+   "v_esc": 1.94,
+   "deblended": [
+    0.12,
+    0.15
+   ]
+  },
+  "grade": "Doubtful: bound_sideways, bound_3d"
+ },
+ {
+  "id": "SWM-034",
+  "star_a": "5516612061226065280",
+  "star_b": "5516612061226066560",
+  "stars_solid": 4,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 101.65,
+     "gaia_significance": 7.1,
+     "status": "POSSIBLE",
+     "why": "Gaia 102 d, our refit 1829 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 1858.48,
+     "gaia_significance": 16.2,
+     "status": "SOLID",
+     "why": "our refit 1829.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     2.484663,
+     null,
+     0.6278599,
+     0.6921498
+    ],
+    [
+     1.758322,
+     null,
+     0.596022,
+     2.9904578
+    ]
+   ],
+   "refit": {
+    "source_id": "5516612061226065280",
+    "n_passes": 89,
+    "baseline_d": 1891.8605085660572,
+    "status": "measured",
+    "period": 1829.1809486478792,
+    "period_err": 186.16541848110285,
+    "e": 0.10412450174917526,
+    "a0_mas": 0.7101772016136877,
+    "plx": 0.7978061825906755,
+    "dchi2": 709.9354159274752,
+    "shuffle_max_dchi2": 213.36741559341436,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 76
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1136.2,
+     "gaia_significance": 87.9,
+     "status": "SOLID",
+     "why": "our refit 1136.0 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.4536223,
+     null,
+     0.68083,
+     1.8346266
+    ]
+   ],
+   "refit": {
+    "source_id": "5516612061226066560",
+    "n_passes": 92,
+    "baseline_d": 1891.8605079673575,
+    "status": "measured",
+    "period": 1136.0059919227294,
+    "period_err": 12.9883618700569,
+    "e": 0.10596876858974867,
+    "a0_mas": 0.7236038068663173,
+    "plx": 0.7317477998532235,
+    "dchi2": 727.7066188796756,
+    "shuffle_max_dchi2": 215.90179728954695,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 51
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 12.21,
+   "proj_au": 15985,
+   "dist_pc": 1309.2,
+   "parallax_sigma": 6.67,
+   "dv_tan": 4.5,
+   "v_esc": 0.83,
+   "deblended": [
+    0.27,
+    0.35
+   ]
+  },
+  "grade": "Doubtful: same_distance, bound_sideways"
+ },
+ {
+  "id": "SWM-035",
+  "star_a": "5708089326834934656",
+  "star_b": "5708089331130238208",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 347.69,
+     "gaia_significance": 5.8,
+     "status": "SOLID",
+     "why": "our refit 349.2 d beats all shuffles",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.45519692,
+     null,
+     0.020265054,
+     0.40064517
+    ]
+   ],
+   "refit": {
+    "source_id": "5708089326834934656",
+    "n_passes": 62,
+    "baseline_d": 1861.6960966723243,
+    "status": "measured",
+    "period": 349.21086087487504,
+    "period_err": 4.054823349122843,
+    "e": 0.6660085180218165,
+    "a0_mas": 0.34167404738144014,
+    "plx": 9.663993140520585,
+    "dchi2": 185.8336071875347,
+    "shuffle_max_dchi2": 154.45469228436315,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 35
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 29.34,
+     "gaia_significance": 32.8,
+     "status": "SOLID",
+     "why": "our refit 29.3 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0774812,
+     0.4395449,
+     0.41355747,
+     0.46466622
+    ]
+   ],
+   "refit": {
+    "source_id": "5708089331130238208",
+    "n_passes": 62,
+    "baseline_d": 1861.6960957376166,
+    "status": "measured",
+    "period": 29.348012017104725,
+    "period_err": 0.013401303340175131,
+    "e": 0.4068086481647355,
+    "a0_mas": 0.618133270534186,
+    "plx": 9.689752523285929,
+    "dchi2": 454.47028008954436,
+    "shuffle_max_dchi2": 214.40418204907456,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 37
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 7.25,
+   "proj_au": 753,
+   "dist_pc": 103.9,
+   "parallax_sigma": 1.49,
+   "dv_tan": 1.8,
+   "v_esc": 2.27,
+   "deblended": [
+    0.06,
+    0.31
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-036",
+  "star_a": "5877035438834451968",
+  "star_b": "5877035443158194432",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2306.35,
+     "gaia_significance": 3.0,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.7989089,
+     null,
+     0.13112576,
+     0.85539085
+    ]
+   ],
+   "refit": {
+    "source_id": "5877035438834451968",
+    "n_passes": 118,
+    "baseline_d": 1816.6181898611528,
+    "status": "measured",
+    "period": 6375.404916410638,
+    "period_err": 44.897312452500366,
+    "e": 0.4529535966933118,
+    "a0_mas": 16.04570050418472,
+    "plx": 6.990223165423252,
+    "dchi2": 1030.625268799227,
+    "shuffle_max_dchi2": 250.8529467531722,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 58
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2509.97,
+     "gaia_significance": 5.5,
+     "status": "SOLID",
+     "why": "our refit 2447.6 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.57528436,
+     null,
+     0.05597098,
+     0.502833
+    ]
+   ],
+   "refit": {
+    "source_id": "5877035443158194432",
+    "n_passes": 113,
+    "baseline_d": 1816.6182157113583,
+    "status": "measured",
+    "period": 2447.640663455905,
+    "period_err": 24.227936507191952,
+    "e": 0.6969551421988753,
+    "a0_mas": 2.0417618683358496,
+    "plx": 7.016936174703975,
+    "dchi2": 910.8981475573681,
+    "shuffle_max_dchi2": 231.16877391513492,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 58
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 19.58,
+   "proj_au": 2794,
+   "dist_pc": 142.7,
+   "parallax_sigma": 0.77,
+   "dv_tan": 2.8,
+   "v_esc": 1.17,
+   "deblended": [
+    0.33,
+    0.65
+   ]
+  },
+  "grade": "Doubtful: bound_sideways, velocity_clean"
+ },
+ {
+  "id": "SWM-037",
+  "star_a": "5926609497551280512",
+  "star_b": "5926609497551280640",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 2941.41,
+     "gaia_significance": 35.3,
+     "status": "SOLID",
+     "why": "Gaia significance 35",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.7865289,
+     null,
+     0.31461343,
+     0.7611987
+    ]
+   ],
+   "refit": {
+    "source_id": "5926609497551280512",
+    "n_passes": 78,
+    "baseline_d": 1503.4304422260677,
+    "status": "measured",
+    "period": 2533.0925540748426,
+    "period_err": 1140.529478789973,
+    "e": 0.7053056452526671,
+    "a0_mas": 7.876486020161587,
+    "plx": 8.012996000515828,
+    "dchi2": 1125.5486275670303,
+    "shuffle_max_dchi2": 458.0164474058489,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 62
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1.34,
+     "gaia_significance": 8.2,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1559135,
+     null,
+     0.57542306,
+     2.9614213
+    ]
+   ],
+   "refit": {
+    "source_id": "5926609497551280640",
+    "n_passes": 84,
+    "baseline_d": 1690.5053096018717,
+    "status": "measured",
+    "period": 30.24100037354065,
+    "period_err": 0.06153887517329295,
+    "e": 0.9799999999999812,
+    "a0_mas": 0.3836764696103049,
+    "plx": 8.049369983850317,
+    "dchi2": 77.10665639415393,
+    "shuffle_max_dchi2": 89.37363191187174,
+    "n_shuffle": 60,
+    "beats_shuffles": false,
+    "orbit_recovered": false,
+    "kind": "nothing beyond a straight line",
+    "seconds": 52
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 26.14,
+   "proj_au": 3255,
+   "dist_pc": 124.5,
+   "parallax_sigma": 1.78,
+   "dv_tan": 0.23,
+   "v_esc": 1.52,
+   "deblended": [
+    0.24,
+    0.16
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-038",
+  "star_a": "5958841818358823424",
+  "star_b": "5958841822711026560",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1779.85,
+     "gaia_significance": 130.0,
+     "status": "SOLID",
+     "why": "our refit 1808.6 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.66019934,
+     0.2514539,
+     0.20929934,
+     0.2965323
+    ]
+   ],
+   "refit": {
+    "source_id": "5958841818358823424",
+    "n_passes": 49,
+    "baseline_d": 1828.9001038346462,
+    "status": "measured",
+    "period": 1808.606561492565,
+    "period_err": 175.18118126824427,
+    "e": 0.7827102319696037,
+    "a0_mas": 6.735498505768716,
+    "plx": 8.300233842411396,
+    "dchi2": 382.03664559160654,
+    "shuffle_max_dchi2": 192.6801243150692,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 48
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 637.31,
+     "gaia_significance": 156.5,
+     "status": "SOLID",
+     "why": "our refit 637.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8059499,
+     0.38806596,
+     0.35499245,
+     0.41772878
+    ]
+   ],
+   "refit": {
+    "source_id": "5958841822711026560",
+    "n_passes": 54,
+    "baseline_d": 1828.9001101036483,
+    "status": "measured",
+    "period": 637.2361950029133,
+    "period_err": 6.171138521613182,
+    "e": 0.41025604070880156,
+    "a0_mas": 4.008251284287535,
+    "plx": 8.307971518542907,
+    "dchi2": 492.6281786347174,
+    "shuffle_max_dchi2": 228.18393597455102,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 43
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "pass",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -1.44,
+   "dv_3d": 2.47,
+   "sep_arcsec": 4.02,
+   "proj_au": 483,
+   "dist_pc": 120.3,
+   "parallax_sigma": 1.04,
+   "dv_tan": 2.01,
+   "v_esc": 2.78,
+   "deblended": [
+    0.29,
+    0.06
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-039",
+  "star_a": "5982440400244611328",
+  "star_b": "5982440503323830784",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 4.12,
+     "gaia_significance": 150.3,
+     "status": "SOLID",
+     "why": "Gaia significance 150",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     2.0015943,
+     null,
+     0.18909399,
+     0.27770707
+    ],
+    [
+     1.8633306,
+     null,
+     0.1370626,
+     null
+    ]
+   ],
+   "refit": {
+    "source_id": "5982440400244611328",
+    "n_passes": 98,
+    "baseline_d": 1739.0356859079852,
+    "status": "measured",
+    "period": 37.792363491435545,
+    "period_err": 0.041295207194336415,
+    "e": 0.9799999999999476,
+    "a0_mas": 0.3504806201279629,
+    "plx": 7.47982630237708,
+    "dchi2": 40.67991045856766,
+    "shuffle_max_dchi2": 40.42501211096179,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 76
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 874.69,
+     "gaia_significance": 10.4,
+     "status": "SOLID",
+     "why": "our refit 875.5 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.72383577,
+     null,
+     0.033488303,
+     0.70538235
+    ]
+   ],
+   "refit": {
+    "source_id": "5982440503323830784",
+    "n_passes": 94,
+    "baseline_d": 1739.0356641670269,
+    "status": "measured",
+    "period": 875.5092521885974,
+    "period_err": 10.300883839990579,
+    "e": 0.6345240658638343,
+    "a0_mas": 0.574334853753089,
+    "plx": 7.468481838060078,
+    "dchi2": 682.8480795555425,
+    "shuffle_max_dchi2": 205.5026827367002,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 49
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "pass",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 0.7,
+   "dv_3d": 1.0,
+   "sep_arcsec": 19.66,
+   "proj_au": 2635,
+   "dist_pc": 134.0,
+   "parallax_sigma": 0.85,
+   "dv_tan": 0.71,
+   "v_esc": 1.5,
+   "deblended": [
+    0.0,
+    0.21
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-040",
+  "star_a": "6104630089475244160",
+  "star_b": "6104630089475243520",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2304.63,
+     "gaia_significance": 3.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.5360239,
+     null,
+     0.09393574,
+     0.69201136
+    ]
+   ],
+   "refit": {
+    "source_id": "6104630089475244160",
+    "n_passes": 77,
+    "baseline_d": 1778.0670952904304,
+    "status": "measured",
+    "period": 12012.287507490386,
+    "period_err": 7.20276848208795,
+    "e": 0.9563011777197562,
+    "a0_mas": 12.772570732211582,
+    "plx": 8.173237372333896,
+    "dchi2": 753.1511294128252,
+    "shuffle_max_dchi2": 290.63413864878765,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 39
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 357.03,
+     "gaia_significance": 10.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.2011641,
+     null,
+     0.021757847,
+     0.27537003
+    ]
+   ],
+   "refit": {
+    "source_id": "6104630089475243520",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 1
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 17.78,
+   "proj_au": 2211,
+   "dist_pc": 124.3,
+   "parallax_sigma": 0.73,
+   "dv_tan": 0.84,
+   "v_esc": 1.01,
+   "deblended": [
+    0.18
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-041",
+  "star_a": "6154994525251884032",
+  "star_b": "6154994525250646784",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 547.65,
+     "gaia_significance": 517.4,
+     "status": "SOLID",
+     "why": "our refit 550.3 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.9409855,
+     0.512248,
+     0.4844286,
+     0.5394936
+    ]
+   ],
+   "refit": {
+    "source_id": "6154994525251884032",
+    "n_passes": 78,
+    "baseline_d": 1837.5598306732086,
+    "status": "measured",
+    "period": 550.2537510057285,
+    "period_err": 4.2122246159464565,
+    "e": 0.3618319450668141,
+    "a0_mas": 7.182575692521884,
+    "plx": 13.887876367435211,
+    "dchi2": 747.3134597540586,
+    "shuffle_max_dchi2": 246.2484581457084,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 54
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 641.49,
+     "gaia_significance": 11.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.13417901,
+     null,
+     0.014435443,
+     0.120602034
+    ]
+   ],
+   "refit": {
+    "source_id": "6154994525250646784",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 6
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 7.78,
+   "proj_au": 564,
+   "dist_pc": 72.5,
+   "parallax_sigma": 2.87,
+   "dv_tan": 1.79,
+   "v_esc": 2.28,
+   "deblended": [
+    0.04,
+    0.0
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-042",
+  "star_a": "6225353236386617856",
+  "star_b": "6225353232089225856",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1664.06,
+     "gaia_significance": 10.2,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.82094026,
+     null,
+     0.0810741,
+     0.8008506
+    ]
+   ],
+   "refit": {
+    "source_id": "6225353236386617856",
+    "n_passes": 83,
+    "baseline_d": 1832.805346843554,
+    "status": "measured",
+    "period": 1071471.3203648853,
+    "period_err": 85.97613367638482,
+    "e": 0.9799999997677948,
+    "a0_mas": 774.1830383663435,
+    "plx": 7.9004323525090525,
+    "dchi2": 817.805953679893,
+    "shuffle_max_dchi2": 281.8764782971708,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 51
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 348.39,
+     "gaia_significance": 2.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "6225353232089225856",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 2
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 9.14,
+   "proj_au": 1181,
+   "dist_pc": 129.2,
+   "parallax_sigma": 3.71,
+   "dv_tan": 2.8,
+   "v_esc": 1.73,
+   "deblended": [
+    0.11,
+    0.04
+   ]
+  },
+  "grade": "Doubtful: same_distance, bound_sideways"
+ },
+ {
+  "id": "SWM-043",
+  "star_a": "6234029517006592512",
+  "star_b": "6234029517006594048",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 18.76,
+     "gaia_significance": 5.2,
+     "status": "SOLID",
+     "why": "our refit 18.8 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": {
+    "source_id": "6234029517006592512",
+    "n_passes": 63,
+    "baseline_d": 1732.73445422952,
+    "status": "measured",
+    "period": 18.762394637287432,
+    "period_err": 0.008302968240396225,
+    "e": 0.5250760773840512,
+    "a0_mas": 0.24827358195074814,
+    "plx": 5.6436807385664185,
+    "dchi2": 245.60231550164693,
+    "shuffle_max_dchi2": 121.46767256650347,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 49
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1688.6,
+     "gaia_significance": 15.0,
+     "status": "SOLID",
+     "why": "our refit 1640.3 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.7266634,
+     null,
+     0.056514557,
+     0.8498056
+    ]
+   ],
+   "refit": {
+    "source_id": "6234029517006594048",
+    "n_passes": 61,
+    "baseline_d": 1732.7344506177747,
+    "status": "measured",
+    "period": 1640.2933801409204,
+    "period_err": 149.92795229838083,
+    "e": 0.07141371129898497,
+    "a0_mas": 1.0829618877308602,
+    "plx": 5.650266678730573,
+    "dchi2": 523.7892874971694,
+    "shuffle_max_dchi2": 207.0588718104852,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 43
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 13.53,
+   "proj_au": 2398,
+   "dist_pc": 177.2,
+   "parallax_sigma": 0.8,
+   "dv_tan": 0.45,
+   "v_esc": 1.22,
+   "deblended": [
+    0.0,
+    0.19
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-044",
+  "star_a": "6315103858004162944",
+  "star_b": "6315103858004070272",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 928.84,
+     "gaia_significance": 7.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.13568462,
+     null,
+     0.034133047,
+     0.18189517
+    ]
+   ],
+   "refit": {
+    "source_id": "6315103858004162944",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 2
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2609.88,
+     "gaia_significance": 6.7,
+     "status": "SOLID",
+     "why": "our refit 2369.1 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.86712456,
+     0.041895602,
+     0.04010988,
+     0.043599598
+    ]
+   ],
+   "refit": {
+    "source_id": "6315103858004070272",
+    "n_passes": 54,
+    "baseline_d": 1837.0592389655371,
+    "status": "measured",
+    "period": 2369.090780411225,
+    "period_err": 86.84820554541798,
+    "e": 0.1841595466326845,
+    "a0_mas": 1.3147911773209489,
+    "plx": 8.588782027377258,
+    "dchi2": 480.7731801607062,
+    "shuffle_max_dchi2": 279.843974141459,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 69
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": true,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 18.57,
+   "proj_au": 2145,
+   "dist_pc": 115.5,
+   "parallax_sigma": 1.21,
+   "dv_tan": 0.45,
+   "v_esc": 0.98,
+   "deblended": [
+    0.05,
+    0.07
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "SWM-045",
+  "star_a": "6392803428457142656",
+  "star_b": "6392804150011649408",
+  "stars_solid": 4,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 2981.22,
+     "gaia_significance": 6.1,
+     "status": "POSSIBLE",
+     "why": "Gaia 2981 d, our refit 2165 d disagree by more than 15%",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.6048517,
+     null,
+     0.08838092,
+     0.53172016
+    ]
+   ],
+   "refit": {
+    "source_id": "6392803428457142656",
+    "n_passes": 99,
+    "baseline_d": 1863.2274966502384,
+    "status": "measured",
+    "period": 2164.737182123521,
+    "period_err": 627.3856875421427,
+    "e": 0.7572705482192015,
+    "a0_mas": 2.387238666818684,
+    "plx": 5.618730827259296,
+    "dchi2": 1130.2014961077555,
+    "shuffle_max_dchi2": 375.84634598195896,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 40
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 6.9,
+     "gaia_significance": 102.5,
+     "status": "SOLID",
+     "why": "Gaia significance 102",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.93245465,
+     0.37287864,
+     0.36582893,
+     0.38186312
+    ]
+   ],
+   "refit": {
+    "source_id": "6392804150011649408",
+    "n_passes": 101,
+    "baseline_d": 1863.2274979529132,
+    "status": "measured",
+    "period": 82.14029807449131,
+    "period_err": 0.22328469808286783,
+    "e": 0.9799999999998905,
+    "a0_mas": 0.21303610448938345,
+    "plx": 5.610664400748263,
+    "dchi2": 132.47280362598255,
+    "shuffle_max_dchi2": 101.40532255423963,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 39
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 27.05,
+   "proj_au": 4819,
+   "dist_pc": 178.1,
+   "parallax_sigma": 0.7,
+   "dv_tan": 0.87,
+   "v_esc": 0.9,
+   "deblended": [
+    0.17,
+    0.11
+   ]
+  },
+  "grade": "Holds in the cheap tests"
+ },
+ {
+  "id": "SWM-046",
+  "star_a": "6451743917495296896",
+  "star_b": "6451743951853726848",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 11.04,
+     "gaia_significance": 9.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.86513406,
+     null,
+     0.17350978,
+     1.3651775
+    ]
+   ],
+   "refit": {
+    "source_id": "6451743917495296896",
+    "n_passes": 149,
+    "baseline_d": 1857.7220666097094,
+    "status": "measured",
+    "period": 9271.241719177271,
+    "period_err": 52.78200526937143,
+    "e": 0.98,
+    "a0_mas": 0.8175977515834764,
+    "plx": 5.1018671922163215,
+    "dchi2": 182.83449163770632,
+    "shuffle_max_dchi2": 107.20046094571416,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 61
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 619.55,
+     "gaia_significance": 28.2,
+     "status": "SOLID",
+     "why": "Gaia significance 28 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.32986218,
+     null,
+     0.081317104,
+     0.23083998
+    ]
+   ],
+   "refit": {
+    "source_id": "6451743951853726848",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 7
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 11.68,
+   "proj_au": 2292,
+   "dist_pc": 196.3,
+   "parallax_sigma": 0.48,
+   "dv_tan": 1.36,
+   "v_esc": 1.28,
+   "deblended": [
+    0.19,
+    0.43
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "SWM-047",
+  "star_a": "6862308981012117376",
+  "star_b": "6862308946650702336",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 2581.99,
+     "gaia_significance": 3.9,
+     "status": "SOLID",
+     "why": "our refit 2409.8 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.096081,
+     null,
+     0.046206117,
+     1.7348398
+    ]
+   ],
+   "refit": {
+    "source_id": "6862308981012117376",
+    "n_passes": 74,
+    "baseline_d": 1837.9608591394863,
+    "status": "measured",
+    "period": 2409.774719534734,
+    "period_err": 25.04127891234211,
+    "e": 0.36188548141946647,
+    "a0_mas": 0.8903236908688519,
+    "plx": 1.3646100936036354,
+    "dchi2": 814.3159203445133,
+    "shuffle_max_dchi2": 315.00305653326853,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 50
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 704.91,
+     "gaia_significance": 16.9,
+     "status": "SOLID",
+     "why": "our refit 702.8 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0782505,
+     null,
+     0.3357928,
+     2.2474597
+    ]
+   ],
+   "refit": {
+    "source_id": "6862308946650702336",
+    "n_passes": 69,
+    "baseline_d": 1837.960857697389,
+    "status": "measured",
+    "period": 702.7724384028954,
+    "period_err": 7.779566365968587,
+    "e": 0.23321978493334874,
+    "a0_mas": 0.6322599948826821,
+    "plx": 1.3454636885507811,
+    "dchi2": 645.2346024437624,
+    "shuffle_max_dchi2": 305.62931104838094,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 62
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 22.22,
+   "proj_au": 16323,
+   "dist_pc": 734.7,
+   "parallax_sigma": 0.84,
+   "dv_tan": 1.34,
+   "v_esc": 0.69,
+   "deblended": [
+    0.8,
+    0.17
+   ]
+  },
+  "grade": "Doubtful: bound_sideways, velocity_clean"
+ },
+ {
+  "id": "SWM-048",
+  "star_a": "709766474065832576",
+  "star_b": "709766577145046912",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 6.32,
+     "gaia_significance": 92.1,
+     "status": "SOLID",
+     "why": "Gaia significance 92",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.5664984,
+     null,
+     0.64493865,
+     2.0036626
+    ]
+   ],
+   "refit": {
+    "source_id": "709766474065832576",
+    "n_passes": 66,
+    "baseline_d": 1841.2886733990065,
+    "status": "measured",
+    "period": 17.398349297822445,
+    "period_err": 0.0020304116622464653,
+    "e": 0.9799999999998655,
+    "a0_mas": 1.1949658376157017,
+    "plx": 5.507392604774067,
+    "dchi2": 287.1403842473731,
+    "shuffle_max_dchi2": 164.76418925833775,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": false,
+    "kind": "trend only",
+    "seconds": 48
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 779.4,
+     "gaia_significance": 17.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.30683732,
+     null,
+     0.076805994,
+     0.32153004
+    ]
+   ],
+   "refit": {
+    "source_id": "709766577145046912",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 3
+   }
+  },
+  "refit_measured": 1,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 18.66,
+   "proj_au": 3377,
+   "dist_pc": 181.0,
+   "parallax_sigma": 0.38,
+   "dv_tan": 2.17,
+   "v_esc": 1.34,
+   "deblended": [
+    0.29,
+    0.21
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "SWM-049",
+  "star_a": "814505470690342016",
+  "star_b": "814505470688889600",
+  "stars_solid": 4,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 866.41,
+     "gaia_significance": 256.7,
+     "status": "SOLID",
+     "why": "our refit 867.2 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1342922,
+     0.52397686,
+     0.4776812,
+     0.56945705
+    ]
+   ],
+   "refit": {
+    "source_id": "814505470690342016",
+    "n_passes": 79,
+    "baseline_d": 1882.6301172336962,
+    "status": "measured",
+    "period": 867.1644864702164,
+    "period_err": 9.979392890976703,
+    "e": 0.781725808480498,
+    "a0_mas": 3.1675987113593034,
+    "plx": 5.0769146604125694,
+    "dchi2": 692.2777566989862,
+    "shuffle_max_dchi2": 230.35290444636547,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 48
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1708.42,
+     "gaia_significance": 14.0,
+     "status": "POSSIBLE",
+     "why": "Gaia 1708 d, our refit 2627 d disagree by more than 15%",
+     "trend_only": false
+    },
+    {
+     "period": 2739.32,
+     "gaia_significance": 32.7,
+     "status": "SOLID",
+     "why": "our refit 2627.5 d beats all shuffles",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.99494165,
+     null,
+     0.42553282,
+     0.9409682
+    ]
+   ],
+   "refit": {
+    "source_id": "814505470688889600",
+    "n_passes": 77,
+    "baseline_d": 1831.7187329254455,
+    "status": "measured",
+    "period": 2627.479097115509,
+    "period_err": 798.1338867699035,
+    "e": 0.6481173575896547,
+    "a0_mas": 6.433299228732829,
+    "plx": 5.071123855403096,
+    "dchi2": 924.8736313064652,
+    "shuffle_max_dchi2": 399.8477897057937,
+    "n_shuffle": 60,
+    "beats_shuffles": true,
+    "orbit_recovered": true,
+    "kind": "orbit",
+    "seconds": 74
+   }
+  },
+  "refit_measured": 2,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.88,
+   "dv_3d": 2.92,
+   "sep_arcsec": 11.07,
+   "proj_au": 2189,
+   "dist_pc": 197.7,
+   "parallax_sigma": 1.14,
+   "dv_tan": 0.51,
+   "v_esc": 1.64,
+   "deblended": [
+    0.08,
+    0.08
+   ]
+  },
+  "grade": "Doubtful: bound_3d"
+ },
+ {
+  "id": "SWM-050",
+  "star_a": "958809362449568640",
+  "star_b": "958809465527118336",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 3890.4,
+     "gaia_significance": 1.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.44553822,
+     null,
+     0.062647946,
+     0.5204486
+    ]
+   ],
+   "refit": {
+    "source_id": "958809362449568640",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 1
+   }
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 438.15,
+     "gaia_significance": 5.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.29076338,
+     null,
+     0.0742029,
+     0.46127144
+    ]
+   ],
+   "refit": {
+    "source_id": "958809465527118336",
+    "status": "unmeasured",
+    "reason": "no epoch astrometry in the bulk files",
+    "seconds": 1
+   }
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 21.63,
+   "proj_au": 4322,
+   "dist_pc": 199.8,
+   "parallax_sigma": 0.09,
+   "dv_tan": 0.55,
+   "v_esc": 0.73,
+   "deblended": [
+    0.21,
+    0.11
+   ]
+  },
+  "grade": "Not settled"
+ }
+]
