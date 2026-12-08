@@ -1,0 +1,37 @@
+{
+ "calibration": {},
+ "calibration_used": "periodic_gates_v11 (DIPLO 0.17.0)",
+ "command": [
+  "-"
+ ],
+ "diplo_release": {
+  "git_sha": "bbeb77b7d475a66dd27d751005e67b4a0cf7ec26",
+  "source": "pypi-latest",
+  "version": "0.17.0"
+ },
+ "git_dirty": true,
+ "git_sha": "78bc16b7fe96e6193f75270cc4e71dd1a03ab516",
+ "how": "saved TTS-0046 search peaks re-triaged with hb_triage.py, then analyse.py (HB_GATESET=planet and heartbeat)",
+ "inputs": {
+  "../searches/TTS-0264/data/run/bright_0.jsonl": "4e67b266dbc855ddeac1f9d423133127be2d7e07ecc511b9d58891054eb11b6d"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.17.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "heartbeat-af-south-cvz (re-run of TTS-0046)",
+ "utc": "2026-12-08T23:16:23Z"
+}
