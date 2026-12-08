@@ -1,0 +1,28 @@
+# Light curves DIPLO builds from the TESS images (TESScut) for stars with no NASA light curve, or with --from-pixels.
+# Read by transit/pixel_lc.py. Frozen: never edit; a change is pixel_lightcurve_v2.yaml (calibration/REGISTRY.csv).
+# The method is Transit Trials tools/hunt_kit.py (TT PR 526, hunts TTS-0198..0208): a 3 x 3 box centred on the
+# star's catalogue position, never on the brightest pixel; background from faint pixels away from the star.
+# Added here: the position is tied to the brightest Gaia stars in the cut-out (pixels.register), neighbours' light
+# is removed with the target's Gaia share of the box (as NASA's CROWDSAP), and saturated stars are not measured.
+# Every search cutoff and test cutoff is unchanged: this file only says how the light curve is made.
+motivated_by: Oasis (TIC 331695337, 1.79-day signal on hand-built TESScut curves, 6 Dec 2026); its old (not measured
+  by DIPLO, no NASA curve) and new results are reported side by side in Transit Trials docs/MOTIVATED_BY.md
+label: light curve built by DIPLO from TESS images (TESScut)
+cutout_size: 15              # TESScut pixels on a side: the same files the pixel tests (deep_tests pixels/aperture) use
+box_half_px: 1               # box of (2*1+1)^2 = 3 x 3 pixels on the star's pixel (as hunt_kit.py)
+background:
+  min_distance_px: 4         # sky pixels are more than 4 pixels from the star (as hunt_kit.py)
+  faintest_fraction: 0.5     # ... and among the faintest half of those (median image); sky = their median, per picture
+reduced_sensitivity_brighter_than_tmag: 11.0   # label only, changes no number: on brighter stars the 3 x 3 box finds
+                             # far fewer weak signals than NASA's curve (bench, docs/FROM_PIXELS.md: Tmag 9-11 fakes 16/74
+                             # vs 48/74; 11-13.5: 40/64 vs 49/64), so their reports say "reduced sensitivity"
+min_good_cadences: 100       # a sector with fewer good pictures (QUALITY 0, finite) is not used
+saturated_tmag: 6.8          # brighter stars saturate TESS pixels (TESS Instrument Handbook: about Tmag 6.8)
+saturation_e_per_s: 100000   # ... and a sector whose centre pixel is brighter than this is not used (full well about 2e5 e- per 2 s exposure)
+dilution:
+  scene_radius_arcsec: 160   # Gaia stars over the whole 15 x 15 cut-out (as the pixel tests)
+  scene_gmax: 19             # ... down to this G magnitude, plus the target
+  scene_max_stars: 25        # brightest stars used to tie the picture's coordinates (as the pixel tests)
+  max_registration_shift_pix: 1.0   # a picture more than 1 pixel off its coordinates keeps the catalogue position
+  psf_sigma_pix_fallback: 0.75      # image width (Gaussian sigma, pixels) when it cannot be fitted; TOI-270 sectors 3-5 fit 0.64-0.79
+  min_target_share: 0.1      # the target must give at least 10% of the box's light for the correction (else the sector is not measured, never used uncorrected)
