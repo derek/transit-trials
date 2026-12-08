@@ -6717,3 +6717,25 @@
     - {label: Passing the deeper tests, n: 0, note: "not run this hour; the two near-passes are queued"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 19 found above the cutoff (95% range 33-63%), 12 of them passed every cheap test. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. Every brightness bin found at least 2 of 7 (lowest bin 2 of 7, 29%), so no star counts as unmeasured. TRICERATOPS not run (hourly rule). Source: searches/TTS-0247/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
   source: searches/TTS-0247/README.md
+
+- id: tts0250-tic382619547-tce-followup-2026-12-08
+  number: TTS-0250
+  name: "Second look at the 0.81-day signal on TIC 382619547 (a NASA TCE, not a TOI)"
+  date: 2026-12-08
+  kind: stars
+  sample: "One star, TIC 382619547 (young orange dwarf in Crux, about 340 light-years away): the 0.8138-day signal that was the only real one passing every cheap test in TTS-0087"
+  result: "Ruled out. The dip is on a neighbouring star 38.7 arcseconds away that Gaia lists as an eclipsing pair with a 1.62757-day orbit (twice the dip period). NASA already logged the signal as a TCE; ExoMiner++ labelled it a false positive."
+  intro:
+    what: >-
+      A second look at one tiny dip every 0.81 days on a young orange star that NASA's automatic search logged but never listed as a candidate.
+    why: >-
+      It was the only real signal in an earlier young-star search that passed every cheap test, so it was worth settling whether it is the star itself.
+    how: >-
+      We ran the newest DIPLO on the star at that period, checked the star's spin, its pixels and neighbours and the published literature, with DIPLO's upside-down check inside the run.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 382619547 at the known period 0.8138 d"}
+    - {label: Dip found at that period, n: 1, note: "82 dips, signal-to-noise 16.7, depth 776 ppm"}
+    - {label: Dip on the target star, n: 0, note: "the pixel test puts it on Gaia DR3 6054414809357211904, 38.7 arcseconds away, an eclipsing pair at 2x the period"}
+    - {label: Planet candidates, n: 0, note: "Ruled out"}
+  completeness: "Single-star follow-up: no planted fakes and no sample-wide cutoff. TRICERATOPS not run (the signal failed the pixel and Gaia neighbour tests). Five TESS sectors (64, 65, 99-101) are not read by DIPLO yet. Source: searches/TTS-0250/README.md"
+  source: searches/TTS-0250/README.md
