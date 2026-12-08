@@ -54,24 +54,3 @@ def wilson(k, n, z=1.96):
     p = k / n; d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
     return (max(0.0, c - h), min(1.0, c + h))
-
-
-def tap_async(query, timeout=3000, poll=10):
-    """ESA asynchronous job: no 2-minute limit. Falls back to the sync route on the other copy."""
-    import xml.etree.ElementTree as ET
-    base = TAPS[0][1].replace('/sync', '/async')
-    r = requests.post(base, data={'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'csv', 'PHASE': 'RUN', 'QUERY': query},
-                      allow_redirects=False, timeout=120)
-    job = r.headers.get('Location') or r.headers.get('location')
-    if not job:
-        raise RuntimeError(f'async submit failed: {r.status_code} {r.text[:200]}')
-    t0 = time.time()
-    while time.time() - t0 < timeout:
-        ph = requests.get(job + '/phase', timeout=60).text.strip()
-        if ph == 'COMPLETED':
-            res = requests.get(job + '/results/result', timeout=600).text
-            return list(csv.DictReader(io.StringIO(res))), 'ESA Gaia archive (async)'
-        if ph in ('ERROR', 'ABORTED'):
-            raise RuntimeError(f'async job {ph}: {requests.get(job, timeout=60).text[:300]}')
-        time.sleep(poll)
-    raise RuntimeError('async job timed out')

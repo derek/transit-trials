@@ -6760,3 +6760,20 @@
     - {label: New candidates, n: 0}
   completeness: Control skies 12 (shifted 0.25 to 2 degrees); the real pair that started this is recovered; Swarm (TTC-0043) is not, because its neighbours are outside the ring or have no solved orbit. Four-star pairs (one orbit each), our own refit and TESS eclipses are not measured.
   source: searches/TTS-0251/
+
+- id: wide-pairs-followup
+  number: TTS-0254
+  name: Wide pairs follow-up (150 arcsec ring and our own refit)
+  date: 2026-12-07
+  kind: stars
+  status: prepared
+  intro:
+    what: A follow-up of the search for stars with a solved Gaia orbit that sit beside another such star; it widens the ring to catch far companions like Swarm's, and refits Gaia's per-visit positions for the unlisted pairs.
+    why: The first pass could not see companions farther than 30 arcsec, and it trusted Gaia's own orbit fits without refitting them.
+    how: We pair Gaia's two orbit tables out to 150 arcsec, repeat the pairing on twelve shifted skies as the control, and refit each star's per-visit positions from scratch with a shuffled-copy null.
+  sample: 100 stars in the 50 unlisted pairs of TTS-0251, and the full pairing out to 150 arcsec
+  result: Groundwork. The 150 arcsec ring recovers Swarm with its far group (114 arcsec) and returns 228 pairs on the real sky; controls and the refit are running in GitHub Actions.
+  funnel:
+    - {label: Stars listed, n: 100, note: stars in the 50 unlisted pairs of TTS-0251}
+  completeness: Controls and refit not finished.
+  source: searches/TTS-0254/

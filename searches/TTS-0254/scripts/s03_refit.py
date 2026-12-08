@@ -1,5 +1,5 @@
 """Step 6: our own from-scratch refit of Gaia DR4 per-visit (epoch) positions for one star.
-Usage: s06_refit.py SIZES_TXT OUT_JSON SOURCE_ID [SOURCE_ID ...]
+Usage: s03_refit.py SIZES_TXT OUT_JSON SOURCE_ID [SOURCE_ID ...]
 For each star: read its epoch astrometry from the ESA bulk Parquet files (Golden_sample/EpochAstrometryGoldenSample, same data
 as DataLink; about 1 in 3 stars is missing there -> 'unmeasured: no epoch data'), reduce to along-scan points (bh_gb5), fit one orbit
 from scratch (never starting from Gaia's solution), and redo the whole fit on N shuffled copies. A star counts as 'orbit recovered'
