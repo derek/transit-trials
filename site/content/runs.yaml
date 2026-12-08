@@ -6520,3 +6520,27 @@
     - {label: New signals passing every cheap vetting test, n: 0, note: "54 signals above the cutoff not on NASA's lists, on 15 stars; none passed"}
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 17 found above the cutoff (95% range 29-58%), 14 of them passed every cheap test. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 323246150, 356735215 and 258803900 sit in brightness bins that found none of the fakes and count as unmeasured; TIC 316627328 drew no fakes. Source: searches/TTS-0240/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
   source: searches/TTS-0240/README.md
+- id: gaia-speeds-25-planet-range-wobble-2026-12-08
+  number: TTS-0241
+  name: "Do Gaia's own speed measurements show a star-sized swing in the 25 giant-planet wobble stars?"
+  date: 2026-12-08
+  kind: stars
+  sample: "The 25 Gaia DR4 wobble stars with a 1 to 13 Jupiter-mass companion that are not on Gaia's own list and passed our refit (Search 5)"
+  result: "No star-sized swing in any of the 25; 2 are flat (under 1 km/s), 23 are unmeasured because Gaia's speed readings are too coarse. No tier changes: a planet would swing its star only 0.03 to 0.5 km/s, so this can rule out a second star but cannot support a planet."
+  intro:
+    what: >-
+      A check of Gaia's own radial-speed readings (how fast each star moves toward and away from us) for 25 stars
+      that wobble as if a giant planet were pulling them.
+    why: >-
+      The commonest way to fake a planet's wobble is a hidden second star. A star would also swing the speed by
+      several km/s, a planet only by a fraction of one, so the speeds can catch the impostors.
+    how: >-
+      We fitted each star's speeds at the period of its Gaia wobble, with a rule written first, and compared the swing
+      with the largest a planet-like companion could make.
+  funnel:
+    - {label: Stars searched, n: 25, note: "Search 5 planet-range wobble stars not on Gaia's list"}
+    - {label: Star-sized swing found, n: 0, note: "none"}
+    - {label: Flat (no swing over 1 km/s), n: 2, note: "the other 23 unmeasured: speeds too coarse"}
+    - {label: Planet candidates, n: 0, note: "tiers unchanged, none is a planet"}
+  completeness: "25 stars, no planted fakes (not a detection search). Gaia speed errors of 0.2 to 3 km/s per visit cannot see a planet's swing. Source: searches/TTS-0241/results.csv"
+  source: searches/TTS-0241/README.md
