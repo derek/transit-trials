@@ -450,3 +450,16 @@ def test_release_pr_with_a_red_required_check_is_named():
     why = steward.stuck('derek/diplo', rel, [], 'success', NOW, red=red)
     assert 'trackway (red 3 h)' in why and 'release-fix' in why
     assert steward.stuck('derek/diplo', rel, [], 'success', NOW, red={'trackway': 0.4}) is None   # red under an hour
+
+
+def test_release_pr_held_for_docs_only_is_not_nudged():
+    """diplo 0.17.1 (8 Dec 2026): only documentation commits, so the release bot holds it and starts no checks."""
+    docs = pr(3, hours=8, ref='release-please--branches--main', title='chore(main): release 0.17.1')
+    docs['body'] = '## [0.17.1](x) (2026-12-08)\n\n\n### Documentation\n\n* after-ship bookkeeping (#222)\n'
+    assert steward.held_release(docs)
+    assert steward.stuck('derek/diplo', docs, [], 'none', NOW) is None
+    assert steward.stuck('derek/diplo', docs, [], 'pending', NOW) is None
+    real = dict(docs, body=docs['body'] + '\n### Bug Fixes\n\n* a fix (#9)\n')            # go-red: a real fix is nudged
+    assert not steward.held_release(real)
+    assert steward.stuck('derek/diplo', real, [], 'none', NOW).startswith('release pull request: no check')
+    assert not steward.held_release(dict(docs, body=''))                                  # unknown body: not held

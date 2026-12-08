@@ -418,6 +418,19 @@ BILLING_NOTE = ('if the run log says billing or spending limit, that is not a te
                 'again, tell Derek once (AGENTS.md)')
 
 
+HELD_SECTIONS = {'documentation', 'miscellaneous chores', 'tests', 'continuous integration', 'build system',
+                 'styles', 'code refactoring'}
+
+
+def held_release(pr):
+    """A release pull request that lists only docs/ci/chore/test changes (8 Dec 2026, derek/diplo 0.17.1): the release
+    bot holds it on purpose ("it waits for a real one"), starting no checks, so it is not stuck."""
+    if not is_release_pr(pr):
+        return False
+    heads = {h.strip().lower() for h in re.findall(r'^###\s+(.+)$', pr.get('body') or '', re.M)}
+    return bool(heads) and heads <= HELD_SECTIONS
+
+
 def stuck(repo, pr, files, checks, now, runs_problem=None, red=None):
     """Why this open pull request needs a nudge, or None."""
     labels = {lb['name'] for lb in pr.get('labels', [])}
@@ -434,6 +447,8 @@ def stuck(repo, pr, files, checks, now, runs_problem=None, red=None):
         return None
     if runs_problem:
         return f'{runs_problem}; suggested fix: re-run it, or merge main into the branch; {BILLING_NOTE}'
+    if held_release(pr):
+        return None
     if is_release_pr(pr) and checks == 'none' and idle * 60 > NO_CHECKS_MIN:
         return f'release pull request: no check has started {idle * 60:.0f} min after its last update'
     if is_release_pr(pr) and red:
