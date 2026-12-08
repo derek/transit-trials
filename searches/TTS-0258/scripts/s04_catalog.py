@@ -23,7 +23,7 @@ D = json.load(open('searches/TTS-0254/data/unlisted_pairs.json'))
 pairs = D['pairs']
 stars = D['stars']
 REF = {}
-for p in glob.glob('searches/TTS-0254/data/refit/*.json'):
+for p in glob.glob('searches/TTS-0258/data/refit/*.json'):
     REF.update(json.load(open(p)))
 inl = '(' + ','.join(stars) + ')'
 rows = {}
@@ -97,8 +97,8 @@ for i, (a, b, mtype) in enumerate(sorted(pairs, key=lambda p: (min(p[0], p[1])))
                     a=dict(companions=ca, masses=ma, refit=ra_), b=dict(companions=cb, masses=mb, refit=rb_),
                     refit_measured=sum(1 for r in (ra_, rb_) if r and r.get('status') == 'measured'),
                     maybe_not_a_star=bool(low)))
-json.dump(cat, open('searches/TTS-0254/data/swarm_catalog.json', 'w'), indent=1)
-with open('searches/TTS-0254/data/swarm_catalog.csv', 'w', newline='') as fh:
+json.dump(cat, open('searches/TTS-0258/data/swarm_catalog.json', 'w'), indent=1)
+with open('searches/TTS-0258/data/swarm_catalog.csv', 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['id', 'gaia_dr4_star_a', 'gaia_dr4_star_b', 'stars_solid', 'stars_possible', 'stars_possible_unmerged', 'refit_measured_of_2', 'maybe_not_a_star'])
     for c in cat:
         w.writerow([c['id'], c['star_a'], c['star_b'], c['stars_solid'], c['stars_possible'], c['stars_possible_unmerged'], c['refit_measured'], c['maybe_not_a_star']])

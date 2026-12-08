@@ -59,7 +59,7 @@ for a, b, _ in D['pairs']:
     T['velocity_clean'] = 'unmeasured' if len(fr) < 2 else ('pass' if max(fr) <= 0.5 else 'fail')
     n.update(sep_arcsec=round(sep, 2), proj_au=round(a_au), dist_pc=round(1000 / pm, 1), parallax_sigma=round(z, 2), dv_tan=round(dvt, 2), v_esc=round(vesc, 2), deblended=fr)
     out[a + '+' + b] = dict(tests=T, numbers=n)
-json.dump(out, open('searches/TTS-0254/data/pair_tests.json', 'w'), indent=1)
+json.dump(out, open('searches/TTS-0258/data/pair_tests.json', 'w'), indent=1)
 c = collections.Counter(v for p in out.values() for k, v in p['tests'].items())
 print(c)
 for t in ('separation', 'same_distance', 'bound_sideways', 'bound_3d', 'velocity_clean'):

@@ -1,27 +1,10 @@
-# TTS-0254: Swarm Method on a wider ring, with our own refit of the 50 unlisted pairs
+# TTS-0254: follow-up of TTS-0251 (wide ring, and our own refit of the 50 unlisted pairs)
 
-**Result: 50 groups of two Gaia sources side by side, each a multiple, on none of four prior-art lists. 13 hold in every cheap test we ran, 19 are doubtful, 18 are not settled. All stay Unconfirmed signals.** The 150 arcsec ring finds 228 pairs on the real sky against 3.2 per shifted sky (2.8 of those beyond 30 arcsec, against 38 real), and recovers Swarm with its far group (114 arcsec, sideways speed gap 0.53 km/s against a limit of 2.7). Our own refit of the 100 stars gave 59 orbits recovered, 28 trend only, 2 nothing beyond a straight line, 11 not measured (Gaia published no per-visit positions for them).
-
-The method, the 50 catalogue ids (`SWM-001` to `SWM-050`) and the star counts for each group are in [SWARM_METHOD.md](SWARM_METHOD.md); the table is also `data/swarm_catalog.csv`.
-
-## Things to know before trusting a count
-- Two rules were added after seeing results, both applied to every star: a "trend only" label for fits that run off past 1.5 times the data span (motivated by Gaia 1136299607511249920), and merging Gaia's acceleration/jerk rows into a star's orbit row (motivated by SWM-002). Details in SWARM_METHOD.md.
-- SWM-002 (the pair picked for a deeper dive) marginally fails the 3D bound test (1.58 against 1.42 km/s), so it is graded doubtful, not holding.
-- The rpinho pair (SWM-009) is unlisted but fails the 3D bound and velocity-contamination tests.
-- Counts are bodies found by wobble and velocity, not stars seen in images.
+**Result: groundwork; the finished results and the Swarm Method catalogue are in [TTS-0258](../TTS-0258/README.md).** The 150 arcsec ring on the real sky recovers Swarm with its far group of stars (114 arcsec, sideways speed gap 0.53 km/s against a limit of 2.7), and returns 228 pairs. The shifted-sky controls and the refit of the 100 stars in the 50 unlisted pairs run in GitHub Actions (`.github/workflows/tts0254-refit.yml`); this page is rewritten when they finish.
 
 ## What is here
-- `scripts/s02_wide.py`: pairing with a 150 arcsec ring (run in 10-degree sky slices; the archive stops a query after 60 seconds). `data/wide_real.json`, 12 controls in `data/wide_control_*.json`.
-- `scripts/s03_refit.py`: from-scratch refit of per-visit positions with 60 shuffled copies; `data/refit/`. Tested on Gaia 2499706288084200832: ours 306.94 d, Gaia 306.99 d.
-- `scripts/s04_catalog.py`, `scripts/s05_pair_tests.py`: star counts and pair tests; `data/swarm_catalog.json|csv`, `data/pair_tests.json`.
-- Workflow `.github/workflows/tts0254-refit.yml` ran the refits and controls (optional `stars` input).
+- `scripts/s02_wide.py`: the pairing with a 150 arcsec ring, the neighbour taken from either Gaia DR4 orbit table; the speed limit scales with the separation. Real sky in `data/wide_real.json`. Run in 10-degree sky slices because the archive stops a query after 60 seconds.
+- `scripts/s03_refit.py`: from-scratch refit of a star's Gaia DR4 per-visit positions (ESA bulk files, `ops/gaia-dr4/scripts/bh_gb5.py`) with 60 shuffled copies. Tested on Gaia 2499706288084200832: our fit gives 306.94 d, e 0.59, a0 2.04 mas; Gaia lists 306.99 d, 0.57, 2.01 mas.
+- `data/unlisted_pairs.json`: the 50 pairs of TTS-0251 that are on none of WDS, MSC, El-Badry or SB9.
 
 Method and first results: [TTS-0251](../TTS-0251/README.md). Write-up by Claude (Sonnet 5.5).
-
-## Suggested test improvements
-- Add an image-based or high-contrast check (adaptive optics, Gaia RUWE per component) so counts become stars seen, not bodies inferred.
-- Refit the 11 stars with no per-visit positions from another source, or mark groups containing them as capped.
-- Pre-declare the trend and merge rules before the next run instead of adding them after.
-- Use a control that keeps the star's brightness and distance, not only a shifted sky.
-
-Hunch: none this run.
