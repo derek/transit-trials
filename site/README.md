@@ -237,7 +237,7 @@ Every chart gets a hover/tap tooltip and a "show the data as a table" fallback a
 
 ## Adding a search
 
-1. `python3 site/tools/new_case_ids.py --next-search` prints the next search number; put the code and
+1. `python3 tools/tts_reserve.py reserve --session <id>` reserves the next search number (do not guess it); put the code and
    data in `searches/TTS-NNNN/`, with a `provenance.json` from `tools/provenance.py`.
 2. Append one entry to `site/content/runs.yaml` (`tools/transit` `report.run_entry(...)` builds one) and
    a row to the table in `searches/README.md`. That gives the search its page, `searches/tts-nnnn/`.

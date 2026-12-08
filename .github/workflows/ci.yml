@@ -108,6 +108,13 @@ jobs:
         run: pip install pyyaml pytest
       - name: Tests (${{ needs.scope.outputs.scope }})
         run: pytest $(python3 tools/ci_scope.py --pytest-args "${{ needs.scope.outputs.scope }}") -q
+      - name: Search numbers do not collide (tools/tts_reserve.py)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main
+          python3 tools/tts_reserve.py check --base origin/main
       - name: Hunt queue files well-formed
         if: hashFiles('hunts/queue/*.md') != ''
         run: python3 tools/hunt_queue.py check

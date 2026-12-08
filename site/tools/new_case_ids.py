@@ -116,6 +116,7 @@ if __name__ == '__main__':
     if '--next-case' in sys.argv:
         print(case_ids.next_case(ROOT))
     elif '--next-search' in sys.argv:
+        print('note: this does not reserve the number; use python3 tools/tts_reserve.py reserve --session <id>', file=sys.stderr)
         print(case_ids.next_search(ROOT))
     else:
         sys.exit(main(check='--check' in sys.argv))
