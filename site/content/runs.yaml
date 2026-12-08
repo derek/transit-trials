@@ -6951,3 +6951,24 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: no planet candidate"}
   completeness: "Rescaling of saved day-one numbers with an approximate bar; the offset for orbit solutions is not measured. Source: searches/TTS-0260/README.md"
   source: searches/TTS-0260/README.md
+
+- id: tts0261-dr4-parallax-offset-2026-12-08
+  number: TTS-0261
+  name: "Measuring how wrong Gaia DR4's distances are, with quasars"
+  date: 2026-12-08
+  kind: stars
+  sample: "203,350 distant quasars in Gaia DR4, whose true parallax is zero"
+  result: "Gaia DR4 parallaxes are about 0.0526 mas too small, and by up to 0.060 mas for brighter stars. This makes far stars look too far away. The offset hardly changes across the sky; colour and binary-orbit solutions are not measured."
+  intro:
+    what: >-
+      A measurement of the small distance error built into Gaia DR4, using quasars that are so far away they should show no parallax at all.
+    why: >-
+      A tiny parallax error makes faint, distant stars look much farther and faster than they are, which fooled our first fast-star search.
+    how: >-
+      We pulled every well-measured quasar from the ESA archive and averaged their parallaxes by brightness and place in the sky.
+  funnel:
+    - {label: Stars searched, n: 203350, note: "Gaia DR4 reference-frame quasars, parallax error under 0.15 mas, RUWE under 1.4"}
+    - {label: Offset measured, n: 1, note: "-0.0526 mas, brighter stars up to -0.060 mas"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: a calibration, not a search for candidates"}
+  completeness: "Almost no quasars are brighter than G 17; colour and binary-orbit offsets not measured. Source: searches/TTS-0261/README.md"
+  source: searches/TTS-0261/README.md

@@ -1,0 +1,21 @@
+{
+ "calibration": {},
+ "command": [
+  "python3",
+  "searches/TTS-0261/scripts/qso_offset_fill.py"
+ ],
+ "diplo_release": null,
+ "git_dirty": true,
+ "git_sha": "022c577f19882a2a97958e44be706ba9e9fe152b",
+ "inputs": {
+  "searches/TTS-0261/data/qso_offset_map_summary.csv": "32c25f220345223a32f0d8306afa5313858c0d677641f0b36b42559467175a91"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "pandas": "3.0.5"
+ },
+ "python": "3.13.18",
+ "sample": "203,350 Gaia DR4 reference-frame quasars (parallax error < 0.15 mas, RUWE < 1.4)",
+ "source": "ESA Gaia TAP gea.esac.esa.int (gaiadr4.gaia_source + qso_candidates)",
+ "utc": "2026-12-08T18:05:49Z"
+}
