@@ -1,0 +1,26 @@
+{
+ "archive": "Gaia DR4 nss_two_body_orbit via ESA TAP; ExoFOP TOI list saved 2026-12-07",
+ "calibration": {},
+ "command": [
+  "scripts/s01_match.sh",
+  "scripts/s02_mass.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "44a531d723f106b627719c5a1997a55c8dfabf1c",
+ "inputs": {
+  "/mnt/project-files/shared-data/lists/exofop_toi/2026-12-07.csv": "1982642bbb0d5541bb3b206350353abd09c3fc7afa5be15458e1dc255953e201",
+  "searches/TTS-0242/data/toi_upload.csv": "3dbee9bcc2be1412d02c1ed1dbe034306a0f404a4033756c1173f3091fd0f148",
+  "searches/TTS-0242/data/toi_x_orbits.csv": "9ecfb428d4936228de2ff15bfeaa66fe683fb5d00f4df89cff3f6a95ca31b167",
+  "searches/TTS-0242/results.csv": "5c8cbb6ed366b5ad47f2a0933e12b723197fa9d7e499308b6280552704522b65"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-08T00:45:56Z"
+}

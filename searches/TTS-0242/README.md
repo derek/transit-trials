@@ -1,0 +1,28 @@
+# TTS-0242: weighing TESS giant-planet candidates with Gaia: which ones are really stars?
+
+**Result: of 4,022 giant-sized TESS candidates (bigger than 8 Earth radii, not already marked false positive), 50 have a Gaia orbit with the same period as the TESS dips, and for 46 of those Gaia's wobble implies a companion above 80 Jupiter masses, which is a star, not a planet.** Two more (TOI-2119.01 and TOI-5575.01) come out at 64 to 76 Jupiter masses (brown-dwarf size), and 2 could not be measured. One of the 50 is marked "confirmed planet" in ExoFOP: TOI-2119.01, at 76 Jupiter masses. None of the 50 has a Gaia mass under 13 Jupiter masses. Run 8 Dec 2026, Pacific. Gaia source: ESA TAP (`gea.esac.esa.int`, answered; Heidelberg not needed). TOI list: the ExoFOP copy saved 7 Dec in the shared cache.
+
+## Why this check
+A star's wobble at the same period as the dips is a direct weighing of the object that crosses it. A planet of Jupiter's mass leaves a wobble too small for Gaia at periods of days to months; a star leaves a big one. So if Gaia sees a wobble at the dip period, the object is heavy.
+
+## Method ([s01_match.sh](scripts/s01_match.sh), [s02_mass.py](scripts/s02_mass.py))
+1. ExoFOP TOIs with a planet radius over 8 Earth radii whose TESS disposition is not FP or FA (4,022 of 6,763).
+2. Cross-match by position (within 3 arcseconds) with Gaia DR4's two-body orbit table: 233 of them have some Gaia orbit.
+3. Keep Gaia orbits whose period is within 2% of the TOI period (50 TOIs). The other orbits (183 TOIs) are a different, usually wide, companion, not the dip-maker (example: TOI-182.01, dips every 1.77 days, Gaia orbit 1,195 days).
+4. Companion mass from Gaia's orbit size, parallax and period, with the star's mass from the TOI list (surface gravity and radius), treating the companion as dark. This is a **lower bound**: a companion that gives off light would need to be heavier to make the same wobble.
+
+## What we do not know
+- The star's mass comes from catalogue values and is rough (a 20% error moves the mass by about 15%). The 80 and 13 Jupiter-mass lines are not crossed by an error that small for most rows, but 2119.01 (76) and 5575.01 (64) sit close to or inside the brown-dwarf band either way.
+- Gaia fits an orbit at the TOI period for stars that are eclipsing binaries with the dips in the TESS data; that is the point, but a Gaia orbit can also be an artefact of the dips-induced brightness changes. Rows with Gaia speeds (`AstroSpectroSB1/SB2`, 20 of 50) are the firmest.
+- Only dips at the same period were weighed. Giants with no Gaia orbit (3,789 of 4,022) are not weighed at all: Gaia's silence is not a pass.
+- I did not read the literature on any of the 50. TOI-2119.01 is listed as a confirmed planet in ExoFOP; Gaia's lower bound would make it a brown dwarf. That is a note for TFOPWG, not a claim from us. Nothing here was sent outside the project.
+- TOI-5575.01 (0.21 solar-mass star, Gaia 64 Jupiter masses): the Gaia orbit may be a different companion at a coincident period; unverified.
+
+## Tiers
+No Transit Trials case changes. Every one of the 50 is a TESS candidate that Gaia says is probably a binary star.
+
+Files: [results.csv](results.csv) (one row per TOI, best Gaia solution), `data/toi_x_orbits.csv` (all matches), `data/toi_upload.csv` (the TOIs matched).
+
+## Suggested test improvements
+1. Add "Gaia orbit at the dip period, implied mass" as a labelled vetting row for every TESS candidate, in DIPLO's vetting step (cheap: one cross-match).
+2. For giants with a Gaia orbit at the dip period but no mass, use Gaia's own `nss_masses` table if available.

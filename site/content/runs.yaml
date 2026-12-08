@@ -6544,3 +6544,28 @@
     - {label: Planet candidates, n: 0, note: "tiers unchanged, none is a planet"}
   completeness: "25 stars, no planted fakes (not a detection search). Gaia speed errors of 0.2 to 3 km/s per visit cannot see a planet's swing. Source: searches/TTS-0241/results.csv"
   source: searches/TTS-0241/README.md
+- id: gaia-weighs-tess-giants-2026-12-08
+  number: TTS-0242
+  name: "Weighing TESS giant-planet candidates with Gaia: which are really stars?"
+  date: 2026-12-08
+  kind: stars
+  sample: "4,022 TESS candidates (TOIs) bigger than 8 Earth radii that are not marked false positive, matched to Gaia DR4 orbit solutions"
+  result: "50 have a Gaia orbit with the same period as the TESS dips; for 46 the implied companion is over 80 Jupiter masses (a star), for 2 it is 64 to 76 (brown-dwarf size, one already marked confirmed planet in ExoFOP), 2 are unmeasured, none is under 13. Gaia silence on the other 3,789 is not a pass."
+  intro:
+    what: >-
+      A check of every large TESS planet candidate against Gaia's wobble orbits, to see which ones Gaia says are too
+      heavy to be planets.
+    why: >-
+      A star or brown dwarf can look like a giant planet in TESS. If Gaia sees the star wobble at the same rhythm as
+      the dips, the size of the wobble weighs the object.
+    how: >-
+      We matched the candidates to Gaia's orbit list by position, kept orbits with the dips' own period, and turned
+      the wobble size into a minimum companion mass.
+  funnel:
+    - {label: Stars searched, n: 4022, note: "giant-sized TESS candidates, not already false positives"}
+    - {label: Gaia orbit at the dip period, n: 50, note: "233 have some Gaia orbit; the others are different, wider companions"}
+    - {label: Implied mass under 13 Jupiter masses, n: 0, note: "46 over 80, 2 at 64-76, 2 unmeasured"}
+    - {label: Planet candidates, n: 0, note: "not a planet search: it removes impostors"}
+  completeness: "Gaia only has orbits for a small share of stars, so silence proves nothing; star masses are catalogue values and the mass is a lower bound. Source: searches/TTS-0242/results.csv"
+  source: searches/TTS-0242/README.md
+
