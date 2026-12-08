@@ -64,10 +64,10 @@ p under 0.0001). The score reads totals only; per-star results are sealed in `se
 | Restless stars, apart | reported apart | fresh 7 planets: 0 -> 2 (too few to show a change, never a headline); development half 40 planets: 4 -> 19 |
 | Depth under 1000 ppm | reported | planets 0 -> 1 of 5; false positives 0 of 1 |
 
-Every ranked set of stars where something moved went the same way. Cannot-tell counts, from the label-free run: of 60
+Cannot-tell counts, from the label-free run: of 60
 signals that reached the deep tests, 42 had a shape test that could not tell, and 16 stayed held back because a second
-star was still possible (pixel test not measured 9, not passed 6, Gaia noise flag 2, Gaia multi-peak 1; one star counted
-twice).
+star was still possible (pixel test not measured 9, not passed 6, Gaia noise flag 2, Gaia multi-peak 1; a star can have more than one
+reason).
 
 **What to keep in mind.**
 - The grade ran on DIPLO commit 9df2963, where this rule was `deep_tests_v15` in `quick@10`. It shipped as
