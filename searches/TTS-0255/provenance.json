@@ -1,0 +1,23 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "git_dirty": true,
+ "git_sha": "7d8f0cb2143a70b60d7e3f74d96c33589f0c0269",
+ "inputs": {
+  "searches/TTS-0255/data/robust_to_zero_point_48.csv": "98fa6a27490bef2bb6ea631c29489df0ace5f30bd8b635b4f38d2de0b6be38b3",
+  "searches/TTS-0255/data/qso_parallaxes.csv": "b0a2f93cd96b3e4b319d3fa7a5f622808d5201aadf593ce1a3bab12a2dd2b491",
+  "searches/TTS-0255/data/fast_if_no_zero_point_400.csv": "b8d915ad490724de44594b7310e75e5b2e0c19414e2ee6b16f09c96e080a6b9d"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+ },
+ "python": "3.13.18",
+ "sample": "85,011 Gaia DR4 stars with RV passing quality cuts and Sun-relative speed > 400 km/s",
+ "source": "ESA Gaia TAP gea.esac.esa.int (gaiadr4.gaia_source)",
+ "utc": "2026-12-08T15:30:18Z"
+}
