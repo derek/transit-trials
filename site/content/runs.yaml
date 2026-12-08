@@ -6787,6 +6787,22 @@
   completeness: Control skies 12 (shifted 0.25 to 2 degrees); the real pair that started this is recovered; Swarm (TTC-0043) is not, because its neighbours are outside the ring or have no solved orbit. Four-star pairs (one orbit each), our own refit and TESS eclipses are not measured.
   source: searches/TTS-0251/
 
+- id: wide-pairs-followup
+  number: TTS-0254
+  name: Wide pairs follow-up (150 arcsec ring and our own refit)
+  date: 2026-12-07
+  kind: stars
+  status: prepared
+  intro:
+    what: A follow-up of the search for stars with a solved Gaia orbit that sit beside another such star; it widens the ring to catch far companions like Swarm's, and refits Gaia's per-visit positions for the unlisted pairs.
+    why: The first pass could not see companions farther than 30 arcsec, and it trusted Gaia's own orbit fits without refitting them.
+    how: We pair Gaia's two orbit tables out to 150 arcsec, repeat the pairing on twelve shifted skies as the control, and refit each star's per-visit positions from scratch with a shuffled-copy null.
+  sample: 100 stars in the 50 unlisted pairs of TTS-0251, and the full pairing out to 150 arcsec
+  result: Groundwork. The 150 arcsec ring recovers Swarm with its far group (114 arcsec) and returns 228 pairs on the real sky; controls and the refit are running in GitHub Actions.
+  funnel:
+    - {label: Stars listed, n: 100, note: stars in the 50 unlisted pairs of TTS-0251}
+  completeness: Controls and refit not finished.
+  source: searches/TTS-0254/
 - id: tts0253-bh-pair-dr4-2026-12-08
   number: TTS-0253
   name: "Looking for a black-hole pair inside Gaia DR4's dark-companion orbits"
@@ -6828,3 +6844,26 @@
     - {label: New candidates, n: 0}
   completeness: "Single-system follow-up: no planted fakes and no sample-wide cutoff (fake 16.5-day orbits injected to see what could be found; 0.04 mas wobbles are found 5 times in 40). TESS cannot test the fainter star (neighbours give 4.2 times its light and NASA has no light curve for it). Source: searches/TTS-0257/README.md"
   source: searches/TTS-0257/README.md
+
+- id: tts0256-bh-pair-rv-followup-2026-12-08
+  number: TTS-0256
+  name: "Radial-velocity check of the black-hole-pair stars"
+  date: 2026-12-08
+  kind: stars
+  sample: "The same 38 Gaia DR4 dark-companion stars as TTS-0253; 20 have enough Gaia radial-velocity measurements"
+  result: "No signal. 13 stars fit a single dark companion cleanly, including 5 of the Gaia team's top black holes, and none shows a trend or extra scatter. Seven weaker-list stars do not fit one dark companion (mostly bright, probably variable or with a visible companion); 18 stars not measured."
+  intro:
+    what: >-
+      A check of whether the speeds Gaia measured for stars circling a dark companion hint at a second star or a black-hole pair.
+    why: >-
+      A hidden second star or inner pair would add a slow drift or extra wobble to the star's speed.
+    how: >-
+      We fixed each orbit's period and shape to Gaia's solution, fitted the speeds, and looked at the leftovers for a trend against shuffled copies.
+  funnel:
+    - {label: Stars searched, n: 38, note: "same list as TTS-0253"}
+    - {label: With enough valid speeds, n: 20, note: "18 not measured"}
+    - {label: Clean single-companion fit, n: 13, note: "7 weaker-list stars do not fit"}
+    - {label: Trend beyond the shuffled control, n: 0, note: "smallest p 0.10"}
+    - {label: Planet candidates, n: 0, note: "Not applicable"}
+  completeness: "Linear trend and scatter only; also a 1,000-shuffle re-run of the orbit-twist test for Gaia-BH25 and Gaia-BH6. Source: searches/TTS-0256/README.md"
+  source: searches/TTS-0256/README.md
