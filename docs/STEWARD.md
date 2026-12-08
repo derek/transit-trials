@@ -26,7 +26,7 @@ It is two parts:
 | REVIEW | once every 24 h on a quiet hour, and whenever a SELF-CHECK fires | the run asks itself "does anything look wrong, missing or stuck that this report cannot see?" and tells the coordinator only if it finds something |
 | BOOKKEEPING | an idea's code name is in a GitHub release title but its file is not marked released | opens the after-ship docs pull request |
 | STALLED START | a science thread the steward asked for 12+ hours ago has no pull request yet (2 days until 7 Dec 2026; the item keeps its slot up to 7 days) | tells the coordinator, once a day |
-| PROMOTE | fewer than 5 science items on the Next list | opens a roadmap pull request moving the strongest waiting idea up (most hunt evidence, then ROADMAP.md's "Waiting just behind these" order; skips ideas whose `needs:` have not shipped, conditional and shelved ones), one per hour |
+| PROMOTE | fewer than 5 science items on the Next list | opens a roadmap pull request moving the strongest waiting idea up (most hunt evidence, then ROADMAP.md's "Waiting just behind these" order; skips ideas whose `needs:` have not shipped, conditional and shelved ones), one per hour; a science idea gets its `code_name:` in the same pull request (8 Dec 2026) |
 | FINDINGS | every idea answering a hunt finding has shipped (close it), or a closed finding was seen again (reopen it: the fix did not hold) | `tools/steward.py findings --apply`, one `hunts/` pull request |
 | REVISIT | a finding linked to a shelved idea was seen again | tells the coordinator (whether to redesign is its call) |
 | NEW IDEA | a hunt finding (`hunts/findings/F-NNNN.md`) is open, seen in 2 or more searches, about DIPLO, and no idea file names it in `findings:` | opens a pull request adding the idea file (one per hour) |
@@ -81,12 +81,14 @@ started and nudged, and each finding's last seen count, are kept in `/mnt/projec
 6. **BOOKKEEPING.** Unless an open diplo pull request already does it, open one docs pull request on a new branch:
    in the idea file set `status: released` and `released_as: X.Y.Z`; move its row from the At a glance table and the
    Now / Next sections of ROADMAP.md to the Released table; add its row to docs/RELEASE_NAMES.md; if a Now slot is
-   free, move the top of Next up. Title: `docs: after-ship bookkeeping for X.Y.Z <Codename>`. Run DIPLO's
+   free, move the top of Next up (one with a `code_name:`; `scripts/roadmap_after_ship.py` does this itself since 8 Dec 2026, so
+   open this pull request only when the release bot's own did not appear). Title: `docs: after-ship bookkeeping for X.Y.Z <Codename>`. Run DIPLO's
    `python3 -m pytest -q tests/test_ideas.py` first.
 7. **STALLED START.** Tell the coordinator which item, how long ago the thread was asked for, and that no pull request
    has appeared: it decides whether to nudge, restart or drop it.
 8. **PROMOTE.** Unless an open diplo pull request already does it, open one docs pull request moving the idea to
-   Next: `status: next` in its file, a Next row at the bottom of ROADMAP.md's At a glance table, and a line at the end
+   Next: `status: next` and a `code_name:` in its file (a science idea needs one: one plain capitalised word that says what it
+   changes, never a case code name or a name already used; diplo docs/RELEASE_NAMES.md; `tests/test_ideas.py` fails without it), a Next row at the bottom of ROADMAP.md's At a glance table, and a line at the end
    of "### Next, in order" (one plain sentence and a [More] link); take it off the "Waiting just behind these" line if
    it is there. Title: `docs: move <title> to Next (steward)`. Tell the coordinator in the same message as anything
    else, so it can reorder.

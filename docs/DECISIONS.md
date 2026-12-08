@@ -297,6 +297,23 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   He chose two more fixes at the same time: free the stars that were only named by a list match or a different
   kind of study, after an audit, for a set E reported apart; and a fresh fake-planet bench on every release.
 
+## Lessons from the Cadence release night
+
+- **Lessons from the 7 Dec 2026 release night** (Derek approved on 8 Dec 2026, "Those sound good"):
+  1. **Try a new or changed CI feature on a branch first.** A change to derek/diplo's `.github/workflows/` or release
+     scripts gets one real run (hand-start the workflow on the branch) before a release depends on it. Trackway reuse
+     (diplo PR 203) shipped untried and crashed on release PR 199, because `out/fp.json` was copied as a result
+     (fixed in diplo PR 212).
+  2. **Run the deep scorecard on a science pull request's draft early**, while it waits for its queue slot, so a
+     never-get-worse failure is found before the slot and not at ship time. Cadence's first design failed at ship
+     and needed a redesign and a second run. The existing rule stays: no pushes and no merges of main into a
+     science pull request while its scorecard is in flight.
+  3. **Every Now and Next science idea has a `code_name:`** (diplo docs/RELEASE_NAMES.md), so upcoming releases show a
+     name on Strata and Astrobot's /next page. Whoever moves an idea to Next names it (STEWARD PROMOTE); diplo's
+     after-ship step only moves up a Next item that has one and tells a person when none does.
+  4. **The after-ship roadmap pull request moves the next item up itself** and adds a placeholder
+     RELEASE_IMPACT entry if the release left none (it broke twice, Spotlight and Cadence, with an empty Now list).
+
 ## Hunts run on the newest DIPLO
 
 - **Hunts use the newest official DIPLO from PyPI; the pin is for CI only** (8 Dec 2026, Derek: "Can hunts just use the
