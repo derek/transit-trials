@@ -1,0 +1,42 @@
+name: TTS-0251 refit of Gaia DR4 per-visit positions
+
+# On demand only (workflow_dispatch). For each of the 100 stars in the 50 unlisted wide pairs of TTS-0251
+# (searches/TTS-0251/data/unlisted_pairs.json): read the star's Gaia DR4 epoch astrometry from ESA's bulk files, fit one
+# orbit from scratch (ops/gaia-dr4/scripts/bh_gb5.py) and redo the whole fit on 60 shuffled copies. Ten pieces, each
+# uploaded as an artifact; nothing is committed and nothing goes to the verdicts table from here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy scipy pyarrow requests
+      - name: Size list of the bulk files (region rule needs it)
+        run: curl -sL --retry 4 -o sizes.txt https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample/_data_file_sizes.txt && wc -l sizes.txt
+      - name: Refit this piece
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          IDS=$(python3 -c "import json,os; s=json.load(open('searches/TTS-0251/data/unlisted_pairs.json'))['stars']; print(' '.join(s[int(os.environ['SHARD'])::10]))")
+          mkdir -p out
+          python3 searches/TTS-0251/scripts/s06_refit.py sizes.txt out/refit_${SHARD}.json $IDS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts0251-refit-${{ matrix.shard }}
+          path: out/*.json
+          retention-days: 30
+          if-no-files-found: warn
