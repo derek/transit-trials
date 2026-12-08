@@ -1,0 +1,46 @@
+name: scorecard profile
+
+# On demand only: times the job-list building of the deep scorecard (where its final "collector" step may spend 25-40
+# minutes) with DIPLO from a derek/diplo ref. Runs no search, writes nothing to the verdicts table.
+on:
+  workflow_dispatch:
+    inputs:
+      diplo_ref:
+        description: 'derek/diplo branch, tag or commit'
+        required: false
+        default: 'main'
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LCCACHE_DIR: /nonexistent
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: '1'
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/checkout@v4
+        with:
+          repository: derek/diplo
+          ref: ${{ inputs.diplo_ref }}
+          path: diplo-src
+      - name: Install
+        run: |
+          pip install --require-hashes -r requirements.lock
+          pip install --no-deps ./diplo-src
+          diplo-setup
+          for f in diplo-src/calibration/*.yaml; do b=$(basename "$f"); [ -e "calibration/$b" ] || cp "$f" calibration/; done
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/lccache
+          key: lccache-profile-none
+          restore-keys: lccache-deep-scorecard-
+      - name: Time the job-list build
+        run: python3 -u .github/scripts/profile_scorecard_build.py | tee -a "$GITHUB_STEP_SUMMARY"
