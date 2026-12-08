@@ -12,6 +12,8 @@ on:
   schedule:
     - cron: '41 * * * *'         # hourly at :41 (the check is cheap: it stops in seconds when the pin is newest)
     - cron: '11 * * * *'         # a second try at :11: GitHub skips scheduled runs under load (none ran 7 Dec 14:13 to 8 Dec 02:39 UTC, so 0.14.0 and 0.15.0 waited)
+  repository_dispatch:
+    types: [diplo-released]   # sent by derek/diplo's publish workflow once the release is on PyPI (8 Dec 2026)
   workflow_dispatch:
     inputs:
       version:
