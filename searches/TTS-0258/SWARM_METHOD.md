@@ -89,3 +89,7 @@ Refit the per-visit velocities from the same bulk files and check the same perio
 
 ## Run it yourself
 `python3 searches/TTS-0254/scripts/s03_refit.py sizes.txt out.json <Gaia id> [<Gaia id> ...]` refits any list of stars (about 45 seconds each). In GitHub Actions the workflow "TTS-0254 refit" takes an optional list of ids. Scripts and data: [`scripts/`](scripts/), [`data/`](data/). Search pages: [TTS-0251](../TTS-0251/README.md) and [TTS-0254](README.md).
+
+
+## Update 8 Dec 2026: radial-velocity check (TTS-0259)
+Gaia's per-visit radial velocities were fitted for all 100 stars ([TTS-0259](../TTS-0259/README.md)). They show 36 of 62 testable companion periods, add a solid body to 7 groups (SWM-002, 009, 011, 023, 031, 042, 049; SWM-009 becomes 5 solid), make the 3D speed test unsettled for SWM-039 and most other groups (14 not bound, 14 unsettled, none firmly bound), and move SWM-012 from Holds to Doubtful. The updated grades and counts are in `searches/TTS-0259/data/swarm_catalog_v2.csv`; the table above is the first version.
