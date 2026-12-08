@@ -1,4 +1,4 @@
-# TTS-0242 step 2 rule, written before any RUWE was read (8 Dec 2026)
+# TTS-0243 step 2 rule, written before any RUWE was read (8 Dec 2026)
 
 Question: can Gaia DR4's RUWE (how badly a single-star position fit fails) separate star-sized impostors from real
 giant planets among giant TESS candidates (Rp > 8 Earth radii) that have no Gaia orbit solution?
