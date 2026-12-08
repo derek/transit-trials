@@ -1,0 +1,44 @@
+name: Circumbinary hunt TTS-0241 (273 detached eclipsing binaries)
+
+# On demand only (workflow_dispatch). Runs the frozen circumbinary method (calibration/circumbinary_gates_v1.yaml)
+# on the new pool in ops/circumbinary-tts0241/data/to_hunt.csv: the real light curves, the same stars upside down (the
+# null that sets the cutoff) and one planted fake planet per star. Six pieces each; the pieces are uploaded as
+# artifacts. Nothing is committed and nothing goes to the verdicts table from here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [real, inverted, injected]
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      SHARD: ${{ matrix.shard }}
+      NSHARD: 6
+      TT_MODEL: human-ci
+      CBP_OUT: ${{ github.workspace }}/out
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install --require-hashes -r requirements.lock
+      - name: Run this piece
+        working-directory: ops/circumbinary-tts0241/scripts
+        run: python3 run_sample.py ${{ matrix.mode }} --minutes 320 || echo "stopped early; partial output kept"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbp-${{ matrix.mode }}-${{ matrix.shard }}
+          path: out/*.jsonl
+          retention-days: 30
+          if-no-files-found: warn
