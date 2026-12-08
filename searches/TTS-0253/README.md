@@ -19,6 +19,12 @@ Derek picked option 1 of the coordinator's list: a star circling an invisible ma
 ## Prior art
 - Gaia BH1 was checked for an inner binary with ESPRESSO and none was found ([arXiv 2312.05313](https://arxiv.org/abs/2312.05313)); an earlier proposal to find triples in astrometric orbits: [arXiv 1905.08542](https://arxiv.org/abs/1905.08542). No published precession search over the DR4 dark-companion list was found (web search 8 Dec 2026, not exhaustive).
 
+## Second star beside the dark companion's star? (added 8 Dec, Derek's follow-up question)
+Question: could a heavy "dark" companion be a hidden multiple-star system, or does a black hole have two stars (a triple)? Method (`scripts/s04_neighbours.py`, ESA TAP DR4 `gaia_source`, all 38 stars): neighbours within 60 arcsec with parallax within 3 sigma and a tangential speed difference below the escape limit for a 20-Sun system; control = same cuts around 6 empty offset positions 1-2 degrees away.
+- Result: 27 matches around the real stars (12 stars with at least one) vs about 6 expected from the controls (about 4 stars). Most of the excess is faint (G 19-21) stars whose big errors let them pass, in crowded fields, plus two real ones below.
+- **Cautions, not finds**: Gaia 4104288482014341760 (conf 2, P 547 d) has a G 14.6 neighbour 4.8" away at parallax 0.462 vs 0.454; 5523827331394385536 (conf 2) has a G 10.5 neighbour 1.9" away at 0.403 vs 0.366, and its fit already failed to reproduce Gaia's orbit (blend likely). Neither is one of the Gaia team's confidence-1 black holes. None of the 20 confidence-1 stars has a believable co-moving companion. Data: `data/neighbours.json`.
+- Not tested: a second star closer than ~1.5" (blended), Gaia RV-trend and acceleration terms.
+
 ## Not done / next
 Tests used linear drift only; the 8 stars without epoch data and 4 unreproduced fits are unmeasured; set of stars is confidence 1-2 (1-3 Msun floors for conf 3 not read). A bigger control (1000 shuffles) for BH25 and BH6 is cheap if wanted.
 
