@@ -1,12 +1,11 @@
 """Put one star's TRICERATOPS shares back together and give its tier (same rule as triceratops_one.py, 7 Dec 2026).
-    python tri_tiers.py OUTDIR PARTS FB3-NNN PART.json [PART.json ...]    -> OUTDIR/tri_<id>.json
+    python tools/tri_tiers.py OUTDIR PARTS FB3-NNN PART.json [PART.json ...]    -> OUTDIR/tri_<id>.json
 Tier: strong_candidate = every share's deep tests pass and the combined mean FPP and NFPP pass the line;
 vetted = every share's deep tests pass and TRICERATOPS measured, above the line; not_measured otherwise,
 including when a machine was lost (fewer shares than PARTS): never a pass."""
 import json, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..', '..', '..')))
-from tools import tri_shard
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tri_shard
 
 
 def tier_of(parts, expect):

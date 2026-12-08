@@ -100,7 +100,7 @@ jobs:
           PARTS: ${{ inputs.parts }}
         run: |
           for id in $(python3 -c "import json,os;print(' '.join(json.loads(os.environ['IDS'])))"); do
-            python searches/TTS-0209/runs/silhouette/tri_tiers.py combined "$PARTS" "$id" parts/blind-c-silhouette-tri-${id}-s*/tri_${id}_s*.json || echo "$id: no shares delivered"
+            python tools/tri_tiers.py combined "$PARTS" "$id" parts/blind-c-silhouette-tri-${id}-s*/tri_${id}_s*.json || echo "$id: no shares delivered"
           done
       - uses: actions/upload-artifact@v4
         if: always()
