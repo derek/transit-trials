@@ -1,0 +1,480 @@
+{
+ "tic": 302397192,
+ "diplo_version": "0.15.0",
+ "period_asked": null,
+ "config": {
+  "name": "quick",
+  "version": 13,
+  "sha256": "c8b0cf662cbd57ec46fafda2ed8e41ae32252b48f2df5e1ff0c5b448e002ead6",
+  "shipped": true,
+  "extends": null,
+  "steps": [
+   "search",
+   "quick_tests",
+   "deep_tests"
+  ],
+  "cutoffs": {
+   "periodic": "periodic_gates_v11.yaml",
+   "deep": "deep_tests_v15.yaml",
+   "giant": "giant_gates_v3.yaml",
+   "lightcurve": "pixel_lightcurve_v1.yaml"
+  },
+  "rules": null,
+  "reporters": [
+   "plain-english",
+   "json"
+  ],
+  "files": [
+   "shipped: quick_v13.yaml"
+  ]
+ },
+ "sectors_without_light_curve": [],
+ "crowding": {
+  "share": 4.18577766,
+  "source": "TIC contamination ratio"
+ },
+ "star_card": [
+  "TIC 302397192 is an orange dwarf, about 462 light-years away, in the constellation Camelopardalis; 0.71 times the Sun's width, 4,042 K at the surface (the Sun: 5,772 K).",
+  "Read about it: ExoFOP https://exofop.ipac.caltech.edu/tess/target.php?id=302397192 \u00b7 SIMBAD https://simbad.cds.unistra.fr/simbad/sim-id?Ident=TIC+302397192"
+ ],
+ "sectors": [
+  19,
+  20,
+  26,
+  40,
+  47,
+  53,
+  59,
+  60,
+  73
+ ],
+ "source": "light curve built by DIPLO from TESS images (TESScut), because NASA has no light curve for this star",
+ "light_curve": {
+  "source": "diplo-pixels",
+  "words": "light curve built by DIPLO from TESS images (TESScut), because NASA has no light curve for this star",
+  "file": "pixel_lightcurve_v1.yaml",
+  "sectors": {
+   "19": {
+    "camera": 2,
+    "ccd": 1,
+    "target_xy": [
+     7.717,
+     7.581
+    ],
+    "target_from": "gaia+registered",
+    "psf_sigma_pix": 0.807,
+    "shift_pix": [
+     -0.113,
+     0.041
+    ],
+    "brightest_pixel_offset": [
+     0,
+     -1
+    ],
+    "peak_e_per_s": 1503.5,
+    "target_share": 0.1186,
+    "dilution": "corrected",
+    "n_good": 1150,
+    "p2p": 0.004706560318115325
+   },
+   "20": {
+    "camera": 2,
+    "ccd": 2,
+    "target_xy": [
+     7.344,
+     7.299
+    ],
+    "target_from": "gaia",
+    "psf_sigma_pix": 0.75,
+    "shift_pix": [
+     0.0,
+     0.0
+    ],
+    "brightest_pixel_offset": [
+     1,
+     0
+    ],
+    "peak_e_per_s": 1270.3,
+    "target_share": 0.1167,
+    "dilution": "corrected",
+    "n_good": 1183,
+    "p2p": 0.005560075392937655
+   },
+   "26": {
+    "camera": 4,
+    "ccd": 4,
+    "target_xy": [
+     7.958,
+     7.102
+    ],
+    "target_from": "gaia",
+    "psf_sigma_pix": 0.75,
+    "shift_pix": [
+     0.0,
+     0.0
+    ],
+    "brightest_pixel_offset": [
+     0,
+     1
+    ],
+    "peak_e_per_s": 2595.2,
+    "target_share": 0.1102,
+    "dilution": "corrected",
+    "n_good": 1146,
+    "p2p": 0.00512330816987731
+   },
+   "40": {
+    "camera": 4,
+    "ccd": 3,
+    "target_xy": [
+     7.385,
+     6.997
+    ],
+    "target_from": "gaia+registered",
+    "psf_sigma_pix": 0.769,
+    "shift_pix": [
+     -0.042,
+     -0.059
+    ],
+    "brightest_pixel_offset": [
+     -1,
+     1
+    ],
+    "peak_e_per_s": 1675.9,
+    "target_share": 0.1231,
+    "dilution": "corrected",
+    "n_good": 3917,
+    "p2p": 0.005620563394411508
+   },
+   "47": {
+    "camera": 2,
+    "ccd": 2,
+    "target_xy": [
+     7.141,
+     7.271
+    ],
+    "target_from": "gaia+registered",
+    "psf_sigma_pix": 0.932,
+    "shift_pix": [
+     -0.2,
+     -0.058
+    ],
+    "brightest_pixel_offset": [
+     1,
+     0
+    ],
+    "peak_e_per_s": 1339.3,
+    "target_share": 0.1246,
+    "dilution": "corrected",
+    "n_good": 3496,
+    "p2p": 0.006756269607285527
+   },
+   "53": {
+    "camera": 4,
+    "ccd": 4,
+    "target_xy": [
+     7.784,
+     7.818
+    ],
+    "target_from": "gaia",
+    "psf_sigma_pix": 0.75,
+    "shift_pix": [
+     0.0,
+     0.0
+    ],
+    "brightest_pixel_offset": [
+     -1,
+     1
+    ],
+    "peak_e_per_s": 0.2,
+    "target_share": 0.1124,
+    "dilution": "corrected",
+    "n_good": 3454,
+    "p2p": 0.4859078039509848
+   },
+   "59": {
+    "camera": 2,
+    "ccd": 1,
+    "target_xy": [
+     7.633,
+     7.016
+    ],
+    "target_from": "gaia+registered",
+    "psf_sigma_pix": 0.817,
+    "shift_pix": [
+     -0.044,
+     -0.0
+    ],
+    "brightest_pixel_offset": [
+     0,
+     -1
+    ],
+    "peak_e_per_s": 1346.8,
+    "target_share": 0.1307,
+    "dilution": "corrected",
+    "n_good": 11127,
+    "p2p": 0.010545379185468846
+   },
+   "60": {
+    "camera": 2,
+    "ccd": 2,
+    "target_xy": [
+     7.077,
+     7.863
+    ],
+    "target_from": "gaia+registered",
+    "psf_sigma_pix": 0.852,
+    "shift_pix": [
+     -0.067,
+     -0.072
+    ],
+    "brightest_pixel_offset": [
+     0,
+     0
+    ],
+    "peak_e_per_s": 2213.2,
+    "target_share": 0.1094,
+    "dilution": "corrected",
+    "n_good": 8550,
+    "p2p": 0.009635072298466019
+   },
+   "73": {
+    "camera": 2,
+    "ccd": 1,
+    "target_xy": [
+     7.771,
+     7.323
+    ],
+    "target_from": "gaia",
+    "psf_sigma_pix": 0.75,
+    "shift_pix": [
+     0.0,
+     0.0
+    ],
+    "brightest_pixel_offset": [
+     1,
+     -1
+    ],
+    "peak_e_per_s": 1317.7,
+    "target_share": 0.1272,
+    "dilution": "corrected",
+    "n_good": 9124,
+    "p2p": 0.011235907550991048
+   }
+  },
+  "missing_cutouts": [],
+  "target_share": {
+   "min": 0.1094,
+   "max": 0.1307
+  },
+  "reduced_sensitivity": false,
+  "sectors_skipped": {},
+  "mode": "fallback"
+ },
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_signals_passing_other_gates": 0,
+ "seconds_search": 90,
+ "result": "measured",
+ "why": "below this star's chance level, so these results mean little: 6 tests within their cutoffs, 5 outside (Flat outside the dips, Seen every season, Enough dips, Planet-sized and Duration fits the star), 3 not measured (Odd = even, No secondary eclipse and Dips look alike)",
+ "summary": {
+  "within": 6,
+  "outside": 5,
+  "not_measured": 3,
+  "info": 2
+ },
+ "signals": [
+  {
+   "vet": {
+    "P": 191.54354735633544,
+    "t0": 1996.3454430866398,
+    "dur_h": 22.05567736529529,
+    "depth_ppm": 6511409.617377657,
+    "snr": 6408.430017095019,
+    "sd": 0.006173202698649171,
+    "sde": 13.81049636449413,
+    "search_mode": "coherent",
+    "search_iter": 0,
+    "depth": 132.77931761203533,
+    "depth_e": 0.0010746166555202358,
+    "odd": null,
+    "odd_e": null,
+    "even": 132.77931761203533,
+    "even_e": 0.0010746166555202358,
+    "sec05": null,
+    "sec05_e": null,
+    "ntr": 1,
+    "max_ev_frac": 1.0,
+    "depth_med_over_mean": null,
+    "oe_sig_scatter": null,
+    "season_snr": [
+     123559.71
+    ],
+    "oot_chi2": 27330.74525941834,
+    "red_beta": 1.0984785835411721,
+    "oot_chi2_red": 22650.004154811257,
+    "rotP": 14.117939626600965,
+    "rotPow": 0.023290831492398162,
+    "mirror_sde": 0.6212933007581318
+   },
+   "cut": 14.86,
+   "above_cut": false,
+   "gates": "periodic_gates_v11",
+   "why": "below this star's chance level, so these results mean little: 6 tests within their cutoffs, 5 outside (Flat outside the dips, Seen every season, Enough dips, Planet-sized and Duration fits the star), 3 not measured (Odd = even, No secondary eclipse and Dips look alike)",
+   "checks": [
+    {
+     "test": "search.sde",
+     "outcome": "fail",
+     "value": 13.81049636449413,
+     "cut": "> 14.86",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "novelty.known_object",
+     "outcome": "info",
+     "value": 191.54354735633544,
+     "cut": "no period match",
+     "reason": "not in the catalogues checked",
+     "extra": {}
+    },
+    {
+     "test": "novelty.spoc_tce",
+     "outcome": "info",
+     "value": 191.54354735633544,
+     "cut": "no period match",
+     "reason": "not in the catalogues checked",
+     "extra": {}
+    },
+    {
+     "test": "vet.depth_positive",
+     "outcome": "pass",
+     "value": 132.77931761203533,
+     "cut": "> 0",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.snr",
+     "outcome": "pass",
+     "value": 6408.430017095019,
+     "cut": "> 7",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.odd_even",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.secondary",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "< 3",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.oot_chi2",
+     "outcome": "fail",
+     "value": 27330.74525941834,
+     "cut": "< 3, or red-noise version < 3 and leftovers < 10% of the dip",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.rotation_alias",
+     "outcome": "pass",
+     "value": 14.117939626600965,
+     "cut": "not P,2P,P/2 with power>0.05",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.spot_echo",
+     "outcome": "pass",
+     "value": 13.56739,
+     "cut": "P not n x or 1/n x spin (n 3-25, 1/n 3-4) within 0.0005 with power>0.05",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "G1_mirror",
+     "outcome": "pass",
+     "value": 0.6212933007581318,
+     "cut": "other way up < 7.0 or < 0.5 x own strength",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.single_event",
+     "outcome": "pass",
+     "value": 1.0,
+     "cut": "< 1.5",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.consistency",
+     "outcome": "unmeasured",
+     "value": null,
+     "cut": "> 0.5",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.season_snr",
+     "outcome": "fail",
+     "value": null,
+     "cut": ">=2 seasons",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.transit_count",
+     "outcome": "fail",
+     "value": 1.0,
+     "cut": ">= 3",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.size",
+     "outcome": "fail",
+     "value": 889.6469278648019,
+     "cut": "< 8",
+     "reason": "",
+     "extra": {}
+    },
+    {
+     "test": "vet.duration",
+     "outcome": "fail",
+     "value": 2.5509216652475937,
+     "cut": "between [0.25, 2.0]",
+     "reason": "",
+     "extra": {}
+    }
+   ],
+   "size_earth": null,
+   "plots": [
+    "lightcurve.png",
+    "fold.png",
+    "odd_even.png"
+   ]
+  }
+ ],
+ "lists_fetched_utc": {
+  "toi": "2026-12-07T20:37:36.724426+00:00",
+  "ctoi": "2026-12-07T20:37:37.857962+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z",
+  "t16": "2026-11-26T20:49:44Z",
+  "nasa_ps": "2026-12-07T20:37:42.981585+00:00"
+ },
+ "seconds_total": 91
+}

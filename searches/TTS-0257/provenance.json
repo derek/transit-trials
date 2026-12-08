@@ -1,0 +1,45 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": {
+  "git_sha": "46117199c493923a75551a62a27a29d1775143e2",
+  "pinned": "0.15.0",
+  "source": "pypi-latest",
+  "version": "0.15.0"
+ },
+ "gaia": "ESA Gaia archive TAP and bulk files",
+ "git_dirty": true,
+ "git_sha": "4e2a9a7ddf4ca6e4e6d09891d422de6d461b837a",
+ "inputs": {
+  "data/B_shuffles.json": "45c37f09d2f4cc46ad8282513a3f9f692db7d120b214525e04fbc2db2d08e7d4",
+  "data/bound_stability.json": "eceb534ddd6296c3552ade123e19d48c964fbd5fd2f99cee668a922163e00642",
+  "data/prior_art.json": "b8504a69c452692e0c86cf6f6d5316c545238a056cb4df3ad2603c479ec5dac1",
+  "data/rows.json": "170a37e6330f7c5d09695114364ebc4c23180b0e7dadd5ccdcc49e84fee0841c",
+  "data/rv_periodograms.json": "bfbc9fbb8a9315e7d99f50ce19d7bf19310ca71db510067880d7e2e07df5a7df",
+  "data/second_signal.json": "e2de3e162bf7acc916077751e14552d5173762cb6b0dc6d7cae98055beb7a0d6"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.15.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-pair-1114978698362637312",
+ "simbad": "Harvard copy",
+ "unmeasured": 0,
+ "utc": "2026-12-08T06:57:01Z",
+ "vizier": "Harvard copy"
+}

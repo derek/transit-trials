@@ -6809,3 +6809,22 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: no black-hole-pair candidate"}
   completeness: "Linear-drift test only; injection grid of 128 setups on two real stars' scan times, 64 stable. Source: searches/TTS-0253/README.md"
   source: searches/TTS-0253/README.md
+
+- id: five-star-deep-dive-gaia-1114978698362637312
+  number: TTS-0257
+  name: Deep dive on a possible five-star system in Camelopardalis
+  date: 2026-12-08
+  kind: stars
+  intro:
+    what: Two stars 15 arcsec apart that move together, where Gaia DR4 shows a hidden companion around each and a weaker second one around the fainter star, which would make five stars.
+    why: A five-star system would be a rare find, and the claim rests on one table, so we re-checked it ourselves before believing it.
+    how: We refit Gaia's per-visit positions and velocities from scratch against shuffled copies, tested whether the pair is bound and stable, checked neighbours and TESS light curves with DIPLO, and read the published star lists.
+  sample: Two stars (Gaia DR4 1114978698362637312 and 1114978702659123328, TIC 302397191 and 302397192)
+  result: 'Four stars hold up: both stars have a real hidden companion. The fifth (a 16.5-day orbit on the fainter star) is not confirmed, the fainter star''s long period cannot be settled (1,270 to 2,170 days), the pair is only borderline bound and it has been on the Washington Double Star list since 1953. Tier: Unconfirmed signal. DIPLO finds nothing on either star.'
+  funnel:
+    - {label: Stars searched, n: 2, note: "Gaia DR4 1114978698362637312 and 1114978702659123328"}
+    - {label: Hidden companion confirmed by our own refit, n: 2, note: "15.7-day orbit on the brighter star; long orbit on the fainter star, period unsettled"}
+    - {label: Second orbit on the fainter star confirmed, n: 0, note: "velocity wave 3.3 km/s against Gaia's 5.8, below shuffled copies"}
+    - {label: New candidates, n: 0}
+  completeness: "Single-system follow-up: no planted fakes and no sample-wide cutoff (fake 16.5-day orbits injected to see what could be found; 0.04 mas wobbles are found 5 times in 40). TESS cannot test the fainter star (neighbours give 4.2 times its light and NASA has no light curve for it). Source: searches/TTS-0257/README.md"
+  source: searches/TTS-0257/README.md
