@@ -30,7 +30,7 @@ jobs:
       list: ${{ steps.l.outputs.list }}
     steps:
       - id: l
-        run: echo 'list=[0,1,2,3,4,5,6,7]' >> "$GITHUB_OUTPUT"
+        run: echo 'list=[0,1,2,3,4,5,6,7,8,9,10,11]' >> "$GITHUB_OUTPUT"
 
   run:
     needs: shards
@@ -59,11 +59,11 @@ jobs:
         run: |
           echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
           echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
-      - name: Run shard ${{ matrix.shard }} of 8
+      - name: Run shard ${{ matrix.shard }} of 12
         env:
           GRADE_BEFORE: ${{ inputs.before }}
           GRADE_AFTER: ${{ inputs.after }}
-        run: python searches/TTS-0199/runs/0.13/run_grade.py out ${{ matrix.shard }} 8
+        run: python searches/TTS-0199/runs/0.13/run_grade.py out ${{ matrix.shard }} 12
       - uses: actions/upload-artifact@v4
         if: always()
         with:
