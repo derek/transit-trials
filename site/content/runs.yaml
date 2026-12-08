@@ -6739,3 +6739,24 @@
     - {label: Planet candidates, n: 0, note: "Ruled out"}
   completeness: "Single-star follow-up: no planted fakes and no sample-wide cutoff. TRICERATOPS not run (the signal failed the pixel and Gaia neighbour tests). Five TESS sectors (64, 65, 99-101) are not read by DIPLO yet. Source: searches/TTS-0250/README.md"
   source: searches/TTS-0250/README.md
+
+- id: wide-pairs-both-orbits
+  number: TTS-0251
+  name: Wide pairs where both stars have a Gaia DR4 orbit
+  date: 2026-12-07
+  kind: stars
+  intro:
+    what: Two stars side by side in the sky that move together and that each already have a measured orbit in Gaia DR4, so each hides a companion and the pair is four or more stars.
+    why: A system of five or more stars is a rare, well-stacked puzzle, and a pair like this was reported on 7 Dec 2026 from the same Gaia tables; we wanted to know how many there are and how many hold up.
+    how: We pair Gaia's own orbit tables by distance and motion, repeat the pairing on twelve shifted skies to see how many matches chance gives, run cheap tests on the five-star candidates, and check published star lists last.
+  sample: 16,681 Gaia DR4 stars with several orbits, paired with 5.67 million stars that have a two-body orbit
+  result: 'Real pairs found: 186 against 0.4 on average in 12 shifted-sky controls. Of the 14 five-star candidates, 1 holds through the cheap tests and it is already on two published lists; 13 fail or are unsettled. The pair that started this stays an Unconfirmed signal. No new candidate.'
+  funnel:
+    - {label: Stars searched, n: 16681, note: first stars from Gaia DR4 nss_multiple_orbits}
+    - {label: Matching neighbour with its own orbit, n: 186, note: "within 30 arcsec, same distance, same motion; controls average 0.4"}
+    - {label: On at least one published pair or orbit list read, n: 136, note: "WDS, Tokovinin MSC, El-Badry, SB9 (50 of 186 on none)"}
+    - {label: "Five or more stars claimed (two full orbits on the first star)", n: 14}
+    - {label: Holds through the cheap tests, n: 1, note: already on WDS and MSC}
+    - {label: New candidates, n: 0}
+  completeness: Control skies 12 (shifted 0.25 to 2 degrees); the real pair that started this is recovered; Swarm (TTC-0043) is not, because its neighbours are outside the ring or have no solved orbit. Four-star pairs (one orbit each), our own refit and TESS eclipses are not measured.
+  source: searches/TTS-0251/
