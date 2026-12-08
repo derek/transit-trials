@@ -4,7 +4,7 @@ Orbit shape (P, e, T_peri, omega) fixed to Gaia's astrometric solution; RV = gam
 shuffled-time control (2000 shuffles)."""
 import sys, json, numpy as np, pandas as pd, pyarrow.parquet as pq
 sys.path.insert(0, '/home/user/transit-trials/searches/TTS-0253/scripts'); import pair_lib as L
-df = pd.read_csv('data/sample.csv'); full = pq.read_table('/tmp/bh/bh.parquet').to_pandas().set_index('source_id')
+df = pd.read_csv('../TTS-0253/data/sample.csv'); full = pq.read_table('/tmp/bh/bh.parquet').to_pandas().set_index('source_id')
 rng = np.random.default_rng(1); out = []
 for sid in df.source_id:
     r = full.loc[sid]; t = pq.read_table(f'data/rv/{sid}.parquet').to_pandas()
