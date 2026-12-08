@@ -1,6 +1,6 @@
 # TTS-0254: follow-up of TTS-0251 (wide ring, and our own refit of the 50 unlisted pairs)
 
-**Result: groundwork only so far.** The 150 arcsec ring on the real sky recovers Swarm with its far group of stars (114 arcsec, sideways speed gap 0.53 km/s against a limit of 2.7), and returns 228 pairs. The shifted-sky controls and the refit of the 100 stars in the 50 unlisted pairs run in GitHub Actions (`.github/workflows/tts0254-refit.yml`); this page is rewritten when they finish.
+**Result: groundwork; the finished results and the Swarm Method catalogue are in [TTS-0258](../TTS-0258/README.md).** The 150 arcsec ring on the real sky recovers Swarm with its far group of stars (114 arcsec, sideways speed gap 0.53 km/s against a limit of 2.7), and returns 228 pairs. The shifted-sky controls and the refit of the 100 stars in the 50 unlisted pairs run in GitHub Actions (`.github/workflows/tts0254-refit.yml`); this page is rewritten when they finish.
 
 ## What is here
 - `scripts/s02_wide.py`: the pairing with a 150 arcsec ring, the neighbour taken from either Gaia DR4 orbit table; the speed limit scales with the separation. Real sky in `data/wide_real.json`. Run in 10-degree sky slices because the archive stops a query after 60 seconds.
