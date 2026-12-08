@@ -38,10 +38,12 @@ positive kept before or after.
    10; reported here, not used either way.
 5. **Met in the headline mode trivially** (no false positive kept). The one false positive newly kept in given mode
    (`other_lc`) has not had TRICERATOPS yet: queued as the follow-up before release.
-   **Follow-up, 7 Dec 2026: not measured.** The TRICERATOPS run on it (Actions run
-   [47770024269](https://github.com/derek/transit-trials/actions/runs/47770024269), given mode, after config) wrote
-   nothing for 5 h 43 min after the vetting step and was stopped at the job's 350-minute limit, so its false-positive
-   probability is *not measured* (never a pass). It needs a retry with progress logging before release.
+   **Follow-up, 7 Dec 2026: this false positive is not a Strong candidate.** TRICERATOPS, split over 4 machines
+   (Actions run [47867363906](https://github.com/derek/transit-trials/actions/runs/47867363906), given mode, after
+   config; one machine was lost, so 15 of the 20 repeats arrived): mean FPP 0.50 (range 0.18 to 0.87), NFPP 0, far
+   from the Strong-candidate bar (FPP under 0.015 and NFPP under 0.001). Every one of the 15 repeats was above 0.18, so
+   the missing 5 cannot change the answer. So the one false positive the new light curves let through the vetting tests would not become a Strong candidate. Assumes the dip is real and a typical target. Earlier
+   attempts (runs 47770024269, 47830660341, 47832392552) were lost to runner problems, not to the star.
 6. This file.
 
 ## Which light curves were read (after line, 158 stars)

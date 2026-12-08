@@ -1,0 +1,78 @@
+{
+ "format": "star-report-v0-prototype",
+ "tic": 439458951,
+ "made": "2026-12-07T21:02:57.415420Z",
+ "detectors": [
+  {
+   "name": "periodic",
+   "peak_period_d": 0.309669,
+   "peak_power": 0.01157,
+   "chance_level": 0.03212,
+   "found": false,
+   "not_measured": false
+  },
+  {
+   "name": "companion",
+   "not_measured": false,
+   "flags": [
+    {
+     "test": "gaia.ruwe",
+     "flag": true,
+     "reason": "FLAGGED: ruwe = 8.225"
+    },
+    {
+     "test": "gaia.ipd_multi_peak",
+     "flag": false,
+     "reason": "not flagged: ipd_frac_multi_peak = 0"
+    },
+    {
+     "test": "gaia.ipd_harmonic",
+     "flag": false,
+     "reason": "not flagged: ipd_gof_harmonic_amplitude = 0.02647"
+    },
+    {
+     "test": "gaia.companion",
+     "flag": false,
+     "reason": "not flagged: Gaia found no orbit, acceleration or eclipse"
+    },
+    {
+     "test": "gaia.eb_target",
+     "flag": false,
+     "reason": "not flagged: target not in the Gaia DR3 eclipsing-binary list"
+    },
+    {
+     "test": "gaia.eb_neighbour",
+     "flag": null,
+     "reason": "not measured: needs a period (single dip)"
+    },
+    {
+     "test": "gaia.rv_epoch_scatter",
+     "flag": false,
+     "reason": "not flagged: epoch scatter 1.63 km/s vs cut 8.4157"
+    },
+    {
+     "test": "gaia.variability",
+     "flag": true,
+     "reason": "FLAGGED: VARIABLE; Gaia best class DSCT|GDOR|SXPHE (score 0.27)"
+    },
+    {
+     "test": "gaia.pm_anomaly",
+     "flag": true,
+     "reason": "FLAGGED: motion change S/N 8.71, tangential speed change 1218 m/s; a companion at 3 au would weigh about 226 Jupiter masses"
+    }
+   ],
+   "found": true,
+   "n_flagged": 3,
+   "n_not_measured": 1
+  }
+ ],
+ "data": {
+  "points_10min": 805,
+  "days": 755.8,
+  "sectors": [
+   3,
+   30
+  ]
+ },
+ "summary": "No repeating brightness change above chance (peak 0.01157 vs chance level 0.03212). Companion flags: 3 flagged, 1 not measured."
+}

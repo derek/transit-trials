@@ -1,0 +1,82 @@
+{
+ "format": "star-report-v0-prototype",
+ "tic": 55778901,
+ "made": "2026-12-07T21:04:03.175613Z",
+ "detectors": [
+  {
+   "name": "periodic",
+   "peak_period_d": 0.258456,
+   "peak_power": 0.00323,
+   "chance_level": 0.0093,
+   "found": false,
+   "not_measured": false
+  },
+  {
+   "name": "companion",
+   "not_measured": false,
+   "flags": [
+    {
+     "test": "gaia.ruwe",
+     "flag": false,
+     "reason": "not flagged: ruwe = 1.153"
+    },
+    {
+     "test": "gaia.ipd_multi_peak",
+     "flag": false,
+     "reason": "not flagged: ipd_frac_multi_peak = 0"
+    },
+    {
+     "test": "gaia.ipd_harmonic",
+     "flag": false,
+     "reason": "not flagged: ipd_gof_harmonic_amplitude = 0.04042"
+    },
+    {
+     "test": "gaia.companion",
+     "flag": false,
+     "reason": "not flagged: Gaia found no orbit, acceleration or eclipse"
+    },
+    {
+     "test": "gaia.eb_target",
+     "flag": true,
+     "reason": "FLAGGED: target is in the Gaia DR3 eclipsing-binary list"
+    },
+    {
+     "test": "gaia.eb_neighbour",
+     "flag": null,
+     "reason": "not measured: needs a period (single dip)"
+    },
+    {
+     "test": "gaia.rv_epoch_scatter",
+     "flag": null,
+     "reason": "not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+    },
+    {
+     "test": "gaia.variability",
+     "flag": true,
+     "reason": "FLAGGED: VARIABLE; Gaia best class ECL (score 0.88)"
+    },
+    {
+     "test": "gaia.pm_anomaly",
+     "flag": null,
+     "reason": "not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)"
+    }
+   ],
+   "found": true,
+   "n_flagged": 2,
+   "n_not_measured": 3
+  }
+ ],
+ "data": {
+  "points_10min": 3248,
+  "days": 1656.0,
+  "sectors": [
+   15,
+   21,
+   22,
+   41,
+   48,
+   75
+  ]
+ },
+ "summary": "No repeating brightness change above chance (peak 0.00323 vs chance level 0.0093). Companion flags: 2 flagged, 3 not measured."
+}

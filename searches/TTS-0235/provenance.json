@@ -1,0 +1,23 @@
+{
+ "calibration": {},
+ "command": [
+  "searches/TTS-0235/scripts/s02_report.py"
+ ],
+ "git_dirty": true,
+ "git_sha": "183b307604434312a021ede18cf86662a0a5232e",
+ "inputs": {
+  "searches/TTS-0235/data/sample.csv": "846b09d0c65271fa438c62c6ac9d1927b59adad96e332c84dd590ad3a6b19fcf",
+  "searches/TTS-0235/data/summary.csv": "c77d6dbf4aa702aaabf990798c8fffea67794bb6c452f0eda111ac59f875c115",
+  "searches/TTS-0235/data/tess_ebs_prsa2022_subset.tsv": "11c05a7dc4684d4b93c9f6b9f382c326e66d3e1ad91de4c6c1a2485d79f057e4"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "star-report-feasibility-50-stars",
+ "unmeasured": 0,
+ "utc": "2026-12-07T21:17:16Z"
+}

@@ -6355,3 +6355,144 @@
     - {label: Planet candidates, n: 0, note: "Unconfirmed signal at most; known visual binary"}
   completeness: "One star; no planted fakes or upside-down search. The 2,001-day brightness check is unmeasured: Gaia covers 0.92 of one cycle and the scatter is five times the quoted errors. Source: searches/TTS-0232/README.md"
   source: searches/TTS-0232/README.md
+- id: followup-tic178534327-flatness
+  number: TTS-0234
+  name: "Follow-up: TIC 178534327's 5.58-day dip, judged again on DIPLO 0.13.0"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 178534327, the 5.58-day dip left undecided in TTS-0149"
+  result: "Ruled out for now: the dip still fails the flatness test on the newest cutoffs (chi-square 6.90 against a limit of 3). Not a lead."
+  intro:
+    what: >-
+      A closer look at one star whose repeating 5.58-day dip passed every cheap test but one in an earlier search.
+    why: >-
+      The old search left it undecided, and the flatness test has been loosened since, so it may deserve a second look.
+    how: >-
+      We judged the saved dips again with the newest cutoffs shipped in the toolkit, cheapest tests first, and would
+      have gone on to the deeper tests only if it passed.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 178534327, saved search peaks from TTS-0149"}
+    - {label: Pass every cheap test on DIPLO 0.13.0, n: 0, note: "fails flatness: chi-square 6.90 vs limit 3 (red-noise version 4.62 vs 3)"}
+    - {label: Planet candidates, n: 0, note: "ruled out for now"}
+  completeness: "One star; no new search, planted fakes or upside-down run (the earlier TTS-0149 peaks were re-judged). Deep tests not run because a cheap test failed. Source: searches/TTS-0234/README.md"
+  source: searches/TTS-0234/README.md
+- id: star-report-first-try
+  number: TTS-0235
+  name: "Star report, first try: 25 known eclipsing binaries and 25 control stars"
+  date: 2026-12-07
+  kind: stars
+  sample: "50 bright TESS stars: 25 eclipsing binaries from the TESS-EB catalogue (known periods) and 25 random bright dwarfs not on that list"
+  result: "Feasibility test of the proposed star report: the report format, Gaia companion flags and the already-listed check worked, but the repeating-brightness detector flagged 21 of 25 controls (65-94%) as well as 22 of 25 binaries (70-96%), so it is not trusted yet. Two controls turned out to be known binaries."
+  intro:
+    what: >-
+      A first try at a report that looks at any star, not just for planets: does it spot repeating brightness changes
+      and hidden companions, and does it know what is already on a published list?
+    why: >-
+      Planet hunting throws away much that is interesting about a star. Before building more detectors we need to
+      see how a report behaves on stars whose answer is already known.
+    how: >-
+      Twenty-five known eclipsing binaries and 25 random bright stars went through a repeating-signal search (with a
+      chance level from shuffled copies), Gaia companion flags and the pre-filter. Results are compared with the
+      catalogue periods, with 95% ranges.
+  funnel:
+    - {label: Stars searched, n: 50, note: "25 known eclipsing binaries, 25 control stars"}
+    - {label: Repeating signal above chance, n: 43, note: "22 of 25 binaries, 21 of 25 controls: chance level too weak"}
+    - {label: Right period named, n: 16, note: "of the 25 binaries"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "50 stars, no planted fakes; the control stars are assumed quiet, and two are known binaries. Source: searches/TTS-0235/README.md"
+  source: searches/TTS-0235/README.md
+- id: curiosity-c0010-tic165428213-2026-12-07
+  number: TTS-0236
+  name: "Curiosity C-0010: do Gaia's orbit and the eclipses of TIC 165428213 agree?"
+  date: 2026-12-07
+  kind: stars
+  sample: "One star, TIC 165428213 (Gaia DR3 3917946000082103936, G 10.2), the oldest open curiosity on the Curiosities list"
+  result: "Explained: they agree. Gaia DR4 lists two orbits for this star at 24.39 days. Its speed-based orbit (eccentricity 0.534 plus or minus 0.047) matches the eclipse timings (which imply 0.50, 0.46 to 0.53); the astrometric orbit (0.166 plus or minus 0.277) has an error too wide to disagree. An eclipsing pair that Gaia already lists as a binary, not a planet candidate."
+  intro:
+    what: >-
+      A follow-up of one oddity from an earlier hunt: a hot star and a small red companion whose eclipses looked timed
+      for a stretched orbit, while one Gaia orbit said nearly round.
+    why: >-
+      If Gaia's orbit shapes are wrong for stars like this, that tells us how far to trust Gaia's orbits when we check
+      planet candidates against them.
+    how: >-
+      We read every orbit Gaia lists for the star, measured when and how long each eclipse lasts in the TESS light curve
+      (with error bars), turned that into an orbit shape, and compared it with each Gaia orbit, with a random-orbit control.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 165428213, TESS-SPOC light curve, sectors 22, 45, 46, 49, 72"}
+    - {label: Gaia orbits found, n: 2, note: "one speed-based (SB1), one astrometric, same period"}
+    - {label: Orbits that agree with the eclipse timing, n: 2, note: "SB1 within 0.8 error bars in e; astrometric within 1.2 but too uncertain to test"}
+    - {label: Planet candidates, n: 0, note: "an eclipsing pair"}
+  completeness: "One star, no planted fakes (not a detection search). Eclipse durations compared with a simple formula that ignores impact parameter (10% allowance). SIMBAD and Gaia's periastron time not checked. Source: searches/TTS-0236/data/gaia_vs_eclipses_165428213.json, eclipse_implied_orbit_165428213.json"
+  source: searches/TTS-0236/README.md
+- id: pulse-variability-detector
+  number: TTS-0237
+  name: "Pulse: does DIPLO's new repeating-brightness detector hold up on 185 stars with settled answers?"
+  date: 2026-12-07
+  kind: stars
+  sample: "185 stars with settled answers, graded once: 76 eclipsing binaries, 24 spotted or rotating stars and 73 quiet stars measured (12 not measured)"
+  result: "Not trusted yet. False alarms on quiet stars fell from 84% (first try) to 5.5%, but 4 of the 5 pass marks written beforehand failed: binaries found 79% (bar 80%), right orbital period 54% (bar 65%). The detector does not ship."
+  intro:
+    what: >-
+      A test of a new detector that looks at a star's brightness and says whether it repeats, as eclipsing binary stars
+      and some pulsating or spotted stars do.
+    why: >-
+      The first try flagged almost every quiet star as variable. Before this detector can go in a star report, it has to
+      show it can tell quiet stars from variable ones on stars it has never seen.
+    how: >-
+      The pass marks were written first. The detector was tuned on one set of stars, then graded once on a second, sealed
+      set whose answers came from catalogues, with 95% ranges on every count.
+  funnel:
+    - {label: Stars searched, n: 185, note: "76 binaries, 24 spotted stars, 73 quiet stars measured; 12 not measured"}
+    - {label: Repeating signal found, n: 105, note: "60 of 76 binaries, 15 of 24 spotted stars, 4 of 73 quiet stars"}
+    - {label: Right orbital period, n: 41, note: "of 76 binaries (bar 65%)"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "One sealed set graded once; the quiet stars are assumed quiet (Gaia flags only), 12 stars had too little data. Source: searches/TTS-0237/README.md"
+  source: searches/TTS-0237/README.md
+- id: rerun-g1oot-revet-flatness-v7-s2
+  number: TTS-0238
+  name: "Re-run of old flatness-only discards on DIPLO 0.13.0: TTS-0088 re-vet set, stars 21-40"
+  date: 2026-12-07
+  kind: planets
+  sample: "Stars 21 to 40 (in file order) of the 73 whose signals in the TTS-0088 re-vet of 30 Nov still failed only the flatness test; 37 old signals; part of a list of 405 such signals on 276 stars"
+  result: "No candidate. 28 of 31 old signals on searched stars were found again and all still fail the flatness test (18.6 to 336 against a limit of 3); 3 were not found again; 6 on three stars already on published lists were not searched. Planted fakes: 10 of 40 found (95% range 14-40%), so 12 of the 17 stars are too bright and noisy to tell"
+  intro:
+    what: >-
+      A second look at 37 old signals on 20 stars that an earlier, stricter version of the "is the light flat between
+      dips?" test threw out.
+    why: >-
+      DIPLO 0.8.0 made that test fairer because it was also discarding real planets, so some of these discards could
+      deserve a second look.
+    how: >-
+      We search each star again from scratch on the current toolkit (DIPLO 0.13.0), beside an upside-down copy of its
+      data that sets the bar for false alarms, and plant 40 made-up planets in its light to show what the search can find.
+  funnel:
+    - {label: Stars searched, n: 17, note: "real and upside-down; 3 skipped, already on published lists (TOI, eclipsing-pair catalogue, NASA confirmed planets)"}
+    - {label: Old signals found again at the same period, n: 28, note: "of 31 on the searched stars; 3 not found again (unmeasured)"}
+    - {label: Old signals passing the flatness test now, n: 0, note: "the smallest flatness value is 18.6 against a limit of 3"}
+    - {label: New signals passing every cheap vetting test, n: 0, note: "30 signals above the cutoff not on NASA's lists, on 12 stars; none passed"}
+  completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 10 found above the cutoff (95% range 14-40%), all 10 passed every cheap test. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TIC 219808429, 219865895, 229738220, 229762720, 229775860, 229784742, 230129363, 230130277, 233051005, 233538482, 233580734 and 233738926 sit in brightness bins that found under 1 in 4 fakes and count as unmeasured; TIC 233576389 drew no fakes. Source: searches/TTS-0238/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
+  source: searches/TTS-0238/README.md
+- id: pulse-second-try
+  number: TTS-0239
+  name: "Pulse, second try: graded once on 225 fresh stars with settled answers"
+  date: 2026-12-07
+  kind: stars
+  sample: "225 stars with settled answers, never used: 80 eclipsing binaries, 25 spotted or rotating stars and 120 quiet stars"
+  result: "Closer, not trusted yet. Binaries found 91% and orbit right 71% (both over their bars), but 7.5% of quiet stars were flagged against a bar of 5%, so the all-marks-must-hold rule fails it. First try: 79%, 54% and 5.5%."
+  intro:
+    what: >-
+      A second test of a detector that says whether a star's brightness repeats, as eclipsing binary stars do.
+    why: >-
+      The first try failed its pass marks. The detector was reworked on the stars of the first test and had to pass the
+      same marks on stars it had never seen.
+    how: >-
+      Pass marks unchanged and pushed before the run; the answers stayed sealed; the detector was frozen first and the new
+      set graded once, with 95% ranges.
+  funnel:
+    - {label: Stars searched, n: 225, note: "80 binaries, 25 spotted stars, 120 quiet stars; all measured"}
+    - {label: Repeating signal found, n: 90, note: "73 of 80 binaries, 8 of 25 spotted stars, 9 of 120 quiet stars"}
+    - {label: Right orbital period, n: 57, note: "of 80 binaries (bar 65%)"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "One sealed set graded once; quiet stars are assumed quiet from Gaia flags and some flagged ones may be real variables. Source: searches/TTS-0239/README.md"
+  source: searches/TTS-0239/README.md

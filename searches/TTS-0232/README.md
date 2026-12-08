@@ -22,6 +22,13 @@ Data: ESA Gaia TAP (gea.esac.esa.int, `gaiadr4.*`), 7 Dec 2026 (answered, no mir
 - Bar written beforehand: neighbour share at least 0.3% AND (RUWE above 1.4 or a variability flag). Share 9.4%, RUWE 2.28, flagged: **held up**.
 - Gaia also lists the two stars as a bound pair (`nss_resolved_pair`, ResolvedPairAcceleration; `nss_multiplicity`), and gives the neighbour its own acceleration solution (JerkColour, RUWE 1.92 there). WDS J13550-2905 (RST 1755) lists them as a visual binary.
 
+## Hunch follow-up
+**H-184001** (raised by the Gaia DR4 scouting thread, 5 Dec 2026): "the nearest wobble star's neighbour, 2 to 3 arcseconds away, could fake the wobble if it varies or is itself a close pair". **Verdict: held up.**
+- The bar was written first: the neighbour gives at least 0.3% of the pair's light AND has RUWE above 1.4 or a Gaia variability flag. Result: 9.4% of the light, RUWE 2.28, flagged VARIABLE (`data/neighbours_5arcsec.csv`).
+- The wobble (a0 0.891 mas, `data/orbit_row.csv`) needs the neighbour to change by only about 0.42% of its own light. Gaia also lists the pair as bound (`data/resolved_pair_row.csv`, ResolvedPairAcceleration, 37.9 AU).
+- Not shown: the neighbour's own brightness repeating every 2,001 days. That is unmeasured (Gaia covers 0.92 of one cycle), so "held up" means the neighbour can explain the wobble, not that it does.
+- One star, so no fraction or range applies. The hunch stays a lead, not a finding; the star stays an Unconfirmed signal at most.
+
 ## Does the neighbour's brightness repeat every 2,001 days? Inconclusive (unmeasured)
 
 `brightness_check.py`, output in `brightness_check_output.txt`. Gaia G-band flux from 77 visits over 1,837 days (0.92 of one cycle):

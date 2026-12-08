@@ -1,0 +1,16 @@
+{
+ "calibration": {"calibration/variability_v1.yaml (DIPLO commit 0f1b64a)": "f638dda73e1df885a3ff2cc1b3aa62672c1c7cd78529313489c026f84609ffed"},
+ "command": ["searches/TTS-0239/scripts/run_set.py", "searches/TTS-0239/scripts/grade.py"],
+ "git_dirty": false,
+ "git_sha": "93d6ad818975fc9c1164cd7cf7413718c77ec304",
+ "inputs": {
+  "searches/TTS-0239/data/sealed/inputs.csv": "24ac4cb5d593050e5472e7c888743f7d0ef9523e6f8a1ff38bf82054d13f2ca7",
+  "searches/TTS-0239/data/sealed/raw.jsonl": "4ca5849e7aaf73521ed93edc3142654b1286f7aae9240d9d77b9f9848d457bae"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {"numpy": "2.5.5", "pyyaml": "6.0.3"},
+ "python": "3.13.18",
+ "sample": "pulse-second-try-sealed-225-stars",
+ "unmeasured": 0,
+ "utc": "2026-12-07T23:30:24Z"
+}

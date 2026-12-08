@@ -43,9 +43,10 @@ def _tri(out):
     return next((c for c in out.get('checks', []) if c.get('test') == 'fpp.triceratops'), None)
 
 
-def combine(outs, validate_below=0.015, nfpp_below=0.001):
+def combine(outs, validate_below=0.015, nfpp_below=0.001, expect=None):
     """outs: the parts' result dicts (what triceratops_one.py writes). Returns a dict: outcome, FPP, NFPP, ranges,
-    the runs, a plain sentence. `measured` False when any part is missing or not measured."""
+    the runs, a plain sentence. `measured` False when any part is not measured. `expect`: how many parts there should be;
+    fewer (a machine was lost) gives `complete` False, the numbers of the parts that arrived, and never a pass."""
     if not outs:
         return dict(measured=False, why='no parts')
     runs, raw, why_bad = [], [], []
@@ -67,8 +68,9 @@ def combine(outs, validate_below=0.015, nfpp_below=0.001):
     if not np.all(np.isfinite(a)):
         return dict(measured=False, why='FPP or NFPP not finite', parts=len(outs))
     fpp, nfpp = float(a[:, 0].mean()), float(a[:, 1].mean())
-    strong = fpp < validate_below and nfpp < nfpp_below
-    res = dict(measured=True, parts=len(outs), n_runs=len(a), FPP=fpp, NFPP=nfpp,
+    complete = expect is None or len(outs) >= int(expect)
+    strong = complete and fpp < validate_below and nfpp < nfpp_below
+    res = dict(measured=True, complete=complete, parts=len(outs), n_runs=len(a), FPP=fpp, NFPP=nfpp,
                FPP_range=[float(a[:, 0].min()), float(a[:, 0].max())],
                NFPP_range=[float(a[:, 1].min()), float(a[:, 1].max())],
                FPP_sd=float(a[:, 0].std(ddof=1)) if len(a) > 1 else None,
@@ -77,29 +79,30 @@ def combine(outs, validate_below=0.015, nfpp_below=0.001):
     if raw:
         r = np.array(raw, float)
         res['raw_FPP'], res['raw_NFPP'] = float(r[:, 0].mean()), float(r[:, 1].mean())
-    res['why'] = (f'mean of {len(a)} runs from {len(outs)} machines: FPP {fpp:.3g} (range {a[:, 0].min():.3g} to '
+    res['why'] = (('' if complete else f'PARTIAL, {len(outs)} of {expect} machines delivered (never a pass): ') +
+                  f'mean of {len(a)} runs from {len(outs)} machines: FPP {fpp:.3g} (range {a[:, 0].min():.3g} to '
                   f'{a[:, 0].max():.3g}), NFPP {nfpp:.2g} (range {a[:, 1].min():.2g} to {a[:, 1].max():.2g}); '
                   f'assumes the dip is real and a typical target')
     return res
 
 
 def main(argv=None):
-    """python tools/tri_shard.py combine OUTFILE PART.json [PART.json ...]  (prints the sentence; exit 1 if not measured)"""
+    """python tools/tri_shard.py combine OUTFILE EXPECTED_PARTS PART.json [PART.json ...]  (prints the sentence; exit 1 if not measured or partial)"""
     import json
     import sys
     a = list(sys.argv[1:] if argv is None else argv)
-    if len(a) < 3 or a[0] != 'combine':
+    if len(a) < 4 or a[0] != 'combine':
         print(main.__doc__)
         return 2
-    outs = [json.load(open(p)) for p in a[2:]]
-    res = combine(outs)
-    res['parts_files'] = [os.path.basename(p) for p in a[2:]]
+    outs = [json.load(open(p)) for p in a[3:]]
+    res = combine(outs, expect=int(a[2]))
+    res['parts_files'] = [os.path.basename(p) for p in a[3:]]
     json.dump(res, open(a[1], 'w'), indent=1)
     line = ('NOT MEASURED: ' if not res['measured'] else '') + res['why']
     print(line)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**{os.path.basename(a[1])}**: {line}\n\n')
-    return 0 if res['measured'] else 1
+    return 0 if res['measured'] and res.get('complete', True) else 1
 
 
 if __name__ == '__main__':
