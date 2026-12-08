@@ -71,6 +71,7 @@ git pull --rebase origin main   # several threads commit here
 ## How changes reach main (auto-merge)
 - `main` is protected: nothing lands without a pull request whose **`tests`** check passed (`.github/workflows/ci.yml`: full `pytest tests`, `tools/frozen.py`, website build). Direct pushes to main are refused.
 - When `tests` passes, CI merges the PR itself (merge commit) and redeploys the website. You don't merge by hand.
+- The merge step asks GitHub for the PR's state as it is at that moment (open, same commit, not draft, not held), not as it was when the run started (7 Dec 2026). A run that started while the PR was a draft merges only if it ran every test the PR needs when ready; otherwise marking it ready starts the full run.
 - That includes PRs that change `.github/workflows/` files (Derek, 7 Dec 2026): CI merges those with the repo secret `AUTOMERGE_TOKEN`, because GitHub's built-in token may not change workflow files. They no longer need Derek's hand merge, here or in derek/diplo (its release bot does the same).
 - Open the PR with `gh api repos/derek/transit-trials/pulls -f title=... -f head=<branch> -f base=main -f body=...` (`gh pr create` uses GraphQL, which is blocked in Claude sessions).
 - The PR body of a testing-flow PR carries the before/after scorecard table (see above).

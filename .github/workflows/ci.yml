@@ -60,6 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       scope: ${{ steps.scope.outputs.scope }}
+      ready_scope: ${{ steps.scope.outputs.ready_scope }}     # what the same change needs once it is not a draft
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,12 +68,15 @@ jobs:
       - id: scope
         run: |
           scope=full
+          ready_scope=full
           if [ "${{ github.event_name }}" = "pull_request" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
             draft=""
             if [ "${{ github.event.pull_request.draft }}" = "true" ]; then draft="--draft"; fi
             scope=$(git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py $draft)
+            ready_scope=$(git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py)
           fi
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "ready_scope=$ready_scope" >> "$GITHUB_OUTPUT"
           echo "Test scope: $scope" | tee -a "$GITHUB_STEP_SUMMARY"
 
   suite:
@@ -164,14 +168,16 @@ jobs:
           fi
 
   auto-merge:
-    needs: tests
+    needs: [scope, tests]
     # "!cancelled()" is needed: without a status function GitHub skips this job whenever any job further
     # up the chain was skipped, and "scorecard" is skipped on every site and quick pull request.
+    # Draft or not is read from GitHub in the first step, not from this run's event (7 Dec 2026, PR 630): a
+    # push and "ready for review" in the same second cancel one of the two runs, and when the survivor was
+    # the push's it still said "draft", so a green pull request was never merged and nothing woke anyone.
     if: >-
       !cancelled() &&
       needs.tests.result == 'success' &&
       ((github.event_name == 'pull_request' &&
-        github.event.pull_request.draft == false &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         !contains(github.event.pull_request.labels.*.name, 'hold')) ||
        (github.event_name == 'workflow_dispatch' && inputs.pr != '' && startsWith(github.ref_name, 'diplo-pin/')))
@@ -186,17 +192,22 @@ jobs:
       GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number || inputs.pr }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      RAN_SCOPE: ${{ needs.scope.outputs.scope }}
+      READY_SCOPE: ${{ needs.scope.outputs.ready_scope }}
     steps:
-      - name: A pin-bump pull request started by the bot must be open, this branch, not draft and not held
-        # A pull request opened by a workflow's token starts no CI by itself, so the DIPLO pin-bump bot
-        # (diplo-pin-bump.yml) starts this workflow on its branch with the pull request's number.
-        if: github.event_name == 'workflow_dispatch'
+      - name: The pull request must be open, this branch and commit, not draft, not held, and fully tested, as GitHub has it now
+        # Read live, for both ways this job starts. A pull request opened by a workflow's token starts no CI by
+        # itself, so the DIPLO pin-bump bot (diplo-pin-bump.yml) starts this workflow on its branch with the
+        # pull request's number. "Fully tested": a run that began while the pull request was a draft may have
+        # run only the quick tests; it may merge only if those are all the tests the change needs when ready.
         run: |
           gh api "repos/$GH_REPO/pulls/$PR" --jq '[.state, .head.ref, .head.sha, .draft, ([.labels[].name] | index("hold") != null)] | @tsv' > pr.tsv
           read -r state ref sha draft held < pr.tsv
-          echo "state=$state ref=$ref sha=$sha draft=$draft held=$held"
-          [ "$state" = open ] && [ "$ref" = "${{ github.ref_name }}" ] && [ "$sha" = "$HEAD_SHA" ] && [ "$draft" = false ] && [ "$held" = false ] \
-            || { echo "not merging: see above (a person removes hold, which runs CI again)"; echo "SKIP=true" >> "$GITHUB_ENV"; }
+          echo "state=$state ref=$ref sha=$sha draft=$draft held=$held ran=$RAN_SCOPE needs_when_ready=$READY_SCOPE"
+          [ "$state" = open ] && [ "$ref" = "$BRANCH" ] && [ "$sha" = "$HEAD_SHA" ] && [ "$draft" = false ] && [ "$held" = false ] \
+            && [ -n "$RAN_SCOPE" ] && [ "$RAN_SCOPE" = "$READY_SCOPE" ] \
+            || { echo "not merging: see above (marking it ready or removing hold runs CI again)"; echo "SKIP=true" >> "$GITHUB_ENV"; }
       - name: Merge the pull request
         if: env.SKIP != 'true'
         # --match-head-commit: only merge the exact commit that was tested.
