@@ -44,3 +44,38 @@ half. 23 quiet fresh planets, 115 quiet false positives and 207 quiet developmen
 **What it can show.** On 47 restless planets, 6 newly kept with none lost is p about 0.03 (exact sign test). With 31
 restless false positives, none let through means under 10%. The 7 fresh restless planets alone cannot show a change
 and are never a headline.
+
+## Silhouette grade (given mode, set C, grade 1 of 10; scored 8 Dec 2026)
+
+**Result: it passed every mark.** With the shape rule "a shape test that cannot tell holds a signal back only while a
+second star is possible" (Silhouette, DIPLO PR 171), 27 of the 62 planets are kept, up from 6, and none of the 46 false
+positives is kept, as before. Nothing that was kept before was lost (21 newly kept, 0 no longer kept; exact sign test
+p under 0.0001). The score reads totals only; per-star results are sealed in `sealed/per_star/` and were not opened.
+
+| Mark (plan_silhouette_given.md) | Needed | Result |
+| --- | --- | --- |
+| One-way check (nothing kept is lost, no ruled-out signal changes) | holds | holds: 21 moved from "not settled" to kept, 0 the other way |
+| Planets kept | +6 or more of 62 | 6 -> 27 (+21); 95% range of the kept share 32 to 56% (before 5 to 20%) |
+| False positives kept | +2 at most of 46 | 0 -> 0 (95% range 0 to 8%) |
+| Planets gained at least 3 times the false positives gained | yes | 21 against 0 |
+| Planet share kept above false-positive share kept | yes | 44% against 0% |
+| No false positive reaches Strong candidate (TRICERATOPS on every newly kept star, label-blind) | none | none: the 21 newly kept stars came out 20 Vetted, 1 Strong candidate, and the Strong candidate sits in the planet group |
+| Quiet stars, 15 planets + 15 false positives | reported apart | planets 2 -> 6 of 15, false positives 0 -> 0 of 15 |
+| Restless stars, apart | reported apart | fresh 7 planets: 0 -> 2 (too few to show a change, never a headline); development half 40 planets: 4 -> 19 |
+| Depth under 1000 ppm | reported | planets 0 -> 1 of 5; false positives 0 of 1 |
+
+Cannot-tell counts, from the label-free run: of 60
+signals that reached the deep tests, 42 had a shape test that could not tell, and 16 stayed held back because a second
+star was still possible (pixel test not measured 9, not passed 6, Gaia noise flag 2, Gaia multi-peak 1; a star can have more than one
+reason).
+
+**What to keep in mind.**
+- The grade ran on DIPLO commit 9df2963, where this rule was `deep_tests_v15` in `quick@10`. It shipped as
+  `deep_tests_v16` in `quick@15` (after Lockstep, Lifeboat, Mosaic, Spotlight and Cadence), so the pixel test (Spotlight)
+  and the light-curve sources (Mosaic, Cadence) differ from what was graded. The deep scorecard on the shipped code
+  found nothing worse. The set C numbers describe the rule, not exactly the shipped configuration.
+- The 6 planets that were kept before the change carry no TRICERATOPS tier, so they count as "not measured" in the tier
+  counts. The 21 newly kept stars all have a tier: 18 from the first run, 3 (FB3-010, FB3-041, FB3-085) from a second run
+  that split each star's 20 repeats over 4 machines (the first run's machine for these three hit the 350-minute limit or
+  was lost). Same calculation, same inputs.
+- This is one grade of ten for set C in given mode. Search mode was not graded here.
