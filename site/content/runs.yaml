@@ -6718,6 +6718,32 @@
   completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 19 found above the cutoff (95% range 33-63%), 12 of them passed every cheap test. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. Every brightness bin found at least 2 of 7 (lowest bin 2 of 7, 29%), so no star counts as unmeasured. TRICERATOPS not run (hourly rule). Source: searches/TTS-0247/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
   source: searches/TTS-0247/README.md
 
+- id: rerun-g1oot-usp-kmdwarfs-afdwarfs
+  number: TTS-0252
+  name: "Re-run of old flatness-only discards on DIPLO 0.15.0: ultra-short-period K/M dwarfs and A/F dwarfs (TTS-0122, TTS-0125)"
+  date: 2026-12-07
+  kind: planets
+  sample: "27 stars (nearby K/M dwarfs and A/F dwarfs in the northern continuous-viewing zone) whose 34 old signals failed only the early flatness test; 3 more stars skipped (already listed)"
+  result: "No candidate. 21 of 34 old signals were found again and all 21 still fail a cheap vetting test; 13 were not found again (not measured, not passes). No new signal passes every cheap test. Planted fakes: 20 of 40 found (95% range 35-65%); no brightness bin fell under 1 in 4."
+  intro:
+    what: >-
+      A second look at 37 old signals on small red stars and hot dwarf stars that an earlier, stricter version of the
+      "is the light flat between dips?" test threw out.
+    why: >-
+      DIPLO 0.8.0 made that test fairer because it was also discarding real planets, so some of these discards could
+      deserve a second look.
+    how: >-
+      We search each star again from scratch on the newest toolkit (DIPLO 0.15.0), beside an upside-down copy of its
+      data that sets the bar for false alarms, and plant 40 made-up planets in its light to show what the search can find.
+  funnel:
+    - {label: Stars searched, n: 27, note: "real and upside-down; 3 skipped, already on published lists (L 98-59, Wolf 1069, G 192-15)"}
+    - {label: Old signals found again at the same period, n: 21, note: "of 34 on the searched stars; 13 not found again (not measured)"}
+    - {label: Old signals passing the flatness test now, n: 0, note: "closest is TIC 233075690 at 0.753 d: flatness 69.8 against a limit of 3"}
+    - {label: New signals passing every cheap vetting test, n: 0, note: "42 new signals above the cutoff, all failed a cheap test (flatness 24, secondary eclipse 13, odd/even 5)"}
+    - {label: Passing the deeper tests, n: 0, note: "not run; nothing reached them"}
+  completeness: "40 fake planets planted (1-4 Earth radii, 0.5-30 d): 20 found above the cutoff (95% range 35-65%), 12 of them passed every cheap test. 23 of the 40 landed on stars of Tmag 8.5-9.0 by the random draw, so other brightness bins hold few fakes. No upside-down signal passed the other tests, so the cutoffs stayed at the frozen 12.0 and 14.86. TRICERATOPS not run (hourly rule). Source: searches/TTS-0252/data/fakes.json, fakes_by_tmag.json, old_vs_new.csv, numbers.json"
+  source: searches/TTS-0252/README.md
+
 - id: tts0250-tic382619547-tce-followup-2026-12-08
   number: TTS-0250
   name: "Second look at the 0.81-day signal on TIC 382619547 (a NASA TCE, not a TOI)"
