@@ -1,6 +1,6 @@
 name: Blind set E, Behemoth (a one-season star judged on the halves of its transits)
 
-# Runs the registered grading plan searches/TTS-0231/plans/plan_behemoth_giant.md on fresh blind set E (261 stars, blind ids
+# Runs the registered grading plan docs/blind_plans/plan_behemoth_giant.md on fresh blind set E (261 stars, blind ids
 # only, no labels): DIPLO from the Behemoth branch, once with the config before (quick@15, giant_gates_v3) and once with the
 # config after (quick@16, giant_gates_v4), in the same environment and download folder, in search mode
 # (headline) and given mode. Writes call files as artifacts; nothing is committed and the sealed answer key is never
@@ -63,7 +63,7 @@ jobs:
         env:
           GRADE_BEFORE: ${{ inputs.before }}
           GRADE_AFTER: ${{ inputs.after }}
-        run: python searches/TTS-0231/runs/behemoth/run_grade.py out ${{ matrix.shard }} 12
+        run: python tools/blind_runs/behemoth/run_grade.py out ${{ matrix.shard }} 12
       - uses: actions/upload-artifact@v4
         if: always()
         with:

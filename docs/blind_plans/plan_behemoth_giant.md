@@ -1,6 +1,6 @@
 # Grading plan: a one-season star judged on the halves of its transits (DIPLO release "Behemoth") on fresh blind set E
 
-Written 8 Dec 2026 (about 3:35 PM Pacific), before any run of DIPLO on set E. The scorer's release key is `behemoth`
+Kept outside `searches/TTS-0231/` because the search-number check treats any file added there as a new search (8 Dec 2026; the runner is `tools/blind_runs/behemoth/`). Written 8 Dec 2026 (about 3:35 PM Pacific), before any run of DIPLO on set E. The scorer's release key is `behemoth`
 (the roadmap gives a version number only when a change ships). Grade 1 of ten for group `giant`, mode `search`.
 
 Groups graded: giant

@@ -1,5 +1,5 @@
 """Fresh blind set E (TTS-0231): calls for DIPLO release Behemoth (a one-season star is judged on the halves of its transits
-by giant_gates_v4), plan plans/plan_behemoth_giant.md. Both lines in ONE environment (DIPLO from the Behemoth branch):
+by giant_gates_v4), plan docs/blind_plans/plan_behemoth_giant.md. Both lines in ONE environment (DIPLO from the Behemoth branch):
 before = quick@15 (giant_gates_v3), after = quick@16 (giant_gates_v4). Copied from searches/TTS-0228/runs/lifeboat.
 
 Modes: search (headline) and given (secondary). The search runs once per star (it does not depend on the gate lists);
@@ -14,7 +14,7 @@ import numpy as np
 BEFORE = os.environ.get('GRADE_BEFORE', 'quick@15')
 AFTER = os.environ.get('GRADE_AFTER', 'quick@16')
 HERE = os.path.dirname(os.path.abspath(__file__))
-SAMPLE = os.environ.get('GRADE_SAMPLE') or os.path.join(HERE, '..', '..', 'data', 'sample.csv')
+SAMPLE = os.environ.get('GRADE_SAMPLE') or os.path.join(HERE, '..', '..', '..', 'searches', 'TTS-0231', 'data', 'sample.csv')
 TOL = 0.01
 NOVELTY = ('G0b_known', 'G0b_tce')
 GIVEN_SKIP = NOVELTY + ('G0_stat', 'G1_mirror')    # a handed-over period has no search score to compare upside down
@@ -153,7 +153,7 @@ def one(s):
 if __name__ == '__main__':
     od, shard, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     os.makedirs(od, exist_ok=True)
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'tools'))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
     import shard_plan   # stars dealt by expected cost, not position (tools/shard_plan.py)
     S = shard_plan.pick(list(csv.DictReader(open(SAMPLE))), shard, n)
     rows = []

@@ -1,4 +1,4 @@
-"""Plan mark 4 of plans/plan_behemoth_giant.md, by the label-blind route of GRADING.md ("TRICERATOPS on newly kept
+"""Plan mark 4 of docs/blind_plans/plan_behemoth_giant.md, by the label-blind route of GRADING.md ("TRICERATOPS on newly kept
 stars, without opening anything"): TRICERATOPS (DIPLO's repeated runs) on one blind id, measured at the handed-over period (the kept signal is within 1% of it in both modes), with the after
 config. Run on EVERY star the grade newly kept, whatever it is; nothing is looked up about the star.
 Writes OUTDIR/tri_<id>.json with the tier for the calls file:
@@ -44,7 +44,7 @@ def main(od, bid):
 
 
 if __name__ == '__main__':
-    sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..', '..', '..')))
+    sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..', '..')))
     from tools import ci_progress   # progress lines + a stack dump every 20 min in the CI log (7 Dec 2026)
     ci_progress.install()
     main(sys.argv[1], sys.argv[2])

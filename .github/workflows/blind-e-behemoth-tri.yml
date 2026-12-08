@@ -1,6 +1,6 @@
 name: Blind set E, Behemoth, TRICERATOPS on newly kept stars
 
-# Plan mark 4 of searches/TTS-0231/plans/plan_behemoth_giant.md, label-blind (GRADING.md): TRICERATOPS on every star the grade
+# Plan mark 4 of docs/blind_plans/plan_behemoth_giant.md, label-blind (GRADING.md): TRICERATOPS on every star the grade
 # newly kept, with the after config. Blind ids only; no labels, no key. Started by hand.
 on:
   workflow_dispatch:
@@ -62,7 +62,7 @@ jobs:
           diplo-setup
           echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
           echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
-      - run: python searches/TTS-0231/runs/behemoth/triceratops_one.py out ${{ matrix.id }}
+      - run: python tools/blind_runs/behemoth/triceratops_one.py out ${{ matrix.id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
