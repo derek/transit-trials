@@ -62,7 +62,7 @@ the `vet.secondary` row's value column holds the phase 0.461, not a sigma). The 
 yaml's outcome line; if someone wants to settle it, TESS sectors observed since 33 would help (not checked).
 
 ## Hunch
-Hunch, not a finding: none this run.
+Hunch: none this run.
 
 ## Suggested test improvements
 none
