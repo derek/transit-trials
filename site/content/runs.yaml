@@ -6822,6 +6822,26 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
   completeness: "Refit of 11 stars not measured (no per-visit positions). Two rules added after seeing results, disclosed in SWARM_METHOD.md."
   source: searches/TTS-0258/
+- id: tts0259-swarm-rv-recheck-2026-12-08
+  number: TTS-0259
+  name: Radial-velocity check of the Swarm catalogue
+  date: 2026-12-08
+  kind: stars
+  status: done
+  intro:
+    what: A check of the Swarm catalogue against Gaia's own per-visit radial velocities, to see whether each hidden companion's period shows up and whether the pairs are bound.
+    why: The first catalogue rested on Gaia's solutions and positions; velocities are an independent second look.
+    how: We fit a wave at each listed period to the per-visit velocities, compare with 2,000 shuffled copies, and redo the speed-gap test with an allowance for the neighbour's light.
+  sample: 102 stars (the 100 stars of the 50 Swarm groups plus Swarm and its neighbour) and their per-visit Gaia DR4 radial velocities
+  result: "Gaia's per-visit velocities show 36 of 62 testable companion periods (SWM-039 star A's 4.12 days included) but make the bound verdict less firm: 0 groups firmly bound, 14 not bound, 14 unsettled, 22 unmeasured. All stay Unconfirmed signals."
+  funnel:
+    - {label: Stars searched, n: 102, note: "stars read from Gaia bulk velocity files"}
+    - {label: With 12 or more valid velocity visits, n: 76, note: 26 not measured}
+    - {label: Companion periods seen in velocities, n: 36, note: "6 weak, 20 not seen, 21 not measurable"}
+    - {label: Pairs firmly bound in 3D, n: 0, note: "14 not bound, 14 unsettled, 22 not measured"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
+  completeness: "Crude neighbour-light allowance (deblended fractions only); velocity span about 1,900 days. Source: searches/TTS-0259/README.md"
+  source: searches/TTS-0259/
 - id: tts0253-bh-pair-dr4-2026-12-08
   number: TTS-0253
   name: "Looking for a black-hole pair inside Gaia DR4's dark-companion orbits"

@@ -1,0 +1,26 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "gaia": "ESA Gaia DR4 bulk files (Spectroscopy/RvsEpochParametersSingle) via cdn.gea.esac.esa.int",
+ "git_dirty": true,
+ "git_sha": "f771cd2537a75a6278caceae2fd477a96de0e5ef",
+ "inputs": {
+  "searches/TTS-0258/data/swarm_catalog.json": "27f1782a99dc192184862645ec3fe3589076d9c02e909e28ea9215deb9a8c330",
+  "searches/TTS-0259/data/los_recheck.json": "1ea84f11b89d377560a9212c0fd0e286d538790fd5a4cd53f2352484865b4f6e",
+  "searches/TTS-0259/data/rv_fits.json": "825023b445cbb12e493fc3d3fa3686c594c52feba1913491457272229588e440",
+  "searches/TTS-0259/data/swarm_catalog_v2.csv": "c2386011dfe737b7c48ce87eeae3f2224e6233bbc93e961bc49a442b60f3b95a"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-swarm-rv-recheck",
+ "unmeasured": 26,
+ "utc": "2026-12-08T17:10:00Z"
+}
