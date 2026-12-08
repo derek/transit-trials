@@ -758,16 +758,17 @@ def write_costs(resume_dir, out):
     return len(d)
 
 
-def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None, shard=None):
-    """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass).
-    With shard=(k, n) only that slice of the jobs is run and saved to resume_dir (nothing is scored): the workflow runs
-    the n slices on n machines, merges their resume directories, and a normal run then scores from the saved results."""
+def _planted_fakes(null, seed, n_inject, n_long, n_phys, plan_file=None):
+    """The three lists of planted fakes (injection jobs, long-period injections, realistic injections). Building them
+    loads about 140 real light curves one after the other (17 minutes in a GitHub run, 8 Dec 2026), so a run that
+    already built them can save them with plan_file and every later step of the same run reads that file instead: the
+    same lists, exactly (a job's name is made from its JSON, which a tuple and a list share)."""
+    if plan_file and os.path.exists(plan_file):
+        d = json.load(open(plan_file))
+        return ([(a, b, None if c is None else tuple(c)) for a, b, c in d['inj_jobs']],
+                [(a, b, c) for a, b, c in d['long_inj']], [(a, b, c) for a, b, c in d['phys_inj']])
     import csv
     from transit import data
-    cal = current_periodic_cal()
-    tois = _tois()
-    long_tois = _tois(LONG_TOIS)
-    null = [int(r['tic']) for r in csv.DictReader(open(NULL500))][:n_null]
     rng = np.random.default_rng(seed)
     inj_jobs, inj_truth = [], []
     for i in range(n_inject):
@@ -787,6 +788,24 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
     long_inj = [(tic, False, inj) for tic, inj in long_injections(null[::-1], n_long)]
     phys_inj = [(tic, False, inj) for tic, inj in physical_injections(
         [int(r['tic']) for r in csv.DictReader(open(NULL500))][100:300], n_phys)]
+    if plan_file:
+        with open(plan_file + '.tmp', 'w') as fh:
+            json.dump(dict(inj_jobs=inj_jobs, long_inj=long_inj, phys_inj=phys_inj), fh, default=float)
+        os.replace(plan_file + '.tmp', plan_file)
+    return inj_jobs, long_inj, phys_inj
+
+
+def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_dir=None, shard=None, plan_file=None):
+    """Real-star tier. Archive failures are counted as 'unmeasured' (reported, never a pass).
+    With shard=(k, n) only that slice of the jobs is run and saved to resume_dir (nothing is scored): the workflow runs
+    the n slices on n machines, merges their resume directories, and a normal run then scores from the saved results."""
+    import csv
+    from transit import data
+    cal = current_periodic_cal()
+    tois = _tois()
+    long_tois = _tois(LONG_TOIS)
+    null = [int(r['tic']) for r in csv.DictReader(open(NULL500))][:n_null]
+    inj_jobs, long_inj, phys_inj = _planted_fakes(null, seed, n_inject, n_long, n_phys, plan_file)
     hard = _tois(HARD_KNOWN)
     hard_tics = sorted({t['tic'] for t in hard})              # one search per star, however many planets it has
     multi = _multi()
@@ -970,6 +989,8 @@ def main(argv=None):
                     '(use a fresh directory for each code version)')
     ap.add_argument('--shard', metavar='K/N', help='deep tier only: run slice K (from 0) of N and save it to --resume-dir, '
                     'without scoring (used by the deep scorecard workflow to run the slices on N machines)')
+    ap.add_argument('--plan-file', help='save the planted-fake job lists here after building them (17 minutes of light-curve '
+                    'loading), or read them from here if the file exists: the same lists, built once per run')
     ap.add_argument('--write-costs', metavar='FILE', help='write the seconds each finished deep job in --resume-dir took to '
                     'FILE (tests/scorecard_job_seconds.json: used only to share the jobs between slices)')
     ap.add_argument('--fast-only', action='store_true',
@@ -991,7 +1012,7 @@ def main(argv=None):
         if not a.resume_dir:
             ap.error('--shard needs --resume-dir')
         k, n = (int(x) for x in a.shard.split('/'))
-        _, sinfo = deep(a.procs, resume_dir=a.resume_dir, shard=(k, n))
+        _, sinfo = deep(a.procs, resume_dir=a.resume_dir, shard=(k, n), plan_file=a.plan_file)
         print(f"shard {k}/{n}: {sinfo['jobs']} jobs, {sinfo['unmeasured']} could not be measured (tried again in the merge step)")
         return 0
     if a.fast_only:
@@ -1011,7 +1032,7 @@ def main(argv=None):
     else:
         cur, info = fast(a.procs)
     if a.deep and not a.from_run:
-        dm, dinfo = deep(a.procs, resume_dir=a.resume_dir)
+        dm, dinfo = deep(a.procs, resume_dir=a.resume_dir, plan_file=a.plan_file)
         cur.update(dm); info['deep'] = dinfo
     if a.deep and 'deep_confirmed_found' not in cur:
         cur.update(confirmed_metrics(info['deep']))      # also for a saved run from before these lines existed
