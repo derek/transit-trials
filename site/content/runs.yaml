@@ -6496,3 +6496,26 @@
     - {label: Planet candidates, n: 0, note: "not a planet search"}
   completeness: "One sealed set graded once; quiet stars are assumed quiet from Gaia flags and some flagged ones may be real variables. Source: searches/TTS-0239/README.md"
   source: searches/TTS-0239/README.md
+- id: pulse-third-try-kepler
+  number: TTS-0240
+  name: "Pulse, third try: the same detector graded on 405 stars Kepler had already checked"
+  date: 2026-12-08
+  kind: stars
+  sample: "405 stars in the Kepler field with answers from four years of Kepler data, never used: 80 eclipsing binaries, 25 spotted stars and 300 quiet stars"
+  result: "Failed, worse than the second try. 9.3% of Kepler-checked quiet stars were flagged (bar 5%) and the orbit was right for 60% of binaries (bar 65%); binaries were still found 87% of the time. Six flags come from a known variable neighbour."
+  intro:
+    what: >-
+      A third test of a detector that says whether a star's brightness repeats, as eclipsing binary stars do.
+    why: >-
+      The second try failed only on quiet stars flagged by mistake, and those stars had been called quiet by Gaia, which
+      cannot see very small changes. Kepler can, so this try kept the detector unchanged and used Kepler's answers.
+    how: >-
+      Pass marks unchanged and pushed before the draw; the answers stayed sealed; the frozen detector was graded once,
+      with 95% ranges.
+  funnel:
+    - {label: Stars searched, n: 405, note: "80 binaries, 25 spotted stars, 300 quiet stars; 2 binaries not measured"}
+    - {label: Repeating signal found, n: 104, note: "68 of 78 binaries, 8 of 25 spotted stars, 28 of 300 quiet stars"}
+    - {label: Right orbital period, n: 47, note: "of 78 binaries (bar 65%)"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "One sealed set graded once; Kepler's quiet list does not cover periods under 0.2 days, and TESS blends neighbouring stars. Source: searches/TTS-0240/README.md"
+  source: searches/TTS-0240/README.md

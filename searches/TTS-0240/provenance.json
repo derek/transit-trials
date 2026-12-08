@@ -1,0 +1,25 @@
+{
+ "calibration": {
+  "calibration/variability_v1.yaml (DIPLO commit 85fd7d9)": "f638dda73e1df885a3ff2cc1b3aa62672c1c7cd78529313489c026f84609ffed"
+ },
+ "command": [
+  "searches/TTS-0240/scripts/draw.py",
+  "searches/TTS-0240/scripts/run_set.py",
+  "searches/TTS-0240/scripts/grade.py"
+ ],
+ "git_dirty": false,
+ "git_sha": "ca3d3471f4086cbd8ab764f37895a5635a3eb941",
+ "inputs": {
+  "searches/TTS-0240/data/sealed/inputs.csv": "3bf42fa91045957b586b837dc2d1d409ddf924f91c958436d659a81c58693f9a",
+  "searches/TTS-0240/data/sealed/raw.jsonl": "17cc25cda0c020601716e5ad68b0562e341a12e0162ebe4cc619f9ffc7854087"
+ },
+ "model": "claude-opus-5-5",
+ "packages": {
+  "numpy": "2.5.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "pulse-third-try-sealed-405-kepler-field-stars",
+ "unmeasured": 2,
+ "utc": "2026-12-08T00:33:50Z"
+}
