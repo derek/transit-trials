@@ -292,3 +292,32 @@ def test_scorecard_reads_stars_as_diplos_config_does(monkeypatch):
     monkeypatch.setattr(data, 'plan', FakeFactory, raising=False)
     assert isinstance(sc.use_diplo_lightcurves(), FakePlan) and entered == [True]
     assert os.environ[sc.PLAN_ENV] == 'quick'
+
+
+def test_planted_fakes_plan_file_gives_same_jobs(tmp_path, monkeypatch):
+    """The planted-fake job lists saved by one step and read by the next have exactly the same job names (so exactly the
+    same saved results), without loading a light curve the second time."""
+    import numpy as np
+    from transit import data
+    import scorecard as sc
+    calls = []
+
+    def star(tic):
+        return dict(rad=1.0, mass=1.0)
+
+    def load(tic):
+        calls.append(tic)
+        return dict(t=np.arange(0, 50, 0.1) + 1500.0)
+    monkeypatch.setattr(data, 'star', star)
+    monkeypatch.setattr(data, 'load', load)
+    monkeypatch.setattr(sc, 'long_injections', lambda stars, n: [(stars[0], (30.0, 1510.0, 3.0, 1e-3))])
+    monkeypatch.setattr(sc, 'physical_injections', lambda stars, n: [(stars[0], dict(P=5.0, t0=1501.5, rp=0.01))])
+    null = list(range(100, 110))
+    plan = str(tmp_path / 'plan.json')
+    built = sc._planted_fakes(null, 7, 5, 1, 1, plan)
+    n_calls = len(calls)
+    assert n_calls > 0
+    again = sc._planted_fakes(null, 7, 5, 1, 1, plan)
+    assert len(calls) == n_calls
+    for x, y in zip(built, again):
+        assert [sc.job_key(j) for j in x] == [sc.job_key(j) for j in y]
