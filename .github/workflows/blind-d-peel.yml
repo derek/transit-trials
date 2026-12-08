@@ -12,10 +12,10 @@ on:
         description: 'derek/diplo commit to install (the Peel branch head, rebased on what shipped before it)'
         required: true
       before:
-        description: 'config before (the newest config without the peel block), e.g. quick@12'
+        description: 'config before (the newest config without the peel block), e.g. quick@15'
         required: true
       after:
-        description: 'config after (the same plus the peel block), e.g. quick@13'
+        description: 'config after (the same plus the peel block), e.g. quick@16'
         required: true
 
 permissions:

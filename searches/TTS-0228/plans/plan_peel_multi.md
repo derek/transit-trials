@@ -5,10 +5,10 @@ release key is `peel` (the roadmap gives a version number only when a change shi
 
 Groups graded: multi
 
-**Draft, not registered yet.** This file's hash goes into `prereg/GRADING_PLANS.csv` only once Peel is rebased on
-the releases ahead of it and the DIPLO commit to grade is fixed; nothing is run on the set before that. Set D's
-reusable-grading rules of 7 Dec 2026 ([GRADING.md](../GRADING.md)) apply: this grade uses one of the ten for group
-`multi` in each mode, it is scored once per mode, and per-star results stay sealed.
+**Registered 8 Dec 2026**, before any run of Peel on the set (its hash is in `prereg/GRADING_PLANS.csv`; the DIPLO branch
+had by then been rebased on the releases ahead of it). Set D's reusable-grading rules of 7 Dec 2026
+([GRADING.md](../GRADING.md)) apply: this grade uses one of the ten for group `multi` in each mode, it is scored
+once per mode, and per-star results stay sealed.
 
 **Item under test:** on a star with more than one signal, DIPLO's search takes each signal above the search cutoff
 out and looks again (up to three passes), and every weaker signal is measured and tested with the stronger ones'
@@ -17,13 +17,12 @@ dips removed; real and upside-down light curves alike (derek/diplo docs/PEEL.md,
 **Comparison line:** the newest shipped config without the `peel` block, from the same DIPLO commit. The two
 configs differ only in the periodic cutoff file's `peel` block, so the pairing is strict: same code, same light
 curves, same gates, same deep tests. Peel ships after other changes in the queue (2-minute and QLP light curves,
-giant-sized signals judged by the giant list), so the branch is rebased on them first and the config numbers are
-whatever is next then; the comparison stays "the config with the peel block vs the same config without it". The
+giant-sized signals judged by the giant list), so the branch was rebased on them first (8 Dec: before = `quick@15`, after = `quick@16`,
+whose only difference is `periodic_gates_v12`, v11 plus the `peel` block); the comparison stays "the config with the peel block vs the same config without it". The
 commit and the two config names are recorded in the workflow run and in the report.
 
-**When it runs.** Once, after the branch is rebased on the releases ahead of it. Not before: DIPLO's main branch
-reads only TESS-SPOC full-frame light curves today, so many of this group's stars would come out `not_settled` on
-both lines and the one grade would be wasted.
+**When it runs.** Once, after the branch is rebased on the releases ahead of it (done 8 Dec: NASA 2-minute and QLP
+light curves are in), so that this group's stars are not `not_settled` on both lines and the grade is not wasted.
 
 **Why this set can see it.** Group `multi` has 37 confirmed planets (12 never used, 25 from the development half),
 each on a star with two or more listed signals, the weaker signal preferred, and the key lists each star's other
