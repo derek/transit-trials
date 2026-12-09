@@ -7514,3 +7514,26 @@
     - {label: Planet candidates, n: 0, note: "not a planet search"}
   completeness: "Neighbour light, variable-star lists and literature were not re-checked this hour; 5 stars unmeasured. Source: searches/TTS-0285/data/classify.csv"
   source: searches/TTS-0285/
+
+- id: deep-tests-tic446886280-tts0288
+  number: TTS-0288
+  name: "TIC 446886280: does the 0.611-day dip survive the pixel test and LEO-Vetter?"
+  date: 2026-12-09
+  kind: stars
+  sample: "One star, TIC 446886280, an unconfirmed signal from TTS-0276 (0.6113 d, 619 ppm) that NASA's automatic search also logged but never listed as a candidate"
+  result: "Ruled out: the pixel test puts the dip on a faint neighbour, the star-density test and LEO-Vetter also fail it. TRICERATOPS not needed. No candidate."
+  intro:
+    what: >-
+      A deep check of one faint dip that repeats every 0.611 days and passed all the cheap tests earlier.
+    why: >-
+      A dip this short on a large star is more often a neighbour's eclipse than a planet, and the pixel test can tell which star it comes from.
+    how: >-
+      We ran DIPLO's pixel test, star-density test and LEO-Vetter, and counted any test that could not run as unmeasured.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 446886280; DIPLO 0.17.2, deep_tests_v16"}
+    - {label: Pixel test puts the dip on the target, n: 0, note: "best fit is a faint star 56.8 arcsec away"}
+    - {label: Pass star-density test, n: 0, note: "5.2 sigma too low a density"}
+    - {label: Pass LEO-Vetter, n: 0, note: "false-alarm flag"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "One star; no planted fakes in this run (TTS-0276 ran them). Aperture depth ratio, shape and holdout tests unmeasured; TRICERATOPS not run (moot). Source: searches/TTS-0288/data/deep_446886280.json"
+  source: searches/TTS-0288/README.md
