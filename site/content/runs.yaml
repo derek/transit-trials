@@ -7537,3 +7537,22 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "One star; no planted fakes in this run (TTS-0276 ran them). Aperture depth ratio, shape and holdout tests unmeasured; TRICERATOPS not run (moot). Source: searches/TTS-0288/data/deep_446886280.json"
   source: searches/TTS-0288/README.md
+- id: tts0286-fragile-pairs-2026-12-09
+  number: TTS-0286
+  name: "Fragile pairs: wide pairs of fast stars in Gaia DR3 and DR4"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A count of the widest pairs of fast-moving stars within 700 parsecs in Gaia's third and fourth data releases, the kind of pair a passing dense clump of dark matter would pull apart.
+    why: A shortage of very wide pairs would be a hint of dark clumps; this run only builds and checks the counting, with no dark-matter limit.
+    how: We checked our pair finder against a published catalogue of 9,637 pairs, planted fake pairs, repeated the search on four shifted skies as the control, and dropped stars with a hidden partner.
+  sample: Gaia DR3 (5.2 million fast-star candidates downloaded, 2.4 million after cuts) and Gaia DR4 (5.9 million, 2.75 million after cuts)
+  result: "Known-answer test passed (95.6% of a 9,735-pair key). DR3 gives 9,468 wide pairs and DR4 22,388, with almost no false pairs below 100,000 AU; the widest bin is unusable (21% to 30% false). Most of the DR4 gain is smaller proper-motion errors letting more pairs pass the error rule, not new pairs. No dark-matter limit computed."
+  funnel:
+    - {label: Stars searched, n: 2754913, note: "Gaia DR4 stars passing the star cuts (DR3: 2,404,088)"}
+    - {label: Wide pairs found, n: 22388, note: "DR4; DR3 9,468; 18,845 usable (four bins, after hidden-partner drop) in DR4"}
+    - {label: Pairs left after dropping hidden partners, n: 18845, note: "bins 1e3 to 1e5 AU only; DR3 8,300"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
+  completeness: "Planted fakes: 33% to 73% pass every cut (the 0.12 mas/yr error rule), under 1% of those lost by the finder. The frozen 80% fake mark is not met as written. Our own refit of per-visit positions was not run. Source: searches/TTS-0286/README.md"
+  source: searches/TTS-0286/
