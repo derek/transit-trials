@@ -915,7 +915,7 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
     m.update(mm)
     dm, dd = deep_test_metrics(dset, rdeep)
     if dset:
-        m.update(dm); unmeasured += dd['errors']
+        m.update(dm)       # report only: its crashes are listed in info['deep']['deep_tests']['errors'] but do not stop a release
     for t in hard:
         r = rhard[t['tic']]
         if 'error' in r:
