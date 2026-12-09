@@ -1,0 +1,93 @@
+name: Kepler development half (DIPLO --kepler, open stars only)
+
+# Runs DIPLO's quick config, unchanged, on Kepler light curves for the OPEN development half of fresh blind set F
+# (TTS-0271), to find which tests assume TESS (DIPLO "Lookback", derek/diplo PR 237). Search mode and given mode.
+# The star list comes in as an input (Kepler ids and periods only, no labels); never the sealed half. Nothing is
+# committed; results are an artifact. Started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      diplo:
+        description: 'derek/diplo commit to install (the Kepler reader branch)'
+        required: true
+      stars:
+        description: 'kepid:period pairs, comma-separated (development half only)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 2
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install DIPLO
+        run: |
+          python -m pip install "diplo[leo] @ git+https://github.com/derek/diplo@${{ inputs.diplo }}"
+          diplo-setup
+          python -c "import transit; print('DIPLO', transit.__version__)"
+      - name: Download folders
+        run: |
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - name: Run shard ${{ matrix.shard }} of 16
+        env:
+          STARS: ${{ inputs.stars }}
+        run: |
+          cat > "$RUNNER_TEMP/run_dev.py" <<'PY'
+          import json, os, sys, time, traceback
+
+          out, shard, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+          os.makedirs(out, exist_ok=True)
+          pairs = [p.split(':') for p in os.environ['STARS'].replace(' ', '').split(',') if p]
+          from transit import cli, data
+
+          rows = []
+          for i, (kepid, period) in enumerate(pairs):
+              if i % n != shard:
+                  continue
+              for mode in ('search', 'given'):
+                  t = time.time()
+                  rec = dict(kepid=int(kepid), mode=mode, P=float(period))
+                  try:
+                      tic = data.lc.tic_of_kic(int(kepid)); rec['tic'] = tic
+                      if tic is None:
+                          raise data.Unavailable('no TIC star with this KIC id')
+                      folder = os.path.join(out, f'kic{kepid}_{mode}')
+                      cli.run(tic, float(period) if mode == 'given' else None, folder, 'quick', log=lambda *a: None, kepler=True)
+                      res = json.load(open(os.path.join(folder, 'results.json')))
+                      rec.update(result=res.get('result'), why=res.get('why'), light_curve=res.get('light_curve'),
+                                 seconds_search=res.get('seconds_search'))
+                      rec['signals'] = [dict(P=(s.get('vet') or {}).get('P'), sde=(s.get('vet') or {}).get('sde'),
+                                             depth_ppm=(s.get('vet') or {}).get('depth_ppm'), above_cut=s.get('above_cut'),
+                                             why=s.get('why'), checks={c['test']: c['outcome'] for c in s.get('checks') or []},
+                                             season_snr=(s.get('vet') or {}).get('season_snr'))
+                                        for s in res.get('signals') or []]
+                  except Exception as e:
+                      rec.update(result='error', why=f'{type(e).__name__}: {e}', tb=traceback.format_exc()[-800:])
+                  rec['seconds'] = round(time.time() - t)
+                  rows.append(rec)
+                  print(kepid, mode, rec['result'], rec['seconds'], flush=True)
+          json.dump(rows, open(os.path.join(out, f'raw_{shard:02d}.json'), 'w'))
+          PY
+          python "$RUNNER_TEMP/run_dev.py" out ${{ matrix.shard }} 16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kepler-dev-shard-${{ matrix.shard }}
+          path: out/raw_*.json
+          retention-days: 30
