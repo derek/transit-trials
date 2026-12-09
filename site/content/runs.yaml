@@ -7737,3 +7737,23 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: a speed check of existing candidates; none is made a candidate by it"}
   completeness: "Gaia's period can be a false rhythm and the TESS period was tried for only 9 stars; edge-on minimum masses; primary mass assumed 1.0 Sun for 7 of the 37. TRICERATOPS not applicable. Source: searches/TTS-0296/data/rv_summary.json"
   source: searches/TTS-0296/README.md
+
+- id: q0110-gaia-3dip-ztf-tts0297
+  number: TTS-0297
+  name: "Q-0110: does a ground survey (ZTF) see the dips Gaia listed on 36 stars TESS missed?"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A second look, with the ground survey ZTF, at 36 stars that Gaia lists as dimming three times but where TESS saw nothing at Gaia's rhythm.
+    why: If Gaia's dips are real on the star, an independent telescope should see them too; if not, they are probably glitches in a few readings.
+    how: We fold ZTF's years of data at Gaia's rhythm and at every other rhythm, with the rule written first, shuffled copies to set the cutoff, and made-up dips to check ZTF could see them.
+  sample: "36 Gaia DR4 three-dip stars (TTS-0226 list) with no TESS dip at Gaia's rhythm; 14 have usable ZTF data"
+  result: "Prediction met in direction, not settled: 0 of 14 measured stars show Gaia's dip (95% range 0-22%). 22 stars unmeasured (16 too far south for ZTF, 6 no usable ZTF data). Made-up dips were recovered 248 of 280 times (84-92%)."
+  funnel:
+    - {label: Stars searched, n: 36, note: "TTS-0226 list with no TESS dip at Gaia's rhythm"}
+    - {label: Measured in ZTF, n: 14, note: "22 not measured: 16 south of ZTF's sky, 3 no curve, 1 under 100 epochs, 2 too coarse"}
+    - {label: Show Gaia's dip, n: 0, note: "95% range 0-22%; cutoff from 140 shuffled copies"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: a check of Gaia's dips; none is made a candidate by it"}
+  completeness: "ZTF samples sparsely and Gaia's dips last hours; the 14 measured stars are the brighter, northern ones. ASAS-SN could not be used (client install blocked), so the south is unmeasured. TRICERATOPS not applicable. Source: searches/TTS-0297/data/ztf_result.csv"
+  source: searches/TTS-0297/README.md
