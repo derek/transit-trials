@@ -6940,7 +6940,7 @@
     why: Only 50 of the 228 pairs had been tested; the other 178 may hold systems that are bound and have several hidden companions.
     how: We refitted each star's per-visit positions, counted solid bodies, ran the cheap pair tests, checked Gaia's velocities (all visits and clean visits only) and looked each pair up on four published lists.
   sample: 179 pairs (357 Gaia DR4 stars) from the 150 arcsec ring, not among the 50 of TTS-0258
-  result: "7 pairs pass both velocity tests as bound (none of the 50 did), 18 pass at least one, 25 fail both and 89 cannot be graded. 162 of the 179 are already on a published pair list; 17 are on none. All stay Unconfirmed signals."
+  result: "7 pairs pass both velocity tests as bound (none of the 50 did), 18 pass at least one, 25 fail both and 89 cannot be graded. 162 of the 179 are already on a published pair list and 17 are on none; all 7 bound pairs are known WDS doubles (hand-matched). All stay Unconfirmed signals."
   funnel:
     - {label: Stars searched, n: 357, note: "179 pairs, both stars"}
     - {label: Orbit recovered by our own refit, n: 204, note: "105 trend only, 22 flat, 26 not measured"}
@@ -7535,3 +7535,45 @@
     - {label: Planet candidates, n: 0, note: "not a planet search"}
   completeness: "Neighbour light, variable-star lists and literature were not re-checked this hour; 5 stars unmeasured. Source: searches/TTS-0285/data/classify.csv"
   source: searches/TTS-0285/
+
+- id: deep-tests-tic446886280-tts0288
+  number: TTS-0288
+  name: "TIC 446886280: does the 0.611-day dip survive the pixel test and LEO-Vetter?"
+  date: 2026-12-09
+  kind: stars
+  sample: "One star, TIC 446886280, an unconfirmed signal from TTS-0276 (0.6113 d, 619 ppm) that NASA's automatic search also logged but never listed as a candidate"
+  result: "Ruled out: the pixel test puts the dip on a faint neighbour, the star-density test and LEO-Vetter also fail it. TRICERATOPS not needed. No candidate."
+  intro:
+    what: >-
+      A deep check of one faint dip that repeats every 0.611 days and passed all the cheap tests earlier.
+    why: >-
+      A dip this short on a large star is more often a neighbour's eclipse than a planet, and the pixel test can tell which star it comes from.
+    how: >-
+      We ran DIPLO's pixel test, star-density test and LEO-Vetter, and counted any test that could not run as unmeasured.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 446886280; DIPLO 0.17.2, deep_tests_v16"}
+    - {label: Pixel test puts the dip on the target, n: 0, note: "best fit is a faint star 56.8 arcsec away"}
+    - {label: Pass star-density test, n: 0, note: "5.2 sigma too low a density"}
+    - {label: Pass LEO-Vetter, n: 0, note: "false-alarm flag"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "One star; no planted fakes in this run (TTS-0276 ran them). Aperture depth ratio, shape and holdout tests unmeasured; TRICERATOPS not run (moot). Source: searches/TTS-0288/data/deep_446886280.json"
+  source: searches/TTS-0288/README.md
+- id: tts0286-fragile-pairs-2026-12-09
+  number: TTS-0286
+  name: "Fragile pairs: wide pairs of fast stars in Gaia DR3 and DR4"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A count of the widest pairs of fast-moving stars within 700 parsecs in Gaia's third and fourth data releases, the kind of pair a passing dense clump of dark matter would pull apart.
+    why: A shortage of very wide pairs would be a hint of dark clumps; this run only builds and checks the counting, with no dark-matter limit.
+    how: We checked our pair finder against a published catalogue of 9,637 pairs, planted fake pairs, repeated the search on four shifted skies as the control, and dropped stars with a hidden partner.
+  sample: Gaia DR3 (5.2 million fast-star candidates downloaded, 2.4 million after cuts) and Gaia DR4 (5.9 million, 2.75 million after cuts)
+  result: "Known-answer test passed (95.6% of a 9,735-pair key). DR3 gives 9,468 wide pairs and DR4 22,388, with almost no false pairs below 100,000 AU; the widest bin is unusable (21% to 30% false). Most of the DR4 gain is smaller proper-motion errors letting more pairs pass the error rule, not new pairs. No dark-matter limit computed."
+  funnel:
+    - {label: Stars searched, n: 2754913, note: "Gaia DR4 stars passing the star cuts (DR3: 2,404,088)"}
+    - {label: Wide pairs found, n: 22388, note: "DR4; DR3 9,468; 18,845 usable (four bins, after hidden-partner drop) in DR4"}
+    - {label: Pairs left after dropping hidden partners, n: 18845, note: "bins 1e3 to 1e5 AU only; DR3 8,300"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
+  completeness: "Planted fakes: 33% to 73% pass every cut (the 0.12 mas/yr error rule), under 1% of those lost by the finder. The frozen 80% fake mark is not met as written. Our own refit of per-visit positions was not run. Source: searches/TTS-0286/README.md"
+  source: searches/TTS-0286/
