@@ -210,6 +210,10 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   DR4 day"): the 4-a-day batches of stars NASA's full-frame search flagged but never listed (started 2 Dec) stop
   until a thread explains why batches 1-4 recovered only 2-12 of 40 planted planets. Their hourly slots take
   ordinary targets meanwhile (ops/hourly/RUNBOOK.md). Derek decides when they resume.
+  **Resumed as a trial** (Derek, 8 Dec 2026, "Yes" to the science advisor's question): the 08 and 20 UTC slots take
+  a batch again on the current DIPLO. The first batch plants its fakes first; if fewer than 10 of the 40 noise-sized
+  fakes are found and pass every cheap vetting test, the run blocks the queue file again and tells Derek
+  (`hunts/queue/Q-0093.md` holds the rule, written before the batch).
 - **A new kind of search builds its method before its sample** (5 Dec 2026; Derek asked whether the runbook could
   create a method on the fly for exotic hunts such as star families of six or more, and said yes to the fix). The
   hourly runbook's section 1c lists the steps: reuse a prior search, write the lead rule first, known answer first,
