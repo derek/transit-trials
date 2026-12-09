@@ -1,0 +1,130 @@
+name: Blind set F, Calendar on Kepler (a one-season star judged on the halves of its transits)
+
+# Runs the registered grading plans searches/TTS-0271/plans/plan_calendar_{small,multi,giant}.md on fresh blind set F
+# (386 Kepler stars, blind ids only, no labels): DIPLO from Calendar's commit (diplo PR 245) merged with the Kepler
+# reader's commit (diplo PR 237), once with the config before (quick@16, periodic_gates_v12) and once with the config
+# after (quick@17, periodic_gates_v13), in the same environment and download folder, reading Kepler/K2 light curves,
+# in search mode (headline) and given mode. Writes call files as artifacts; nothing is committed and the sealed answer
+# key is never read here. Scored afterwards, once per group, by searches/TTS-0271/scripts/score.py. Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      diplo:
+        description: 'derek/diplo commit to install (Calendar, PR 245 head)'
+        required: true
+      merge:
+        description: 'derek/diplo commit merged on top before install (Kepler reader, PR 237 head)'
+        required: true
+      before:
+        description: 'config before (periodic_gates_v12)'
+        required: true
+        default: 'quick@16'
+      after:
+        description: 'config after (periodic_gates_v13)'
+        required: true
+        default: 'quick@17'
+      limit:
+        description: 'trial run: only shard 0, its first N stars (0 = the real run, every star). A trial is never scored.'
+        required: false
+        default: '0'
+
+permissions:
+  contents: read
+
+jobs:
+  shards:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+    steps:
+      - id: l
+        run: echo 'list=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]' >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        shard: ${{ fromJson(needs.shards.outputs.list) }}
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 1
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install DIPLO (Calendar merged with the Kepler reader)
+        env:
+          DIPLO_SHA: ${{ inputs.diplo }}
+          MERGE_SHA: ${{ inputs.merge }}
+        run: |
+          git clone -q https://github.com/derek/diplo "$RUNNER_TEMP/diplo"
+          cd "$RUNNER_TEMP/diplo"
+          git checkout -q "$DIPLO_SHA"
+          git -c user.name=ci -c user.email=ci@localhost merge --no-edit -q "$MERGE_SHA"
+          git log --oneline -1
+          cd -
+          python -m pip install "$RUNNER_TEMP/diplo[leo]"
+          diplo-setup
+          python -c "import transit; print('DIPLO', transit.__version__)"
+      - name: One download folder for both lines
+        run: |
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - name: Run shard ${{ matrix.shard }} of 24
+        env:
+          GRADE_BEFORE: ${{ inputs.before }}
+          GRADE_AFTER: ${{ inputs.after }}
+          GRADE_LIMIT: ${{ inputs.limit }}
+        run: python tools/blind_runs/calendar_kepler/run_grade.py out ${{ matrix.shard }} 24
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-f-calendar-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 30
+
+  combine:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blind-f-calendar-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Write the call files
+        run: |
+          python3 - <<'P'
+          import csv, glob, json
+          rows = [r for f in sorted(glob.glob('shards/raw_*.json')) for r in json.load(open(f))]
+          ids = [r['blind_id'] for r in csv.DictReader(open('searches/TTS-0271/data/sample.csv'))]
+          got = {r['blind_id']: r for r in rows}
+          print(len(got), 'of', len(ids), 'stars have a result')
+          for mode in ('search', 'given'):
+              for line in ('before', 'after'):
+                  with open(f'calls_{mode}_{line}.csv', 'w', newline='') as fh:
+                      w = csv.writer(fh); w.writerow(['blind_id', 'call', 'first_failed_gate', 'other_signals_kept', 'lc_source', 'tier'])
+                      for i in ids:
+                          r = got.get(i)
+                          c = r[line][mode] if r else dict(call='not_settled', first_failed_gate='unmeasured: shard missing')
+                          src = r[line].get('lc_source', 'none') if r else 'none'
+                          # TRICERATOPS reads TESS images: not measured on every Kepler star (plan), never a pass
+                          w.writerow([i, c['call'], c.get('first_failed_gate', ''), c.get('other_signals_kept', 0) or 0, src,
+                                      'not_measured' if c['call'] == 'kept' else ''])
+          json.dump(rows, open('raw_all.json', 'w'))
+          P
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blind-f-calendar-calls
+          path: |
+            calls_*.csv
+            raw_all.json
+          retention-days: 30
