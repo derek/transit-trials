@@ -7697,3 +7697,23 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
   completeness: "Completeness taken from TTS-0286 fakes per coarse bin (70% to 73%), not re-measured in finer bins. Impulse-approximation model, one fixed environment. Source: searches/TTS-0291/README.md"
   source: searches/TTS-0291/
+
+- id: h184002-control-brightness-tts0295
+  number: TTS-0295
+  name: "H-184002: are the chance wobble fits among the faint control stars?"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A check of how bright the ordinary control stars are that fake a giant-planet wobble in Gaia DR4 by chance, compared with the 25 stars that really wobble.
+    why: If the chance fits sit on faint stars, the faint end of the wobble list needs more caution; if not, brightness is not the cause.
+    how: We listed the brightness of the 7 control stars that beat 200 shuffled copies of their data and compared them with the 65 other controls and with the 25, using a rule written down beforehand.
+  sample: "72 measured control stars (100 drawn, 28 unmeasured) and the 25 wobble stars from the Gaia DR4 wobble run"
+  result: "The hunch did not hold up. 6 of the 7 chance fits are fainter than G 11.6, but so are 58 of the other 65 (p = 0.83), and the control is 2.8 mag fainter than the 25, so the brightness match fails."
+  funnel:
+    - {label: Stars searched, n: 100, note: "control stars from the Gaia DR4 wobble run; brightness read from existing files"}
+    - {label: Measured control stars, n: 72, note: "28 unmeasured"}
+    - {label: Beat their shuffles, n: 7, note: "9.7%, 95% range 4.8-18.7%"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: control comparison"}
+  completeness: "No new data. Seven stars is a small count (6 of 7 faint has a 95% range of 49-97%). 28 controls unmeasured. Source: searches/TTS-0295/data/numbers.json"
+  source: searches/TTS-0295/README.md
