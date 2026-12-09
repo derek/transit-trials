@@ -23,6 +23,14 @@ on:
         description: 'Transit Trials commit or branch for the "after" line'
         required: true
         default: 'main'
+      before_diplo_ref:
+        description: 'optional derek/diplo branch, tag or commit to install over the pin in the "before" line (a stacked science change: compare against the branch it sits on)'
+        required: false
+        default: ''
+      before_cal_files:
+        description: 'optional space-separated cutoff files to copy from the before ref (e.g. periodic_gates_v12.yaml)'
+        required: false
+        default: ''
       after_diplo_ref:
         description: 'optional derek/diplo branch, tag or commit to install over the pin in the "after" line'
         required: false
@@ -145,16 +153,27 @@ jobs:
       - name: Install this line's pinned toolkit
         run: |
           pip install --require-hashes -r line/requirements.lock
-      - if: matrix.line == 'after' && inputs.after_diplo_ref != ''
+      - name: Which DIPLO branch and cutoff files this line uses
+        id: ref
+        env:
+          LINE: ${{ matrix.line }}
+          B_REF: ${{ inputs.before_diplo_ref }}
+          B_CAL: ${{ inputs.before_cal_files }}
+          A_REF: ${{ inputs.after_diplo_ref }}
+          A_CAL: ${{ inputs.after_cal_files }}
+        run: |
+          if [ "$LINE" = "before" ]; then echo "ref=$B_REF" >> "$GITHUB_OUTPUT"; echo "cal=$B_CAL" >> "$GITHUB_OUTPUT"
+          else echo "ref=$A_REF" >> "$GITHUB_OUTPUT"; echo "cal=$A_CAL" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.ref.outputs.ref != ''
         uses: actions/checkout@v4
         with:
           repository: derek/diplo
-          ref: ${{ inputs.after_diplo_ref }}
+          ref: ${{ steps.ref.outputs.ref }}
           path: diplo-src
-      - if: matrix.line == 'after' && inputs.after_diplo_ref != ''
+      - if: steps.ref.outputs.ref != ''
         name: DIPLO from the branch, over the pin
         env:
-          CAL_FILES: ${{ inputs.after_cal_files }}
+          CAL_FILES: ${{ steps.ref.outputs.cal }}
         run: |
           pip install --no-deps ./diplo-src
           for f in $CAL_FILES; do cp "diplo-src/calibration/$(basename "$f")" line/calibration/; done
