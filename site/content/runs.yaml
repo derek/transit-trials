@@ -7493,3 +7493,24 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "One star; no planted fakes beyond DIPLO's pixel control, which failed. TRICERATOPS unmeasured. Source: searches/TTS-0280/data/deep_210523180_rerun.json"
   source: searches/TTS-0280/README.md
+- id: tts0285-hot-subdwarf-waves-2026-12-09
+  number: TTS-0285
+  name: Smooth waves on 11 hot-subdwarf stars (Q-0028)
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A check of 11 hot, small stars that earlier runs saw brighten and fade smoothly every 1.4 to 20 hours and that no variable-star list we checked had.
+    why: Smooth waves like this come from pulsation, a close companion, or a neighbour's light, so measuring them shows which stars may be unlisted binaries.
+    how: We re-measured each wave in the QLP light curves, compared it with a time-reversed copy, checked it sector by sector and looked for a signal at twice the period; this is a classification run, not a planet search.
+  sample: 11 hot-subdwarf stars from TTS-0048 and TTS-0052 with a smooth wave
+  result: "6 stars could be measured and all 6 keep their wave at the earlier period; 5 were unmeasured (no light curve found). TIC 30989907 has a strong signal at twice its period, which hints at a close pair (a lead, not a result). No planet candidate."
+  funnel:
+    - {label: Stars searched, n: 11, note: "from TTS-0048 and TTS-0052"}
+    - {label: Stars with a QLP light curve, n: 6, note: "5 unmeasured: no light curve in the index"}
+    - {label: Waves recovered at the earlier period, n: 6}
+    - {label: Steady between sectors, n: 3, note: "TIC 363747758, 447994235, 36028008"}
+    - {label: Signal at twice the period, n: 1, note: "TIC 30989907, lead only"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "Neighbour light, variable-star lists and literature were not re-checked this hour; 5 stars unmeasured. Source: searches/TTS-0285/data/classify.csv"
+  source: searches/TTS-0285/

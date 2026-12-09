@@ -291,3 +291,4 @@ The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-rete
 | [`TTS-0279/`](TTS-0279/) | Q-0027: Two spotted red dwarfs (TIC 233580770, TIC 353873238), on any variable-star list? | 2026-12-09 | Unlisted: neither is on a variable-star list that answered; no candidate | none |
 | [`TTS-0280/`](TTS-0280/) | H-0198: TIC 210523180 depth gap (neighbour light?) | 2026-12-09 | Hunch not supported (corrected TESS depth 66-70% of Gaia); pixel test unmeasured; no candidate | none |
 | [`TTS-0284/`](TTS-0284/) | The other 179 wide pairs put through the Swarm tests | 2026-12-09 | 7 pairs bound in both velocity tests, 18 in at least one, 25 not bound in both, 89 ungraded; 162 already on a published list, 17 on none |
+| [`TTS-0285/`](TTS-0285/) | Q-0028: Smooth waves on 11 hot-subdwarf stars | 2026-12-09 | 6 of 11 measured, all keep their wave; TIC 30989907 has a strong signal at 2x period (close-pair lead); 5 unmeasured; no candidate | none |
