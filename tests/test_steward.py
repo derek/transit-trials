@@ -265,6 +265,16 @@ def test_chore_and_docs_prs_never_count_as_in_flight():
     assert steward.housekeeping(pr(1, title='docs(ideas): x')) and not steward.housekeeping(pr(1, title='fix: y'))
 
 
+def test_held_draft_takes_no_science_slot():
+    files = {157: ['docs/ideas/peel.md', 'tools/x.py']}
+    held = pr(157, title='feat: Peel', draft=True, labels=['hold'])
+    assert 'docs/ideas/peel.md' not in steward.in_flight(all_ideas(), [held], files, {}, SHIPPED, NOW)
+    draft = pr(157, title='feat: Peel', draft=True)
+    assert 'docs/ideas/peel.md' in steward.in_flight(all_ideas(), [draft], files, {}, SHIPPED, NOW)
+    ready_held = pr(157, title='feat: Peel', labels=['hold'])
+    assert 'docs/ideas/peel.md' in steward.in_flight(all_ideas(), [ready_held], files, {}, SHIPPED, NOW)
+
+
 def test_ignored_pr_is_not_nudged():
     prs = [('derek/transit-trials', pr(449, hours=30))]
     checks = {'derek/transit-trials': {449: 'failure'}}

@@ -179,6 +179,12 @@ def housekeeping(pr):
     return bool(re.match(r'^(%s)(\(.*?\))?!?:' % '|'.join(HOUSEKEEPING), str(pr.get('title', '')).strip(), re.I))
 
 
+def parked(pr):
+    """A draft with the `hold` label is parked on purpose (Derek, 9 Dec 2026: Calendar #245, Kepler reader #237): it
+    is not being built right now, so it takes no science slot."""
+    return bool(pr.get('draft')) and 'hold' in {lb['name'] for lb in pr.get('labels', [])}
+
+
 def builds_something(files):
     """Does a pull request change code, cutoffs or tests? (A docs-only pull request that edits idea files, such as
     roadmap bookkeeping, a rule in AGENTS.md or a new idea, is not building one.)"""
@@ -190,7 +196,7 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
     shipped and (a) its file says status now, (b) its `pr:` is an open pull request, (c) an open, non-release pull
     request in derek/diplo edits its file and changes more than docs (or adds a new idea file and names no existing
     one), or (d) the steward started it less than STARTED_KEEP_H hours ago."""
-    open_nums = {pr['number'] for pr in open_prs}
+    open_nums = {pr['number'] for pr in open_prs if not parked(pr)}
     out = {}
 
     def science(p):
@@ -207,7 +213,7 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
             out[p] = f"pull request #{i['pr']} is open"
     for pr in open_prs:
         files = pr_files.get(pr['number'], ())
-        if is_release_pr(pr) or housekeeping(pr) or not builds_something(files):
+        if is_release_pr(pr) or housekeeping(pr) or parked(pr) or not builds_something(files):
             continue
         mine = [f for f in files if f.startswith(ideas_mod.IDEAS_DIR + '/') and science(f)]
         for f in mine:
