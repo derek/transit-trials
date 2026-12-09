@@ -976,6 +976,14 @@ if os.environ.get(PLAN_ENV):          # a worker process started fresh (spawn/fo
     use_diplo_lightcurves(os.environ[PLAN_ENV])
 
 
+def split_accepted(worse, base_metrics, cur, ok):
+    """(still worse, accepted) of the worse rows: a row is accepted only when its exact step (metric, from, to) is in
+    `ok` (tests/scorecard_tradeoffs.json, Derek's own decisions). The deep scorecard then exits 0 for accepted steps
+    alone, as --update-baseline already allows them, so the release bot's status can clear."""
+    acc = [r for r in worse if (r[0], base_metrics.get(r[0]), cur.get(r[0])) in ok]
+    return [r for r in worse if r not in acc], acc
+
+
 def main(argv=None):
     use_diplo_lightcurves()
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
@@ -1062,6 +1070,9 @@ def main(argv=None):
         base['calibration'] = info['calibration']
         json.dump(base, open(BASELINE, 'w'), indent=1); open(BASELINE, 'a').write('\n')
         print(f'\nBaseline updated: {BASELINE}')
+    worse, accepted = split_accepted(worse, base['metrics'], cur, accepted_tradeoffs())
+    if accepted:
+        print('\nWORSE, but a trade-off Derek accepted (tests/scorecard_tradeoffs.json): ' + ', '.join(r[0] for r in accepted))
     if worse:
         print('\nWORSE than the baseline: ' + ', '.join(r[0] for r in worse))
     return 1 if worse else 0

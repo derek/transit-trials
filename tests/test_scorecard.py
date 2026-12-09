@@ -50,6 +50,18 @@ def test_go_red_tradeoff_allows_only_the_listed_step():
     assert not sc.dominates({'small_planets_kept': 51}, {'small_planets_kept': 52}, ok)  # another metric
 
 
+def test_run_exits_clean_only_for_accepted_steps():
+    ok = {('small_fps_caught', 38, 37)}
+    rows = [('small_fps_caught',), ('small_planets_kept',)]
+    base = {'small_fps_caught': 38, 'small_planets_kept': 52}
+    still, acc = sc.split_accepted(rows[:1], base, {'small_fps_caught': 37}, ok)
+    assert still == [] and acc == rows[:1]
+    still, acc = sc.split_accepted(rows, base, {'small_fps_caught': 37, 'small_planets_kept': 51}, ok)
+    assert still == rows[1:] and acc == rows[:1]                      # another metric still fails the run
+    still, acc = sc.split_accepted(rows[:1], base, {'small_fps_caught': 36}, ok)
+    assert still == rows[:1] and acc == []                            # further than the accepted step
+
+
 def test_every_baseline_metric_is_known():
     assert set(sc.load_baseline()['metrics']) <= set(sc.METRICS)
 
