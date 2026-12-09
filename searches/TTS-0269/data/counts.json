@@ -1,0 +1,50 @@
+{
+ "toi_rows": 8183,
+ "toi_hosts": 7841,
+ "hosts_with_any_dr4_orbit": 615,
+ "hosts_with_any_dr4_orbit_by_type": {
+  "AstroSpectroSB1": 112,
+  "AstroSpectroSB2": 2,
+  "Orbital": 312,
+  "OrbitalAlternative": 474,
+  "OrbitalPoorlyConstrained": 41
+ },
+ "hosts_with_astrometric_tilt": 615,
+ "hosts_with_tilt_error_le_10deg": 532,
+ "pairs_planet_candidate_and_good_tilt (hosts)": 413,
+ "hosts_mismatch": 107,
+ "hosts_judged": 413,
+ "control_orbits": 32046,
+ "control_mismatch_rate": 0.40844411158959,
+ "mismatch_rate": 0.25907990314769974,
+ "mismatch_95": [
+  0.21918128220442656,
+  0.3034191492304398
+ ],
+ "control_95": [
+  0.40307352510580147,
+  0.4138366464564818
+ ],
+ "by_error_bin": {
+  "(0, 1]": [
+   19,
+   107,
+   0.244
+  ],
+  "(1, 2]": [
+   23,
+   80,
+   0.29
+  ],
+  "(2, 5]": [
+   34,
+   127,
+   0.338
+  ],
+  "(5, 10]": [
+   31,
+   99,
+   0.536
+  ]
+ }
+}
