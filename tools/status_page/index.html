@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project status</title>
+<meta name="claude:search" content="A compact status page for a planet-hunting software project: what needs the owner's attention, which software releases are shipping, queued or being built, how the test scores moved, today's search results with candidate tiers, and whether any automated checks are red or stuck. Looks like a small dashboard with five sections, in light and dark mode, readable on a phone. Also called a status board or project dashboard.">
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--fg:#1f1e1b;--mute:#6b675f;--line:#e6e2d8;--ok:#1d7a46;--warn:#a86a00;--bad:#b3261e;--accent:#3b5bdb;--chip:#f1eee6}
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--panel:#211f1b;--fg:#ece8df;--mute:#a09a8d;--line:#35322b;--ok:#5cc58a;--warn:#e0a63c;--bad:#ff8a80;--accent:#8fa8ff;--chip:#2b2823}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font:400 26px/1.2 Georgia,serif;margin:4px 0 2px}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 14px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.row{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:5px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row>.t{min-width:0}.row>.m{color:var(--mute);font-size:13px;white-space:nowrap;text-align:right}
+.chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--mute);margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.empty{color:var(--ok)}
+.big{font:400 20px Georgia,serif;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sm{font-size:13px;color:var(--mute)}
+.d{font-variant-numeric:tabular-nums}
+h3{font-size:13px;margin:12px 0 4px;color:var(--mute);font-weight:600}
+details summary{cursor:pointer;color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Project status</h1>
+<p class="sub" id="lede">Loading…</p>
+<section id="needs"><h2>Needs you</h2><div id="needs-b"></div></section>
+<section id="release"><h2>Release line</h2><div id="release-b"></div></section>
+<section id="science"><h2>Science scoreboard</h2><div id="science-b"></div></section>
+<section id="hunts"><h2>Hunts</h2><div id="hunts-b"></div></section>
+<section id="health"><h2>Pipeline health</h2><div id="health-b"></div></section>
+<footer id="foot"></footer>
+</main>
+<script>
+(function(){
+var PT='America/Los_Angeles';
+function fmt(iso){var d=new Date(iso);if(isNaN(d))return '';return new Intl.DateTimeFormat('en-US',{timeZone:PT,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(d)+' PT'}
+function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function link(text,href){var a=el('a',null,text);if(/^https:\/\//.test(href)){a.href=href;a.target='_blank';a.rel='noopener'}return a}
+function row(left,right){var r=el('div','row');var t=el('div','t');if(left)t.appendChild(left);r.appendChild(t);if(right){var m=el('div','m');m.appendChild(typeof right==='string'?document.createTextNode(right):right);r.appendChild(m)}return r}
+function nm(box,o){box.appendChild(el('div','sm','Not measured: '+(o&&o.why||'no data')))}
+function add(id,fn,d){var b=document.getElementById(id);b.textContent='';if(d&&d.state==='not_measured'){nm(b,d);return}try{fn(b,d)}catch(e){nm(b,{why:'this section failed to draw ('+e.message+')'})}}
+function pct(a,b){return b?Math.round(100*a/b):0}
+
+fetch('status.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(draw).catch(function(e){document.getElementById('lede').textContent='Could not load status.json ('+e.message+'). Nothing below is current.'});
+
+function draw(S){
+  var age=(Date.now()-new Date(S.generated))/3600000;
+  var needs=Array.isArray(S.needs_you)?S.needs_you.length:null;
+  var rel=S.release&&S.release.shipped?S.release.shipped[0]:null;
+  var parts=[];
+  parts.push(needs===null?'Open items: not measured':(needs?needs+' item'+(needs>1?'s':'')+' waiting on you':'Nothing waits on you'));
+  if(rel)parts.push('latest release '+rel.name.replace('DIPLO ',''));
+  if(S.hunts&&S.hunts.today)parts.push(S.hunts.today.length+' searches in the last day');
+  document.getElementById('lede').textContent=parts.join(' · ')+'.';
+  document.getElementById('foot').textContent='Updated '+fmt(S.generated)+' ('+ago(S.generated)+')'+(age>6?' · this page is more than 6 hours old, so treat it as stale':'')+'. Every line links to its source on GitHub.';
+
+  add('needs-b',function(b,d){
+    if(!d.length){b.appendChild(el('div','empty','All clear. No held pull requests and no drafts asking for a decision.'));return}
+    d.forEach(function(i){var t=el('div');t.appendChild(link(i.repo+' #'+i.n,i.url));t.appendChild(document.createTextNode(' '+i.title));t.appendChild(el('div','sm',i.why));row2(b,t,'since '+fmt(i.updated))});
+  },S.needs_you);
+
+  add('release-b',function(b,d){
+    var h=el('div');h.appendChild(document.createTextNode('Transit Trials runs DIPLO '));h.appendChild(el('b',null,d.pin||'?'));
+    if(d.shipped[0]&&d.pin&&('v'+d.pin)!==d.shipped[0].tag){h.appendChild(el('span','chip warn',' newest is '+d.shipped[0].tag.slice(1)))}
+    b.appendChild(h);
+    b.appendChild(el('h3',null,'Shipped'));
+    d.shipped.slice(0,3).forEach(function(r){row2(b,link(r.name.replace('DIPLO ',''),r.url),fmt(r.at))});
+    b.appendChild(el('h3',null,'In flight (open pull requests)'));
+    if(!d.prs.length)b.appendChild(el('div','sm','None open.'));
+    d.prs.forEach(function(p){
+      var c=p.checks,txt=p.draft?'draft, being built':(c?(c.red?c.red+' red · ':'')+c.ok+' of '+(c.total-c.skipped)+' checks done':'');
+      var t=el('div');t.appendChild(link('#'+p.n,p.url));t.appendChild(document.createTextNode(' '+p.title.replace(/^(feat|fix|chore\(main\)):\s*/,'')));
+      var cls=c&&c.red?'bad':'';var m=el('span',cls,txt);row2(b,t,m,p.updated);
+    });
+    b.appendChild(el('h3',null,'Being built, then queued'));
+    d.building.forEach(function(i){row2(b,i.url?link(i.name,i.url):document.createTextNode(i.name),'building')});
+    d.queued.forEach(function(i,n){row2(b,i.url?link(i.name,i.url):document.createTextNode(i.name),'next '+(n+1))});
+    b.appendChild(el('div','sm','Ship times are not predicted: a release goes out when its checks pass, so each line shows its last update instead.'));
+  },S.release);
+
+  add('science-b',function(b,d){
+    var s=el('div','sm');s.appendChild(document.createTextNode('Trackway 7 on DIPLO '+d.version+' vs '+d.previous+', measured '+fmt(d.when)+'. '));s.appendChild(link('Source file',d.url));b.appendChild(s);
+    b.appendChild(el('h3',null,'Weakest lines'));
+    d.weakest.forEach(function(l){
+      var wrap=el('div','row');var t=el('div','t',l.label);var bar=el('div','bar');var i=el('i');i.style.width=pct(l.now,l.of)+'%';bar.appendChild(i);t.appendChild(bar);
+      var delta=l.before==null?'':(l.now-l.before===0?'no change':(l.now>l.before?'+':'')+(l.now-l.before)+' vs '+d.previous);
+      var m=el('div','m');m.appendChild(el('span','big d',l.now+' of '+l.of));m.appendChild(el('div','sm '+(l.now>l.before?'ok':l.now<l.before?'bad':''),delta));
+      wrap.appendChild(t);wrap.appendChild(m);b.appendChild(wrap)});
+    var mv=d.all.filter(function(l){return l.before!=null&&l.before!==l.now});
+    b.appendChild(el('h3',null,'What the last release moved ('+d.previous+' to '+d.version+')'));
+    if(!mv.length)b.appendChild(el('div','sm','No line changed.'));
+    mv.forEach(function(l){var good=(l.now-l.before)*l.better>0;row2(b,document.createTextNode(l.label),el('span',good?'ok':'bad',l.before+' to '+l.now+(l.of?' of '+l.of:'')))});
+    var det=el('details');det.appendChild(el('summary',null,'Graded on each release’s own sample (docs/RELEASE_IMPACT.yaml)'));
+    d.impact.slice().reverse().forEach(function(r){
+      var h=el('div');h.appendChild(el('b',null,r.version+' '));if(r.idea)h.appendChild(link('idea',"https://github.com/derek/diplo/blob/main/"+r.idea));if(r.evidence){h.appendChild(document.createTextNode(' · '));h.appendChild(link('evidence',r.evidence))}det.appendChild(h);
+      if(!r.metrics.length&&r.note)det.appendChild(el('div','sm',r.note.slice(0,200)+(r.note.length>200?'…':'')));
+      r.metrics.forEach(function(m){var good=m.before==null||((m.after-m.before)*(m.better==='lower'?-1:1)>=0);det.appendChild(el('div','sm '+(good?'':'bad'),m.what+': '+(m.before==null?'':m.before+' to ')+m.after+(m.of?' of '+m.of:'')+(m.note?' ('+m.note.slice(0,60)+')':'')))});
+    });b.appendChild(det);
+    b.appendChild(el('div','sm','Median time per star: '+d.speed.median_star_s+' s (was '+d.speed.prev+' s). Small counts: a one-or-two-star change is within chance.'));
+  },S.science);
+
+  add('hunts-b',function(b,d){
+    var g=el('div','grid');
+    [['Queued jobs',d.queue_open],['Open hunches',d.hunches_open],['Open test weaknesses',d.findings_open]].forEach(function(x){var c=el('div');c.appendChild(el('div','big d',String(x[1])));c.appendChild(el('div','sm',x[0]));g.appendChild(c)});b.appendChild(g);
+    b.appendChild(el('h3',null,'Searches in the last day'));
+    if(!d.today.length)b.appendChild(el('div','sm','None logged.'));
+    d.today.slice(0,10).forEach(function(r){var t=el('div');t.appendChild(link(r.id,r.url));t.appendChild(document.createTextNode(' '+r.what));t.appendChild(el('div','sm',r.result));row2(b,t,r.date)});
+    if(d.today.length>10)b.appendChild(el('div','sm','+ '+(d.today.length-10)+' more in the searches table.'));
+    b.appendChild(el('h3',null,'Candidates by tier ('+d.total_cases+' cases)'));
+    var tw=el('div');Object.keys(d.tiers).forEach(function(k){var c=el('span','chip',k+' '+d.tiers[k]);tw.appendChild(c)});b.appendChild(tw);
+    b.appendChild(el('h3',null,'Most recently updated leads'));
+    d.recent_cases.forEach(function(c){var t=el('div');t.appendChild(link(c.code+' ('+c.number+')',c.url));t.appendChild(document.createTextNode(' '+c.headline));row2(b,t,c.tier)});
+    b.appendChild(el('div','sm','All of these are candidates or signals, none is confirmed.'));
+  },S.hunts);
+
+  add('health-b',function(b,d){
+    var any=false;
+    ['derek/transit-trials','derek/diplo'].forEach(function(r){var h=d[r];if(!h)return;
+      var name=r.split('/')[1];
+      h.red_main_24h.forEach(function(x){any=true;row2(b,link(name+': '+x.name+' failed on main',x.url),fmt(x.at))});
+      h.running_over_2h.forEach(function(x){any=true;row2(b,link(name+': '+x.name+' running '+x.hours+' h',x.url),'since '+fmt(x.at))});
+    });
+    if(!any)b.appendChild(el('div','empty','No failed runs on main in the last 24 hours and nothing running longer than 2 hours.'));
+    var run=['derek/transit-trials','derek/diplo'].map(function(r){return r.split('/')[1]+' '+(d[r]?d[r].running:'?')}).join(' · ');
+    b.appendChild(el('div','sm','Runs in progress now: '+run));
+    b.appendChild(el('div','sm','API spend: not measured. '+(d.api_spend&&d.api_spend.why||'')));
+  },S.health);
+}
+function row2(box,left,right,when){var r=el('div','row');var t=el('div','t');t.appendChild(left);r.appendChild(t);var m=el('div','m');if(right){m.appendChild(typeof right==='string'?document.createTextNode(right):right)}if(when){m.appendChild(el('div','sm','updated '+ago(when)))}r.appendChild(m);box.appendChild(r)}
+})();
+</script>
+</body>
+</html>
