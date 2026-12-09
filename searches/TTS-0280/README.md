@@ -24,9 +24,7 @@ both answered this time (the outage in TTS-0198 is over). No data copy was swapp
   radii), LEO-Vetter passes (MES 21.1), TRICERATOPS unmeasured (queued, rule 5).
 
 ## Hunch
-Hunch, not a finding: neighbour light explains part but not all of the gap (about 70% of Gaia's depth after correction), and Gaia's own
-depth may be inflated by its sparse sampling. The way to settle it is a pixel test whose control recovers on the target, or ground-based
-photometry; neither is something an hourly run can do.
+Hunch: none this run. H-0198 itself is answered above; the leftover question (neighbour light explains part of the gap, Gaia's depth may also be inflated by sparse sampling) can only be settled by a pixel test whose control recovers on the target, or ground-based photometry.
 
 ## Suggested test improvements
 Pixel host control fails to recover on target for a star that is the best host on every sector (1 star, here only): hunch, noted not filed.
