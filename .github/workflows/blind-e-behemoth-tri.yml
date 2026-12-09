@@ -1,0 +1,71 @@
+name: Blind set E, Behemoth, TRICERATOPS on newly kept stars
+
+# Plan mark 4 of docs/blind_plans/plan_behemoth_giant.md, label-blind (GRADING.md): TRICERATOPS on every star the grade
+# newly kept, with the after config. Blind ids only; no labels, no key. Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Blind ids, comma separated'
+        required: true
+      diplo:
+        description: 'derek/diplo commit to install'
+        required: true
+      after:
+        description: 'config after'
+        required: true
+        default: 'quick@16'
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.l.outputs.ids }}
+    steps:
+      - id: l
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os
+          print('ids=' + json.dumps([i for i in os.environ['IDS'].split(',') if i]))
+          P
+        env:
+          IDS: ${{ inputs.ids }}
+
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        id: ${{ fromJson(needs.list.outputs.ids) }}
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 1
+      # NUMBA_NUM_THREADS=1 alone makes DIPLO run TRICERATOPS's repeats one at a time (vetters.triceratops_workers):
+      # 20 repeats then pass the 350-minute limit (TT run 47770024269, 7 Dec 2026). One at a time (tools/tri_shard.py splits a star over several machines).
+      DIPLO_TRICERATOPS_WORKERS: 1   # side by side repeats lose the runner (runs 47830660341, 47832392552); see tools/tri_shard.py to split a star over machines
+      DIPLO_TRICERATOPS_CHECKPOINT: out/checkpoints   # finished repeats survive a time limit (uploaded with out/)
+      TT_MODEL: human-ci
+      GRADE_AFTER: ${{ inputs.after }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install "diplo[leo] @ git+https://github.com/derek/diplo@${{ inputs.diplo }}"
+          diplo-setup
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - run: python tools/blind_runs/behemoth/triceratops_one.py out ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-e-behemoth-tri-${{ matrix.id }}
+          path: out/
+          retention-days: 30

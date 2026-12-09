@@ -1,0 +1,110 @@
+name: Blind set E, Behemoth (a one-season star judged on the halves of its transits)
+
+# Runs the registered grading plan docs/blind_plans/plan_behemoth_giant.md on fresh blind set E (261 stars, blind ids
+# only, no labels): DIPLO from the Behemoth branch, once with the config before (quick@15, giant_gates_v3) and once with the
+# config after (quick@16, giant_gates_v4), in the same environment and download folder, in search mode
+# (headline) and given mode. Writes call files as artifacts; nothing is committed and the sealed answer key is never
+# read here. Scored afterwards, once, by searches/TTS-0231/scripts/score.py. Started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      diplo:
+        description: 'derek/diplo commit to install (the Behemoth branch head)'
+        required: true
+      before:
+        description: 'config before (giant_gates_v3)'
+        required: true
+        default: 'quick@15'
+      after:
+        description: 'config after (giant_gates_v4)'
+        required: true
+        default: 'quick@16'
+
+permissions:
+  contents: read
+
+jobs:
+  shards:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+    steps:
+      - id: l
+        run: echo 'list=[0,1,2,3,4,5,6,7,8,9,10,11]' >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: ${{ fromJson(needs.shards.outputs.list) }}
+    env:
+      MPLBACKEND: Agg
+      NUMBA_NUM_THREADS: 1
+      TT_MODEL: human-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install DIPLO
+        run: |
+          python -m pip install "diplo[leo] @ git+https://github.com/derek/diplo@${{ inputs.diplo }}"
+          diplo-setup
+          python -c "import transit; print('DIPLO', transit.__version__)"
+      - name: One download folder for both lines
+        run: |
+          echo "LCCACHE_ROOT=$RUNNER_TEMP/lccache" >> "$GITHUB_ENV"
+          echo "LCCACHE_BULK=$RUNNER_TEMP/bulk" >> "$GITHUB_ENV"
+      - name: Run shard ${{ matrix.shard }} of 12
+        env:
+          GRADE_BEFORE: ${{ inputs.before }}
+          GRADE_AFTER: ${{ inputs.after }}
+        run: python tools/blind_runs/behemoth/run_grade.py out ${{ matrix.shard }} 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-e-behemoth-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 30
+
+  combine:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blind-e-behemoth-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Write the call files
+        run: |
+          python3 - <<'P'
+          import csv, glob, json
+          rows = [r for f in sorted(glob.glob('shards/raw_*.json')) for r in json.load(open(f))]
+          ids = [r['blind_id'] for r in csv.DictReader(open('searches/TTS-0231/data/sample.csv'))]
+          got = {r['blind_id']: r for r in rows}
+          print(len(got), 'of', len(ids), 'stars have a result')
+          for mode in ('search', 'given'):
+              for line in ('before', 'after'):
+                  with open(f'calls_{mode}_{line}.csv', 'w', newline='') as fh:
+                      w = csv.writer(fh); w.writerow(['blind_id', 'call', 'first_failed_gate', 'other_signals_kept', 'lc_source'])
+                      for i in ids:
+                          r = got.get(i)
+                          c = r[line][mode] if r else dict(call='not_settled', first_failed_gate='unmeasured: shard missing')
+                          src = r[line].get('lc_source', 'none') if r else 'none'
+                          w.writerow([i, c['call'], c.get('first_failed_gate', ''), c.get('other_signals_kept', 0) or 0, src])
+          json.dump(rows, open('raw_all.json', 'w'))
+          P
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blind-e-behemoth-calls
+          path: |
+            calls_*.csv
+            raw_all.json
+          retention-days: 30
