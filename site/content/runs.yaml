@@ -4299,6 +4299,27 @@
     - {label: Above the upside-down cutoff, n: 0}
   completeness: "Fake flashes found: 0.1% 1/250 (0.1-2.2%), 0.3% 36/250 (11-19%), 1% 81/250 (27-38%). Expected detections from each star's DR4 orbit tilt: 0.05. Source: searches/TTS-0153/numbers.json, scripts/s06_lineup.py"
   source: searches/TTS-0153/README.md
+- id: self-lensing-gaia-dr4-dark-companions-s2
+  number: TTS-0294
+  name: Self-lensing flashes from dark partners in Gaia DR4 binaries (slice 2, line-up filter)
+  date: 2026-12-09
+  kind: stars
+  sample: "86 stars from the 273 not yet searched in TTS-0153 whose Gaia DR4 orbit tilt, within its error, has more than a 5% chance of being edge-on enough for a self-lensing flash; TESS full-frame light curves"
+  result: "No brightening flash found, but the search could not have seen one: 0 of 344 planted fake flashes (0.05-1%) beat the cutoff (under 4.3% at each size), because real deep eclipses in the upside-down run set the cutoff very high. Unmeasured, not a clean negative"
+  intro:
+    what: >-
+      Self-lensing flashes: when a white dwarf or other dark star passes in front of its partner, its gravity briefly brightens the partner's light.
+    why: >-
+      A flash would weigh the dark partner directly. Two earlier slices found none, so this one first kept only stars whose measured orbit tilt allows a flash at all.
+    how: >-
+      We turned each TESS light curve upside down so a brightening looks like a dip and ran our dip finder; unflipped curves set the cutoff and planted fake flashes measured what we could catch.
+  funnel:
+    - {label: Stars searched, n: 86, note: "of 273 not yet searched; kept those with over 5% chance of lining up; 0 unmeasured"}
+    - {label: Brightenings found, n: 132, note: "up to 5 per star"}
+    - {label: Passed quality checks, n: 5, note: "most sat at data gaps or sector edges"}
+    - {label: Above the upside-down cutoff, n: 0}
+  completeness: "Fake flashes found: 0.05% 0/86, 0.1% 0/86, 0.3% 0/86, 1% 0/86 (each under 4.3%). Source: searches/TTS-0294/numbers.json, data/inject.jsonl"
+  source: searches/TTS-0294/README.md
 - id: nasa-leftovers-b4-2026-12-02
   number: TTS-0154
   name: NASA leftovers, batch 4 (11 stars NASA's full-frame search flagged but never listed)
