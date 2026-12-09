@@ -298,3 +298,4 @@ The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-rete
 | [`TTS-0291/`](TTS-0291/) | Q-0133 Fragile pairs step 2: DR4 wide-pair counts vs disruption model (stars, tide, compact dark objects) | 2026-12-09 | Null model fails (p<0.002) but a steeper starting distribution fits as well as dark objects; no lead, no limit | none |
 | [`TTS-0290/`](TTS-0290/) | Vetting the 5 neighbour leads of TTS-0287 (speed tests and astrometry refit) | 2026-12-09 | None shown bound: 1 not bound, 1 unsettled (kept as a lead), 3 untestable |
 | [`TTS-0289/`](TTS-0289/) | Q-0031: Faint hot-subdwarf candidates (G 14.5-16) | 2026-12-09 | No candidate; 19 of 47 had a light curve, 27 unmeasured; fakes passed 5 of 30, so the negative is weak | none |
+| [`TTS-0292/`](TTS-0292/) | Q-0055: Gaia DR4 epoch photometry as a second date for Solo's single dip | 2026-12-09 | Mostly unmeasured (86% of periods); 13% of the range excluded; no verdict change | none |
