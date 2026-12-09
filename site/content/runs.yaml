@@ -6908,6 +6908,27 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
   completeness: "Refit of 11 stars not measured (no per-visit positions). Two rules added after seeing results, disclosed in SWARM_METHOD.md."
   source: searches/TTS-0258/
+- id: tts0283-swarm-strict-blend-cut-2026-12-09
+  number: TTS-0283
+  name: A stricter blending cut for the Swarm pairs' speed test
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A second version of the speed test on the 50 Swarm groups that keeps only velocity visits Gaia did not have to untangle from the neighbour's light.
+    why: Seth Ruble's independent check of one of the pairs used this cut and a flag check we had not; both were worth applying to all 50.
+    how: We kept visits with clean status flags and the neighbour more than 1.8 arcsec off the scan line, refitted each star's speed, and compared the result with the earlier method.
+  sample: The 50 Swarm groups (100 Gaia DR4 stars, 2,428 valid velocity visits)
+  result: "With clean visits only, none of the 50 groups is shown to be bound: 14 not bound, 5 unsettled, 31 unmeasured. With the earlier method too, 16 are not bound by at least one and 5 are unsettled in both. All stay Unconfirmed signals."
+  funnel:
+    - {label: Stars searched, n: 100, note: "50 groups, both stars"}
+    - {label: Groups the strict cut could grade, n: 19, note: "31 unmeasured: 27 with too few clean visits, 4 with no sideways numbers"}
+    - {label: Groups not bound, n: 14, note: "12 also not bound by the earlier method"}
+    - {label: Groups unsettled, n: 5, note: "SWM-009, 017, 038, 039, 043"}
+    - {label: Groups shown to be bound, n: 0}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
+  completeness: "Clean flags do not prove a visit is free of the neighbour's light; Gaia's motion correction is on one star only in 18 of 35 pairs and its effect is not measured. Source: searches/TTS-0283/README.md"
+  source: searches/TTS-0283/
 - id: tts0262-swarm-prior-art-2026-12-08
   number: TTS-0262
   name: Prior-art check of the 50 Swarm groups
