@@ -1,0 +1,62 @@
+{
+ "set": "FBS-F",
+ "prereg_sha256": "89e06a01bf015988a78195cf3068c77f0ce77305f60efffc699521582be1d82a",
+ "seed": 9935057333711362440,
+ "kepler_stars_excluded": 342,
+ "stars_in_both_classes_dropped": 11,
+ "pool": {
+  "false_positive/giant": 375,
+  "false_positive/mid": 151,
+  "false_positive/oversize": 1774,
+  "false_positive/small": 1325,
+  "planet/giant": 23,
+  "planet/mid": 58,
+  "planet/multi": 576,
+  "planet/oversize": 6,
+  "planet/small": 969
+ },
+ "dev_drawn": {
+  "false_positive/giant": 20,
+  "false_positive/mid": 15,
+  "false_positive/oversize": 20,
+  "false_positive/small": 25,
+  "planet/giant": 5,
+  "planet/mid": 20,
+  "planet/multi": 25,
+  "planet/small": 25
+ },
+ "sealed_drawn": {
+  "false_positive/giant": 60,
+  "false_positive/mid": 40,
+  "false_positive/oversize": 40,
+  "false_positive/small": 60,
+  "planet/giant": 18,
+  "planet/mid": 38,
+  "planet/multi": 60,
+  "planet/small": 70
+ },
+ "reserve": {
+  "false_positive/giant": 295,
+  "false_positive/mid": 96,
+  "false_positive/oversize": 1714,
+  "false_positive/small": 1240,
+  "planet/multi": 491,
+  "planet/oversize": 6,
+  "planet/small": 874
+ },
+ "shortfalls": {
+  "planet/mid": [
+   50,
+   38
+  ],
+  "planet/giant": [
+   40,
+   18
+  ]
+ },
+ "n_stars": 386,
+ "n_dev": 155,
+ "sample_sha256": "0b2d40c5d9d24f4b6d3a06729a8c6efca63ac5be144ed48b8a45f1f63036e2e7",
+ "answer_key_sha256": "15de51d4671d9bd0bfa39e9d32a87aa82730fd795649fcdda966f034cc1afd2c",
+ "dev_half_sha256": "acf7dfb6dfbc39960c65c8ca658e17b3d5fe4f86088c3249e7a7bbef6d6d8b52"
+}
