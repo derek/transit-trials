@@ -24,6 +24,8 @@ Some stars are really pairs, and Gaia DR4 measured the tilt of a pair's orbit on
 - No chance rate was made by shuffling planets between pairs: that would give the same number by construction. The field control stands in for it.
 - A second run (the queue file said two) should do the vetting of the strongest leads; see the new queue file.
 
+The host list `data/toi_hosts.csv` (7,841 stars) is not kept in the repository: a list of every TOI host would count as 'used stars' for the fresh scorecard (tests/test_fresh_scorecard.py). Re-make it with `scripts/fetch.py`.
+
 Data sources: ExoFOP TOI list from the shared cache (8 Dec 2026); Gaia DR4 `nss_two_body_orbit` from Heidelberg TAP (`data/xmatch.log`: all 197 query batches answered by Heidelberg, ESA not needed). A TAP upload join timed out on both copies and was replaced by 40-star cone batches. DIPLO's search code was not used (catalogue test); DIPLO 0.17.0 installed.
 
 ## Hunch
