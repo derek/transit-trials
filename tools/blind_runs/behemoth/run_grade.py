@@ -45,9 +45,12 @@ _DEEP = {}
 
 
 def deep_call(tic, V, dcal, L, st):
-    """Deep tests (no TRICERATOPS) for one measured signal. The same record on both lines is run once (plan shortcut)."""
+    """Deep tests (no TRICERATOPS) for one measured signal. The same record on both lines is run once (plan shortcut),
+    but only when both lines name the same deep cutoff file: the key holds the file's name and version, so a release that
+    changes the deep tests themselves (Referee, deep_tests_v17) is judged by each line's own file (9 Dec 2026)."""
     from transit import pipeline
-    key = (tic, round(float(V['P']), 9), round(float(V['t0']), 9), round(float(V['dur_h']), 9), round(float(V.get('depth') or 0), 12))
+    key = (tic, round(float(V['P']), 9), round(float(V['t0']), 9), round(float(V['dur_h']), 9), round(float(V.get('depth') or 0), 12),
+           str(dcal.get('name')), int(dcal.get('version') or 0))
     if key not in _DEEP:
         checks, det = pipeline.deep_periodic(tic, V, dcal, run_triceratops=False, L=L, st=st)
         verdict, reason = pipeline.overall(checks, dcal)
