@@ -7389,3 +7389,24 @@
   completeness: "A catalogue look-up only; no planted fakes ran. The all-VizieR sweep for TIC 353873238 and ZTF, ASAS-SN and ATLAS lists are unmeasured. Source: searches/TTS-0279/data/prefilter.csv"
   source: searches/TTS-0279/README.md
 
+- id: depth-gap-tic210523180-tts0280
+  number: TTS-0280
+  name: "TIC 210523180: does neighbour light explain TESS's shallower dip than Gaia's?"
+  date: 2026-12-09
+  kind: stars
+  sample: "One star, TIC 210523180 (Gaia-TROI-01239), an unconfirmed signal from TTS-0198 with a 4.2739-day dip"
+  result: "Hunch not supported: corrected for neighbour light, TESS's dip is 66-70% of Gaia's (needed within 30%). The pixel test is unmeasured because its planted control was not recovered. Still an unconfirmed signal, no candidate."
+  intro:
+    what: >-
+      A follow-up on one star whose dip is more than twice as deep in Gaia's data as in TESS's.
+    why: >-
+      If neighbouring stars dilute TESS's large pixels, the dip is real and the gap is expected.
+    how: >-
+      We re-ran DIPLO's pixel tests and scaled TESS's depth by the catalogue's neighbour-light ratio to compare with Gaia.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 210523180; QLP light curve; Gaia archives ESA and Heidelberg both answered"}
+    - {label: Pixel test settles the dip is on the target, n: 0, note: "target fits best, but the planted control was not recovered: unmeasured"}
+    - {label: Corrected TESS depth within 30% of Gaia, n: 0, note: "66-70% of Gaia's depth"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "One star; no planted fakes beyond DIPLO's pixel control, which failed. TRICERATOPS unmeasured. Source: searches/TTS-0280/data/deep_210523180_rerun.json"
+  source: searches/TTS-0280/README.md
