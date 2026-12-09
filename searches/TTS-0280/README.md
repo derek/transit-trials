@@ -26,5 +26,8 @@ both answered this time (the outage in TTS-0198 is over). No data copy was swapp
 ## Hunch
 Hunch: none this run. H-0198 itself is answered above; the leftover question (neighbour light explains part of the gap, Gaia's depth may also be inflated by sparse sampling) can only be settled by a pixel test whose control recovers on the target, or ground-based photometry.
 
+## Hunch follow-up
+H-0198: **did not hold up.** The pixel test did not settle the dip on the target (unmeasured), and the corrected TESS depth was 66-70% of Gaia's, outside the 30% window. Numbers above, from `data/deep_210523180_rerun.json` and `data/gates_v9.json`.
+
 ## Suggested test improvements
 Pixel host control fails to recover on target for a star that is the best host on every sector (1 star, here only): hunch, noted not filed.
