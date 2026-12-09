@@ -7344,6 +7344,27 @@
     - {label: Planet candidates, n: 0, note: "LEO-Vetter flagged it as a false alarm"}
   completeness: "Planted 8-15 Earth-radius fakes: 56 of 60 found by the search (93%, 95% range 84-97%); 46 would be reported (77%, 64-86%). Source: searches/TTS-0281/data/inject_all.jsonl"
   source: searches/TTS-0281/README.md
+- id: giants-one-sector-stars-tts0282
+  number: TTS-0282
+  name: "Giant-sized dips on stars with one TESS-SPOC sector (slice 2)"
+  date: 2026-12-09
+  kind: stars
+  sample: "43 random dwarfs (Tmag 10-12.5) with exactly one TESS-SPOC sector, from the same four sky boxes as slice 1; none on a published list"
+  result: "No candidate, and the search could not have found one: with a single sector the test that needs dips in two seasons cannot pass. 0 of 60 planted giants passed (under 6%), so the result is unmeasured."
+  intro:
+    what: >-
+      A search for repeating giant-planet-sized dips around stars that NASA's 2-minute-style pipeline observed in only one TESS sector.
+    why: >-
+      Giant planets are the signal the search keeps best, and these stars had not been searched before.
+    how: >-
+      We searched each light curve real and upside-down, vetted every peak with the cheap tests, and planted 60 fake giant planets to see how many come back.
+  funnel:
+    - {label: Stars searched, n: 43, note: "none on a published list"}
+    - {label: Signals above the upside-down cutoff, n: 2, note: "on TIC 285247202 and TIC 282072748; both failed other cheap tests"}
+    - {label: Passed every cheap test, n: 0, note: "none; the two-season test cannot pass with one sector"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "Planted 8-15 Earth-radius fakes: 38 of 60 found by the search (63%, 95% range 51-74%); 0 of 60 pass every cheap test (under 6%), because the two-season test cannot pass with one sector. Source: searches/TTS-0282/data/inject_all.jsonl"
+  source: searches/TTS-0282/README.md
 - id: young-stars-qlp-tts0275
   number: TTS-0275
   name: "Young stars with no NASA 2-minute light curve, searched in QLP light curves"
