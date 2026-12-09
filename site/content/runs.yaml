@@ -7102,3 +7102,25 @@
     - {label: Outside the stable zone, n: 6, note: "all 6 are the planet itself seen by Gaia; 95% range of the 1.8% rate 0.8-3.8%"}
   completeness: "Catalogue test, no light curves, so no fake-dip test. Planted made-up planets: 0.8x limit never flagged, 1.2x always flagged. Not measured: 402 planets without a Gaia id, planets around close pairs, companions closer than about 1 arcsecond. Source: searches/TTS-0267/data/results.csv"
   source: searches/TTS-0267/README.md
+
+- id: tts0268-third-star-crossing-2026-12-09
+  number: TTS-0268
+  name: "Does the third star of a triple dim the light when it crosses in front of the inner pair?"
+  date: 2026-12-09
+  kind: stars
+  sample: "20 eclipsing pairs with a fitted third-star orbit (TTS-0074 timing fits); 129 predicted crossing windows"
+  result: "No dip, and almost no test: only 6 of 129 predicted crossing windows had TESS coverage, all flat, and only 2 of them (2 stars) could show a 1% dip. No candidate."
+  intro:
+    what: >-
+      A look for a dip when the outer star of a triple-star system passes in front of (or behind) the close inner pair.
+    why: >-
+      If we view the system edge-on, that crossing would dim the light for hours and show the outer star is really there.
+    how: >-
+      We predicted the crossing dates from each system's fitted outer orbit and checked TESS on those dates against upside-down copies and planted fake dips.
+  funnel:
+    - {label: Stars searched, n: 20, note: "triple-star systems with a fitted outer orbit"}
+    - {label: Crossing windows with TESS coverage, n: 6, note: "of 129 predicted; the rest fall in gaps between sectors (unmeasured)"}
+    - {label: Windows with a dip beating the upside-down copy, n: 0, note: "none"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "Planted 0.5-day dips: 1% ones come back in 2 of the 4 stars with a measured window (93% and 78%), none in the other 2; 0.3% dips mostly missed. 123 windows unmeasured for lack of coverage; Carousel, Metronome and Jitter not tested (no single outer orbit fits). Source: searches/TTS-0268/README.md"
+  source: searches/TTS-0268/README.md
