@@ -7219,3 +7219,26 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "A look-up only finds reasons a signal is not new; no light-curve search or planted fakes ran. Source: searches/TTS-0272/README.md"
   source: searches/TTS-0272/README.md
+
+- id: gaia-dr4-sb1-lowmass-tess-b15d-tts0273
+  number: TTS-0273
+  name: "Gaia speed-only companions: TESS dips at Gaia's period, next 327 stars (Gaia B15d)"
+  date: 2026-12-09
+  kind: stars
+  sample: "327 Gaia DR4 speed-only orbit stars (companion under 80 Jupiter masses, dwarfs, TESS magnitude 9.7-10.5), the next slice after TTS-0166, 3 already-listed stars skipped"
+  result: "No candidate. 3 of 298 stars matched Gaia's period (0 of 298 upside-down): a very variable star, an eclipsing pair and a tiny wave. About 60 transiting companions were expected; none planet-like found; planted fakes found 90% (86-93%). 29 stars had no light curve."
+  intro:
+    what: >-
+      A search for dips in TESS light at the same period as the speed wobble that Gaia measured on 327 stars.
+    why: >-
+      A planet or brown dwarf pulling on a star could cause the wobble, and would dim the star if it crosses in front. The first 286 stars showed far fewer dips than expected.
+    how: >-
+      We ran the search on real and upside-down light curves, tried 20 decoy periods per star, and planted fake dips to see how many come back.
+  funnel:
+    - {label: Stars searched, n: 327, note: "next-brightest slice of TTS-0166's leftover list, after the pre-filter removed 3 already-listed stars"}
+    - {label: Measured (a TESS-SPOC light curve exists), n: 298, note: "29 have none: unmeasured"}
+    - {label: Matched Gaia's period (or half or double), n: 3, note: "0 of 298 on upside-down curves; 30 of 5,960 decoy windows (0.5%)"}
+    - {label: Planet-like after cheap checks, n: 0, note: "a variable star, an eclipsing pair with an equal half-phase dip, a 190 ppm wave"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "Planted Jupiter-size fakes at Gaia's period: 269 of 298 found (90%, 95% range 86-93%). Source: searches/TTS-0273/inject.csv"
+  source: searches/TTS-0273/README.md
