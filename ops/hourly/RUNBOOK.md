@@ -123,8 +123,10 @@ run `next` again. If nothing is free anywhere, invent a genuinely different sear
 `python3 tools/hunt_queue.py new queue --title "..." --body "..."`, and claim it. Files with `who: thread` or a
 `blocked_by` (the old "Thread work" and "Waiting" lists) are never for hourly runs. Claim before you work (section 0).
 
-**Slot 0, follow-ups.** NASA leftovers are paused (3 Dec 2026; their queue file is blocked until the coordinator clears
-`blocked_by`); while paused, the 08 and 20 UTC runs are ordinary slot-0 runs. Otherwise slot 0 takes turns: after a hunch
+**Slot 0, follow-ups.** NASA leftovers resumed as a trial on 8 Dec 2026 (Derek; paused since 3 Dec): the 08 and 20 UTC
+runs take a batch while `hunts/queue/Q-0093.md` has no `blocked_by`, and the first batch follows the trial rule written in
+that file (too few planted fakes kept = block it again and tell Derek). While it is blocked, those runs are ordinary
+slot-0 runs. Otherwise slot 0 takes turns: after a hunch
 test it takes the first `follow-up` queue file (one marked "after H-NNNN" waits while that hunch is open), after a
 follow-up it takes the oldest open `small` hunch and runs its TEST exactly as written (section 3c). A hunch test or follow-up never
 changes a gate or cutoff; it only measures. A follow-up that needs TRICERATOPS does everything else and queues
@@ -143,7 +145,7 @@ only a test that changed since their run's `code_version` (DIPLO's CHANGELOG say
   the old rows stay as the record of the old method;
 - calls a signal that now passes a lead to be vetted (cheap gates, pixel, LEO-Vetter, literature), never a new find.
 
-**NASA leftovers (when resumed).** Its queue file stays open for good (one batch per run): do not claim or finish the
+**NASA leftovers (resumed as a trial, 8 Dec 2026).** Its queue file stays open for good (one batch per run): do not claim or finish the
 file; the batch claim below is the claim. `python3 tools/nasa_leftovers.py claim --session <id>` then
 `python3 tools/nasa_leftovers.py screen START END`; search the chosen stars with DIPLO from scratch; plant both the usual
 1-4 Earth-radius fakes and 40 sized to each star's noise (`tools/snr_fakes.py`) and report both found fractions with
