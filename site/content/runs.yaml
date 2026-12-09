@@ -7619,3 +7619,23 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "27 stars unmeasured (no light curve found; TESScut not run). Fakes were giants only; small planets not measured. 11 of 19 stars fainter than Tmag 15.5 are too faint to tell. Pixel test and literature for the one near-cutoff signal not run. Source: searches/TTS-0289/data/numbers.json"
   source: searches/TTS-0289/
+
+- id: gaia-epochs-solo-tts0292
+  number: TTS-0292
+  name: "Solo: does Gaia DR4 epoch photometry rule out any period for its single dip?"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A check of whether Gaia's own brightness readings on different dates caught Solo, a Sun-like star that dimmed once in TESS, in the middle of a repeat dip.
+    why: One dip gives no period, and a second date from a different telescope could rule out some periods without waiting for TESS to return in 2027.
+    how: We predicted the dip on every trial period, kept only periods where a Gaia reading fell inside it, and tested the rule on planted fake dips.
+  sample: "One star, Solo (TIC 193980106, TTC-0012), 96 Gaia DR4 epoch readings"
+  result: "Mostly unmeasured: no Gaia reading falls in the dip for 86% of the 4,765 trial periods; 608 periods (13% of the range, in thin slivers) are excluded and 78 stay allowed. Planted fakes were seen 250 of 281 times (95% range 85-92%). No verdict changes."
+  funnel:
+    - {label: Stars searched, n: 1, note: "Solo, single TESS dip; Gaia DR4 epoch photometry via ESA DataLink"}
+    - {label: Trial periods with a Gaia reading in the dip, n: 686, note: "of 4,765 periods from 118.45 to 166.10 days"}
+    - {label: Periods still allowed after Gaia, n: 78, note: "608 excluded"}
+    - {label: Planet candidates, n: 0, note: "No new candidate; Solo stays a single-transit candidate"}
+  completeness: "Gaia scatter 2,977 ppm against a 6,800 ppm dip, so each exclusion is modest; about 1 in 9 truly dipped periods would be wrongly excluded. Source: searches/TTS-0292/data/solo_gaia_dates.json"
+  source: searches/TTS-0292/README.md
