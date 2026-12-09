@@ -1,5 +1,7 @@
 # TTS-0291: Fragile pairs step 2, do wide pairs run short at large separation?
 
+(Hunt number: the frozen PLAN.md says Q-0132; that number was taken by another hunt at merge time, so this one is Q-0133.)
+
 **Result: no lead and no limit. The Gaia DR4 wide-pair counts fall off faster with separation than a single power law broken up by ordinary stars and the Galactic tide can explain (p under 0.002, the model's fit statistic is 126 against 11 for the worst 5% of simulated datasets). Adding compact dark objects of 100 solar masses or more at about 10% to 30% of the dark matter fits the counts (statistic 10 to 15). But so does a plain steepening of the starting distribution beyond about 20,000 AU with ordinary stars only (statistic 3), so the counts cannot tell the two apart. By our frozen rule that is not a shortage lead and the dark-object numbers are not a limit.** Nothing here says dark matter was found.
 
 ## What this is (plain words)
