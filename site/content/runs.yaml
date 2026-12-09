@@ -7198,3 +7198,24 @@
     - {label: Planet candidates, n: 0, note: "none; this is a measurement of a star system"}
   completeness: "A planted light balance of 0.10 comes back as 0.09 (0.04 to 0.17); a planted 0 comes back under 0.06. The tilt and the sign of the light balance are not recovered. Gaia DR4 covers a third of the 15.9-year orbit. Source: searches/TTS-0270/README.md"
   source: searches/TTS-0270/README.md
+
+- id: tic278956474-literature-tts0272
+  number: TTS-0272
+  name: "TIC 278956474: is the second eclipsing period already published?"
+  date: 2026-12-09
+  kind: stars
+  sample: "One eclipsing pair (TIC 278956474) with a second 2.84-day dip seen in TTS-0083"
+  result: "Already known: a published young 2+2 quadruple (Rowden et al. 2020) has pairs at 5.488 and 5.674 days, and 5.674 is twice our 2.837. No candidate."
+  intro:
+    what: >-
+      A check on a star whose known 5.49-day eclipsing pair also showed dips every 2.84 days.
+    why: >-
+      A second pair would make it a four-star system, so we need to know whether anyone has already published it.
+    how: >-
+      We ran our literature look-up (ADS, SIMBAD, VizieR, VSX) and read the matching paper.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 278956474; literature look-up, 29 of 29 sources answered"}
+    - {label: Already published at the same period (or 2x), n: 1, note: "Rowden et al. 2020: 5.488 d and 5.674 d pairs"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "A look-up only finds reasons a signal is not new; no light-curve search or planted fakes ran. Source: searches/TTS-0272/README.md"
+  source: searches/TTS-0272/README.md
