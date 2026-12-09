@@ -7053,3 +7053,27 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "Planted wobbles of 0.4 to 1.6 minutes (3.2 for two stars) come back; smaller ones would be missed. The Gaia DR4 comparison and the 160-period rescan were not done (queued). Source: searches/TTS-0265/README.md"
   source: searches/TTS-0265/README.md
+
+- id: tts0266-h0197-widewin-2026-12-09
+  number: TTS-0266
+  name: "Hunch test: does the upside-down mirror bump go away with a wider flattening window?"
+  date: 2026-12-09
+  kind: stars
+  sample: "6 stars from the Gaia edge-on orbit slices TTS-0169, TTS-0170 and TTS-0172 whose upside-down light curve matched Gaia's orbit period right beside the real dips"
+  result: "Inconclusive. With a flattening window three times wider, the upside-down match disappeared in 4 of the 6 stars (67%, 95% range 30-93%), just meeting the bar of 4 written beforehand, while the real eclipses stayed in all 6. In 2 stars the upside-down match got stronger, and there is no control for a wider window weakening every faint peak. No candidate"
+  intro:
+    what: >-
+      Our searches run every light curve twice, once right way up and once upside down. The upside-down run should find nothing,
+      yet in some stars it matched Gaia's orbit period right beside the real dip.
+    why: >-
+      If that match is only a side effect of how we remove slow drifts from the light curve, then the control is slightly
+      stricter than it should be for stars with very deep dips. If not, it may be a faint real echo.
+    how: >-
+      We re-ran 6 stars with the drift-removal window made two and three times wider and counted how many upside-down matches
+      vanish while the real dip stays. The bar (at least 4 of 6) was written down before the run.
+  funnel:
+    - {label: Stars searched, n: 6, note: "real and upside-down light curves, 4 window settings each, TESS-SPOC from the shared cache"}
+    - {label: Real dip still found at 3x window, n: 6}
+    - {label: Upside-down match gone at 3x window, n: 4, note: "67%, 95% range 30-93%; at 2x: 3 of 6"}
+  completeness: "Not a transit search, so no fake-dip test. No control for a wider window weakening all faint upside-down peaks, so only inconclusive. Source: searches/TTS-0266/data/widewin_summary.csv"
+  source: searches/TTS-0266/README.md
