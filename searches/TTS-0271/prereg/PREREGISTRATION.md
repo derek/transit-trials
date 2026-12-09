@@ -53,9 +53,14 @@ strata:                            # by listed planet radius (koi_prad), planets
   oversize: {radius_earth_min: 22.4}   # false positives only in practice
 groups: {giant: [giant, oversize], small: [small, mid], multi: [multi]}
 order: dev half first (seeded), then the sealed set from what is left, then the reserve is everything not drawn
-dev_half:   {planet: {multi: 25, small: 25, mid: 20, giant: 20}, false_positive: {small: 25, mid: 15, giant: 20, oversize: 20}}
+dev_half:   {planet: {multi: 25, small: 25, mid: 20, giant: 5}, false_positive: {small: 25, mid: 15, giant: 20, oversize: 20}}
 sealed_set: {planet: {multi: 60, small: 70, mid: 50, giant: 40}, false_positive: {small: 60, mid: 40, giant: 60, oversize: 40}}
 ```
+
+**Revised before the draw, 9 Dec 2026.** A dry run of the counts (no label, no key, nothing written) showed only 23 giant
+planets in the pool (most big Kepler planets are named in the project or are TESS TOIs), so the development half takes 5 of
+them and the sealed set the rest. The giant group of this set has too few planets to show anything but a large change;
+its false positives are plentiful.
 
 A stratum with too few stars gives all it has and the shortfall is written to `draw.json`; no rule is changed to fill it.
 
