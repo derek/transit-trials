@@ -5853,6 +5853,33 @@
     - {label: False positives, n: 69, note: "43 never named, 26 lightly touched; 60 giant-sized or larger, 9 mid"}
   completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0231/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
   source: searches/TTS-0231/README.md
+- id: fresh-blind-set-f-kepler-2026-12-09
+  number: TTS-0271
+  name: Fresh blind set F (Kepler planets and false positives, sealed, with an open development half)
+  date: 2026-12-09
+  kind: planets
+  status: prepared
+  intro:
+    what: >-
+      A sealed set of 386 objects the Kepler space telescope team settled, 186 confirmed planets and 200 confirmed false
+      positives (mostly pairs of stars eclipsing each other), plus 155 more kept open for building. Nothing has been run on it.
+    why: >-
+      The TESS list that sets A to E drew from is used up and only about 25 new confirmed planets arrive a month. Kepler's
+      table has thousands of settled answers, none of our tests were designed on it, and DIPLO is about to learn to read
+      Kepler light curves. A sealed exam has to exist before that work starts, or the work leaks into it.
+    how: >-
+      The rules and a seed taken from their own fingerprint were pushed first. Stars the project had named, and Kepler
+      hosts that are TESS candidates, were left out. A seeded draw took the open development half first, then the sealed
+      set, and sealed the answers in the project folder. The reserve of about 1,400 planets and 3,300 false positives was
+      not read.
+  sample: "386 sealed Kepler stars (186 confirmed planets, 200 false positives) and 155 open development-half stars, from a pool of 1,632 planet stars and 3,625 false-positive stars left after 342 stars were excluded"
+  result: "Built and sealed, not yet gradable (DIPLO cannot read Kepler data yet). Small group: 108 planets against 100 false positives. Giant group: only 18 planets (23 existed), so it can show false-positive rejection but only a large planet change. About 1,400 planets and 3,300 false positives are left in reserve for later sets"
+  funnel:
+    - {label: Kepler objects of interest, n: 9564, note: "NASA Exoplanet Archive cumulative table, fetched 9 Dec 2026"}
+    - {label: Eligible stars, n: 5257, note: "confirmed planet or false positive, period 0.5 to 400 days, signal-to-noise 10 or more, 342 stars excluded, one object per star"}
+    - {label: Stars drawn, n: 541, note: "386 sealed, 155 open development half"}
+  completeness: "Not a search. Rules, quotas, frozen inputs and grading are pre-registered (searches/TTS-0271/prereg/PREREGISTRATION.md, GRADING.md); the answer key is sealed in the project folder and its fingerprint is in prereg/HASHES.txt"
+  source: searches/TTS-0271/README.md
 - id: gaia-wobble-single-dips
   number: TTS-0229
   name: "Lonely dips on stars that Gaia sees wobble: does the dip fit Gaia's orbit, and when is the next one?"
