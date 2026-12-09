@@ -7556,3 +7556,21 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
   completeness: "Planted fakes: 33% to 73% pass every cut (the 0.12 mas/yr error rule), under 1% of those lost by the finder. The frozen 80% fake mark is not met as written. Our own refit of per-visit positions was not run. Source: searches/TTS-0286/README.md"
   source: searches/TTS-0286/
+- id: tts0291-fragile-pairs-step2-2026-12-09
+  number: TTS-0291
+  name: "Fragile pairs, step 2: do wide pairs run short at large separation?"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A comparison of how many clean wide pairs of fast stars Gaia DR4 holds at each separation with a simulation of how many ordinary stars and the Galactic tide should break up.
+    why: Compact dark objects would break up the widest pairs first, so a shortage there would be a hint, and its absence a limit.
+    how: We simulated pair break-up over about 10 billion years, corrected the counts with the pilot's planted fakes and shifted-sky control, and fitted the shape; the plan was frozen first.
+  sample: 10,937 clean Gaia DR4 pairs between 3,000 and 100,000 AU (from TTS-0286)
+  result: "No lead and no limit. A single starting slope broken up by stars and tide does not fit (p under 0.002); compact dark objects of 100 solar masses or more at 10% to 30% of the dark matter fit, but so does a steeper starting distribution with stars only, so the two cannot be told apart."
+  funnel:
+    - {label: Stars searched, n: 44776, note: "stars in the TTS-0286 DR4 pairs (proper motions fetched for the age check)"}
+    - {label: Wide pairs found, n: 10937, note: "clean pairs 3e3 to 1e5 AU, hidden partners dropped"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
+  completeness: "Completeness taken from TTS-0286 fakes per coarse bin (70% to 73%), not re-measured in finer bins. Impulse-approximation model, one fixed environment. Source: searches/TTS-0291/README.md"
+  source: searches/TTS-0291/

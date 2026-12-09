@@ -1,0 +1,27 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "gaia": "ESA Gaia archive TAP (gaiadr4.gaia_source) for proper motions; pair list from TTS-0286",
+ "git_dirty": true,
+ "git_sha": "3773bc1b870781eb4946e260616ceaaaa2b97f7c",
+ "inputs": {
+  "PLAN.md": "bb53e955f65d5ce9579659639cf345eb16455db0ffad55cdcee8983dc79a2a07",
+  "../TTS-0286/data/dr4_pairs.csv": "be99dc2d39cd473e5026e7afc829a8b7c08555f5bf61a57d8e5c817f78c974d2",
+  "data/dr4_pair_star_pm.csv": "330168762e4b995d8accc674d6beee3ec95fd3090b0be0975759224bf41a3fea"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-fast-wide-pairs-separation-model",
+ "unmeasured": 0,
+ "utc": "2026-12-09T19:10:00Z"
+}
