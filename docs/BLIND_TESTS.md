@@ -7,6 +7,8 @@ real one, then scoring it by a rule that was fixed first. Written 3 Dec 2026 aft
 exoplanet candidates, and the Hipparcos rows printed an HD name and a spectral type. This page fixes that, and the kit
 in [`tools/blindkit.py`](../tools/blindkit.py) does the parts a person or a helper should not have to remember.
 
+How many sealed grades are left on each set and group: [BLIND_GRADES_LEFT.md](BLIND_GRADES_LEFT.md) (refreshed with `tools/blind_grades_left.py`). Sealed grades are spent last, after DIPLO's exam ladder (planted fakes, then the open practice half).
+
 Three patterns are in use. Pick one:
 
 | Pattern | Use it when | Example |
