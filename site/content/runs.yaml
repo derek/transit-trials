@@ -6929,6 +6929,26 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
   completeness: "Clean flags do not prove a visit is free of the neighbour's light; Gaia's motion correction is on one star only in 18 of 35 pairs and its effect is not measured. Source: searches/TTS-0283/README.md"
   source: searches/TTS-0283/
+- id: tts0284-swarm-179-further-pairs-2026-12-09
+  number: TTS-0284
+  name: The other 179 wide pairs, put through the Swarm tests
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: The same tests as on the 50 Swarm groups, run on the other 179 pairs of two multiple Gaia stars found by the 150 arcsec ring.
+    why: Only 50 of the 228 pairs had been tested; the other 178 may hold systems that are bound and have several hidden companions.
+    how: We refitted each star's per-visit positions, counted solid bodies, ran the cheap pair tests, checked Gaia's velocities (all visits and clean visits only) and looked each pair up on four published lists.
+  sample: 179 pairs (357 Gaia DR4 stars) from the 150 arcsec ring, not among the 50 of TTS-0258
+  result: "7 pairs pass both velocity tests as bound (none of the 50 did), 18 pass at least one, 25 fail both and 89 cannot be graded. 162 of the 179 are already on a published pair list; 17 are on none. All stay Unconfirmed signals."
+  funnel:
+    - {label: Stars searched, n: 357, note: "179 pairs, both stars"}
+    - {label: Orbit recovered by our own refit, n: 204, note: "105 trend only, 22 flat, 26 not measured"}
+    - {label: Pairs bound in both velocity tests, n: 7, note: "SWM-065, 072, 102, 109, 160, 202, 214"}
+    - {label: Pairs on none of four published lists, n: 17}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
+  completeness: "89 pairs have too few velocity visits to grade; the speed tests were not run on shifted-sky control pairs; list hits were not hand-matched. Source: searches/TTS-0284/README.md"
+  source: searches/TTS-0284/
 - id: tts0262-swarm-prior-art-2026-12-08
   number: TTS-0262
   name: Prior-art check of the 50 Swarm groups
