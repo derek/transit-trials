@@ -448,8 +448,8 @@ def test_release_pr_with_a_red_required_check_is_named():
     assert list(red) == ['trackway'] and round(red['trackway']) == 3
     rel = pr(2, hours=1, title='chore(main): release 0.17.0', ref='release-please--x')
     why = steward.stuck('derek/diplo', rel, [], 'success', NOW, red=red)
-    assert 'trackway (red 3 h)' in why and 'release-fix' in why
-    assert steward.stuck('derek/diplo', rel, [], 'success', NOW, red={'trackway': 0.4}) is None   # red under an hour
+    assert 'trackway (red 180 min)' in why and 'release-fix' in why
+    assert steward.stuck('derek/diplo', rel, [], 'success', NOW, red={'trackway': 0.4}) is None   # red under 30 minutes
 
 
 def test_release_pr_held_for_docs_only_is_not_nudged():

@@ -57,7 +57,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 3                     # science items being built at once (Derek's token cut, 6 Dec 2026: two or three);
                               # built items waiting to ship do not count (Derek, 7 Dec 2026)
 GREEN_STALL_H = 3             # a green, ready pull request should have merged within this
-RELEASE_RED_H = 1             # a release pull request's required check red this long is named (8 Dec 2026, diplo 0.17.0)
+RELEASE_RED_H = 0.5             # a release pull request's required check red this long is named (8 Dec 2026, diplo 0.17.0)
 RELEASE_STALL_H = 6           # a release pull request runs Trackway and the scorecard; longer than this is stuck
 DRAFT_IDLE_H = 12             # a science draft with no push for this long has stalled (was 48 until 7 Dec 2026:
                               # at several releases a day, two days is far too long to notice)
@@ -452,10 +452,10 @@ def stuck(repo, pr, files, checks, now, runs_problem=None, red=None):
     if is_release_pr(pr) and checks == 'none' and idle * 60 > NO_CHECKS_MIN:
         return f'release pull request: no check has started {idle * 60:.0f} min after its last update'
     if is_release_pr(pr) and red:
-        names = ', '.join(f"{n} (red {h:.0f} h)" for n, h in sorted(red.items()) if h >= RELEASE_RED_H)
+        names = ', '.join(f"{n} (red {h * 60:.0f} min)" for n, h in sorted(red.items()) if h >= RELEASE_RED_H)
         if names:
             return (f'release pull request blocked by a red required check: {names}. Find the pull request that fixes '
-                    'it: DIPLO merges a fix to check scripts, tests, workflows or docs during the freeze by itself '
+                    'it (derek/diplo also opens a `release-blocked` issue after 30 min, 9 Dec 2026): DIPLO merges a fix to check scripts, tests, workflows or docs during the freeze by itself '
                     '(docs/RELEASING.md); a fix under tools/ needs the `release-fix` label')
     if checks == 'failure':
         return 'a check failed'
