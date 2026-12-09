@@ -1,0 +1,38 @@
+{
+ "calibration": {},
+ "command": [
+  "searches/TTS-0270/scripts/s05_record.py"
+ ],
+ "diplo": "0.17.0",
+ "diplo_release": {
+  "git_sha": "bbeb77b7d475a66dd27d751005e67b4a0cf7ec26",
+  "pinned": "0.17.0",
+  "source": "pypi-latest",
+  "version": "0.17.0"
+ },
+ "git_dirty": true,
+ "git_sha": "6fb5f750a6b82bc56993da66fa6e847524235908",
+ "inputs": {
+  "searches/TTS-0270/data/controls_exs.json": "47ce206dee261740fe40645d865b64ca021f93e1b2e4ce26dc86f4ce5e24121c",
+  "searches/TTS-0270/data/trinity_pass.npz": "f572324eb0b9600d8517a4998fc196a8021fb17e0c53e4b26ec6f3e1b164e0ed"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.17.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "Q-0016-trinity-direct-fit",
+ "utc": "2026-12-09T03:44:10Z"
+}
