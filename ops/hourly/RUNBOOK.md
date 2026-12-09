@@ -158,7 +158,15 @@ Queue as new lines that name the scripts to reuse.
 Right after claiming, post one plain-language message in the run's thread: **at most 80 words, three sentences**: what
 the hunt looks for, why it is interesting, how the search checks itself (cheap tests, upside-down copy, planted fakes).
 No jargon without a short explanation; Derek is not an astronomer. Draft it with `writeup --kind intro` (section 0c).
-This is the one message every run sends; section 4 decides whether to write again. Put the same text in the search's
+**Idea, prediction, result (Derek, 8 Dec 2026; model: TTS-0268, Q-0014 third-star dips in triples).** Every hunt reports in
+that order. The intro states the **idea** and a concrete **prediction**: what we expect to see, where and when, and what
+would count as *unmeasured* (so it can be checked later). Keep the 80-word limit; if the prediction does not fit, put it in
+a second short line. The result post (section 4) answers that prediction first, then the counts, the caveats,
+**Suggested test improvements** and the PR link. Copy the prediction into the search README so the result can be checked
+against it.
+**Rename the thread** right after claiming, to include the id you claimed (Q-NNNN, H-NNNN, C-NNNN, or the id of whatever
+you took), e.g. "Star Search Q-0014: Third-star dips in triples" (`rename_thread`, on yourself).
+This is the intro every run sends; section 4 decides whether to write again. Put the same text in the search's
 `site/content/runs.yaml` entry as `intro: {what, why, how}`, edited for the page ("we", not "I"); the site build needs it.
 
 ## 1c. A new kind of search: build the method before the sample (Derek, 5 Dec 2026)
@@ -363,7 +371,8 @@ Cheapest first:
 6. A follow-up can raise a new curiosity or a hunch; log it the same way.
 
 ## 4. Tell Derek only when it matters
-- Clean negative or partial run: no message beyond the topic intro (section 1b); the queue file and PR are the record.
+- Every run ends with one result post that answers the intro's prediction first (section 1b): met, missed or unmeasured,
+  then counts, caveats, "Suggested test improvements" and the PR. For a clean negative this is short; no other message.
 - A candidate that survives every gate, a curiosity that stays "still odd", or anything that needs Derek's decision:
   one short plain-language message (he is not an astronomer), with the PR link and times in Pacific.
 - Never submit anything outside the project (ExoFOP, VSX, journals, email) without his go-ahead.
