@@ -30,9 +30,11 @@ class Cuts:
     pair_max_days: float = 40.0
     coarse_arcsec: float = 45.0   # night-level search radius before the exact check
     tol_arcsec: float = 4.0       # exact match tolerance at a trial distance
-    min_nights: int = 4
+    min_nights: int = 4           # final: nights an accepted link must cover
+    link_min_nights: int = 3      # while linking (after the same-night step); harvest then needs min_nights
     min_dets: int = 4
     harvest_arcsec: float = 1.5
+    harvest_first_arcsec: float = 6.0
     max_rms: float = 0.55
     max_resid: float = 1.0
     min_class_star: float = 0.30
@@ -40,7 +42,11 @@ class Cuts:
     hot_px: float = 1.5
     burst_n: int = 15
     burst_deg: float = 0.04
-    max_fits: int = 4000
+    max_fits: int = 8000
+    use_tracklets: bool = True    # keep only dots with a same-night partner on another exposure
+    max_rate_arcsec_hr: float = 8.0
+    tracklet_slack: float = 0.6   # arcsec added to the allowed same-night motion
+    min_tracklet_min: float = 3.0 # partner must be at least this many minutes apart
 
 
 def night_of(mjd_utc) -> np.ndarray:
@@ -99,6 +105,32 @@ def clean(d: dict, cuts: Cuts = Cuts()) -> tuple[dict, dict]:
     return subset(d, keep), counts
 
 
+def tracklets(d: dict, cuts: Cuts = Cuts()) -> tuple[dict, dict]:
+    """Keep only dots that have a partner on a different exposure the same night, close enough that the
+    pair could be an object beyond Neptune (at most max_rate_arcsec_hr of sky motion plus slack).
+    This removes the large majority of lone noise dots before linking. Nights where an object was
+    caught on only one exposure are lost: a stated limitation of this step."""
+    uvec = ob.unit(d["ra"], d["dec"])
+    night = night_of(d["mjd"])
+    keep = np.zeros(len(night), bool)
+    max_dt_days = 0.25
+    reach = 2 * np.sin((cuts.max_rate_arcsec_hr * max_dt_days * 24 + cuts.tracklet_slack) * ARCSEC / 2)
+    for n in np.unique(night):
+        ii = np.where(night == n)[0]
+        if len(ii) < 2:
+            continue
+        pairs = cKDTree(uvec[ii]).query_pairs(reach, output_type="ndarray")
+        if not len(pairs):
+            continue
+        a, b = ii[pairs[:, 0]], ii[pairs[:, 1]]
+        dt = np.abs(d["mjd"][a] - d["mjd"][b])
+        sep = np.linalg.norm(uvec[a] - uvec[b], axis=1) / ARCSEC
+        ok = (d["exp"][a] != d["exp"][b]) & (dt >= cuts.min_tracklet_min / 1440.0) & \
+             (sep <= cuts.max_rate_arcsec_hr * dt * 24 + cuts.tracklet_slack)
+        keep[a[ok]] = True; keep[b[ok]] = True
+    return subset(d, keep), {"before": int(len(keep)), "after": int(keep.sum())}
+
+
 def _prep(d: dict) -> dict:
     g = dict(d)
     g["t"] = ob.tdb_days(d["mjd"])
@@ -108,13 +140,15 @@ def _prep(d: dict) -> dict:
     return g
 
 
-def link(d: dict, cuts: Cuts = Cuts(), log=None) -> tuple[list[dict], dict]:
-    """Returns (links, stats). Each link: indices into d, fitted state, rms, elements, nights."""
+def link(d: dict, cuts: Cuts = Cuts(), log=None, full: dict | None = None) -> tuple[list[dict], dict]:
+    """Returns (links, stats). Each link: indices into `full` if given, else into d; fitted state, rms, elements.
+    `d` is what gets linked (e.g. after tracklets()); `full` is the cleaned set used to harvest extra dots, so
+    nights lost by the same-night step can still add detections to a link that is already found."""
     g = _prep(d)
     t, O, U, night = g["t"], g["obs"], g["u"], g["night"]
     nights = np.unique(night)
     stats = dict(n_dets=len(t), n_nights=len(nights), pairs=0, sets=0, fits=0)
-    if len(nights) < cuts.min_nights:
+    if len(nights) < cuts.link_min_nights:
         return [], stats
     members = {n: np.where(night == n)[0] for n in nights}
     sky_tree = {n: cKDTree(U[members[n]]) for n in nights}
@@ -178,7 +212,7 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None) -> tuple[list[dict], dict]:
                     first = np.concatenate([[True], rg[1:] != rg[:-1]])
                     hit_nights[rg[first]] += 1
                     best[nc] = (rg[first], cg[first])
-                sel = np.where(hit_nights >= cuts.min_nights)[0]
+                sel = np.where(hit_nights >= cuts.link_min_nights)[0]
                 if not len(sel):
                     continue
                 selset = set(sel.tolist())
@@ -192,54 +226,97 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None) -> tuple[list[dict], dict]:
                     if key not in found:
                         found[key] = (np.concatenate([P[i[s]], V[s]]), float(t[i[s]]))
     stats["sets"] = len(found)
+    if getattr(cuts, "debug", False):
+        stats["_found"] = found
     if log:
         log(f"  linking: {stats['pairs']} pairs tested, {len(found)} candidate sets")
     # fit, harvest, refit
     links, seen, claimed = [], set(), set()
-    exp_ids = np.unique(g["exp"])
-    exp_members = {e: np.where(g["exp"] == e)[0] for e in exp_ids}
+    attempted: dict[int, list[int]] = {}
+    attempted_n: list[int] = []
+    h = _prep(full) if full is not None else g
+    if full is not None:
+        assert list(full["exp_names"]) == list(d["exp_names"])
     order = sorted(found.items(), key=lambda kv: -len(kv[0]))[: cuts.max_fits]
     stats["sets_fitted_cap"] = len(order)
     harvest = cuts.harvest_arcsec * ARCSEC
     for key, (st0, t0) in order:
         ii = np.array(sorted(key))
         if frozenset(ii.tolist()) in seen or sum(1 for q in key if q in claimed) >= 3:
+            stats['skip_claimed'] = stats.get('skip_claimed', 0) + 1
             continue
+        # skip near-duplicates of a larger set already fitted (same object, different seed pair or distance)
+        overlap: dict[int, int] = {}
+        for q in key:
+            for sid in attempted.get(q, ()):
+                overlap[sid] = overlap.get(sid, 0) + 1
+        if overlap and max(overlap.values()) >= max(3, int(0.75 * len(key))):
+            stats['skip_dup'] = stats.get('skip_dup', 0) + 1
+            continue
+        sid = len(attempted_n); attempted_n.append(len(key))
+        for q in key:
+            attempted.setdefault(q, []).append(sid)
         stats["fits"] += 1
         try:
             st, rms, res = ob.fit_kepler(st0, t0, t[ii], O[ii], U[ii])
         except Exception:
             continue
         if not np.isfinite(rms) or rms > 3 * cuts.max_rms:
+            stats['fail_fit1'] = stats.get('fail_fit1', 0) + 1
             continue
-        # harvest: nearest dot on every exposure
-        pu = ob.predict(st, t0, t, O)
-        sep = np.linalg.norm(pu - U, axis=1)
-        cand = np.where(sep < harvest)[0]
-        pick = {}
-        for c in cand:
-            e = g["exp"][c]
-            if e not in pick or sep[c] < sep[pick[e]]:
-                pick[e] = c
-        jj = np.array(sorted(pick.values()))
-        if len(jj) < cuts.min_dets or len(np.unique(night[jj])) < cuts.min_nights:
+        # harvest: nearest dot on every exposure, widening first then tightening, refitting each time
+        jj = None
+        ok_h = True
+        for rad in (cuts.harvest_first_arcsec, cuts.harvest_first_arcsec / 2, cuts.harvest_arcsec):
+            pu = ob.predict(st, t0, h["t"], h["obs"])
+            sep = np.linalg.norm(pu - h["u"], axis=1)
+            cand = np.where(sep < rad * ARCSEC)[0]
+            pick = {}
+            for c in cand:
+                e = h["exp"][c]
+                if e not in pick or sep[c] < sep[pick[e]]:
+                    pick[e] = c
+            jj = np.array(sorted(pick.values()))
+            if len(jj) < cuts.min_dets or len(np.unique(h["night"][jj])) < cuts.min_nights:
+                ok_h = False
+                break
+            try:
+                st, rms, res = ob.fit_kepler(st, t0, h["t"][jj], h["obs"][jj], h["u"][jj])
+            except Exception:
+                ok_h = False
+                break
+        if not ok_h:
+            stats['fail_harvest'] = stats.get('fail_harvest', 0) + 1
             continue
         fk = frozenset(jj.tolist())
         if fk in seen:
             continue
-        try:
-            st, rms, res = ob.fit_kepler(st, t0, t[jj], O[jj], U[jj])
-        except Exception:
+        # trim the worst dot while the fit is too loose, as long as the link keeps enough dots and nights
+        while (len(jj) > cuts.min_dets and
+               (np.sqrt(np.mean(np.sum(res ** 2, axis=1))) > cuts.max_rms or np.max(np.linalg.norm(res, axis=1)) > cuts.max_resid)):
+            worst = int(np.argmax(np.linalg.norm(res, axis=1)))
+            jj2 = np.delete(jj, worst)
+            if len(np.unique(h["night"][jj2])) < cuts.min_nights:
+                break
+            jj = jj2
+            try:
+                st, rms, res = ob.fit_kepler(st, t0, h["t"][jj], h["obs"][jj], h["u"][jj])
+            except Exception:
+                break
+        fk = frozenset(jj.tolist())
+        if fk in seen:
             continue
         el = ob.elements(st)
         rmax = float(np.max(np.linalg.norm(res, axis=1)))
         if not (np.isfinite(rms) and rms <= cuts.max_rms and rmax <= cuts.max_resid and el["bound"]):
+            stats['fail_final'] = stats.get('fail_final', 0) + (1 if el['bound'] else 0)
+            stats['fail_unbound'] = stats.get('fail_unbound', 0) + (0 if el['bound'] else 1)
             continue
         seen.add(fk); seen.add(frozenset(ii.tolist()))
         claimed.update(jj.tolist())
         links.append(dict(idx=jj, state=st, t0=t0, rms=rms, max_resid=rmax, n_dets=len(jj),
-                          n_nights=int(len(np.unique(night[jj]))), arc_days=float(t[jj].max() - t[jj].min()),
-                          mag=float(np.median(g["mag"][jj])), **el))
+                          n_nights=int(len(np.unique(h["night"][jj]))), arc_days=float(h["t"][jj].max() - h["t"][jj].min()),
+                          mag=float(np.median(h["mag"][jj])), **el))
     # merge links that share most of their dots: keep the one with more dots, then lower rms
     links.sort(key=lambda L: (-L["n_dets"], L["rms"]))
     final = []

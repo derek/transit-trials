@@ -99,16 +99,26 @@ def resid_arcsec(pred_u, obs_u) -> np.ndarray:
     return np.stack([dra, dec_o - dec_p], axis=1) * 3600.0
 
 
-def fit_kepler(state0, t0, t_obs, obs, obs_u, mu: float = MU_BARY):
-    """Six-parameter two-body least-squares fit. Returns (state, rms_arcsec, residuals (n,2))."""
+def fit_kepler(state0, t0, t_obs, obs, obs_u, mu: float = MU_BARY, bound: bool = True):
+    """Six-parameter two-body least-squares fit. Returns (state, rms_arcsec, residuals (n,2)).
+    With bound=True a steep penalty keeps the speed under 99% of the escape speed, so short arcs
+    cannot slide to an unbound orbit (the penalty is not part of the returned residuals)."""
     scale = np.array([1, 1, 1, 1e-3, 1e-3, 1e-3])
 
-    def fun(p):
+    def fun_plain(p):
         return resid_arcsec(predict(p * scale, t0, t_obs, obs, mu), obs_u).ravel()
 
-    sol = least_squares(fun, np.asarray(state0) / scale, method="lm", xtol=1e-12, ftol=1e-12, max_nfev=400)
+    def fun(p):
+        r = fun_plain(p)
+        if not bound:
+            return r
+        st = p * scale
+        over = (st[3:] @ st[3:]) / (2 * mu / np.linalg.norm(st[:3])) / 0.98 - 1.0
+        return np.concatenate([r, [1e4 * max(0.0, over)]])
+
+    sol = least_squares(fun, np.asarray(state0) / scale, method="lm", xtol=1e-10, ftol=1e-10, max_nfev=60)
     st = sol.x * scale
-    res = fun(sol.x).reshape(-1, 2)
+    res = fun_plain(sol.x).reshape(-1, 2)
     return st, float(np.sqrt(np.mean(np.sum(res ** 2, axis=1)))), res
 
 
