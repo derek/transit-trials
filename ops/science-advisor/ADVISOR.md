@@ -11,6 +11,11 @@ produced, judge whether the work still points at the goal (genuinely new candida
 catch real planets and reject false ones), and nudge the order of work. Derek is not an astronomer: write plainly, lead
 with the result.
 
+## Always post (added 9 Dec 2026)
+Every run ends with exactly one post to the project chat, even when nothing changed, a step failed or time ran short
+(then one line saying what stopped it). Never resolve the thread silently: on 9 Dec 2026 two runs ended with no word
+and Derek could not tell why. This overrides any "resolve without a reply" line in the task prompt.
+
 ## Walls (never cross)
 - Never tune to a single star. Never open a sealed answer key (`/mnt/project-files/blind-test/*/sealed/`), never run
   `score.py` on a sealed set, never name a star's answer from a sealed set. Read only totals that are already published.
