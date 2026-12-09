@@ -54,5 +54,5 @@ print(r)
 key['bin'] = np.digitize(key.sepAU, F.BINS[1:-1])
 print(key.groupby('bin').hit.agg(['sum', 'count']))
 json.dump({'key': n, 'hit': h, 'recall': p, 'wilson': [lo, hi], 'miss_reasons': r, 'found_pairs': len(pairs),
-           'by_bin_key': key.groupby('bin').hit.agg(['sum', 'count']).to_dict()}, open('../data_known_answer.json', 'w'), indent=1)
-key[~key.hit].head(300).to_csv('../data_known_answer_misses_sample.csv', index=False)
+           'by_bin_key': key.groupby('bin').hit.agg(['sum', 'count']).to_dict()}, open('../data/known_answer.json', 'w'), indent=1)
+key[~key.hit].head(300).to_csv('../data/known_answer_misses_sample.csv', index=False)
