@@ -1,0 +1,27 @@
+{
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "n_null_pass_other": 1,
+ "real_pass": [
+  {
+   "tic": 437333839,
+   "P": 23.088229104065455,
+   "sde": 11.947374756874709,
+   "mode": "semi",
+   "depth_ppm": 61683.539353045904,
+   "cutoff": 12.0,
+   "above": false
+  }
+ ],
+ "real_fail_counts": {
+  "G0 search statistic above null": 56,
+  "G1 SNR>7": 2,
+  "G0b not SPOC TCE": 2,
+  "G1 OOT chi2<3 (or red<3 and leftovers <10% of dip)": 9,
+  "G1 secondary<3sig": 2
+ },
+ "n_real_rows": 71,
+ "n_inv_rows": 62
+}
