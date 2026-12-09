@@ -7717,3 +7717,23 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: control comparison"}
   completeness: "No new data. Seven stars is a small count (6 of 7 faint has a 95% range of 49-97%). 28 controls unmeasured. Source: searches/TTS-0295/data/numbers.json"
   source: searches/TTS-0295/README.md
+
+- id: q0114-gaia-speed-check-tts0296
+  number: TTS-0296
+  name: "Q-0114: do Gaia's own speed readings show its transit candidates are stars?"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A check of all 1,007 stars on Gaia DR4's transit-candidate list, using Gaia's own readings of how fast each star moves toward and away from us.
+    why: A planet barely tugs its star, but a companion star swings it by tens of kilometres a second, so the speed readings can show that a dip is made by a star.
+    how: We fitted each star's speeds at Gaia's period under a rule written first, tried 200 scrambled copies per star, and checked that confirmed planets on the list are never called stars.
+  sample: "All 1,007 stars of Gaia DR4 vari_planetary_transit; 876 have at least 10 valid speeds"
+  result: "Prediction missed: 37 of 876 measured stars (4.2%, 95% range 3.1-5.8%) have a companion above 80 Jupiter masses (a star), 49 more in the brown dwarf range. 790 cannot be tested by Gaia's coarse speeds, and 131 stars have too few speeds to measure. No confirmed planet was called a star (0 of 200)."
+  funnel:
+    - {label: Stars searched, n: 1007, note: "Gaia DR4 vari_planetary_transit, speeds from ESA bulk files"}
+    - {label: Measured (10 or more valid speeds), n: 876, note: "131 not measured: 44 with none, 87 with fewer than 10"}
+    - {label: Called a star (above 80 Jupiter masses), n: 37, note: "4.2%, 95% range 3.1-5.8%; scrambled copies call 0.60%"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: a speed check of existing candidates; none is made a candidate by it"}
+  completeness: "Gaia's period can be a false rhythm and the TESS period was tried for only 9 stars; edge-on minimum masses; primary mass assumed 1.0 Sun for 7 of the 37. TRICERATOPS not applicable. Source: searches/TTS-0296/data/rv_summary.json"
+  source: searches/TTS-0296/README.md
