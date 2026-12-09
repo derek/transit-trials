@@ -7243,6 +7243,27 @@
   completeness: "Planted Jupiter-size fakes at Gaia's period: 269 of 298 found (90%, 95% range 86-93%). Source: searches/TTS-0273/inject.csv"
   source: searches/TTS-0273/README.md
 
+- id: nasa-leftovers-trial-tts0276
+  number: TTS-0276
+  name: "NASA leftovers trial batch: 10 stars NASA flagged but never listed"
+  date: 2026-12-09
+  kind: stars
+  sample: "Pool rows 4001-4600 of the NASA TESS-SPOC full-frame detections that never became a TOI or CTOI; 10 of 61 screened stars have a planet-sized NASA signal"
+  result: "One unvetted lead (TIC 446886280, 0.611 d) passed every cheap test; the trial bar was missed: only 7 of 40 noise-sized fakes were found and passed (95% range 9-32%, bar 10), so these batches pause."
+  intro:
+    what: >-
+      A search of stars where NASA's automatic search saw a repeating dip that never became a listed candidate.
+    why: >-
+      Ember came from this pile, so it may hold more candidates NASA's own lists missed.
+    how: >-
+      We searched each star real and upside-down, vetted every peak with the cheap tests, and planted 40 fake planets first to check how many come back.
+  funnel:
+    - {label: Stars searched, n: 10, note: "10 planet-like of 61 screened from 600 pool rows (539 skipped by the star rules)"}
+    - {label: Signals above the upside-down cutoff, n: 8, note: "on 6 stars; 3 are known NASA TCEs"}
+    - {label: Passed every cheap test, n: 1, note: "TIC 446886280, 0.611 d, 619 ppm; pixel test, LEO-Vetter and TRICERATOPS not yet run"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "Planted noise-sized fakes: 17 of 40 found (43%, 95% range 29-58%), 7 pass the cheap tests (18%, 9-32%). Source: searches/TTS-0276/data/snr_fakes_summary.json"
+  source: searches/TTS-0276/README.md
 - id: young-stars-qlp-tts0275
   number: TTS-0275
   name: "Young stars with no NASA 2-minute light curve, searched in QLP light curves"
