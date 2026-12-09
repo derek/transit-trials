@@ -7102,3 +7102,28 @@
     - {label: Outside the stable zone, n: 6, note: "all 6 are the planet itself seen by Gaia; 95% range of the 1.8% rate 0.8-3.8%"}
   completeness: "Catalogue test, no light curves, so no fake-dip test. Planted made-up planets: 0.8x limit never flagged, 1.2x always flagged. Not measured: 402 planets without a Gaia id, planets around close pairs, companions closer than about 1 arcsecond. Source: searches/TTS-0267/data/results.csv"
   source: searches/TTS-0267/README.md
+
+- id: tts0269-tilted-orbits-2026-12-09
+  number: TTS-0269
+  name: "Tilted orbits: do TESS planet candidates sit in star pairs that are seen face-on?"
+  date: 2026-12-09
+  kind: planets
+  sample: "7,841 TOI host stars; 413 with a planet candidate and a Gaia DR4 star-pair tilt precise to 10 degrees"
+  result: "413 stars can be compared; 107 (26%, 95% range 22-30%) have a pair clearly away from edge-on, against 41% for unrelated pairs, so no excess. The 107 are unvetted leads. No candidate"
+  intro:
+    what: >-
+      We look for planet candidates whose star pair, as Gaia measured it, is seen face-on, although a transiting planet
+      has to be seen edge-on.
+    why: >-
+      A real mismatch would mean a planet whose orbit is tilted away from its stars' plane, which is rare and
+      interesting; most mismatches will turn out to be false alarms or wrong orbits.
+    how: >-
+      We match NASA's TESS candidate list to Gaia DR4 pair orbits, write down the mismatch rule first, and compare
+      with 32,046 unrelated Gaia pairs as a control.
+  funnel:
+    - {label: Stars searched, n: 7841, note: "TESS candidate host stars on ExoFOP's TOI list, 8 Dec 2026"}
+    - {label: Has a Gaia DR4 pair orbit with a tilt, n: 615}
+    - {label: "Planet candidate and tilt error up to 10 degrees (compared)", n: 413}
+    - {label: Mismatch lead (30+ degrees from edge-on, beyond 3 sigma), n: 107, note: "26%, 95% range 22-30%; control 41%; unvetted"}
+  completeness: "Catalogue test, no light curves, so no fake-dip test. Control: 32,046 unrelated DR4 orbits. Not measured: 7,226 hosts with no Gaia orbit. No lead has been vetted. Source: searches/TTS-0269/data/counts.json"
+  source: searches/TTS-0269/README.md

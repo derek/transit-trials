@@ -1,0 +1,34 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "git_dirty": true,
+ "git_sha": "f80195f4bf30e4ba6d70610359420d537a19fd7a",
+ "inputs": {
+  "searches/TTS-0269/data/dr4_field_control.csv": "b54791073c4308bc1b9e5476b9577ae25fb85bade67b1a90182863a32ae0fba2",
+  "searches/TTS-0269/data/dr4_orbits_near_toi_hosts.csv": "50abab76c6eb342256f5bfb904df7baaf58d0d84b60a893ca29368908420fb4f",
+  "searches/TTS-0269/data/tilt_pairs.csv": "3a83e47bf3df3f9a33f4c7291aff95cfe0adaa677342f78488f5a450c5a09d2e"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.17.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "ExoFOP TOI 2026-12-08 hosts x Gaia DR4 nss_two_body_orbit",
+ "unmeasured": "7,226 hosts without a DR4 orbit",
+ "utc": "2026-12-09T04:05:35Z"
+}
