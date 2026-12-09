@@ -1,6 +1,7 @@
 name: distant self-check
 # Hunt Q-0128: measures the distant-object linker on public DECam catalogue data (known objects,
 # scrambled nights, planted fakes). Hand-started only; no CI scope impact.
+# Run 2 (9 Dec): fit cap counts fits run, look-alike skipping fixed, cheaper refits.
 on:
   push:   # temporary: lets the workflow be tried on this branch before it is on main (remove before the PR)
     branches: [claude/project-thread-cx6x0u]

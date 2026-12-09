@@ -234,13 +234,17 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None, full: dict | None = None) -> tu
     links, seen, claimed = [], set(), set()
     attempted: dict[int, list[int]] = {}
     attempted_n: list[int] = []
+    attempt_state: list[str] = []
     h = _prep(full) if full is not None else g
     if full is not None:
         assert list(full["exp_names"]) == list(d["exp_names"])
-    order = sorted(found.items(), key=lambda kv: -len(kv[0]))[: cuts.max_fits]
-    stats["sets_fitted_cap"] = len(order)
+    order = sorted(found.items(), key=lambda kv: -len(kv[0]))
+    stats["sets_fitted_cap"] = cuts.max_fits   # cap counts fits actually run, not sets skipped as look-alikes
     harvest = cuts.harvest_arcsec * ARCSEC
     for key, (st0, t0) in order:
+        if stats["fits"] >= cuts.max_fits:
+            stats["stopped_at_cap"] = True
+            break
         ii = np.array(sorted(key))
         if frozenset(ii.tolist()) in seen or sum(1 for q in key if q in claimed) >= 3:
             stats['skip_claimed'] = stats.get('skip_claimed', 0) + 1
@@ -250,10 +254,17 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None, full: dict | None = None) -> tu
         for q in key:
             for sid in attempted.get(q, ()):
                 overlap[sid] = overlap.get(sid, 0) + 1
-        if overlap and max(overlap.values()) >= max(3, int(0.75 * len(key))):
+        need = max(3, int(0.75 * len(key)))
+        # a near-duplicate is skipped once its family succeeded, died in the first cheap fit, or failed 3 times
+        if any(c >= need and (attempt_state[sid_] in ("ok", "fit1") or attempt_state[sid_] == "fail3")
+               for sid_, c in overlap.items()):
             stats['skip_dup'] = stats.get('skip_dup', 0) + 1
             continue
-        sid = len(attempted_n); attempted_n.append(len(key))
+        fam = [sid_ for sid_, c in overlap.items() if c >= need]
+        if len(fam) >= 3:
+            stats['skip_dup'] = stats.get('skip_dup', 0) + 1
+            continue
+        sid = len(attempted_n); attempted_n.append(len(key)); attempt_state.append("pending")
         for q in key:
             attempted.setdefault(q, []).append(sid)
         stats["fits"] += 1
@@ -263,6 +274,7 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None, full: dict | None = None) -> tu
             continue
         if not np.isfinite(rms) or rms > 3 * cuts.max_rms:
             stats['fail_fit1'] = stats.get('fail_fit1', 0) + 1
+            attempt_state[sid] = "fit1"
             continue
         # harvest: nearest dot on every exposure, widening first then tightening, refitting each time
         jj = None
@@ -281,12 +293,17 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None, full: dict | None = None) -> tu
                 ok_h = False
                 break
             try:
-                st, rms, res = ob.fit_kepler(st, t0, h["t"][jj], h["obs"][jj], h["u"][jj])
+                last = rad == cuts.harvest_arcsec
+                use = jj if (last or len(jj) <= 30) else jj[np.linspace(0, len(jj) - 1, 30).astype(int)]
+                st, rms, res = ob.fit_kepler(st, t0, h["t"][use], h["obs"][use], h["u"][use], max_nfev=25 if last else 40)
+                if not last and len(jj) > 30:
+                    rms = float("nan")
             except Exception:
                 ok_h = False
                 break
         if not ok_h:
             stats['fail_harvest'] = stats.get('fail_harvest', 0) + 1
+            attempt_state[sid] = "failed"
             continue
         fk = frozenset(jj.tolist())
         if fk in seen:
@@ -300,7 +317,7 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None, full: dict | None = None) -> tu
                 break
             jj = jj2
             try:
-                st, rms, res = ob.fit_kepler(st, t0, h["t"][jj], h["obs"][jj], h["u"][jj])
+                st, rms, res = ob.fit_kepler(st, t0, h["t"][jj], h["obs"][jj], h["u"][jj], max_nfev=20)
             except Exception:
                 break
         fk = frozenset(jj.tolist())
@@ -311,7 +328,9 @@ def link(d: dict, cuts: Cuts = Cuts(), log=None, full: dict | None = None) -> tu
         if not (np.isfinite(rms) and rms <= cuts.max_rms and rmax <= cuts.max_resid and el["bound"]):
             stats['fail_final'] = stats.get('fail_final', 0) + (1 if el['bound'] else 0)
             stats['fail_unbound'] = stats.get('fail_unbound', 0) + (0 if el['bound'] else 1)
+            attempt_state[sid] = "failed"
             continue
+        attempt_state[sid] = "ok"
         seen.add(fk); seen.add(frozenset(ii.tolist()))
         claimed.update(jj.tolist())
         links.append(dict(idx=jj, state=st, t0=t0, rms=rms, max_resid=rmax, n_dets=len(jj),
