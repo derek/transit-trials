@@ -7308,3 +7308,24 @@
     - {label: Planet candidates, n: 0, note: "none; these are already-known candidates"}
   completeness: "Planted dips whose length grows 10% a year: 45 of 48 recovered above 3 sigma (94%, 95% range 83-98%). Source: searches/TTS-0274/data/results.json"
   source: searches/TTS-0274/README.md
+
+- id: pulsator-vs-second-pair-tts0278
+  number: TTS-0278
+  name: "TIC 420114772: is the 0.2416-day wave a pulsation or a second eclipsing pair?"
+  date: 2026-12-09
+  kind: stars
+  sample: "One eclipsing pair with a hot pulsating star (TIC 420114772), whose 0.24159-day wave set the cutoff in TTS-0086 and TTS-0120"
+  result: "Explained: 0.24159 d is exactly 5 times the star's strongest pulsation period (0.04832 d) and has no power of its own. Not a second pair. No candidate."
+  intro:
+    what: >-
+      A check on a known eclipsing star whose extra 0.2416-day wave NASA's pipeline logged 26 times.
+    why: >-
+      A second eclipsing pair would make it a triple or quadruple system, and the wave had fooled two earlier searches.
+    how: >-
+      We masked the known eclipses, took the frequency spectrum of 42 sectors of NASA light curve, folded it, and checked each sector.
+  funnel:
+    - {label: Stars searched, n: 1, note: "TIC 420114772; NASA 2-minute light curve, 42 sectors"}
+    - {label: Wave with power of its own at 0.2416 d, n: 0, note: "power 0.00012 versus 0.217 at the pulsation, which is exactly one fifth of it"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "A one-star frequency analysis; no planted fakes and no pixel test ran. Source: searches/TTS-0278/data/analysis.json"
+  source: searches/TTS-0278/README.md
