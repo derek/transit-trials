@@ -7124,3 +7124,25 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "Planted 0.5-day dips: 1% ones come back in 2 of the 4 stars with a measured window (93% and 78%), none in the other 2; 0.3% dips mostly missed. 123 windows unmeasured for lack of coverage; Carousel, Metronome and Jitter not tested (no single outer orbit fits). Source: searches/TTS-0268/README.md"
   source: searches/TTS-0268/README.md
+
+- id: trinity-direct-fit-tts0270
+  number: TTS-0270
+  name: "Trinity: fitting the third star's orbit straight to Gaia's position readings"
+  date: 2026-12-09
+  kind: stars
+  sample: "One eclipsing pair with a probable third star (Trinity, TIC 167304040), 68 Gaia DR4 passes"
+  result: "The timing orbit explains Gaia's readings far better than a single star, and the third star's light balance is |k| 0.11 (0.04 to 0.17), but its sign is not decided and 19% of random-phase decoy orbits fit as well. Tier unchanged."
+  intro:
+    what: >-
+      A fit of the hidden third star's orbit around Trinity, an eclipsing pair of stars, straight to Gaia's raw position readings.
+    why: >-
+      How much light the third star gives off is not known, and it decides how far the pair's centre of light moves.
+    how: >-
+      We fixed the orbit's shape and timing from the eclipse times, fitted tilt and light balance to the readings, and checked the answer against resampled passes, shuffled data, random-phase decoy orbits and a planted signal.
+  funnel:
+    - {label: Stars searched, n: 1, note: "Trinity; 68 of 86 Gaia DR4 passes had a usable reading"}
+    - {label: Orbit beats a single star, n: 1, note: "chi-square 435 down to 336; no shuffled copy comes close"}
+    - {label: Decoy orbits (random timing phase) that fit as well, n: 37, note: "of 200 (19%; 95% range 14-24%)"}
+    - {label: Planet candidates, n: 0, note: "none; this is a measurement of a star system"}
+  completeness: "A planted light balance of 0.10 comes back as 0.09 (0.04 to 0.17); a planted 0 comes back under 0.06. The tilt and the sign of the light balance are not recovered. Gaia DR4 covers a third of the 15.9-year orbit. Source: searches/TTS-0270/README.md"
+  source: searches/TTS-0270/README.md
