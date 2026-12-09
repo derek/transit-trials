@@ -27,7 +27,7 @@ No number was written down before the run, so none is claimed. The only stated e
 
 ## Limits
 - "Bound" means the 3D speed gap, with its error, stays under the escape speed from the sky-projected distance and Gaia's masses (2 Suns assumed when not listed). It is a test result, not proof.
-- The shifted-sky control tells us the pairs are not chance (about 3 per sky against 228); we did not run the speed tests on the control pairs, so we do not know how often a chance pair would pass them.
+- **Control for the speed tests (added 9 Dec 2026):** the 38 chance pairs the 150 arcsec ring finds on the 12 shifted skies went through the same velocity tests, with the same scripts and the separation taken from the shifted position (`control/`). Result: 0 of 38 bound in either speed test (under 3/38, 95% upper limit about 8%); all-visits test 19 not bound, 1 unsettled, 18 unmeasured; clean-visit test 16 not bound, 1 unsettled, 21 unmeasured. So a chance pair did not pass as bound here, but only 20 control pairs could be graded, so the false-alarm rate is loosely pinned. Control star counts use Gaia's own orbit table without our refit.
 - 89 pairs have too few velocity visits on a star to be graded: they are unmeasured, not failed and not passed.
 - 26 stars have no per-visit positions, so their orbits come from Gaia's table alone.
 - Counts and grades follow the rules fixed for the 50; two of those rules were added after seeing the first results (see `../TTS-0258/SWARM_METHOD.md`).
@@ -35,7 +35,7 @@ No number was written down before the run, so none is claimed. The only stated e
 
 ## Suggested test improvements
 - Measure the motion-correction flag's effect on a speed gap, so a lopsided pair can be graded rather than only flagged.
-- Run the speed tests on the shifted-sky control pairs to get the chance rate of a "bound" verdict.
+- Draw more control skies so more than 20 control pairs can be graded.
 - Hand-match the 162 listed pairs, and look up the four-body structure of the pairs already on El-Badry's list.
 - Get more velocity visits (ground-based spectra) for the 89 ungraded pairs, starting with the 5-body ones.
 
