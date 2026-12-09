@@ -7077,3 +7077,28 @@
     - {label: Upside-down match gone at 3x window, n: 4, note: "67%, 95% range 30-93%; at 2x: 3 of 6"}
   completeness: "Not a transit search, so no fake-dip test. No control for a wider window weakening all faint upside-down peaks, so only inconclusive. Source: searches/TTS-0266/data/widewin_summary.csv"
   source: searches/TTS-0266/README.md
+
+- id: tts0267-unstable-spots-2026-12-09
+  number: TTS-0267
+  name: "Planets in unstable-looking spots: do known planets sit inside their companion star's stable zone?"
+  date: 2026-12-09
+  kind: planets
+  sample: "6,476 planets in the NASA Exoplanet Archive; 336 with a Gaia companion star within 2,000 AU and a known orbit size"
+  result: "No planet sits outside its stable zone. 330 of 336 are inside; the 6 flagged (1.8%, 95% range 0.8-3.8%) are directly imaged planets that Gaia sees as the 'companion' itself. Shuffled-companion control flags 0.7% (0-1.8%). No candidate"
+  intro:
+    what: >-
+      We check known planets in double or triple star systems against the stability limit, the distance beyond which
+      the other star's gravity should throw a planet's orbit out of balance.
+    why: >-
+      A planet that seems to sit beyond that limit is either in a surprising place or, more likely, has a wrong number in
+      the catalogue, so this is a quick check of the catalogue itself.
+    how: >-
+      We find each host's companion in Gaia, compute the limit, and compare with random pairings of planets and
+      companions as a control. The rules were written down before the numbers.
+  funnel:
+    - {label: Stars searched, n: 6476, note: "planets in the NASA Exoplanet Archive, 6,074 with a Gaia DR3 host id"}
+    - {label: Host has a Gaia companion within 2000 AU, n: 361}
+    - {label: "Orbit size known (tested)", n: 336}
+    - {label: Outside the stable zone, n: 6, note: "all 6 are the planet itself seen by Gaia; 95% range of the 1.8% rate 0.8-3.8%"}
+  completeness: "Catalogue test, no light curves, so no fake-dip test. Planted made-up planets: 0.8x limit never flagged, 1.2x always flagged. Not measured: 402 planets without a Gaia id, planets around close pairs, companions closer than about 1 arcsecond. Source: searches/TTS-0267/data/results.csv"
+  source: searches/TTS-0267/README.md

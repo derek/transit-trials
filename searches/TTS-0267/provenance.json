@@ -1,0 +1,38 @@
+{
+ "calibration": {},
+ "command": [
+  "/tmp/prov.py"
+ ],
+ "diplo_release": {
+  "git_sha": "bbeb77b7d475a66dd27d751005e67b4a0cf7ec26",
+  "pinned": "0.15.0",
+  "source": "pypi-latest",
+  "version": "0.17.0"
+ },
+ "git_dirty": true,
+ "git_sha": "9109d903dd9c907f2bf8a0ba96d3765384dcda7b",
+ "inputs": {
+  "searches/TTS-0267/data/ps.csv": "ff8276e59da52235325075101e377a567c44ad851988f49a303f1ba618a33fcf",
+  "searches/TTS-0267/data/results.csv": "d0105f2f5dbdd9db61dd432c74ae7e0bab02ddc523d516f517de4e89ff36f76c"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.17.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "NASA pscomppars 9 Dec 2026, Gaia DR3 companions within 2000 AU",
+ "unmeasured": "402 planets without Gaia id; 8 host queries failed",
+ "utc": "2026-12-09T02:00:01Z"
+}
