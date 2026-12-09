@@ -655,6 +655,9 @@ def _hash_value(h, v):
 # What the star row holds that measuring never reads: the Gaia look-up (it can fail or differ between runs; the search and
 # the measuring read only the TIC row's size, mass and temperature, and scripts' tests check no measuring code names it).
 STAR_NOT_READ = ('gaia', 'gaia_error')
+# Labels on a light curve saying where it came from (added by DIPLO's Cadence, 9 Dec 2026: the numbers are the same, the
+# labels differ). Measuring reads the numbers; a test in derek/diplo checks periodic.py and vet.py never name these.
+LC_NOT_READ = ('source', 'lc_source')
 
 
 def measure_parts(L, st, invert):
@@ -663,7 +666,7 @@ def measure_parts(L, st, invert):
 
     def one(v):
         h = hashlib.sha256(); _hash_value(h, v); return h.hexdigest()[:10]
-    parts = {f'L.{k}': one(v) for k, v in sorted(L.items(), key=lambda kv: str(kv[0]))}
+    parts = {f'L.{k}': one(v) for k, v in sorted(L.items(), key=lambda kv: str(kv[0])) if k not in LC_NOT_READ}
     parts.update({f'star.{k}': one(v) for k, v in sorted(st.items(), key=lambda kv: str(kv[0])) if k not in STAR_NOT_READ})
     parts['invert'] = str(bool(invert))
     for k in MEASURE_FLAGS:

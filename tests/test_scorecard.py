@@ -470,3 +470,10 @@ def test_the_gaia_lookup_is_not_part_of_what_measuring_reads(syn_stars):
     a = sc.measure_key(L, dict(st, gaia=None, gaia_error='timeout'), False, 'fp')
     assert a == sc.measure_key(L, dict(st, gaia=dict(x=1)), False, 'fp')
     assert a != sc.measure_key(L, dict(st, rad=0.5), False, 'fp')
+
+
+def test_light_curve_labels_are_not_part_of_what_measuring_reads(syn_stars):
+    L, st = syn_stars[1], dict(sc.SYN_STAR, tic=1)
+    a = sc.measure_key(dict(L), st, False, 'fp')
+    assert a == sc.measure_key(dict(L, source='tess-spoc', lc_source={1: 'spoc2min'}), st, False, 'fp')
+    assert a != sc.measure_key(dict(L, f=L['f'] * 1.0001), st, False, 'fp')
