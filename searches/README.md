@@ -303,3 +303,4 @@ The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-rete
 | [`TTS-0294/`](TTS-0294/) | Q-0072: Self-lensing flashes, slice 2 (line-up filter keeps 86 of 273 stars) | 2026-12-09 | No flash; 0/344 fakes recovered, so unmeasured, not a clean negative | cutoff set by real eclipses (new finding) |
 | [`TTS-0295/`](TTS-0295/) | H-184002: are the chance wobble fits among the faint control stars? | 2026-12-09 | Hunch did not hold up (58 of 65 other controls equally faint; control 2.8 mag fainter than the 25) | none |
 | [`TTS-0296/`](TTS-0296/) | Q-0114: do Gaia's own speed readings show its transit candidates are stars? | 2026-12-09 | 37 of 876 measured are stars (4.2%); 0 of 200 confirmed planets called stars | none |
+| [`TTS-0297/`](TTS-0297/) | Q-0110: does a ground survey (ZTF) see the dips Gaia listed on 36 TESS-missed stars? | 2026-12-09 | 0 of 14 measured show Gaia's dip (0-22%); 22 unmeasured; fakes 248/280 | none |
