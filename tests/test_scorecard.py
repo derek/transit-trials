@@ -333,3 +333,133 @@ def test_planted_fakes_plan_file_gives_same_jobs(tmp_path, monkeypatch):
     assert len(calls) == n_calls
     for x, y in zip(built, again):
         assert [sc.job_key(j) for j in x] == [sc.job_key(j) for j in y]
+
+
+# ---- measuring stage kept and reused (9 Dec 2026): a deep job's measured dips saved under a hash of what measuring reads
+def _old_triage(args):
+    """The deep job as it was before the measuring stage was split from the judging (a frozen copy, for comparison)."""
+    tic, invert, inj = args
+    from transit import pipeline, data, periodic, inject, vet
+    cal = sc.current_periodic_cal()
+    L = data.load(tic); st = data.star(tic)
+    if inj and isinstance(inj, dict):
+        L = inject.transit(L, **inj)
+    elif inj:
+        L = inject.periodic(L, *inj)
+    res = periodic.search(L, st, invert=invert)
+    prepped = periodic.prep(L, invert=invert, star=st)
+    sig = [dict(vet=vet.measure(L, st, pk, prepped=prepped, invert=invert)) for pk in res['peaks']]
+    for d in sig:
+        d['ok'], d['res'] = sc.quality_pass(d['vet'], st, cal)
+    pipeline.mark_duplicates(sig, prepped[0])
+    return dict(tic=tic, signals=[dict(P=d['vet']['P'], ok=bool(d['ok']), verdict=d['res'].verdict, dup_of=d['dup_of'],
+                                       nonpass={g: o for g, o, _, _ in d['res'].outcomes
+                                                if o != 'pass' and g not in sc.KNOWN_GATES}) for d in sig])
+
+
+@pytest.fixture
+def syn_stars(monkeypatch):
+    from transit import data
+    cases = dict((c[0], c) for c in sc.syn_cases())
+    lcs = {1: sc.build_syn(cases['planet P=3.7 d=0.004'][2]), 2: sc.build_syn(cases['noise 0'][2]),
+           3: sc.build_syn(cases['eclipsing binary, odd/even'][2])}
+    monkeypatch.setattr(data, 'load', lambda tic: {k: (v.copy() if hasattr(v, 'copy') else v) for k, v in lcs[tic].items()})
+    monkeypatch.setattr(data, 'star', lambda tic: dict(sc.SYN_STAR, tic=tic))
+    for k in ('SCORECARD_MEASURE_FP', 'SCORECARD_MEASURE_IN', 'SCORECARD_MEASURE_OUT', 'SCORECARD_MEASURE_VERIFY'):
+        monkeypatch.delenv(k, raising=False)
+    return lcs
+
+
+JOBS = [(1, False, None), (2, True, None), (3, False, None)]
+
+
+def test_split_job_gives_the_old_result(syn_stars):
+    for j in JOBS:
+        assert sc._deep_search_triage(j) == _old_triage(j)
+
+
+def test_saved_dips_are_reused_and_judged_again(syn_stars, tmp_path, monkeypatch):
+    monkeypatch.setenv('SCORECARD_MEASURE_FP', 'fp-one')
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'a'))
+    first = [sc._deep_search_triage(j) for j in JOBS]
+    assert first == [_old_triage(j) for j in JOBS]
+    assert len(os.listdir(tmp_path / 'a')) == len(JOBS)
+    # second run reads them: nothing is measured (a measuring call would fail)
+    from transit import periodic
+    monkeypatch.setenv('SCORECARD_MEASURE_IN', str(tmp_path / 'a'))
+    monkeypatch.setattr(periodic, 'search', lambda *a, **k: pytest.fail('measured again'))
+    assert [sc._deep_search_triage(j) for j in JOBS] == first
+
+
+def test_reuse_judges_with_todays_cutoffs(syn_stars, tmp_path, monkeypatch):
+    monkeypatch.setenv('SCORECARD_MEASURE_FP', 'fp-one')
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'a'))
+    sc._deep_search_triage(JOBS[0])
+    monkeypatch.setenv('SCORECARD_MEASURE_IN', str(tmp_path / 'a'))
+    monkeypatch.setattr(sc, 'quality_pass', lambda V, st, cal: (False, type('R', (), dict(verdict='fail', outcomes=[('G1', 'fail', 0, 0)]))()))
+    r = sc._deep_search_triage(JOBS[0])
+    assert r['signals'] and all(not s['ok'] and s['nonpass'] == {'G1': 'fail'} for s in r['signals'])
+
+
+@pytest.mark.parametrize('what', ['fingerprint', 'light curve', 'direction', 'flag', 'stage'])
+def test_anything_different_is_measured(syn_stars, tmp_path, monkeypatch, what):
+    monkeypatch.setenv('SCORECARD_MEASURE_FP', 'fp-one')
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'a'))
+    sc._deep_search_triage(JOBS[0])
+    monkeypatch.setenv('SCORECARD_MEASURE_IN', str(tmp_path / 'a'))
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'b'))
+    job = JOBS[0]
+    if what == 'fingerprint':
+        monkeypatch.setenv('SCORECARD_MEASURE_FP', 'fp-two')
+    elif what == 'light curve':
+        syn_stars[1]['f'] = syn_stars[1]['f'] * (1 + 1e-9)
+    elif what == 'direction':
+        job = (1, True, None)
+    elif what == 'flag':                                  # the flags are set from the cutoff file when it is loaded
+        real_cal = sc.current_periodic_cal
+        monkeypatch.setattr(sc, 'current_periodic_cal', lambda: (lambda c: (os.environ.__setitem__('DIPLO_MIRROR', '1'), c)[1])(real_cal()))
+
+    elif what == 'stage':
+        monkeypatch.setattr(sc, 'MEASURE_STAGE_VERSION', 2)
+    calls = []
+    from transit import periodic
+    real = periodic.search
+    monkeypatch.setattr(periodic, 'search', lambda *a, **k: (calls.append(1), real(*a, **k))[1])
+    sc._deep_search_triage(job)
+    assert calls, f'a changed {what} must be measured again'
+
+
+@pytest.mark.parametrize('damage', ['garbage', 'other key', 'no rows'])
+def test_a_saved_file_that_does_not_check_out_is_measured(syn_stars, tmp_path, monkeypatch, damage):
+    monkeypatch.setenv('SCORECARD_MEASURE_FP', 'fp-one')
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'a'))
+    sc._deep_search_triage(JOBS[0])
+    f = tmp_path / 'a' / os.listdir(tmp_path / 'a')[0]
+    d = json.load(open(f))
+    open(f, 'w').write({'garbage': '{"rows": [', 'other key': json.dumps(dict(d, key='x' * 32)),
+                        'no rows': json.dumps(dict(d, rows='none'))}[damage])
+    monkeypatch.setenv('SCORECARD_MEASURE_IN', str(tmp_path / 'a'))
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'b'))
+    calls = []
+    from transit import periodic
+    real = periodic.search
+    monkeypatch.setattr(periodic, 'search', lambda *a, **k: (calls.append(1), real(*a, **k))[1])
+    assert sc._deep_search_triage(JOBS[0]) == _old_triage(JOBS[0]) and calls
+
+
+def test_no_fingerprint_means_nothing_saved_or_reused(syn_stars, tmp_path, monkeypatch):
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'a'))
+    sc._deep_search_triage(JOBS[0])
+    assert not (tmp_path / 'a').exists()
+
+
+def test_verify_mode_measures_anyway_and_says_whether_reuse_would_have_matched(syn_stars, tmp_path, monkeypatch):
+    monkeypatch.setenv('SCORECARD_MEASURE_FP', 'fp-one')
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'a'))
+    sc._deep_search_triage(JOBS[0])
+    monkeypatch.setenv('SCORECARD_MEASURE_IN', str(tmp_path / 'a'))
+    monkeypatch.setenv('SCORECARD_MEASURE_OUT', str(tmp_path / 'b'))
+    monkeypatch.setenv('SCORECARD_MEASURE_VERIFY', '1')
+    assert sc._deep_search_triage(JOBS[0]) == _old_triage(JOBS[0])
+    v = [json.load(open(tmp_path / 'b' / f)) for f in os.listdir(tmp_path / 'b') if f.startswith('verify-')]
+    assert len(v) == 1 and v[0]['same_rows'] and v[0]['same_judged']

@@ -617,9 +617,114 @@ def fast(procs=4):
 
 
 # ---------------------------------------------------------------- deep tier: real light curves (lccache / MAST)
+# ---- measuring stage of a deep job, and what is saved from it (9 Dec 2026, derek/diplo "reuse what a change can't touch")
+# A deep job = load the star -> MEASURE (search, measure each dip, mark copies) -> JUDGE (compare each dip with the newest
+# cutoffs). Judging takes seconds; measuring takes minutes. With SCORECARD_MEASURE_FP set (DIPLO's workflow gives it:
+# scripts/measure_fingerprint.py there, a hash of the code measuring can reach), each job's measured dips are saved under
+# a name made from a hash of everything measuring depends on: the light curve and star row as actually read, the
+# environment switches the cutoff file sets, the job's direction, this stage version and that code fingerprint. A job
+# whose hash is already saved (SCORECARD_MEASURE_IN: folders separated by ':') is not measured again: the saved dips are
+# judged with today's cutoffs. Dips are judged from their saved form in BOTH cases (measured now, or read back), so the
+# two paths cannot differ. Any doubt (no fingerprint, a file that does not read, a key that differs) = measure.
+# SCORECARD_MEASURE_VERIFY=1 measures anyway and writes down whether the saved dips and the judged result were the same
+# (verify.jsonl in SCORECARD_MEASURE_OUT): used to prove the reuse on past releases, never in the real run.
+MEASURE_STAGE_VERSION = 1
+MEASURE_FLAGS = ('DIPLO_MIRROR', 'DIPLO_EXACT_MATH', 'DIPLO_KEEP_DEEP_DIPS')    # set from the cutoff file by gates.load
+
+
+def _hash_value(h, v):
+    if isinstance(v, np.ndarray):
+        a = np.ascontiguousarray(v)
+        h.update(f'nd:{a.dtype.str}:{a.shape}:'.encode()); h.update(a.tobytes())
+    elif isinstance(v, dict):
+        h.update(b'{')
+        for k in sorted(v, key=str):
+            h.update(repr(k).encode()); _hash_value(h, v[k])
+        h.update(b'}')
+    elif isinstance(v, (list, tuple)):
+        h.update(f'{type(v).__name__}['.encode())
+        for x in v:
+            _hash_value(h, x)
+        h.update(b']')
+    elif isinstance(v, (float, np.floating)):
+        h.update(b'f:' + float(v).hex().encode())
+    else:
+        h.update(f'{type(v).__name__}:{v!r}'.encode())
+
+
+def measure_key(L, st, invert, fp):
+    """The name a job's measured dips are saved under, or None when nothing may be saved or reused (no fingerprint)."""
+    if not fp:
+        return None
+    import hashlib
+    h = hashlib.sha256(f'stage{MEASURE_STAGE_VERSION}|{fp}|{bool(invert)}|'.encode())
+    for k in MEASURE_FLAGS:
+        h.update(f'{k}={os.environ.get(k)}|'.encode())
+    _hash_value(h, L); _hash_value(h, st)
+    return h.hexdigest()[:32]
+
+
+def _measure_stage(L, st, invert):
+    """Search, measure every peak, mark copies: everything before the cutoffs. Returns [{vet, dup_of}]."""
+    from transit import pipeline, periodic, vet
+    res = periodic.search(L, st, invert=invert)
+    prepped = periodic.prep(L, invert=invert, star=st)
+    sig = [dict(vet=vet.measure(L, st, pk, prepped=prepped, invert=invert)) for pk in res['peaks']]
+    pipeline.mark_duplicates(sig, prepped[0])
+    return [dict(vet=d['vet'], dup_of=d['dup_of']) for d in sig]
+
+
+def _plain(o):
+    """numpy values as the plain Python value they are (True stays True, 3 stays 3), for the saved form."""
+    if isinstance(o, np.bool_):
+        return bool(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.floating):
+        return float(o)
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    raise TypeError(f'{type(o).__name__} is not saved')       # never guess: the job is reported not measured
+
+
+def _saved_form(rows):
+    """What goes to disk and what is judged: the rows as plain JSON values (NaN stays NaN)."""
+    return json.loads(json.dumps(rows, default=_plain))
+
+
+def _read_measured(key):
+    for d in filter(None, os.environ.get('SCORECARD_MEASURE_IN', '').split(':')):
+        r = _read_saved(os.path.join(d, key + '.json'))
+        if r and r.get('key') == key and r.get('stage') == MEASURE_STAGE_VERSION and isinstance(r.get('rows'), list):
+            return r['rows']
+    return None
+
+
+def _write_measured(key, rows):
+    out = os.environ.get('SCORECARD_MEASURE_OUT')
+    if not out or not key:
+        return
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, key + '.json')
+    with open(path + '.tmp', 'w') as fh:
+        json.dump(dict(key=key, stage=MEASURE_STAGE_VERSION, rows=rows), fh)
+    os.replace(path + '.tmp', path)
+
+
+def _judge(rows, st, cal):
+    """The cutoffs part: one dict per dip, as a deep job has always returned them."""
+    out = []
+    for d in rows:
+        ok, res = quality_pass(d['vet'], st, cal)
+        out.append(dict(P=d['vet']['P'], ok=bool(ok), verdict=res.verdict, dup_of=d['dup_of'],
+                        # nonpass: every gate that did not pass (not only the first), for tools/gate_coverage.py (6 Dec 2026)
+                        nonpass={g: o for g, o, _, _ in res.outcomes if o != 'pass' and g not in KNOWN_GATES}))
+    return out
+
+
 def _deep_search_triage(args):
     tic, invert, inj = args
-    from transit import pipeline, data, periodic, inject  # noqa: F401
+    from transit import data, inject  # noqa: F401
     cal = current_periodic_cal()
     try:
         L = data.load(tic); st = data.star(tic)
@@ -627,19 +732,25 @@ def _deep_search_triage(args):
             L = inject.transit(L, **inj)
         elif inj:
             L = inject.periodic(L, *inj)
-        res = periodic.search(L, st, invert=invert)
-        prepped = periodic.prep(L, invert=invert, star=st)
-        from transit import vet
-        out = []
-        sig = [dict(vet=vet.measure(L, st, pk, prepped=prepped, invert=invert)) for pk in res['peaks']]
-        for d in sig:
-            d['ok'], d['res'] = quality_pass(d['vet'], st, cal)
-        pipeline.mark_duplicates(sig, prepped[0])
-        for d in sig:
-            # nonpass: every gate that did not pass (not only the first), for tools/gate_coverage.py (6 Dec 2026)
-            out.append(dict(P=d['vet']['P'], ok=bool(d['ok']), verdict=d['res'].verdict, dup_of=d['dup_of'],
-                            nonpass={g: o for g, o, _, _ in d['res'].outcomes if o != 'pass' and g not in KNOWN_GATES}))
-        return dict(tic=tic, signals=out)
+        key = measure_key(L, st, invert, os.environ.get('SCORECARD_MEASURE_FP'))
+        rows = _read_measured(key) if key else None
+        if rows is not None and os.environ.get('SCORECARD_MEASURE_VERIFY') == '1':
+            fresh = _saved_form(_measure_stage(L, st, invert))
+            verify = dict(tic=tic, key=key, same_rows=fresh == rows,
+                          same_judged=_judge(fresh, st, cal) == _judge(rows, st, cal))
+            out = os.environ.get('SCORECARD_MEASURE_OUT')
+            if out:
+                os.makedirs(out, exist_ok=True)
+                with open(os.path.join(out, f'verify-{key}.json'), 'w') as fh:
+                    json.dump(verify, fh)
+            rows = fresh
+            _write_measured(key, rows)
+        elif rows is None:
+            rows = _saved_form(_measure_stage(L, st, invert))
+            _write_measured(key, rows)
+        else:
+            _write_measured(key, rows)                # kept for the next run too (it takes only the newest runs' files)
+        return dict(tic=tic, signals=_judge(rows, st, cal))
     except Exception as e:
         return dict(tic=tic, error=repr(e)[:300])
 
