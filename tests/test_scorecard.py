@@ -417,7 +417,7 @@ def test_anything_different_is_measured(syn_stars, tmp_path, monkeypatch, what):
         job = (1, True, None)
     elif what == 'flag':                                  # the flags are set from the cutoff file when it is loaded
         real_cal = sc.current_periodic_cal
-        monkeypatch.setattr(sc, 'current_periodic_cal', lambda: (lambda c: (os.environ.__setitem__('DIPLO_MIRROR', '1'), c)[1])(real_cal()))
+        monkeypatch.setattr(sc, 'current_periodic_cal', lambda: (lambda c: (os.environ.__setitem__('DIPLO_MIRROR', 'changed'), c)[1])(real_cal()))
 
     elif what == 'stage':
         monkeypatch.setattr(sc, 'MEASURE_STAGE_VERSION', 2)
