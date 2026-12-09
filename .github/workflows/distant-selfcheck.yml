@@ -2,6 +2,9 @@ name: distant self-check
 # Hunt Q-0128: measures the distant-object linker on public DECam catalogue data (known objects,
 # scrambled nights, planted fakes). Hand-started only; no CI scope impact.
 on:
+  push:   # temporary: lets the workflow be tried on this branch before it is on main (remove before the PR)
+    branches: [claude/project-thread-cx6x0u]
+    paths: ['.github/workflows/distant-selfcheck.yml']
   workflow_dispatch:
     inputs:
       nulls_hits15: {description: "scrambled-night runs on the HiTS test field", default: "20"}
@@ -22,9 +25,9 @@ jobs:
       - run: pip install numpy scipy astropy
       - name: Run self-check
         env:
-          NULLS: ${{ matrix.field == 'hits15' && inputs.nulls_hits15 || inputs.nulls_cena18 }}
+          NULLS: ${{ matrix.field == 'hits15' && (inputs.nulls_hits15 || '20') || (inputs.nulls_cena18 || '3') }}
           DISTANT_CACHE: ${{ runner.temp }}/distant-cache
-        run: python -m tools.distant.selfcheck_run --field ${{ matrix.field }} --nulls "$NULLS" --fakes ${{ inputs.fakes }} --out out
+        run: python -m tools.distant.selfcheck_run --field ${{ matrix.field }} --nulls "$NULLS" --fakes ${{ inputs.fakes || '3' }} --out out
       - uses: actions/upload-artifact@v4
         with:
           name: selfcheck-${{ matrix.field }}
