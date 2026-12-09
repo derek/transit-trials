@@ -142,14 +142,14 @@ def hunts(tt_dir, today):
         except OSError:
             continue
         tid = d.rsplit('/', 1)[1]
-        date = sh('git', 'log', '-1', '--format=%cI', '--', f'searches/{tid}', cwd=tt_dir).strip()[:10]
-        if not date or date < today:
+        date = sh('git', 'log', '-1', '--format=%cI', '--', f'searches/{tid}', cwd=tt_dir).strip()
+        if not date or dt.datetime.fromisoformat(date) < dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24):
             continue
         m = re.search(r'^#\s+(.*)$', txt, re.M)
         title = re.sub(r'^TTS-\d{4}\s*[:.-]\s*', '', m.group(1).strip()) if m else ''
         r = re.search(r'\*\*(.+?)\*\*', txt, re.S)
         res = re.sub(r'\s+', ' ', r.group(1)).strip() if r else ''
-        rows.append(dict(id=tid, what=title[:160], date=date, result=res[:240],
+        rows.append(dict(id=tid, what=title[:160], date=date[:10], result=res[:240],
                          url=f'https://github.com/{TT}/tree/main/searches/{tid}'))
     rows.sort(key=lambda r: r['id'], reverse=True)
 
