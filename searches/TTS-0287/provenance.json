@@ -1,0 +1,27 @@
+{
+ "calibration": {},
+ "command": [
+  "python3",
+  "searches/TTS-0287/scripts/s04_signals.py"
+ ],
+ "diplo_release": null,
+ "gaia": "ESA Gaia DR4 TAP and bulk files",
+ "git_dirty": true,
+ "git_sha": "f818166fdf51486bbe85da71b9eba8eb1ab174d5",
+ "inputs": {
+  "searches/TTS-0287/data/neigh_real.json": "3dac757482e38044480a46ad6d91a229c8c89c47d015c380bd8cce1198f8cc32",
+  "searches/TTS-0287/data/rv_search.json": "39961ae21266c62544f74505b620900784cfb1b5432fb1d52b3a17ab6b4b35cd",
+  "searches/TTS-0287/data/signals.json": "c834dccb243102015e0116f06c46059225e34e95bcc4fb6ea93491183201cad1"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-orbit-star-neighbours-40pc",
+ "unmeasured": 113,
+ "utc": "2026-12-09T18:07:10Z"
+}

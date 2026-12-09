@@ -6949,6 +6949,27 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are multiple-star groups"}
   completeness: "89 pairs have too few velocity visits to grade; the 38 shifted-sky control pairs gave 0 bound but only 20 could be graded; list hits were not hand-matched. Source: searches/TTS-0284/README.md"
   source: searches/TTS-0284/
+- id: tts0287-orbit-star-neighbours-pilot-2026-12-09
+  number: TTS-0287
+  name: Q-0130 pilot, neighbours of nearby Gaia orbit stars tested for hidden companions
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A pilot of the next Swarm step: stars within 40 pc that Gaia already has an orbit for, and their co-moving neighbours tested by us for hidden companions.
+    why: Swarm-type pairs need Gaia to have solved both stars; testing neighbours ourselves removes that limit.
+    how: We found every Gaia star within 150 arcsec that shares the orbit star's distance and motion, then ran a blind period search on its per-visit radial velocities, with 300 shuffled copies of the data as the control.
+  sample: 1,969 Gaia DR4 orbit stars closer than 40 pc and their 274 co-moving neighbours brighter than G = 13
+  result: "19 of 161 graded neighbours (12%) show a velocity period beating all shuffled copies; 13 repeat an orbit Gaia has already solved, 5 are in none of Gaia's orbit tables. Those 5 are leads only: Unconfirmed signals."
+  funnel:
+    - {label: Stars searched, n: 1969, note: Gaia orbit stars closer than 40 pc}
+    - {label: Co-moving neighbours found, n: 274, note: "1 per shifted sky in the control"}
+    - {label: Neighbours graded by velocity search, n: 161, note: "113 unmeasured"}
+    - {label: Neighbours with a period signal, n: 19, note: "13 match Gaia's own orbit"}
+    - {label: Signals not in Gaia orbit tables, n: 5, note: "leads, not detections"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are stellar companions"}
+  completeness: "Only 2 shifted skies run (1 neighbour each, neither gradable), so the velocity search's false-alarm rate rests on the per-star shuffles; 113 neighbours unmeasured. Source: searches/TTS-0287/README.md"
+  source: searches/TTS-0287/
 - id: tts0262-swarm-prior-art-2026-12-08
   number: TTS-0262
   name: Prior-art check of the 50 Swarm groups
