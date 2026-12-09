@@ -6970,6 +6970,27 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are stellar companions"}
   completeness: "Only 2 shifted skies run (1 neighbour each, neither gradable), so the velocity search's false-alarm rate rests on the per-star shuffles; 113 neighbours unmeasured. Source: searches/TTS-0287/README.md"
   source: searches/TTS-0287/
+- id: tts0290-neighbour-leads-vetting-2026-12-09
+  number: TTS-0290
+  name: Vetting the 5 neighbour leads of TTS-0287
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: The five neighbours of nearby Gaia orbit stars that showed a velocity period in none of Gaia's orbit tables, put through the Swarm speed tests and our own orbit refit.
+    why: A velocity signal on a neighbour is only interesting as a hidden companion in a bound system if the neighbour really belongs to the orbit star.
+    how: We ran the all-visits and clean-visit speed tests and refitted each neighbour's per-visit positions from scratch with shuffled copies.
+  sample: 5 neighbours from TTS-0287 and their orbit stars (10 Gaia DR4 stars)
+  result: "None of the 5 is shown bound to its orbit star: 1 is not bound, 1 unsettled, 3 could not be tested. One (Gaia 1937497512876953472) stays a lead with two independent signals. All stay Unconfirmed signals."
+  funnel:
+    - {label: Stars searched, n: 10, note: "5 neighbours and their orbit stars"}
+    - {label: Speed test could grade, n: 2, note: "3 unmeasured"}
+    - {label: Shown not bound, n: 1}
+    - {label: Shown bound, n: 0}
+    - {label: Leads kept, n: 1, note: "unsettled speed test, orbit found in positions"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are stellar companions"}
+  completeness: "Few velocity visits; astrometry refits unreliable for stars with high RUWE or a bright neighbour a few arcsec away; 5 stars is a small sample. Source: searches/TTS-0290/README.md"
+  source: searches/TTS-0290/
 - id: tts0262-swarm-prior-art-2026-12-08
   number: TTS-0262
   name: Prior-art check of the 50 Swarm groups

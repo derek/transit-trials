@@ -1,0 +1,309 @@
+[
+ {
+  "id": "LEAD-01",
+  "star_a": "1937497444158985344",
+  "star_b": "1937497512876953472",
+  "stars_solid": 2,
+  "stars_possible": 3,
+  "stars_possible_unmerged": 3,
+  "a": {
+   "companions": [
+    {
+     "period": 6.01,
+     "gaia_significance": 5.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.9307599,
+     null,
+     0.6921382,
+     4.230121
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4.092,
+     "gaia_significance": 0.0,
+     "status": "POSSIBLE",
+     "why": "our blind velocity search (TTS-0287)",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 57.4,
+   "proj_au": 2014,
+   "dist_pc": 35.1,
+   "parallax_sigma": 0.52,
+   "dv_tan": 1.23,
+   "v_esc": 1.33,
+   "deblended": [
+    0.0,
+    0.13
+   ]
+  },
+  "grade": "Not settled"
+ },
+ {
+  "id": "LEAD-02",
+  "star_a": "2055671339023893248",
+  "star_b": "2055671545182327680",
+  "stars_solid": 3,
+  "stars_possible": 3,
+  "stars_possible_unmerged": 3,
+  "a": {
+   "companions": [
+    {
+     "period": 75.72,
+     "gaia_significance": 47.5,
+     "status": "SOLID",
+     "why": "Gaia significance 48 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.49647143,
+     0.45602757,
+     0.42747593,
+     0.48553643
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 5.328,
+     "gaia_significance": 0.0,
+     "status": "POSSIBLE",
+     "why": "our blind velocity search (TTS-0287)",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {},
+  "grade": "Not settled"
+ },
+ {
+  "id": "LEAD-03",
+  "star_a": "571730107822456960",
+  "star_b": "571729798584813312",
+  "stars_solid": 3,
+  "stars_possible": 3,
+  "stars_possible_unmerged": 3,
+  "a": {
+   "companions": [
+    {
+     "period": 1138.81,
+     "gaia_significance": 2267.2,
+     "status": "SOLID",
+     "why": "Gaia significance 2267 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2429028,
+     0.6093299,
+     0.5934376,
+     0.62537336
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1853.739,
+     "gaia_significance": 0.0,
+     "status": "POSSIBLE",
+     "why": "our blind velocity search (TTS-0287)",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 45.68,
+   "proj_au": 1820,
+   "dist_pc": 39.8,
+   "parallax_sigma": 1.71,
+   "dv_tan": 2.38,
+   "v_esc": 1.4,
+   "deblended": [
+    0.0,
+    0.13
+   ]
+  },
+  "grade": "Doubtful: bound_sideways"
+ },
+ {
+  "id": "LEAD-04",
+  "star_a": "6093381394034220544",
+  "star_b": "6093381604489726848",
+  "stars_solid": 3,
+  "stars_possible": 3,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 0.25,
+     "gaia_significance": 73.8,
+     "status": "SOLID",
+     "why": "Gaia significance 74 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.26376712,
+     0.25421464,
+     0.23911408,
+     0.27236643
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 5.351,
+     "gaia_significance": 0.0,
+     "status": "POSSIBLE",
+     "why": "our blind velocity search (TTS-0287)",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 5.64,
+   "proj_au": 96,
+   "dist_pc": 17.0,
+   "parallax_sigma": 6.85,
+   "dv_tan": 2.18,
+   "v_esc": 6.08,
+   "deblended": [
+    0.0
+   ]
+  },
+  "grade": "Doubtful: same_distance"
+ },
+ {
+  "id": "LEAD-05",
+  "star_a": "6536153940554895872",
+  "star_b": "6536153970619060864",
+  "stars_solid": 3,
+  "stars_possible": 3,
+  "stars_possible_unmerged": 3,
+  "a": {
+   "companions": [
+    {
+     "period": 2262.13,
+     "gaia_significance": 36.9,
+     "status": "SOLID",
+     "why": "Gaia significance 37 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.12947083,
+     null,
+     0.037992664,
+     0.09697165
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1.54,
+     "gaia_significance": 0.0,
+     "status": "POSSIBLE",
+     "why": "our blind velocity search (TTS-0287)",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 11.04,
+   "proj_au": 349,
+   "dist_pc": 31.6,
+   "parallax_sigma": 4.27,
+   "dv_tan": 2.82,
+   "v_esc": 3.19,
+   "deblended": [
+    0.25,
+    0.14
+   ]
+  },
+  "grade": "Doubtful: same_distance"
+ }
+]
