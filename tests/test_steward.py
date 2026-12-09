@@ -265,6 +265,16 @@ def test_chore_and_docs_prs_never_count_as_in_flight():
     assert steward.housekeeping(pr(1, title='docs(ideas): x')) and not steward.housekeeping(pr(1, title='fix: y'))
 
 
+def test_held_draft_takes_no_science_slot():
+    files = {157: ['docs/ideas/peel.md', 'tools/x.py']}
+    held = pr(157, title='feat: Peel', draft=True, labels=['hold'])
+    assert 'docs/ideas/peel.md' not in steward.in_flight(all_ideas(), [held], files, {}, SHIPPED, NOW)
+    draft = pr(157, title='feat: Peel', draft=True)
+    assert 'docs/ideas/peel.md' in steward.in_flight(all_ideas(), [draft], files, {}, SHIPPED, NOW)
+    ready_held = pr(157, title='feat: Peel', labels=['hold'])
+    assert 'docs/ideas/peel.md' in steward.in_flight(all_ideas(), [ready_held], files, {}, SHIPPED, NOW)
+
+
 def test_ignored_pr_is_not_nudged():
     prs = [('derek/transit-trials', pr(449, hours=30))]
     checks = {'derek/transit-trials': {449: 'failure'}}
@@ -463,3 +473,9 @@ def test_release_pr_held_for_docs_only_is_not_nudged():
     assert not steward.held_release(real)
     assert steward.stuck('derek/diplo', real, [], 'none', NOW).startswith('release pull request: no check')
     assert not steward.held_release(dict(docs, body=''))                                  # unknown body: not held
+
+
+def test_start_skips_idea_whose_pull_request_is_a_held_draft():
+    held = pr(157, title='feat: Peel', draft=True, labels=['hold'])
+    rep = steward.build_report(ROADMAP, all_ideas(), SHIPPED, [('derek/diplo', held)], {'derek/diplo': {157: ['docs/ideas/peel.md', 'tools/x.py']}}, {}, [], {}, NOW)
+    assert 'docs/ideas/peel.md' not in [x['idea'] for x in rep['start']]

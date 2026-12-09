@@ -31,6 +31,8 @@ It is two parts:
 | REVISIT | a finding linked to a shelved idea was seen again | tells the coordinator (whether to redesign is its call) |
 | NEW IDEA | a hunt finding (`hunts/findings/F-NNNN.md`) is open, seen in 2 or more searches, about DIPLO, and no idea file names it in `findings:` | opens a pull request adding the idea file (one per hour) |
 
+A pull request that is a draft with the `hold` label is parked on purpose and takes no slot (Derek, 9 Dec 2026: Calendar #245, the Kepler reader #237).
+
 "In flight" means a science idea that has not shipped and is on the Now list, has its `pr:` open, is edited by an
 open pull request that changes code, cutoffs or tests and is not a release, chore, docs, ci, test or deps pull request
 (by its title), or was started by the steward in the last 7 days (until its pull request opens). A science pull
