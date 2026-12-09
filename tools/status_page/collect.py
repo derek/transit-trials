@@ -147,8 +147,10 @@ def hunts(tt_dir, today):
             continue
         m = re.search(r'^#\s+(.*)$', txt, re.M)
         title = re.sub(r'^TTS-\d{4}\s*[:.-]\s*', '', m.group(1).strip()) if m else ''
-        r = re.search(r'\*\*(.+?)\*\*', txt, re.S)
-        res = re.sub(r'\s+', ' ', r.group(1)).strip() if r else ''
+        # first bold phrase that is a real sentence (skips "In plain words." and short headings)
+        res = next((re.sub(r'\s+', ' ', b).strip() for b in re.findall(r'\*\*(.+?)\*\*', txt, re.S)
+                    if len(b) > 30 and not b.lower().startswith('in plain words')), '')
+        res = re.sub(r'^Result:\s*', '', res)
         rows.append(dict(id=tid, what=title[:160], date=date[:10], result=res[:240],
                          url=f'https://github.com/{TT}/tree/main/searches/{tid}'))
     rows.sort(key=lambda r: r['id'], reverse=True)
