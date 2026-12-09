@@ -130,12 +130,27 @@ def science(dp_dir):
 
 
 def hunts(tt_dir, today):
+    # one line per search from each folder's own README (its title and first bold result sentence), dated by the
+    # folder's newest commit; the newest 25 folders are looked at
+    # a shallow clone dates every untouched folder by its boundary commit: deepen to 3 days, best effort
+    sh('git', 'fetch', '-q', '--shallow-since=' + (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)).strftime('%Y-%m-%d'), 'origin', 'main', cwd=tt_dir, check=False)
     rows = []
-    for line in open(f'{tt_dir}/searches/README.md'):
-        m = re.match(r"\| \[`(TTS-\d+)/`\]\(.*?\) \| (.*?) \| (\d{4}-\d\d-\d\d) \| (.*?) \|", line)
-        if m and m.group(3) >= today:
-            rows.append(dict(id=m.group(1), what=m.group(2), date=m.group(3), result=m.group(4)[:240],
-                             url=f'https://github.com/{TT}/tree/main/searches/{m.group(1)}'))
+    for d in sorted(glob.glob(f'{tt_dir}/searches/TTS-[0-9][0-9][0-9][0-9]'))[-25:]:
+        p = f'{d}/README.md'
+        try:
+            txt = open(p, encoding='utf-8').read(6000)
+        except OSError:
+            continue
+        tid = d.rsplit('/', 1)[1]
+        date = sh('git', 'log', '-1', '--format=%cI', '--', f'searches/{tid}', cwd=tt_dir).strip()[:10]
+        if not date or date < today:
+            continue
+        m = re.search(r'^#\s+(.*)$', txt, re.M)
+        title = re.sub(r'^TTS-\d{4}\s*[:.-]\s*', '', m.group(1).strip()) if m else ''
+        r = re.search(r'\*\*(.+?)\*\*', txt, re.S)
+        res = re.sub(r'\s+', ' ', r.group(1)).strip() if r else ''
+        rows.append(dict(id=tid, what=title[:160], date=date, result=res[:240],
+                         url=f'https://github.com/{TT}/tree/main/searches/{tid}'))
     rows.sort(key=lambda r: r['id'], reverse=True)
 
     def count(folder, status):
