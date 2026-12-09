@@ -2593,6 +2593,44 @@
   completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 0/100 (under 3.7%), 4 Re 7/100 (3.4-13.7%),
     6 Re 24/100 (16.7-33.2%). Source: searches/TTS-0095/numbers.json'
   source: searches/TTS-0095/README.md
+- id: single-transit-k-dwarfs-s8
+  number: TTS-0277
+  name: Single transits around K dwarfs (slice 8, next 400 brightest)
+  date: 2026-12-09
+  kind: planets
+  sample: The next 400 brightest K dwarfs (orange stars a little smaller and cooler than the Sun) within 150 parsecs
+    with at least 10 TESS sectors, from planet run 3's list, searched for one lone dip from a long-period planet
+  result: 'Clean negative. No single dip passed every vetting test and stood above the cutoff (24.5 under 6 hours, 15.82
+    for 6 hours and longer). Three real dips passed every test, all far below it (the strongest scored 9.43). The search
+    is weak for small planets: 17 in 100 fake 6-Earth-radius transits were recovered and none of the 2-, 3- or 4-Earth-radius ones'
+  intro:
+    what: >-
+      Single transits around K dwarfs, orange stars a little smaller and cooler than the Sun. A planet on a
+      long orbit crosses its star so rarely that TESS often catches only one dip. This eighth slice took the
+      next 400 brightest on our list.
+    why: >-
+      Our usual searches need two or three repeating dips, so they miss these planets. On a smaller star the
+      same planet blocks a bigger share of the light, so its dip is easier to see.
+    how: >-
+      We scan each light curve for a single dip lasting 2 to 15 hours, then run cheap tests that throw out
+      impostors: known planets, camera-wide disturbances, gaps, asteroids and neighbouring stars. The same
+      search on an upside-down copy sets the cutoff, and fake planets planted in the data show what can be found.
+  funnel:
+  - label: Stars searched
+    n: 400
+    note: real and upside-down; 0 unmeasured
+  - label: Dips found
+    n: 1685
+    note: score above 7; upside-down copy 1,551 bumps
+  - label: Passed every vetting test
+    n: 3
+    note: 'upside-down copy: 7; the strongest real dip (TIC 237932905, 15 h, 0.11%) scored 9.43'
+  - label: Above the cutoff
+    n: 0
+    note: cutoffs 24.5 under 6 h and 15.82 for 6 h and longer (version 4 rules, for a 400-star search)
+  completeness: 'Fake single transits recovered: 2 Re 0/100 (under 3.7%), 3 Re 0/100 (under 3.7%), 4 Re 0/100 (under 3.7%),
+    6 Re 17/100 (10.9-25.5%). Source: searches/TTS-0277/numbers.json'
+  source: searches/TTS-0277/README.md
 - id: subgiants-south-cvz-s4
   number: TTS-0096
   name: Long-lasting transits around bright subgiants, southern continuous-viewing zone (slice 4, next 32)
