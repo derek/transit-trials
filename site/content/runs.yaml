@@ -7265,3 +7265,25 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "Planted 1-4 Earth-radius fakes: 5 of 160 found (3%, 95% range 1-7%), 0 pass the tests. Every brightness bin under 1 in 4, so all 94 stars are unmeasured for small planets. Source: searches/TTS-0275/data/inject_table.csv"
   source: searches/TTS-0275/README.md
+- id: known-giants-transit-trend-tts0274
+  number: TTS-0274
+  name: "Do known giants' transits change slowly? First 40 bright TOIs"
+  date: 2026-12-09
+  kind: stars
+  sample: "The 40 brightest known giant-planet candidates (TOIs, radius over 8 Earth radii, period under 30 days) with 8 or more TESS sectors"
+  result: "No candidate. 16 of 40 had enough years to measure; none shows a duration trend above 3 sigma (largest 1.7). 4 show a depth-only trend above 3 sigma (about 1 expected by chance), likely instrumental and unvetted. 24 unmeasured."
+  intro:
+    what: >-
+      A check whether the dips of known hot and warm Jupiters slowly change in length or depth from year to year.
+    why: >-
+      A slow change could mean a hidden companion is tugging on the planet's orbit.
+    how: >-
+      We fitted each year of TESS data separately, then checked the method on planted constant dips at other phases and on planted lengthening dips.
+  funnel:
+    - {label: Stars searched, n: 40, note: "40 brightest TOIs with 8+ sectors; all have a TESS-SPOC light curve"}
+    - {label: Measured (3+ years with 3+ transits each), n: 16, note: "24 unmeasured: only 1-2 usable years"}
+    - {label: Duration trend above 3 sigma, n: 0, note: "largest 1.7 sigma; control 2 of 48 above 3 sigma"}
+    - {label: Depth-only trend above 3 sigma, n: 4, note: "control 3 of 48; duration unchanged; unvetted, probably instrumental"}
+    - {label: Planet candidates, n: 0, note: "none; these are already-known candidates"}
+  completeness: "Planted dips whose length grows 10% a year: 45 of 48 recovered above 3 sigma (94%, 95% range 83-98%). Source: searches/TTS-0274/data/results.json"
+  source: searches/TTS-0274/README.md
