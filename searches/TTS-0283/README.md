@@ -16,6 +16,9 @@ The cut and the flag check are Seth Ruble's ideas, from his independent check of
 - **SWM-009** (the pair Ruble checked): 10 and 12 clean visits, line-of-sight gap 2.56 ± 0.80 km/s (TTS-0259: 2.74 ± 0.61; Ruble's strict cut: 2.64 ± 0.68 from 9 and 10 visits). Unsettled in all three.
 - **Motion-correction flag:** it is all-or-nothing per star in this sample. 18 of 35 pairs with velocities on both stars have it on one star only, 17 have it the same on both, 15 are unmeasured. Among the 19 pairs the strict cut could grade, 9 are lopsided (7 not bound, 2 unsettled). Ruble estimates the effect at up to about 0.6 km/s for SWM-009; we have not measured it for the others, so a lopsided pair with a gap within about 1 km/s of its limit should be read as less certain.
 
+## Grades
+By the rule TTS-0259 used (a group that a speed test finds not bound is doubtful), two groups change grade: **SWM-006** (was "holds in the cheap tests") and **SWM-024** (was "not settled") are now doubtful. The catalogue stands at 11 that hold in the cheap tests, 22 doubtful, 17 not settled. Updated table: `data/swarm_catalog_v3.csv` (both speed-test verdicts, clean-visit counts, the motion-correction flag and the new grade).
+
 ## Limits
 - The 1.8 arcsec across-scan limit was chosen by Ruble for a 3.45 arcsec pair; we applied it unchanged to pairs up to 30 arcsec apart. It removed only 33 visits, so the flags do most of the work.
 - Clean flags do not prove a visit has no light from the neighbour.
