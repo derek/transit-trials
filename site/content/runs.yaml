@@ -7367,3 +7367,25 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "A one-star frequency analysis; no planted fakes and no pixel test ran. Source: searches/TTS-0278/data/analysis.json"
   source: searches/TTS-0278/README.md
+
+- id: spotted-reddwarfs-catalogue-tts0279
+  number: TTS-0279
+  name: "Two spotted red dwarfs: are TIC 233580770 and TIC 353873238 on any variable-star list?"
+  date: 2026-12-09
+  kind: stars
+  sample: "Two small red stars with 0.37 and 0.48 day brightness waves, noted in TTS-0019 and TTS-0020 (curiosities C-0002, C-0003)"
+  result: "Unlisted: neither is on a variable-star list that answered. TIC 233580770 appears only as raw brightness measurements (no period or type); the all-catalogue sweep for TIC 353873238 timed out (unmeasured). No candidate."
+  intro:
+    what: >-
+      A look-up of two small red stars that brighten and dim every 9 and 11 hours, to see whether any star catalogue already lists them.
+    why: >-
+      A regular variable that no list has is a small curiosity; a listed one needs no more attention.
+    how: >-
+      We ran the all-catalogue sweep (every VizieR catalogue, SIMBAD, Gaia binary-orbit tables) within 5 arcseconds of each star.
+  funnel:
+    - {label: Stars searched, n: 2, note: "TIC 233580770 and TIC 353873238"}
+    - {label: Listed as a variable or eclipsing pair, n: 0, note: "only raw brightness tables list TIC 233580770; TIC 353873238 unlisted where measured"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "A catalogue look-up only; no planted fakes ran. The all-VizieR sweep for TIC 353873238 and ZTF, ASAS-SN and ATLAS lists are unmeasured. Source: searches/TTS-0279/data/prefilter.csv"
+  source: searches/TTS-0279/README.md
+
