@@ -241,6 +241,11 @@ the used-versus-lightly-touched rule below. 192 confirmed planets (112 lightly t
 named) and 69 false positives, in groups `giant`, `small` and `multi` with ten grades each per mode
 ([GRADING.md](../searches/TTS-0231/GRADING.md)). Only the `giant` group has the stars to show a small change.
 
+Then **fresh blind set F** ([TTS-0271](../searches/TTS-0271/README.md), 9 Dec 2026): the first set from outside the TESS list.
+386 sealed Kepler objects (186 confirmed planets, 200 false positives) and an open 155-star development half, drawn before
+any Kepler reader exists, so the work that builds the reader cannot leak into the exam. About 1,400 planets and 3,300 false
+positives stay undrawn as the supply for later sets. Same reusable grading (ten per group and mode).
+
 ### Reusable grading (from 7 Dec 2026)
 
 **In plain words.** A sealed set used to be spent by one grade. What spends it is not the scoring but people reading
