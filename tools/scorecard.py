@@ -652,15 +652,34 @@ def _hash_value(h, v):
         h.update(f'{type(v).__name__}:{v!r}'.encode())
 
 
-def measure_key(L, st, invert, fp):
+# What the star row holds that measuring never reads: the Gaia look-up (it can fail or differ between runs; the search and
+# the measuring read only the TIC row's size, mass and temperature, and scripts' tests check no measuring code names it).
+STAR_NOT_READ = ('gaia', 'gaia_error')
+
+
+def measure_parts(L, st, invert):
+    """{name: short hash} of every input to measuring, kept in the saved file so a miss can be explained."""
+    import hashlib
+
+    def one(v):
+        h = hashlib.sha256(); _hash_value(h, v); return h.hexdigest()[:10]
+    parts = {f'L.{k}': one(v) for k, v in sorted(L.items(), key=lambda kv: str(kv[0]))}
+    parts.update({f'star.{k}': one(v) for k, v in sorted(st.items(), key=lambda kv: str(kv[0])) if k not in STAR_NOT_READ})
+    parts['invert'] = str(bool(invert))
+    for k in MEASURE_FLAGS:
+        parts[f'env.{k}'] = str(os.environ.get(k))
+    return parts
+
+
+def measure_key(L, st, invert, fp, parts=None):
     """The name a job's measured dips are saved under, or None when nothing may be saved or reused (no fingerprint)."""
     if not fp:
         return None
     import hashlib
-    h = hashlib.sha256(f'stage{MEASURE_STAGE_VERSION}|{fp}|{bool(invert)}|'.encode())
-    for k in MEASURE_FLAGS:
-        h.update(f'{k}={os.environ.get(k)}|'.encode())
-    _hash_value(h, L); _hash_value(h, st)
+    parts = parts or measure_parts(L, st, invert)
+    h = hashlib.sha256(f'stage{MEASURE_STAGE_VERSION}|{fp}|'.encode())
+    for k in sorted(parts):
+        h.update(f'{k}={parts[k]}|'.encode())
     return h.hexdigest()[:32]
 
 
@@ -700,14 +719,14 @@ def _read_measured(key):
     return None
 
 
-def _write_measured(key, rows):
+def _write_measured(key, rows, job=None, parts=None):
     out = os.environ.get('SCORECARD_MEASURE_OUT')
     if not out or not key:
         return
     os.makedirs(out, exist_ok=True)
     path = os.path.join(out, key + '.json')
     with open(path + '.tmp', 'w') as fh:
-        json.dump(dict(key=key, stage=MEASURE_STAGE_VERSION, rows=rows), fh)
+        json.dump(dict(key=key, stage=MEASURE_STAGE_VERSION, job=job, parts=parts, rows=rows), fh, default=_plain)
     os.replace(path + '.tmp', path)
 
 
@@ -732,7 +751,10 @@ def _deep_search_triage(args):
             L = inject.transit(L, **inj)
         elif inj:
             L = inject.periodic(L, *inj)
-        key = measure_key(L, st, invert, os.environ.get('SCORECARD_MEASURE_FP'))
+        fp = os.environ.get('SCORECARD_MEASURE_FP')
+        parts = measure_parts(L, st, invert) if fp else None
+        key = measure_key(L, st, invert, fp, parts)
+        job = [tic, bool(invert), inj if inj is None else json.loads(json.dumps(inj, default=_plain))]
         rows = _read_measured(key) if key else None
         if rows is not None and os.environ.get('SCORECARD_MEASURE_VERIFY') == '1':
             fresh = _saved_form(_measure_stage(L, st, invert))
@@ -744,12 +766,12 @@ def _deep_search_triage(args):
                 with open(os.path.join(out, f'verify-{key}.json'), 'w') as fh:
                     json.dump(verify, fh)
             rows = fresh
-            _write_measured(key, rows)
+            _write_measured(key, rows, job, parts)
         elif rows is None:
             rows = _saved_form(_measure_stage(L, st, invert))
-            _write_measured(key, rows)
+            _write_measured(key, rows, job, parts)
         else:
-            _write_measured(key, rows)                # kept for the next run too (it takes only the newest runs' files)
+            _write_measured(key, rows, job, parts)                # kept for the next run too (it takes only the newest runs' files)
         return dict(tic=tic, signals=_judge(rows, st, cal))
     except Exception as e:
         return dict(tic=tic, error=repr(e)[:300])

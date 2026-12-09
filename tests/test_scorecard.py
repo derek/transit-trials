@@ -463,3 +463,10 @@ def test_verify_mode_measures_anyway_and_says_whether_reuse_would_have_matched(s
     assert sc._deep_search_triage(JOBS[0]) == _old_triage(JOBS[0])
     v = [json.load(open(tmp_path / 'b' / f)) for f in os.listdir(tmp_path / 'b') if f.startswith('verify-')]
     assert len(v) == 1 and v[0]['same_rows'] and v[0]['same_judged']
+
+
+def test_the_gaia_lookup_is_not_part_of_what_measuring_reads(syn_stars):
+    L, st = syn_stars[1], dict(sc.SYN_STAR, tic=1)
+    a = sc.measure_key(L, dict(st, gaia=None, gaia_error='timeout'), False, 'fp')
+    assert a == sc.measure_key(L, dict(st, gaia=dict(x=1)), False, 'fp')
+    assert a != sc.measure_key(L, dict(st, rad=0.5), False, 'fp')
