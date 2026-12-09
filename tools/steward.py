@@ -347,7 +347,7 @@ def apply_finding_changes(changes, tt=ROOT, today=None):
     return len(changes)
 
 
-def to_start(roadmap, ideas, flight, limit=LIMIT, waiting=()):
+def to_start(roadmap, ideas, flight, limit=LIMIT, waiting=(), parked_ideas=()):
     """The Next items to start now, in roadmap order: as many as there are free slots. Items in `waiting` (built,
     waiting to ship) are in flight, so they are never picked, but they do not use a slot."""
     free = limit - len([p for p in flight if p not in waiting])
@@ -355,7 +355,7 @@ def to_start(roadmap, ideas, flight, limit=LIMIT, waiting=()):
         return []
     picks = []
     for stage, what, state, path in ideas_mod.glance(roadmap):
-        if stage != 'Next' or not path or path in flight:
+        if stage != 'Next' or not path or path in flight or path in parked_ideas:
             continue
         i = ideas.get(path)
         if not i or i['kind'] != 'science' or i['status'] in ('released', 'shelved', 'done', 'watch'):
@@ -592,7 +592,11 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
     flight = in_flight(ideas, diplo_prs, pr_files.get('derek/diplo', {}), started, shipped, now)
     waiting = waiting_to_ship(ideas, diplo_prs, pr_files.get('derek/diplo', {}), flight)
     building = len(flight) - len(waiting)
-    starts = to_start(roadmap, ideas, flight, max(LIMIT, building + 1) if rehearse else LIMIT, waiting)
+    held = {pr['number']: pr for pr in diplo_prs if parked(pr)}
+    parked_ideas = {p for p, i in ideas.items() if i.get('pr') in held}
+    for n in held:       # a held draft that edits an idea file parks that idea too: never start it a second time
+        parked_ideas |= {f for f in pr_files.get('derek/diplo', {}).get(n, ()) if f in ideas}
+    starts = to_start(roadmap, ideas, flight, max(LIMIT, building + 1) if rehearse else LIMIT, waiting, parked_ideas)
     nudges = []
     ignore = set((state or {}).get('ignore', []))
     for repo, pr in open_prs:
