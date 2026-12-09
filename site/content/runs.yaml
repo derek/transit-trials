@@ -7302,6 +7302,27 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "Planted noise-sized fakes: 17 of 40 found (43%, 95% range 29-58%), 7 pass the cheap tests (18%, 9-32%). Source: searches/TTS-0276/data/snr_fakes_summary.json"
   source: searches/TTS-0276/README.md
+- id: giants-few-sector-stars-tts0281
+  number: TTS-0281
+  name: "Giant-sized dips on stars with no TESS-SPOC light curve (slice 1)"
+  date: 2026-12-09
+  kind: stars
+  sample: "65 random dwarfs (Tmag 10.5-12.5) from four sky boxes that have only MIT QLP light curves; 1 more was already on a published list"
+  result: "No candidate. One signal rose above the upside-down cutoff and was ruled out as a false alarm by LEO-Vetter. Planted giants: 46 of 60 would be reported (95% range 64-86%)."
+  intro:
+    what: >-
+      A search for repeating giant-planet-sized dips around stars that have no NASA 2-minute light curve, using MIT's QLP light curves.
+    why: >-
+      Giant planets are the signal the search keeps best, and these stars have not been searched before.
+    how: >-
+      We searched each light curve real and upside-down, vetted every peak with the cheap tests, and planted 60 fake giant planets to see how many come back.
+  funnel:
+    - {label: Stars searched, n: 65, note: "of 66 with only a QLP curve; 1 already on a published list"}
+    - {label: Signals above the upside-down cutoff, n: 1, note: "TIC 417449260, 0.818 d, 647 ppm"}
+    - {label: Passed every cheap test, n: 1, note: "same star; deep tests followed"}
+    - {label: Planet candidates, n: 0, note: "LEO-Vetter flagged it as a false alarm"}
+  completeness: "Planted 8-15 Earth-radius fakes: 56 of 60 found by the search (93%, 95% range 84-97%); 46 would be reported (77%, 64-86%). Source: searches/TTS-0281/data/inject_all.jsonl"
+  source: searches/TTS-0281/README.md
 - id: young-stars-qlp-tts0275
   number: TTS-0275
   name: "Young stars with no NASA 2-minute light curve, searched in QLP light curves"
