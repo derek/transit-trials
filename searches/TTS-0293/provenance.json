@@ -1,0 +1,30 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "gaia": "ESA Gaia DR4 TAP and bulk files",
+ "git_dirty": true,
+ "git_sha": "b8ac75e5a25a9de64258f60cbf58b6c314bc824d",
+ "inputs": {
+  "searches/TTS-0293/data/T_outer_ccd.json": "029c82f8e0d27b466b8b4b9493bee9b058947d902a07ff22c1ff1f6b322bdfd6",
+  "searches/TTS-0293/data/bound.json": "f70ccffc62ebca3f24a73041c65770bf5154456e58d78e48f1b99268464a9562",
+  "searches/TTS-0293/data/dr4_rows.json": "239d5b82ff14825abd1633537db7bdf478ae99eafb306be1d3b9d282bfcc2e05",
+  "searches/TTS-0293/data/kepler.json": "6c149e08aa746910eb7537a011241857bf08aa0457c686ddcd6142f313692628",
+  "searches/TTS-0293/data/orbit_crosscheck.json": "101ae6fefd58b5a22748d7ecfc85d6f20df961f994aed30237c2e070201ec2e1",
+  "searches/TTS-0293/data/rv_period.json": "06dd9e916f49ee30d9d6f3e2083afea8ed653d9fb3c100dbc9775e33fce6d2e2",
+  "searches/TTS-0293/data/rv_period_kepler.json": "12447c80a8090dfa6d0079e31a9c6217daf293319680188606532e6ef38dfcd8",
+  "searches/TTS-0293/data/tess.json": "24ec7c03112f0616abb9e386ba0342aa7ff7f42190d6cf3bcfc538bb35dcc8ee"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-1937497512876953472-deep-dive",
+ "unmeasured": 3,
+ "utc": "2026-12-09T19:26:40Z"
+}

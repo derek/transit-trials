@@ -6991,6 +6991,25 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are stellar companions"}
   completeness: "Few velocity visits; astrometry refits unreliable for stars with high RUWE or a bright neighbour a few arcsec away; 5 stars is a small sample. Source: searches/TTS-0290/README.md"
   source: searches/TTS-0290/
+- id: tts0293-gaia-1937497512876953472-deep-dive-2026-12-09
+  number: TTS-0293
+  name: Deep dive on a red dwarf with a hidden companion (Gaia DR4 1937497512876953472)
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A close look at one red dwarf near the Sun whose Gaia measurements look disturbed, and at the bright sun-like star next to it.
+    why: The red dwarf was the one survivor of the neighbour-lead vetting, with a 4.09-day velocity signal and a multi-year orbit in its positions.
+    how: We re-fitted its per-visit velocities and positions, tested the 4.09-day period against slow orbits, checked TESS, and redid the bound test with the neighbour's own close companion allowed for.
+  sample: 1 red dwarf and its 57 arcsec neighbour (2 Gaia DR4 stars)
+  result: "The 4.09-day velocity signal does not hold up: the velocities fit one stretched orbit of 1,800 to 1,900 days, which the position fit cannot exclude. The pair has been catalogued since 1894; a hidden companion stays an Unconfirmed signal."
+  funnel:
+    - {label: Stars searched, n: 2, note: "the red dwarf and its orbit star"}
+    - {label: 4.09-day period surviving a slow orbit, n: 0, note: "p 0.14 to 0.31"}
+    - {label: Multi-year orbit supported by velocities and positions, n: 1, note: "period 1,800 to 2,800 days, loosely set"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: this is a stellar companion"}
+  completeness: "ADS full-text search unreachable (unmeasured); TESS data too poor to test eclipses; bound test cannot be completed (the orbit star's own companion moves it about as much as the margin). Source: searches/TTS-0293/README.md"
+  source: searches/TTS-0293/
 - id: tts0262-swarm-prior-art-2026-12-08
   number: TTS-0262
   name: Prior-art check of the 50 Swarm groups
