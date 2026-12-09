@@ -7556,3 +7556,24 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
   completeness: "Planted fakes: 33% to 73% pass every cut (the 0.12 mas/yr error rule), under 1% of those lost by the finder. The frozen 80% fake mark is not met as written. Our own refit of per-visit positions was not run. Source: searches/TTS-0286/README.md"
   source: searches/TTS-0286/
+
+- id: hot-subdwarf-faint-tts0289
+  number: TTS-0289
+  name: "Faint hot-subdwarf candidates (Gaia G 14.5-16): dips from planets or brown dwarfs?"
+  date: 2026-12-09
+  kind: stars
+  status: done
+  intro:
+    what: A search for repeating dips on faint hot subdwarfs, small and very hot stars, that TESS never watched every 2 minutes.
+    why: A planet or brown dwarf crossing a small hot star blocks a large share of its light, and these stars are rarely searched.
+    how: We searched ready-made TESS light curves, set the noise level from upside-down copies, and planted made-up giant dips to see which stars are too faint to tell.
+  sample: 47 of 12,263 Culpan et al. (2022) hot-subdwarf candidates at Gaia G 14.5-16, drawn at random
+  result: "No candidate. 19 of 47 had a light curve; 27 were unmeasured (no TESS light curve found). One signal fell just below the upside-down cutoff (SDE 11.95 vs 12.0). Planted giant fakes passed 5 of 30 (17%, 95% range 7-34%), 0 of 17 fainter than Tmag 15.5, so the negative is weak."
+  funnel:
+    - {label: Stars searched, n: 47, note: "random draw of the faint candidates"}
+    - {label: Not on a published list, n: 47}
+    - {label: With a TESS light curve, n: 19, note: "27 unmeasured"}
+    - {label: Above the upside-down cutoff and past cheap tests, n: 0, note: "one signal at SDE 11.95 vs cutoff 12.0"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "27 stars unmeasured (no light curve found; TESScut not run). Fakes were giants only; small planets not measured. 11 of 19 stars fainter than Tmag 15.5 are too faint to tell. Pixel test and literature for the one near-cutoff signal not run. Source: searches/TTS-0289/data/numbers.json"
+  source: searches/TTS-0289/
