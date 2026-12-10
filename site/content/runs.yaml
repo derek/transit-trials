@@ -7878,3 +7878,23 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs; 15 TOI or CTOI rows with an orbit partner within 42 arcsec are blend leads only"}
   completeness: "Only Gaia's two-body orbit table was used, which finds a small share of close companions; the fast sample has no unpaired control; SIMBAD did not answer so the leads were not checked against the literature; hidden-partner drop not applied. Source: searches/TTS-0303/README.md"
   source: searches/TTS-0303/
+
+- id: tts0304-timing-vs-dr4-orbits-2026-12-10
+  number: TTS-0304
+  name: "Eclipse timing orbits against Gaia DR4's own orbits"
+  date: 2026-12-10
+  kind: stars
+  status: done
+  intro:
+    what: A check of five eclipsing star pairs whose eclipse times suggest a third star, against the orbits Gaia DR4 fitted to the same stars.
+    why: Two independent measurements of the same orbit agreeing is much stronger than either alone.
+    how: We looked up each star's Gaia DR4 orbit, called it a match if its period was within 5% of the timing period, and compared with how often a random Gaia orbit would land that close.
+  sample: 5 eclipsing pairs with a fitted third-star timing orbit
+  result: "Gaia DR4 has its own orbit for 2 of the 5 stars, and both periods match the timing orbit (1.3% and 4.1% apart; a random Gaia orbit lands that close about 5% of the time). The other 3 have no Gaia orbit, so they are unmeasured."
+  funnel:
+    - {label: Stars searched, n: 5, note: "timing-orbit systems from the eclipse-timing rounds"}
+    - {label: With a Gaia DR4 orbit, n: 2, note: "Chorus and V919 Cep"}
+    - {label: Period within 5% of the timing orbit, n: 2, note: "both tested stars; the other three are unmeasured"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are star triples"}
+  completeness: "Only two stars could be tested; the 160-period rescan and the three-star leftover tests for Carousel, Metronome and Jitter were not done. Source: searches/TTS-0304/README.md"
+  source: searches/TTS-0304/
