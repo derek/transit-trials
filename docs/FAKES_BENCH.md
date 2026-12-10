@@ -49,3 +49,12 @@ If more than a fifth of the fake hosts were not measured in either line, the who
   bulk hunt looked at can be drawn. No setting was ever chosen on such a star.
 - Never design a fix by looking at which fakes a run missed on its stars and then "re-testing" on the same label:
   the next label gives new stars.
+
+## Fakes planted under a strong signal (Peel exam step 1b, 9 Dec 2026)
+A plain draw uses quiet stars, where Peel (stronger signals taken out before a weaker one is judged) changes nothing.
+So `draw-multi` plants `--reps` fakes on each of the deep scorecard's multi-planet stars (`tests/data/multi_planet_tois.csv`),
+under their real signals, plus one upside-down copy of each star. A fake's period is redrawn (up to 20 times) if it lies
+within 1% of a known period or of an n/m ratio (n, m up to 5) of it. The report adds how many real signals each line
+keeps on the same stars. Dispatch with `multi_reps`, `after_diplo_ref`, `after_cal_files` (the new cutoff file) and
+`diplo_ref_both_lines: true`, so the two lines differ only by the cutoff file. Design and pass marks, written before
+any run: `peel/fakes-under-strong-design.md` in the project files. Not fresh stars: it can show a gain, never a leak-free one.
