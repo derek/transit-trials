@@ -1,0 +1,45 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v11.yaml": "818826c6b5e963b4acb8f8108ad42282dc5fe8a091f2383e48a3899f788ad0a1"
+ },
+ "command": [
+  "-"
+ ],
+ "diplo_release": {
+  "git_sha": "4cf2446a4a6d187f296507717ef3b6b50c4dbc62",
+  "pinned": "0.20.0",
+  "source": "pypi-latest",
+  "version": "0.20.0"
+ },
+ "git_dirty": true,
+ "git_sha": "002650fd11616d6fd8e9e990c7be34002ffc814d",
+ "inputs": {
+  "searches/TTS-0169/data/matches.csv": "52ac484acf9cc191ac430fb211dba6578336c8dd062a6b6bc861698a43eaef86",
+  "searches/TTS-0170/data/matches.csv": "aee27eb4842bf2a57acd69d32fd953a88ec10d028988df20137acc17ce0cfc2a",
+  "searches/TTS-0172/data/matches.csv": "a9be6a5a17024992bfcce921538485b465a2bbb85e035e02bb6b2c458c390d54",
+  "searches/TTS-0173/data/matches.csv": "fefa31a454fd0476bc979f00b45d7e7415730cfff2e8e67eb273c77427c1f836",
+  "searches/TTS-0174/data/matches.csv": "6dc4c3230c9b473539704f29a29d921f3869ef91d0752d10c31d689840938131",
+  "searches/TTS-0175/data/matches.csv": "6bff5dce776c8428523b2c8e978ad2b5a250e315671936356eb3a4bd8dd27de9",
+  "searches/TTS-0305/data/ctl_0.jsonl": "322fa22f1e0da8c2e114fd2d63d61d6c232205a115e0b0ed5b6cfe47949af67a"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.20.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "Q-0120 control, 150 stars, 109 measured",
+ "unmeasured": "41 stars: no light curve in the archive",
+ "utc": "2026-12-10T03:45:14Z"
+}
