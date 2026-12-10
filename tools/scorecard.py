@@ -182,10 +182,36 @@ def single_dips(cal=None):
              real_above_cut=r['real_above_cut'], leave_one_out=sreplay.leave_one_out(cal, D))
 
 
+CONFIG_ENV = 'TT_SCORECARD_CONFIG'
+
+
+def cutoff_config():
+    """The DIPLO config whose cutoff files are scored: $TT_SCORECARD_CONFIG, else bare 'quick' (10 Dec 2026).
+
+    A bare name is the newest shipped version that is on by default, so a change that ships `default: off` (the exam
+    ladder, derek/diplo docs/RELEASING.md) is not scored as if it were switched on. The deep scorecard of a pull
+    request that adds such a change sets the variable to the config it adds (for example quick@19), so it is measured
+    as it would ship once switched on. None when the installed DIPLO has no config module (every release before
+    0.11): then the newest cutoff file in calibration/ is scored, as before."""
+    try:
+        from transit import config
+    except ImportError:
+        return None
+    return config.load(os.environ.get(CONFIG_ENV) or 'quick')
+
+
+def _newest(family):
+    vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', family + '_v*.yaml'))]
+    return max(vs)
+
+
 def current_periodic_cal():
-    """The newest registered periodic_gates version: a new vN is scored automatically."""
-    vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', 'periodic_gates_v*.yaml'))]
-    return gates.load('periodic_gates', max(vs))
+    """The periodic_gates version of the scored config (cutoff_config); the newest file when there is no config."""
+    cfg = cutoff_config()
+    if cfg is not None:
+        name, v = cfg.periodic_cutoffs
+        return gates.load(name, v)
+    return gates.load('periodic_gates', _newest('periodic_gates'))
 
 
 def _giant_cal():
@@ -194,8 +220,9 @@ def _giant_cal():
     try:
         return _GIANT
     except NameError:
-        vs = [int(re.search(r'_v(\d+)\.yaml$', p).group(1)) for p in glob.glob(os.path.join(ROOT, 'calibration', 'giant_gates_v*.yaml'))]
-        _GIANT = gates.load('giant_gates', max(vs))
+        cfg = cutoff_config()
+        g = cfg.giant_cutoffs if cfg is not None else None
+        _GIANT = gates.load(*g) if g else gates.load('giant_gates', _newest('giant_gates'))
         return _GIANT
 
 
@@ -673,11 +700,15 @@ def fast(procs=4):
 
 # ---------------------------------------------------------------- deep tier: real light curves (lccache / MAST)
 def current_deep_cal():
-    """The newest registered deep_tests version in calibration/ (a new vN is scored automatically, as for periodic_gates)."""
+    """The deep_tests version of the scored config (cutoff_config); the newest file when there is no config."""
     import yaml
     vs = {int(re.search(r'_v(\d+)\.yaml$', p).group(1)): p for p in glob.glob(os.path.join(ROOT, 'calibration', 'deep_tests_v*.yaml'))}
-    cal = yaml.safe_load(open(vs[max(vs)]))
-    cal.setdefault('version', max(vs))
+    v = max(vs)
+    cfg = cutoff_config()
+    if cfg is not None:
+        v = int(re.search(r'_v(\d+)\.yaml$', cfg.deep_cutoffs).group(1))
+    cal = yaml.safe_load(open(vs[v]))
+    cal.setdefault('version', v)
     return cal
 
 
