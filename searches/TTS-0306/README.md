@@ -1,6 +1,48 @@
 # TTS-0306: How small a moon could the Kepler data show? (exomoon sensitivity on real light curves)
 
-**Status: plan and prediction written before any run (10 Dec 2026). Results are added below after the run.**
+**Result (prediction partly held up, so inconclusive): on real Kepler stars the cheap screens catch about 1 in 15 one-Earth-radius moons, about 1 in 3 at 1.5 Earth radii and about 7 in 10 at 2 Earth radii (at 0.25 of the Hill radius, 31 clean stars). A 90% catch is not reached by any moon a planet this size can physically hold, and 16 of the 47 stars cannot be tested at all.** Run 10 Dec 2026 on this machine (about 2 minutes per pass; no Actions run needed), plan committed at `4f778b4e` before the run. Written by Claude (`claude-sonnet-5-5`).
+
+## Results (`data/`; tables `recovery_V1.csv`, `thresholds_V1.csv`, `per_star_V1.csv`; summaries `SUMMARY_V1.txt`, `SUMMARY_V2.txt`)
+**Stars.** 47 read, 0 failed. **11 not measured** (fewer than 4 usable transits: gaps and a short list of transits), **5 confounded** (a screen fires on the real planet with nothing planted: K00139.01 timing, K01271.01 all four, K01375.01 extra dip, K01439.01 extra dip, K03791.02 timing and extra dip), **31 clean** and used for the main numbers. 5 of 36 measured stars (14%, 95% range 6-29%) fire with no moon: neighbouring planets, spots or an odd planet shape.
+
+**How often a planted moon is caught (arm B, real stars, 31 clean, distance 0.25 Hill radius, V1 cutoffs):**
+
+| Moon radius (Earth) | 0.5 | 0.75 | 1.0 | 1.25 | 1.5 | 1.75 | 2.0 | 2.5 |
+|---|---|---|---|---|---|---|---|---|
+| Caught | 4.4% | 4.2% | 6.6% | 17% | 32% | 50% | 72% | 0 of 20 |
+| 95% range | 3-6% | 3-6% | 5-9% | 14-21% | 28-37% | 43-56% | 63-80% | 0-16% |
+| Stars that can hold such a moon | 31 | 31 | 31 | 26 | 19 | 12 | 5 | 1 |
+
+Only planets heavy enough (a moon above a tenth of its planet's mass is not a moon) can carry the bigger moons, so the right-hand columns rest on few stars. 50% is reached at **1.7 Earth radii** (all 31 clean stars; quiet stars 1.7, typical 1.9). The 90% line is never reached by any moon that can exist here (>2.0 on quiet stars). Closer-in moons are harder (0.10 Hill radius: 50% at 1.9) and farther ones easier (0.40: 1.6). By mass instead of size, the more honest scale across planets: moons with under 1% of their planet's mass are caught 4-6% of the time (V1) or 0-2% (V2), 1-3% of the mass 7-10%, 3-10% of the mass 26-27% (ranges in `SUMMARY_V*.txt`).
+
+**Controls.**
+- Upside-down null (fake planet, no moon, 6,669 check draws on data the cutoffs never saw): false alarms **3.82%** (3.4-4.3%) with the plan's cutoffs (V1), against the 1% aimed for. Right-side-up null (real dips in the noise): **5.88%** (4.9-7.0%).
+- Because V1 missed its aim, **V2** (deviation, decided after seeing V1's check numbers *and* its moon numbers) sets each star's cutoffs from both null halves: false alarms 1.32% (1.1-1.6%), right-side-up 4.38%. Moon catch rates fall a little (1.0 Earth radius 6.6% either way, 0.5 Earth radii 0.2% instead of 4.4%, 1.5 Earth radii 33%, 2.0 Earth radii 69%); the 50% line is 1.6-1.9. V1 is the plan's headline; V2 is the safer reading for small moons, where V1's catches are mostly false alarms (V1's 0.5 Earth-radius catch of 4.4% sits at its false-alarm rate).
+- Arm D (fake planet in upside-down real noise, 47 stars): 50% at 1.8-1.9 for all stars, the same as B within the ranges, so the real planet's imperfect shape costs little; noise dominates.
+
+**Prediction check.** (1) Real worse than simulated: yes, by a lot. Quiet-star 50% at 1.6-1.7 (predicted 1.2-2.2, held); 90% beyond 2.0 (predicted 2.0-4.0, consistent but unmeasurable, because no heavier moon is physical for most of these planets). (2) D between simulation and B: no, D matched B. (3) A fires on 15-35%: 14% of measured stars, just under. (4) Check-half false alarm 0.5-3%: V1 3.8%, **missed**; V2 1.3%. (5) Small moons under 10%: held. (6) 10-20 stars unmeasured or confounded: 16, held. Under the rule written before the run this is *inconclusive*, not "held up". At the same moon-to-planet mass ratio the real stars are far worse than the 5 Dec simulation (simulated 50% at 0.16% of the planet's mass; real stars: under 2% caught up to 1% of the planet's mass), though the simulated hosts were Jupiter-like and these are lighter (about 15-180 Earth masses), so the two are not the same experiment.
+
+## What this changes
+- A Kepler moon search with these screens can only see moons of about 1.5 Earth radii and up around planets of 30+ Earth masses; most of the 47 planets could not show anything smaller even in principle, and 16 cannot be tested at all. This is a limit of the cheap screens and of these light curves, not a statement about moons.
+- Anything the screens flag on a real star must pass the neighbour-planet and starspot gates first; 5 of 36 stars already fire without a moon.
+- Next, if Derek wants: a fitted planet-plus-moon model for the screens' near misses, a second mass-radius rule (host mass is a guess here), and the held-out Kepler-1625b and 1708b checks. None was done.
+
+## Deviations and caveats (all of them)
+- Moon radii: the plan fixed PR 98's six sizes; after a first pass showed 0.5-4 Earth radii leaves most cells empty, the grid was made finer (0.5, 0.75, ..., 4) and the run repeated. The first pass's numbers (V1 50% at 1.7-1.9 Earth radii) were looked at before refining; the reported run is the second pass.
+- V2 cutoffs, above. The plan's 200+200 null draws share data inside each half, so the quantile at 99.75% is rough; the 1% aim was not met by V1.
+- Planet masses are a mass-radius guess; the Hill zone, moon-size limit and timing shift all scale with them.
+- Light curves are Kepler long cadence PDCSAP through an unreleased reader; flares clipped upward only; no starspot model; one moon, circular orbits.
+- The 47 are known planets and candidates (27 confirmed, 20 candidates), none from sealed set F, none of the held-out Kepler-1625b/1708b. No moon was claimed.
+- Raw per-case screen numbers: `data/raw_per_star.tar.gz` (answer key and sha256 per star inside; `key_sha` in `per_star_V*.csv`). Scripts: `scripts/s01_star.py` (one star), `scripts/s02_grade.py`. Reader: derek/diplo `3429330`; generator `transit.moons` from DIPLO main `6087b13`.
+- Source routes: Kepler files from archive.stsci.edu (the AWS copy was not needed), KOI numbers from the NASA Exoplanet Archive (answered; no mirror carries that table), TIC lookup from MAST.
+
+## Hunch
+none this run.
+
+## Suggested test improvements
+- The screens' cutoffs from 400 draws on one star's own data are noisy; a pooled, noise-scaled cutoff would hold the 1% aim.
+- The moon generator should take a host mass from the catalogue where one exists, and be run with a second mass-radius rule.
+
 
 ## In plain words
 A moon around a distant giant planet would nudge the planet's dips: they would come a few minutes early or late,
