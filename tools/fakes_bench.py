@@ -24,6 +24,11 @@ STAR_RULES = dict(spoc_ffi_sectors_min=2, null_tmag=[9, 13.5], null_teff=[3000, 
                   null_needs_radius_and_mass=True, null_not_toi_or_ctoi_host=True)
 
 
+def key_of(r):
+    """(role, tic, rep): a star can carry several fakes ('multi' draws); rep is 0 when the sample has no such column."""
+    return (r['role'], int(r['tic']), int(r.get('rep') or 0))
+
+
 def seed_of(label):
     """The draw seed comes from the release label alone: nobody picks the stars, and a new label means new stars."""
     return int(hashlib.sha256(f'fakes-bench:{label}'.encode()).hexdigest()[:16], 16)
@@ -77,6 +82,39 @@ def draw(label, n_fakes, n_null, out, cache=None):
     print(json.dumps(info, indent=1))
 
 
+MULTI_LIST = os.path.join(os.path.dirname(HERE), 'tests', 'data', 'multi_planet_tois.csv')
+
+
+def draw_multi(label, reps, out, path=MULTI_LIST):
+    """Fakes planted UNDER real strong signals (docs/PEEL.md exam step 1b; design written 9 Dec 2026 before any run):
+    the multi-planet stars of the deep scorecard's `multi` lines, `reps` fakes each, plus each star upside down once."""
+    os.makedirs(out, exist_ok=True)
+    rows = list(csv.DictReader(open(path)))
+    known = {}
+    for r in rows:
+        known.setdefault(int(r['tic']), []).append(float(r['period']))
+    stars = sorted(known)
+    with open(os.path.join(out, 'sample.csv'), 'w', newline='') as fh:
+        w = csv.writer(fh)
+        w.writerow(['role', 'tic', 'rep'])
+        w.writerows([['fake_host', t, k] for t in stars for k in range(reps)] + [['upside_down', t, 0] for t in stars])
+    info = dict(label=label, seed=seed_of(label), fakes=len(stars) * reps, upside_down=len(stars), pool=len(stars),
+                mode='multi', reps=reps, known_periods={str(t): v for t, v in known.items()},
+                drawn_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+    json.dump(info, open(os.path.join(out, 'draw.json'), 'w'), indent=1)
+    print(json.dumps({k: v for k, v in info.items() if k != 'known_periods'}, indent=1))
+
+
+def clashes(P, known, tol=0.01, nmax=5):
+    """True when a planted period P is within `tol` of a known period or of an n/m (n, m <= nmax) ratio of it."""
+    for K in known:
+        for n in range(1, nmax + 1):
+            for m in range(1, nmax + 1):
+                if abs(P - K * n / m) <= tol * K * n / m:
+                    return True
+    return False
+
+
 def run(d, line, shard, of, procs=4):
     """One slice of one line (a release). The fake for a star depends only on the label and the star, so both lines
     plant the same fake. A star whose data cannot be loaded is unmeasured in that line."""
@@ -84,34 +122,43 @@ def run(d, line, shard, of, procs=4):
     from transit import data
     sample = list(csv.DictReader(open(os.path.join(d, 'sample.csv'))))
     seed = json.load(open(os.path.join(d, 'draw.json')))['seed']
+    known = json.load(open(os.path.join(d, 'draw.json'))).get('known_periods', {})
     mine = [s for i, s in enumerate(sample) if i % of == shard]
     jobs, keys, fakes, rows = [], [], {}, []
     for s in mine:
         tic = int(s['tic'])
         if s['role'] == 'fake_host':
+            rep = int(s.get('rep') or 0)
             try:
                 data.star(tic); data.load(tic)
-                got = sc.physical_injections([tic], 1, seed=(seed + tic) % 2 ** 32)
+                got = None
+                for k in range(20 if known else 1):       # 'multi': never plant on a known signal's period or an n/m of it
+                    g = sc.physical_injections([tic], 1, seed=(seed + tic + 7919 * rep + 104729 * k) % 2 ** 32)
+                    if g and not (known and clashes(float(g[0][1]['P']), known.get(str(tic), []))):
+                        got = g; break
             except Exception as e:
-                rows.append(dict(role=s['role'], tic=tic, error=f'data could not be loaded: {e!r:.200}'))
+                rows.append(dict(role=s['role'], tic=tic, rep=rep, error=f'data could not be loaded: {e!r:.200}'))
                 continue
             if not got:                                   # no place with three crossings: no fake, so no trial
-                rows.append(dict(role=s['role'], tic=tic, not_planted=True))
+                rows.append(dict(role=s['role'], tic=tic, rep=rep, not_planted=True))
                 continue
-            fakes[tic] = got[0][1]
-            jobs.append((tic, False, fakes[tic]))
+            fakes[(tic, rep)] = got[0][1]
+            jobs.append((tic, False, fakes[(tic, rep)]))
         else:
             jobs.append((tic, True, None))
-        keys.append((s['role'], tic))
-    for (role, tic), r in zip(keys, sc._map_resumable(jobs, procs, None)):
-        row = dict(role=role, tic=tic)
+        keys.append((s['role'], tic, int(s.get('rep') or 0)))
+    for (role, tic, rp), r in zip(keys, sc._map_resumable(jobs, procs, None)):
+        row = dict(role=role, tic=tic, rep=rp)
         if 'error' in r:
             row['error'] = r['error']
         elif role == 'upside_down':
             row['false_alarms'] = sum(bool(x['ok']) and x.get('dup_of') is None for x in r['signals'])
         else:
-            hits = [x for x in r['signals'] if sc._match(x['P'], float(fakes[tic]['P']))]
-            row.update(found=bool(hits), kept=any(x['ok'] for x in hits), P=float(fakes[tic]['P']))
+            hits = [x for x in r['signals'] if sc._match(x['P'], float(fakes[(tic, rp)]['P']))]
+            row.update(found=bool(hits), kept=any(x['ok'] for x in hits), P=float(fakes[(tic, rp)]['P']))
+            if known:                                     # the real signals on the same star: kept in this line?
+                row['real_kept'] = sum(any(sc._match(x['P'], K) and x['ok'] for x in r['signals']) for K in known.get(str(tic), []))
+                row['real_n'] = len(known.get(str(tic), []))
         rows.append(row)
     import transit
     os.makedirs(os.path.join(d, line), exist_ok=True)
@@ -127,7 +174,7 @@ def load_line(d, line):
         j = json.load(open(f))
         meta = dict(diplo=j.get('diplo'), calibration=j.get('calibration'))
         for r in j['rows']:
-            rows[(r['role'], int(r['tic']))] = r
+            rows[key_of(r)] = r
     return rows, meta
 
 
@@ -135,7 +182,7 @@ def tally(sample, rows):
     t = dict(fakes=0, fakes_unmeasured=0, not_planted=0, found=0, kept=0, null=0, null_unmeasured=0, false_alarms=0,
              false_alarm_stars=0)
     for s in sample:
-        r = rows.get((s['role'], int(s['tic'])))
+        r = rows.get(key_of(s))
         bad = r is None or 'error' in r
         if s['role'] == 'fake_host':
             if r is not None and r.get('not_planted'):
@@ -147,6 +194,8 @@ def tally(sample, rows):
                 continue
             t['found'] += bool(r['found'])
             t['kept'] += bool(r['kept'])
+            t['real_kept'] = t.get('real_kept', 0) + int(r.get('real_kept') or 0)
+            t['real_n'] = t.get('real_n', 0) + int(r.get('real_n') or 0)
         else:
             t['null'] += 1
             if bad:
@@ -163,7 +212,7 @@ def flips(sample, a, b, field):
     for s in sample:
         if s['role'] != 'fake_host':
             continue
-        x, y = a.get(('fake_host', int(s['tic']))), b.get(('fake_host', int(s['tic'])))
+        x, y = a.get(key_of(s)), b.get(key_of(s))
         if not x or not y or 'error' in x or 'error' in y or x.get('not_planted') or y.get('not_planted'):
             continue
         n += 1
@@ -176,7 +225,10 @@ def report(d, before, after):
     sample = list(csv.DictReader(open(os.path.join(d, 'sample.csv'))))
     info = json.load(open(os.path.join(d, 'draw.json')))
     lines = [(n, *load_line(d, n)) for n in ([before] if before else []) + [after]]
+    multi = info.get('mode') == 'multi'
     out = [f"## Fresh fakes bench: {info['label']}", '',
+           (f"{info['fakes']} fake planets ({info['reps']} per star) planted on {info['pool']} multi-planet stars UNDER their real signals, "
+            f"and the same stars turned upside down. Not fresh stars: the deep scorecard's multi list. Report only.") if multi else
            f"{info['fakes']} stars with one realistic fake planet each and {info['upside_down']} stars turned upside down, "
            f"drawn for this release from {info['pool']:,} stars the repository never names. Report only.", '',
            '| Line | DIPLO | Cutoffs | Fakes found | Fakes found and kept | False alarms (upside-down stars) | Not measured |',
@@ -190,6 +242,8 @@ def report(d, before, after):
         out.append(f"| {name} | {meta.get('diplo')} | {meta.get('calibration')} | {rng(t['found'], m)} | {rng(t['kept'], m)} | "
                    f"{'not measured' if nm == 0 else str(t['false_alarms']) + ' on ' + str(t['false_alarm_stars']) + ' of ' + str(nm) + ' stars'} | "
                    f"{t['fakes_unmeasured']} fake hosts, {t['null_unmeasured']} upside-down |")
+        if multi:
+            out.append(f"|  | real signals kept on the same stars: {t.get('real_kept', 0)} of {t.get('real_n', 0)} | | | | | |")
         res['lines'][name] = dict(t, **meta)
     if before:
         a, b = lines[0][1], lines[1][1]
@@ -214,6 +268,8 @@ def main(argv=None):
     a = sub.add_parser('draw')
     a.add_argument('--label', required=True); a.add_argument('--fakes', type=int, default=100)
     a.add_argument('--upside-down', type=int, default=100); a.add_argument('--out', required=True); a.add_argument('--cache')
+    a = sub.add_parser('draw-multi')
+    a.add_argument('--label', required=True); a.add_argument('--reps', type=int, default=3); a.add_argument('--out', required=True)
     a = sub.add_parser('run')
     a.add_argument('--dir', required=True); a.add_argument('--line', required=True)
     a.add_argument('--shard', type=int, default=0); a.add_argument('--of', type=int, default=1); a.add_argument('--procs', type=int, default=4)
@@ -222,6 +278,8 @@ def main(argv=None):
     o = ap.parse_args(argv)
     if o.cmd == 'draw':
         draw(o.label, o.fakes, o.upside_down, o.out, o.cache)
+    elif o.cmd == 'draw-multi':
+        draw_multi(o.label, o.reps, o.out)
     elif o.cmd == 'run':
         run(o.dir, o.line, o.shard, o.of, o.procs)
     else:

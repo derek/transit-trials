@@ -35,6 +35,14 @@ on:
         description: 'stars with a fake planet'
         required: true
         default: '100'
+      diplo_ref_both_lines:
+        description: 'true = install after_diplo_ref in BOTH lines (cutoff files only in "after"), so the lines differ only by the cutoff file'
+        required: false
+        default: 'false'
+      multi_reps:
+        description: 'fakes planted UNDER real signals (docs/PEEL.md step 1b): fakes per star on the deep scorecard multi-planet stars; empty = the usual fresh draw'
+        required: false
+        default: ''
       upside_down:
         description: 'stars turned upside down'
         required: true
@@ -112,7 +120,10 @@ jobs:
           LABEL: ${{ steps.plan.outputs.label }}
           FAKES: ${{ steps.plan.outputs.fakes }}
           UPSIDE: ${{ steps.plan.outputs.null }}
-        run: python3 tools/fakes_bench.py draw --label "$LABEL" --fakes "$FAKES" --upside-down "$UPSIDE" --out bench --cache "$RUNNER_TEMP/spoc-lists"
+          MULTI: ${{ inputs.multi_reps }}
+        run: |
+          if [ -n "$MULTI" ]; then python3 tools/fakes_bench.py draw-multi --label "$LABEL" --reps "$MULTI" --out bench
+          else python3 tools/fakes_bench.py draw --label "$LABEL" --fakes "$FAKES" --upside-down "$UPSIDE" --out bench --cache "$RUNNER_TEMP/spoc-lists"; fi
       - if: steps.plan.outputs.go == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -145,19 +156,20 @@ jobs:
       - name: Install this line's pinned toolkit
         run: |
           pip install --require-hashes -r line/requirements.lock
-      - if: matrix.line == 'after' && inputs.after_diplo_ref != ''
+      - if: (matrix.line == 'after' || inputs.diplo_ref_both_lines == 'true') && inputs.after_diplo_ref != ''
         uses: actions/checkout@v4
         with:
           repository: derek/diplo
           ref: ${{ inputs.after_diplo_ref }}
           path: diplo-src
-      - if: matrix.line == 'after' && inputs.after_diplo_ref != ''
+      - if: (matrix.line == 'after' || inputs.diplo_ref_both_lines == 'true') && inputs.after_diplo_ref != ''
         name: DIPLO from the branch, over the pin
         env:
           CAL_FILES: ${{ inputs.after_cal_files }}
+          LINE: ${{ matrix.line }}
         run: |
           pip install --no-deps ./diplo-src
-          for f in $CAL_FILES; do cp "diplo-src/calibration/$(basename "$f")" line/calibration/; done
+          if [ "$LINE" = after ]; then for f in $CAL_FILES; do cp "diplo-src/calibration/$(basename "$f")" line/calibration/; done; fi
       - run: |
           diplo-setup
           python3 -c "import transit; print('DIPLO', transit.__version__)"

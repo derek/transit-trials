@@ -50,3 +50,14 @@ def test_a_line_with_nothing_measured_says_so(tmp_path):
     r = fb.report(_bench(tmp_path, [], [dict(role='fake_host', tic=1, error='x')]), 'before', 'after')
     assert r['lines']['after']['found'] == 0 and r['lines']['after']['fakes_unmeasured'] == 8
     assert open(os.path.join(str(tmp_path), 'report.md')).read().count('not measured') >= 4
+
+
+def test_multi_draw_and_period_clash(tmp_path):
+    csvp = tmp_path / 'm.csv'
+    csvp.write_text('toi,tic,period,disposition,depth_ppm,weaker\n1.01,5,10.0,CP,1,0\n1.02,5,3.0,CP,1,1\n2.01,9,7.0,CP,1,0\n')
+    fb.draw_multi('x', 3, str(tmp_path / 'o'), path=str(csvp))
+    rows = list(csv.DictReader(open(tmp_path / 'o' / 'sample.csv')))
+    assert sum(r['role'] == 'fake_host' for r in rows) == 6 and sum(r['role'] == 'upside_down' for r in rows) == 2
+    assert {(r['tic'], r['rep']) for r in rows if r['role'] == 'fake_host'} == {('5', '0'), ('5', '1'), ('5', '2'), ('9', '0'), ('9', '1'), ('9', '2')}
+    assert fb.clashes(10.05, [10.0]) and fb.clashes(5.0, [10.0]) and fb.clashes(15.0, [10.0]) and not fb.clashes(11.0, [10.0, 3.0])
+    assert fb.key_of(dict(role='fake_host', tic='5')) == ('fake_host', 5, 0)
