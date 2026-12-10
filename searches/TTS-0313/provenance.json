@@ -1,0 +1,46 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v12.yaml": "6580a66c1a488d8405972177885843dfdeda02dee77841f0a30e53bee36c1d99"
+ },
+ "command": "srch.py K 4; inject_run.py 0 1 10 313; triage.py run; analyse.py; record_inject.py",
+ "diplo_note": "newest official release via tools/hunt_diplo.py (0.20.1, source pypi-latest, git_sha null)",
+ "diplo_release": {
+  "git_sha": null,
+  "pinned": "0.20.1",
+  "source": "pypi-latest",
+  "version": "0.20.1"
+ },
+ "fake_seed": 313,
+ "git_dirty": true,
+ "git_sha": "d70d65197347dc3d0482e6aae493577bbb09d258",
+ "inputs": {
+  "searches/TTS-0313/data/sample.csv": "d04a6f0089aff41bca3c71552e913e537137cca830bfb0e56c66140a39fb2dbd"
+ },
+ "known_lists_fetched": {
+  "ctoi": "2026-12-10T01:46:26.882131+00:00",
+  "nasa_ps": "2026-12-10T01:46:31.156334+00:00",
+  "t16": "2026-11-26T20:49:44Z",
+  "tce": "file date 2026-11-26T02:54:23Z",
+  "toi": "2026-12-10T01:46:24.901245+00:00"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.20.1",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "mdwarfs-nep-rerun-s9",
+ "unmeasured": 0,
+ "utc": "2026-12-10T11:42:55Z"
+}
