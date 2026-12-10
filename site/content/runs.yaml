@@ -4099,6 +4099,32 @@
     - {label: Passed every cheap vetting test, n: 0, note: "first failures: too weak once measured 12, wavy light between dips 8, secondary eclipse 3, inconsistent dips 2, odd/even 1"}
   completeness: "40 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 34 on stars with light curves: found 27/34 (63-90%), also passed every cheap test 19/34 (39-71%). No TOI on these stars has a period in range. Source: searches/TTS-0146/data/injections.json, data/toi_recovery.csv"
   source: searches/TTS-0146/README.md
+- id: usp-kmdwarfs-s13-2026-12-10
+  number: TTS-0314
+  name: Ultra-short-period planets, the next nearest orange and red dwarfs (slice 13)
+  date: 2026-12-10
+  kind: planets
+  sample: "The next 150 nearest K and M dwarfs after slice 12 (about 29.7 parsecs, T mag < 13), searched for dips repeating every 0.2 to 1 day; 140 have TESS light curves, 10 do not"
+  result: "No candidate. No new signal passed every cheap vetting test and the upside-down check let nothing through. Of 45 planted fake planets on measured stars, 34 were found and 10 passed every cheap test, so a clean result means no easy ultra-short-period planet here, not none"
+  intro:
+    what: >-
+      Ultra-short-period planets: small worlds so close to their star that a full orbit takes less than a day,
+      around the next nearest orange and red dwarfs (about 97 light years away).
+    why: >-
+      They cross their star many times in each TESS sector, and around small, cool stars even an Earth-sized one
+      makes a dip big enough to see. Twelve earlier slices found none, so we expected few or no survivors.
+    how: >-
+      We search each star's TESS brightness record for small dips repeating every 0.2 to 1 day. The same search
+      runs on the record flipped upside down, which can only find noise, and sets the bar a real signal must clear.
+      Signals above the bar face cheap vetting tests. Forty-eight fake planets planted in these stars' own light
+      curves show what fraction the search would catch.
+  funnel:
+    - {label: Stars searched, n: 150, note: "real and upside-down; 10 returned no TESS-SPOC light curve (unmeasured)"}
+    - {label: Signals above the cutoff, n: 16, note: "on 4 stars; frozen cutoffs 12.0 per season / 14.86 all data stand"}
+    - {label: New signals, n: 14, note: "on 3 stars, not on NASA's lists; 2 more match NASA's lists"}
+    - {label: Passed every cheap vetting test, n: 0, note: "first failures: odd/even 10, too weak once measured 3, secondary eclipse 1"}
+  completeness: "48 fake planets planted (0.7-3 Earth radii, 0.2-1 d), 45 on stars with light curves: found 34/45 (61-86%), also passed every cheap test 10/45 (13-36%). Source: searches/TTS-0314/data/inject.jsonl"
+  source: searches/TTS-0314/README.md
 - id: mdwarfs-nep-rerun-s8-2026-12-02
   number: TTS-0147
   name: Small planets around red dwarfs near the north ecliptic pole, re-searched (slice 8, the next 16)
