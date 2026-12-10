@@ -63,6 +63,10 @@ speed and quiet spectrum). Similar stars in the literature include RZ Piscium an
 star would tell most of these apart.
 
 ## Already known?
+
+**Credit.** This star was first pointed out by David J. Alba (@noemascope), who found it while scanning the
+variable stars in Gaia DR4 and [posted about it on X on 9 December 2026](https://x.com/noemascope/status/2130684238311600564).
+Curious explorers in the [Skydex Discord](https://skydex.org/) dug into it too. This case is a follow-up look at their find, not an independent one.
 Four catalogues list the star as variable, none with an explanation, and no paper is about it
 ([literature look-up](literature/literature_lookup.json), 10 December 2026):
 - ATLAS (Heinze et al. 2018): irregular candidate variable ATO J156.4449+27.0545. Its automatic period search, over
