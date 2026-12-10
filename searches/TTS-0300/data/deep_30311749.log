@@ -1,0 +1,28 @@
+star_fit_shape stellar.density_match fail 3.980236712977296 | fit rho 0.07, star rho 0.63 (solar), b 0.32; the dip allows 0.03-0.11 (3 sigma)
+star_fit_shape stellar.density_eccentric info 0.6330037334951362 | the transit reads the star as 0.11 times its measured density (less dense); an orbit with eccentricity of at least 0.63 would explain that (1-sigma range 0.58 to 0.70). The density test assumes a circ
+star_fit_shape shape.radius_ratio fail -117.40301060985075 | shape fits a V or a large body better (large-k dchi2 -117.4, V-minus-flat 2.1)
+pixels pixel.host unmeasured 2631534.9950539684 | control not recovered on target; only 0 clear windows for the second control
+pixels pixel.centroid info 20.904835937737545 | median offset over 42 sectors; median single-sector error 5.7"
+aperture pixel.aperture_growth info None | Recorded only, not part of the verdict. Result: not measured. dip too weak in our own photometry (3.2 times the transit-free scatter; need 5)
+aperture pixel.neighbour_aperture unmeasured None | dip too weak in our own photometry (3.2 times the transit-free scatter; need 5)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  mean = np.sum(w * y) / np.sum(w)
+/opt/dv/lib/python3.13/site-packages/leo_vetter/utils.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+  err = 1 / np.sqrt(np.sum(w))
+leo pixel.faint_neighbour info 0 | 60 catalogued stars within dmag 9.7; 0 not excluded by the pixels
+leo vet.leo fail 12.034967235141309 | FA=True FP=False
+holdout holdout.split_half info 4.64 | Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 4.6 over 432 predicted dips, depth 0.97 of the fitted half
+gaia_flags gaia.ruwe info 0.990372 | not flagged: ruwe = 0.9904
+gaia_flags gaia.ipd_multi_peak info 0.0 | not flagged: ipd_frac_multi_peak = 0
+gaia_flags gaia.ipd_harmonic info 0.011441143 | not flagged: ipd_gof_harmonic_amplitude = 0.01144
+gaia_flags gaia.companion info 2.0 | FLAGGED: non_single_star = 2 (SB2)
+gaia_flags gaia.eb_target info 0 | not flagged: target not in the Gaia DR3 eclipsing-binary list
+gaia_flags gaia.eb_neighbour fail 1.0 | Ruled out by Gaia: 1 Gaia EB(s) within 2' at the same period, bright enough
+gaia_flags gaia.rv_epoch_scatter info None | not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)
+gaia_flags gaia.variability info None | not flagged: phot_variable_flag = NOT_AVAILABLE
+gaia_flags gaia.pm_anomaly info None | not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)
+gaia_flags stellar.gaia_radius info 1.1669675 | not flagged: our radius 1.14 vs Gaia FLAME 1.17 solar radii (2% apart, 0.3 sigma)
+gaia_flags stellar.gaia_teff info 5331.244 | not flagged: TIC 5469 K vs Gaia GSP-Phot 5331 K (138 K apart)
+gaia_flags stellar.lamost_teff info None | not measured: outside the LAMOST sky (dec -66.3)
+gaia_flags stellar.lamost_logg info None | not measured: outside the LAMOST sky (dec -66.3)
+gaia_flags stellar.lamost_rv info None | not measured: outside the LAMOST sky (dec -66.3)
