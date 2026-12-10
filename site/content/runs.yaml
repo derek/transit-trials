@@ -7799,3 +7799,43 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
   completeness: "Planted fakes: 78% to 79% recovered per bin. False pairs 0.1% to 7.5%. Widest bin above 1e5 AU unusable. Ages assumed, per-visit refit not run, unbound co-moving groups not modelled. Source: searches/TTS-0299/README.md"
   source: searches/TTS-0299/
+
+- id: tts0301-fragile-pairs-step4-2026-12-10
+  number: TTS-0301
+  name: "Fragile pairs, step 4: cheap checks on distance and moving groups"
+  date: 2026-12-10
+  kind: stars
+  status: done
+  intro:
+    what: Two cheap checks on the wide-pair counts of steps 2 and 3 in Gaia DR4, using only data already downloaded.
+    why: To see whether the fast pairs' shortage of the widest pairs comes from distance, and whether the slow pairs' widest bins are padded with stars that merely drift together.
+    how: We split each sample at its median distance and flagged slow pairs whose first star sits in a group of at least 5 stars within 10 parsecs moving at the same speed, with the plan frozen first.
+  sample: 10,937 fast and 11,174 slow clean Gaia DR4 pairs between 3,000 and 100,000 AU
+  result: "No limit. Distance does not explain the fast pairs' shortage, but 24% of the slow pairs between 30,000 and 100,000 AU look group-like against 4% of the closest, so the slow widest bins are probably contaminated."
+  funnel:
+    - {label: Stars searched, n: 69668, note: "stars in the slow pair list; fast pair stars were used as listed"}
+    - {label: Wide pairs found, n: 34834, note: "slow pairs of all separations; 11,174 clean pairs in the usable bins"}
+    - {label: Pairs left after dropping hidden partners, n: 11174, note: "slow sample, 3e3 to 1e5 AU"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
+  completeness: "The group test is a proxy and was not run on the fast pairs; distance halves are not corrected for completeness; per-visit refit, real ages and an outside group list are unmeasured. Source: searches/TTS-0301/README.md"
+  source: searches/TTS-0301/
+
+- id: tts0303-wide-pairs-inner-orbits-2026-12-10
+  number: TTS-0303
+  name: "Wide pairs with a measured inner orbit: triples and quadruples"
+  date: 2026-12-10
+  kind: stars
+  status: done
+  intro:
+    what: A count of wide star pairs in Gaia DR4 in which one or both stars also have a measured close orbit, so the pair is really a triple or a quadruple.
+    why: It ties the Fragile pairs lists to the Swarm multi-star work and to the TESS lists, and tests a published 2026 claim that both stars of a wide pair tend to have close companions.
+    how: We matched every pair star to Gaia's two-body orbit table, compared with unpaired stars of the same brightness, tested the quadruple excess against a brightness-matched shuffle, and cross-matched the Swarm catalogue and the TOI and CTOI lists.
+  sample: 57,222 wide Gaia DR4 pairs (22,388 fast, 34,834 slow), 114,444 stars, 7,776 with a two-body orbit
+  result: "Pairs do not carry more inner orbits than matched unpaired stars (8.1% against 8.4%). Slow pairs under 5,000 AU show about 1.3 to 1.4 times more two-orbit pairs than chance, echoing a published result; 328 two-orbit pairs are not in the Swarm catalogue; no dark-companion lead."
+  funnel:
+    - {label: Stars searched, n: 114444, note: "stars of the fast and slow pair lists"}
+    - {label: Stars with a Gaia two-body orbit, n: 7776, note: "2,122 fast, 5,654 slow"}
+    - {label: Pairs with an orbit on both stars, n: 354, note: "58 fast, 296 slow; 328 not in the Swarm catalogue"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs; 15 TOI or CTOI rows with an orbit partner within 42 arcsec are blend leads only"}
+  completeness: "Only Gaia's two-body orbit table was used, which finds a small share of close companions; the fast sample has no unpaired control; SIMBAD did not answer so the leads were not checked against the literature; hidden-partner drop not applied. Source: searches/TTS-0303/README.md"
+  source: searches/TTS-0303/
