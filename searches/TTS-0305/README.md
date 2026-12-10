@@ -21,8 +21,11 @@ Upside-down peaks above the cut in total: 64 at auto (21 at Gaia's period, in 26
 ## Caveat
 The stars come from slices chosen for having a match at Gaia's period (real signal), so the upside-down Gaia-period peaks here are a selected group. This sample says nothing about how many upside-down peaks a typical star has.
 
+## Hunch follow-up
+H-0266: **did not hold up**. 15 of 21 upside-down peaks at Gaia's period vanish at a 3x window (71%) against 39 of 43 elsewhere (91%); the bar was 30 points higher at Gaia's period (`data/ctl_0.jsonl`).
+
 ## Hunch
-Hunch: none this run. This run settles hunch H-0266 as **did not hold up**: its bar was a vanish share at least 30 points higher at Gaia's period, and we saw 20 points lower (71% against 91%, `data/ctl_0.jsonl`). The 4 of 6 in TTS-0266 was a general weakening of faint upside-down peaks.
+Hunch: none this run. The 4 of 6 in TTS-0266 was a general weakening of faint upside-down peaks.
 
 ## Suggested test improvements
 none. (A wider window dropping most faint upside-down peaks is a hint that the null cutoff depends on the window, but this run gives no count of real planets or fakes lost, so it is a hunch at most.)
