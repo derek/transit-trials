@@ -1,0 +1,27 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "gaia": "ESA Gaia archive TAP (gaiadr4.gaia_source and nss tables)",
+ "git_dirty": true,
+ "git_sha": "3e707fe5ba99eae2ab3c7ed46ae5ecd8c4b292e1",
+ "inputs": {
+  "PLAN.md": "e219ed8b4c9205b994b2b3e1c70472fa8ffdf3515f0d00d232cffab6c37050f1",
+  "data/dr4_pairs.csv": "d0ae7ebdfae3e78dd238a841df8f49436d85b4c42b925f1c25f8c15a9121b178",
+  "data/model_tensors.npz": "878c40017500061c896c622dbbea027ab39662fdd71efc6981811eaa3d41d581"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-slow-nearby-wide-pairs",
+ "unmeasured": 0,
+ "utc": "2026-12-10T02:00:00Z"
+}

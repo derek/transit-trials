@@ -7780,3 +7780,22 @@
     - {label: Resting on exactly 3 dips, n: 369, note: "36.6%, 95% range 33.7-39.7%"}
   completeness: "A count of Gaia's own data, so no fake-dip test or upside-down copy; fractions carry 95% Wilson ranges. Known answer: 153 of 153 TTS-0225 counts reproduced. Source: searches/TTS-0298/data/result.json, dip_counts.csv"
   source: searches/TTS-0298/README.md
+- id: tts0299-fragile-pairs-step3-2026-12-10
+  number: TTS-0299
+  name: "Fragile pairs, step 3: slow nearby disc pairs against the fast pairs' shortage"
+  date: 2026-12-10
+  kind: stars
+  status: done
+  intro:
+    what: A count of wide pairs of slow stars within 650 light years in Gaia DR4, compared with the fast-star pairs of the previous step.
+    why: If the fast pairs' shortage of the widest pairs came from a built-in shape, slow pairs should share it; dark objects would also break up slow pairs.
+    how: We reused the pair finder, planted fakes, shifted-sky control and break-up model, froze the plan first, and fitted both samples together.
+  sample: 3,075,352 Gaia DR4 stars within 200 parsecs and slower than 85 km/s, 11,174 clean pairs between 3,000 and 100,000 AU
+  result: "No lead and no limit. Slow pairs alone are fitted by ordinary star and tide break-up (p = 0.10) and do not show the fast pairs' shortage; neither a shared steepening nor dark objects fits both samples."
+  funnel:
+    - {label: Stars searched, n: 3075352, note: "DR4 stars within 200 pc, v_tan at most 85 km/s; 1,969,710 after the cuts"}
+    - {label: Wide pairs found, n: 34834, note: "all separations 1e3 to 2.06e5 AU; 15,799 in the three usable bins before the hidden-partner drop"}
+    - {label: Pairs left after dropping hidden partners, n: 11174, note: "3e3 to 1e5 AU"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
+  completeness: "Planted fakes: 78% to 79% recovered per bin. False pairs 0.1% to 7.5%. Widest bin above 1e5 AU unusable. Ages assumed, per-visit refit not run, unbound co-moving groups not modelled. Source: searches/TTS-0299/README.md"
+  source: searches/TTS-0299/
