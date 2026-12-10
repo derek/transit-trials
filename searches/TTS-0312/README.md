@@ -32,7 +32,7 @@ Only 3 years per star, 1-2 sectors per end, 4 stars: the control has 12 trials, 
 TOI-1176's own 1x1 aperture (6,021 late) is noisy (+-130 ppm) and says nothing either way.
 **Prediction check:** held for 2 of 4 (1176, 1455), missed for 1361 and 7179, which the aperture check could not settle.
 
-## Hunch
+## Hunch (H-0312)
 Hunch, not a finding: the SPOC depth drift in TOI-1176 is a processing-version effect. The data releases in its three years are 79-85, 103-112 and 115-119 (`data/crowding.json`),
 and the same sectors from images show no drift. A reprocessed copy of the same sectors would test it.
 
