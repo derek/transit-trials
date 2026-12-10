@@ -6015,6 +6015,27 @@
     - {label: Planet candidates, n: 0, note: "unconfirmed signal: giant-sized, shape test not measured, Gaia listed it first"}
   completeness: "A one-star follow-up, not a search: no planted fakes. DIPLO's pixel test and shape test not measured; SIMBAD not reached; Gaia DR3's radial velocity too rough to test a companion. Source: searches/TTS-0210/data/numbers.json"
   source: searches/TTS-0210/README.md
+- id: q0032-pixel-recheck-2026-12-10
+  number: TTS-0315
+  name: "Q-0032: pixel re-check of three giant-sized dips (Oasis and two more)"
+  date: 2026-12-10
+  kind: stars
+  sample: "Three stars with clean but giant-sized TESS dips from TTS-0207: Oasis (TIC 331695337, on Gaia DR4's candidate list), TIC 431909928 and TIC 125604205"
+  result: "DIPLO's pixel test (DIPLO 0.20.1) puts the dip on the target star for TIC 431909928 (next best star worse by 73) and TIC 125604205 (weak margin, 9.5); it still cannot line up the images for Oasis (unmeasured; our own difference images in TTS-0210 already put its dip on Oasis). TRICERATOPS was not run. No tier changes: all three are giant-sized leads or an unconfirmed signal, not candidates."
+  intro:
+    what: >-
+      A re-check of three faint stars whose TESS dips look real but giant-sized, one of them (Oasis) already on Gaia's candidate list.
+    why: >-
+      TESS pixels are 21 arcseconds wide, so a dip can come from a bright neighbour; a giant-sized dip may also be a small star.
+    how: >-
+      DIPLO's pixel test compares images taken inside and outside the dips and asks which nearby star the missing light fits best. Image alignment failing counts as not measured.
+  funnel:
+    - {label: Stars searched, n: 3, note: "one signal each, from TTS-0207"}
+    - {label: Pixel test measured, n: 2, note: "Oasis not measured: images would not line up"}
+    - {label: Dip on the target star, n: 2, note: "TIC 125604205 with a weak margin"}
+    - {label: Planet candidates, n: 0, note: "giant-sized, TRICERATOPS not run"}
+  completeness: "A three-star follow-up, not a search: no planted fakes and no upside-down run of the pixel test. TRICERATOPS not run (unmeasured). Source: searches/TTS-0315/data/pix_*.json"
+  source: searches/TTS-0315/README.md
 - id: curiosity-c0006-tic194923900
   number: TTS-0212
   name: "Curiosity C-0006: what makes TIC 194923900's light rise and fall every day?"
