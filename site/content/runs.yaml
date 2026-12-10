@@ -7757,3 +7757,26 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: a check of Gaia's dips; none is made a candidate by it"}
   completeness: "ZTF samples sparsely and Gaia's dips last hours; the 14 measured stars are the brighter, northern ones. ASAS-SN could not be used (client install blocked), so the south is unmeasured. TRICERATOPS not applicable. Source: searches/TTS-0297/data/ztf_result.csv"
   source: searches/TTS-0297/README.md
+- id: gaia-troi-dip-counts-all
+  number: TTS-0298
+  name: "How many separate Gaia dips does each of Gaia's 1,007 possible transits rest on? (queue Q-0111)"
+  date: 2026-12-09
+  kind: planets
+  sample: "All 1,007 rows of Gaia DR4 vari_planetary_transit, with their 101,566 Gaia brightness snapshots read from ESA's bulk files"
+  result: "478 of 1,007 stars (47.5%, 95% range 44.4-50.6%) rest on 3 or fewer separate Gaia dips; 369 (36.6%, 33.7-39.7%) rest on exactly 3. All snapshots were read, none unmeasured. The same code reproduced TTS-0225's counts for 153 of 153 stars. Information only: no TESS search in this step"
+  intro:
+    what: >-
+      Gaia lists about 1,000 stars as possible transiting planets. We count how many separate dips Gaia's own snapshots
+      show for each one.
+    why: >-
+      A rhythm built from only 3 dips can be a false one, and earlier work found such stars fail a TESS check more often.
+    how: >-
+      We read Gaia's snapshots from its bulk files and count dips with the rule used in TTS-0225, first checking the code
+      reproduces that run's counts for its 153 stars.
+  funnel:
+    - {label: Stars searched, n: 1007, note: "every row of gaiadr4.vari_planetary_transit, from the Heidelberg copy"}
+    - {label: Stars with Gaia snapshots read, n: 1007, note: "ESA bulk EpochPhotometry; 0 unmeasured"}
+    - {label: Resting on 3 or fewer separate dips, n: 478, note: "47.5%, 95% range 44.4-50.6%"}
+    - {label: Resting on exactly 3 dips, n: 369, note: "36.6%, 95% range 33.7-39.7%"}
+  completeness: "A count of Gaia's own data, so no fake-dip test or upside-down copy; fractions carry 95% Wilson ranges. Known answer: 153 of 153 TTS-0225 counts reproduced. Source: searches/TTS-0298/data/result.json, dip_counts.csv"
+  source: searches/TTS-0298/README.md
