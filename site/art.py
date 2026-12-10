@@ -621,41 +621,108 @@ def scene_background(cv, c, star):
 
 
 def scene_dust(cv, c, star):
-    """A star with a lumpy, dark dust cloud drifting across its face along a faint orbit (dimming-star cases)."""
-    cx, cy, r = 470.0, 280.0, star_px(star['radius'])
-    # the orbit, drawn as a thin tilted ellipse round the star (behind half first)
-    cv.add(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="520" ry="70" fill="none" stroke="#c9b48a" stroke-opacity=".22" '
-           f'stroke-width="2" stroke-dasharray="6 9" transform="rotate(-8 {cx:.0f} {cy:.0f})"/>')
+    """A dimming-star case: a thick, ragged stream of dust on a tilted orbit, crossing the face of its star.
+
+    The dust is drawn opaque (no background stars show through it), dark where it is seen against the star and lit
+    tawny by the star where it is seen against the sky, brightest close to the star and fading along the orbit.
+    """
+    cx, cy, r = 505.0, 262.0, star_px(star['radius'], lo=120.0, hi=190.0, base=158.0)
+    tilt = -13.0                                 # the orbit's tilt on the picture, degrees
+    rx, ry = 1020.0, 52.0                         # the orbit, seen nearly edge-on
+    seed = cv.rng.randint(1, 9999)
+    col = star_rgb(star['teff'])
+    lit = hexc(mix(mix(col, (214, 150, 84), .72), WHITE, .08))      # dust lit by the star: warm sand
+    mid = hexc(mix(col, (120, 78, 44), .85))
+    deep = '#17100b'                                                 # dust in its own shadow
+
+    def band(t0, t1, thick, lumps, n=120, grow=1.0):
+        """A ribbon along the orbit between angles t0..t1 (degrees; 0-180 is the near side). `lumps` are
+        (angle, width in degrees, height 0-1) knots where the stream is thick; between them it thins to a thread."""
+        top, bot = [], []
+        for i in range(n + 1):
+            t = t0 + (t1 - t0) * i / n
+            a = math.radians(t)
+            x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+            w = thick * grow * (.08 + min(1.0, sum(h * math.exp(-((t - p) / s) ** 2) for p, s, h in lumps)))
+            w *= min(1.0, (i + 1) / 12.0, (n - i + 1) / 12.0)        # taper both ends to a point
+            top.append((x, y - w * .56))
+            bot.append((x, y + w * .44))
+        pts = top + bot[::-1]
+        return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + ' Z'
+
+    box = f'filterUnits="userSpaceOnUse" x="-300" y="-300" width="{W + 600}" height="{cv.h + 600}"'
+    rough, wisps, soft, haze = cv.uid('d'), cv.uid('d'), cv.uid('d'), cv.uid('d')
+    # ragged, billowing outline: push the ribbon's edge about with slow noise, stretched along the orbit
+    warp = (f'<feTurbulence type="fractalNoise" baseFrequency="0.0048 0.0115" numOctaves="5" seed="{seed}" result="n"/>'
+            f'<feDisplacementMap in="SourceGraphic" in2="n" scale="{{s}}" xChannelSelector="R" yChannelSelector="G" result="w"/>')
+    cv.defs.append(f'<filter id="{rough}" {box}>{warp.format(s=120)}<feGaussianBlur in="w" stdDeviation="2.2"/></filter>')
+    # the same outline, with the fill broken into filaments and knots (alpha taken from a finer noise)
+    cv.defs.append(
+        f'<filter id="{wisps}" {box}>{warp.format(s=120)}'
+        f'<feTurbulence type="fractalNoise" baseFrequency="0.0042 0.034" numOctaves="6" seed="{seed + 7}" result="f"/>'
+        f'<feColorMatrix in="f" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.9 0 0 0 -1.05" result="a"/>'
+        f'<feComposite in="w" in2="a" operator="in"/><feGaussianBlur stdDeviation="1.6"/></filter>')
+    cv.defs.append(f'<filter id="{soft}" {box}>{warp.format(s=120)}<feGaussianBlur in="w" stdDeviation="16"/></filter>')
+    cv.defs.append(f'<filter id="{haze}" {box}>{warp.format(s=120)}<feGaussianBlur in="w" stdDeviation="7"/></filter>')
+    # light falling on the dust: brightest just outside the star's edge, fading with distance along the orbit
+    glow, rim, shade, bloom, hot = (cv.uid('d') for _ in range(5))
+    # The dust between us and the star shows us its unlit side: dark. Further along the orbit we see more of its lit
+    # side, so it brightens away from the star, then fades as the starlight thins out.
+    cv.defs.append(
+        f'<radialGradient id="{glow}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 6.4:.0f}">'
+        f'<stop offset="0" stop-color="{lit}" stop-opacity="0"/><stop offset="{.95 / 6.4:.3f}" stop-color="{lit}" stop-opacity="0"/>'
+        f'<stop offset="{1.45 / 6.4:.3f}" stop-color="{lit}" stop-opacity=".38"/><stop offset="{2.2 / 6.4:.3f}" stop-color="{lit}" stop-opacity=".8"/>'
+        f'<stop offset="{3.3 / 6.4:.3f}" stop-color="{mid}" stop-opacity=".5"/><stop offset="{4.8 / 6.4:.3f}" stop-color="{mid}" stop-opacity=".25"/>'
+        f'<stop offset="1" stop-color="{mid}" stop-opacity=".1"/></radialGradient>')
+    cv.defs.append(
+        f'<radialGradient id="{shade}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 6.4:.0f}">'
+        f'<stop offset="0" stop-color="{deep}"/><stop offset="{1.05 / 6.4:.3f}" stop-color="{deep}"/>'
+        f'<stop offset="{2.1 / 6.4:.3f}" stop-color="#3a281b"/><stop offset="{3.4 / 6.4:.3f}" stop-color="#261b14"/>'
+        f'<stop offset="1" stop-color="#110d0b"/></radialGradient>')
+    cv.defs.append(      # limb darkening: the star's edge is dimmer and redder than its middle
+        f'<radialGradient id="{rim}"><stop offset="0" stop-color="#b85a12" stop-opacity="0"/><stop offset=".62" stop-color="#b85a12" stop-opacity="0"/>'
+        f'<stop offset=".9" stop-color="#c8660f" stop-opacity=".16"/><stop offset="1" stop-color="#9a4208" stop-opacity=".42"/></radialGradient>')
+    cv.defs.append(f'<radialGradient id="{hot}" cx=".46" cy=".42"><stop offset="0" stop-color="#fff8e6" stop-opacity=".9"/>'
+                   f'<stop offset=".55" stop-color="#ffe9bd" stop-opacity=".5"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>')
+    disk = cv.uid('d')
+    cv.defs.append(f'<clipPath id="{disk}"><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/></clipPath>')
+    rot = f'transform="rotate({tilt} {cx:.0f} {cy:.0f})"'
+
+    lumps = [(85, 8.5, 1.0), (66, 13, .5), (40, 12, .34), (104, 9, .3), (128, 16, .16), (14, 9, .2)]
+    # 1. the far side of the stream, a dim thread passing behind the star
+    far = band(190, 350, 14, [(270, 60, 1.0)])
+    cv.add(f'<g {rot}><path d="{far}" fill="#0b0b11" filter="url(#{rough})"/>'
+           f'<path d="{far}" fill="{mid}" opacity=".3" filter="url(#{wisps})"/></g>')
+    # 2. the star
     cv.star(cx, cy, r, star['teff'])
-    # the dust: many soft, overlapping grey-brown blobs, thickest in the middle, trailing along the orbit
-    f = cv.uid('d')
-    cv.defs.append(f'<filter id="{f}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>')
-    blobs = []
-    for _ in range(70):
-        u = cv.rng.gauss(0, 1)
-        x = cx + 40 + u * 170
-        y = cy + 10 - (x - cx) * 0.14 + cv.rng.gauss(0, 26)
-        rr = cv.rng.uniform(22, 58) * max(.45, 1.1 - abs(u) * .35)
-        o = cv.rng.uniform(.18, .42) * max(.35, 1.2 - abs(u) * .45)
-        col = cv.rng.choice(('#2a2118', '#3a2c1f', '#1d1712', '#4a3a29'))
-        blobs.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rr:.1f}" fill="{col}" opacity="{o:.2f}"/>')
-    cv.add(f'<g filter="url(#{f})">' + ''.join(blobs) + '</g>')
-    grit = []
-    for _ in range(160):     # fine grains at the cloud's edges, lit by the star
-        u = cv.rng.gauss(0, 1.3)
-        x = cx + 40 + u * 170
-        y = cy + 10 - (x - cx) * 0.14 + cv.rng.gauss(0, 40)
-        grit.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{cv.rng.uniform(.6, 1.8):.1f}" fill="#e8c896" opacity="{cv.rng.uniform(.15, .5):.2f}"/>')
-    cv.add('<g>' + ''.join(grit) + '</g>')
+    cv.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{rim})"/>')
+    # the star is far brighter than anything near it: a hot, near-white middle and a wide glare round it
+    cv.defs.append(
+        f'<radialGradient id="{bloom}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 2.3:.0f}">'
+        f'<stop offset="0" stop-color="{hexc(mix(col, WHITE, .6))}" stop-opacity=".62"/><stop offset=".3" stop-color="{hexc(mix(col, WHITE, .3))}" stop-opacity=".3"/>'
+        f'<stop offset=".62" stop-color="{hexc(col)}" stop-opacity=".09"/><stop offset="1" stop-color="{hexc(col)}" stop-opacity="0"/></radialGradient>')
+    cv.add(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 2.3:.0f}" fill="url(#{bloom})" style="mix-blend-mode:screen"/>')
+    cv.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{hot})" style="mix-blend-mode:screen"/>')
+    # 3. the near side: the thick part of the stream, crossing the star's face
+    near = band(-4, 184, 235, lumps)
+    wide = band(-4, 184, 235, lumps, grow=1.35)
+    cv.add(f'<g clip-path="url(#{disk})"><g {rot}>'                                          # thin outskirts, seen against
+           f'<path d="{near}" fill="#7d3a12" stroke="#7d3a12" stroke-width="84" stroke-linejoin="round" opacity=".5" filter="url(#{soft})"/>'
+           f'<path d="{near}" fill="#5f2a0c" stroke="#5f2a0c" stroke-width="30" stroke-linejoin="round" opacity=".55" filter="url(#{haze})"/>'
+           f'</g></g>')                                                                      # the star, redden and dim its light
+    cv.add(f'<g {rot}><path d="{near}" fill="url(#{shade})" filter="url(#{rough})"/>'       # opaque body: hides sky and star
+           f'<path d="{near}" fill="#6a4226" opacity=".2" filter="url(#{wisps})"/>'          # faint structure in the dark body
+           f'<path d="{near}" fill="url(#{glow})" filter="url(#{wisps})"/></g>')             # starlit filaments on it
     m = fact(c, r'rhythm|period|window', r'([\d.]+)(?: ± [\d.]+)? days')
     period = m.group(1) if m else None
-    cap = [f'{c["name"]}: a Sun-like star with a lumpy cloud of dust drifting across its face'
+    cap = [f'{c["name"]}: a Sun-like star with a thick, uneven stream of dust crossing its face'
            + (f', on an orbit that brings it round about every {period} days.' if period else '.')]
-    note = colour_note([star])
-    if note:
+    if colour_note([star]):
         cap.append(f'The star\'s {describe_star(star)[0]} colour follows its measured temperature (about {describe_star(star)[1]}).')
-    cap.append('Nobody has seen the dust cloud: its shape, size and whatever feeds it are imagined. Only the fading and the warm infrared glow are measured.')
-    return ' '.join(cap), 'Artist\'s impression: a yellow star partly covered by a dark, lumpy cloud of dust stretched along a faint orbit.'
+    cap.append('Nobody has seen the dust itself: its shape, its extent and whatever feeds it are imagined. '
+               'Only the fading, its colour and the warm infrared glow are measured.')
+    return ' '.join(cap), ('Artist\'s impression: a yellow-white star half hidden by a dark, ragged clump of dust; '
+                           'the dust trails away along its orbit on both sides, glowing a dull sand colour where the star lights it.')
 
 
 # ---------- entry point ----------

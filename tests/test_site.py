@@ -2218,3 +2218,19 @@ def test_take_part_page_is_built_linked_and_names_nobody(built):
     assert 'Planet Hunters TESS' in html and 'Exoplanet Watch' in html
     assert 'Derek' not in html
     assert 'href="../get-involved/"' in read('cases', 'index.html')
+
+
+def test_dimming_star_art_is_an_opaque_dust_cloud_and_says_it_is_imagined():
+    # Derek, 2026-12-10 (Veil): the dust must look solid, with no background stars showing through it.
+    d = os.path.join(ROOT, 'cases', 'TTC-0046')
+    c = yaml.safe_load(open(os.path.join(d, 'case.yaml'), encoding='utf-8'))
+    r = site_art.render(copy.deepcopy(c), d)
+    assert r['scene'] == 'dust' and 'imagined' in r['caption'] and 'planet' not in r['caption']
+    svg = r['svg']
+    body = re.search(r'<path d="M[^"]+" fill="url\(#d\d+\)" filter="url\(#d\d+\)"/>', svg)   # an opaque body: no opacity
+    assert body and 'feDisplacementMap' in svg
+    assert svg.index('</g>') < body.start()             # the star field (first group) is drawn before the dust covers it
+    assert 'stroke-dasharray' not in svg                # no dotted orbit line
+    c['art'] = {'scene': 'dust', 'stars': [{'teff': 900}], 'source': 'x'}
+    with pytest.raises(site_art.ArtError):              # go-red: a nonsense temperature is refused
+        site_art.render(c, d)
