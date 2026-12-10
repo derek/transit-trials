@@ -26,7 +26,7 @@ import re
 from html import escape
 
 W, H = 1200, 560
-SCENES = ('planet', 'pair', 'triple', 'quad', 'background')
+SCENES = ('planet', 'pair', 'triple', 'quad', 'background', 'dust')
 RSUN_AU = 0.00465047
 REARTH_RSUN = 0.0091577
 
@@ -620,6 +620,178 @@ def scene_background(cv, c, star):
     return ' '.join(cap), 'Artist\'s impression: a steady star in front, and a close-up of a faint background star being eclipsed by a companion.'
 
 
+def scene_dust(cv, c, star):
+    """A dimming-star case, zoomed out and seen from a little above the dust's orbit: a small bright star inside a
+    tilted, clumpy ring of haze. Clumps stand clear of the ring's plane; the tallest, on the near side, veils the star.
+
+    The ring is drawn once, flat, in its own plane (a soft-edged annulus, thinned away from the dense arc and
+    broken into wisps by noise), then tipped into perspective. That one shape is used as a stencil three times:
+    to hide the background stars, for the far half (behind the star: thin, dim) and for the near half (in front:
+    larger, softer and brighter, because dust scatters starlight mostly forwards).
+    """
+    rng = cv.rng
+    sx, sy, rs = 572.0, 240.0, 24.0                    # the star on the picture, and its drawn radius
+    R = 395.0                                          # the ring's radius on the picture
+    elev, roll = math.radians(9.0), -11.0             # how far above the ring we look from; the ring's tilt on the page
+    squash = math.sin(elev)
+    drop = 16.0                                        # perspective: the ring's outline is centred a little below the star
+    seed = rng.randint(1, 9999)
+    arc = math.radians(62)                             # the middle of the dense arc: near side, to the right
+    col = star_rgb(star['teff'])
+    cream = hexc(mix(mix(col, (255, 224, 170), .75), WHITE, .2))
+    tan = hexc(mix(col, (170, 122, 80), .85))
+    plane = f'translate({sx:.0f} {sy + drop:.0f}) rotate({roll}) scale(1 {squash:.4f})'
+    big = f'x="{-2.2 * R:.0f}" y="{-2.2 * R:.0f}" width="{4.4 * R:.0f}" height="{4.4 * R:.0f}"'
+
+    ring, thin, tex = cv.uid('r'), cv.uid('r'), cv.uid('r')
+    cv.defs.append(      # across the ring: empty inside, densest at the orbit, a long soft tail outwards
+        f'<radialGradient id="{ring}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="{1.75 * R:.0f}">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".33" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".44" stop-color="#fff" stop-opacity=".16"/><stop offset=".53" stop-color="#fff" stop-opacity=".7"/>'
+        '<stop offset=".575" stop-color="#fff" stop-opacity="1"/><stop offset=".64" stop-color="#fff" stop-opacity=".62"/>'
+        '<stop offset=".76" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(      # round the ring: full strength on the dense arc, a thin thread on the opposite side
+        f'<radialGradient id="{thin}" gradientUnits="userSpaceOnUse" cx="{R * math.cos(arc):.0f}" cy="{R * math.sin(arc):.0f}" r="{2.25 * R:.0f}">'
+        '<stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#000" stop-opacity=".1"/>'
+        '<stop offset=".55" stop-color="#000" stop-opacity=".55"/><stop offset=".8" stop-color="#000" stop-opacity=".8"/>'
+        '<stop offset="1" stop-color="#000" stop-opacity=".86"/></radialGradient>')
+    cv.defs.append(      # wisps and knots: multiply the ring by slow noise (it stretches along the ring when tipped over)
+        f'<filter id="{tex}" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" {big}>'
+        f'<feTurbulence type="fractalNoise" baseFrequency="0.0062" numOctaves="4" seed="{seed}" result="n"/>'
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>'
+        '<feComponentTransfer result="a"><feFuncA type="gamma" amplitude="3.4" exponent="2.3" offset="0"/></feComponentTransfer>'
+        '<feComposite in="SourceGraphic" in2="a" operator="in"/></filter>')
+    shapes = {False: f'<g filter="url(#{tex})"><circle r="{1.75 * R:.0f}" fill="url(#{ring})"/></g>'
+                     f'<circle r="{1.8 * R:.0f}" fill="url(#{thin})"/>'}
+    cv.defs.append(      # the ring's whole footprint, lit or not: used to hide the background stars
+        f'<radialGradient id="{ring}p" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="{1.75 * R:.0f}">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".47" stop-color="#fff" stop-opacity="1"/><stop offset=".74" stop-color="#fff" stop-opacity="1"/>'
+        '<stop offset=".92" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    shapes[True] = f'<circle r="{1.75 * R:.0f}" fill="url(#{ring}p)"/>'
+
+    def stencil(half, blur, lift=0.0, grow=1.0, plain=False):
+        """A mask holding the ring's far half ('far'), near half ('near') or all of it, softened by `blur` px."""
+        mid, fid, cid = cv.uid('r'), cv.uid('r'), cv.uid('r')
+        y0, h = {'far': (-2.2 * R, 2.2 * R), 'near': (0, 2.2 * R), 'all': (-2.2 * R, 4.4 * R)}[half]
+        cv.defs.append(f'<clipPath id="{cid}"><rect x="{-2.2 * R:.0f}" y="{y0:.0f}" width="{4.4 * R:.0f}" height="{h:.0f}"/></clipPath>')
+        cv.defs.append(f'<filter id="{fid}" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="-300" y="-300" width="{W + 600}" height="{cv.h + 600}">'
+                       f'<feGaussianBlur stdDeviation="{blur}"/></filter>')
+        tr = f'translate({sx:.0f} {sy + drop - lift:.0f}) rotate({roll}) scale({grow} {squash * grow:.4f})'
+        cv.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="-300" y="-300" width="{W + 600}" height="{cv.h + 600}">'
+                       f'<g filter="url(#{fid})"><g transform="{tr}"><g clip-path="url(#{cid})">{shapes[plain]}</g></g></g></mask>')
+        return mid
+
+    def paint(mask, fill, opacity=1.0, extra=''):
+        cv.add(f'<rect x="0" y="0" width="{W}" height="{cv.h}" fill="{fill}" opacity="{opacity}" mask="url(#{mask})" {extra}/>')
+
+    # ---- clumps: the haze is not a smooth sheet. Knots of it stand well clear of the ring's plane, and it is one of
+    # these, on the near side, that covers the star. Each is a cluster of soft balls merged into one billowing shape.
+    ball, tex2, core_f = cv.uid('r'), cv.uid('r'), cv.uid('r')
+    wide = f'filterUnits="userSpaceOnUse" x="-100" y="-100" width="{W + 200}" height="{cv.h + 200}" color-interpolation-filters="sRGB"'
+    cv.defs.append(f'<radialGradient id="{ball}"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".45" stop-color="#fff" stop-opacity=".34"/>'
+                   '<stop offset=".8" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(      # billows: the summed balls, broken up by fine noise
+        f'<filter id="{tex2}" {wide}><feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="5" seed="{seed + 3}" result="n"/>'
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>'
+        '<feComponentTransfer result="a"><feFuncA type="gamma" amplitude="3.6" exponent="1.9" offset="0"/></feComponentTransfer>'
+        '<feComposite in="SourceGraphic" in2="a" operator="in"/><feGaussianBlur stdDeviation="1.2"/></filter>')
+    cv.defs.append(      # only where the haze is piled deep: these cores let no light through
+        f'<filter id="{core_f}" {wide}><feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="5" seed="{seed + 3}" result="n"/>'
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>'
+        '<feComponentTransfer result="a"><feFuncA type="gamma" amplitude="3.6" exponent="1.9" offset="0"/></feComponentTransfer>'
+        '<feComposite in="SourceGraphic" in2="a" operator="in"/>'
+        '<feComponentTransfer><feFuncA type="gamma" amplitude="1.5" exponent="2.3" offset="0"/></feComponentTransfer>'
+        '<feGaussianBlur stdDeviation="8"/></filter>')
+    lit_far, dark = cv.uid('r'), cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{lit_far}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{R * 1.25:.0f}">'
+                   f'<stop offset="0" stop-color="{cream}"/><stop offset=".45" stop-color="{tan}"/><stop offset="1" stop-color="{tan}" stop-opacity=".6"/></radialGradient>')
+    cv.defs.append(f'<radialGradient id="{dark}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{R * 1.25:.0f}">'
+                   '<stop offset="0" stop-color="#3a2212"/><stop offset=".2" stop-color="#2a1a10"/><stop offset="1" stop-color="#18110d"/></radialGradient>')
+    rr = math.radians(roll)
+
+    def on_ring(phi, rad=1.0):
+        x, y = R * rad * math.cos(phi), R * rad * math.sin(phi) * squash
+        return sx + x * math.cos(rr) - y * math.sin(rr), sy + drop + x * math.sin(rr) + y * math.cos(rr)
+
+    def clump(phi_deg, scale, height):
+        """Balls for one clump at azimuth phi (0-180 near side): spread along the ring and piled upwards."""
+        phi = math.radians(phi_deg)
+        k = scale * (1.0 + .28 * math.sin(phi))                    # nearer clumps are drawn larger
+        balls = []
+        for _ in range(int(14 + 14 * scale)):
+            u = rng.gauss(0, 1)
+            x, y = on_ring(phi + u * .15 * scale, 1.0 + rng.gauss(0, .06))
+            up = abs(rng.gauss(0, .55)) * height * k * max(0.0, 1 - abs(u) * .45)
+            balls.append((x, y - up, k * rng.uniform(20, 52) * (1 - .35 * min(1.0, up / (height * k + 1e-6)))))
+        return balls
+
+    def cloud_mask(clumps, filt, dx=0.0, dy=0.0):
+        mid = cv.uid('r')
+        circ = ''.join(f'<circle cx="{x + dx:.1f}" cy="{y + dy:.1f}" r="{r:.1f}" fill="url(#{ball})"/>' for bl in clumps for x, y, r in bl)
+        cv.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="{W + 200}" height="{cv.h + 200}">'
+                       f'<g filter="url(#{filt})">{circ}</g></mask>')
+        return mid
+
+    far_clumps = [clump(p, sc, h) for p, sc, h in ((208, .45, 16), (243, .55, 20), (287, .6, 22), (322, .5, 18), (348, .42, 14))]
+    near_clumps = [clump(p, sc, h) for p, sc, h in ((168, .5, 22), (139, .7, 34), (22, .55, 24), (47, .8, 40), (70, .62, 30), (116, .6, 30), (91, 1.05, 112))]
+    # one clump far bigger and denser than the rest: the kind that takes away 99% of the light when it crosses the star.
+    # Here it is still on its way, to the right of the star.
+    giant = clump(47, 1.4, 52)
+    near_clumps.append(giant)
+
+    # 0. no background stars show through the haze
+    paint(stencil('all', 16, plain=True), '#080b16', .97)
+    # 1. the far half, behind the star: thin and dim, with its clumps
+    far = stencil('far', 2.2)
+    paint(far, tan); paint(far, tan, .7); paint(stencil('far', 9, lift=5), tan, .45)
+    fm = cloud_mask(far_clumps, tex2)
+    paint(fm, '#080b16', .9); paint(fm, f'url(#{lit_far})', .85); paint(cloud_mask(far_clumps, core_f, 0, 4), '#3a2617', .3)
+    # 2. the star: small, very bright, with a wide glare
+    g1, g2, g3 = cv.uid('r'), cv.uid('r'), cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{g1}"><stop offset="0" stop-color="{hexc(mix(col, WHITE, .5))}" stop-opacity=".5"/>'
+                   f'<stop offset=".1" stop-color="{hexc(mix(col, WHITE, .3))}" stop-opacity=".3"/><stop offset=".3" stop-color="{hexc(col)}" stop-opacity=".13"/>'
+                   f'<stop offset=".6" stop-color="{hexc(col)}" stop-opacity=".04"/><stop offset="1" stop-color="{hexc(col)}" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(f'<radialGradient id="{g2}"><stop offset="0" stop-color="#fffdf5" stop-opacity=".95"/><stop offset=".32" stop-color="{hexc(mix(col, WHITE, .6))}" stop-opacity=".7"/>'
+                   f'<stop offset=".6" stop-color="{hexc(mix(col, WHITE, .25))}" stop-opacity=".25"/><stop offset="1" stop-color="{hexc(col)}" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(f'<radialGradient id="{g3}"><stop offset="0" stop-color="#fffef8"/><stop offset=".6" stop-color="{hexc(mix(col, WHITE, .8))}"/>'
+                   f'<stop offset=".9" stop-color="{hexc(mix(col, WHITE, .45))}"/><stop offset="1" stop-color="{hexc(mix(col, (200, 110, 30), .3))}"/></radialGradient>')
+    cv.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 15:.0f}" fill="url(#{g1})"/>')
+    cv.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 3.4:.0f}" fill="url(#{g2})"/>')
+    cv.add(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rs:.1f}" fill="url(#{g3})"/>')
+    # 3. the near half, in front of the star: the thin sheet of haze, glowing with forward-scattered starlight...
+    paint(stencil('near', 20, lift=30), '#6a3e1d', .4)
+    paint(stencil('near', 11, lift=14), tan, .45)
+    near = stencil('near', 3.0)
+    fwd = cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{fwd}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{R * 1.2:.0f}">'
+                   f'<stop offset="0" stop-color="#fff6de" stop-opacity="1"/><stop offset=".25" stop-color="{cream}" stop-opacity="1"/>'
+                   f'<stop offset=".6" stop-color="{cream}" stop-opacity=".6"/><stop offset="1" stop-color="{cream}" stop-opacity=".2"/></radialGradient>')
+    paint(near, tan); paint(near, f'url(#{fwd})'); paint(stencil('near', 8, lift=6), f'url(#{fwd})', .45)
+    # ...and its clumps, the tallest of them standing in front of the star
+    nm = cloud_mask(near_clumps, tex2)
+    paint(nm, '#080b16', .9); paint(nm, tan); paint(nm, tan, .8); paint(nm, f'url(#{fwd})')
+    paint(cloud_mask(near_clumps, core_f, 0, 8), f'url(#{dark})', .68)                     # soft shading on the side turned from the star
+    paint(cloud_mask([giant], core_f, 0, 10), "#1a110b", .72)                             # the giant's heart lets almost nothing through
+    veil = cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{veil}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 2.6:.0f}">'
+                   '<stop offset="0" stop-color="#70391a" stop-opacity=".45"/><stop offset=".42" stop-color="#70391a" stop-opacity=".38"/>'
+                   '<stop offset=".7" stop-color="#70391a" stop-opacity=".15"/><stop offset="1" stop-color="#70391a" stop-opacity="0"/></radialGradient>')
+    paint(nm, f'url(#{veil})')                         # where a clump covers the star, it dims and reddens it
+    m = fact(c, r'rhythm|period|window', r'([\d.]+)(?: ± [\d.]+)? days')
+    period = m.group(1) if m else None
+    cap = [f'{c["name"]}: a Sun-like star inside a clumpy ring of dusty haze, seen from just above the ring. Here one of the '
+           'clumps on the near side is drifting across the star and dimming it'
+           + (f'; the clumpy stretch comes round about every {period} days.' if period else '.')
+           + ' The largest, darkest clump, to the right, is the kind that would hide almost all of the star\'s light when its turn comes.']
+    if colour_note([star]):
+        cap.append(f'The star\'s {describe_star(star)[0]} colour follows its measured temperature (about {describe_star(star)[1]}).')
+    cap.append('Nobody has seen the dust itself: the ring, its shape and whatever feeds it are imagined, and the star is drawn '
+               'far too large for the ring. Only the fading, its colour and the warm infrared glow are measured.')
+    return ' '.join(cap), ('Artist\'s impression: a small, bright yellow-white star in the middle of a tilted ring of glowing haze. '
+                           'The ring is lumpy, like a chain of clouds; a tall clump on the near side partly covers the star, a much larger clump with a dark heart sits to its right, and the far side is thin and faint.')
+
+
 # ---------- entry point ----------
 def default_scene(c):
     if c['kind'] in ('planet-candidate', 'single-transit'):
@@ -628,6 +800,8 @@ def default_scene(c):
         return 'triple'
     if c['kind'] == 'eclipsing-binary':
         return 'pair'
+    if c['kind'] == 'dimming-star':
+        return 'dust'
     # ruled out: a faint star some way off on the sky, or (no such star named) a stellar companion
     text = json.dumps(c.get('facts', []), ensure_ascii=False, default=str)
     return 'background' if re.search(r'[\d.]+\s*(?:\\"|"|arcseconds) away', text) else 'pair'
@@ -676,6 +850,8 @@ def render(c, case_dir=None):
         caption, alt = scene_planet(cv, c, stars[0], planet_from_case(c, stars[0]))
     elif scene == 'background':
         caption, alt = scene_background(cv, c, stars[0])
+    elif scene == 'dust':
+        caption, alt = scene_dust(cv, c, stars[0])
     elif scene == 'quad':
         caption, alt = scene_quad(cv, c, stars)
     else:

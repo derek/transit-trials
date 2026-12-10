@@ -1,0 +1,90 @@
+{
+ "tic": 165281735,
+ "diplo_version": "0.20.1",
+ "period_asked": null,
+ "config": {
+  "name": "quick",
+  "version": 17,
+  "sha256": "ad95ce4c176c872012dade39f1321b6ef31a6c42057c4f31f3e007e6db5cdcb2",
+  "shipped": true,
+  "extends": null,
+  "steps": [
+   "search",
+   "quick_tests",
+   "deep_tests"
+  ],
+  "cutoffs": {
+   "periodic": "periodic_gates_v11.yaml",
+   "deep": "deep_tests_v17.yaml",
+   "giant": "giant_gates_v3.yaml",
+   "lightcurve": "pixel_lightcurve_v1.yaml",
+   "sources": "lightcurve_sources_v2.yaml"
+  },
+  "rules": null,
+  "reporters": [
+   "plain-english",
+   "json"
+  ],
+  "files": [
+   "shipped: quick_v17.yaml"
+  ]
+ },
+ "sectors_without_light_curve": [],
+ "crowding": {
+  "share": 0.0,
+  "source": "Gaia DR3 within 60 arcsec"
+ },
+ "star_card": [
+  "TIC 165281735 is a Sun-like star, about 2,405 light-years away, in the constellation Leo; 0.73 times the Sun's width, 5,331 K at the surface (the Sun: 5,772 K).",
+  "Read about it: ExoFOP https://exofop.ipac.caltech.edu/tess/target.php?id=165281735 \u00b7 SIMBAD https://simbad.cds.unistra.fr/simbad/sim-id?Ident=TIC+165281735"
+ ],
+ "sectors": [
+  48
+ ],
+ "source": "light curve built by DIPLO from TESS images (TESScut), because NASA has no light curve for this star",
+ "light_curve": {
+  "source": "diplo-pixels",
+  "words": "light curve built by DIPLO from TESS images (TESScut), because NASA has no light curve for this star",
+  "file": "pixel_lightcurve_v1.yaml",
+  "sectors": {
+   "48": {
+    "camera": 1,
+    "ccd": 4,
+    "target_xy": [
+     7.941,
+     7.743
+    ],
+    "target_from": "gaia+registered",
+    "psf_sigma_pix": 0.62,
+    "shift_pix": [
+     -0.005,
+     0.068
+    ],
+    "brightest_pixel_offset": [
+     0,
+     0
+    ],
+    "peak_e_per_s": 233.1,
+    "target_share": 1.0,
+    "dilution": "corrected",
+    "n_good": 3182,
+    "p2p": 0.007873177427471638
+   }
+  },
+  "missing_cutouts": [],
+  "target_share": {
+   "min": 1.0,
+   "max": 1.0
+  },
+  "reduced_sensitivity": false,
+  "sectors_skipped": {},
+  "mode": "fallback"
+ },
+ "cutoffs": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "null_signals_passing_other_gates": 0,
+ "seconds_search": 67,
+ "result": "no signal"
+}

@@ -171,7 +171,7 @@ To give it better numbers, add an optional `art:` block to `case.yaml`:
 
 ```yaml
 art:
-  scene: triple             # planet | pair | triple | background (default: from kind)
+  scene: triple             # planet | pair | triple | quad | background | dust (default: from kind; dust = a dimming-star case)
   stars: [{teff: 6700}, {mass: 0.55}, {teff: 5924, radius: 1.1, unseen: true}]
                             # pair and triple: the two eclipsing stars first, then the third.
                             # teff in kelvin, radius and mass in Suns; what is missing is estimated

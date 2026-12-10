@@ -1,0 +1,112 @@
+schema: 1
+id: TIC 165281735
+name: TIC 165281735
+aka: Gaia DR4 728670102601913728
+number: TTC-0046
+code_name: Veil
+code_name_why: "A Sun-like star dimmed by a lumpy dust cloud every 109 days."
+kind: dimming-star
+verdict: lead
+found: {date: 2026-12-10, run: veil-dr4-dimming-star-2026-12-10}
+origin: known
+sources:
+  - {label: "David J. Alba (@noemascope), post on X, 9 December 2026", url: "https://x.com/noemascope/status/2130684238311600564", fetched: 2026-12-10, claim: "First pointed out this star, found while scanning the variable stars in Gaia DR4: an old Sun-like star far above the Milky Way disk that something has been blocking for 15 years. This case is a follow-up look at that find."}
+  - {label: "ATLAS variable-star catalogue (Heinze et al. 2018, AJ 156, 241)", url: "https://ui.adsabs.harvard.edu/abs/2018AJ....156..241H", fetched: 2026-12-10, claim: "Lists the star as candidate variable ATO J156.4449+27.0545, class \"irregular\"; its automatic period search gives 205.5 days (and 102.8 days), with no explanation."}
+publication: {state: none}
+headline: "A Sun-like star that loses up to 99% of its light for weeks at a time, about every 109 days, seen by three surveys over 20 years: something large and dusty crosses in front of it. What the dust is, and what holds it, is not known."
+summary: |
+  **What was seen.** This star looks like an ordinary, slightly cooler cousin of the Sun, 777 parsecs (about 2,500
+  light-years) away. But three sky surveys that have watched it since 2005 (Catalina, Gaia and ZTF) all catch it
+  faded, on 94 of the 310 nights they looked, sometimes by 99% of its light. Gaia and ZTF saw the same fade within a
+  day of each other in 2019.
+
+  **The rhythm.** The fades are not random. They crowd into a window about six weeks long that comes back every
+  **108.8 days** (95% range 108.5 to 109.0). The window has kept the same beat for 20 years: fitted separately on
+  2005-2010, 2011-2016 and 2017-2025 it lands within two days of the same clock. It is a loose rhythm, not clockwork:
+  single fades come two to three weeks early or late, and some happen outside the window.
+
+  **What it probably is.** The star loses almost the same share of blue and red light when it fades, which is what
+  large dust grains or thick clumps do; and it glows in the infrared as if dust at about 500 K (roughly 230 degrees C)
+  sits near it. So the best reading is a lumpy cloud or band of dust on a 109-day orbit, about 0.4 times the Earth's
+  distance from the Sun, that passes in front of the star once per orbit. What makes and holds the dust is open:
+  something unseen orbiting the star and shedding dust, the debris of a collision, or a disk round a small
+  companion. Gaia's position measurements rule out a heavy companion on that orbit (nothing above about 0.3 to 0.45
+  times the Sun's mass), but a brown dwarf, a planet or a small faint star is still allowed. The star does not look
+  young, which makes it unusual.
+
+  **The forecast, written down before the date:** the next fade window runs from **16 December 2026 to 29 January
+  2027** (middle 7 January), then 4 April to 18 May 2027. Expect the star to be faded on roughly half the nights
+  inside a window, and on under a fifth outside it.
+status_line: "Unconfirmed signal. Deep fades in three surveys over 20 years, on a loose 109-day rhythm, from dust passing in front of the star; what holds the dust is not known. Not confirmed, not submitted anywhere."
+why_it_matters: "Only a handful of ordinary Sun-like stars are known to be blocked this deeply by dust, and a 20-year rhythm turns this one into a forecast anyone with a small telescope can check this winter."
+facts:
+  - {label: Deepest fade, value: "5.13 magnitudes (99% of the light gone), Catalina; 3.17 magnitudes in ZTF and 2.21 in Gaia", source: ../../searches/TTS-0317/numbers.json}
+  - {label: Nights faded, value: "94 of 310 nights by 0.3 magnitudes (24% of the light) or more: Catalina 55 of 174 (2005-2016), Gaia 15 of 39 (2014-2019), ZTF 24 of 97 (2018-2025)", source: ../../searches/TTS-0317/numbers.json}
+  - {label: Rhythm, value: "108.78 days (95% range 108.51 to 109.00), fade window ±22 days", note: "the middle of a window was MJD 59998.2 (24 February 2023), and every 108.78 days since", source: ../../searches/TTS-0317/data/clock_shape.json}
+  - {label: Inside and outside the window, value: "65 of 114 nights faded inside (57%, 95% range 48-66%), 29 of 196 outside (15%, 11-20%)", note: "the period was fitted on these same nights, so this shows the size of the effect, not a test of it", source: ../../searches/TTS-0317/numbers.json}
+  - {label: Colour of the dimming, value: "nearly grey: blue light dims only 1.16 times as much as red (dimming goes as wavelength to the power -0.36; ordinary interstellar dust gives about -1.4)", source: ../../searches/TTS-0317/numbers.json}
+  - {label: Infrared glow, value: "about 32% extra at 4.6 microns and about 7 times the star's own light at 12 microns (WISE): dust near 500 K holding about 2% of the star's light, a rough fit", source: ../../searches/TTS-0317/README.md}
+  - {label: Star, value: "Sun-like, about 5,350 K; Gaia G 14.75; about 777 parsecs (2,500 light-years) away in Leo, RA 156.445, Dec +27.055, high above the Milky Way's plane", source: ../../searches/TTS-0317/data/dr3_row.csv}
+  - {label: Newest fade, value: "25 April 2025, seen by SPHEREx: about 82% of the light gone at 0.8 microns, back to normal by 7 May", note: "31 days after the middle of its window, so just outside it; the fade before it (September 2024) was 29 days late", source: ../../searches/TTS-0317/data/spherex_phot.csv}
+  - {label: Dimming in the infrared, value: "in the April 2025 fade the dimming at 2.5 microns was 0.39 times, and at 3.8 microns 0.16 times, the dimming at 0.8 microns; Gaia's 30 dimmed pass-by-pass spectra give a smooth curve from 0.38 to 1.0 microns with violet dimmed 1.36 times as much as 0.85 microns", note: "quick box photometry and a rough wavelength scale; grey in visible light and weaker beyond about 1 micron points to grains about a micron across or larger", source: ../../searches/TTS-0317/data/xp_look.json}
+  - {label: Next fade window, value: "16 December 2026 to 29 January 2027 (middle 7 January), then 4 April to 18 May 2027", source: ../../searches/TTS-0317/data/clock_shape.json}
+tests:
+  - {test: known, outcome: caveat, result: "Four catalogues already list the star as variable, none with an explanation: ATLAS (irregular; its automatic period search gave 205.5 days, with 102.8 days as an alternative), WISE (two lists: infrared brightness swinging by 0.8 magnitudes, no period found), and Gaia DR2's large-amplitude variables. No paper is about the star. ADS full text (7 names) 0 hits; not in SIMBAD or VSX; not in the three published searches for dimming Sun-like stars we read. ASAS-SN and ATLAS light curves not reached. What looks new here is the 20-year rhythm, the grey colour and the dust reading. (source: literature/literature_lookup.json)"}
+  - {test: independent, label: "Three surveys", outcome: pass, result: "Catalina (2005-2016), Gaia (2014-2019) and ZTF (2018-2025), three different telescopes, all catch deep fades; Gaia and ZTF saw the same fade within a day in March-April 2019. WISE saw infrared dips in 2010 and 2016 too. (source: ../../searches/TTS-0317/numbers.json)"}
+  - {test: seasons, label: "Same clock every stretch of years", outcome: pass, result: "With the period held at 108.78 days, the window's middle fitted on 2005-2010, 2011-2016 and 2017-2025 separately lands 0.0, +0.5 and -1.5 days from the overall one; the timing of single fades shows no drift (-0.14 ± 0.18 days per cycle). (source: ../../searches/TTS-0317/data/clock_shape.json)"}
+  - {test: holdout, label: "A window chosen elsewhere", outcome: caveat, result: "A 109.15-day window from a chart made outside this search, applied unchanged to Catalina's 2005-2011 nights, finds 50% faded inside against 21% outside (p = 0.002). But it may have been fitted on some of the same Gaia and ZTF nights, and it is not a forecast. The real test is the dated forecast below. (source: ../../searches/TTS-0317/README.md)"}
+  - {test: null_run, label: "Other periods as a null", outcome: caveat, result: "The rhythm stands out: the 108.78-day window beats the 99th percentile of 600 other trial periods (contrast 0.41 against 0.25). No upside-down light curves were run, and nights inside one fade are not independent, so this is weaker than our usual null test. (source: ../../searches/TTS-0317/README.md)"}
+  - {test: pixels, outcome: pass, result: "Gaia, which sees the star sharply, finds no other source within 30 arcseconds, and its position does not move while the star fades (-0.07 ± 0.11 and -0.01 ± 0.08 milliarcseconds per 100% fade): the fading light is this star's. (source: ../../searches/TTS-0317/README.md)"}
+  - {test: companion, label: "Heavy companion on the 109-day orbit", outcome: info, result: "Gaia DR4's 77 position measurements show no wobble at 109 days; planted wobbles of 0.15 milliarcseconds are found 187 times in 200. Anything orbiting there is lighter than about 0.3 to 0.45 Suns, so a faint red dwarf, brown dwarf or planet is still possible. (source: ../../searches/TTS-0317/README.md)"}
+caveats:
+  - "The 108.78-day rhythm was found in the same nights it is judged on. Checks on separate stretches of years agree, but the first real test is the forecast window."
+  - "Fades also happen outside the window, and single fades wander by two to three weeks: a loose rhythm, not clockwork."
+  - "The rhythm looks looser since 2020, on few nights: 6 of 15 nights inside the window faded (95% range 20-64%) against 8 of 52 outside (8-28%), and on 11 January 2020 a fade of 94% came half a cycle away from the window."
+  - "The two newest fades (September 2024 and April 2025) both came about a month after the middle of their windows. Two events cannot tell a real shift from the usual wander. If it is a shift, the next fade would fall in late January or February 2027, at or after the end of the forecast window."
+  - "The dust temperature and amount come from a rough two-band fit to WISE data."
+  - "No spectrum of the star exists in the archives we checked, so its age is not measured; it shows no signs of youth in Gaia's data."
+  - "The artist's impression is imagined: nobody has seen the ring of dust, its clumps or what feeds it, and the star is drawn far too large for the ring."
+next_steps:
+  - "Watch the star through the 16 December 2026 to 29 January 2027 window: fades on about half of the nights would back the rhythm; a whole clear window with no fade would count against it."
+  - "A spectrum (lithium and hydrogen-alpha lines) would show whether the star is young or old, which decides between the main explanations."
+follow_up:
+  - {who: amateur, when: "16 December 2026 to 29 January 2027 (middle 7 January), then 4 April to 18 May 2027", what: "Nightly brightness of a magnitude 14.8 star in Leo, up in the second half of the night in December and January: fades of 25% to 99% are easy for a 20-30 cm telescope with a camera."}
+  - {who: professional, when: "any time, and again during a fade", what: "A spectrum for the star's age (lithium) and activity (hydrogen-alpha), and one taken while it is faded to see the dust's gas; infrared photometry to pin the dust temperature."}
+  - {who: data, when: "after each ZTF data release", what: "Add new ZTF nights and check them against the dated windows."}
+figures:
+  - {src: figures/year_by_year_dimming.png, alt: "Twenty-one horizontal strips, one per year from 2005 to 2025, each showing the star's brightness night by night as a percentage of normal. Most points sit at 100%, but in many years several drop to between 1% and 50%. Grey bands mark the repeating fade windows; most deep drops fall inside them.", caption: "Every night watched, one strip per year: blue Catalina, orange Gaia, green ZTF. Grey bands are 109.15-day windows from a chart made outside this search (the best fit here, 108.78 days, shifts them by up to three weeks over 20 years). Most of the deep fades fall inside a band."}
+  - {src: figures/clock_and_fade_shape.png, alt: "Three panels. A: a curve of light lost inside the window against trial period from 106 to 112 days, peaking at 108.78 days. B: the timing of the fade in 26 cycles from 2005 to 2025, scattered within about 20 days of zero with a flat trend line. C: bars showing the share of nights faded across one cycle, rising to 89% about 12 days before the middle and falling away beyond 25 days.", caption: "A: the 108.78-day rhythm stands out among trial periods. B: the fades keep time over 20 years, though single fades wander by two to three weeks. C: the average fade over 61 cycles: most nights are faded in the six weeks round the middle of the window."}
+  - {src: figures/dimming_summary.png, alt: "Brightness of the star in Gaia and ZTF over time, showing repeated drops of up to about three magnitudes, with a panel comparing blue and red dimming and the infrared brightness from WISE.", caption: "The fades in Gaia and ZTF, the nearly grey colour of the dimming, and WISE's infrared view."}
+links:
+  - {label: Case report, href: REPORT.md}
+  - {label: Search TTS-0317 (how it was found and tested), href: ../../searches/TTS-0317/README.md}
+history:
+  - {date: 2026-12-10, verdict: lead, why: "Deep fades in three surveys over 20 years on a loose 109-day rhythm, grey dimming and warm infrared dust: dust passing in front of the star. What holds the dust is unknown and the rhythm has not yet predicted a fade. When in doubt, downgrade."}
+versions:
+  - {version: "1.0", date: 2026-12-10, verdict: lead, pipeline: v1.26, why: "First version of the case."}
+art:
+  scene: dust
+  stars: [{teff: 5350}]
+  source: ../../searches/TTS-0317/data/dr3_row.csv
+literature:
+  checked: '2026-12-10'
+  searched: "Scripted look-up tools/literature.py on 10 Dec 2026 17:48 UTC (literature/literature_lookup.json), 22 of 22 look-ups answered: ADS full text on the TIC number and the star's other names, SIMBAD names and references, VizieR by position across all catalogues (51 tables with a row at the star, 5 of which may describe what it is), VSX (0 entries). Earlier the same day, by hand: ADS full text for seven names (0 hits), Contardo & Hogg 2024, the ASAS-SN big-dipper search, Tzanidakis et al. 2025 (none lists the star)"
+  items:
+    - {label: "Heinze et al. 2018, AJ 156, 241", url: "https://ui.adsabs.harvard.edu/abs/2018AJ....156..241H", id: 2018AJ....156..241H, says: "ATLAS's first variable-star catalogue lists the star as ATO J156.4449+27.0545, class irregular. Its automatic period search over about two years gave 205.5 days, with 102.8 days as an alternative: close to twice and once our 108.8-day rhythm, from far fewer cycles. No explanation is given."}
+    - {label: "Petrosky et al. 2021, MNRAS 503, 3975", url: "https://ui.adsabs.harvard.edu/abs/2021MNRAS.503.3975P", id: 2021MNRAS.503.3975P, says: "Lists the star as a WISE variable: its 3.4-micron brightness swings by 0.8 magnitudes over 8.5 years, mostly as fades (strongly skewed toward faint); no period found."}
+    - {label: "Chen et al. 2018, ApJS 237, 28", url: "https://ui.adsabs.harvard.edu/abs/2018ApJS..237...28C", id: 2018ApJS..237...28C, says: "Holds the star in its WISE suspected-variables table (table 6), with no period or type."}
+    - {label: "Mowlavi et al. 2021, A&A 648, A44", url: "https://ui.adsabs.harvard.edu/abs/2021A%26A...648A..44M", id: 2021A&A...648A..44M, says: "Lists the star among Gaia DR2's large-amplitude variables (G amplitude 0.34 in its measure), not assigned to any known variable type."}
+    - {label: "Kostov et al. 2025, ApJS 279, 50", url: "https://ui.adsabs.harvard.edu/abs/2025ApJS..279...50K", id: 2025ApJS..279...50K, says: "The star is in the TESS Ten Thousand project's list of about 900,000 unvetted targets (table 2), not in its vetted eclipsing-binary table."}
+predictions:
+  - id: P1
+    made: 2026-12-10
+    first_stated: {date: 2026-12-10, source: searches/TTS-0317/README.md}
+    check_by: 2027-02-05
+    when: "16 December 2026 to 29 January 2027 (middle 7 January 2027)"
+    claim: "The star is faded by 0.3 magnitudes (24% of its light) or more on roughly half of the nights in the window, against under a fifth of nights outside it."
+    who: amateur
+    how: "Nightly photometry through the window, or ZTF nights once released. A window well covered (20 or more nights) with fades on under a fifth of them counts against the rhythm; sparse coverage is not measured."
+    basis: "108.78-day window fitted on 310 nights of Catalina, Gaia and ZTF data (searches/TTS-0317/data/clock_shape.json); an earlier forecast from 109.15 days (22 December 2026 to 4 February 2027) is kept in the search README."
+    blind: full
+    blind_note: "No data from the window exist yet. The period was fitted on all past nights, so this is its first forward test."
+    status: pending

@@ -770,3 +770,19 @@ TTC-0045:   # Encore
     - Anyone with a small telescope in the southern hemisphere can watch for the forecast dip; southern Africa sees the first half of the window and Chile the second.
     - A few spectra over one orbit would weigh the companion and show how stretched its orbit is.
     - We keep checking for new TESS or survey data at the forecast times; TESS's current plan never points at the star.
+TTC-0046:   # Veil
+  glance:
+    - ["99%", "of the light gone at the deepest", "seen by three surveys since 2005"]
+    - ["108.8 days", "between fade windows", "the same beat for 20 years"]
+    - ["Grey", "dimming, plus warm infrared dust", "thick dust, not ordinary space dust"]
+    - ["7 Jan 2027", "middle of the next fade window", "16 December to 29 January"]
+  answers:
+    real: {lead: "Yes", text: "Three different telescopes (Catalina, Gaia and ZTF) all catch deep fades, and Gaia and ZTF saw the same fade within a day of each other."}
+    here: {lead: "Yes", text: "Gaia sees no other star within 30 arcseconds, and the star's position does not shift when it fades, so the fading light is this star's own."}
+    what: {lead: "Partly", text: "Dust passing in front of the star on a 109-day orbit fits the colour of the dimming and the infrared glow. What makes and holds the dust (an unseen companion, a collision's debris, or a small companion's disk) is not known."}
+    new: Four catalogues list the star as variable (ATLAS, two WISE lists, Gaia DR2), but none explains it and no paper is about it; ATLAS's automatic period search gave 205.5 days. The 20-year rhythm, the grey colour and the dust reading look new.
+  change_mind: If the star stays steady through a well-watched forecast window (16 December 2026 to 29 January 2027, or a later one), the 109-day rhythm is wrong; fades on schedule would make the dust's orbit much more solid. A spectrum showing a young star would favour a dusty young disk.
+  next:
+    - Anyone with a 20-30 cm telescope and a camera can watch for fades this winter; the star is in Leo, up in the second half of the night.
+    - A spectrum would show how old the star is and whether there is gas in the dust.
+    - New ZTF nights get checked against the forecast windows as they are released.
