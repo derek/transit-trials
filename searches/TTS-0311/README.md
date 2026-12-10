@@ -32,8 +32,11 @@ Star: Tmag 10.89, 6222 K, radius 2.07 Suns, nearby light 0.5% of the star's (con
 - Size: a 0.34% dip on a 2.07-sun star is a companion about 1.1 Jupiter radii wide, which fits a hot Jupiter or a brown dwarf. Gaia's minimum mass of 46 Jupiter masses says brown dwarf or very small star.
 - **Not yet run:** pixel test (is the dip on this star?), LEO-Vetter, TRICERATOPS (queued, rule 5), literature look-up (no case opened). Until then it is an **Unconfirmed signal**, and a case would start only after those pass. When in doubt it stays down-tiered: a 46-Jupiter-mass companion may also be an unseen star, which a planet vetting would flag.
 
+## Hunch follow-up
+Tests H-0273 (raised in TTS-0273): **held up.** HELD UP IF was fewer than 5 planet-like dips at Gaia's period among the measured stars, with planted fakes recovered at 70% or more. Here 1 unlisted real-only match (TIC 408249197, still only cheap-tested) and 1 already-listed one among 328 measured stars (`matches.csv`), and fakes recovered 298 of 328 (91%, 95% range 87-94%, `inject.csv`). "Held up" leaves it a lead, not a finding.
+
 ## Hunch
-Hunch, not a finding: if each of the 328 stars had a Jupiter-size companion on Gaia's orbit, the transit-odds sum is 65.4 (about 59 expected at 91% recovery; from `sample.csv`, `inject.csv`). One unlisted dip was found (plus one already listed). Across TTS-0166, TTS-0273 and this run, most short speed-only Gaia orbits on bright stars either do not line up with our view or are not companions. This is the same lead as H-0166; no new hunch file.
+Hunch, not a finding: if each of the 328 stars had a Jupiter-size companion on Gaia's orbit, the transit-odds sum is 65.4 (about 59 expected at 91% recovery; from `sample.csv`, `inject.csv`). One unlisted dip was found (plus one already listed). Across TTS-0166, TTS-0273 and this run, most short speed-only Gaia orbits on bright stars either do not line up with our view or are not companions. This is the same lead as H-0273 (raised in TTS-0273, tested here); no new hunch file.
 
 ## Unmeasured
 40 stars with no TESS-SPOC light curve (`numbers.json`); list pre-filter did not complete (above); 22,186 stars with no TIC match (TTS-0166); pixel test, LEO-Vetter, TRICERATOPS for TIC 408249197.
