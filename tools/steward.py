@@ -27,7 +27,7 @@ Otherwise it lists what to do, and the run does it:
 - **PROMOTE**: fewer than NEXT_MIN science items are on the Next list, so the strongest waiting idea should move
   up: most hunt evidence (seen counts of the findings it answers), then the order of ROADMAP.md's "Waiting just
   behind these" line. Ideas whose `needs:` are not released yet, conditional ideas and shelved ones are skipped.
-- **FINDINGS**: a hunt finding whose answering ideas have all shipped is closed (`status: done`, `fixed_in:`,
+- **FINDINGS**: a hunt finding whose answering ideas have all shipped, at least one switched on (not `default: off`), is closed (`status: done`, `fixed_in:`,
   `fixed_at_count:`); a closed finding seen again after that is reopened (`reopened: <version>`), because the fix did
   not hold, and then counts as needing a new idea. `findings --apply` edits the files.
 - **REVISIT**: a finding linked to a shelved idea was seen again since the last report, so the shelved idea may be
@@ -303,8 +303,43 @@ def to_promote(roadmap, ideas, counts, shipped, n_min=NEXT_MIN):
     return [(p, -ev) for ev, _, p in sorted(pool)[:room]]
 
 
+def default_off_names(diplo):
+    """Code names that a shipped config says it ships switched off: the `default: off` line of each config under
+    tools/transit/configs/ names its change in its own comment ("Peel ships switched off"). Offline, files only."""
+    d = os.path.join(diplo, 'tools', 'transit', 'configs')
+    out = set()
+    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not name.endswith('.yaml'):
+            continue
+        with open(os.path.join(d, name)) as f:
+            for line in f:
+                if re.match(r'default:\s*off\b', line):
+                    out |= set(re.findall(r'\b[A-Z][a-z]+\b', line.split('#', 1)[-1]))
+    return out
+
+
+def mark_default_off(ideas, diplo):
+    """Set `ships_off` on every released idea whose code name is on a `default: off` config and that no `switched_on:`
+    line says was switched on later (the exam ladder, derek/diplo docs/RELEASING.md). Returns `ideas`."""
+    off = default_off_names(diplo)
+    for i in ideas.values():
+        i['ships_off'] = bool(i.get('status') == 'released' and i.get('code_name') in off and not i.get('switched_on'))
+    return ideas
+
+
+def load_ideas(diplo):
+    return mark_default_off(ideas_mod.load(diplo), diplo)
+
+
+def _on_version(i):
+    return str(i.get('switched_on') or i.get('released_as'))
+
+
 def finding_changes(findings, ideas):
-    """[(finding id, 'close' | 'reopen', version, count)] for hunt findings whose fix shipped or did not hold."""
+    """[(finding id, 'close' | 'reopen' | 'reopen-off', version, count)] for hunt findings whose fix shipped switched
+    on, did not hold, or only ever shipped switched off. A finding closes only when every idea answering it has
+    shipped and at least one of them is switched on (`ships_off` unset): a change that ships `default: off` fixes
+    nothing for a hunter (Derek, 10 Dec 2026; F-0012 and Peel)."""
     links = {}
     for p, i in ideas.items():
         for f in re.findall(r'F-\d{4}', str(i.get('findings', ''))):
@@ -316,11 +351,15 @@ def finding_changes(findings, ideas):
         if f.get('status') == 'done' and f.get('fixed_in') and f.get('fixed_at_count') not in (None, '', []):
             if n > int(f['fixed_at_count']):
                 out.append((fid, 'reopen', str(f['fixed_in']), n))
+            elif linked and all(i.get('ships_off') for i in linked):
+                out.append((fid, 'reopen-off', str(f['fixed_in']), n))
             continue
         if f.get('status') not in ('open', 'fixing') or not linked:
             continue
-        if all(i['status'] == 'released' and i.get('released_as') for i in linked):
-            version = max((i['released_as'] for i in linked), key=lambda v: [int(x) for x in v.split('.')])
+        if all(i['status'] == 'released' and i.get('released_as') for i in linked) \
+                and any(not i.get('ships_off') for i in linked):
+            version = max((_on_version(i) for i in linked if not i.get('ships_off')),
+                          key=lambda v: [int(x) for x in v.split('.')])
             if str(f.get('reopened', '')) != version:
                 out.append((fid, 'close', version, n))
     return out
@@ -338,6 +377,10 @@ def apply_finding_changes(changes, tt=ROOT, today=None):
             it['status'], it['fixed_in'], it['fixed_at_count'] = 'done', version, n
             it['fix'] = f'DIPLO {version}'
             note = f'- ({today}, steward) Closed: the DIPLO idea that answers this shipped in {version}. A hunt that sees it again adds itself with `hunt_queue.py seen`, which reopens it.'
+        elif what == 'reopen-off':
+            it['status'], it['reopened'] = 'open', f'{version} off'
+            it.pop('fixed_at_count', None)
+            note = f'- ({today}, steward) Reopened: the idea that answers this shipped in {version} switched off (`default: off`), so nothing is fixed yet. It closes when an answering idea ships switched on.'
         else:
             it['status'], it['reopened'] = 'open', version
             it.pop('fixed_at_count', None)
@@ -493,12 +536,12 @@ def split_front(text):
 
 
 def covered(ideas):
-    """Finding ids that an idea file not yet released names in its `findings:` line. (An open finding whose only
-    ideas have shipped is either closed by finding_changes or was reopened because the fix did not hold: then it needs
+    """Finding ids that an idea file not yet released names in its `findings:` line. (A switched-off idea still covers its finding. An open finding whose only
+    ideas have shipped on is either closed by finding_changes or was reopened because the fix did not hold: then it needs
     a new idea.)"""
     out = set()
     for i in ideas.values():
-        if i['status'] != 'released':
+        if i['status'] != 'released' or i.get('ships_off'):
             out |= set(re.findall(r'F-\d{4}', str(i.get('findings', ''))))
     return out
 
@@ -797,7 +840,7 @@ def red_gates(statuses, now):
 
 def gather(diplo, tt=ROOT):
     roadmap = open(os.path.join(diplo, 'ROADMAP.md')).read()
-    ideas = ideas_mod.load(diplo)
+    ideas = load_ideas(diplo)
     shipped = shipped_names(r.get('name', '') for r in gh_pages('repos/derek/diplo/releases', 1))
     open_prs, files, checks, run_probs, red = [], {}, {}, {}, {}
     for repo in REPOS:
@@ -847,7 +890,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     now = now_utc()
     if a.cmd == 'findings':
-        ch = finding_changes(load_findings(), ideas_mod.load(a.diplo))
+        ch = finding_changes(load_findings(), load_ideas(a.diplo))
         for fid, what, v, n in ch:
             print(f'{fid}: {what} (DIPLO {v}, seen {n}x)')
         if a.apply and ch:
