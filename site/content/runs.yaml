@@ -8022,3 +8022,26 @@
     - {label: "Unexplained TESS candidates (not ambiguous, not confirmed, not on a list)", n: 5, note: "TOI 6658.01, 3312.01, 991.01, 7923.01, 5458.01; own pixel test and TRICERATOPS not run"}
   completeness: "Catalogue and difference-image checks only, no light curves, so no fake-dip test. Not measured: ADS literature search (unreachable, SIMBAD paper links read instead), SPOC difference image for 10 stars with no NASA TCE, own pixel test, TRICERATOPS. Source: searches/TTS-0310/data/vet20_step1.csv"
   source: searches/TTS-0310/README.md
+
+- id: gaia-dr4-sb1-lowmass-tess-b15d-last-tts0311
+  number: TTS-0311
+  name: "Gaia speed-only companions: TESS dips at Gaia's period, last 368 stars (Gaia B15d)"
+  date: 2026-12-10
+  kind: stars
+  sample: "368 Gaia DR4 speed-only orbit stars (companion under 80 Jupiter masses, dwarfs, TESS magnitude 10.5-11.0), the last slice left after TTS-0166 and TTS-0273"
+  result: "One unlisted lead, no candidate. 2 of 328 stars matched Gaia's period on real curves only; one (TIC 308778563) is already a NASA-listed signal, the other (TIC 408249197, 0.34% dips every 4.29 d) passed only cheap tests and still needs pixel, LEO-Vetter and TRICERATOPS vetting. Planted fakes found 91% (87-94%). 40 stars had no light curve."
+  intro:
+    what: >-
+      A search for dips in TESS light at the same period as the speed wobble that Gaia measured on 368 stars.
+    why: >-
+      A planet or brown dwarf pulling on a star could cause the wobble, and would dim the star if it crosses in front. Earlier slices showed far fewer dips than expected.
+    how: >-
+      We ran the search on real and upside-down light curves, tried 20 decoy periods per star, and planted fake dips to see how many come back.
+  funnel:
+    - {label: Stars searched, n: 368, note: "last slice of TTS-0166's leftover list; the list pre-filter stalled and was not applied"}
+    - {label: Measured (a TESS-SPOC light curve exists), n: 328, note: "40 have none: unmeasured"}
+    - {label: Matched Gaia's period (or half or double) on real curves, n: 6, note: "5 on upside-down curves; 33 of 6,560 decoy windows (0.5%)"}
+    - {label: Matched on real curves only, n: 2, note: "one already a NASA-listed signal, one unlisted"}
+    - {label: Planet candidates, n: 0, note: "the unlisted one (TIC 408249197) has not had the pixel, LEO-Vetter or TRICERATOPS tests"}
+  completeness: "Planted Jupiter-size fakes at Gaia's period: 298 of 328 found (91%, 95% range 87-94%). Source: searches/TTS-0311/inject.csv"
+  source: searches/TTS-0311/README.md
