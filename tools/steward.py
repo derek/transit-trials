@@ -57,7 +57,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 3                     # science items being built at once (Derek's token cut, 6 Dec 2026: two or three);
                               # built items waiting to ship do not count (Derek, 7 Dec 2026)
 GREEN_STALL_H = 3             # a green, ready pull request should have merged within this
-RELEASE_RED_H = 1             # a release pull request's required check red this long is named (8 Dec 2026, diplo 0.17.0)
+RELEASE_RED_H = 0.5             # a release pull request's required check red this long is named (8 Dec 2026, diplo 0.17.0)
 RELEASE_STALL_H = 6           # a release pull request runs Trackway and the scorecard; longer than this is stuck
 DRAFT_IDLE_H = 12             # a science draft with no push for this long has stalled (was 48 until 7 Dec 2026:
                               # at several releases a day, two days is far too long to notice)
@@ -179,6 +179,12 @@ def housekeeping(pr):
     return bool(re.match(r'^(%s)(\(.*?\))?!?:' % '|'.join(HOUSEKEEPING), str(pr.get('title', '')).strip(), re.I))
 
 
+def parked(pr):
+    """A draft with the `hold` label is parked on purpose (Derek, 9 Dec 2026: Calendar #245, Kepler reader #237): it
+    is not being built right now, so it takes no science slot."""
+    return bool(pr.get('draft')) and 'hold' in {lb['name'] for lb in pr.get('labels', [])}
+
+
 def builds_something(files):
     """Does a pull request change code, cutoffs or tests? (A docs-only pull request that edits idea files, such as
     roadmap bookkeeping, a rule in AGENTS.md or a new idea, is not building one.)"""
@@ -190,7 +196,7 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
     shipped and (a) its file says status now, (b) its `pr:` is an open pull request, (c) an open, non-release pull
     request in derek/diplo edits its file and changes more than docs (or adds a new idea file and names no existing
     one), or (d) the steward started it less than STARTED_KEEP_H hours ago."""
-    open_nums = {pr['number'] for pr in open_prs}
+    open_nums = {pr['number'] for pr in open_prs if not parked(pr)}
     out = {}
 
     def science(p):
@@ -207,7 +213,7 @@ def in_flight(ideas, open_prs, pr_files, started, shipped, now):
             out[p] = f"pull request #{i['pr']} is open"
     for pr in open_prs:
         files = pr_files.get(pr['number'], ())
-        if is_release_pr(pr) or housekeeping(pr) or not builds_something(files):
+        if is_release_pr(pr) or housekeeping(pr) or parked(pr) or not builds_something(files):
             continue
         mine = [f for f in files if f.startswith(ideas_mod.IDEAS_DIR + '/') and science(f)]
         for f in mine:
@@ -341,7 +347,7 @@ def apply_finding_changes(changes, tt=ROOT, today=None):
     return len(changes)
 
 
-def to_start(roadmap, ideas, flight, limit=LIMIT, waiting=()):
+def to_start(roadmap, ideas, flight, limit=LIMIT, waiting=(), parked_ideas=()):
     """The Next items to start now, in roadmap order: as many as there are free slots. Items in `waiting` (built,
     waiting to ship) are in flight, so they are never picked, but they do not use a slot."""
     free = limit - len([p for p in flight if p not in waiting])
@@ -349,7 +355,7 @@ def to_start(roadmap, ideas, flight, limit=LIMIT, waiting=()):
         return []
     picks = []
     for stage, what, state, path in ideas_mod.glance(roadmap):
-        if stage != 'Next' or not path or path in flight:
+        if stage != 'Next' or not path or path in flight or path in parked_ideas:
             continue
         i = ideas.get(path)
         if not i or i['kind'] != 'science' or i['status'] in ('released', 'shelved', 'done', 'watch'):
@@ -452,10 +458,10 @@ def stuck(repo, pr, files, checks, now, runs_problem=None, red=None):
     if is_release_pr(pr) and checks == 'none' and idle * 60 > NO_CHECKS_MIN:
         return f'release pull request: no check has started {idle * 60:.0f} min after its last update'
     if is_release_pr(pr) and red:
-        names = ', '.join(f"{n} (red {h:.0f} h)" for n, h in sorted(red.items()) if h >= RELEASE_RED_H)
+        names = ', '.join(f"{n} (red {h * 60:.0f} min)" for n, h in sorted(red.items()) if h >= RELEASE_RED_H)
         if names:
             return (f'release pull request blocked by a red required check: {names}. Find the pull request that fixes '
-                    'it: DIPLO merges a fix to check scripts, tests, workflows or docs during the freeze by itself '
+                    'it (derek/diplo also opens a `release-blocked` issue after 30 min, 9 Dec 2026): DIPLO merges a fix to check scripts, tests, workflows or docs during the freeze by itself '
                     '(docs/RELEASING.md); a fix under tools/ needs the `release-fix` label')
     if checks == 'failure':
         return 'a check failed'
@@ -586,7 +592,11 @@ def build_report(roadmap, ideas, shipped, open_prs, pr_files, pr_checks, finding
     flight = in_flight(ideas, diplo_prs, pr_files.get('derek/diplo', {}), started, shipped, now)
     waiting = waiting_to_ship(ideas, diplo_prs, pr_files.get('derek/diplo', {}), flight)
     building = len(flight) - len(waiting)
-    starts = to_start(roadmap, ideas, flight, max(LIMIT, building + 1) if rehearse else LIMIT, waiting)
+    held = {pr['number']: pr for pr in diplo_prs if parked(pr)}
+    parked_ideas = {p for p, i in ideas.items() if i.get('pr') in held}
+    for n in held:       # a held draft that edits an idea file parks that idea too: never start it a second time
+        parked_ideas |= {f for f in pr_files.get('derek/diplo', {}).get(n, ()) if f in ideas}
+    starts = to_start(roadmap, ideas, flight, max(LIMIT, building + 1) if rehearse else LIMIT, waiting, parked_ideas)
     nudges = []
     ignore = set((state or {}).get('ignore', []))
     for repo, pr in open_prs:

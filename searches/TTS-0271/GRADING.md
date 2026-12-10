@@ -1,10 +1,11 @@
 # How to grade a release on fresh blind set F (Kepler)
 
-**Not gradable yet.** DIPLO cannot read Kepler light curves; this set exists so that the Kepler release
-([Kepler and K2](https://github.com/derek/diplo/blob/main/docs/ideas/kepler-and-k2.md)) can be built on the open
-development half and then graded once on stars nobody has learned from. The thread that writes the Kepler reader also
-adds `scripts/score.py` (copy set E's, [TTS-0231](../TTS-0231/scripts/score.py); the key is read only by that script, and its pull request
-must be tested on the development half, never on the sealed one).
+**Gradable since 9 Dec 2026.** DIPLO reads Kepler and K2 light curves with `--kepler` (the reader, "Lookback",
+[derek/diplo PR 237](https://github.com/derek/diplo/pull/237)). The scorer is [`scripts/score.py`](scripts/score.py)
+(copied from set E's; the key is read only there; tested on made-up keys, `tests/test_blind_set_f.py`). On Kepler the
+tests that read TESS images (pixel host and centroid, apertures) and TRICERATOPS are not measured for every star, so a
+plan must say what `kept` means (the first plan, [plans/plan_calendar_small.md](plans/plan_calendar_small.md), leaves
+the image tests out of the call on both lines and records them; a kept Kepler star is at most Weak candidate).
 
 **Reusable grading from the start** ([docs/BLIND_TESTS.md](../../docs/BLIND_TESTS.md#reusable-grading-from-7-dec-2026)):
 ten grades per group and mode; per-star results go to `blind-test/FBS-F/sealed/per_star/` and nobody opens them while

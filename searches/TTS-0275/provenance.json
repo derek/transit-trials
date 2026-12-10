@@ -1,0 +1,40 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v11.yaml": "818826c6b5e963b4acb8f8108ad42282dc5fe8a091f2383e48a3899f788ad0a1"
+ },
+ "command": [
+  "searches/TTS-0275/scripts/s5_record.py"
+ ],
+ "diplo_release": {
+  "git_sha": "a58856ff74b462c035cce13fadcdd8be1f384814",
+  "pinned": "0.17.1",
+  "source": "pypi-latest",
+  "version": "0.17.2"
+ },
+ "git_dirty": true,
+ "git_sha": "6f500e4a69863938e6b9cad2991c4680212e4d5e",
+ "inputs": {
+  "searches/TTS-0275/data/inject_all.jsonl": "81c917ffb8ef32b4e30c858c0a1429d6c1447827afa1e118ddb3725fa65bc88e",
+  "searches/TTS-0275/data/search.jsonl": "13799b0aa32e332a16759922c78ea867eb3ab954082fdd33598092ba262fb14c",
+  "searches/TTS-0275/data/triage.jsonl": "b115df30a6984fbaa720625fb4fdfac0740ebde9fe6989c79ac0711e43e9782e"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.17.2",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "young-stars-qlp-q0021",
+ "utc": "2026-12-09T07:51:20Z"
+}

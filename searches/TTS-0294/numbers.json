@@ -1,0 +1,37 @@
+{
+ "stars_in_sample": 86,
+ "stars_searched": 86,
+ "unmeasured": 0,
+ "cutoffs_from_null": {
+  "short_lt6h": 137.71388689869175,
+  "long_6h_plus": 87.2798798531137
+ },
+ "events_real": 132,
+ "events_null": 208,
+ "real_pass_quality_gates": 5,
+ "null_pass_quality_gates": 55,
+ "real_first_fail_counts": {
+  "C2": 107,
+  "C3": 7,
+  "C6": 5,
+  "C5": 4,
+  "C4": 2,
+  "C8": 1,
+  "C7": 1
+ },
+ "real_above_cutoff": [],
+ "predicted": {
+  "amp_pct_median": 0.08735817416750423,
+  "amp_pct_10_90": [
+   0.026970824732752034,
+   0.3580871179146743
+  ],
+  "dur_h_median": 7.812217349815054,
+  "dur_h_10_90": [
+   3.816611324910043,
+   19.350533127744857
+  ]
+ },
+ "expected_pulses_in_data_if_all_edge_on": 57.10700876357035,
+ "expected_lensing_stars_seen": 7.470927546441995
+}

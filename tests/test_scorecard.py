@@ -477,3 +477,48 @@ def test_light_curve_labels_are_not_part_of_what_measuring_reads(syn_stars):
     a = sc.measure_key(dict(L), st, False, 'fp')
     assert a == sc.measure_key(dict(L, source='tess-spoc', lc_source={1: 'spoc2min'}), st, False, 'fp')
     assert a != sc.measure_key(dict(L, f=L['f'] * 1.0001), st, False, 'fp')
+
+
+# ---- deep-test lines (9 Dec 2026): DIPLO's deep tests on settled small TOIs, report only
+def test_deep_test_set_is_fixed_dev_half_and_balanced():
+    a, b = sc.deep_test_set(), sc.deep_test_set()
+    assert a == b and len(a) == 2 * sc.DEEP_N
+    assert sum(x['group'] == 'planet' for x in a) == sum(x['group'] == 'fp' for x in a) == sc.DEEP_N
+    assert all(sc.dev_half(x['tic']) for x in a)                       # never the locked half
+    assert all(x['disposition'] in ('CP', 'KP') for x in a if x['group'] == 'planet')
+    assert all(x['disposition'] == 'FP' for x in a if x['group'] == 'fp')
+    assert len({(x['tic'], x['toi']) for x in a}) == len(a)
+    assert sc.deep_test_set(5)[:5] == a[:5]                            # a smaller n is a prefix, not a re-draw
+
+
+def test_deep_test_metrics_unmeasured_is_neither_kept_nor_ruled_out():
+    items = [dict(group='planet', tic=1, toi='1.01'), dict(group='planet', tic=2, toi='2.01'),
+             dict(group='planet', tic=3, toi='3.01'), dict(group='fp', tic=4, toi='4.01'),
+             dict(group='fp', tic=5, toi='5.01'), dict(group='fp', tic=6, toi='6.01')]
+    res = [dict(call='pass'), dict(call='fail', why='x'), dict(call='unmeasured'),
+           dict(call='fail'), dict(call='pass'), dict(error='MAST down')]
+    m, d = sc.deep_test_metrics(items, res)
+    assert m == dict(deep_tests_planets_kept=1, deep_tests_fps_ruled_out=1)    # a pass on a false positive is not a catch
+    assert d['errors'] == 1 and d['not_settled'] == 1
+    m0, _ = sc.deep_test_metrics(items, [dict(call='unmeasured')] * 6)         # go red: nothing measured scores nothing
+    assert m0 == dict(deep_tests_planets_kept=0, deep_tests_fps_ruled_out=0)
+
+
+def test_report_only_lines_are_never_worse_and_never_enter_the_baseline(tmp_path, monkeypatch):
+    base = {k: v for k, v in sc.load_baseline()['metrics'].items()}
+    rows = sc.compare(dict(base, deep_tests_planets_kept=0, deep_tests_fps_ruled_out=0), base)   # go red: zero is still not 'WORSE'
+    assert [r[3] for r in rows if r[0].startswith('deep_tests_')] == ['report only'] * 2
+    assert not [r for r in rows if r[3] == 'WORSE']
+    assert set(sc.REPORT_ONLY) <= set(sc.METRICS)
+    assert not set(sc.REPORT_ONLY) & set(base)                          # the bar is not set until noise is measured
+
+
+def test_deep_job_crash_is_an_error_not_a_pass(monkeypatch):
+    from transit import pipeline
+
+    def boom(*a, **k):
+        raise RuntimeError('archive down')
+    monkeypatch.setattr(pipeline, 'deep_periodic', boom)
+    r = sc._deep_tests_job(('deeptests', 1, dict(P=1.0, t0=0.0, dur_h=1.0, depth=1e-3)))
+    assert 'error' in r and 'call' not in r
+    assert sc._deep_search_triage(('deeptests', 1, dict(P=1.0, t0=0.0, dur_h=1.0, depth=1e-3))).get('error')

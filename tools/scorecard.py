@@ -46,6 +46,7 @@ HARD_KNOWN = os.path.join(ROOT, 'tests', 'data', 'hard_known_planets.csv')
 # How the list was drawn: tests/data/multi_planet_tois.README.md. Frozen list: add rows with a new baseline, never remove one.
 MULTI_PLANETS = os.path.join(ROOT, 'tests', 'data', 'multi_planet_tois.csv')
 PERIOD_TOL = 0.003
+DEEP_N = 40          # settled planets, and as many settled false positives, the deep tests are run on (deep_tests_* lines)
 KNOWN_GATES = ('G0b_known', 'G0b_tce')     # "already known" is not a quality judgement; ignored for known answers
 
 # metric -> (tier, direction, plain-language description). +1: more is better; -1: fewer is better.
@@ -88,7 +89,19 @@ METRICS = {
     'deep_multi_weaker_pass': ('deep', +1, 'the same, leaving out the planet with the deepest dips on each star (MULTI_W planets): the ones tested next to a stronger signal'),
     'deep_confirmed_found': ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs (20 of 73) the real search finds again'),
     'deep_confirmed_pass':  ('deep', +1, 'confirmed (CP/KP) planets among the known TOIs found AND passing every quality gate'),
+    # DIPLO's deep tests (pipeline.deep_periodic: star density, fit shape, pixels, own photometry, LEO-Vetter, hold-out, Gaia
+    # flags; no TRICERATOPS, which is slow and random) on settled small TOIs of the development half of the answer key, at
+    # the recorded signal. Added 9 Dec 2026: every other line above judges a signal with the quick gates, so a change to a
+    # deep_tests_vN file (Spotlight, Silhouette, Referee) could not move any number and passed "nothing worse" by default.
+    # REPORT ONLY until the run-to-run noise is measured (REPORT_ONLY below): shown in the table, never worse, never in the baseline.
+    'deep_tests_planets_kept':   ('deep', +1, 'settled small confirmed planets (CP/KP; 40 of the answer key, development half) that survive the deep tests (no TRICERATOPS)'),
+    'deep_tests_fps_ruled_out':  ('deep', +1, 'settled small false positives (TFOPWG FP; 40 of the answer key, development half) the deep tests rule out'),
 }
+
+# Metrics shown in the table but not yet counted by the never-get-worse rule. A report-only line is never "WORSE", is
+# never written to tests/scorecard_baseline.json, and so can't block anything. To make one gating: measure its noise on
+# two runs of main, remove it from this tuple and record it with --update-baseline in the same pull request.
+REPORT_ONLY = ('deep_tests_planets_kept', 'deep_tests_fps_ruled_out')
 
 
 # How many trials each count is out of, where that is fixed: used only to print a 95% range next to the count.
@@ -97,7 +110,7 @@ DENOM = {'toi_signals_pass': 24, 'deep_toi_found': 24, 'deep_toi_pass': 24, 'dee
          'deep_phys_inject_found': 40, 'deep_phys_inject_pass': 40, 'deep_young_found': 16, 'deep_young_pass': 16, 'deep_must_pass': 2,
          'deep_confirmed_found': 20, 'deep_confirmed_pass': 20, 'syn_planets_found': 15, 'syn_planets_pass': 15,
          'null_false_alarms': 500, 'deep_null_false_alarms': 100, 'pooled_null_false_alarms': 906,
-         'single_fakes_pass': 1600}
+         'single_fakes_pass': 1600, 'deep_tests_planets_kept': DEEP_N, 'deep_tests_fps_ruled_out': DEEP_N}
 
 
 def _multi():
@@ -375,6 +388,48 @@ def small_answer_key(cal, locked=False):
         else:
             out['n_fps'] += 1; out['caught'] += any(x == 'fail' for x in o)        # unmeasured is not "caught"
     return out
+
+
+def deep_test_set(n=DEEP_N):
+    """The settled TOIs the deep tests are run on: up to n confirmed planets (CP/KP) and n false positives (TFOPWG FP) from the
+    development half of the small answer key, each with the signal measured for it (period, first dip, duration, depth).
+    The choice is fixed by a hash of the TIC number and the TOI, never by what a star turned out to do, so it can't drift
+    toward easy or hard stars. A row whose measurement left the TOI period (alias_jump) is left out: the recorded signal is not
+    the TOI. Returns [] if the measurements have not been made. Frozen: change n or the file only with a new baseline."""
+    import hashlib
+    if not os.path.exists(SMALL_KEY):
+        return []
+    rows = []
+    for r in _jsonl(SMALL_KEY):
+        if 'V' not in r or not dev_half(r['tic']) or r.get('alias_jump'):
+            continue
+        V = r['V']
+        if not all(V.get(k) is not None for k in ('P', 't0', 'dur_h', 'depth')):
+            continue
+        rows.append(dict(group=r['group'], tic=int(r['tic']), toi=str(r['toi']), disposition=r.get('disposition'),
+                         V={k: float(V[k]) for k in ('P', 't0', 'dur_h', 'depth')}))
+    rows.sort(key=lambda x: hashlib.sha256(f"{x['tic']}:{x['toi']}".encode()).hexdigest())
+    out = []
+    for g in ('planet', 'fp'):
+        out += [x for x in rows if x['group'] == g][:n]
+    return out
+
+
+def deep_test_metrics(items, results):
+    """(metrics, details) from the deep-test set and one result per item (_deep_tests_job). A result with an 'error'
+    (archive down, step crashed) or a call of 'unmeasured' (a kill test could not be run) is neither kept nor ruled out:
+    a planet is kept only when every kill test passed, a false positive is caught only when one failed."""
+    m = dict(deep_tests_planets_kept=0, deep_tests_fps_ruled_out=0)
+    rows, errors = [], 0
+    for it, r in zip(items, results):
+        call = 'error' if 'error' in r else r.get('call')
+        errors += call == 'error'
+        if it['group'] == 'planet':
+            m['deep_tests_planets_kept'] += call == 'pass'
+        else:
+            m['deep_tests_fps_ruled_out'] += call == 'fail'
+        rows.append(dict(group=it['group'], toi=it['toi'], tic=it['tic'], call=call, why=(r.get('why') or r.get('error') or '')[:200]))
+    return m, dict(rows=rows, errors=errors, not_settled=sum(x['call'] == 'unmeasured' for x in rows))
 
 
 def answer_key():
@@ -744,7 +799,31 @@ def _judge(rows, st, cal):
     return out
 
 
+def current_deep_cal():
+    """The newest registered deep_tests version in calibration/ (a new vN is scored automatically, as for periodic_gates)."""
+    import yaml
+    vs = {int(re.search(r'_v(\d+)\.yaml$', p).group(1)): p for p in glob.glob(os.path.join(ROOT, 'calibration', 'deep_tests_v*.yaml'))}
+    cal = yaml.safe_load(open(vs[max(vs)]))
+    cal.setdefault('version', max(vs))
+    return cal
+
+
+def _deep_tests_job(args):
+    """One deep-test job: ('deeptests', tic, V). DIPLO's deep tests at the recorded signal, no TRICERATOPS (as in the sealed
+    grades). call: pass / fail / unmeasured from pipeline.overall; any crash is an 'error' (unmeasured, tried again)."""
+    _, tic, V = args
+    try:
+        from transit import pipeline
+        checks, det = pipeline.deep_periodic(tic, dict(V), current_deep_cal(), run_triceratops=False)
+        call, why = pipeline.overall(checks, current_deep_cal())
+        return dict(tic=tic, call=call, why=str(why)[:200], tests={c.test: c.outcome for c in checks})
+    except Exception as e:
+        return dict(tic=tic, error=repr(e)[:300])
+
+
 def _deep_search_triage(args):
+    if args and args[0] == 'deeptests':
+        return _deep_tests_job(args)
     tic, invert, inj = args
     from transit import data, inject  # noqa: F401
     cal = current_periodic_cal()
@@ -946,14 +1025,17 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
     hard_tics = sorted({t['tic'] for t in hard})              # one search per star, however many planets it has
     multi = _multi()
     multi_tics = sorted({t['tic'] for t in multi})            # one search per star, as for the young-star planets
+    dset = deep_test_set()                                    # the deep tests on settled TOIs (report only, see REPORT_ONLY)
     jobs = ([(t['tic'], False, None) for t in tois] + [(t, True, None) for t in null] + inj_jobs
             + [(t['tic'], False, None) for t in long_tois] + long_inj + phys_inj + [(t, False, None) for t in hard_tics]
-            + [(t, False, None) for t in multi_tics])
+            + [(t, False, None) for t in multi_tics] + [('deeptests', x['tic'], x['V']) for x in dset])
     if shard:
         mine = shard_jobs(jobs, *shard)
         out = _map_resumable(mine, procs, resume_dir)
         return {}, dict(shard=list(shard), jobs=len(mine), unmeasured=sum('error' in r for r in out))
     res = _map_resumable(jobs, procs, resume_dir)
+    rdeep = res[len(res) - len(dset):] if dset else []
+    res = res[:len(res) - len(dset)]
     rmulti = dict(zip(multi_tics, res[len(res) - len(multi_tics):]))
     res = res[:len(res) - len(multi_tics)]
     rhard = dict(zip(hard_tics, res[len(res) - len(hard_tics):]))
@@ -967,6 +1049,9 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
              deep_phys_inject_found=0, deep_phys_inject_pass=0, deep_young_found=0, deep_young_pass=0, deep_must_pass=0)
     mm, unmeasured = multi_metrics(multi, rmulti)
     m.update(mm)
+    dm, dd = deep_test_metrics(dset, rdeep)
+    if dset:
+        m.update(dm)       # report only: its crashes are listed in info['deep']['deep_tests']['errors'] but do not stop a release
     for t in hard:
         r = rhard[t['tic']]
         if 'error' in r:
@@ -1017,6 +1102,7 @@ def deep(procs=4, n_null=100, n_inject=60, seed=7, n_long=40, n_phys=40, resume_
                    phys_inject=[dict(truth=j[2], **r) for j, r in zip(phys_inj, rph)],
                    hard_known=[dict(toi=t['toi'], group=t['group'], **rhard[t['tic']]) for t in hard],
                    multi=[dict(toi=t['toi'], weaker=t['weaker'], **rmulti[t['tic']]) for t in multi],
+                   deep_tests=dict(dd, results=[dict(x, **r) for x, r in zip(dset, rdeep)]),
                    # kept for tools/gate_coverage.py (which gates catch upside-down signals and planted fakes); not scored here
                    null=[dict(r, tic=t) for t, r in zip(null, rn)],
                    inject=[dict(truth=j[2], **r) for j, r in zip(inj_jobs, ri)])
@@ -1032,6 +1118,8 @@ def compare(cur, base):
         b, c = base.get(k), cur.get(k)
         if c is None:
             out.append((k, b, c, 'not run' if b is None or tier == 'deep' else 'WORSE'))
+        elif k in REPORT_ONLY:
+            out.append((k, b, c, 'report only'))              # shown, never worse (see REPORT_ONLY)
         elif b is None:
             out.append((k, b, c, 'new'))
         elif (c - b) * d > 0:
@@ -1181,7 +1269,7 @@ def main(argv=None):
     if a.deep and 'deep_confirmed_found' not in cur:
         cur.update(confirmed_metrics(info['deep']))      # also for a saved run from before these lines existed
     base = load_baseline()
-    rows = compare(cur, base['metrics'])
+    rows = compare(cur, {**base.get('report_only', {}), **base['metrics']})   # report-only lines show the last recorded value
     if a.out:
         json.dump(dict(metrics=cur, info=info, seconds=round(time.time() - t0)), open(a.out, 'w'), indent=1, default=str)
     print(markdown(rows, info.get('denominators')) if a.markdown else '\n'.join(f'{st:10s} {k:26s} {b} -> {c}' for k, b, c, st in rows))
@@ -1196,12 +1284,15 @@ def main(argv=None):
               "incomplete; re-run later. An incomplete scorecard never counts as a pass.")
         return 1
     if a.update_baseline:
-        new = dict(base['metrics']); new.update(cur)
+        new = dict(base['metrics']); new.update({k: v for k, v in cur.items() if k not in REPORT_ONLY})
         ok = accepted_tradeoffs()
         if any((r[0], base['metrics'].get(r[0]), cur.get(r[0])) not in ok for r in worse) or \
                 not dominates(new, base['metrics'], ok):
             print('\nRefused: a metric is worse than the baseline. The baseline only moves up.'); return 1
         base['metrics'] = new
+        ro = {k: v for k, v in cur.items() if k in REPORT_ONLY}
+        if ro:
+            base['report_only'] = dict(base.get('report_only', {}), **ro)      # last value, for the table; not a bar
         base['updated'] = time.strftime('%Y-%m-%d')
         base['calibration'] = info['calibration']
         json.dump(base, open(BASELINE, 'w'), indent=1); open(BASELINE, 'a').write('\n')
