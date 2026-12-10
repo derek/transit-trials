@@ -48,6 +48,22 @@ Hunch (not a finding): the pattern holds across the whole bright set. None of th
 NASA list shows a TESS dip at Gaia's period (0-26%), so Gaia's transit list for bright stars is probably mostly period errors or
 noise rather than planets. Test: the same on a random sample of the other unlisted stars (a fainter, different population).
 
+## Hunch follow-up
+Lead **H-0186** (raised by TTS-0186, bright Gaia dippers). **Verdict: held up.** The lead said that if most of the brightest
+Gaia-listed dippers on no NASA list show no dip in TESS, Gaia's transit list for bright stars is mostly wrong periods or noise.
+It was written to hold up if at most 1 of the 13 measured bright14 stars dips at Gaia's period or a simple ratio. Zero did.
+- Recomputed from `searches/TTS-0186/data/numbers.json`, `TTS-0187/data/numbers.json` and `TTS-0188/data/numbers.json`
+  (the 14 bright14 stars): 4 measured in TTS-0186 plus 5 in TTS-0187 plus 4 here = **13 measured; 1 unmeasured**
+  (Gaia-TROI-01128, 24 days of data, TTS-0186). Of the 13, 2 are weak QLP curves where a planted fake was missed (00945, 01082).
+- At Gaia's own period the real light curve gives a signal-to-noise of 0.8 to 3.9 in all 13 (below the 4 used throughout, and
+  the upside-down copy does about as well). So **0 of 13 dip** (95% range 0-23%, Wilson), and **0 of 11** counting only the
+  well-measured ones (0-26%). Ratios of 1/3 to 3 times Gaia's period were also tried; the few peaks that stood out
+  (for example 6.1 at twice the period in 00889, 8.8 at half the period in 00980) were matched or beaten by the upside-down
+  copy or had no support in the full search, so none counts as a dip.
+- Caveat: 13 stars is a small sample and all are bright (so not a test of fainter Gaia dippers). The result says these
+  stars show no dip, not that Gaia's whole list is wrong; "held up" keeps it a lead, not a finding.
+- Source: the files named above; no new search was run and no outside archive was needed.
+
 ## Suggested test improvements
 none.
 
