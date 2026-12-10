@@ -7957,3 +7957,25 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: this is a mass-and-brightness check, not a transit search"}
   completeness: "Host mass is not in Gaia's tables and came from a rough main-sequence table; the wobble error is approximated from the orbit's significance. No planted fakes, no upside-down run. Source: searches/TTS-0308/data/result.txt"
   source: searches/TTS-0308/
+
+- id: third-star-crossing-ffi-tts0309
+  number: TTS-0309
+  name: "Third star crossing again: filling the TESS gaps with full-frame light curves"
+  date: 2026-12-10
+  kind: stars
+  sample: "23 triple-star systems (20 timing fits plus Carousel, Metronome, Jitter); 155 predicted crossing windows"
+  result: "Still no dip. 23 of 155 windows could be measured (6 of 129 before), all flat, but only 8 windows in 5 stars could show a 1% dip. No candidate."
+  intro:
+    what: >-
+      A second look for a dip when the outer star of a triple-star system passes in front of the close inner pair.
+    why: >-
+      A dip would show the outer star is really there and let us measure its size and tilt.
+    how: >-
+      We added full-frame QLP light curves and newer sectors for the dates 2-minute data missed, and checked each window against upside-down copies and planted fake dips.
+  funnel:
+    - {label: Stars searched, n: 23, note: "triple-star systems with an outer orbit"}
+    - {label: Crossing windows with TESS coverage, n: 23, note: "of 155 predicted; the rest are unmeasured"}
+    - {label: Windows with a dip beating the upside-down copy, n: 0, note: "none"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "Planted 0.5-day dips: 1% ones come back in 5 stars (8 windows); 0.3% dips came back in none of them. 132 windows unmeasured. Source: searches/TTS-0309/README.md"
+  source: searches/TTS-0309/README.md
