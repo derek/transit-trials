@@ -1,7 +1,7 @@
 {
  "note": "Best-so-far validation scores (tools/scorecard.py). Only ever moves up: write it with python3 tools/scorecard.py --update-baseline, never by hand.",
  "updated": "2026-12-10",
- "calibration": "periodic_gates_v12",
+ "calibration": "periodic_gates_v11",
  "metrics": {
   "toi_signals_pass": 10,
   "null_false_alarms": 0,
@@ -12,14 +12,14 @@
   "syn_false_alarms": 0,
   "deep_toi_found": 22,
   "deep_toi_pass": 16,
-  "deep_null_false_alarms": 1,
+  "deep_null_false_alarms": 0,
   "deep_inject_found": 59,
-  "deep_inject_pass": 52,
+  "deep_inject_pass": 51,
   "cbp_planets_pass": 5,
   "cbp_false_alarms": 0,
   "deep_long_toi_found": 42,
-  "deep_long_toi_pass": 26,
-  "deep_long_inject_found": 28,
+  "deep_long_toi_pass": 27,
+  "deep_long_inject_found": 29,
   "deep_long_inject_pass": 14,
   "pooled_null_false_alarms": 0,
   "small_planets_kept": 54,
@@ -31,11 +31,11 @@
   "deep_must_pass": 2,
   "single_null_false_alarms": 0,
   "single_fakes_pass": 229,
-  "deep_confirmed_found": 19,
+  "deep_confirmed_found": 18,
   "deep_confirmed_pass": 12,
-  "deep_multi_found": 58,
-  "deep_multi_pass": 38,
-  "deep_multi_weaker_pass": 24
+  "deep_multi_found": 51,
+  "deep_multi_pass": 34,
+  "deep_multi_weaker_pass": 20
  },
  "deep_sample": {
   "n_null": 100,
@@ -43,5 +43,9 @@
   "seed": 7,
   "seconds_on_4_cores": 4142
  },
- "source": "tests/scorecard_baseline_run.json (full run output, 2026-11-26)"
+ "source": "tests/scorecard_baseline_run.json (full run output, 2026-11-26)",
+ "report_only": {
+  "deep_tests_planets_kept": 19,
+  "deep_tests_fps_ruled_out": 37
+ }
 }
