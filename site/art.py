@@ -26,7 +26,7 @@ import re
 from html import escape
 
 W, H = 1200, 560
-SCENES = ('planet', 'pair', 'triple', 'quad', 'background')
+SCENES = ('planet', 'pair', 'triple', 'quad', 'background', 'dust')
 RSUN_AU = 0.00465047
 REARTH_RSUN = 0.0091577
 
@@ -620,6 +620,44 @@ def scene_background(cv, c, star):
     return ' '.join(cap), 'Artist\'s impression: a steady star in front, and a close-up of a faint background star being eclipsed by a companion.'
 
 
+def scene_dust(cv, c, star):
+    """A star with a lumpy, dark dust cloud drifting across its face along a faint orbit (dimming-star cases)."""
+    cx, cy, r = 470.0, 280.0, star_px(star['radius'])
+    # the orbit, drawn as a thin tilted ellipse round the star (behind half first)
+    cv.add(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="520" ry="70" fill="none" stroke="#c9b48a" stroke-opacity=".22" '
+           f'stroke-width="2" stroke-dasharray="6 9" transform="rotate(-8 {cx:.0f} {cy:.0f})"/>')
+    cv.star(cx, cy, r, star['teff'])
+    # the dust: many soft, overlapping grey-brown blobs, thickest in the middle, trailing along the orbit
+    f = cv.uid('d')
+    cv.defs.append(f'<filter id="{f}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>')
+    blobs = []
+    for _ in range(70):
+        u = cv.rng.gauss(0, 1)
+        x = cx + 40 + u * 170
+        y = cy + 10 - (x - cx) * 0.14 + cv.rng.gauss(0, 26)
+        rr = cv.rng.uniform(22, 58) * max(.45, 1.1 - abs(u) * .35)
+        o = cv.rng.uniform(.18, .42) * max(.35, 1.2 - abs(u) * .45)
+        col = cv.rng.choice(('#2a2118', '#3a2c1f', '#1d1712', '#4a3a29'))
+        blobs.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rr:.1f}" fill="{col}" opacity="{o:.2f}"/>')
+    cv.add(f'<g filter="url(#{f})">' + ''.join(blobs) + '</g>')
+    grit = []
+    for _ in range(160):     # fine grains at the cloud's edges, lit by the star
+        u = cv.rng.gauss(0, 1.3)
+        x = cx + 40 + u * 170
+        y = cy + 10 - (x - cx) * 0.14 + cv.rng.gauss(0, 40)
+        grit.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{cv.rng.uniform(.6, 1.8):.1f}" fill="#e8c896" opacity="{cv.rng.uniform(.15, .5):.2f}"/>')
+    cv.add('<g>' + ''.join(grit) + '</g>')
+    m = fact(c, r'rhythm|period|window', r'([\d.]+)(?: ± [\d.]+)? days')
+    period = m.group(1) if m else None
+    cap = [f'{c["name"]}: a Sun-like star with a lumpy cloud of dust drifting across its face'
+           + (f', on an orbit that brings it round about every {period} days.' if period else '.')]
+    note = colour_note([star])
+    if note:
+        cap.append(f'The star\'s {describe_star(star)[0]} colour follows its measured temperature (about {describe_star(star)[1]}).')
+    cap.append('Nobody has seen the dust cloud: its shape, size and whatever feeds it are imagined. Only the fading and the warm infrared glow are measured.')
+    return ' '.join(cap), 'Artist\'s impression: a yellow star partly covered by a dark, lumpy cloud of dust stretched along a faint orbit.'
+
+
 # ---------- entry point ----------
 def default_scene(c):
     if c['kind'] in ('planet-candidate', 'single-transit'):
@@ -628,6 +666,8 @@ def default_scene(c):
         return 'triple'
     if c['kind'] == 'eclipsing-binary':
         return 'pair'
+    if c['kind'] == 'dimming-star':
+        return 'dust'
     # ruled out: a faint star some way off on the sky, or (no such star named) a stellar companion
     text = json.dumps(c.get('facts', []), ensure_ascii=False, default=str)
     return 'background' if re.search(r'[\d.]+\s*(?:\\"|"|arcseconds) away', text) else 'pair'
@@ -676,6 +716,8 @@ def render(c, case_dir=None):
         caption, alt = scene_planet(cv, c, stars[0], planet_from_case(c, stars[0]))
     elif scene == 'background':
         caption, alt = scene_background(cv, c, stars[0])
+    elif scene == 'dust':
+        caption, alt = scene_dust(cv, c, stars[0])
     elif scene == 'quad':
         caption, alt = scene_quad(cv, c, stars)
     else:

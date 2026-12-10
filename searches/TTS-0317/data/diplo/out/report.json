@@ -1,0 +1,299 @@
+{
+ "report_format": "1.1",
+ "kind": "diplo star report",
+ "made_by": "diplo command",
+ "star": {
+  "tic": 165281735,
+  "period_asked": null
+ },
+ "diplo": {
+  "version": "0.20.1",
+  "code_version": "transit@0.20.1",
+  "config": {
+   "name": "quick",
+   "version": 17,
+   "sha256": "ad95ce4c176c872012dade39f1321b6ef31a6c42057c4f31f3e007e6db5cdcb2",
+   "shipped": true,
+   "extends": null,
+   "steps": [
+    "search",
+    "quick_tests",
+    "deep_tests"
+   ],
+   "cutoffs": {
+    "periodic": "periodic_gates_v11.yaml",
+    "deep": "deep_tests_v17.yaml",
+    "giant": "giant_gates_v3.yaml",
+    "lightcurve": "pixel_lightcurve_v1.yaml",
+    "sources": "lightcurve_sources_v2.yaml"
+   },
+   "rules": null,
+   "reporters": [
+    "plain-english",
+    "json"
+   ],
+   "files": [
+    "shipped: quick_v17.yaml"
+   ]
+  },
+  "cutoff_files": {
+   "periodic_gates_v11.yaml": "818826c6b5e963b4acb8f8108ad42282dc5fe8a091f2383e48a3899f788ad0a1",
+   "deep_tests_v17.yaml": "d29ec4f2c4a892ccb1deeab15e70a38e35904e54000f42ffe3860a87c91d99fb",
+   "giant_gates_v3.yaml": "91946df682291eaebf7c6ec3e089359b8b9e56e9b2a92e20c2f4cc09a9104bb8",
+   "pixel_lightcurve_v1.yaml": "483584482938be3ddbdc5acec721c5a330f79d28c3107f390d5824cea019d8dc",
+   "lightcurve_sources_v2.yaml": "55da36b85e19934eb94e4bf269204715d9d42851668e6baa7983dc5690ad5142"
+  },
+  "python": "3.13.18",
+  "platform": "Linux x86_64",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "astropy": "8.0.3",
+   "numba": "0.68.1",
+   "batman-package": "2.5.3",
+   "triceratops": "1.1.0",
+   "leo-vetter": "1.2.0",
+   "wotan": "2.1.1",
+   "pandas": "3.1.1"
+  },
+  "started_utc": "2026-12-10T15:12:49+00:00",
+  "finished_utc": "2026-12-10T15:13:56+00:00"
+ },
+ "data": {
+  "sha256": "fc8cf5674aadd3394fb5040b1e456881d1774133db322d3e6b405c0a47571cff",
+  "source": "diplo-pixels (pixel_lightcurve_v1.yaml)",
+  "sectors": [
+   {
+    "sector": 48
+   }
+  ]
+ },
+ "status": "complete",
+ "result": {
+  "result": "no signal",
+  "tier": null,
+  "why": null,
+  "summary": null
+ },
+ "unmeasured_tests": [],
+ "sectors": [
+  48
+ ],
+ "sectors_without_light_curve": [],
+ "lists_fetched_utc": {
+  "toi": "2026-12-10T01:46:24.901245+00:00",
+  "ctoi": "2026-12-10T01:46:26.882131+00:00",
+  "tce": "file date 2026-11-26T02:54:23Z",
+  "t16": "2026-11-26T20:49:44Z",
+  "nasa_ps": "2026-12-10T01:46:31.156334+00:00"
+ },
+ "chance_levels": {
+  "semi": 12.0,
+  "coherent": 14.86
+ },
+ "chance_levels_from": {
+  "stars": 1,
+  "how": "this star's own light curve, upside down"
+ },
+ "null_signals_passing_other_gates": 0,
+ "signals": [],
+ "others": null,
+ "search": {
+  "real": {
+   "n": 2116,
+   "sd": 0.007560121053956526,
+   "D0": 0.10460498365948517,
+   "invert": false,
+   "pmax": 13.430710448275022,
+   "peaks": [
+    {
+     "P": 1.0733045163415649,
+     "t0": 2610.187754897627,
+     "dur": 0.07456779264469293,
+     "depth": 0.006809613755958941,
+     "sde": 4.857089102931438,
+     "power": 117.64012075571706,
+     "mode": "semi",
+     "dP": 0.0013168927202464875,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 1.0759426155560377,
+     "t0": 2610.1324271856283,
+     "dur": 0.07462883660752945,
+     "depth": 0.006827925510560717,
+     "sde": 4.691431418225822,
+     "power": 116.64230342314107,
+     "mode": "semi",
+     "dP": 0.0013212098055046528,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 5.402571248271627,
+     "t0": 2612.1684397370122,
+     "dur": 0.1277940015965574,
+     "depth": 0.018686959161513007,
+     "sde": 4.429364319201,
+     "power": 305.4849211726232,
+     "mode": "semi",
+     "dP": 0.011356919181208625,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 3.147986382518549,
+     "t0": 2609.499622525254,
+     "dur": 0.10673853801622535,
+     "depth": 0.012591910422712033,
+     "sde": 4.1215491162714795,
+     "power": 199.73687386721357,
+     "mode": "semi",
+     "dP": 0.005527817793542056,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 5.391230228207403,
+     "t0": 2612.212604597417,
+     "dur": 0.12770451768341645,
+     "depth": 0.018562781283924728,
+     "sde": 3.934724603121727,
+     "power": 295.4096486932611,
+     "mode": "semi",
+     "dP": 0.011325148756076153,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 1.5707756132728206,
+     "t0": 2609.517177106986,
+     "dur": 0.08466066686631127,
+     "depth": 0.0061939657605055,
+     "sde": 3.5958728794221773,
+     "power": 76.52176045573891,
+     "mode": "semi",
+     "dP": 0.0021880033054393344,
+     "iter": 0,
+     "masked": []
+    }
+   ],
+   "win": 0.8368398692758814,
+   "bin_min": 15.0,
+   "rotation": {
+    "P": 2.7628315909603813,
+    "chunks": 1,
+    "stretches": 3,
+    "patterns": 1,
+    "skipped_narrow_dips": 0
+   },
+   "dead_points": 0,
+   "cleaning": "median"
+  },
+  "upside_down": {
+   "n": 2101,
+   "sd": 0.007432082365931931,
+   "D0": 0.10460498365948517,
+   "invert": true,
+   "pmax": 13.430710448275022,
+   "peaks": [
+    {
+     "P": 5.197799179646396,
+     "t0": 2609.3019626688715,
+     "dur": 0.1261585824301745,
+     "depth": 0.00818670185567331,
+     "sde": 6.587216921799344,
+     "power": 71.58943460233233,
+     "mode": "semi",
+     "dP": 0.01078672848654616,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 5.181652607309295,
+     "t0": 2609.371252239983,
+     "dur": 0.12602781287774317,
+     "depth": 0.008140443923384751,
+     "sde": 6.406861979540028,
+     "power": 69.58299909127149,
+     "mode": "semi",
+     "dP": 0.010742081774886003,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 1.483363245495741,
+     "t0": 2609.3157101084685,
+     "dur": 0.08306016821893254,
+     "depth": 0.003923177227998906,
+     "sde": 5.4931251513309265,
+     "power": 33.994969654578,
+     "mode": "semi",
+     "dP": 0.002027198455493151,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 1.4864082025390752,
+     "t0": 2609.306865471306,
+     "dur": 0.08311696298047731,
+     "depth": 0.003917535569806599,
+     "sde": 5.1885105814114185,
+     "power": 33.34157525890953,
+     "mode": "semi",
+     "dP": 0.002032748131862494,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 2.8001411930013864,
+     "t0": 2609.331723044142,
+     "dur": 0.06843511785133022,
+     "depth": 0.005696213455055708,
+     "sde": 4.8188319757746685,
+     "power": 30.54603366908709,
+     "mode": "semi",
+     "dP": 0.0047288936863219,
+     "iter": 0,
+     "masked": []
+    },
+    {
+     "P": 5.208600841890377,
+     "t0": 2609.2598500082468,
+     "dur": 0.12624591295026052,
+     "depth": 0.0075097291881873335,
+     "sde": 4.659405932831743,
+     "power": 60.23924713900898,
+     "mode": "semi",
+     "dP": 0.010816621850704422,
+     "iter": 0,
+     "masked": []
+    }
+   ],
+   "win": 0.8368398692758814,
+   "bin_min": 15.0,
+   "rotation": {
+    "P": 2.7628315909603813,
+    "chunks": 1,
+    "stretches": 3,
+    "patterns": 1,
+    "skipped_narrow_dips": 0
+   },
+   "dead_points": 0,
+   "cleaning": "median"
+  }
+ },
+ "triage": {
+  "real": [],
+  "upside_down": []
+ },
+ "dip_binned": null,
+ "sensitivity": null,
+ "seconds": {
+  "search": 67,
+  "total": null
+ },
+ "cite": "Made with DIPLO 0.20.1 (Gathright, https://github.com/derek/diplo; how to cite: CITATION.cff there). Please also credit what DIPLO relies on: TESS data from MAST, Gaia (ESA), TRICERATOPS (Giacalone et al. 2021) and LEO-Vetter (Kunimoto et al. 2025).",
+ "key": "TIC165281735/0.20.1/cfg-ad95ce4c176c872012dade39f1321b6ef31a6c42057c4f31f3e007e6db5cdcb2/data-fc8cf5674aadd3394fb5040b1e456881d1774133db322d3e6b405c0a47571cff/neutral"
+}

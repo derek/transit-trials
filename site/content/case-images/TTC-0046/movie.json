@@ -1,0 +1,26 @@
+{
+ "file": "movie.mp4",
+ "poster": "movie-poster.png",
+ "width": 1100,
+ "height": 792,
+ "tic": 165281735,
+ "sector": 48,
+ "event": "dip",
+ "cadence_s": 600,
+ "ephemeris": {
+  "period_days": 1000.0,
+  "t0_btjd": 2628.3
+ },
+ "mid_eclipse_btjd": 2628.38413,
+ "mid_eclipse_utc": "2022-02-17 21:11",
+ "hours_shown": 19.0,
+ "images_used": 115,
+ "seconds": 3.8,
+ "pixel_fade_percent": 2.3,
+ "frame_noise_percent": 0.31,
+ "own_depth": "about 10% of its light",
+ "neighbour_tic": null,
+ "source": "MAST TESScut 15x15 full-frame cut-out via the shared lccache",
+ "made_by": "python3 site/tools/make_case_movie.py TTC-0046 --sector 48 --near 2628.3 --period 1000 --t0 2628.3 --own-depth 'about 10% of its light'",
+ "fetched_utc": "2026-12-10T17:49:47Z"
+}

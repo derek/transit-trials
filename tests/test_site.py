@@ -2109,7 +2109,7 @@ def test_cases_page_map_places_every_case_around_the_sun(built):
     listed = len(re.findall(r'<li class="card caserow casecard"[^>]*data-verdict="(?!convicted)', full))
     assert len(data['stars']) == listed                              # the same cases the list shows (ruled out hidden)
     for s in data['stars']:
-        assert s['g'] in ('planets', 'star-systems')
+        assert s['g'] in ('planets', 'star-systems', 'odd-stars')
         r = sum(v * v for v in s['xyz']) ** 0.5
         assert abs(r - s['ly']) <= 1 + 0.001 * s['ly']             # placed at its own distance from the Sun
     ember = next(s for s in data['stars'] if s['name'] == 'Ember')

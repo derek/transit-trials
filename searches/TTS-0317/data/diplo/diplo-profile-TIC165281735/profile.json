@@ -1,0 +1,166 @@
+{
+ "format": 1,
+ "tic": 165281735,
+ "made": "2026-12-10 15:16 UTC",
+ "rows": [
+  {
+   "id": "sky",
+   "label": "The sky around it",
+   "status": "known",
+   "text": "Digitized Sky Survey picture, 5 arcminutes across, star at the centre.",
+   "source": "DSS2 colour via CDS hips2fits (link only; DIPLO does not download it)",
+   "value": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=480&height=480&fov=0.0833&projection=TAN&coordsys=icrs&ra=156.445030&dec=27.054489&format=jpg"
+  },
+  {
+   "id": "who",
+   "label": "Who it is",
+   "status": "known",
+   "text": "TIC 165281735 is a Sun-like star, about 2,405 light-years away; 0.73 times the Sun's width, 5,331 K at the surface (the Sun: 5,772 K), TESS magnitude 14.6.",
+   "source": "TIC v8.2 (MAST)",
+   "value": {
+    "d": 737.516,
+    "rad": 0.733152,
+    "teff": 5331.0,
+    "tmag": 14.6111,
+    "ra": 156.445030332113,
+    "dec": 27.0544887983226
+   }
+  },
+  {
+   "id": "gaia_id",
+   "label": "Gaia name",
+   "status": "known",
+   "text": "Gaia DR3 728670102601913728",
+   "source": "Gaia DR3",
+   "value": 728670102601913728
+  },
+  {
+   "id": "gaia_ruwe",
+   "label": "Gaia position fit (RUWE)",
+   "status": "known",
+   "text": "Not flagged by Gaia: ruwe = 0.9996",
+   "source": "Gaia DR3",
+   "value": {
+    "flag": false
+   }
+  },
+  {
+   "id": "gaia_ipd_multi_peak",
+   "label": "Gaia image: more than one peak",
+   "status": "known",
+   "text": "Not flagged by Gaia: ipd_frac_multi_peak = 0",
+   "source": "Gaia DR3",
+   "value": {
+    "flag": false
+   }
+  },
+  {
+   "id": "gaia_ipd_harmonic",
+   "label": "Gaia image: elongated",
+   "status": "known",
+   "text": "Flagged by Gaia: ipd_gof_harmonic_amplitude = 0.3622",
+   "source": "Gaia DR3",
+   "value": {
+    "flag": true
+   }
+  },
+  {
+   "id": "gaia_companion",
+   "label": "Gaia orbit or acceleration solution",
+   "status": "known",
+   "text": "Not flagged by Gaia: Gaia found no orbit, acceleration or eclipse",
+   "source": "Gaia DR3",
+   "value": {
+    "flag": false
+   }
+  },
+  {
+   "id": "gaia_eb_target",
+   "label": "Gaia eclipsing-binary list",
+   "status": "known",
+   "text": "Not flagged by Gaia: target not in the Gaia DR3 eclipsing-binary list",
+   "source": "Gaia DR3",
+   "value": {
+    "flag": false
+   }
+  },
+  {
+   "id": "gaia_rv_epoch_scatter",
+   "label": "Gaia radial-velocity scatter",
+   "status": "not measured",
+   "text": "Not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)",
+   "source": "Gaia DR3",
+   "value": null
+  },
+  {
+   "id": "gaia_variability",
+   "label": "Gaia variability flag",
+   "status": "not measured",
+   "text": "Not measured: phot_variable_flag = NOT_AVAILABLE",
+   "source": "Gaia DR3",
+   "value": null
+  },
+  {
+   "id": "gaia_pm_anomaly",
+   "label": "gaia.pm_anomaly",
+   "status": "not measured",
+   "text": "Not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)",
+   "source": "Gaia DR3",
+   "value": null
+  },
+  {
+   "id": "neighbours",
+   "label": "Neighbours",
+   "status": "measured",
+   "text": "No other Gaia stars within 60\".",
+   "source": "Gaia DR3 cone, G magnitudes",
+   "value": {
+    "total_share": 0.0,
+    "nearest": []
+   }
+  },
+  {
+   "id": "lightcurve",
+   "label": "TESS light curve",
+   "status": "not measured",
+   "text": "Not measured: no light curve could be read for this star (it may not have been observed)",
+   "source": "TESS (MAST)",
+   "value": null
+  },
+  {
+   "id": "variability",
+   "label": "Possible variability",
+   "status": "not measured",
+   "text": "Not measured: needs a light curve",
+   "source": "DIPLO Pulse detector",
+   "value": null
+  },
+  {
+   "id": "lists",
+   "label": "Planet-candidate lists",
+   "status": "known",
+   "text": "On none of the planet-candidate lists we checked (ctoi, nasa_ps, t16, toi).",
+   "source": "lists fetched: toi 2026-12-10, ctoi 2026-12-10, tce file date , t16 2026-11-26, nasa_ps 2026-12-10",
+   "value": []
+  },
+  {
+   "id": "tce",
+   "label": "NASA pipeline detections",
+   "status": "known",
+   "text": "No NASA SPOC detection on file (that list covers 2-minute targets only).",
+   "source": "SPOC TCE list",
+   "value": []
+  }
+ ],
+ "counts": {
+  "known": 10,
+  "measured": 1,
+  "unchecked": 0,
+  "not measured": 5
+ },
+ "not_in_v0": [
+  "variable-star lists (VSX, Gaia variability classes)",
+  "tracing a possible variability signal to its star with the pixel check (Pulse step 1)"
+ ],
+ "picture_ok": false
+}
