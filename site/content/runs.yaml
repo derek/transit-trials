@@ -7819,3 +7819,22 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: these are star pairs"}
   completeness: "Planted fakes: 78% to 79% recovered per bin. False pairs 0.1% to 7.5%. Widest bin above 1e5 AU unusable. Ages assumed, per-visit refit not run, unbound co-moving groups not modelled. Source: searches/TTS-0299/README.md"
   source: searches/TTS-0299/
+
+- id: q0117-near-passes-deep-tts0300
+  number: TTS-0300
+  name: "Q-0117: deep tests on the two near-passes from the old-discard re-runs"
+  date: 2026-12-10
+  kind: stars
+  status: done
+  intro:
+    what: The deeper tests on two stars whose old dips pass every quick vetting test except that NASA's automatic search already logged them.
+    why: These were the only signals from three re-run searches that got that far, so they were the best chance of a signal worth a closer look.
+    how: DIPLO 0.17.2's deep tests (shape, pixel, light-curve vetting, hold-out, Gaia flags) on each star, without the slow false-positive step.
+  sample: "TIC 30311749 (every 0.83677 days) and TIC 375056762 (every 1.40009 days), from TTS-0247"
+  result: "Prediction met: neither is a lead. Both fail the shape tests (the dip implies a far less dense star than the measured one, and a V shape fits better); TIC 30311749 also fails LEO-Vetter and has a Gaia eclipsing binary at the same period within 2 arcminutes. The pixel test is unmeasured for both. Both ruled out."
+  funnel:
+    - {label: Stars searched, n: 2, note: "near-passes from TTS-0247, both already NASA automatic detections"}
+    - {label: Passing the shape tests, n: 0, note: "both fail the density match and the V-shape test"}
+    - {label: Planet candidates, n: 0, note: "both Ruled out"}
+  completeness: "Pixel test unmeasured for both; for TIC 375056762 the LEO-Vetter, hold-out and Gaia steps did not finish in the 55-minute box and are unmeasured. TRICERATOPS not run (hourly rule). No planted fakes (a vetting follow-up, not a search). Source: searches/TTS-0300/data/deep_30311749.jsonl, deep_375056762.jsonl"
+  source: searches/TTS-0300/README.md
