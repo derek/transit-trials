@@ -622,7 +622,7 @@ def scene_background(cv, c, star):
 
 def scene_dust(cv, c, star):
     """A dimming-star case, zoomed out and seen from a little above the dust's orbit: a small bright star inside a
-    tilted ring of haze. The ring is thickest along one arc, on the near side, whose upper fringe veils the star.
+    tilted, clumpy ring of haze. Clumps stand clear of the ring's plane; the tallest, on the near side, veils the star.
 
     The ring is drawn once, flat, in its own plane (a soft-edged annulus, thinned away from the dense arc and
     broken into wisps by noise), then tipped into perspective. That one shape is used as a stencil three times:
@@ -632,7 +632,7 @@ def scene_dust(cv, c, star):
     rng = cv.rng
     sx, sy, rs = 572.0, 240.0, 24.0                    # the star on the picture, and its drawn radius
     R = 395.0                                          # the ring's radius on the picture
-    elev, roll = math.radians(10.0), -11.0             # how far above the ring we look from; the ring's tilt on the page
+    elev, roll = math.radians(9.0), -11.0             # how far above the ring we look from; the ring's tilt on the page
     squash = math.sin(elev)
     drop = 16.0                                        # perspective: the ring's outline is centred a little below the star
     seed = rng.randint(1, 9999)
@@ -685,11 +685,64 @@ def scene_dust(cv, c, star):
     def paint(mask, fill, opacity=1.0, extra=''):
         cv.add(f'<rect x="0" y="0" width="{W}" height="{cv.h}" fill="{fill}" opacity="{opacity}" mask="url(#{mask})" {extra}/>')
 
+    # ---- clumps: the haze is not a smooth sheet. Knots of it stand well clear of the ring's plane, and it is one of
+    # these, on the near side, that covers the star. Each is a cluster of soft balls merged into one billowing shape.
+    ball, tex2, core_f = cv.uid('r'), cv.uid('r'), cv.uid('r')
+    wide = f'filterUnits="userSpaceOnUse" x="-100" y="-100" width="{W + 200}" height="{cv.h + 200}" color-interpolation-filters="sRGB"'
+    cv.defs.append(f'<radialGradient id="{ball}"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".45" stop-color="#fff" stop-opacity=".34"/>'
+                   '<stop offset=".8" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(      # billows: the summed balls, broken up by fine noise
+        f'<filter id="{tex2}" {wide}><feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="5" seed="{seed + 3}" result="n"/>'
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>'
+        '<feComponentTransfer result="a"><feFuncA type="gamma" amplitude="3.6" exponent="1.9" offset="0"/></feComponentTransfer>'
+        '<feComposite in="SourceGraphic" in2="a" operator="in"/><feGaussianBlur stdDeviation="1.2"/></filter>')
+    cv.defs.append(      # only where the haze is piled deep: these cores let no light through
+        f'<filter id="{core_f}" {wide}><feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="5" seed="{seed + 3}" result="n"/>'
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>'
+        '<feComponentTransfer result="a"><feFuncA type="gamma" amplitude="3.6" exponent="1.9" offset="0"/></feComponentTransfer>'
+        '<feComposite in="SourceGraphic" in2="a" operator="in"/>'
+        '<feComponentTransfer><feFuncA type="gamma" amplitude="1.5" exponent="2.3" offset="0"/></feComponentTransfer>'
+        '<feGaussianBlur stdDeviation="8"/></filter>')
+    lit_far, dark = cv.uid('r'), cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{lit_far}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{R * 1.25:.0f}">'
+                   f'<stop offset="0" stop-color="{cream}"/><stop offset=".45" stop-color="{tan}"/><stop offset="1" stop-color="{tan}" stop-opacity=".6"/></radialGradient>')
+    cv.defs.append(f'<radialGradient id="{dark}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{R * 1.25:.0f}">'
+                   '<stop offset="0" stop-color="#3a2212"/><stop offset=".2" stop-color="#2a1a10"/><stop offset="1" stop-color="#18110d"/></radialGradient>')
+    rr = math.radians(roll)
+
+    def on_ring(phi, rad=1.0):
+        x, y = R * rad * math.cos(phi), R * rad * math.sin(phi) * squash
+        return sx + x * math.cos(rr) - y * math.sin(rr), sy + drop + x * math.sin(rr) + y * math.cos(rr)
+
+    def clump(phi_deg, scale, height):
+        """Balls for one clump at azimuth phi (0-180 near side): spread along the ring and piled upwards."""
+        phi = math.radians(phi_deg)
+        k = scale * (1.0 + .28 * math.sin(phi))                    # nearer clumps are drawn larger
+        balls = []
+        for _ in range(int(14 + 14 * scale)):
+            u = rng.gauss(0, 1)
+            x, y = on_ring(phi + u * .15 * scale, 1.0 + rng.gauss(0, .06))
+            up = abs(rng.gauss(0, .55)) * height * k * max(0.0, 1 - abs(u) * .45)
+            balls.append((x, y - up, k * rng.uniform(20, 52) * (1 - .35 * min(1.0, up / (height * k + 1e-6)))))
+        return balls
+
+    def cloud_mask(clumps, filt, dx=0.0, dy=0.0):
+        mid = cv.uid('r')
+        circ = ''.join(f'<circle cx="{x + dx:.1f}" cy="{y + dy:.1f}" r="{r:.1f}" fill="url(#{ball})"/>' for bl in clumps for x, y, r in bl)
+        cv.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="{W + 200}" height="{cv.h + 200}">'
+                       f'<g filter="url(#{filt})">{circ}</g></mask>')
+        return mid
+
+    far_clumps = [clump(p, sc, h) for p, sc, h in ((208, .45, 16), (243, .55, 20), (287, .6, 22), (322, .5, 18), (348, .42, 14))]
+    near_clumps = [clump(p, sc, h) for p, sc, h in ((168, .5, 22), (139, .7, 34), (22, .55, 24), (47, .8, 40), (70, .62, 30), (116, .6, 30), (91, 1.05, 112))]
+
     # 0. no background stars show through the haze
     paint(stencil('all', 16, plain=True), '#080b16', .97)
-    # 1. the far half, behind the star: thin and dim
+    # 1. the far half, behind the star: thin and dim, with its clumps
     far = stencil('far', 2.2)
     paint(far, tan); paint(far, tan, .7); paint(stencil('far', 9, lift=5), tan, .45)
+    fm = cloud_mask(far_clumps, tex2)
+    paint(fm, '#080b16', .9); paint(fm, f'url(#{lit_far})', .85); paint(cloud_mask(far_clumps, core_f, 0, 4), '#3a2617', .3)
     # 2. the star: small, very bright, with a wide glare
     g1, g2, g3 = cv.uid('r'), cv.uid('r'), cv.uid('r')
     cv.defs.append(f'<radialGradient id="{g1}"><stop offset="0" stop-color="{hexc(mix(col, WHITE, .5))}" stop-opacity=".5"/>'
@@ -702,28 +755,35 @@ def scene_dust(cv, c, star):
     cv.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 15:.0f}" fill="url(#{g1})"/>')
     cv.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 3.4:.0f}" fill="url(#{g2})"/>')
     cv.add(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rs:.1f}" fill="url(#{g3})"/>')
-    # 3. the near half, in front of the star. First its puffed-up upper fringe, which veils and reddens the star...
-    paint(stencil('near', 24, lift=58), cream, .16)
-    paint(stencil('near', 20, lift=34), '#6a3e1d', .5)
-    paint(stencil('near', 11, lift=16), tan, .5)
-    # ...then the haze itself, glowing with forward-scattered starlight: brightest close to the star on the picture
+    # 3. the near half, in front of the star: the thin sheet of haze, glowing with forward-scattered starlight...
+    paint(stencil('near', 20, lift=30), '#6a3e1d', .4)
+    paint(stencil('near', 11, lift=14), tan, .45)
     near = stencil('near', 3.0)
     fwd = cv.uid('r')
     cv.defs.append(f'<radialGradient id="{fwd}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{R * 1.2:.0f}">'
                    f'<stop offset="0" stop-color="#fff6de" stop-opacity="1"/><stop offset=".25" stop-color="{cream}" stop-opacity="1"/>'
                    f'<stop offset=".6" stop-color="{cream}" stop-opacity=".6"/><stop offset="1" stop-color="{cream}" stop-opacity=".2"/></radialGradient>')
     paint(near, tan); paint(near, f'url(#{fwd})'); paint(stencil('near', 8, lift=6), f'url(#{fwd})', .45)
+    # ...and its clumps, the tallest of them standing in front of the star
+    nm = cloud_mask(near_clumps, tex2)
+    paint(nm, '#080b16', .9); paint(nm, tan); paint(nm, tan, .8); paint(nm, f'url(#{fwd})')
+    paint(cloud_mask(near_clumps, core_f, 0, 8), f'url(#{dark})', .68)                     # soft shading on the side turned from the star
+    veil = cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{veil}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 2.6:.0f}">'
+                   '<stop offset="0" stop-color="#70391a" stop-opacity=".45"/><stop offset=".42" stop-color="#70391a" stop-opacity=".38"/>'
+                   '<stop offset=".7" stop-color="#70391a" stop-opacity=".15"/><stop offset="1" stop-color="#70391a" stop-opacity="0"/></radialGradient>')
+    paint(nm, f'url(#{veil})')                         # where a clump covers the star, it dims and reddens it
     m = fact(c, r'rhythm|period|window', r'([\d.]+)(?: ± [\d.]+)? days')
     period = m.group(1) if m else None
-    cap = [f'{c["name"]}: a Sun-like star inside a ring of dusty haze, seen from just above the ring. The haze is thickest along one arc, '
-           'and the star fades when that arc drifts across it'
-           + (f', about every {period} days.' if period else '.')]
+    cap = [f'{c["name"]}: a Sun-like star inside a clumpy ring of dusty haze, seen from just above the ring. Here one of the '
+           'thickest clumps on the near side is drifting across the star and dimming it'
+           + (f'; the clumpy stretch comes round about every {period} days.' if period else '.')]
     if colour_note([star]):
         cap.append(f'The star\'s {describe_star(star)[0]} colour follows its measured temperature (about {describe_star(star)[1]}).')
     cap.append('Nobody has seen the dust itself: the ring, its shape and whatever feeds it are imagined, and the star is drawn '
                'far too large for the ring. Only the fading, its colour and the warm infrared glow are measured.')
     return ' '.join(cap), ('Artist\'s impression: a small, bright yellow-white star in the middle of a tilted ring of glowing haze. '
-                           'The near side of the ring is broad, bright and wispy; the far side is thin and faint.')
+                           'The ring is lumpy, like a chain of clouds; a tall clump on the near side partly covers the star, and the far side is thin and faint.')
 
 
 # ---------- entry point ----------
