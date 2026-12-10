@@ -735,6 +735,10 @@ def scene_dust(cv, c, star):
 
     far_clumps = [clump(p, sc, h) for p, sc, h in ((208, .45, 16), (243, .55, 20), (287, .6, 22), (322, .5, 18), (348, .42, 14))]
     near_clumps = [clump(p, sc, h) for p, sc, h in ((168, .5, 22), (139, .7, 34), (22, .55, 24), (47, .8, 40), (70, .62, 30), (116, .6, 30), (91, 1.05, 112))]
+    # one clump far bigger and denser than the rest: the kind that takes away 99% of the light when it crosses the star.
+    # Here it is still on its way, to the right of the star.
+    giant = clump(47, 1.4, 52)
+    near_clumps.append(giant)
 
     # 0. no background stars show through the haze
     paint(stencil('all', 16, plain=True), '#080b16', .97)
@@ -768,6 +772,7 @@ def scene_dust(cv, c, star):
     nm = cloud_mask(near_clumps, tex2)
     paint(nm, '#080b16', .9); paint(nm, tan); paint(nm, tan, .8); paint(nm, f'url(#{fwd})')
     paint(cloud_mask(near_clumps, core_f, 0, 8), f'url(#{dark})', .68)                     # soft shading on the side turned from the star
+    paint(cloud_mask([giant], core_f, 0, 10), "#1a110b", .72)                             # the giant's heart lets almost nothing through
     veil = cv.uid('r')
     cv.defs.append(f'<radialGradient id="{veil}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 2.6:.0f}">'
                    '<stop offset="0" stop-color="#70391a" stop-opacity=".45"/><stop offset=".42" stop-color="#70391a" stop-opacity=".38"/>'
@@ -776,14 +781,15 @@ def scene_dust(cv, c, star):
     m = fact(c, r'rhythm|period|window', r'([\d.]+)(?: ± [\d.]+)? days')
     period = m.group(1) if m else None
     cap = [f'{c["name"]}: a Sun-like star inside a clumpy ring of dusty haze, seen from just above the ring. Here one of the '
-           'thickest clumps on the near side is drifting across the star and dimming it'
-           + (f'; the clumpy stretch comes round about every {period} days.' if period else '.')]
+           'clumps on the near side is drifting across the star and dimming it'
+           + (f'; the clumpy stretch comes round about every {period} days.' if period else '.')
+           + ' The largest, darkest clump, to the right, is the kind that would hide almost all of the star\'s light when its turn comes.']
     if colour_note([star]):
         cap.append(f'The star\'s {describe_star(star)[0]} colour follows its measured temperature (about {describe_star(star)[1]}).')
     cap.append('Nobody has seen the dust itself: the ring, its shape and whatever feeds it are imagined, and the star is drawn '
                'far too large for the ring. Only the fading, its colour and the warm infrared glow are measured.')
     return ' '.join(cap), ('Artist\'s impression: a small, bright yellow-white star in the middle of a tilted ring of glowing haze. '
-                           'The ring is lumpy, like a chain of clouds; a tall clump on the near side partly covers the star, and the far side is thin and faint.')
+                           'The ring is lumpy, like a chain of clouds; a tall clump on the near side partly covers the star, a much larger clump with a dark heart sits to its right, and the far side is thin and faint.')
 
 
 # ---------- entry point ----------
