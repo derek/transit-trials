@@ -8074,7 +8074,7 @@
   date: 2026-12-10
   kind: planets
   sample: "The next 16 brightest of the red dwarfs near the north ecliptic pole that planet run 1 (TTS-0003) searched on 25 Nov with an early method; each has 20 or more TESS sectors. Searched again with the newest official DIPLO (0.20.1) and its newest cheap vetting tests"
-  result: "No candidate. Two new signals rose above the noise bar and both failed a cheap vetting test (one is probably a pair of eclipsing stars, the other a few stray dips lined up); ten other signals on 6 stars are already on NASA's lists, including two confirmed planets. The search found 10 of 10 fake planets and the tests kept 9"
+  result: "No candidate. Two new signals rose above the noise bar and both failed a cheap vetting test (one is probably a pair of eclipsing stars, the other a few stray dips lined up); ten other signals on 6 stars are already on NASA's lists, including two planets already on NASA's confirmed list. The search found 10 of 10 fake planets and the tests kept 9"
   intro:
     what: >-
       Small planets, Earth-sized up to a little bigger, passing in front of red dwarfs, the small, cool stars that
@@ -8093,7 +8093,7 @@
   funnel:
     - {label: Stars searched, n: 16, note: "real and upside-down; 0 unmeasured"}
     - {label: Signals above the cutoff, n: 12, note: "on 7 stars; frozen cutoffs 12.0 per season / 14.86 all data; upside-down best passing other gates 14.11"}
-    - {label: New signals, n: 2, note: "the other 10 match NASA's lists (two are confirmed planets TOI-1452 and TOI-2094)"}
+    - {label: New signals, n: 2, note: "the other 10 match NASA's lists (including TOI-1452 and TOI-2094, planets already on NASA's confirmed list)"}
     - {label: Passed every cheap vetting test, n: 0, note: "both new signals failed (odd-even difference; stray single dips)"}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 10/10 (72-100%), also passed every cheap gate 9/10 (60-98%). Source: searches/TTS-0313/data/injections.json"
   source: searches/TTS-0313/README.md
