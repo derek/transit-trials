@@ -1,0 +1,28 @@
+{
+ "calibration": {},
+ "command": [
+  "python3",
+  "searches/TTS-0290/scripts/s09_strict.py"
+ ],
+ "diplo_release": null,
+ "gaia": "ESA Gaia DR4 TAP and bulk files",
+ "git_dirty": true,
+ "git_sha": "c3d65847746d9c7103d557072a7735c263e5a1bd",
+ "inputs": {
+  "searches/TTS-0290/data/los_recheck.json": "4e64e0ae046870376dc2eff218713188f336adb9407301e9b76884ee6817a22b",
+  "searches/TTS-0290/data/pairs.json": "68a1564b072b2a09b1114e43734910831993f93bfefd82c04866183c3c825690",
+  "searches/TTS-0290/data/refit/leads_refit.json": "8cb45f3e7b3356c96ffca81d4be6f36ffce254a42f8736df7cfd4d7fe15ff709",
+  "searches/TTS-0290/data/strict_recheck.json": "f1540f45539c121f6a3b99545a7a1b9c5e5083aaa451f0ca79478ce936081227"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-neighbour-leads-5",
+ "unmeasured": 3,
+ "utc": "2026-12-09T18:14:43Z"
+}

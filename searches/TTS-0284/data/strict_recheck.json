@@ -1,0 +1,5291 @@
+{
+ "SWM-051": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.07,
+  "valid": [
+   15,
+   7
+  ],
+  "clean": [
+   8,
+   2
+  ],
+  "dropped": [
+   {
+    "flagged": 7,
+    "clean": 8
+   },
+   {
+    "flagged": 5,
+    "clean": 2
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-052": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 3.74,
+  "valid": [
+   11,
+   14
+  ],
+  "clean": [
+   11,
+   5
+  ],
+  "dropped": [
+   {
+    "clean": 11
+   },
+   {
+    "neighbour in the scan line": 5,
+    "clean": 5,
+    "flagged": 4
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-053": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 2.14,
+  "valid": [
+   20,
+   23
+  ],
+  "clean": [
+   6,
+   7
+  ],
+  "dropped": [
+   {
+    "flagged": 14,
+    "clean": 6
+   },
+   {
+    "flagged": 15,
+    "clean": 7,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.21,
+  "dv_los_err": 0.27,
+  "dv3_low": 0.78,
+  "dv3_high": 0.92,
+  "v_esc": 3.28,
+  "old_dv_los": 0.44,
+  "verdict": "bound"
+ },
+ "SWM-054": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 60.82,
+  "valid": [
+   27,
+   28
+  ],
+  "clean": [
+   19,
+   24
+  ],
+  "dropped": [
+   {
+    "clean": 19,
+    "flagged": 8
+   },
+   {
+    "clean": 24,
+    "flagged": 4
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.15,
+  "dv_los_err": 1.03,
+  "dv3_low": 0.67,
+  "dv3_high": 1.36,
+  "v_esc": 1.02,
+  "old_dv_los": 0.4,
+  "verdict": "unsettled"
+ },
+ "SWM-055": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.02,
+  "valid": [
+   0,
+   11
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "neighbour in the scan line": 3,
+    "flagged": 8
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-056": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.89,
+  "valid": [
+   13,
+   15
+  ],
+  "clean": [
+   7,
+   10
+  ],
+  "dropped": [
+   {
+    "clean": 7,
+    "flagged": 6
+   },
+   {
+    "clean": 10,
+    "flagged": 5
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 1.62,
+  "dv_los_err": 2.13,
+  "dv3_low": 2.67,
+  "dv3_high": 4.6,
+  "v_esc": 3.39,
+  "old_dv_los": 0.64,
+  "verdict": "unsettled"
+ },
+ "SWM-057": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 25.67,
+  "valid": [
+   26,
+   30
+  ],
+  "clean": [
+   18,
+   28
+  ],
+  "dropped": [
+   {
+    "flagged": 8,
+    "clean": 18
+   },
+   {
+    "clean": 28,
+    "flagged": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 1.44,
+  "dv_los_err": 0.59,
+  "dv3_low": 0.89,
+  "dv3_high": 2.04,
+  "v_esc": 1.42,
+  "old_dv_los": 1.41,
+  "verdict": "unsettled"
+ },
+ "SWM-058": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 14.34,
+  "valid": [
+   22,
+   22
+  ],
+  "clean": [
+   15,
+   18
+  ],
+  "dropped": [
+   {
+    "flagged": 7,
+    "clean": 15
+   },
+   {
+    "clean": 18,
+    "flagged": 4
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.16,
+  "dv_los_err": 0.86,
+  "dv3_low": 3.03,
+  "dv3_high": 4.07,
+  "v_esc": 1.53,
+  "old_dv_los": 1.68,
+  "verdict": "not bound"
+ },
+ "SWM-059": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 21.98,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-060": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 121.72,
+  "valid": [
+   0,
+   43
+  ],
+  "clean": [
+   0,
+   43
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 43
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-061": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 6.46,
+  "valid": [
+   29,
+   28
+  ],
+  "clean": [
+   15,
+   17
+  ],
+  "dropped": [
+   {
+    "clean": 15,
+    "flagged": 14
+   },
+   {
+    "clean": 17,
+    "flagged": 11
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 3.61,
+  "dv_los_err": 5.8,
+  "dv3_low": 1.52,
+  "dv3_high": 9.54,
+  "v_esc": 2.4,
+  "old_dv_los": 4.96,
+  "verdict": "unsettled"
+ },
+ "SWM-062": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 8.88,
+  "valid": [
+   24,
+   46
+  ],
+  "clean": [
+   0,
+   13
+  ],
+  "dropped": [
+   {
+    "flagged": 23,
+    "neighbour in the scan line": 1
+   },
+   {
+    "clean": 13,
+    "flagged": 33
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-063": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.24,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-064": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 5.13,
+  "valid": [
+   34,
+   27
+  ],
+  "clean": [
+   28,
+   19
+  ],
+  "dropped": [
+   {
+    "clean": 28,
+    "flagged": 6
+   },
+   {
+    "clean": 19,
+    "flagged": 7,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.59,
+  "dv_los_err": 0.41,
+  "dv3_low": 3.21,
+  "dv3_high": 3.59,
+  "v_esc": 2.6,
+  "old_dv_los": 1.58,
+  "verdict": "not bound"
+ },
+ "SWM-065": {
+  "old_verdict": "bound",
+  "sep_arcsec": 3.11,
+  "valid": [
+   25,
+   23
+  ],
+  "clean": [
+   17,
+   13
+  ],
+  "dropped": [
+   {
+    "flagged": 6,
+    "clean": 17,
+    "neighbour in the scan line": 2
+   },
+   {
+    "flagged": 8,
+    "clean": 13,
+    "neighbour in the scan line": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.11,
+  "dv_los_err": 0.34,
+  "dv3_low": 1.45,
+  "dv3_high": 1.9,
+  "v_esc": 4.25,
+  "old_dv_los": 0.44,
+  "verdict": "bound"
+ },
+ "SWM-066": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 7.18,
+  "valid": [
+   17,
+   0
+  ],
+  "clean": [
+   13,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 13,
+    "flagged": 2,
+    "neighbour in the scan line": 2
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-067": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 11.28,
+  "valid": [
+   35,
+   29
+  ],
+  "clean": [
+   29,
+   3
+  ],
+  "dropped": [
+   {
+    "clean": 29,
+    "flagged": 6
+   },
+   {
+    "flagged": 26,
+    "clean": 3
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-068": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 5.42,
+  "valid": [
+   24,
+   27
+  ],
+  "clean": [
+   10,
+   4
+  ],
+  "dropped": [
+   {
+    "clean": 10,
+    "flagged": 14
+   },
+   {
+    "flagged": 23,
+    "clean": 4
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-069": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 1.94,
+  "valid": [
+   0,
+   21
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 18,
+    "neighbour in the scan line": 3
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-070": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 5.79,
+  "valid": [
+   26,
+   20
+  ],
+  "clean": [
+   24,
+   17
+  ],
+  "dropped": [
+   {
+    "clean": 24,
+    "flagged": 2
+   },
+   {
+    "flagged": 3,
+    "clean": 17
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.01,
+  "dv_los_err": 0.88,
+  "dv3_low": 0.92,
+  "dv3_high": 2.1,
+  "v_esc": 2.06,
+  "old_dv_los": 1.08,
+  "verdict": "unsettled"
+ },
+ "SWM-071": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.66,
+  "valid": [
+   17,
+   0
+  ],
+  "clean": [
+   1,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 16,
+    "clean": 1
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-072": {
+  "old_verdict": "bound",
+  "sep_arcsec": 4.57,
+  "valid": [
+   20,
+   23
+  ],
+  "clean": [
+   13,
+   17
+  ],
+  "dropped": [
+   {
+    "flagged": 7,
+    "clean": 13
+   },
+   {
+    "flagged": 6,
+    "clean": 17
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.44,
+  "dv_los_err": 0.78,
+  "dv3_low": 1.84,
+  "dv3_high": 2.21,
+  "v_esc": 3.06,
+  "old_dv_los": 0.09,
+  "verdict": "bound"
+ },
+ "SWM-073": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 37.41,
+  "valid": [
+   27,
+   17
+  ],
+  "clean": [
+   18,
+   8
+  ],
+  "dropped": [
+   {
+    "clean": 18,
+    "flagged": 9
+   },
+   {
+    "flagged": 9,
+    "clean": 8
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "dv_los": 1.61,
+  "dv_los_err": 1.19,
+  "dv3_low": 1.86,
+  "dv3_high": 3.33,
+  "v_esc": 0.89,
+  "old_dv_los": 0.67,
+  "verdict": "not bound"
+ },
+ "SWM-074": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 34.36,
+  "valid": [
+   45,
+   43
+  ],
+  "clean": [
+   34,
+   35
+  ],
+  "dropped": [
+   {
+    "flagged": 10,
+    "clean": 34,
+    "neighbour in the scan line": 1
+   },
+   {
+    "clean": 35,
+    "flagged": 7,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.77,
+  "dv_los_err": 0.7,
+  "dv3_low": 2.47,
+  "dv3_high": 3.72,
+  "v_esc": 1.01,
+  "old_dv_los": 2.78,
+  "verdict": "not bound"
+ },
+ "SWM-075": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 16.8,
+  "valid": [
+   12,
+   19
+  ],
+  "clean": [
+   2,
+   2
+  ],
+  "dropped": [
+   {
+    "flagged": 10,
+    "clean": 2
+   },
+   {
+    "flagged": 17,
+    "clean": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-076": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 16.98,
+  "valid": [
+   0,
+   19
+  ],
+  "clean": [
+   0,
+   2
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 17,
+    "clean": 2
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-077": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.96,
+  "valid": [
+   39,
+   8
+  ],
+  "clean": [
+   28,
+   5
+  ],
+  "dropped": [
+   {
+    "clean": 28,
+    "neighbour in the scan line": 11
+   },
+   {
+    "flagged": 3,
+    "clean": 5
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-078": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 5.62,
+  "valid": [
+   9,
+   0
+  ],
+  "clean": [
+   5,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 5,
+    "flagged": 3,
+    "neighbour in the scan line": 1
+   },
+   {}
+  ],
+  "bit54_share": [
+   1.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-079": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 1.6,
+  "valid": [
+   0,
+   2
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "neighbour in the scan line": 2
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-080": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 30.76,
+  "valid": [
+   41,
+   34
+  ],
+  "clean": [
+   39,
+   32
+  ],
+  "dropped": [
+   {
+    "clean": 39,
+    "neighbour in the scan line": 2
+   },
+   {
+    "clean": 32,
+    "flagged": 2
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.42,
+  "dv_los_err": 0.59,
+  "dv3_low": 1.64,
+  "dv3_high": 2.46,
+  "v_esc": 1.49,
+  "old_dv_los": 1.2,
+  "verdict": "not bound"
+ },
+ "SWM-081": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 5.72,
+  "valid": [
+   23,
+   0
+  ],
+  "clean": [
+   20,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 20,
+    "flagged": 3
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-082": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.4,
+  "valid": [
+   14,
+   10
+  ],
+  "clean": [
+   6,
+   5
+  ],
+  "dropped": [
+   {
+    "clean": 6,
+    "flagged": 8
+   },
+   {
+    "clean": 5,
+    "flagged": 5
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-083": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 9.79,
+  "valid": [
+   32,
+   54
+  ],
+  "clean": [
+   26,
+   48
+  ],
+  "dropped": [
+   {
+    "clean": 26,
+    "flagged": 6
+   },
+   {
+    "clean": 48,
+    "neighbour in the scan line": 6
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.97,
+  "dv_los_err": 0.47,
+  "dv3_low": 2.42,
+  "dv3_high": 3.09,
+  "v_esc": 2.48,
+  "old_dv_los": 1.76,
+  "verdict": "unsettled"
+ },
+ "SWM-084": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 17.09,
+  "valid": [
+   46,
+   0
+  ],
+  "clean": [
+   15,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 15,
+    "flagged": 31
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-085": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 70.72,
+  "valid": [
+   30,
+   38
+  ],
+  "clean": [
+   28,
+   38
+  ],
+  "dropped": [
+   {
+    "flagged": 2,
+    "clean": 28
+   },
+   {
+    "clean": 38
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 2.27,
+  "dv_los_err": 1.1,
+  "dv3_low": 1.18,
+  "dv3_high": 3.37,
+  "v_esc": 1.16,
+  "old_dv_los": 2.03,
+  "verdict": "not bound"
+ },
+ "SWM-086": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 42.88,
+  "valid": [
+   25,
+   29
+  ],
+  "clean": [
+   4,
+   22
+  ],
+  "dropped": [
+   {
+    "flagged": 21,
+    "clean": 4
+   },
+   {
+    "clean": 22,
+    "flagged": 7
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-087": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 24.91,
+  "valid": [
+   0,
+   33
+  ],
+  "clean": [
+   0,
+   30
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 30,
+    "flagged": 3
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-088": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.9,
+  "valid": [
+   0,
+   3
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 3
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-089": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 27.46,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-090": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 67.91,
+  "valid": [
+   23,
+   31
+  ],
+  "clean": [
+   19,
+   30
+  ],
+  "dropped": [
+   {
+    "clean": 19,
+    "flagged": 4
+   },
+   {
+    "clean": 30,
+    "flagged": 1
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.43,
+  "dv_los_err": 1.73,
+  "dv3_low": 0.81,
+  "dv3_high": 2.31,
+  "v_esc": 0.6,
+  "old_dv_los": 1.16,
+  "verdict": "not bound"
+ },
+ "SWM-091": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.37,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-092": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 93.08,
+  "valid": [
+   23,
+   0
+  ],
+  "clean": [
+   18,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 18,
+    "flagged": 5
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-093": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 17.05,
+  "valid": [
+   18,
+   7
+  ],
+  "clean": [
+   18,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 18
+   },
+   {
+    "flagged": 7
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-094": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 55.41,
+  "valid": [
+   35,
+   8
+  ],
+  "clean": [
+   35,
+   2
+  ],
+  "dropped": [
+   {
+    "clean": 35
+   },
+   {
+    "clean": 2,
+    "flagged": 6
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-095": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.54,
+  "valid": [
+   28,
+   20
+  ],
+  "clean": [
+   13,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 12,
+    "clean": 13,
+    "neighbour in the scan line": 3
+   },
+   {
+    "flagged": 20
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-096": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 20.49,
+  "valid": [
+   22,
+   0
+  ],
+  "clean": [
+   20,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 2,
+    "clean": 20
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-097": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 34.03,
+  "valid": [
+   32,
+   0
+  ],
+  "clean": [
+   14,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 14,
+    "flagged": 16,
+    "neighbour in the scan line": 2
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-098": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 3.1,
+  "valid": [
+   24,
+   20
+  ],
+  "clean": [
+   12,
+   14
+  ],
+  "dropped": [
+   {
+    "flagged": 9,
+    "clean": 12,
+    "neighbour in the scan line": 3
+   },
+   {
+    "clean": 14,
+    "flagged": 3,
+    "neighbour in the scan line": 3
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-099": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.85,
+  "valid": [
+   0,
+   27
+  ],
+  "clean": [
+   0,
+   21
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 21,
+    "flagged": 6
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-100": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 91.46,
+  "valid": [
+   36,
+   2
+  ],
+  "clean": [
+   31,
+   2
+  ],
+  "dropped": [
+   {
+    "clean": 31,
+    "flagged": 5
+   },
+   {
+    "clean": 2
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-101": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 13.91,
+  "valid": [
+   52,
+   2
+  ],
+  "clean": [
+   4,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 48,
+    "clean": 4
+   },
+   {
+    "flagged": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-102": {
+  "old_verdict": "bound",
+  "sep_arcsec": 6.31,
+  "valid": [
+   21,
+   18
+  ],
+  "clean": [
+   15,
+   10
+  ],
+  "dropped": [
+   {
+    "clean": 15,
+    "flagged": 6
+   },
+   {
+    "clean": 10,
+    "flagged": 8
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.56,
+  "dv_los_err": 1.57,
+  "dv3_low": 2.41,
+  "dv3_high": 3.22,
+  "v_esc": 3.76,
+  "old_dv_los": 0.88,
+  "verdict": "bound"
+ },
+ "SWM-103": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 6.54,
+  "valid": [
+   29,
+   33
+  ],
+  "clean": [
+   5,
+   24
+  ],
+  "dropped": [
+   {
+    "clean": 5,
+    "flagged": 24
+   },
+   {
+    "clean": 24,
+    "flagged": 7,
+    "neighbour in the scan line": 2
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-104": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 9.54,
+  "valid": [
+   37,
+   16
+  ],
+  "clean": [
+   32,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 32,
+    "flagged": 5
+   },
+   {
+    "flagged": 16
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-105": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 23.8,
+  "valid": [
+   35,
+   46
+  ],
+  "clean": [
+   28,
+   39
+  ],
+  "dropped": [
+   {
+    "clean": 28,
+    "flagged": 7
+   },
+   {
+    "clean": 39,
+    "flagged": 7
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.73,
+  "dv_los_err": 0.37,
+  "dv3_low": 0.83,
+  "dv3_high": 1.33,
+  "v_esc": 1.18,
+  "old_dv_los": 0.48,
+  "verdict": "unsettled"
+ },
+ "SWM-106": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 25.13,
+  "valid": [
+   0,
+   40
+  ],
+  "clean": [
+   0,
+   33
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 33,
+    "flagged": 7
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-107": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 36.98,
+  "valid": [
+   38,
+   0
+  ],
+  "clean": [
+   36,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 36,
+    "flagged": 2
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-108": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 5.21,
+  "valid": [
+   22,
+   23
+  ],
+  "clean": [
+   3,
+   16
+  ],
+  "dropped": [
+   {
+    "flagged": 19,
+    "clean": 3
+   },
+   {
+    "clean": 16,
+    "flagged": 7
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-109": {
+  "old_verdict": "bound",
+  "sep_arcsec": 13.47,
+  "valid": [
+   28,
+   19
+  ],
+  "clean": [
+   17,
+   15
+  ],
+  "dropped": [
+   {
+    "clean": 17,
+    "flagged": 11
+   },
+   {
+    "clean": 15,
+    "flagged": 3,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.13,
+  "dv_los_err": 0.77,
+  "dv3_low": 0.31,
+  "dv3_high": 0.95,
+  "v_esc": 2.22,
+  "old_dv_los": 0.34,
+  "verdict": "bound"
+ },
+ "SWM-110": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 11.0,
+  "valid": [
+   9,
+   35
+  ],
+  "clean": [
+   5,
+   29
+  ],
+  "dropped": [
+   {
+    "clean": 5,
+    "flagged": 4
+   },
+   {
+    "clean": 29,
+    "neighbour in the scan line": 6
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-111": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 10.83,
+  "valid": [
+   55,
+   0
+  ],
+  "clean": [
+   50,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 50,
+    "neighbour in the scan line": 5
+   },
+   {}
+  ],
+  "bit54_share": [
+   1.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-112": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.77,
+  "valid": [
+   11,
+   12
+  ],
+  "clean": [
+   1,
+   4
+  ],
+  "dropped": [
+   {
+    "flagged": 10,
+    "clean": 1
+   },
+   {
+    "clean": 4,
+    "flagged": 8
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-113": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 54.38,
+  "valid": [
+   12,
+   20
+  ],
+  "clean": [
+   5,
+   11
+  ],
+  "dropped": [
+   {
+    "clean": 5,
+    "flagged": 7
+   },
+   {
+    "clean": 11,
+    "flagged": 9
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-114": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 7.61,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-115": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 2.2,
+  "valid": [
+   18,
+   20
+  ],
+  "clean": [
+   5,
+   4
+  ],
+  "dropped": [
+   {
+    "flagged": 11,
+    "clean": 5,
+    "neighbour in the scan line": 2
+   },
+   {
+    "flagged": 16,
+    "clean": 4
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-116": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 54.07,
+  "valid": [
+   23,
+   33
+  ],
+  "clean": [
+   16,
+   30
+  ],
+  "dropped": [
+   {
+    "clean": 16,
+    "flagged": 7
+   },
+   {
+    "flagged": 3,
+    "clean": 30
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.67,
+  "dv_los_err": 0.36,
+  "dv3_low": 0.58,
+  "dv3_high": 1.14,
+  "v_esc": 0.76,
+  "old_dv_los": 0.42,
+  "verdict": "unsettled"
+ },
+ "SWM-117": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 1.95,
+  "valid": [
+   0,
+   21
+  ],
+  "clean": [
+   0,
+   14
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 14,
+    "neighbour in the scan line": 7
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-118": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 3.39,
+  "valid": [
+   13,
+   0
+  ],
+  "clean": [
+   4,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 9,
+    "clean": 4
+   },
+   {}
+  ],
+  "bit54_share": [
+   1.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-119": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 5.48,
+  "valid": [
+   39,
+   0
+  ],
+  "clean": [
+   23,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 16,
+    "clean": 23
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-120": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 2.93,
+  "valid": [
+   36,
+   41
+  ],
+  "clean": [
+   27,
+   24
+  ],
+  "dropped": [
+   {
+    "flagged": 8,
+    "clean": 27,
+    "neighbour in the scan line": 1
+   },
+   {
+    "clean": 24,
+    "flagged": 16,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 5.69,
+  "dv_los_err": 1.78,
+  "dv3_low": 4.01,
+  "dv3_high": 7.52,
+  "v_esc": 2.86,
+  "old_dv_los": 2.49,
+  "verdict": "not bound"
+ },
+ "SWM-121": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 9.75,
+  "valid": [
+   49,
+   0
+  ],
+  "clean": [
+   46,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 46,
+    "flagged": 3
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-122": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 15.14,
+  "valid": [
+   39,
+   30
+  ],
+  "clean": [
+   37,
+   25
+  ],
+  "dropped": [
+   {
+    "clean": 37,
+    "flagged": 2
+   },
+   {
+    "clean": 25,
+    "flagged": 5
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.9,
+  "dv_los_err": 0.9,
+  "dv3_low": 0.52,
+  "dv3_high": 1.87,
+  "v_esc": 1.81,
+  "old_dv_los": 1.3,
+  "verdict": "unsettled"
+ },
+ "SWM-123": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 4.12,
+  "valid": [
+   15,
+   13
+  ],
+  "clean": [
+   9,
+   9
+  ],
+  "dropped": [
+   {
+    "flagged": 6,
+    "clean": 9
+   },
+   {
+    "clean": 9,
+    "flagged": 4
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.22,
+  "dv_los_err": 1.94,
+  "dv3_low": 1.16,
+  "dv3_high": 4.31,
+  "v_esc": 2.71,
+  "old_dv_los": 2.63,
+  "verdict": "unsettled"
+ },
+ "SWM-124": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 15.87,
+  "valid": [
+   35,
+   2
+  ],
+  "clean": [
+   35,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 35
+   },
+   {
+    "flagged": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-125": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.42,
+  "valid": [
+   31,
+   10
+  ],
+  "clean": [
+   28,
+   10
+  ],
+  "dropped": [
+   {
+    "neighbour in the scan line": 3,
+    "clean": 28
+   },
+   {
+    "clean": 10
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.61,
+  "dv_los_err": 2.22,
+  "dv3_low": 1.81,
+  "dv3_high": 3.36,
+  "v_esc": 3.3,
+  "old_dv_los": null,
+  "verdict": "unsettled"
+ },
+ "SWM-126": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 8.32,
+  "valid": [
+   48,
+   24
+  ],
+  "clean": [
+   48,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 48
+   },
+   {
+    "flagged": 24
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-127": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.3,
+  "valid": [
+   0,
+   21
+  ],
+  "clean": [
+   0,
+   17
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 4,
+    "clean": 17
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-128": {
+  "old_verdict": "bound",
+  "sep_arcsec": 3.91,
+  "valid": [
+   20,
+   19
+  ],
+  "clean": [
+   15,
+   13
+  ],
+  "dropped": [
+   {
+    "clean": 15,
+    "flagged": 5
+   },
+   {
+    "flagged": 6,
+    "clean": 13
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "dv_los": 1.99,
+  "dv_los_err": 1.84,
+  "dv3_low": 1.04,
+  "dv3_high": 3.97,
+  "v_esc": 2.76,
+  "old_dv_los": 0.37,
+  "verdict": "unsettled"
+ },
+ "SWM-129": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 20.74,
+  "valid": [
+   21,
+   33
+  ],
+  "clean": [
+   17,
+   21
+  ],
+  "dropped": [
+   {
+    "flagged": 4,
+    "clean": 17
+   },
+   {
+    "flagged": 12,
+    "clean": 21
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.05,
+  "dv_los_err": 1.28,
+  "dv3_low": 3.44,
+  "dv3_high": 3.69,
+  "v_esc": 1.5,
+  "old_dv_los": 0.29,
+  "verdict": "not bound"
+ },
+ "SWM-130": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 9.3,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-131": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 97.39,
+  "valid": [
+   15,
+   18
+  ],
+  "clean": [
+   9,
+   8
+  ],
+  "dropped": [
+   {
+    "flagged": 6,
+    "clean": 9
+   },
+   {
+    "flagged": 10,
+    "clean": 8
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.49,
+  "dv_los_err": 0.69,
+  "dv3_low": 1.96,
+  "dv3_high": 2.29,
+  "v_esc": 0.75,
+  "old_dv_los": 0.72,
+  "verdict": "not bound"
+ },
+ "SWM-132": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 15.05,
+  "valid": [
+   10,
+   25
+  ],
+  "clean": [
+   8,
+   25
+  ],
+  "dropped": [
+   {
+    "clean": 8,
+    "flagged": 2
+   },
+   {
+    "clean": 25
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.57,
+  "dv_los_err": 0.91,
+  "dv3_low": 0.98,
+  "dv3_high": 2.58,
+  "v_esc": 2.61,
+  "old_dv_los": null,
+  "verdict": "bound"
+ },
+ "SWM-133": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 45.24,
+  "valid": [
+   28,
+   0
+  ],
+  "clean": [
+   16,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 16,
+    "flagged": 12
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-134": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 13.22,
+  "valid": [
+   9,
+   0
+  ],
+  "clean": [
+   2,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 7,
+    "clean": 2
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-135": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 1.5,
+  "valid": [
+   27,
+   30
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 24,
+    "neighbour in the scan line": 3
+   },
+   {
+    "flagged": 28,
+    "neighbour in the scan line": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-136": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 74.84,
+  "valid": [
+   30,
+   28
+  ],
+  "clean": [
+   23,
+   24
+  ],
+  "dropped": [
+   {
+    "clean": 23,
+    "flagged": 7
+   },
+   {
+    "clean": 24,
+    "flagged": 4
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.56,
+  "dv_los_err": 0.46,
+  "dv3_low": 1.73,
+  "dv3_high": 2.01,
+  "v_esc": 0.83,
+  "old_dv_los": 0.53,
+  "verdict": "not bound"
+ },
+ "SWM-137": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 52.27,
+  "valid": [
+   0,
+   36
+  ],
+  "clean": [
+   0,
+   29
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 29,
+    "flagged": 7
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-138": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 14.57,
+  "valid": [
+   25,
+   42
+  ],
+  "clean": [
+   16,
+   39
+  ],
+  "dropped": [
+   {
+    "clean": 16,
+    "flagged": 9
+   },
+   {
+    "clean": 39,
+    "neighbour in the scan line": 3
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 5.52,
+  "dv_los_err": 0.76,
+  "dv3_low": 4.84,
+  "dv3_high": 6.34,
+  "v_esc": 2.16,
+  "old_dv_los": 5.6,
+  "verdict": "not bound"
+ },
+ "SWM-139": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 3.79,
+  "valid": [
+   16,
+   16
+  ],
+  "clean": [
+   6,
+   8
+  ],
+  "dropped": [
+   {
+    "clean": 6,
+    "flagged": 10
+   },
+   {
+    "flagged": 8,
+    "clean": 8
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-140": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.43,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-141": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 59.33,
+  "valid": [
+   25,
+   22
+  ],
+  "clean": [
+   21,
+   16
+  ],
+  "dropped": [
+   {
+    "clean": 21,
+    "flagged": 4
+   },
+   {
+    "clean": 16,
+    "flagged": 6
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.87,
+  "dv_los_err": 0.66,
+  "dv3_low": 2.31,
+  "dv3_high": 3.59,
+  "v_esc": 0.6,
+  "old_dv_los": 3.06,
+  "verdict": "not bound"
+ },
+ "SWM-142": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 11.88,
+  "valid": [
+   42,
+   51
+  ],
+  "clean": [
+   4,
+   34
+  ],
+  "dropped": [
+   {
+    "flagged": 38,
+    "clean": 4
+   },
+   {
+    "clean": 34,
+    "flagged": 17
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-143": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 8.09,
+  "valid": [
+   49,
+   34
+  ],
+  "clean": [
+   45,
+   26
+  ],
+  "dropped": [
+   {
+    "clean": 45,
+    "flagged": 4
+   },
+   {
+    "flagged": 8,
+    "clean": 26
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.4,
+  "dv_los_err": 0.19,
+  "dv3_low": 2.04,
+  "dv3_high": 2.29,
+  "v_esc": 1.85,
+  "old_dv_los": 1.34,
+  "verdict": "not bound"
+ },
+ "SWM-144": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 9.42,
+  "valid": [
+   32,
+   21
+  ],
+  "clean": [
+   28,
+   11
+  ],
+  "dropped": [
+   {
+    "clean": 28,
+    "flagged": 4
+   },
+   {
+    "clean": 11,
+    "flagged": 9,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 1.21,
+  "dv_los_err": 1.67,
+  "dv3_low": 4.85,
+  "dv3_high": 5.64,
+  "v_esc": 3.42,
+  "old_dv_los": 0.83,
+  "verdict": "not bound"
+ },
+ "SWM-145": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.24,
+  "valid": [
+   20,
+   20
+  ],
+  "clean": [
+   13,
+   13
+  ],
+  "dropped": [
+   {
+    "clean": 13,
+    "flagged": 6,
+    "neighbour in the scan line": 1
+   },
+   {
+    "clean": 13,
+    "flagged": 5,
+    "neighbour in the scan line": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 4.94,
+  "dv_los_err": 2.47,
+  "dv3_low": 2.49,
+  "dv3_high": 7.41,
+  "v_esc": 2.48,
+  "old_dv_los": 2.01,
+  "verdict": "not bound"
+ },
+ "SWM-146": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 6.78,
+  "valid": [
+   21,
+   34
+  ],
+  "clean": [
+   10,
+   20
+  ],
+  "dropped": [
+   {
+    "clean": 10,
+    "flagged": 11
+   },
+   {
+    "clean": 20,
+    "neighbour in the scan line": 6,
+    "flagged": 8
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.13,
+  "dv_los_err": 1.29,
+  "dv3_low": 1.25,
+  "dv3_high": 1.89,
+  "v_esc": 1.68,
+  "old_dv_los": 1.15,
+  "verdict": "unsettled"
+ },
+ "SWM-147": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 99.12,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-148": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.93,
+  "valid": [
+   39,
+   0
+  ],
+  "clean": [
+   9,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 30,
+    "clean": 9
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-149": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 8.84,
+  "valid": [
+   17,
+   0
+  ],
+  "clean": [
+   7,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 7,
+    "flagged": 10
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-150": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 6.88,
+  "valid": [
+   19,
+   23
+  ],
+  "clean": [
+   16,
+   20
+  ],
+  "dropped": [
+   {
+    "flagged": 3,
+    "clean": 16
+   },
+   {
+    "clean": 20,
+    "flagged": 3
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.92,
+  "dv_los_err": 0.63,
+  "dv3_low": 1.92,
+  "dv3_high": 2.92,
+  "v_esc": 2.33,
+  "old_dv_los": 1.38,
+  "verdict": "unsettled"
+ },
+ "SWM-151": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 5.71,
+  "valid": [
+   45,
+   18
+  ],
+  "clean": [
+   19,
+   11
+  ],
+  "dropped": [
+   {
+    "flagged": 26,
+    "clean": 19
+   },
+   {
+    "flagged": 7,
+    "clean": 11
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-152": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 1.72,
+  "valid": [
+   34,
+   0
+  ],
+  "clean": [
+   1,
+   0
+  ],
+  "dropped": [
+   {
+    "neighbour in the scan line": 33,
+    "clean": 1
+   },
+   {}
+  ],
+  "bit54_share": [
+   1.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-153": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 2.78,
+  "valid": [
+   42,
+   38
+  ],
+  "clean": [
+   6,
+   22
+  ],
+  "dropped": [
+   {
+    "flagged": 36,
+    "clean": 6
+   },
+   {
+    "flagged": 15,
+    "clean": 22,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.74,
+  "dv_los_err": 2.12,
+  "dv3_low": 1.56,
+  "dv3_high": 3.26,
+  "v_esc": 4.05,
+  "old_dv_los": 2.64,
+  "verdict": "bound"
+ },
+ "SWM-154": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 3.85,
+  "valid": [
+   24,
+   14
+  ],
+  "clean": [
+   17,
+   13
+  ],
+  "dropped": [
+   {
+    "clean": 17,
+    "flagged": 3,
+    "neighbour in the scan line": 4
+   },
+   {
+    "clean": 13,
+    "flagged": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 6.61,
+  "dv_los_err": 0.75,
+  "dv3_low": 5.96,
+  "dv3_high": 7.44,
+  "v_esc": 4.03,
+  "old_dv_los": 7.05,
+  "verdict": "not bound"
+ },
+ "SWM-155": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.95,
+  "valid": [
+   0,
+   23
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 23
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-156": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 6.01,
+  "valid": [
+   43,
+   23
+  ],
+  "clean": [
+   18,
+   1
+  ],
+  "dropped": [
+   {
+    "flagged": 25,
+    "clean": 18
+   },
+   {
+    "flagged": 22,
+    "clean": 1
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-157": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.27,
+  "valid": [
+   53,
+   0
+  ],
+  "clean": [
+   47,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 47,
+    "flagged": 6
+   },
+   {}
+  ],
+  "bit54_share": [
+   1.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-158": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 0.43,
+  "valid": [
+   24,
+   2
+  ],
+  "clean": [
+   2,
+   0
+  ],
+  "dropped": [
+   {
+    "neighbour in the scan line": 19,
+    "clean": 2,
+    "flagged": 3
+   },
+   {
+    "flagged": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-159": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 20.21,
+  "valid": [
+   34,
+   42
+  ],
+  "clean": [
+   30,
+   27
+  ],
+  "dropped": [
+   {
+    "flagged": 4,
+    "clean": 30
+   },
+   {
+    "flagged": 15,
+    "clean": 27
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.23,
+  "dv_los_err": 0.6,
+  "dv3_low": 3.02,
+  "dv3_high": 3.13,
+  "v_esc": 1.84,
+  "old_dv_los": 0.71,
+  "verdict": "not bound"
+ },
+ "SWM-160": {
+  "old_verdict": "bound",
+  "sep_arcsec": 20.75,
+  "valid": [
+   45,
+   58
+  ],
+  "clean": [
+   38,
+   57
+  ],
+  "dropped": [
+   {
+    "clean": 38,
+    "flagged": 7
+   },
+   {
+    "clean": 57,
+    "flagged": 1
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.68,
+  "dv_los_err": 0.3,
+  "dv3_low": 1.03,
+  "dv3_high": 1.37,
+  "v_esc": 1.4,
+  "old_dv_los": 0.6,
+  "verdict": "bound"
+ },
+ "SWM-161": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.04,
+  "valid": [
+   0,
+   30
+  ],
+  "clean": [
+   0,
+   1
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 29,
+    "clean": 1
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-162": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 7.82,
+  "valid": [
+   60,
+   42
+  ],
+  "clean": [
+   31,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 31,
+    "flagged": 29
+   },
+   {
+    "flagged": 42
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-163": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 7.76,
+  "valid": [
+   3,
+   22
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 3
+   },
+   {
+    "flagged": 22
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-164": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 2.85,
+  "valid": [
+   16,
+   16
+  ],
+  "clean": [
+   7,
+   6
+  ],
+  "dropped": [
+   {
+    "flagged": 9,
+    "clean": 7
+   },
+   {
+    "clean": 6,
+    "flagged": 10
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.21,
+  "dv_los_err": 1.01,
+  "dv3_low": 0.8,
+  "dv3_high": 1.46,
+  "v_esc": 7.9,
+  "old_dv_los": 0.93,
+  "verdict": "bound"
+ },
+ "SWM-165": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 5.87,
+  "valid": [
+   42,
+   0
+  ],
+  "clean": [
+   21,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 21,
+    "flagged": 21
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-166": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.92,
+  "valid": [
+   17,
+   0
+  ],
+  "clean": [
+   3,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 13,
+    "clean": 3,
+    "neighbour in the scan line": 1
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-167": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 2.01,
+  "valid": [
+   22,
+   15
+  ],
+  "clean": [
+   7,
+   5
+  ],
+  "dropped": [
+   {
+    "neighbour in the scan line": 2,
+    "flagged": 13,
+    "clean": 7
+   },
+   {
+    "clean": 5,
+    "flagged": 10
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-168": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 3.0,
+  "valid": [
+   7,
+   10
+  ],
+  "clean": [
+   5,
+   8
+  ],
+  "dropped": [
+   {
+    "clean": 5,
+    "flagged": 2
+   },
+   {
+    "clean": 8,
+    "flagged": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-169": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 2.34,
+  "valid": [
+   34,
+   33
+  ],
+  "clean": [
+   9,
+   10
+  ],
+  "dropped": [
+   {
+    "flagged": 20,
+    "clean": 9,
+    "neighbour in the scan line": 5
+   },
+   {
+    "flagged": 18,
+    "clean": 10,
+    "neighbour in the scan line": 5
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 2.14,
+  "dv_los_err": 0.78,
+  "dv3_low": 2.5,
+  "dv3_high": 3.59,
+  "v_esc": 4.23,
+  "old_dv_los": 1.45,
+  "verdict": "bound"
+ },
+ "SWM-170": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 99.77,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-171": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.91,
+  "valid": [
+   45,
+   9
+  ],
+  "clean": [
+   36,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 36,
+    "neighbour in the scan line": 9
+   },
+   {
+    "flagged": 9
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-172": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 67.95,
+  "valid": [
+   22,
+   27
+  ],
+  "clean": [
+   16,
+   15
+  ],
+  "dropped": [
+   {
+    "clean": 16,
+    "flagged": 6
+   },
+   {
+    "clean": 15,
+    "flagged": 12
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 3.27,
+  "dv_los_err": 0.43,
+  "dv3_low": 3.11,
+  "dv3_high": 3.92,
+  "v_esc": 0.81,
+  "old_dv_los": 2.91,
+  "verdict": "not bound"
+ },
+ "SWM-173": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.89,
+  "valid": [
+   0,
+   16
+  ],
+  "clean": [
+   0,
+   12
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 12,
+    "flagged": 3,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-174": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 114.01,
+  "valid": [
+   0,
+   43
+  ],
+  "clean": [
+   0,
+   24
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 24,
+    "flagged": 19
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-175": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.68,
+  "valid": [
+   52,
+   33
+  ],
+  "clean": [
+   32,
+   2
+  ],
+  "dropped": [
+   {
+    "clean": 32,
+    "flagged": 19,
+    "neighbour in the scan line": 1
+   },
+   {
+    "flagged": 31,
+    "clean": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-176": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 31.01,
+  "valid": [
+   32,
+   0
+  ],
+  "clean": [
+   14,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 18,
+    "clean": 14
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-177": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.53,
+  "valid": [
+   43,
+   0
+  ],
+  "clean": [
+   36,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 36,
+    "neighbour in the scan line": 7
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-178": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.03,
+  "valid": [
+   43,
+   9
+  ],
+  "clean": [
+   40,
+   9
+  ],
+  "dropped": [
+   {
+    "clean": 40,
+    "neighbour in the scan line": 3
+   },
+   {
+    "clean": 9
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   1.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.92,
+  "dv_los_err": 2.58,
+  "dv3_low": 2.24,
+  "dv3_high": 4.15,
+  "v_esc": 6.09,
+  "old_dv_los": null,
+  "verdict": "bound"
+ },
+ "SWM-179": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 25.79,
+  "valid": [
+   0,
+   28
+  ],
+  "clean": [
+   0,
+   19
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 19,
+    "flagged": 9
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-180": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.09,
+  "valid": [
+   0,
+   31
+  ],
+  "clean": [
+   0,
+   6
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 25,
+    "clean": 6
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-181": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 3.61,
+  "valid": [
+   0,
+   7
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 7
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-182": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 10.23,
+  "valid": [
+   21,
+   21
+  ],
+  "clean": [
+   17,
+   17
+  ],
+  "dropped": [
+   {
+    "clean": 17,
+    "flagged": 4
+   },
+   {
+    "clean": 17,
+    "flagged": 4
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 3.37,
+  "dv_los_err": 0.92,
+  "dv3_low": 2.65,
+  "dv3_high": 4.41,
+  "v_esc": 1.63,
+  "old_dv_los": 3.19,
+  "verdict": "not bound"
+ },
+ "SWM-183": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 3.93,
+  "valid": [
+   28,
+   32
+  ],
+  "clean": [
+   17,
+   22
+  ],
+  "dropped": [
+   {
+    "clean": 17,
+    "flagged": 11
+   },
+   {
+    "flagged": 9,
+    "clean": 22,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 5.34,
+  "dv_los_err": 0.84,
+  "dv3_low": 4.95,
+  "dv3_high": 6.51,
+  "v_esc": 2.87,
+  "old_dv_los": 4.69,
+  "verdict": "not bound"
+ },
+ "SWM-184": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 33.71,
+  "valid": [
+   24,
+   27
+  ],
+  "clean": [
+   16,
+   26
+  ],
+  "dropped": [
+   {
+    "flagged": 8,
+    "clean": 16
+   },
+   {
+    "clean": 26,
+    "flagged": 1
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.23,
+  "dv_los_err": 0.53,
+  "dv3_low": 2.76,
+  "dv3_high": 3.51,
+  "v_esc": 1.01,
+  "old_dv_los": 2.37,
+  "verdict": "not bound"
+ },
+ "SWM-185": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 7.55,
+  "valid": [
+   28,
+   28
+  ],
+  "clean": [
+   13,
+   5
+  ],
+  "dropped": [
+   {
+    "clean": 13,
+    "flagged": 13,
+    "neighbour in the scan line": 2
+   },
+   {
+    "clean": 5,
+    "flagged": 23
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-186": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 57.7,
+  "valid": [
+   31,
+   32
+  ],
+  "clean": [
+   28,
+   32
+  ],
+  "dropped": [
+   {
+    "clean": 28,
+    "flagged": 3
+   },
+   {
+    "clean": 32
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.61,
+  "dv_los_err": 0.19,
+  "dv3_low": 2.66,
+  "dv3_high": 3.01,
+  "v_esc": 0.88,
+  "old_dv_los": 2.58,
+  "verdict": "not bound"
+ },
+ "SWM-187": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.61,
+  "valid": [
+   0,
+   14
+  ],
+  "clean": [
+   0,
+   11
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 11,
+    "flagged": 3
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-188": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 36.35,
+  "valid": [
+   35,
+   36
+  ],
+  "clean": [
+   23,
+   26
+  ],
+  "dropped": [
+   {
+    "clean": 23,
+    "flagged": 12
+   },
+   {
+    "clean": 26,
+    "flagged": 10
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 2.97,
+  "dv_los_err": 1.7,
+  "dv3_low": 2.84,
+  "dv3_high": 5.32,
+  "v_esc": 0.91,
+  "old_dv_los": 2.6,
+  "verdict": "not bound"
+ },
+ "SWM-189": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 32.25,
+  "valid": [
+   17,
+   15
+  ],
+  "clean": [
+   9,
+   12
+  ],
+  "dropped": [
+   {
+    "clean": 9,
+    "flagged": 8
+   },
+   {
+    "clean": 12,
+    "flagged": 3
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.37,
+  "dv_los_err": 0.17,
+  "dv3_low": 1.69,
+  "dv3_high": 1.77,
+  "v_esc": 1.71,
+  "old_dv_los": 0.38,
+  "verdict": "unsettled"
+ },
+ "SWM-190": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.85,
+  "valid": [
+   7,
+   0
+  ],
+  "clean": [
+   7,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 7
+   },
+   {}
+  ],
+  "bit54_share": [
+   1.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-191": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 30.33,
+  "valid": [
+   0,
+   26
+  ],
+  "clean": [
+   0,
+   2
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 2,
+    "flagged": 24
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-192": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.33,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-193": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.64,
+  "valid": [
+   9,
+   0
+  ],
+  "clean": [
+   4,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 5,
+    "clean": 4
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-194": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 10.03,
+  "valid": [
+   45,
+   0
+  ],
+  "clean": [
+   29,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 29,
+    "flagged": 16
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-195": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 114.32,
+  "valid": [
+   22,
+   35
+  ],
+  "clean": [
+   8,
+   35
+  ],
+  "dropped": [
+   {
+    "flagged": 14,
+    "clean": 8
+   },
+   {
+    "clean": 35
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 3.28,
+  "dv_los_err": 0.67,
+  "dv3_low": 2.83,
+  "dv3_high": 4.1,
+  "v_esc": 0.69,
+  "old_dv_los": 3.15,
+  "verdict": "not bound"
+ },
+ "SWM-196": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 62.88,
+  "valid": [
+   30,
+   18
+  ],
+  "clean": [
+   21,
+   4
+  ],
+  "dropped": [
+   {
+    "clean": 21,
+    "flagged": 9
+   },
+   {
+    "flagged": 14,
+    "clean": 4
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-197": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 83.45,
+  "valid": [
+   0,
+   12
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 12
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-198": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 40.79,
+  "valid": [
+   0,
+   33
+  ],
+  "clean": [
+   0,
+   31
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 2,
+    "clean": 31
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-199": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 18.45,
+  "valid": [
+   21,
+   36
+  ],
+  "clean": [
+   5,
+   17
+  ],
+  "dropped": [
+   {
+    "clean": 5,
+    "flagged": 16
+   },
+   {
+    "clean": 17,
+    "flagged": 19
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-200": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 26.1,
+  "valid": [
+   25,
+   0
+  ],
+  "clean": [
+   19,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 19,
+    "flagged": 6
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-201": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 21.63,
+  "valid": [
+   44,
+   44
+  ],
+  "clean": [
+   42,
+   35
+  ],
+  "dropped": [
+   {
+    "clean": 42,
+    "flagged": 2
+   },
+   {
+    "clean": 35,
+    "flagged": 9
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 1.12,
+  "dv_los_err": 0.57,
+  "dv3_low": 0.96,
+  "dv3_high": 1.87,
+  "v_esc": 1.46,
+  "old_dv_los": 2.29,
+  "verdict": "unsettled"
+ },
+ "SWM-202": {
+  "old_verdict": "bound",
+  "sep_arcsec": 41.05,
+  "valid": [
+   34,
+   20
+  ],
+  "clean": [
+   34,
+   14
+  ],
+  "dropped": [
+   {
+    "clean": 34
+   },
+   {
+    "flagged": 6,
+    "clean": 14
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.31,
+  "dv_los_err": 0.27,
+  "dv3_low": 0.6,
+  "dv3_high": 0.83,
+  "v_esc": 1.49,
+  "old_dv_los": 0.32,
+  "verdict": "bound"
+ },
+ "SWM-203": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 25.99,
+  "valid": [
+   17,
+   27
+  ],
+  "clean": [
+   15,
+   24
+  ],
+  "dropped": [
+   {
+    "clean": 15,
+    "flagged": 2
+   },
+   {
+    "flagged": 3,
+    "clean": 24
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.67,
+  "dv_los_err": 0.61,
+  "dv3_low": 2.16,
+  "dv3_high": 3.34,
+  "v_esc": 1.2,
+  "old_dv_los": 2.34,
+  "verdict": "not bound"
+ },
+ "SWM-204": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 3.35,
+  "valid": [
+   22,
+   19
+  ],
+  "clean": [
+   8,
+   4
+  ],
+  "dropped": [
+   {
+    "flagged": 14,
+    "clean": 8
+   },
+   {
+    "flagged": 15,
+    "clean": 4
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "no sideways numbers"
+ },
+ "SWM-205": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.35,
+  "valid": [
+   0,
+   3
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 3
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-206": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.47,
+  "valid": [
+   8,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 8
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-207": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.87,
+  "valid": [
+   18,
+   0
+  ],
+  "clean": [
+   16,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 16,
+    "neighbour in the scan line": 2
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-208": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.2,
+  "valid": [
+   0,
+   16
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {
+    "flagged": 16
+   }
+  ],
+  "bit54_share": [
+   null,
+   0.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-209": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 11.86,
+  "valid": [
+   88,
+   48
+  ],
+  "clean": [
+   62,
+   4
+  ],
+  "dropped": [
+   {
+    "clean": 62,
+    "flagged": 26
+   },
+   {
+    "flagged": 44,
+    "clean": 4
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-210": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.68,
+  "valid": [
+   25,
+   43
+  ],
+  "clean": [
+   3,
+   12
+  ],
+  "dropped": [
+   {
+    "flagged": 22,
+    "clean": 3
+   },
+   {
+    "flagged": 31,
+    "clean": 12
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-211": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 2.44,
+  "valid": [
+   0,
+   0
+  ],
+  "clean": [
+   0,
+   0
+  ],
+  "dropped": [
+   {},
+   {}
+  ],
+  "bit54_share": [
+   null,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-212": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 4.59,
+  "valid": [
+   37,
+   39
+  ],
+  "clean": [
+   11,
+   6
+  ],
+  "dropped": [
+   {
+    "clean": 11,
+    "flagged": 26
+   },
+   {
+    "clean": 6,
+    "flagged": 33
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 3.53,
+  "dv_los_err": 4.62,
+  "dv3_low": 1.99,
+  "dv3_high": 8.39,
+  "v_esc": 2.4,
+  "old_dv_los": 4.71,
+  "verdict": "unsettled"
+ },
+ "SWM-213": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 12.18,
+  "valid": [
+   65,
+   70
+  ],
+  "clean": [
+   49,
+   59
+  ],
+  "dropped": [
+   {
+    "clean": 49,
+    "flagged": 15,
+    "neighbour in the scan line": 1
+   },
+   {
+    "flagged": 11,
+    "clean": 59
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.26,
+  "dv_los_err": 0.36,
+  "dv3_low": 1.38,
+  "dv3_high": 1.93,
+  "v_esc": 1.6,
+  "old_dv_los": 1.35,
+  "verdict": "unsettled"
+ },
+ "SWM-214": {
+  "old_verdict": "bound",
+  "sep_arcsec": 6.27,
+  "valid": [
+   13,
+   30
+  ],
+  "clean": [
+   9,
+   30
+  ],
+  "dropped": [
+   {
+    "flagged": 4,
+    "clean": 9
+   },
+   {
+    "clean": 30
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 1.61,
+  "dv_los_err": 0.32,
+  "dv3_low": 2.02,
+  "dv3_high": 2.48,
+  "v_esc": 2.89,
+  "old_dv_los": 1.22,
+  "verdict": "bound"
+ },
+ "SWM-215": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 1.88,
+  "valid": [
+   28,
+   29
+  ],
+  "clean": [
+   14,
+   13
+  ],
+  "dropped": [
+   {
+    "clean": 14,
+    "flagged": 13,
+    "neighbour in the scan line": 1
+   },
+   {
+    "clean": 13,
+    "flagged": 15,
+    "neighbour in the scan line": 1
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.37,
+  "dv_los_err": 0.49,
+  "dv3_low": 0.89,
+  "dv3_high": 1.23,
+  "v_esc": 4.89,
+  "old_dv_los": 0.42,
+  "verdict": "bound"
+ },
+ "SWM-216": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 13.82,
+  "valid": [
+   27,
+   0
+  ],
+  "clean": [
+   22,
+   0
+  ],
+  "dropped": [
+   {
+    "flagged": 5,
+    "clean": 22
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-217": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 7.51,
+  "valid": [
+   0,
+   25
+  ],
+  "clean": [
+   0,
+   22
+  ],
+  "dropped": [
+   {},
+   {
+    "clean": 22,
+    "flagged": 3
+   }
+  ],
+  "bit54_share": [
+   null,
+   1.0
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-218": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 2.03,
+  "valid": [
+   27,
+   21
+  ],
+  "clean": [
+   16,
+   1
+  ],
+  "dropped": [
+   {
+    "clean": 16,
+    "flagged": 9,
+    "neighbour in the scan line": 2
+   },
+   {
+    "flagged": 20,
+    "clean": 1
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-219": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 2.83,
+  "valid": [
+   36,
+   34
+  ],
+  "clean": [
+   7,
+   6
+  ],
+  "dropped": [
+   {
+    "flagged": 29,
+    "clean": 7
+   },
+   {
+    "flagged": 28,
+    "clean": 6
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.64,
+  "dv_los_err": 2.36,
+  "dv3_low": 1.35,
+  "dv3_high": 3.29,
+  "v_esc": 3.4,
+  "old_dv_los": 2.53,
+  "verdict": "bound"
+ },
+ "SWM-220": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 39.8,
+  "valid": [
+   31,
+   31
+  ],
+  "clean": [
+   28,
+   25
+  ],
+  "dropped": [
+   {
+    "clean": 28,
+    "flagged": 3
+   },
+   {
+    "clean": 25,
+    "flagged": 6
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 0.21,
+  "dv_los_err": 0.5,
+  "dv3_low": 0.82,
+  "dv3_high": 1.08,
+  "v_esc": 0.89,
+  "old_dv_los": 0.11,
+  "verdict": "unsettled"
+ },
+ "SWM-221": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.56,
+  "valid": [
+   27,
+   26
+  ],
+  "clean": [
+   12,
+   17
+  ],
+  "dropped": [
+   {
+    "clean": 12,
+    "flagged": 15
+   },
+   {
+    "clean": 17,
+    "flagged": 9
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 2.57,
+  "dv_los_err": 1.28,
+  "dv3_low": 2.36,
+  "dv3_high": 4.32,
+  "v_esc": 3.34,
+  "old_dv_los": 1.93,
+  "verdict": "unsettled"
+ },
+ "SWM-222": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.12,
+  "valid": [
+   19,
+   22
+  ],
+  "clean": [
+   9,
+   9
+  ],
+  "dropped": [
+   {
+    "flagged": 9,
+    "clean": 9,
+    "neighbour in the scan line": 1
+   },
+   {
+    "flagged": 12,
+    "neighbour in the scan line": 1,
+    "clean": 9
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 1.38,
+  "dv_los_err": 1.06,
+  "dv3_low": 0.96,
+  "dv3_high": 2.6,
+  "v_esc": 4.04,
+  "old_dv_los": 0.43,
+  "verdict": "bound"
+ },
+ "SWM-223": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 27.24,
+  "valid": [
+   26,
+   29
+  ],
+  "clean": [
+   26,
+   28
+  ],
+  "dropped": [
+   {
+    "clean": 26
+   },
+   {
+    "clean": 28,
+    "flagged": 1
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 6.7,
+  "dv_los_err": 1.42,
+  "dv3_low": 6.5,
+  "dv3_high": 8.97,
+  "v_esc": 1.58,
+  "old_dv_los": 6.72,
+  "verdict": "not bound"
+ },
+ "SWM-224": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 6.43,
+  "valid": [
+   18,
+   0
+  ],
+  "clean": [
+   16,
+   0
+  ],
+  "dropped": [
+   {
+    "clean": 16,
+    "flagged": 2
+   },
+   {}
+  ],
+  "bit54_share": [
+   0.0,
+   null
+  ],
+  "bit54": "unmeasured",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-225": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 3.54,
+  "valid": [
+   33,
+   31
+  ],
+  "clean": [
+   14,
+   17
+  ],
+  "dropped": [
+   {
+    "clean": 14,
+    "flagged": 17,
+    "neighbour in the scan line": 2
+   },
+   {
+    "clean": 17,
+    "flagged": 12,
+    "neighbour in the scan line": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "dv_los": 4.61,
+  "dv_los_err": 0.91,
+  "dv3_low": 4.51,
+  "dv3_high": 6.09,
+  "v_esc": 4.15,
+  "old_dv_los": 2.81,
+  "verdict": "not bound"
+ },
+ "SWM-226": {
+  "old_verdict": "bound",
+  "sep_arcsec": 3.7,
+  "valid": [
+   27,
+   28
+  ],
+  "clean": [
+   5,
+   9
+  ],
+  "dropped": [
+   {
+    "clean": 5,
+    "flagged": 22
+   },
+   {
+    "flagged": 19,
+    "clean": 9
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   0.0
+  ],
+  "bit54": "same",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-227": {
+  "old_verdict": "unmeasured",
+  "sep_arcsec": 4.54,
+  "valid": [
+   8,
+   13
+  ],
+  "clean": [
+   3,
+   11
+  ],
+  "dropped": [
+   {
+    "flagged": 5,
+    "clean": 3
+   },
+   {
+    "clean": 11,
+    "flagged": 2
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "verdict": "unmeasured",
+  "why": "too few clean visits on a star"
+ },
+ "SWM-228": {
+  "old_verdict": "not bound",
+  "sep_arcsec": 77.4,
+  "valid": [
+   46,
+   37
+  ],
+  "clean": [
+   43,
+   6
+  ],
+  "dropped": [
+   {
+    "clean": 43,
+    "flagged": 3
+   },
+   {
+    "clean": 6,
+    "flagged": 31
+   }
+  ],
+  "bit54_share": [
+   0.0,
+   1.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 8.05,
+  "dv_los_err": 2.99,
+  "dv3_low": 5.26,
+  "dv3_high": 11.14,
+  "v_esc": 0.61,
+  "old_dv_los": 3.34,
+  "verdict": "not bound"
+ },
+ "SWM-229": {
+  "old_verdict": "unsettled",
+  "sep_arcsec": 50.95,
+  "valid": [
+   43,
+   29
+  ],
+  "clean": [
+   31,
+   23
+  ],
+  "dropped": [
+   {
+    "clean": 31,
+    "flagged": 12
+   },
+   {
+    "clean": 23,
+    "flagged": 6
+   }
+  ],
+  "bit54_share": [
+   1.0,
+   0.0
+  ],
+  "bit54": "asymmetric",
+  "dv_los": 0.21,
+  "dv_los_err": 1.1,
+  "dv3_low": 0.51,
+  "dv3_high": 1.41,
+  "v_esc": 0.74,
+  "old_dv_los": 0.14,
+  "verdict": "unsettled"
+ }
+}

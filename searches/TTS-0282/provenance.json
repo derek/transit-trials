@@ -1,0 +1,40 @@
+{
+ "calibration": {
+  "calibration/periodic_gates_v11.yaml": "818826c6b5e963b4acb8f8108ad42282dc5fe8a091f2383e48a3899f788ad0a1"
+ },
+ "command": [
+  "searches/TTS-0282/scripts/s5_record.py"
+ ],
+ "diplo_release": {
+  "git_sha": "a58856ff74b462c035cce13fadcdd8be1f384814",
+  "pinned": "0.17.2",
+  "source": "pypi-latest",
+  "version": "0.17.2"
+ },
+ "git_dirty": true,
+ "git_sha": "8ad630041a90634b0e503141468b8a0dc1618bca",
+ "inputs": {
+  "searches/TTS-0282/data/inject_all.jsonl": "7c4945ad9a1df99ce4bbf344bc2960509172bc26fa3478329a6a6a206d026aec",
+  "searches/TTS-0282/data/search.jsonl": "586938c9a5313387adb791e3022d6d3512059e408fb5b5e07240b6363c6c05c1",
+  "searches/TTS-0282/data/triage.jsonl": "47dcac660ee80b148b1924b23b8e62c8a95ba04cc114ae5da7882d1082d96ed5"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.17.2",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "giants-one-sector-q0126",
+ "utc": "2026-12-09T14:58:24Z"
+}

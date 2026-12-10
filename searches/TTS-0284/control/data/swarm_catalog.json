@@ -1,0 +1,2727 @@
+[
+ {
+  "id": "CTL-001",
+  "star_a": "4630488667991794560",
+  "star_b": "4630490214180016768",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2130.84,
+     "gaia_significance": 8.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.3530796,
+     null,
+     0.067209475,
+     0.5230323
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4687.4,
+     "gaia_significance": 1.2,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.23149797,
+     null,
+     0.05270442,
+     0.323058
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {}
+ },
+ {
+  "id": "CTL-002",
+  "star_a": "661252997391718272",
+  "star_b": "661331131435476608",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 25.82,
+     "gaia_significance": 12.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.3200296,
+     0.5032306,
+     0.45321536,
+     0.57434577
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 9.07,
+     "gaia_significance": 32.0,
+     "status": "SOLID",
+     "why": "Gaia significance 32 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.98095673,
+     null,
+     0.17184351,
+     1.4267987
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 2.55,
+   "dv_3d": 2.86,
+   "sep_arcsec": 136.06,
+   "proj_au": 25356,
+   "dist_pc": 186.4,
+   "parallax_sigma": 4.8,
+   "dv_tan": 1.32,
+   "v_esc": 0.5,
+   "deblended": [
+    0.24,
+    0.06
+   ]
+  }
+ },
+ {
+  "id": "CTL-003",
+  "star_a": "5340161885474372480",
+  "star_b": "5340151710653710208",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 225.92,
+     "gaia_significance": 11.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.5984021,
+     null,
+     0.11260249,
+     1.8965986
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 111.15,
+     "gaia_significance": 37.9,
+     "status": "SOLID",
+     "why": "Gaia significance 38 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0978457,
+     0.6087823,
+     0.53679514,
+     0.6843406
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 126.16,
+   "proj_au": 61461,
+   "dist_pc": 487.2,
+   "parallax_sigma": 0.85,
+   "dv_tan": 0.96,
+   "v_esc": 0.35,
+   "deblended": [
+    0.5,
+    0.44
+   ]
+  }
+ },
+ {
+  "id": "CTL-004",
+  "star_a": "1726922138299037184",
+  "star_b": "1726922138299874816",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.23,
+     "gaia_significance": 3.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.6965948,
+     null,
+     0.15178978,
+     0.64009494
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 740.79,
+     "gaia_significance": 153.9,
+     "status": "SOLID",
+     "why": "Gaia significance 154 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.74753916,
+     0.34700903,
+     0.32100362,
+     0.3726259
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 71.04,
+   "proj_au": 4909,
+   "dist_pc": 69.1,
+   "parallax_sigma": 0.8,
+   "dv_tan": 1.23,
+   "v_esc": 0.89,
+   "deblended": [
+    0.27,
+    0.38
+   ]
+  }
+ },
+ {
+  "id": "CTL-005",
+  "star_a": "5765068458925176960",
+  "star_b": "5765068841179675648",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 9.63,
+     "gaia_significance": 24.6,
+     "status": "SOLID",
+     "why": "Gaia significance 25 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.824823,
+     null,
+     0.35357615,
+     0.922851
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2353.31,
+     "gaia_significance": 8.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 34000.06,
+     "gaia_significance": 2.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8092077,
+     null,
+     0.33174625,
+     null
+    ],
+    [
+     1.2149768,
+     null,
+     0.39614487,
+     0.44090807
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.15,
+   "dv_3d": 3.33,
+   "sep_arcsec": 49.78,
+   "proj_au": 8999,
+   "dist_pc": 180.8,
+   "parallax_sigma": 1.92,
+   "dv_tan": 2.54,
+   "v_esc": 0.78,
+   "deblended": [
+    0.08,
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-006",
+  "star_a": "6342935456536894336",
+  "star_b": "6342935490896632576",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.31,
+     "gaia_significance": 274.4,
+     "status": "SOLID",
+     "why": "Gaia significance 274 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1263967,
+     0.79278266,
+     0.63595426,
+     1.0597519
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4.07,
+     "gaia_significance": 10.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2077123,
+     null,
+     0.38332233,
+     2.285011
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 64.22,
+   "proj_au": 6629,
+   "dist_pc": 103.2,
+   "parallax_sigma": 2.25,
+   "dv_tan": 1.5,
+   "v_esc": 1.09,
+   "deblended": [
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-007",
+  "star_a": "661313023854578560",
+  "star_b": "661301444622810368",
+  "stars_solid": 2,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 16.2,
+     "gaia_significance": 18.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 156.41,
+     "gaia_significance": 18.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2761445,
+     null,
+     0.37090442,
+     0.39921695
+    ],
+    [
+     0.85251576,
+     null,
+     0.39579907,
+     0.9484771
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 6031.16,
+     "gaia_significance": 1.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1296974,
+     null,
+     0.2716854,
+     0.80044824
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {}
+ },
+ {
+  "id": "CTL-008",
+  "star_a": "5340161885474372480",
+  "star_b": "5340152986301337984",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 225.92,
+     "gaia_significance": 11.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.5984021,
+     null,
+     0.11260249,
+     1.8965986
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 477.72,
+     "gaia_significance": 172.7,
+     "status": "SOLID",
+     "why": "Gaia significance 173 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.3785774,
+     1.1194401,
+     1.0850341,
+     1.1537367
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 39.48,
+   "proj_au": 19304,
+   "dist_pc": 489.0,
+   "parallax_sigma": 0.39,
+   "dv_tan": 1.17,
+   "v_esc": 0.68,
+   "deblended": [
+    0.5,
+    0.24
+   ]
+  }
+ },
+ {
+  "id": "CTL-009",
+  "star_a": "1726922138299037184",
+  "star_b": "1726922138299874816",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.23,
+     "gaia_significance": 3.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.6965948,
+     null,
+     0.15178978,
+     0.64009494
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 740.79,
+     "gaia_significance": 153.9,
+     "status": "SOLID",
+     "why": "Gaia significance 154 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.74753916,
+     0.34700903,
+     0.32100362,
+     0.3726259
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 143.07,
+   "proj_au": 9887,
+   "dist_pc": 69.1,
+   "parallax_sigma": 0.8,
+   "dv_tan": 1.23,
+   "v_esc": 0.63,
+   "deblended": [
+    0.27,
+    0.38
+   ]
+  }
+ },
+ {
+  "id": "CTL-010",
+  "star_a": "5765068458925176960",
+  "star_b": "5765068841179675648",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 9.63,
+     "gaia_significance": 24.6,
+     "status": "SOLID",
+     "why": "Gaia significance 25 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.824823,
+     null,
+     0.35357615,
+     0.922851
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2353.31,
+     "gaia_significance": 8.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 34000.06,
+     "gaia_significance": 2.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8092077,
+     null,
+     0.33174625,
+     null
+    ],
+    [
+     1.2149768,
+     null,
+     0.39614487,
+     0.44090807
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.15,
+   "dv_3d": 3.33,
+   "sep_arcsec": 75.25,
+   "proj_au": 13603,
+   "dist_pc": 180.8,
+   "parallax_sigma": 1.92,
+   "dv_tan": 2.54,
+   "v_esc": 0.64,
+   "deblended": [
+    0.08,
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-011",
+  "star_a": "6342935456536894336",
+  "star_b": "6342935490896632576",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.31,
+     "gaia_significance": 274.4,
+     "status": "SOLID",
+     "why": "Gaia significance 274 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1263967,
+     0.79278266,
+     0.63595426,
+     1.0597519
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4.07,
+     "gaia_significance": 10.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2077123,
+     null,
+     0.38332233,
+     2.285011
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 129.46,
+   "proj_au": 13363,
+   "dist_pc": 103.2,
+   "parallax_sigma": 2.25,
+   "dv_tan": 1.5,
+   "v_esc": 0.77,
+   "deblended": [
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-012",
+  "star_a": "4183936795070404352",
+  "star_b": "4184133092256577152",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 9.4,
+     "gaia_significance": 1.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 597.46,
+     "gaia_significance": 29.3,
+     "status": "SOLID",
+     "why": "Gaia significance 29 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2293606,
+     0.6996723,
+     0.6388413,
+     0.75804394
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 123.38,
+   "proj_au": 38196,
+   "dist_pc": 309.6,
+   "parallax_sigma": 0.81,
+   "dv_tan": 0.48,
+   "v_esc": 0.3,
+   "deblended": [
+    0.09,
+    0.21
+   ]
+  }
+ },
+ {
+  "id": "CTL-013",
+  "star_a": "65207709613871744",
+  "star_b": "66734720809017856",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 777.29,
+     "gaia_significance": 3.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.0161803,
+     null,
+     0.07447599,
+     1.4109782
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 94.84,
+     "gaia_significance": 14.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.78977865,
+     null,
+     0.1945109,
+     0.9091362
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 117.36,
+   "proj_au": 16041,
+   "dist_pc": 136.7,
+   "parallax_sigma": 3.76,
+   "dv_tan": 1.05,
+   "v_esc": 0.59,
+   "deblended": [
+    0.21,
+    0.14
+   ]
+  }
+ },
+ {
+  "id": "CTL-014",
+  "star_a": "5907308051965769216",
+  "star_b": "6003584829149085696",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 2757.93,
+     "gaia_significance": 1.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.6788596,
+     null,
+     0.39699844,
+     2.0584087
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4219.56,
+     "gaia_significance": 1.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {}
+ },
+ {
+  "id": "CTL-015",
+  "star_a": "661216404270424832",
+  "star_b": "661190153430426880",
+  "stars_solid": 3,
+  "stars_possible": 6,
+  "stars_possible_unmerged": 6,
+  "a": {
+   "companions": [
+    {
+     "period": 1376.58,
+     "gaia_significance": 33.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.69258195,
+     null,
+     0.28660616,
+     0.5511965
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2.41,
+     "gaia_significance": 1.9,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 4.54,
+     "gaia_significance": 20.3,
+     "status": "SOLID",
+     "why": "Gaia significance 20 (Gaia only, not refit)",
+     "trend_only": false
+    },
+    {
+     "period": 69.58,
+     "gaia_significance": 5.0,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8845852,
+     null,
+     0.5623825,
+     null
+    ],
+    [
+     1.492152,
+     null,
+     0.048579067,
+     0.07101677
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": true,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 142.93,
+   "proj_au": 26708,
+   "dist_pc": 186.9,
+   "parallax_sigma": 4.73,
+   "dv_tan": 0.9,
+   "v_esc": 0.42,
+   "deblended": [
+    0.24,
+    0.14
+   ]
+  }
+ },
+ {
+  "id": "CTL-016",
+  "star_a": "6017588522804093440",
+  "star_b": "6017489223158386048",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1035.59,
+     "gaia_significance": 37.7,
+     "status": "SOLID",
+     "why": "Gaia significance 38 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.239931,
+     0.4499422,
+     0.37536427,
+     0.5141822
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1308.49,
+     "gaia_significance": 14.2,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.40126356,
+     null,
+     0.02037604,
+     0.5497654
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 111.13,
+   "proj_au": 19466,
+   "dist_pc": 175.2,
+   "parallax_sigma": 1.1,
+   "dv_tan": 0.19,
+   "v_esc": 0.47,
+   "deblended": [
+    0.12,
+    0.42
+   ]
+  }
+ },
+ {
+  "id": "CTL-017",
+  "star_a": "4069668880934184576",
+  "star_b": "4069644313721452800",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 622.44,
+     "gaia_significance": 10.4,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     2.2215207,
+     null,
+     0.7307755,
+     3.0923667
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1613.3,
+     "gaia_significance": 46.0,
+     "status": "SOLID",
+     "why": "Gaia significance 46 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0129726,
+     null,
+     0.54313236,
+     2.8962064
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 90.68,
+   "proj_au": 113814,
+   "dist_pc": 1255.1,
+   "parallax_sigma": 0.54,
+   "dv_tan": 0.65,
+   "v_esc": 0.33,
+   "deblended": [
+    0.89,
+    0.31
+   ]
+  }
+ },
+ {
+  "id": "CTL-018",
+  "star_a": "661252997391718272",
+  "star_b": "661196406902775424",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 25.82,
+     "gaia_significance": 12.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.3200296,
+     0.5032306,
+     0.45321536,
+     0.57434577
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4019.61,
+     "gaia_significance": 10.2,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.3611801,
+     0.4897656,
+     0.42522675,
+     0.55585897
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 2.26,
+   "dv_3d": 2.66,
+   "sep_arcsec": 107.74,
+   "proj_au": 19974,
+   "dist_pc": 185.4,
+   "parallax_sigma": 1.14,
+   "dv_tan": 1.4,
+   "v_esc": 0.57,
+   "deblended": [
+    0.24,
+    0.27
+   ]
+  }
+ },
+ {
+  "id": "CTL-019",
+  "star_a": "6017588522804093440",
+  "star_b": "6017438061503986560",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 1035.59,
+     "gaia_significance": 37.7,
+     "status": "SOLID",
+     "why": "Gaia significance 38 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.239931,
+     0.4499422,
+     0.37536427,
+     0.5141822
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2015.17,
+     "gaia_significance": 168.8,
+     "status": "SOLID",
+     "why": "Gaia significance 169 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2022328,
+     null,
+     0.7470039,
+     1.4977477
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "pass",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 2.49,
+   "dv_3d": 2.52,
+   "sep_arcsec": 141.96,
+   "proj_au": 24906,
+   "dist_pc": 175.4,
+   "parallax_sigma": 3.37,
+   "dv_tan": 0.38,
+   "v_esc": 0.53,
+   "deblended": [
+    0.12,
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-020",
+  "star_a": "5969412694946705408",
+  "star_b": "5969291100176399488",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 252.3,
+     "gaia_significance": 6.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.0366119,
+     null,
+     0.020589923,
+     0.90194046
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 12.9,
+     "gaia_significance": 7.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.26793978,
+     null,
+     0.23122676,
+     1.7788669
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 12.77,
+   "proj_au": 2267,
+   "dist_pc": 177.5,
+   "parallax_sigma": 2.24,
+   "dv_tan": 0.49,
+   "v_esc": 1.47,
+   "deblended": [
+    0.23,
+    0.28
+   ]
+  }
+ },
+ {
+  "id": "CTL-021",
+  "star_a": "65207709613871744",
+  "star_b": "66481837433947392",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 777.29,
+     "gaia_significance": 3.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.0161803,
+     null,
+     0.07447599,
+     1.4109782
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1208.53,
+     "gaia_significance": 60.1,
+     "status": "SOLID",
+     "why": "Gaia significance 60 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.6297861,
+     null,
+     0.03733413,
+     0.53159887
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 98.65,
+   "proj_au": 13424,
+   "dist_pc": 136.1,
+   "parallax_sigma": 6.39,
+   "dv_tan": 0.35,
+   "v_esc": 0.59,
+   "deblended": [
+    0.21,
+    0.13
+   ]
+  }
+ },
+ {
+  "id": "CTL-022",
+  "star_a": "661313023854578560",
+  "star_b": "661339790089527168",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 16.2,
+     "gaia_significance": 18.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 156.41,
+     "gaia_significance": 18.7,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2761445,
+     null,
+     0.37090442,
+     0.39921695
+    ],
+    [
+     0.85251576,
+     null,
+     0.39579907,
+     0.9484771
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 645.07,
+     "gaia_significance": 43.2,
+     "status": "SOLID",
+     "why": "Gaia significance 43 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0631515,
+     0.30935046,
+     0.26899698,
+     0.35155156
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 0.16,
+   "dv_3d": 0.54,
+   "sep_arcsec": 144.5,
+   "proj_au": 26738,
+   "dist_pc": 185.0,
+   "parallax_sigma": 2.98,
+   "dv_tan": 0.51,
+   "v_esc": 0.45,
+   "deblended": [
+    0.05,
+    0.07
+   ]
+  }
+ },
+ {
+  "id": "CTL-023",
+  "star_a": "5765068458925176960",
+  "star_b": "5765068841179675648",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 9.63,
+     "gaia_significance": 24.6,
+     "status": "SOLID",
+     "why": "Gaia significance 25 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.824823,
+     null,
+     0.35357615,
+     0.922851
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2353.31,
+     "gaia_significance": 8.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 34000.06,
+     "gaia_significance": 2.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8092077,
+     null,
+     0.33174625,
+     null
+    ],
+    [
+     1.2149768,
+     null,
+     0.39614487,
+     0.44090807
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.15,
+   "dv_3d": 3.33,
+   "sep_arcsec": 134.58,
+   "proj_au": 24328,
+   "dist_pc": 180.8,
+   "parallax_sigma": 1.92,
+   "dv_tan": 2.54,
+   "v_esc": 0.48,
+   "deblended": [
+    0.08,
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-024",
+  "star_a": "6829669389927713280",
+  "star_b": "6830895865084783488",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 64.32,
+     "gaia_significance": 23.0,
+     "status": "SOLID",
+     "why": "Gaia significance 23 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.9588506,
+     null,
+     0.15087086,
+     null
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 3373.01,
+     "gaia_significance": 5.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.6812748,
+     null,
+     0.12415074,
+     0.97604895
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 8.18,
+   "proj_au": 1388,
+   "dist_pc": 169.7,
+   "parallax_sigma": 1.91,
+   "dv_tan": 4.49,
+   "v_esc": 1.7,
+   "deblended": [
+    0.09,
+    0.15
+   ]
+  }
+ },
+ {
+  "id": "CTL-025",
+  "star_a": "456361475159817856",
+  "star_b": "456363712841271808",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 8.18,
+     "gaia_significance": 4.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.513991,
+     null,
+     0.5459716,
+     3.7593591
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 10.89,
+     "gaia_significance": 1.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "fail",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "fail"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 94.13,
+   "proj_au": 10288,
+   "dist_pc": 109.3,
+   "parallax_sigma": 53.27,
+   "dv_tan": 0.87,
+   "v_esc": 0.59,
+   "deblended": [
+    0.96,
+    0.15
+   ]
+  }
+ },
+ {
+  "id": "CTL-026",
+  "star_a": "5340161885474372480",
+  "star_b": "5338663830900967296",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 225.92,
+     "gaia_significance": 11.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.5984021,
+     null,
+     0.11260249,
+     1.8965986
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 3758.0,
+     "gaia_significance": 3.2,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.4938433,
+     null,
+     0.31934988,
+     2.7211163
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "unmeasured",
+   "same_distance": "unmeasured",
+   "bound_sideways": "unmeasured",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {}
+ },
+ {
+  "id": "CTL-027",
+  "star_a": "5340161885474372480",
+  "star_b": "5338664316286031872",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 225.92,
+     "gaia_significance": 11.6,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.5984021,
+     null,
+     0.11260249,
+     1.8965986
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 68.87,
+     "gaia_significance": 15.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.732258,
+     null,
+     0.46345413,
+     2.187561
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 27.26,
+   "proj_au": 13278,
+   "dist_pc": 487.1,
+   "parallax_sigma": 0.75,
+   "dv_tan": 0.67,
+   "v_esc": 0.87,
+   "deblended": [
+    0.5,
+    0.33
+   ]
+  }
+ },
+ {
+  "id": "CTL-028",
+  "star_a": "1080545331370954880",
+  "star_b": "1080544674239757184",
+  "stars_solid": 4,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 33.77,
+     "gaia_significance": 131.1,
+     "status": "SOLID",
+     "why": "Gaia significance 131 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.0209548,
+     0.2962796,
+     0.28279793,
+     0.31038713
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1192.81,
+     "gaia_significance": 110.3,
+     "status": "SOLID",
+     "why": "Gaia significance 110 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.6837755,
+     0.04532525,
+     0.04472351,
+     0.04594784
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": true,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": 0.11,
+   "dv_3d": 0.68,
+   "sep_arcsec": 142.76,
+   "proj_au": 8113,
+   "dist_pc": 56.8,
+   "parallax_sigma": 0.15,
+   "dv_tan": 0.67,
+   "v_esc": 0.67,
+   "deblended": [
+    0.17,
+    0.11
+   ]
+  }
+ },
+ {
+  "id": "CTL-029",
+  "star_a": "1726922138299037184",
+  "star_b": "1726922138299874816",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.23,
+     "gaia_significance": 3.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.6965948,
+     null,
+     0.15178978,
+     0.64009494
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 740.79,
+     "gaia_significance": 153.9,
+     "status": "SOLID",
+     "why": "Gaia significance 154 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.74753916,
+     0.34700903,
+     0.32100362,
+     0.3726259
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 73.2,
+   "proj_au": 5059,
+   "dist_pc": 69.1,
+   "parallax_sigma": 0.8,
+   "dv_tan": 1.23,
+   "v_esc": 0.88,
+   "deblended": [
+    0.27,
+    0.38
+   ]
+  }
+ },
+ {
+  "id": "CTL-030",
+  "star_a": "5836666564476158336",
+  "star_b": "5224176396684045312",
+  "stars_solid": 2,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 19.86,
+     "gaia_significance": 17.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     1.650659,
+     null,
+     0.8145857,
+     2.4662678
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 3.74,
+     "gaia_significance": 5.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.20958877,
+     null,
+     0.21817505,
+     2.323698
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 58.14,
+   "proj_au": 6182,
+   "dist_pc": 106.3,
+   "parallax_sigma": 0.8,
+   "dv_tan": 0.11,
+   "v_esc": 1.17,
+   "deblended": [
+    0.26
+   ]
+  }
+ },
+ {
+  "id": "CTL-031",
+  "star_a": "5765068458925176960",
+  "star_b": "5765068841179675648",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 9.63,
+     "gaia_significance": 24.6,
+     "status": "SOLID",
+     "why": "Gaia significance 25 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.824823,
+     null,
+     0.35357615,
+     0.922851
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2353.31,
+     "gaia_significance": 8.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 34000.06,
+     "gaia_significance": 2.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8092077,
+     null,
+     0.33174625,
+     null
+    ],
+    [
+     1.2149768,
+     null,
+     0.39614487,
+     0.44090807
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.15,
+   "dv_3d": 3.33,
+   "sep_arcsec": 46.82,
+   "proj_au": 8464,
+   "dist_pc": 180.8,
+   "parallax_sigma": 1.92,
+   "dv_tan": 2.54,
+   "v_esc": 0.81,
+   "deblended": [
+    0.08,
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-032",
+  "star_a": "6342935456536894336",
+  "star_b": "6342935490896632576",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.31,
+     "gaia_significance": 274.4,
+     "status": "SOLID",
+     "why": "Gaia significance 274 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1263967,
+     0.79278266,
+     0.63595426,
+     1.0597519
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4.07,
+     "gaia_significance": 10.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2077123,
+     null,
+     0.38332233,
+     2.285011
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 66.78,
+   "proj_au": 6893,
+   "dist_pc": 103.2,
+   "parallax_sigma": 2.25,
+   "dv_tan": 1.5,
+   "v_esc": 1.07,
+   "deblended": [
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-033",
+  "star_a": "1726922138299037184",
+  "star_b": "1726922138299874816",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.23,
+     "gaia_significance": 3.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [
+    [
+     0.6965948,
+     null,
+     0.15178978,
+     0.64009494
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 740.79,
+     "gaia_significance": 153.9,
+     "status": "SOLID",
+     "why": "Gaia significance 154 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.74753916,
+     0.34700903,
+     0.32100362,
+     0.3726259
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 145.23,
+   "proj_au": 10037,
+   "dist_pc": 69.1,
+   "parallax_sigma": 0.8,
+   "dv_tan": 1.23,
+   "v_esc": 0.62,
+   "deblended": [
+    0.27,
+    0.38
+   ]
+  }
+ },
+ {
+  "id": "CTL-034",
+  "star_a": "5765068458925176960",
+  "star_b": "5765068841179675648",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 9.63,
+     "gaia_significance": 24.6,
+     "status": "SOLID",
+     "why": "Gaia significance 25 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.824823,
+     null,
+     0.35357615,
+     0.922851
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2353.31,
+     "gaia_significance": 8.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 34000.06,
+     "gaia_significance": 2.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8092077,
+     null,
+     0.33174625,
+     null
+    ],
+    [
+     1.2149768,
+     null,
+     0.39614487,
+     0.44090807
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.15,
+   "dv_3d": 3.33,
+   "sep_arcsec": 71.34,
+   "proj_au": 12896,
+   "dist_pc": 180.8,
+   "parallax_sigma": 1.92,
+   "dv_tan": 2.54,
+   "v_esc": 0.65,
+   "deblended": [
+    0.08,
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-035",
+  "star_a": "4183936795070404352",
+  "star_b": "4088057212156821888",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 9.4,
+     "gaia_significance": 1.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": true
+    }
+   ],
+   "masses": [],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1669.16,
+     "gaia_significance": 31.0,
+     "status": "SOLID",
+     "why": "Gaia significance 31 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.53791356,
+     null,
+     0.19851409,
+     0.42578858
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "pass",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": true,
+   "sep_arcsec": 14.57,
+   "proj_au": 4474,
+   "dist_pc": 307.1,
+   "parallax_sigma": 1.05,
+   "dv_tan": 0.19,
+   "v_esc": 0.89,
+   "deblended": [
+    0.09,
+    0.34
+   ]
+  }
+ },
+ {
+  "id": "CTL-036",
+  "star_a": "6342935456536894336",
+  "star_b": "6342935490896632576",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 2.31,
+     "gaia_significance": 274.4,
+     "status": "SOLID",
+     "why": "Gaia significance 274 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1263967,
+     0.79278266,
+     0.63595426,
+     1.0597519
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 4.07,
+     "gaia_significance": 10.1,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.2077123,
+     null,
+     0.38332233,
+     2.285011
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "unmeasured"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 132.03,
+   "proj_au": 13628,
+   "dist_pc": 103.2,
+   "parallax_sigma": 2.25,
+   "dv_tan": 1.5,
+   "v_esc": 0.76,
+   "deblended": [
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-037",
+  "star_a": "5765068458925176960",
+  "star_b": "5765068841179675648",
+  "stars_solid": 3,
+  "stars_possible": 5,
+  "stars_possible_unmerged": 5,
+  "a": {
+   "companions": [
+    {
+     "period": 9.63,
+     "gaia_significance": 24.6,
+     "status": "SOLID",
+     "why": "Gaia significance 25 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.824823,
+     null,
+     0.35357615,
+     0.922851
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 2353.31,
+     "gaia_significance": 8.5,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    },
+    {
+     "period": 34000.06,
+     "gaia_significance": 2.8,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     0.8092077,
+     null,
+     0.33174625,
+     null
+    ],
+    [
+     1.2149768,
+     null,
+     0.39614487,
+     0.44090807
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "fail",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "dv_los": -2.15,
+   "dv_3d": 3.33,
+   "sep_arcsec": 130.26,
+   "proj_au": 23547,
+   "dist_pc": 180.8,
+   "parallax_sigma": 1.92,
+   "dv_tan": 2.54,
+   "v_esc": 0.48,
+   "deblended": [
+    0.08,
+    0.08
+   ]
+  }
+ },
+ {
+  "id": "CTL-038",
+  "star_a": "5974296004044380160",
+  "star_b": "5974424715622939520",
+  "stars_solid": 3,
+  "stars_possible": 4,
+  "stars_possible_unmerged": 4,
+  "a": {
+   "companions": [
+    {
+     "period": 614.04,
+     "gaia_significance": 30.2,
+     "status": "SOLID",
+     "why": "Gaia significance 30 (Gaia only, not refit)",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.9167182,
+     null,
+     0.59876305,
+     3.6752012
+    ]
+   ],
+   "refit": null
+  },
+  "b": {
+   "companions": [
+    {
+     "period": 1156.65,
+     "gaia_significance": 8.3,
+     "status": "POSSIBLE",
+     "why": "Gaia lists it, no refit support",
+     "trend_only": false
+    }
+   ],
+   "masses": [
+    [
+     1.1350226,
+     null,
+     0.23713873,
+     2.096105
+    ]
+   ],
+   "refit": null
+  },
+  "refit_measured": 0,
+  "maybe_not_a_star": false,
+  "pair_tests": {
+   "separation": "pass",
+   "same_distance": "pass",
+   "bound_sideways": "fail",
+   "bound_3d": "unmeasured",
+   "velocity_clean": "pass"
+  },
+  "pair_numbers": {
+   "mass_assumed": false,
+   "sep_arcsec": 137.07,
+   "proj_au": 178315,
+   "dist_pc": 1300.9,
+   "parallax_sigma": 2.95,
+   "dv_tan": 0.4,
+   "v_esc": 0.25,
+   "deblended": [
+    0.18,
+    0.33
+   ]
+  }
+ }
+]

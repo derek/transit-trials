@@ -1,0 +1,41 @@
+{
+ "calibration": {
+  "calibration/single_transit_gates_v4.yaml": "5c94a19dc615dede459891c67953c768c3f3a5f41954bc816682219c2e3a47f9"
+ },
+ "command": [
+  "-"
+ ],
+ "diplo_release": {
+  "git_sha": "a58856ff74b462c035cce13fadcdd8be1f384814",
+  "pinned": "0.17.2",
+  "source": "pypi-latest",
+  "version": "0.17.2"
+ },
+ "git_dirty": true,
+ "git_sha": "5c6b70ac2b22bc995fa0ea3a5af8f740fb9e13be",
+ "inputs": {
+  "searches/TTS-0294/data/inject.jsonl": "38cd4ab8a6f3e481e8a666ba608d637254cb85de28cf713a329a0ea0054e795c",
+  "searches/TTS-0294/data/sample.csv": "65521f7226219243b72df50a5016efd1eff463efebcd00602992ffb1b2ec34a6",
+  "searches/TTS-0294/data/search.jsonl": "8b82d13a34d69fac6012dde655f082b45395c5fd7bac176aa518440b057d9e43"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.17.2",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "self-lensing-gaia-dr4-dark-companions-s2",
+ "unmeasured": 0,
+ "utc": "2026-12-09T19:48:00Z"
+}
