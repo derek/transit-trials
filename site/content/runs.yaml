@@ -7999,3 +7999,26 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: this is a sensitivity test with planted fake moons"}
   completeness: "The fit assumes white noise and Kepler's slow noise limits it; planet masses are guesses; cutoffs rest on 120 null draws a star and the screens' false-alarm rate came out at 5%, not 1%; Hubble data for Kepler-1625b not used. Source: searches/TTS-0307/README.md"
   source: searches/TTS-0307/
+
+- id: tts0310-tilted-orbits-vetting-2026-12-10
+  number: TTS-0310
+  name: "Tilted orbits, second run: vetting the 20 strongest mismatch leads"
+  date: 2026-12-10
+  kind: planets
+  sample: "20 TESS planet candidates whose Gaia DR4 star-pair tilt is 45+ degrees from edge-on (tilt error up to 2 degrees)"
+  result: "8 of 20 explained by cheap checks (40%, 95% range 22-61%): 6 labelled false positives, 1 listed eclipsing binary, 1 dip off the target. The other 12 are not explained (5 plain candidates, 5 NASA-ambiguous, 1 already listed, 1 confirmed) and are unvetted. Mismatch stars are false positives twice as often (36% vs 18%). No candidate"
+  intro:
+    what: >-
+      We take the 20 strongest cases where a TESS planet candidate sits in a star pair that Gaia sees far from edge-on, and
+      check them against false-alarm lists, crowding and NASA's own difference images.
+    why: >-
+      A transit needs an edge-on view, so these are either false alarms, dips from another star, or rare tilted systems;
+      most should turn out to be false alarms.
+    how: >-
+      Cheapest checks first; one confirmed planet in the list is the known answer; missing data counts as not measured.
+  funnel:
+    - {label: Stars searched, n: 20, note: "top mismatch leads from TTS-0269"}
+    - {label: "Not explained by the cheap checks", n: 12, note: "8 of 20 explained, 95% range 22-61%; 12 include 1 confirmed object and 1 already listed"}
+    - {label: "Unexplained TESS candidates (not ambiguous, not confirmed, not on a list)", n: 5, note: "TOI 6658.01, 3312.01, 991.01, 7923.01, 5458.01; own pixel test and TRICERATOPS not run"}
+  completeness: "Catalogue and difference-image checks only, no light curves, so no fake-dip test. Not measured: ADS literature search (unreachable, SIMBAD paper links read instead), SPOC difference image for 10 stars with no NASA TCE, own pixel test, TRICERATOPS. Source: searches/TTS-0310/data/vet20_step1.csv"
+  source: searches/TTS-0310/README.md
