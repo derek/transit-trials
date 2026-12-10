@@ -36,6 +36,51 @@
    "decided": "2026-12-08",
    "decision": "Derek, project thread 'Peel', 8 Dec 2026, tapped 'Yes, accept all three' on the card 'Accept Peel's three small scorecard losses, so the release bot can ship it?' (the coordinator had decided to ship under his 5 Dec rule 'Ship if net better'). Record: https://github.com/derek/diplo/pull/177",
    "why": "DIPLO Peel (periodic_gates_v12): the search takes each signal above its cutoff out and looks again. Five lines better on the same run (deep_multi_found 51->58, deep_multi_pass 34->38, deep_multi_weaker_pass 20->24, deep_inject_pass 51->52, deep_confirmed_found 18->19). One planted 145-day fake (TIC 149571559) is no longer listed. Follow-up: derek/diplo docs/ideas/peel-later-pass-costs.md."
+  },
+  {
+   "metric": "deep_multi_found",
+   "from": 58,
+   "to": 51,
+   "diplo": "baseline rebuilt for the shipped (Peel-off) config",
+   "decided": "2026-12-10",
+   "decision": "Derek, project chat, 10 Dec 2026 (cmsg_01HrufKWu3zwNBvCjszXUVcXCMvnKipjBuPBTEgU44hZUP): 'Can you lower the baseline yourself? Going to bed' (asked after the coordinator's note that Peel ships switched off and the baseline lines were recorded with Peel on).",
+   "why": "Not a loss of ability: the baseline line was recorded with Peel switched on (periodic_gates_v12, DIPLO 0.20.0), but Peel ships `default: off` (0.18.0, exam ladder), so a bare quick does not run it. DIPLO main (bc66d41) scored by the fixed scorecard (Transit Trials PR 806, default config quick@17, periodic_gates_v11), diplo run 48489363617: all five lines Peel moved are at their pre-Peel values (deep_multi_found 51, deep_multi_pass 34, deep_multi_weaker_pass 20, deep_confirmed_found 18, deep_inject_pass 51); no other line is worse. Peel's own quick@16 still runs it and stays measurable."
+  },
+  {
+   "metric": "deep_multi_pass",
+   "from": 38,
+   "to": 34,
+   "diplo": "baseline rebuilt for the shipped (Peel-off) config",
+   "decided": "2026-12-10",
+   "decision": "Derek, project chat, 10 Dec 2026 (cmsg_01HrufKWu3zwNBvCjszXUVcXCMvnKipjBuPBTEgU44hZUP): 'Can you lower the baseline yourself? Going to bed' (asked after the coordinator's note that Peel ships switched off and the baseline lines were recorded with Peel on).",
+   "why": "Not a loss of ability: the baseline line was recorded with Peel switched on (periodic_gates_v12, DIPLO 0.20.0), but Peel ships `default: off` (0.18.0, exam ladder), so a bare quick does not run it. DIPLO main (bc66d41) scored by the fixed scorecard (Transit Trials PR 806, default config quick@17, periodic_gates_v11), diplo run 48489363617: all five lines Peel moved are at their pre-Peel values (deep_multi_found 51, deep_multi_pass 34, deep_multi_weaker_pass 20, deep_confirmed_found 18, deep_inject_pass 51); no other line is worse. Peel's own quick@16 still runs it and stays measurable."
+  },
+  {
+   "metric": "deep_multi_weaker_pass",
+   "from": 24,
+   "to": 20,
+   "diplo": "baseline rebuilt for the shipped (Peel-off) config",
+   "decided": "2026-12-10",
+   "decision": "Derek, project chat, 10 Dec 2026 (cmsg_01HrufKWu3zwNBvCjszXUVcXCMvnKipjBuPBTEgU44hZUP): 'Can you lower the baseline yourself? Going to bed' (asked after the coordinator's note that Peel ships switched off and the baseline lines were recorded with Peel on).",
+   "why": "Not a loss of ability: the baseline line was recorded with Peel switched on (periodic_gates_v12, DIPLO 0.20.0), but Peel ships `default: off` (0.18.0, exam ladder), so a bare quick does not run it. DIPLO main (bc66d41) scored by the fixed scorecard (Transit Trials PR 806, default config quick@17, periodic_gates_v11), diplo run 48489363617: all five lines Peel moved are at their pre-Peel values (deep_multi_found 51, deep_multi_pass 34, deep_multi_weaker_pass 20, deep_confirmed_found 18, deep_inject_pass 51); no other line is worse. Peel's own quick@16 still runs it and stays measurable."
+  },
+  {
+   "metric": "deep_confirmed_found",
+   "from": 19,
+   "to": 18,
+   "diplo": "baseline rebuilt for the shipped (Peel-off) config",
+   "decided": "2026-12-10",
+   "decision": "Derek, project chat, 10 Dec 2026 (cmsg_01HrufKWu3zwNBvCjszXUVcXCMvnKipjBuPBTEgU44hZUP): 'Can you lower the baseline yourself? Going to bed' (asked after the coordinator's note that Peel ships switched off and the baseline lines were recorded with Peel on).",
+   "why": "Not a loss of ability: the baseline line was recorded with Peel switched on (periodic_gates_v12, DIPLO 0.20.0), but Peel ships `default: off` (0.18.0, exam ladder), so a bare quick does not run it. DIPLO main (bc66d41) scored by the fixed scorecard (Transit Trials PR 806, default config quick@17, periodic_gates_v11), diplo run 48489363617: all five lines Peel moved are at their pre-Peel values (deep_multi_found 51, deep_multi_pass 34, deep_multi_weaker_pass 20, deep_confirmed_found 18, deep_inject_pass 51); no other line is worse. Peel's own quick@16 still runs it and stays measurable."
+  },
+  {
+   "metric": "deep_inject_pass",
+   "from": 52,
+   "to": 51,
+   "diplo": "baseline rebuilt for the shipped (Peel-off) config",
+   "decided": "2026-12-10",
+   "decision": "Derek, project chat, 10 Dec 2026 (cmsg_01HrufKWu3zwNBvCjszXUVcXCMvnKipjBuPBTEgU44hZUP): 'Can you lower the baseline yourself? Going to bed' (asked after the coordinator's note that Peel ships switched off and the baseline lines were recorded with Peel on).",
+   "why": "Not a loss of ability: the baseline line was recorded with Peel switched on (periodic_gates_v12, DIPLO 0.20.0), but Peel ships `default: off` (0.18.0, exam ladder), so a bare quick does not run it. DIPLO main (bc66d41) scored by the fixed scorecard (Transit Trials PR 806, default config quick@17, periodic_gates_v11), diplo run 48489363617: all five lines Peel moved are at their pre-Peel values (deep_multi_found 51, deep_multi_pass 34, deep_multi_weaker_pass 20, deep_confirmed_found 18, deep_inject_pass 51); no other line is worse. Peel's own quick@16 still runs it and stays measurable."
   }
  ]
 }
