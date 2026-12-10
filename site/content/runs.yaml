@@ -7979,3 +7979,23 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "Planted 0.5-day dips: 1% ones come back in 5 stars (8 windows); 0.3% dips came back in none of them. 132 windows unmeasured. Source: searches/TTS-0309/README.md"
   source: searches/TTS-0309/README.md
+
+- id: tts0307-exomoon-fit-and-known-answers-2026-12-10
+  number: TTS-0307
+  name: "Moon prep, part 2: a fitted planet-plus-moon model, heavier planets and the two known answers"
+  date: 2026-12-10
+  kind: planets
+  status: done
+  intro:
+    what: Three checks before any real moon search, on real Kepler light curves. Does fitting a planet with a moon see smaller moons than the quick screens? How much does the guessed planet mass matter? And what does the method say about the two published moon claims, Kepler-1625b and Kepler-1708b?
+    why: A search is only worth running if we know what it could see, and the two published claims are the only known answers to test against.
+    how: We planted the same fake moons as before into 47 real light curves and compared the fit with the screens on identical cases, repeated it with every planet three times heavier, and then ran the frozen fit once on the two held-out stars, with moon-free upside-down copies setting every cutoff.
+  sample: 47 known long-period Kepler planets and candidates, plus Kepler-1625b and Kepler-1708b as held-out answers
+  result: "The fit is only slightly better than the screens: half of planted moons are caught at 1.66 Earth radii against 1.75. With planets three times heavier the half-caught size rises to about 2.2. Neither known answer shows a moon in Kepler data alone, and a moon of the size claimed for Kepler-1708b would be caught only 8% of the time, so that says little. No moon was searched for among the 47."
+  funnel:
+    - {label: Stars searched, n: 49, note: "47 sensitivity stars and 2 held-out known answers; no moon search"}
+    - {label: Stars the fit could test, n: 39, note: "of the 47; 8 fire with no moon planted (confounded). The screens could test 25."}
+    - {label: Known answers that fired, n: 0, note: "Kepler-1625b and Kepler-1708b, 2 usable Kepler transits each; not a refutation"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: this is a sensitivity test with planted fake moons"}
+  completeness: "The fit assumes white noise and Kepler's slow noise limits it; planet masses are guesses; cutoffs rest on 120 null draws a star and the screens' false-alarm rate came out at 5%, not 1%; Hubble data for Kepler-1625b not used. Source: searches/TTS-0307/README.md"
+  source: searches/TTS-0307/

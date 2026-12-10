@@ -1,0 +1,70 @@
+stars read 47, not read 0
+fit: arm A measured 47, fired (confounded) 8 [K00075.01, K00139.01, K01271.01, K01574.01, K01574.02, K01783.02, K03791.02, K04367.01], clean 39, not measured 0
+screens: arm A measured 36, fired (confounded) 11 [K00075.01, K00108.02, K00139.01, K01271.01, K01375.01, K01574.01, K01783.02, K02677.01, K03787.01, K03791.02, K04066.01], clean 25, not measured 11
+fit out-of-sample (four-fold) false alarms on upside-down nulls: 119 of 5365 = 2.22% (95% range 1.9-2.6%)
+screens out-of-sample (four-fold) false alarms on upside-down nulls: 204 of 4024 = 5.07% (95% range 4.4-5.8%)
+stars clean for BOTH methods (paired comparison): 24
+arm                               pool  sep_hill method  r50  r90  n_stars
+  B             paired: clean for both      0.10    fit >2.5 >2.5       24
+  B             paired: clean for both      0.10    scr 2.00 >2.5       24
+  B             paired: clean for both      0.10 either 2.00 >2.5       24
+  B             paired: clean for both      0.25    fit 1.66 >2.5       24
+  B             paired: clean for both      0.25    scr 1.75 >2.5       24
+  B             paired: clean for both      0.25 either 1.57 >2.5       24
+  B             paired: clean for both      0.40    fit 1.50 >2.5       24
+  B             paired: clean for both      0.40    scr 1.61 >2.5       24
+  B             paired: clean for both      0.40 either 1.45 >2.5       24
+  B each method on its own clean stars      0.10    fit >2.5 >2.5       39
+  B each method on its own clean stars      0.10    scr 2.00 >2.5       25
+  B each method on its own clean stars      0.25    fit 1.58 >2.5       39
+  B each method on its own clean stars      0.25    scr 1.75 >2.5       25
+  B each method on its own clean stars      0.40    fit 1.43 >2.5       39
+  B each method on its own clean stars      0.40    scr 1.61 >2.5       25
+ BH             paired: clean for both      0.10    fit 3.00   >3       24
+ BH             paired: clean for both      0.10    scr 3.00   >3       24
+ BH             paired: clean for both      0.10 either 3.00   >3       24
+ BH             paired: clean for both      0.25    fit 2.26   >3       24
+ BH             paired: clean for both      0.25    scr 2.29   >3       24
+ BH             paired: clean for both      0.25 either 2.15   >3       24
+ BH             paired: clean for both      0.40    fit 2.09   >3       24
+ BH             paired: clean for both      0.40    scr 2.25   >3       24
+ BH             paired: clean for both      0.40 either 2.02   >3       24
+ BH each method on its own clean stars      0.10    fit   >3   >3       39
+ BH each method on its own clean stars      0.10    scr 3.00   >3       25
+ BH each method on its own clean stars      0.25    fit 2.17   >3       39
+ BH each method on its own clean stars      0.25    scr 2.29   >3       25
+ BH each method on its own clean stars      0.40    fit 1.98   >3       39
+ BH each method on its own clean stars      0.40    scr 2.25   >3       25
+
+B, paired, 0.25 Hill:
+         either    fit    scr    n  n_stars
+moon_re                                    
+0.50      0.007  0.007  0.000  144       24
+0.75      0.007  0.000  0.007  144       24
+1.00      0.083  0.062  0.021  144       24
+1.25      0.281  0.228  0.132  114       19
+1.50      0.456  0.389  0.333   90       15
+1.75      0.604  0.562  0.500   48        8
+2.00      0.625  0.583  0.583   24        4
+2.50      0.000  0.000  0.000    6        1
+B mass ratio <0.3%   n   252  fit   0.8%  screens   0.0%  either   0.8%
+B mass ratio 0.3-1%  n   450  fit   0.7%  screens   1.3%  either   2.0%
+B mass ratio 1-3%    n   576  fit   8.7%  screens   4.7%  either  10.9%
+B mass ratio 3-10%   n   864  fit  27.9%  screens  24.8%  either  32.4%
+
+BH, paired, 0.25 Hill:
+         either    fit    scr    n  n_stars
+moon_re                                    
+0.50      0.000  0.000  0.000  144       24
+0.75      0.007  0.007  0.000  144       24
+1.00      0.042  0.028  0.014  144       24
+1.25      0.097  0.076  0.028  144       24
+1.50      0.215  0.153  0.132  144       24
+1.75      0.333  0.258  0.250  132       22
+2.00      0.404  0.368  0.325  114       19
+2.50      0.729  0.625  0.625   48        8
+3.00      0.500  0.500  0.500   12        2
+BH mass ratio <0.3%   n   684  fit   0.6%  screens   0.0%  either   0.6%
+BH mass ratio 0.3-1%  n   594  fit   4.7%  screens   1.9%  either   6.1%
+BH mass ratio 1-3%    n   846  fit  19.3%  screens  15.5%  either  23.3%
+BH mass ratio 3-10%   n   954  fit  24.5%  screens  23.0%  either  28.9%

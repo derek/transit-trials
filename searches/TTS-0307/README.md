@@ -1,6 +1,68 @@
 # TTS-0307: Moon prep, part 2: a fitted planet-plus-moon model, a second planet-mass guess, and the two known answers
 
-**Status: plan and predictions written before any run (9 Dec 2026, 8:35 PM Pacific). Results are added below after the runs.**
+**Result (the main prediction did not clearly hold: inconclusive): the fitted planet-plus-moon model is only slightly better than the cheap screens. On the same planted moons it catches half at 1.66 Earth radii against 1.75 for the screens, and a one-Earth-radius moon 6% of the time against 2%. Heavier planets make moons harder to see at a given size, not easier. On Kepler data alone neither known answer (Kepler-1625b, Kepler-1708b) shows a moon in this fit, and for Kepler-1708b it could not have: a moon of the claimed size is caught only 8% of the time.** Runs 9 Dec 2026, 8:45-10:10 PM Pacific on this machine (about 105 minutes on 4 cores); plan committed at `9b176767` before any run. Written by Claude (`claude-fable-5-2`).
+
+## Results (`data/`: `SUMMARY.txt`, `recovery.csv`, `thresholds.csv`, `per_star.csv`, `heldout_summary.json`, `mass_rules_on_paper.csv`)
+### 1. The fit against the screens (47 stars, same planted moons, same nulls)
+| At 0.25 Hill radius, 24 stars clean for both | 1.0 | 1.25 | 1.5 | 1.75 | 2.0 Earth radii |
+|---|---|---|---|---|---|
+| Fit caught | 6.2% (9 of 144) | 23% | 39% (35 of 90) | 56% | 58% (14 of 24) |
+| Screens caught | 2.1% (3 of 144) | 13% | 33% (30 of 90) | 50% | 58% |
+| Either | 8.3% | 28% | 46% | 60% | 62% |
+| Stars that can hold such a moon | 24 | 19 | 15 | 8 | 4 |
+
+- 50% size: fit **1.66**, screens **1.75**, either 1.57 Earth radii (0.40 Hill: 1.50 / 1.61; 0.10 Hill: the fit is *worse*, over 2.5 against 2.0). The gain is 0.09 Earth radii, under the 0.2 the prediction needed; the 95% ranges of the two methods overlap in every column (for example 1.5 Earth radii: 29-49% against 24-44%). Neither reaches 90% for any moon these planets can hold.
+- **The fit can test more stars**: all 47 (it needs 2 usable transits, the screens 4, which leaves them 36). On its own 39 clean stars its 50% size is 1.58.
+- **False alarms, out of sample (four-fold)**: fit **2.22%** (119 of 5,365; 1.9-2.6%), screens **5.07%** (204 of 4,024; 4.4-5.8%). The screens' rate is far above the 1% aim: with 120 null draws a star, four separate screen cutoffs each sit at the largest draw. So the screens' catch rates here flatter them, and the fit's small lead is real but small.
+- **Arm A (nothing planted)**: the fit fires on **8 of 47** stars (K00075.01, K00139.01, K01271.01, K01574.01, K01574.02, K01783.02, K03791.02, K04367.01); the screens on 11 of 36 with these cutoffs. Those stars are confounded (neighbour planets, spots, planet shape), counted as not measured, and are **not** moon leads.
+- Why the fit gains so little: the upside-down nulls already give it a typical chi-squared gain of 10 to 150 with no moon, because Kepler's slow noise is not the white noise the fit assumes. A moon has to beat that, not zero.
+
+### 2. Second planet-mass guess
+- **On paper** (`mass_rules_on_paper.csv`): the Otegi rule gives masses 6-26% higher than the rule used so far (median 18%), a Hill zone 2-8% wider, and lets 37 instead of 28 of the 47 planets hold a 1.5 Earth-radius moon. Small change.
+- **Measured, every planet three times heavier**: bigger moons are allowed (39 instead of 7 planets can hold 2 Earth radii) but each is harder to see, because a heavier planet is tugged less. At 0.25 Hill radius, paired stars: 1.5 Earth radii caught 15% by the fit and 13% by the screens (rule mass: 39% and 33%); 2.0 caught 37% / 33%; 2.5 caught 62% (30 of 48, 8 stars); 3.0 caught 6 of 12 (2 stars). 50% size about **2.2-2.3 Earth radii** against 1.7. So the "how small" answer depends on the planet's mass as much as on the star: it is a mass-ratio limit. By mass ratio the two runs agree roughly: moons of 3-10% of the planet's mass are caught 25-28%, 1-3% caught 9-19%, under 1% caught under 5%.
+
+### 3. The two known answers (run once, last, with the frozen fit; `heldout_summary.json`)
+| | Kepler-1625b | Kepler-1708b |
+|---|---|---|
+| Usable Kepler transits | 2 (4 epochs fall in the data span; 2 pass the 80% coverage rule) | 2 |
+| Screens | not measured (need 4) | not measured (need 4) |
+| Fit on the real data (arm A) | chi-squared gain 9.0; cutoff 32.5; 68 of 99 nulls score higher: **does not fire** | gain 23.8; cutoff 53.8; 22 of 80 nulls score higher: **does not fire** |
+| Claimed-size moon planted, realistic planet mass | 4 Earth radii, planet about 3 Jupiter masses: caught **34 of 60 (57%, 44-68%)** | 2.6 Earth radii, planet 1,462 Earth masses (archive): caught **5 of 60 (8%, 4-18%)** |
+| Same moon, planet mass from the radius rule | not a moon by the mass rule (skipped) | caught 57 of 60, but only because the rule makes the planet 25 times too light, so the tug is huge: not realistic |
+
+Read with care: for Kepler-1708b a "no" from this fit means nothing, because it would miss the claimed moon 9 times in 10 in Kepler data alone. For Kepler-1625b the fit had about an even chance and saw nothing, on 2 usable transits; the published case leans on a Hubble transit that is not in this data and is itself disputed in the literature. This is **not** a refutation of either claim, and not a confirmation. Kepler-1708b's transit epoch (not in the archive) was located from the planet's own two dips at the catalogue period (BKJD 772.17).
+
+### Prediction check
+1. Fit beats screens by 0.2 Earth radii or more: **no** (0.09; one-Earth-radius catch 6%, predicted 15-35%). Not "the same or worse" either, so *inconclusive*, leaning to "did not hold up".
+2. False alarms 0.5-2.5%: fit **held** (2.2%); screens **missed** (5.1%).
+3. Fit fires on 6-12 stars in arm A and measures 41-47: **held** (8; 47).
+4. Heavier planets: catch rate at 1.5 Earth radii falls to under a quarter: **held**. 2.5-3 Earth radii caught over 80%: **missed** (62% and 6 of 12). Otegi under 30%: **held**.
+5. Known answers: neither fires: **held**. Kepler-1625b planted moon 30-70%: **held** (57%). Kepler-1708b under 40%: **held** at the realistic mass (8%).
+
+## What this changes
+- A moon search on Kepler with this fit or these screens is limited to moons of roughly 3% or more of their planet's mass, about 1.5-2.5 Earth radii depending on the planet. Earth-size moons are out of reach with either.
+- The cheap linear fit is not the answer by itself. The step that would help is a noise model for Kepler's slow wobbles (the nulls show the fit is fighting those, not photon noise), then the same test again. That is a DIPLO-sized piece of work, not done here.
+- The fit's use today: it can test planets with only 2 or 3 transits, which the screens cannot.
+- The known answers cannot be used as a pass/fail test of the method on Kepler data alone: one is out of reach (8%) and the other a coin flip.
+
+## Deviations and caveats (all of them)
+- Reader: the plan named commit `3429330`; the reader merged to DIPLO main during the work and main `bcaa75c` was used (the reader, generator and screens files are identical between the two).
+- The fit's bounds (mass ratio at most 0.1, moon area at most a quarter of the planet's) were added while building, before any run on the 47 stars, after test fits showed it otherwise "fits" a second planet-sized dip.
+- The heavy run added a 3.0 Earth-radius column (needed for prediction 4).
+- Held-out step: the plan said planet numbers from the archive. The radius rule makes both claimed moons more than a tenth of their planet's mass, so the plantings use Neptune-like moon density (0.25 of Earth's) and literature planet masses (Kepler-1708b 1,462 Earth masses from the archive; Kepler-1625b about 3 Jupiter masses, approximate, from Teachey & Kipping 2018). The first held-out pass planted nothing for Kepler-1625b for that reason and was repeated with the literature mass; its arm A and nulls are the same draws in both passes and were not looked at before the repeat.
+- Cutoffs rest on 120 null draws per star; the fit's per-star 1% level is close to the second-largest draw. The screens' out-of-sample false-alarm rate (5%) shows the same small-sample problem as TTS-0306.
+- Fit simplifications: white noise, linear corrections around the catalogue planet, moon dip length fixed, one moon, circular orbits. Planet masses are guesses. Timing from a neighbour planet is read as a moon tug (arm A).
+- No real moon was searched for or claimed. None of the 47 is in sealed set F. Kepler-1625b and Kepler-1708b were used once, as held-out answers, after the method was fixed; no setting was changed after seeing them.
+- Source routes: Kepler files from archive.stsci.edu (AWS copy not needed), planet numbers from the NASA Exoplanet Archive, TIC ids from MAST. Raw per-case numbers: `data/raw_per_star.tar.gz`.
+
+## Hunch
+Hunch: none this run. (The fit's best "moon" for Kepler-1708b on the real data is 3.0 Earth radii, near the claimed 2.6, but 22 of 80 moon-free nulls score higher, so it is noise-level and not a lead.)
+
+## Suggested test improvements
+- Moon fit and screens: model Kepler's slow noise (or whiten it) before judging a chi-squared gain.
+- Cutoffs: pool nulls across stars after scaling by each star's noise, so 1% means 1%.
+- Take the planet template from the star's own stacked transits, so arm A fires less on shape mismatch.
+
 
 ## In plain words
 [TTS-0306](../TTS-0306/README.md) showed that three cheap screens catch half of planted moons only at about 1.7 Earth radii on real
