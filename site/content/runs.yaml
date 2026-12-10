@@ -7939,3 +7939,21 @@
     - {label: Vanish at 3x window, n: 54, note: "15 of 21 at Gaia's period, 39 of 43 elsewhere"}
   completeness: "Not a transit search, so no fake-dip test. The stars were chosen for a real match at Gaia's period, so the sample is selected. Source: searches/TTS-0305/data/ctl_0.jsonl"
   source: searches/TTS-0305/README.md
+
+- id: tts0308-h184003-red-dwarf-check-2026-12-10
+  number: TTS-0308
+  name: "Could the 11.6 Jupiter wobble be a faint red dwarf? (Gaia DR4 6101113885650403968)"
+  date: 2026-12-10
+  kind: stars
+  status: done
+  intro:
+    what: A check of whether a star's Gaia-measured wobble, read as an 11.6 Jupiter-mass companion, could instead be a faint red dwarf.
+    why: Gaia's fit assumes the companion is dark; a glowing one would have to be heavier to tug the same amount, so a red dwarf is an ordinary alternative to a giant planet.
+    how: We solved for the companion mass that gives the observed wobble if it glows, and compared its brightness with the star's. The prediction was a red dwarf of 0.08 Suns or more, at least 5 magnitudes fainter.
+  sample: "one star, Gaia DR4 6101113885650403968 (61 parsecs, G 11.9)"
+  result: "Did not hold up. A glowing companion of 0.08 Suns or more gives a wobble 9 or more times too big, unless it is a near twin only 0.07-0.4 magnitudes fainter than the star. The host's mass is a rough guess; the verdict does not depend on it. No candidate"
+  funnel:
+    - {label: Stars searched, n: 1, note: "arithmetic on Gaia's orbit row; no light curve"}
+    - {label: Planet candidates, n: 0, note: "Not applicable: this is a mass-and-brightness check, not a transit search"}
+  completeness: "Host mass is not in Gaia's tables and came from a rough main-sequence table; the wobble error is approximated from the orbit's significance. No planted fakes, no upside-down run. Source: searches/TTS-0308/data/result.txt"
+  source: searches/TTS-0308/
