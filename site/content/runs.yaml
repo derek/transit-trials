@@ -7531,6 +7531,28 @@
     - {label: Planet candidates, n: 0, note: "none; these are already-known candidates"}
   completeness: "Planted dips whose length grows 10% a year: 45 of 48 recovered above 3 sigma (94%, 95% range 83-98%). Source: searches/TTS-0274/data/results.json"
   source: searches/TTS-0274/README.md
+- id: known-giants-aperture-check-tts0312
+  number: TTS-0312
+  name: "Do the four depth-trend leads of known giants survive an aperture check?"
+  date: 2026-12-10
+  kind: stars
+  sample: "The 4 known giant-planet candidates (TOI-1176.01, 1361.01, 7179.01, 1455.01) whose transit depth drifted above 3 sigma in TTS-0274"
+  result: "No candidate. 2 of 4 are instrumental (NASA's curve shows the drift, our own full-frame curve does not). The other 2 rise in our own curve but a planted constant dip drifts as much, so they are unmeasured. The 24 unmeasured stars of TTS-0274 were not run in this slice."
+  intro:
+    what: >-
+      A check of four known Jupiter-sized planet candidates whose dips seemed to get deeper or shallower from year to year in TESS data.
+    why: >-
+      A real slow change could hint at a hidden companion tugging the orbit, but a change that follows the crowding correction or one aperture is only instrumental.
+    how: >-
+      We compared NASA's crowding values and our own full-frame photometry (1, 3x3 and 5x5 pixels) in early and late sectors, with planted constant dips as the control.
+  funnel:
+    - {label: Stars searched, n: 4, note: "the four depth-only leads of TTS-0274"}
+    - {label: Crowding correction explains the drift, n: 1, note: "TOI-1455.01 only partly (4.1 sigma falls to 1.7); the others by under 15%"}
+    - {label: Drift missing in our own photometry, n: 2, note: "TOI-1176.01 and TOI-1455.01: NASA-curve only, so instrumental"}
+    - {label: Drift in own photometry but inside the planted-dip control spread, n: 2, note: "TOI-1361.01 (+7%) and TOI-7179.01 (+37%): unmeasured, not trends"}
+    - {label: Planet candidates, n: 0, note: "none; these are already-known candidates"}
+  completeness: "Control: a constant dip planted at 3 other phases per star (12 trials) drifts between the same early and late sectors by up to 27% (TOI-1361) and 31% (TOI-7179). Source: searches/TTS-0312/data/aperture_control.json"
+  source: searches/TTS-0312/README.md
 
 - id: pulsator-vs-second-pair-tts0278
   number: TTS-0278
