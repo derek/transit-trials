@@ -13,6 +13,11 @@ raw survey files by `scripts/headline_numbers.py`, and `data/clock_shape.json`.
   55 of 174 nights (2005-2016, deepest 5.13 magnitudes, 99% gone), Gaia 15 of 39 (2014-2019, deepest 2.21), ZTF 24 of
   97 (2018-2025, deepest 3.17). That is 94 of 310 nights in all. Gaia and ZTF saw the same fade within a day in
   March-April 2019.
+- **The rhythm is looser since 2020.** Split by years, nights faded inside against outside the window are 18 of 28
+  against 8 of 41 (2005-2009), 14 of 33 against 6 of 51 (2010-2014), 27 of 39 against 7 of 51 (2015-2019) and 6 of 15
+  (95% range 20-64%) against 8 of 52 (8-28%) for 2020-2025. On 11 January 2020 a 94% fade came 51 days before a window
+  centre (half a cycle), and one in May 2020 came 39 days early. Earlier fades that far off (2005-2015) were all
+  shallow. The recent nights are too few to say whether the rhythm has changed.
 - **A loose 109-day rhythm.** Scanning trial periods, the window with the most extra fading inside it comes back every
   108.78 days (95% range 108.51-109.00, from resampling whole cycles). Inside the ±22-day window 57% of nights are
   faded (95% range 48-66%); outside, 15% (11-20%). That split uses the same nights the period was fitted on, so it

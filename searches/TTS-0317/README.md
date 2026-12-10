@@ -94,3 +94,11 @@ ATLAS forced photometry (needs an account).
 A spectrum (lithium and hydrogen-alpha) to tell a young star from an old one; nightly photometry through the
 16 Dec 2026 - 29 Jan 2027 window (G 14.8, within reach of a 20-30 cm telescope with a camera); ZTF and ATLAS data as they
 are released.
+
+## Timing by era (added 10 Dec 2026)
+Same nights and window as numbers.json, each night assigned to its nearest window centre. Nights faded inside / outside
+the window: 2005-2009 18/28 against 8/41; 2010-2014 14/33 against 6/51; 2015-2019 27/39 against 7/51; 2020-2025 6/15
+(95% range 20-64%) against 8/52 (8-28%). Fades more than a third of a cycle from the centre: 31 Dec 2005, 9 Nov 2007,
+19 Nov 2009, 21 Mar 2010, 24 Mar 2012, 2 Jan 2015, 3 Nov 2015 (all 26-57% of light lost), then 8 and 11 Jan 2020 (94%
+on the 11th, 51 days early) and 11-12 May 2020 (49%, 39 days early). After 2024: a fade on time (5 Jan 2024, 80%) and
+one 29-30 days late (18-19 Sep 2024, 46%). Script: scripts/cycle_table.py.
