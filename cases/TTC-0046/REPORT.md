@@ -18,6 +18,17 @@ raw survey files by `scripts/headline_numbers.py`, and `data/clock_shape.json`.
   (95% range 20-64%) against 8 of 52 (8-28%) for 2020-2025. On 11 January 2020 a 94% fade came 51 days before a window
   centre (half a cycle), and one in May 2020 came 39 days early. Earlier fades that far off (2005-2015) were all
   shallow. The recent nights are too few to say whether the rhythm has changed.
+- **A fade in April 2025, seen in the infrared.** NASA's SPHEREx survey has 254 public images covering the star
+  (April-May 2025, November 2025, April-May 2026). On 25 April 2025 the star was at 16-19% of its normal brightness at
+  0.75-0.81 microns (five images), 27% at 1.1 microns, about 50% at 2.5 microns and 76% at 3.8 microns; it was at
+  61-67% the next day and back to normal by 7 May. That is 31 days after the middle of its window: just outside it,
+  like the September 2024 fade (29-30 days late). Two late fades in a row may be chance or a shift; two cannot say.
+- **The dust grains are large.** Gaia DR4's pass-by-pass spectra (80 passes, 30 of them dimmed) give a smooth dimming
+  curve with no feature: violet (0.38 microns) is dimmed only 1.36 times as much as 0.85 microns, where ordinary
+  interstellar dust would give about 3 times. In the SPHEREx fade the dimming at 2.5 microns was 0.39 times that at
+  0.8 microns. Nearly grey in visible light and weaker beyond about 1 micron is what grains about a micron across or
+  larger do. This is a reading of the curve's shape, not a fitted grain model, and the SPHEREx numbers are quick box
+  photometry.
 - **A loose 109-day rhythm.** Scanning trial periods, the window with the most extra fading inside it comes back every
   108.78 days (95% range 108.51-109.00, from resampling whole cycles). Inside the ±22-day window 57% of nights are
   faded (95% range 48-66%); outside, 15% (11-20%). That split uses the same nights the period was fitted on, so it

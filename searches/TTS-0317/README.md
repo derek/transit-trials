@@ -102,3 +102,21 @@ the window: 2005-2009 18/28 against 8/41; 2010-2014 14/33 against 6/51; 2015-201
 19 Nov 2009, 21 Mar 2010, 24 Mar 2012, 2 Jan 2015, 3 Nov 2015 (all 26-57% of light lost), then 8 and 11 Jan 2020 (94%
 on the 11th, 51 days early) and 11-12 May 2020 (49%, 39 days early). After 2024: a fade on time (5 Jan 2024, 80%) and
 one 29-30 days late (18-19 Sep 2024, 46%). Script: scripts/cycle_table.py.
+
+## Spectra: Gaia pass-by-pass and SPHEREx (added 10 Dec 2026)
+- Archive check at the star's position: no SDSS spectrum (SkyServer DR18), no DESI DR1 spectrum (NOIRLab TAP), none
+  found in LAMOST (VizieR copies; the DR10 cone was not a clean check), too faint for Gaia's RVS.
+- Gaia DR4 pass-by-pass BP/RP spectra: ESA bulk files, Golden_sample/XpEpochSpectrumGoldenSample, read with
+  searches/TTS-0230/scripts/s01_gaia_bulk.py -> data/xp_epoch.parquet (80 passes). scripts/xp_look.py divides the 30
+  dimmed passes (RP dimmed by 0.25 mag or more) by the median of 33 normal ones -> data/xp_look.json. The wavelength
+  scale is a rough straight-line map of Gaia's pseudo-wavelength (BP's red edge is at low pseudo-wavelength; the BP and
+  RP curves meet at 0.66 microns, 1.10 against 1.08, which supports the map).
+- SPHEREx DR1: image list from IRSA TAP (spherex.obscore, position inside s_region) -> data/spherex_images.csv;
+  scripts/spx_get.py downloads 0.035-degree cut-outs (about 1 GB, not kept here); scripts/spx_phot.py sums a 5x5-pixel
+  box with a local sky ring, no aperture correction -> data/spherex_phot.csv (253 of 254 images; one at the cut-out
+  edge). Light remaining = flux divided by the median of the nine nearest-wavelength images from November 2025 and
+  April-May 2026. Run the scripts from a folder holding these files (paths are relative).
+- Results: fade of 25 April 2025 (0.16-0.19 at 0.75-0.81 microns, 0.27 at 1.10, 0.47-0.57 at 2.45-2.65, 0.76 at 3.77),
+  recovery by 7 May; dips of 15-18% on 17 and 19 November 2025; outside fades the spectrum runs above a 5,350 K
+  blackbody tied at 1.3 microns by 11-22% beyond 3.7 microns (a blackbody is a crude stand-in for the star: it is also
+  off by -11% at 0.8 and +14% at 1.7 microns).
