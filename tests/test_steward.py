@@ -243,6 +243,44 @@ def test_findings_close_when_fix_ships_and_reopen_when_seen_again():
     assert steward.findings_needing_ideas([f2], ids, []) == []                              # about to close
 
 
+def test_finding_stays_open_while_its_idea_ships_switched_off(tmp_path):
+    cfg = tmp_path / 'tools' / 'transit' / 'configs'
+    cfg.mkdir(parents=True)
+    (cfg / 'full_v16.yaml').write_text('name: full\ndefault: off   # Peel ships switched off (Derek, 9 Dec 2026)\n')
+    (cfg / 'full_v17.yaml').write_text('name: full\nversion: 17\n')
+    peel = dict(status='released', released_as='0.18.0', code_name='Peel', findings='F-0012')
+    f12 = finding(id='F-0012', seen_count=3)
+
+    def load(**extra):
+        ids = {'docs/ideas/peel.md': idea('docs/ideas/peel.md', **{**peel, **extra})}
+        return steward.mark_default_off(ids, str(tmp_path))
+    ids = load()
+    assert ids['docs/ideas/peel.md']['ships_off']
+    assert steward.finding_changes([f12], ids) == []                       # shipped, but off: stays open
+    assert steward.findings_needing_ideas([f12], ids, []) == []            # and the idea still covers it
+    closed = finding(id='F-0012', status='done', fixed_in='0.18.0', fixed_at_count=3, seen_count=3)
+    assert steward.finding_changes([closed], ids) == [('F-0012', 'reopen-off', '0.18.0', 3)]   # earlier closes reopen
+    on = load(switched_on='0.21.0')                                         # a later release turns it on
+    assert steward.finding_changes([f12], on) == [('F-0012', 'close', '0.21.0', 3)]
+    assert steward.finding_changes([closed], on) == []
+    both = dict(ids, **{'docs/ideas/other.md': idea('docs/ideas/other.md', status='released', released_as='0.9.0',
+                                                    code_name='Haze', findings='F-0012')})
+    assert steward.finding_changes([f12], steward.mark_default_off(both, str(tmp_path))) == [('F-0012', 'close', '0.9.0', 3)]
+
+
+def test_apply_reopen_off_marks_the_finding(tmp_path):
+    import shutil
+    root = pathlib.Path(__file__).resolve().parents[1]
+    (tmp_path / 'tools').mkdir()
+    shutil.copy(root / 'tools' / 'hunt_queue.py', tmp_path / 'tools')
+    (tmp_path / 'hunts' / 'findings').mkdir(parents=True)
+    (tmp_path / 'hunts' / 'findings' / 'F-0001.md').write_text(FINDING)
+    steward.apply_finding_changes([('F-0001', 'close', '0.8.0', 2)], tt=str(tmp_path), today='2026-12-07')
+    steward.apply_finding_changes([('F-0001', 'reopen-off', '0.8.0', 2)], tt=str(tmp_path), today='2026-12-10')
+    meta, body = steward.split_front((tmp_path / 'hunts' / 'findings' / 'F-0001.md').read_text())
+    assert meta['status'] == 'open' and meta['reopened'] == '0.8.0 off' and 'switched off' in body
+
+
 def test_apply_finding_changes_edits_files(tmp_path):
     import shutil
     root = pathlib.Path(__file__).resolve().parents[1]
