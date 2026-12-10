@@ -306,3 +306,4 @@ The re-test scripts expect them in `/home/user/work/lc/`; `TTS-0002/stellar-rete
 | [`TTS-0296/`](TTS-0296/) | Q-0114: do Gaia's own speed readings show its transit candidates are stars? | 2026-12-09 | 37 of 876 measured are stars (4.2%); 0 of 200 confirmed planets called stars | none |
 | [`TTS-0297/`](TTS-0297/) | Q-0110: does a ground survey (ZTF) see the dips Gaia listed on 36 TESS-missed stars? | 2026-12-09 | 0 of 14 measured show Gaia's dip (0-22%); 22 unmeasured; fakes 248/280 | none |
 | [`TTS-0298/`](TTS-0298/) | Q-0111: how many separate Gaia dips does each of Gaia's 1,007 possible transits rest on? | 2026-12-09 | 478 of 1,007 (47.5%, 44.4-50.6%) rest on 3 or fewer dips; 369 on exactly 3; 0 unmeasured | none |
+| [`TTS-0302/`](TTS-0302/) | Q-0118: 4 old flatness-only discards searched again from scratch, DIPLO 0.19.0 | 2026-12-10 | No candidate: all strong peaks still fail flatness; 191489289 too variable for small planets |

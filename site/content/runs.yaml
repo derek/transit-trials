@@ -7220,6 +7220,26 @@
     - {label: Planet candidates, n: 0, note: "none"}
   completeness: "No new search and no planted fakes, so sensitivity is not re-measured. Upside-down copies of the same 17 stars gave no passing signal. 6 signals on TIC 6418456, 159503663, 245763892 (no saved peaks) and 191489289 (no light curve in the archive) are unmeasured. Source: searches/TTS-0263/README.md"
   source: searches/TTS-0263/README.md
+- id: rerun-flatness-q0118-fresh
+  number: TTS-0302
+  name: "Fresh search of 4 stars whose old flatness-only signals could not be re-judged"
+  date: 2026-12-10
+  kind: stars
+  sample: "TIC 6418456, 159503663, 245763892 and 191489289: old dips dropped only for failing the flatness test, never re-judged because their peaks were not saved or no NASA light curve existed"
+  result: "No candidate: all strong peaks still fail the flatness test (3.1 to 294 against a limit of 3); the old 0.5347 d signal of TIC 245763892 was not recovered."
+  intro:
+    what: >-
+      A fresh search of four stars whose faint repeating dips were dropped by an old flatness test that has since been loosened.
+    why: >-
+      They could not be re-judged before, so we do not yet know whether the loosened test would keep any of them.
+    how: >-
+      We searched each star again with the newest toolkit (a second archive for the one star with no NASA curve), with an upside-down copy and six planted fake planets per star.
+  funnel:
+    - {label: Stars searched, n: 4, note: "3 from NASA light curves, 1 from the QLP archive"}
+    - {label: Pass every cheap test, n: 0, note: "all 20 top peaks fail flatness and more; 0 of 20 upside-down peaks pass"}
+    - {label: Planet candidates, n: 0, note: "none"}
+  completeness: "Planted fakes found 18 of 24 (95% range 55-88%): 6 of 6 on each of 3 stars, 0 of 6 on TIC 191489289 (strong 0.208 d wave), which is unmeasured for small planets. Periods above 15 d not searched. TRICERATOPS not run (unmeasured). Source: searches/TTS-0302/README.md"
+  source: searches/TTS-0302/README.md
 - id: etv-round3-second-orbit
   number: TTS-0265
   name: "Eclipse timing round 3: a fourth body behind the probable third stars?"
