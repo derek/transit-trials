@@ -1,0 +1,41 @@
+== V2 ==
+stars read 47, not read 0; A measured+clean 31, A fired (confounded) 5, A not measured (<4 usable transits) 11
+A fired: K00139.01(timing), K01271.01(timing,duration,extra_stack,extra_single), K01439.01(extra_single), K03787.01(extra_stack), K03791.02(timing,extra_single)
+upside-down check half false alarms: 88 of 6669 = 1.32% (95% range 1.1-1.6%)
+right-side-up null false alarms: 88 of 2008 = 4.38% (95% range 3.6-5.4%)
+arm                                pool   noise  sep_hill  r50  r90  n_stars
+  B                 real stars, A clean   quiet      0.10 2.00   >2       15
+  B                 real stars, A clean   quiet      0.25 1.63   >2       15
+  B                 real stars, A clean   quiet      0.40 1.46   >2       15
+  B                 real stars, A clean typical      0.10 1.97 >2.5       16
+  B                 real stars, A clean typical      0.25 1.95 >2.5       16
+  B                 real stars, A clean typical      0.40 1.92 >2.5       16
+  B                 real stars, A clean     all      0.10 1.98 >2.5       31
+  B                 real stars, A clean     all      0.25 1.80 >2.5       31
+  B                 real stars, A clean     all      0.40 1.61 >2.5       31
+  B            real stars, all measured   quiet      0.10 1.89   >2       23
+  B            real stars, all measured   quiet      0.25 1.62 1.99       23
+  B            real stars, all measured   quiet      0.40 1.45 2.00       23
+  B            real stars, all measured typical      0.10 >2.5 >2.5       24
+  B            real stars, all measured typical      0.25 >2.5 >2.5       24
+  B            real stars, all measured typical      0.40 >2.5 >2.5       24
+  B            real stars, all measured     all      0.10 1.98 >2.5       47
+  B            real stars, all measured     all      0.25 1.80 >2.5       47
+  B            real stars, all measured     all      0.40 1.62 >2.5       47
+  D upside-down real noise, fake planet   quiet      0.10   >2   >2       23
+  D upside-down real noise, fake planet   quiet      0.25 1.80   >2       23
+  D upside-down real noise, fake planet   quiet      0.40 1.66 1.94       23
+  D upside-down real noise, fake planet typical      0.10 >2.5 >2.5       24
+  D upside-down real noise, fake planet typical      0.25 1.94 >2.5       24
+  D upside-down real noise, fake planet typical      0.40 1.85 >2.5       24
+  D upside-down real noise, fake planet     all      0.10 >2.5 >2.5       47
+  D upside-down real noise, fake planet     all      0.25 1.87 >2.5       47
+  D upside-down real noise, fake planet     all      0.40 1.70 >2.5       47
+mass ratio <0.3%   real, A clean              fired    0 of  1020 =   0.0% (0-0%)
+mass ratio 0.3-1%  real, A clean              fired   35 of  1980 =   1.8% (1-2%)
+mass ratio 1-3%    real, A clean              fired  182 of  2520 =   7.2% (6-8%)
+mass ratio 3-10%   real, A clean              fired  993 of  3780 =  26.3% (25-28%)
+mass ratio <0.3%   upside-down real noise     fired   11 of   750 =   1.5% (1-3%)
+mass ratio 0.3-1%  upside-down real noise     fired   30 of  1470 =   2.0% (1-3%)
+mass ratio 1-3%    upside-down real noise     fired   94 of  1860 =   5.1% (4-6%)
+mass ratio 3-10%   upside-down real noise     fired  536 of  2910 =  18.4% (17-20%)
