@@ -1,0 +1,51 @@
+# Periodic-transit triage gates, version 12: v11 plus Peel. The search takes each signal above the search cutoff
+# out and looks again, and every weaker signal is tested with the stronger ones' dips removed. Every gate is v11's.
+# FROZEN once registered. Never edit; add v13 instead.
+name: periodic_gates
+version: 12
+status: "DRAFT until its deep scorecard passes and the sealed grade is in (code name Peel). v11 stays the record for searches run before."
+motivated_by:
+  - "TOI-270 (TIC 259377017), DIPLO 0.11.0 quick config, Derek's second novice transcript (6 Dec 2026; hunt finding F-0012): the 11.38-day planet was found as the second signal and failed one test with the 5.66-day planet's dips left in; the 3.36-day planet was not among the signals. Its result under v11 is reported next to its v10 result (Transit Trials docs/MOTIVATED_BY.md)."
+cleaning:
+  keep_deep_dips: true
+  exact_math: true
+peel:
+  # The search scores a signal must beat to be taken out: G0_stat's own frozen cuts below, not a new number.
+  mask_above: {semi: 12.0, coherent: 14.86}
+  # Search passes per star: the first, then one more after each signal taken out, so at most two signals are taken
+  # out (the value the search function has always had for this, never used by a shipped config before).
+  passes: 3
+  # A signal within this share of a taken-out signal's period is that signal again (the other eclipse of a pair of
+  # stars repeats at the same period). 1%: the per-season search score fixes a period to about dip length / season
+  # length, a few tenths of a percent; no planet shares a stronger planet's period this closely. Not tuned on stars.
+  same_period: 0.01
+  # Dips are removed over this many times their fitted length, so the slopes at each end go too (the fitted box is
+  # shorter than the whole dip). A margin, not tuned on stars.
+  mask_width: 1.5
+changes_from_v11:
+  - "peel (new block, docs/PEEL.md): after a search pass, the strongest signal above its score's cutoff is taken out (its period, timing and length sharpened on all the data first, then its dips removed over `mask_width` times their length) and the search runs again, up to `passes` passes. A signal found in a later pass keeps that pass's search score. A later-pass peak that is a taken-out signal seen again is dropped: a period at a simple ratio of it (n/m up to 5, within 0.2%), the same period within `same_period`, or dips that are mostly (half or more) the taken-out signal's dips. That covers leftover wings and the other eclipse of a pair of stars; a signal measured with dips removed whose period is within `same_period` of a removed signal's is likewise a copy of it (pipeline.same_period_as_removed), judged with it and never on its own."
+  - "Every signal, also one found in the first pass, is measured for the quick tests and the deep tests with the stronger taken-out signals' dips removed. The search score G0_stat judges for a first-pass signal measured this way is the LOWER of its first-pass score and the score at its period (within 3 trial periods) in the pass searched with exactly its stronger signals out. That is the cautious choice both ways: a real second planet's score usually rises once the stronger one is out and it keeps the lower, first-pass one; an echo of a taken-out signal (the same dips refolded at another period) loses its borrowed score."
+  - "Real and upside-down light curves are searched and peeled by the same rule, so each star's chance level (pipeline.null_cutoffs) includes whatever peeling adds upside down."
+  - "Every gate line is identical to v11 (which are v10's). Older files have no peel block: they search once and test every signal with the others left in, exactly as before."
+scores: "Development measurement 7 Dec 2026 (docs/PEEL.md), on 20 already-used stars with two or more confirmed planets (49 planets), same code with and without Peel: 35 of 49 planets listed by the search against 31, 20 against 18 passing the quick tests (41%, 95% range 28-55%, against 37%, 25-51%), 13 against 11 of the 29 weaker planets passing, no passing planet lost; the gain is inside the 95% range, so it is a hint, not a proven improvement. Search time 1.9 times on those stars. Deep scorecard and the sealed grade (Transit Trials blind set D, group multi) are still to run."
+known_object_match:
+  max_n_m: 10
+  tolerance: 0.003
+gates:
+  - {id: G0_stat,   label: "G0 search statistic above null", field: sde,   op: ">",  cut_by: {key: search_mode, cuts: {semi: 12.0, coherent: 14.86}}}
+  - {id: G0b_known, label: "G0b not TOI/CTOI/known planet"}
+  - {id: G0b_tce,   label: "G0b not SPOC TCE"}
+  - {id: G1_depth,  label: "G1 depth>0",                 field: depth,          op: ">",  cut: 0}
+  - {id: G1_snr,    label: "G1 SNR>7",                   field: snr,            op: ">",  cut: 7}
+  - {id: G1_oe,     label: "G1 odd-even<3sig (scatter errors)", field: oe_sig_scatter, op: "<", cut: 3}
+  - {id: G1_sec,    label: "G1 secondary<3sig",          field: sec_sig,        op: "<",  cut: 3}
+  - {id: G1_oot,    label: "G1 OOT chi2<3 (or red<3 and leftovers <10% of dip)", field: oot_chi2, op: "<", cut: 3, rel_cut: 0.10}
+  - {id: G1_rot,    label: "G1 not rotation",            rot_tolerance: 0.01, rot_min_power: 0.05}
+  - {id: G1_echo,   label: "G1 not a starspot echo (n x or 1/n x spin)", multiples: [3, 25], fractions: [3, 4], tolerance: 0.0005, min_power: 0.05}
+  - {id: G1_mirror, label: "G1 not a wave (same period as strong the other way up)", ratio: 0.5, floor: 7.0, window_steps: 3, skip_notch_reach: true}
+  - {id: G1_single, label: "G1 no single event>max(30%,1.5/N)", field: max_ev_frac, op: "<",  cut: 0.3, cut_per_transit: 1.5}
+  - {id: G1b_consistency, label: "G1b median/mean transit depth>0.5", field: depth_med_over_mean, op: ">", cut: 0.5}
+  - {id: G1_seasons,label: "G1 >=2 seasons, each SNR>2", min_seasons: 2, cut: 2}
+  - {id: G2_ntr,    label: "G2 >=3 transits",            field: ntr,            op: ">=", cut: 3}
+  - {id: G3_size,   label: "G3 Rp<8 Re",                 field: rp_re,          op: "<",  cut: 8}
+  - {id: G4_dur,    label: "G4 duration ratio 0.25-2",   field: dur_ratio,      op: "between", cut: [0.25, 2.0]}
