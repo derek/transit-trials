@@ -1,0 +1,28 @@
+{
+ "tic": 331695337,
+ "calfile": "deep_tests_v17.yaml",
+ "eph": {
+  "kind": "periodic",
+  "P": 1.7863582452672953,
+  "t0": 1711.5306368054564,
+  "dur": 0.12130192505261936
+ },
+ "depth": 0.001360074496032193,
+ "host": {
+  "test": "pixel.host",
+  "outcome": "unmeasured",
+  "value": null,
+  "cut": "target best host; others dchi2 > 9; control on target",
+  "reason": "no sector with in-transit cutout data",
+  "extra": {}
+ },
+ "centroid": {
+  "test": "pixel.centroid",
+  "outcome": "unmeasured",
+  "value": null,
+  "cut": "",
+  "reason": "",
+  "extra": {}
+ },
+ "details": {}
+}

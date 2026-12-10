@@ -1,0 +1,42 @@
+{
+ "archive": "MAST TESScut via lccache; Gaia via DIPLO (ESA/Heidelberg copies)",
+ "calibration": {},
+ "command": [
+  "scripts/s01_pixels.py TIC deep_tests_v17.yaml",
+  "scripts/s02_verdicts.py"
+ ],
+ "cutoffs": "deep_tests_v17 (DIPLO 0.20.1, frozen)",
+ "diplo_release": {
+  "git_sha": null,
+  "pinned": "0.20.1",
+  "source": "pypi-latest",
+  "version": "0.20.1"
+ },
+ "git_dirty": true,
+ "git_sha": "e9ff910268ec601a0df0cd6c6f82d48d74567d74",
+ "inputs": {
+  "data/gates_v10.json": "fe17bc50343a620bfbe54d7b272f24f54455775565a05f7e2edc69e13dcfda04",
+  "data/pix_125604205.json": "6f3bab8391d0aaefa8fc4c45475b3fb96db56b4e08bc00538c8b9b33e38eede9",
+  "data/pix_331695337.json": "5f198b21a51574a8c5fd68b4249c1d6c7ffe571dafc229d6fb14b39b31c1c34f",
+  "data/pix_431909928.json": "589964795d8fe088685e01f3566de4a96abf5061b6cba7e95619590f0481f5b5",
+  "data/tesscut_sectors.json": "848094e320eb8e5f2e0b83752706cf845ae038a3b292ad46b11c8949caf0e426"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.20.1",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-10T12:44:37Z"
+}
