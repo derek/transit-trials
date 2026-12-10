@@ -621,108 +621,109 @@ def scene_background(cv, c, star):
 
 
 def scene_dust(cv, c, star):
-    """A dimming-star case: a thick, ragged stream of dust on a tilted orbit, crossing the face of its star.
+    """A dimming-star case, zoomed out and seen from a little above the dust's orbit: a small bright star inside a
+    tilted ring of haze. The ring is thickest along one arc, on the near side, whose upper fringe veils the star.
 
-    The dust is drawn opaque (no background stars show through it), dark where it is seen against the star and lit
-    tawny by the star where it is seen against the sky, brightest close to the star and fading along the orbit.
+    The ring is drawn once, flat, in its own plane (a soft-edged annulus, thinned away from the dense arc and
+    broken into wisps by noise), then tipped into perspective. That one shape is used as a stencil three times:
+    to hide the background stars, for the far half (behind the star: thin, dim) and for the near half (in front:
+    larger, softer and brighter, because dust scatters starlight mostly forwards).
     """
-    cx, cy, r = 505.0, 262.0, star_px(star['radius'], lo=120.0, hi=190.0, base=158.0)
-    tilt = -13.0                                 # the orbit's tilt on the picture, degrees
-    rx, ry = 1020.0, 52.0                         # the orbit, seen nearly edge-on
-    seed = cv.rng.randint(1, 9999)
+    rng = cv.rng
+    sx, sy, rs = 572.0, 240.0, 24.0                    # the star on the picture, and its drawn radius
+    R = 395.0                                          # the ring's radius on the picture
+    elev, roll = math.radians(10.0), -11.0             # how far above the ring we look from; the ring's tilt on the page
+    squash = math.sin(elev)
+    drop = 16.0                                        # perspective: the ring's outline is centred a little below the star
+    seed = rng.randint(1, 9999)
+    arc = math.radians(62)                             # the middle of the dense arc: near side, to the right
     col = star_rgb(star['teff'])
-    lit = hexc(mix(mix(col, (214, 150, 84), .72), WHITE, .08))      # dust lit by the star: warm sand
-    mid = hexc(mix(col, (120, 78, 44), .85))
-    deep = '#17100b'                                                 # dust in its own shadow
+    cream = hexc(mix(mix(col, (255, 224, 170), .75), WHITE, .2))
+    tan = hexc(mix(col, (170, 122, 80), .85))
+    plane = f'translate({sx:.0f} {sy + drop:.0f}) rotate({roll}) scale(1 {squash:.4f})'
+    big = f'x="{-2.2 * R:.0f}" y="{-2.2 * R:.0f}" width="{4.4 * R:.0f}" height="{4.4 * R:.0f}"'
 
-    def band(t0, t1, thick, lumps, n=120, grow=1.0):
-        """A ribbon along the orbit between angles t0..t1 (degrees; 0-180 is the near side). `lumps` are
-        (angle, width in degrees, height 0-1) knots where the stream is thick; between them it thins to a thread."""
-        top, bot = [], []
-        for i in range(n + 1):
-            t = t0 + (t1 - t0) * i / n
-            a = math.radians(t)
-            x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
-            w = thick * grow * (.08 + min(1.0, sum(h * math.exp(-((t - p) / s) ** 2) for p, s, h in lumps)))
-            w *= min(1.0, (i + 1) / 12.0, (n - i + 1) / 12.0)        # taper both ends to a point
-            top.append((x, y - w * .56))
-            bot.append((x, y + w * .44))
-        pts = top + bot[::-1]
-        return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + ' Z'
+    ring, thin, tex = cv.uid('r'), cv.uid('r'), cv.uid('r')
+    cv.defs.append(      # across the ring: empty inside, densest at the orbit, a long soft tail outwards
+        f'<radialGradient id="{ring}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="{1.75 * R:.0f}">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".33" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".44" stop-color="#fff" stop-opacity=".16"/><stop offset=".53" stop-color="#fff" stop-opacity=".7"/>'
+        '<stop offset=".575" stop-color="#fff" stop-opacity="1"/><stop offset=".64" stop-color="#fff" stop-opacity=".62"/>'
+        '<stop offset=".76" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(      # round the ring: full strength on the dense arc, a thin thread on the opposite side
+        f'<radialGradient id="{thin}" gradientUnits="userSpaceOnUse" cx="{R * math.cos(arc):.0f}" cy="{R * math.sin(arc):.0f}" r="{2.25 * R:.0f}">'
+        '<stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#000" stop-opacity=".1"/>'
+        '<stop offset=".55" stop-color="#000" stop-opacity=".55"/><stop offset=".8" stop-color="#000" stop-opacity=".8"/>'
+        '<stop offset="1" stop-color="#000" stop-opacity=".86"/></radialGradient>')
+    cv.defs.append(      # wisps and knots: multiply the ring by slow noise (it stretches along the ring when tipped over)
+        f'<filter id="{tex}" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" {big}>'
+        f'<feTurbulence type="fractalNoise" baseFrequency="0.0062" numOctaves="4" seed="{seed}" result="n"/>'
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>'
+        '<feComponentTransfer result="a"><feFuncA type="gamma" amplitude="3.4" exponent="2.3" offset="0"/></feComponentTransfer>'
+        '<feComposite in="SourceGraphic" in2="a" operator="in"/></filter>')
+    shapes = {False: f'<g filter="url(#{tex})"><circle r="{1.75 * R:.0f}" fill="url(#{ring})"/></g>'
+                     f'<circle r="{1.8 * R:.0f}" fill="url(#{thin})"/>'}
+    cv.defs.append(      # the ring's whole footprint, lit or not: used to hide the background stars
+        f'<radialGradient id="{ring}p" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="{1.75 * R:.0f}">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".47" stop-color="#fff" stop-opacity="1"/><stop offset=".74" stop-color="#fff" stop-opacity="1"/>'
+        '<stop offset=".92" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    shapes[True] = f'<circle r="{1.75 * R:.0f}" fill="url(#{ring}p)"/>'
 
-    box = f'filterUnits="userSpaceOnUse" x="-300" y="-300" width="{W + 600}" height="{cv.h + 600}"'
-    rough, wisps, soft, haze = cv.uid('d'), cv.uid('d'), cv.uid('d'), cv.uid('d')
-    # ragged, billowing outline: push the ribbon's edge about with slow noise, stretched along the orbit
-    warp = (f'<feTurbulence type="fractalNoise" baseFrequency="0.0048 0.0115" numOctaves="5" seed="{seed}" result="n"/>'
-            f'<feDisplacementMap in="SourceGraphic" in2="n" scale="{{s}}" xChannelSelector="R" yChannelSelector="G" result="w"/>')
-    cv.defs.append(f'<filter id="{rough}" {box}>{warp.format(s=120)}<feGaussianBlur in="w" stdDeviation="2.2"/></filter>')
-    # the same outline, with the fill broken into filaments and knots (alpha taken from a finer noise)
-    cv.defs.append(
-        f'<filter id="{wisps}" {box}>{warp.format(s=120)}'
-        f'<feTurbulence type="fractalNoise" baseFrequency="0.0042 0.034" numOctaves="6" seed="{seed + 7}" result="f"/>'
-        f'<feColorMatrix in="f" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.9 0 0 0 -1.05" result="a"/>'
-        f'<feComposite in="w" in2="a" operator="in"/><feGaussianBlur stdDeviation="1.6"/></filter>')
-    cv.defs.append(f'<filter id="{soft}" {box}>{warp.format(s=120)}<feGaussianBlur in="w" stdDeviation="16"/></filter>')
-    cv.defs.append(f'<filter id="{haze}" {box}>{warp.format(s=120)}<feGaussianBlur in="w" stdDeviation="7"/></filter>')
-    # light falling on the dust: brightest just outside the star's edge, fading with distance along the orbit
-    glow, rim, shade, bloom, hot = (cv.uid('d') for _ in range(5))
-    # The dust between us and the star shows us its unlit side: dark. Further along the orbit we see more of its lit
-    # side, so it brightens away from the star, then fades as the starlight thins out.
-    cv.defs.append(
-        f'<radialGradient id="{glow}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 6.4:.0f}">'
-        f'<stop offset="0" stop-color="{lit}" stop-opacity="0"/><stop offset="{.95 / 6.4:.3f}" stop-color="{lit}" stop-opacity="0"/>'
-        f'<stop offset="{1.45 / 6.4:.3f}" stop-color="{lit}" stop-opacity=".38"/><stop offset="{2.2 / 6.4:.3f}" stop-color="{lit}" stop-opacity=".8"/>'
-        f'<stop offset="{3.3 / 6.4:.3f}" stop-color="{mid}" stop-opacity=".5"/><stop offset="{4.8 / 6.4:.3f}" stop-color="{mid}" stop-opacity=".25"/>'
-        f'<stop offset="1" stop-color="{mid}" stop-opacity=".1"/></radialGradient>')
-    cv.defs.append(
-        f'<radialGradient id="{shade}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 6.4:.0f}">'
-        f'<stop offset="0" stop-color="{deep}"/><stop offset="{1.05 / 6.4:.3f}" stop-color="{deep}"/>'
-        f'<stop offset="{2.1 / 6.4:.3f}" stop-color="#3a281b"/><stop offset="{3.4 / 6.4:.3f}" stop-color="#261b14"/>'
-        f'<stop offset="1" stop-color="#110d0b"/></radialGradient>')
-    cv.defs.append(      # limb darkening: the star's edge is dimmer and redder than its middle
-        f'<radialGradient id="{rim}"><stop offset="0" stop-color="#b85a12" stop-opacity="0"/><stop offset=".62" stop-color="#b85a12" stop-opacity="0"/>'
-        f'<stop offset=".9" stop-color="#c8660f" stop-opacity=".16"/><stop offset="1" stop-color="#9a4208" stop-opacity=".42"/></radialGradient>')
-    cv.defs.append(f'<radialGradient id="{hot}" cx=".46" cy=".42"><stop offset="0" stop-color="#fff8e6" stop-opacity=".9"/>'
-                   f'<stop offset=".55" stop-color="#ffe9bd" stop-opacity=".5"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>')
-    disk = cv.uid('d')
-    cv.defs.append(f'<clipPath id="{disk}"><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/></clipPath>')
-    rot = f'transform="rotate({tilt} {cx:.0f} {cy:.0f})"'
+    def stencil(half, blur, lift=0.0, grow=1.0, plain=False):
+        """A mask holding the ring's far half ('far'), near half ('near') or all of it, softened by `blur` px."""
+        mid, fid, cid = cv.uid('r'), cv.uid('r'), cv.uid('r')
+        y0, h = {'far': (-2.2 * R, 2.2 * R), 'near': (0, 2.2 * R), 'all': (-2.2 * R, 4.4 * R)}[half]
+        cv.defs.append(f'<clipPath id="{cid}"><rect x="{-2.2 * R:.0f}" y="{y0:.0f}" width="{4.4 * R:.0f}" height="{h:.0f}"/></clipPath>')
+        cv.defs.append(f'<filter id="{fid}" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="-300" y="-300" width="{W + 600}" height="{cv.h + 600}">'
+                       f'<feGaussianBlur stdDeviation="{blur}"/></filter>')
+        tr = f'translate({sx:.0f} {sy + drop - lift:.0f}) rotate({roll}) scale({grow} {squash * grow:.4f})'
+        cv.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="-300" y="-300" width="{W + 600}" height="{cv.h + 600}">'
+                       f'<g filter="url(#{fid})"><g transform="{tr}"><g clip-path="url(#{cid})">{shapes[plain]}</g></g></g></mask>')
+        return mid
 
-    lumps = [(85, 8.5, 1.0), (66, 13, .5), (40, 12, .34), (104, 9, .3), (128, 16, .16), (14, 9, .2)]
-    # 1. the far side of the stream, a dim thread passing behind the star
-    far = band(190, 350, 14, [(270, 60, 1.0)])
-    cv.add(f'<g {rot}><path d="{far}" fill="#0b0b11" filter="url(#{rough})"/>'
-           f'<path d="{far}" fill="{mid}" opacity=".3" filter="url(#{wisps})"/></g>')
-    # 2. the star
-    cv.star(cx, cy, r, star['teff'])
-    cv.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{rim})"/>')
-    # the star is far brighter than anything near it: a hot, near-white middle and a wide glare round it
-    cv.defs.append(
-        f'<radialGradient id="{bloom}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 2.3:.0f}">'
-        f'<stop offset="0" stop-color="{hexc(mix(col, WHITE, .6))}" stop-opacity=".62"/><stop offset=".3" stop-color="{hexc(mix(col, WHITE, .3))}" stop-opacity=".3"/>'
-        f'<stop offset=".62" stop-color="{hexc(col)}" stop-opacity=".09"/><stop offset="1" stop-color="{hexc(col)}" stop-opacity="0"/></radialGradient>')
-    cv.add(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r * 2.3:.0f}" fill="url(#{bloom})" style="mix-blend-mode:screen"/>')
-    cv.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{hot})" style="mix-blend-mode:screen"/>')
-    # 3. the near side: the thick part of the stream, crossing the star's face
-    near = band(-4, 184, 235, lumps)
-    wide = band(-4, 184, 235, lumps, grow=1.35)
-    cv.add(f'<g clip-path="url(#{disk})"><g {rot}>'                                          # thin outskirts, seen against
-           f'<path d="{near}" fill="#7d3a12" stroke="#7d3a12" stroke-width="84" stroke-linejoin="round" opacity=".5" filter="url(#{soft})"/>'
-           f'<path d="{near}" fill="#5f2a0c" stroke="#5f2a0c" stroke-width="30" stroke-linejoin="round" opacity=".55" filter="url(#{haze})"/>'
-           f'</g></g>')                                                                      # the star, redden and dim its light
-    cv.add(f'<g {rot}><path d="{near}" fill="url(#{shade})" filter="url(#{rough})"/>'       # opaque body: hides sky and star
-           f'<path d="{near}" fill="#6a4226" opacity=".2" filter="url(#{wisps})"/>'          # faint structure in the dark body
-           f'<path d="{near}" fill="url(#{glow})" filter="url(#{wisps})"/></g>')             # starlit filaments on it
+    def paint(mask, fill, opacity=1.0, extra=''):
+        cv.add(f'<rect x="0" y="0" width="{W}" height="{cv.h}" fill="{fill}" opacity="{opacity}" mask="url(#{mask})" {extra}/>')
+
+    # 0. no background stars show through the haze
+    paint(stencil('all', 16, plain=True), '#080b16', .97)
+    # 1. the far half, behind the star: thin and dim
+    far = stencil('far', 2.2)
+    paint(far, tan); paint(far, tan, .7); paint(stencil('far', 9, lift=5), tan, .45)
+    # 2. the star: small, very bright, with a wide glare
+    g1, g2, g3 = cv.uid('r'), cv.uid('r'), cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{g1}"><stop offset="0" stop-color="{hexc(mix(col, WHITE, .5))}" stop-opacity=".5"/>'
+                   f'<stop offset=".1" stop-color="{hexc(mix(col, WHITE, .3))}" stop-opacity=".3"/><stop offset=".3" stop-color="{hexc(col)}" stop-opacity=".13"/>'
+                   f'<stop offset=".6" stop-color="{hexc(col)}" stop-opacity=".04"/><stop offset="1" stop-color="{hexc(col)}" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(f'<radialGradient id="{g2}"><stop offset="0" stop-color="#fffdf5" stop-opacity=".95"/><stop offset=".32" stop-color="{hexc(mix(col, WHITE, .6))}" stop-opacity=".7"/>'
+                   f'<stop offset=".6" stop-color="{hexc(mix(col, WHITE, .25))}" stop-opacity=".25"/><stop offset="1" stop-color="{hexc(col)}" stop-opacity="0"/></radialGradient>')
+    cv.defs.append(f'<radialGradient id="{g3}"><stop offset="0" stop-color="#fffef8"/><stop offset=".6" stop-color="{hexc(mix(col, WHITE, .8))}"/>'
+                   f'<stop offset=".9" stop-color="{hexc(mix(col, WHITE, .45))}"/><stop offset="1" stop-color="{hexc(mix(col, (200, 110, 30), .3))}"/></radialGradient>')
+    cv.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 15:.0f}" fill="url(#{g1})"/>')
+    cv.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{rs * 3.4:.0f}" fill="url(#{g2})"/>')
+    cv.add(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rs:.1f}" fill="url(#{g3})"/>')
+    # 3. the near half, in front of the star. First its puffed-up upper fringe, which veils and reddens the star...
+    paint(stencil('near', 24, lift=58), cream, .16)
+    paint(stencil('near', 20, lift=34), '#6a3e1d', .5)
+    paint(stencil('near', 11, lift=16), tan, .5)
+    # ...then the haze itself, glowing with forward-scattered starlight: brightest close to the star on the picture
+    near = stencil('near', 3.0)
+    fwd = cv.uid('r')
+    cv.defs.append(f'<radialGradient id="{fwd}" gradientUnits="userSpaceOnUse" cx="{sx:.0f}" cy="{sy:.0f}" r="{R * 1.2:.0f}">'
+                   f'<stop offset="0" stop-color="#fff6de" stop-opacity="1"/><stop offset=".25" stop-color="{cream}" stop-opacity="1"/>'
+                   f'<stop offset=".6" stop-color="{cream}" stop-opacity=".6"/><stop offset="1" stop-color="{cream}" stop-opacity=".2"/></radialGradient>')
+    paint(near, tan); paint(near, f'url(#{fwd})'); paint(stencil('near', 8, lift=6), f'url(#{fwd})', .45)
     m = fact(c, r'rhythm|period|window', r'([\d.]+)(?: ± [\d.]+)? days')
     period = m.group(1) if m else None
-    cap = [f'{c["name"]}: a Sun-like star with a thick, uneven stream of dust crossing its face'
-           + (f', on an orbit that brings it round about every {period} days.' if period else '.')]
+    cap = [f'{c["name"]}: a Sun-like star inside a ring of dusty haze, seen from just above the ring. The haze is thickest along one arc, '
+           'and the star fades when that arc drifts across it'
+           + (f', about every {period} days.' if period else '.')]
     if colour_note([star]):
         cap.append(f'The star\'s {describe_star(star)[0]} colour follows its measured temperature (about {describe_star(star)[1]}).')
-    cap.append('Nobody has seen the dust itself: its shape, its extent and whatever feeds it are imagined. '
-               'Only the fading, its colour and the warm infrared glow are measured.')
-    return ' '.join(cap), ('Artist\'s impression: a yellow-white star half hidden by a dark, ragged clump of dust; '
-                           'the dust trails away along its orbit on both sides, glowing a dull sand colour where the star lights it.')
+    cap.append('Nobody has seen the dust itself: the ring, its shape and whatever feeds it are imagined, and the star is drawn '
+               'far too large for the ring. Only the fading, its colour and the warm infrared glow are measured.')
+    return ' '.join(cap), ('Artist\'s impression: a small, bright yellow-white star in the middle of a tilted ring of glowing haze. '
+                           'The near side of the ring is broad, bright and wispy; the far side is thin and faint.')
 
 
 # ---------- entry point ----------

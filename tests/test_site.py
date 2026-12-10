@@ -2220,16 +2220,20 @@ def test_take_part_page_is_built_linked_and_names_nobody(built):
     assert 'href="../get-involved/"' in read('cases', 'index.html')
 
 
-def test_dimming_star_art_is_an_opaque_dust_cloud_and_says_it_is_imagined():
-    # Derek, 2026-12-10 (Veil): the dust must look solid, with no background stars showing through it.
+def test_dimming_star_art_is_a_ring_of_haze_and_says_it_is_imagined():
+    # Derek, 2026-12-10 (Veil): a zoomed-out star inside a tilted ring of haze, with depth (a far half behind the
+    # star, a near half in front), and no background stars showing through the haze.
     d = os.path.join(ROOT, 'cases', 'TTC-0046')
     c = yaml.safe_load(open(os.path.join(d, 'case.yaml'), encoding='utf-8'))
     r = site_art.render(copy.deepcopy(c), d)
     assert r['scene'] == 'dust' and 'imagined' in r['caption'] and 'planet' not in r['caption']
     svg = r['svg']
-    body = re.search(r'<path d="M[^"]+" fill="url\(#d\d+\)" filter="url\(#d\d+\)"/>', svg)   # an opaque body: no opacity
-    assert body and 'feDisplacementMap' in svg
-    assert svg.index('</g>') < body.start()             # the star field (first group) is drawn before the dust covers it
+    body = svg[svg.index('</defs>'):]
+    masked = [m.start() for m in re.finditer(r'<rect [^>]*mask="url\(#r\d+\)"', body)]
+    star = body.index('<circle', body.index('</g>'))    # the first circle after the star field is the star's glare
+    assert len(masked) >= 6
+    assert body.index('</g>') < masked[0] < star        # first the haze's footprint covers the background stars
+    assert any(m < star for m in masked[1:]) and masked[-1] > star    # a far half behind the star, a near half in front
     assert 'stroke-dasharray' not in svg                # no dotted orbit line
     c['art'] = {'scene': 'dust', 'stars': [{'teff': 900}], 'source': 'x'}
     with pytest.raises(site_art.ArtError):              # go-red: a nonsense temperature is refused
