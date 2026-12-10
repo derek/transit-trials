@@ -1,0 +1,215 @@
+{
+ "fast": {
+  "pairs": 22388,
+  "one_orbit": 2006,
+  "both_orbits": 58,
+  "any_orbit": 2064,
+  "types": {
+   "Orbital": 1544,
+   "OrbitalAlternative": 214,
+   "AstroSpectroSB1": 183,
+   "SB1": 144,
+   "EclipsingBinary": 25,
+   "EclipsingSpectroSB1": 7,
+   "SB2": 4,
+   "AstroSpectroSB2": 1
+  },
+  "trend_theta_gt_4": [
+   {
+    "group": "<3k",
+    "pairs": 6316,
+    "stars": 12632,
+    "with_orbit": 615,
+    "share_95": [
+     0.0487,
+     0.0451,
+     0.0526
+    ]
+   },
+   {
+    "group": "3k-10k",
+    "pairs": 8885,
+    "stars": 17770,
+    "with_orbit": 871,
+    "share_95": [
+     0.049,
+     0.0459,
+     0.0523
+    ]
+   },
+   {
+    "group": "10k-30k",
+    "pairs": 3156,
+    "stars": 6312,
+    "with_orbit": 301,
+    "share_95": [
+     0.0477,
+     0.0427,
+     0.0532
+    ]
+   },
+   {
+    "group": ">=30k",
+    "pairs": 949,
+    "stars": 1898,
+    "with_orbit": 120,
+    "share_95": [
+     0.0632,
+     0.0531,
+     0.0751
+    ]
+   }
+  ]
+ },
+ "slow": {
+  "pairs": 34834,
+  "one_orbit": 5062,
+  "both_orbits": 296,
+  "any_orbit": 5358,
+  "types": {
+   "OrbitalAlternative": 3459,
+   "Orbital": 742,
+   "SB1": 684,
+   "AstroSpectroSB1": 547,
+   "SB2": 159,
+   "EclipsingBinary": 31,
+   "OrbitalPoorlyConstrained": 9,
+   "EclipsingSpectroSB2": 8,
+   "EclipsingSpectroSB1": 5,
+   "SB1ScanAngleK1": 5,
+   "AstroSpectroSB2": 5
+  },
+  "trend_theta_gt_4": [
+   {
+    "group": "<3k",
+    "pairs": 18370,
+    "stars": 36740,
+    "with_orbit": 2903,
+    "share_95": [
+     0.079,
+     0.0763,
+     0.0818
+    ]
+   },
+   {
+    "group": "3k-10k",
+    "pairs": 10203,
+    "stars": 20406,
+    "with_orbit": 1631,
+    "share_95": [
+     0.0799,
+     0.0763,
+     0.0837
+    ]
+   },
+   {
+    "group": "10k-30k",
+    "pairs": 3852,
+    "stars": 7704,
+    "with_orbit": 707,
+    "share_95": [
+     0.0918,
+     0.0855,
+     0.0984
+    ]
+   },
+   {
+    "group": ">=30k",
+    "pairs": 2409,
+    "stars": 4818,
+    "with_orbit": 413,
+    "share_95": [
+     0.0857,
+     0.0781,
+     0.094
+    ]
+   }
+  ]
+ },
+ "control": {
+  "n": 69667,
+  "pair_stars_with_orbit": 5654,
+  "control_with_orbit": 5863,
+  "pair_95": [
+   0.0812,
+   0.0792,
+   0.0832
+  ],
+  "control_95": [
+   0.0842,
+   0.0821,
+   0.0862
+  ]
+ },
+ "control_by_group_theta_gt_4": [
+  {
+   "group": "<3k",
+   "n": 36739,
+   "pair": 2903,
+   "control": 3048,
+   "pair_95": [
+    0.079,
+    0.0763,
+    0.0818
+   ],
+   "control_95": [
+    0.083,
+    0.0802,
+    0.0858
+   ]
+  },
+  {
+   "group": "3k-10k",
+   "n": 20406,
+   "pair": 1631,
+   "control": 1756,
+   "pair_95": [
+    0.0799,
+    0.0763,
+    0.0837
+   ],
+   "control_95": [
+    0.0861,
+    0.0823,
+    0.09
+   ]
+  },
+  {
+   "group": "10k-30k",
+   "n": 7704,
+   "pair": 707,
+   "control": 663,
+   "pair_95": [
+    0.0918,
+    0.0855,
+    0.0984
+   ],
+   "control_95": [
+    0.0861,
+    0.08,
+    0.0925
+   ]
+  },
+  {
+   "group": ">=30k",
+   "n": 4818,
+   "pair": 413,
+   "control": 396,
+   "pair_95": [
+    0.0857,
+    0.0781,
+    0.094
+   ],
+   "control_95": [
+    0.0822,
+    0.0748,
+    0.0903
+   ]
+  }
+ ],
+ "leads": {
+  "b": 0,
+  "c": 207,
+  "b_weak_sig_lt20_or_gof_gt5": 0
+ }
+}
