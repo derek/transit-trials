@@ -1,0 +1,28 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "gaia": "ESA Gaia archive TAP (gaiadr4.nss_two_body_orbit, gaiadr4.gaia_source)",
+ "git_dirty": true,
+ "git_sha": "dd6924a41cd334d1c8be274f1741cef72264ad6a",
+ "inputs": {
+  "searches/TTS-0286/data/dr4_pairs.csv": "be99dc2d39cd473e5026e7afc829a8b7c08555f5bf61a57d8e5c817f78c974d2",
+  "searches/TTS-0299/data/dr4_pairs.csv": "d0ae7ebdfae3e78dd238a841df8f49436d85b4c42b925f1c25f8c15a9121b178",
+  "searches/TTS-0303/PLAN.md": "e036423cb4769ec734213343a0b8f12ffe101fd6d9af32bfc4966648e53f7da6",
+  "searches/TTS-0303/PLAN_ADDENDUM_1.md": "dc9a25bcaadec60115995b8d07ba18bcc418e3b6115005d2c90bd27930a226fe"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1"
+ },
+ "python": "3.13.18",
+ "sample": "gaia-dr4-fragile-pairs-inner-orbits",
+ "unmeasured": 0,
+ "utc": "2026-12-10T02:01:32Z"
+}
