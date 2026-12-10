@@ -1,0 +1,53 @@
+# Pulse: repeating-brightness detector, version 1. FROZEN once registered. Never edit; add v2.
+#
+# In plain words: finds a brightness change that repeats (eclipses, touching binary stars, spots, pulsation) in one
+# star's TESS light curve. INFORMATION ONLY: it changes no planet verdict. The chance level is the strongest peak any
+# of the real quiet stars in the development set gave (the `chance` block below says how many), not a shuffled copy of
+# the star's own points.
+# Graded copy: DIPLO commit 85fd7d9, file sha256 f638dda7...; this copy differs ONLY in the `status:` line (and comments),
+# so the false-alarm rate printed with the profile's variability row still describes these cutoffs
+# (tests/test_portrait.py checks the settings hash).
+name: variability
+version: 1
+status: draft   # NOT registered, NOT current: Pulse failed its 5% quiet-star bar three times (5.5%, 7.5%, 9.3%); used only for the profile's labelled, unchecked row
+mode: info_only
+prepare:
+  max_sectors: 6            # first six sectors with data (bounds the run time)
+  max_span_days: 120        # ...and only sectors that start within 120 days of the first (a two-year gap would make the search 7x longer)
+  min_points_per_sector: 300
+  min_points: 800
+  min_span_days: 10
+  detrend_days: 2.5         # light curve divided by its running median over this window: drifts and ramps go, narrow eclipses and
+                            # variation faster than about 4 days stay (slower smooth variation is not searched)
+  clip_up_sigma: 5          # single 10-minute bins this far ABOVE the median are dropped (flares); never downward
+search:
+  pmin_days: 0.1            # step 1's floor of 0.2 d missed binaries of 0.31-0.37 d
+  pmax_days: 15             # box search (eclipses)
+  pmax_smooth_days: 5       # smooth-wave search: the detrending suppresses anything slower
+  ls_samples_per_peak: 10
+  box_bins: 200
+  box_duty: [0.015, 0.03, 0.06, 0.12, 0.25]   # box widths as a fraction of the period
+  grid_oversample: 1.5
+  min_cycles: 3             # a period is tried only if the data span holds this many cycles
+  smooth_band_edges_days: [0.5, 2.0, 5.0]      # chance levels are set per period band
+  box_band_edges_days: [0.5, 2.0, 6.0, 15.0]
+  orbit_band_days: [12.5, 14.9]   # TESS's 13.7-day orbit: systematics repeat here and cannot be a peak
+  min_box_samples: 3        # a box must last at least this many data samples (10 min, or the cadence if longer)
+period:
+  pmin_days: 0.1
+  pmax_days: 30
+  multiples: [0.25, 0.3333333, 0.5, 1.0, 2.0, 3.0, 4.0]
+  agreement_tol: 0.015      # periods of the two searches count as the same family if their ratio is a/b (a, b up to 4) within 1.5%
+  agreement_max_dispersion: 0.7   # agreement alone is accepted only if the fold leaves under 70% of the variance (explains 30%+)
+  tie_rel: 0.9              # candidates explaining at least this share of the best fold's explained variance tie; the shortest wins
+  nb_max: 100
+kind:
+  sharp_skew: -1.0          # fold skew below this = narrow dips on a flat floor ("eclipse-like")
+  contact_spacing_below_d: 0.5   # smooth variation closer than this is two equal minima per orbit (orbit under 1 day)
+  unequal_sigma: 5
+  unequal_frac: 0.05
+chance:                     # per period band; a star is also found when the two searches agree (below)
+  agreement_fraction: 0.4   # smooth peak and box peak each at least this share of their own band's level, at related periods
+# set from the quiet stars (docs/PULSE.md)
+  smooth_strength: [26.3, 20.4, 13.6]       # bands up to 0.5, 2, 5 days: the strongest peak any of 160 quiet stars gave in the band, leaving out a top star more than 1.5x the next (more likely a variable)
+  box_strength: [38.6, 30.9, 46.7, 21.8]    # bands up to 0.5, 2, 6, 15 days, same rule
