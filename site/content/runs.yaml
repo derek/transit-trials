@@ -7917,3 +7917,25 @@
     - {label: Planet candidates, n: 0, note: "Not applicable: this is a sensitivity test with planted fake moons"}
   completeness: "Planet masses are a guess from radius; the cheap screens only, not a fitted moon model; no starspot model; the plan's cutoffs missed their false-alarm aim (3.8% not 1%), so a second set (1.3%) is reported beside them. Source: searches/TTS-0306/README.md"
   source: searches/TTS-0306/
+
+- id: tts0305-q0120-widewin-control-2026-12-10
+  number: TTS-0305
+  name: "Control: does a wider flattening window weaken all upside-down peaks?"
+  date: 2026-12-10
+  kind: stars
+  sample: "150 stars from the Gaia edge-on orbit slices TTS-0169 to TTS-0175 (109 measured, 41 without a light curve)"
+  result: "A wider window removes most faint upside-down peaks everywhere: 15 of 21 at Gaia's period (71%, 95% range 50-86%) against 39 of 43 elsewhere (91%, 78-96%). The earlier 4 of 6 is a general weakening, not specific to Gaia's period. No candidate"
+  intro:
+    what: >-
+      Every search also runs each light curve upside down as a control that should find nothing. Earlier, a wider smoothing window made the upside-down match at Gaia's period vanish in 4 of 6 stars.
+    why: >-
+      Without a control, that could just be a wider window weakening every faint upside-down peak, which would say nothing about Gaia's period.
+    how: >-
+      We counted all upside-down peaks above the frozen cutoff at the normal and three times wider window across 109 stars and compared the share that vanish at Gaia's period with the share elsewhere.
+  funnel:
+    - {label: Stars searched, n: 150, note: "upside-down light curves only, TESS-SPOC from the shared cache"}
+    - {label: Stars with a light curve, n: 109, note: "41 unmeasured: no light curve in the archive"}
+    - {label: Upside-down peaks above the cut at the normal window, n: 64}
+    - {label: Vanish at 3x window, n: 54, note: "15 of 21 at Gaia's period, 39 of 43 elsewhere"}
+  completeness: "Not a transit search, so no fake-dip test. The stars were chosen for a real match at Gaia's period, so the sample is selected. Source: searches/TTS-0305/data/ctl_0.jsonl"
+  source: searches/TTS-0305/README.md
