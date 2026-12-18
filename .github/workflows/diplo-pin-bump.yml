@@ -50,6 +50,12 @@ jobs:
         id: v
         run: |
           v="${{ inputs.version }}"
+          # derek/diplo on GitHub has been blocked since 10 Dec 2026 (DIPLO's source lives on GitLab), so this bot cannot
+          # read the release tag or scorecard record. Stop quietly instead of failing every run and emailing Derek.
+          # Remove this check when GitHub gives derek/diplo back.
+          if ! GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code https://github.com/derek/diplo HEAD > /dev/null 2>&1; then
+            echo "::notice::derek/diplo is not readable on GitHub: pin bump skipped (move the pin by hand from the GitLab release)"; exit 0
+          fi
           [ -n "$v" ] || v=$(python3 tools/diplo_pin_bump.py check)
           if [ -z "$v" ]; then echo "Pinned DIPLO is the newest official release: nothing to do"; exit 0; fi
           # one pin bump at a time: a second one opened beside it would conflict on requirements.lock.
