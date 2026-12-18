@@ -1,0 +1,767 @@
+{
+ "292221593": {
+  "P_toi": 5.6494,
+  "n_peaks": 8,
+  "matched": 0
+ },
+ "332314607": {
+  "P_toi": 5.389,
+  "n_peaks": 7,
+  "matched": 1,
+  "gate_row": {
+   "tic": "332314607",
+   "invert": "False",
+   "peak": "{'P': 10.79941681071545, 't0': 3106.684026359979, 'dur': 0.13337572303545034, 'depth': 0.034916257251215096, 'sde': 41.71189730165605, 'power': 2367.9474075868948, 'mode': 'semi', 'dP': 0.035525993927",
+   "verdict": "G0b not TOI/CTOI/known planet",
+   "gates": "periodic_gates_v11",
+   "outcomes": "[['G0_stat', 'pass', 41.71189730165605, '> 12.0'], ['G0b_known', 'fail', 5.393919635698235, 'no period match'], ['G0b_tce', 'fail', 5.393919635698235, 'no period match'], ['G1_depth', 'pass', 0.035949",
+   "star": "{'rad': nan, 'mass': nan}",
+   "dup_of": "None",
+   "n_modes": "6"
+  },
+  "checks": [
+   [
+    "stellar.density_match",
+    "unmeasured",
+    "None",
+    "transit fit or star parameters missing"
+   ],
+   [
+    "stellar.density_eccentric",
+    "info",
+    "None",
+    "not measured: transit fit or star parameters missing"
+   ],
+   [
+    "shape.radius_ratio",
+    "unmeasured",
+    "0.5557096192211475",
+    "the shape cannot tell a planet from a big diluted body, and a second star for one to hide in is possible: the pixel test did not pass; gaia.ruwe is flagged (light curve too noisy to rule out a large b"
+   ],
+   [
+    "pixel.host",
+    "fail",
+    "153.30667102663483",
+    "dip is on Gaia DR3 4037914126216469888 (G=21.0, 4.9\" away), not the target"
+   ],
+   [
+    "pixel.centroid",
+    "info",
+    "33.210164540484854",
+    "median offset over 4 sectors; median single-sector error 7.6\""
+   ],
+   [
+    "pixel.aperture_growth",
+    "info",
+    "None",
+    "Recorded only, not part of the verdict. Result: not measured. dip too weak in our own photometry (4.1 times the transit-free scatter; need 5)"
+   ],
+   [
+    "pixel.neighbour_aperture",
+    "unmeasured",
+    "None",
+    "dip too weak in our own photometry (4.1 times the transit-free scatter; need 5)"
+   ],
+   [
+    "pixel.faint_neighbour",
+    "info",
+    "1",
+    "23 catalogued stars within dmag 3.6; 1 not excluded by the pixels"
+   ],
+   [
+    "vet.leo",
+    "info",
+    "None",
+    "Recorded only, not part of the verdict. Result: not measured. star parameters missing"
+   ],
+   [
+    "holdout.split_half",
+    "info",
+    "3",
+    "Recorded only, not part of the verdict. Result: not measured. only 3 dips observed: at least 4 are needed to hold half back"
+   ],
+   [
+    "gaia.ruwe",
+    "info",
+    "3.944829",
+    "FLAGGED: ruwe = 3.945"
+   ],
+   [
+    "gaia.ipd_multi_peak",
+    "info",
+    "12.0",
+    "not flagged: ipd_frac_multi_peak = 12"
+   ],
+   [
+    "gaia.ipd_harmonic",
+    "info",
+    "0.058023375",
+    "not flagged: ipd_gof_harmonic_amplitude = 0.05802"
+   ],
+   [
+    "gaia.companion",
+    "info",
+    "0",
+    "not flagged: Gaia found no orbit, acceleration or eclipse"
+   ],
+   [
+    "gaia.eb_target",
+    "info",
+    "0",
+    "not flagged: target not in the Gaia DR3 eclipsing-binary list"
+   ],
+   [
+    "gaia.eb_neighbour",
+    "info",
+    "0.0",
+    "not flagged: 1 Gaia EB(s) within 2', none matches"
+   ],
+   [
+    "gaia.rv_epoch_scatter",
+    "info",
+    "None",
+    "not measured: no Gaia RVS combined-spectrum RV (rv_method_used != 1)"
+   ],
+   [
+    "gaia.variability",
+    "info",
+    "None",
+    "not flagged: phot_variable_flag = NOT_AVAILABLE"
+   ],
+   [
+    "gaia.pm_anomaly",
+    "info",
+    "None",
+    "not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)"
+   ],
+   [
+    "stellar.gaia_radius",
+    "info",
+    "None",
+    "not measured: our star radius was not measured"
+   ],
+   [
+    "stellar.gaia_teff",
+    "info",
+    "None",
+    "not measured: no TIC temperature"
+   ],
+   [
+    "stellar.lamost_teff",
+    "info",
+    "None",
+    "not measured: outside the LAMOST sky (dec -36.8)"
+   ],
+   [
+    "stellar.lamost_logg",
+    "info",
+    "None",
+    "not measured: outside the LAMOST sky (dec -36.8)"
+   ],
+   [
+    "stellar.lamost_rv",
+    "info",
+    "None",
+    "not measured: outside the LAMOST sky (dec -36.8)"
+   ],
+   [
+    "kepler.transit",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.secondary",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.odd_even",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "known.ffi_tce",
+    "info",
+    "0",
+    "no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-18T08:43:46Z)"
+   ]
+  ],
+  "overall": [
+   "fail",
+   "dip is on Gaia DR3 4037914126216469888 (G=21.0, 4.9\" away), not the target"
+  ]
+ },
+ "7561203": {
+  "P_toi": 2.4843,
+  "n_peaks": 16,
+  "matched": 1,
+  "gate_row": {
+   "tic": "7561203",
+   "invert": "False",
+   "peak": "{'P': 2.484744201157935, 't0': 2229.7226106011917, 'dur': 0.04556437677077334, 'depth': 0.0014667978693017657, 'sde': 10.483150244994471, 'power': 288.5409141175155, 'mode': 'semi', 'dP': 0.0083769458",
+   "verdict": "G0 search statistic above null",
+   "gates": "periodic_gates_v11",
+   "outcomes": "[['G0_stat', 'fail', 10.483150244994471, '> 12.0'], ['G0b_known', 'fail', 2.484373291330957, 'no period match'], ['G0b_tce', 'fail', 2.484373291330957, 'no period match'], ['G1_depth', 'pass', 0.00122",
+   "star": "{'rad': 2.13222, 'mass': 2.52}",
+   "dup_of": "None",
+   "n_modes": "5"
+  },
+  "checks": [
+   [
+    "stellar.density_match",
+    "fail",
+    "0.16363895719300933",
+    "fit rho 0.20, star rho 0.12 (solar), b 0.92; the dip allows 0.04-0.40 (3 sigma)"
+   ],
+   [
+    "stellar.density_eccentric",
+    "info",
+    "0.1653580261909023",
+    "the transit reads the star as 1.65 times its measured density (denser); an orbit with eccentricity of at least 0.17 would explain that (1-sigma range 0.00 to 0.97). The density test assumes a circle."
+   ],
+   [
+    "shape.radius_ratio",
+    "info",
+    "-6.442189673557209",
+    "the shape cannot tell a planet from a big diluted body, but no second star for one to hide in was found: the pixels put the dip on this star and exclude every catalogued neighbour, and Gaia shows no s"
+   ],
+   [
+    "pixel.host",
+    "pass",
+    "189.28274931372516",
+    "target is the best host"
+   ],
+   [
+    "pixel.centroid",
+    "info",
+    "4.46297277818822",
+    "median offset over 5 sectors; median single-sector error 3.2\""
+   ],
+   [
+    "pixel.aperture_growth",
+    "info",
+    "0.9964552594181976",
+    "Recorded only, not part of the verdict. Result: not measured. cannot tell on-target from 1.0 px away: the score is within 4 sigma of the cut. 0.55 of the missing light is inside 1.0 px; a planted dip "
+   ],
+   [
+    "pixel.neighbour_aperture",
+    "info",
+    "0",
+    "8 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them"
+   ],
+   [
+    "pixel.faint_neighbour",
+    "info",
+    "0",
+    "13 catalogued stars within dmag 7.3; 0 not excluded by the pixels"
+   ],
+   [
+    "vet.leo",
+    "info",
+    "10.336803899468563",
+    "Recorded only, not part of the verdict. Result: pass. FA=False FP=False"
+   ],
+   [
+    "holdout.split_half",
+    "info",
+    "0.93",
+    "Recorded only, not part of the verdict. Result: not measured. not measured: nothing seen where the dips were predicted (S/N 0.9), but the timing fitted on the other half is uncertain by 7.73 h (one st"
+   ],
+   [
+    "gaia.ruwe",
+    "info",
+    "1.254423",
+    "not flagged: ruwe = 1.254"
+   ],
+   [
+    "gaia.ipd_multi_peak",
+    "info",
+    "0.0",
+    "not flagged: ipd_frac_multi_peak = 0"
+   ],
+   [
+    "gaia.ipd_harmonic",
+    "info",
+    "0.03294488",
+    "not flagged: ipd_gof_harmonic_amplitude = 0.03294"
+   ],
+   [
+    "gaia.companion",
+    "info",
+    "0",
+    "not flagged: Gaia found no orbit, acceleration or eclipse"
+   ],
+   [
+    "gaia.eb_target",
+    "info",
+    "0",
+    "not flagged: target not in the Gaia DR3 eclipsing-binary list"
+   ],
+   [
+    "gaia.eb_neighbour",
+    "info",
+    "0.0",
+    "not flagged: 0 Gaia EB(s) within 2', none matches"
+   ],
+   [
+    "gaia.rv_epoch_scatter",
+    "fail",
+    "8.646997541395645",
+    "Ruled out by Gaia: epoch scatter 8.65 km/s vs cut 8.4157"
+   ],
+   [
+    "gaia.variability",
+    "info",
+    "None",
+    "not flagged: phot_variable_flag = NOT_AVAILABLE"
+   ],
+   [
+    "gaia.pm_anomaly",
+    "info",
+    "None",
+    "not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)"
+   ],
+   [
+    "stellar.gaia_radius",
+    "info",
+    "2.1717064",
+    "FLAGGED: our radius 2.75 vs Gaia FLAME 2.17 solar radii (27% apart, 4.0 sigma)"
+   ],
+   [
+    "stellar.gaia_teff",
+    "info",
+    "9729.734",
+    "not flagged: TIC 9855 K vs Gaia GSP-Phot 9730 K (125 K apart)"
+   ],
+   [
+    "stellar.lamost_teff",
+    "info",
+    "None",
+    "not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec"
+   ],
+   [
+    "stellar.lamost_logg",
+    "info",
+    "None",
+    "not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec"
+   ],
+   [
+    "stellar.lamost_rv",
+    "info",
+    "None",
+    "not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec"
+   ],
+   [
+    "kepler.transit",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.secondary",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.odd_even",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "known.ffi_tce",
+    "info",
+    "0",
+    "no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-18T08:46:17Z)"
+   ]
+  ],
+  "overall": [
+   "fail",
+   "fit rho 0.20, star rho 0.12 (solar), b 0.92; the dip allows 0.04-0.40 (3 sigma); Ruled out by Gaia: epoch scatter 8.65 km/s vs cut 8.4157"
+  ]
+ },
+ "347030355": {
+  "P_toi": 3.1118,
+  "n_peaks": 17,
+  "matched": 1,
+  "gate_row": {
+   "tic": "347030355",
+   "invert": "False",
+   "peak": "{'P': 3.1099094813025614, 't0': 1630.4888985943214, 'dur': 0.15995326279947505, 'depth': 0.0003156217510672467, 'sde': 8.054883343968303, 'power': 141.6484433243089, 'mode': 'semi', 'dP': 0.0183874889",
+   "verdict": "G0 search statistic above null",
+   "gates": "periodic_gates_v11",
+   "outcomes": "[['G0_stat', 'fail', 8.054883343968303, '> 12.0'], ['G0b_known', 'fail', 3.1116906804023325, 'no period match'], ['G0b_tce', 'pass', 3.1116906804023325, 'no period match'], ['G1_depth', 'pass', 0.0003",
+   "star": "{'rad': 2.90827, 'mass': 1.48}",
+   "dup_of": "None",
+   "n_modes": "5"
+  },
+  "checks": [
+   [
+    "stellar.density_match",
+    "unmeasured",
+    "None",
+    "transit fit or star parameters missing"
+   ],
+   [
+    "stellar.density_eccentric",
+    "info",
+    "None",
+    "not measured: transit fit or star parameters missing"
+   ],
+   [
+    "shape.radius_ratio",
+    "unmeasured",
+    "3.4905540833785835",
+    "the shape cannot tell a planet from a big diluted body, and a second star for one to hide in is possible: the pixel test was not measured; gaia.ruwe is flagged; gaia.companion is flagged (light curve "
+   ],
+   [
+    "pixel.host",
+    "unmeasured",
+    "1397409.2414766676",
+    "control not recovered on target; second control could not tell target from neighbour"
+   ],
+   [
+    "pixel.centroid",
+    "info",
+    "19.581563901277185",
+    "median offset over 4 sectors; median single-sector error 6.2\""
+   ],
+   [
+    "pixel.aperture_growth",
+    "info",
+    "-1.0780066813703972",
+    "Recorded only, not part of the verdict. Result: not measured. cannot tell on-target from 1.0 px away: the score is within 4 sigma of the cut. 0.21 of the missing light is inside 1.0 px; a planted dip "
+   ],
+   [
+    "pixel.neighbour_aperture",
+    "info",
+    "3",
+    "8 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 3 not excluded by a circle centred on them"
+   ],
+   [
+    "pixel.faint_neighbour",
+    "info",
+    "8",
+    "12 catalogued stars within dmag 8.6; 8 not excluded by the pixels"
+   ],
+   [
+    "vet.leo",
+    "info",
+    "9.064908434881872",
+    "Recorded only, not part of the verdict. Result: pass. FA=False FP=False"
+   ],
+   [
+    "holdout.split_half",
+    "info",
+    "3.06",
+    "Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 3.1 over 10 predicted dips, depth 0.51 of the fitted half"
+   ],
+   [
+    "gaia.ruwe",
+    "info",
+    "4.3429794",
+    "FLAGGED: ruwe = 4.343"
+   ],
+   [
+    "gaia.ipd_multi_peak",
+    "info",
+    "0.0",
+    "not flagged: ipd_frac_multi_peak = 0"
+   ],
+   [
+    "gaia.ipd_harmonic",
+    "info",
+    "0.015213599",
+    "not flagged: ipd_gof_harmonic_amplitude = 0.01521"
+   ],
+   [
+    "gaia.companion",
+    "info",
+    "1.0",
+    "FLAGGED: non_single_star = 1 (Acceleration9)"
+   ],
+   [
+    "gaia.eb_target",
+    "info",
+    "0",
+    "not flagged: target not in the Gaia DR3 eclipsing-binary list"
+   ],
+   [
+    "gaia.eb_neighbour",
+    "info",
+    "0.0",
+    "not flagged: 0 Gaia EB(s) within 2', none matches"
+   ],
+   [
+    "gaia.rv_epoch_scatter",
+    "info",
+    "1.7736800109440942",
+    "not flagged: epoch scatter 1.77 km/s vs cut 8.4157"
+   ],
+   [
+    "gaia.variability",
+    "info",
+    "None",
+    "not flagged: phot_variable_flag = NOT_AVAILABLE"
+   ],
+   [
+    "gaia.pm_anomaly",
+    "info",
+    "None",
+    "not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)"
+   ],
+   [
+    "stellar.gaia_radius",
+    "info",
+    "None",
+    "not measured: our star radius was not measured"
+   ],
+   [
+    "stellar.gaia_teff",
+    "info",
+    "None",
+    "not measured: Gaia DR3 publishes no usable temperature for this star"
+   ],
+   [
+    "stellar.lamost_teff",
+    "info",
+    "None",
+    "not measured: outside the LAMOST sky (dec -40.3)"
+   ],
+   [
+    "stellar.lamost_logg",
+    "info",
+    "None",
+    "not measured: outside the LAMOST sky (dec -40.3)"
+   ],
+   [
+    "stellar.lamost_rv",
+    "info",
+    "None",
+    "not measured: outside the LAMOST sky (dec -40.3)"
+   ],
+   [
+    "kepler.transit",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.secondary",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.odd_even",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "known.ffi_tce",
+    "info",
+    "0",
+    "no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-18T08:50:44Z)"
+   ]
+  ],
+  "overall": [
+   "unmeasured",
+   "not measured: stellar.density_match, shape.radius_ratio, pixel.host"
+  ]
+ },
+ "367434266": {
+  "P_toi": 22.0633,
+  "n_peaks": 17,
+  "matched": 1,
+  "gate_row": {
+   "tic": "367434266",
+   "invert": "False",
+   "peak": "{'P': 3.677263539069219, 't0': 1844.961221502909, 'dur': 0.06622066227977703, 'depth': 0.000520122540037189, 'sde': 25.114267547511815, 'power': 217.55062910352325, 'mode': 'coherent', 'dP': 0.0001096",
+   "verdict": "G0b not TOI/CTOI/known planet",
+   "gates": "periodic_gates_v11",
+   "outcomes": "[['G0_stat', 'pass', 25.114267547511815, '> 14.86'], ['G0b_known', 'fail', 22.06318635205934, 'no period match'], ['G0b_tce', 'fail', 22.06318635205934, 'no period match'], ['G1_depth', 'pass', 0.0030",
+   "star": "{'rad': 1.00935, 'mass': 1.031}",
+   "dup_of": "None",
+   "n_modes": "7"
+  },
+  "checks": [
+   [
+    "stellar.density_match",
+    "unmeasured",
+    "None",
+    "transit fit or star parameters missing"
+   ],
+   [
+    "stellar.density_eccentric",
+    "info",
+    "None",
+    "not measured: transit fit or star parameters missing"
+   ],
+   [
+    "shape.radius_ratio",
+    "fail",
+    "-17.432483187217485",
+    "shape fits a V or a large body better (large-k dchi2 -17.4, V-minus-flat 1.5)"
+   ],
+   [
+    "pixel.host",
+    "fail",
+    "14.241646529080754",
+    "dip is on Gaia DR3 888282322957045120 (G=16.7, 3.9\" away), not the target"
+   ],
+   [
+    "pixel.centroid",
+    "info",
+    "4.05952535439993",
+    "median offset over 6 sectors; median single-sector error 2.0\""
+   ],
+   [
+    "pixel.aperture_growth",
+    "info",
+    "1.1870737421825435",
+    "Recorded only, not part of the verdict. Result: pass. 0.55 of the missing light is inside 1.0 px; a planted dip gives 0.52 on the target and 0.34 one pixel away (score 1.19 +- 0.12, 6 sectors)"
+   ],
+   [
+    "pixel.neighbour_aperture",
+    "info",
+    "0",
+    "3 neighbours bright enough to cause the dip and at least 1.5 px away were measured; 0 not excluded by a circle centred on them"
+   ],
+   [
+    "pixel.faint_neighbour",
+    "info",
+    "1",
+    "3 catalogued stars within dmag 6.3; 1 not excluded by the pixels"
+   ],
+   [
+    "vet.leo",
+    "info",
+    "29.503598143350672",
+    "Recorded only, not part of the verdict. Result: pass. FA=False FP=False"
+   ],
+   [
+    "holdout.split_half",
+    "info",
+    "20.13",
+    "Recorded only, not part of the verdict. Result: pass. seen again in held-out data in both directions: weaker direction S/N 20.1 over 3 predicted dips, depth 0.92 of the fitted half"
+   ],
+   [
+    "gaia.ruwe",
+    "info",
+    "5.428624",
+    "FLAGGED: ruwe = 5.429"
+   ],
+   [
+    "gaia.ipd_multi_peak",
+    "info",
+    "0.0",
+    "not flagged: ipd_frac_multi_peak = 0"
+   ],
+   [
+    "gaia.ipd_harmonic",
+    "info",
+    "0.10691744",
+    "FLAGGED: ipd_gof_harmonic_amplitude = 0.1069"
+   ],
+   [
+    "gaia.companion",
+    "info",
+    "0",
+    "not flagged: Gaia found no orbit, acceleration or eclipse"
+   ],
+   [
+    "gaia.eb_target",
+    "info",
+    "0",
+    "not flagged: target not in the Gaia DR3 eclipsing-binary list"
+   ],
+   [
+    "gaia.eb_neighbour",
+    "info",
+    "0.0",
+    "not flagged: 0 Gaia EB(s) within 2', none matches"
+   ],
+   [
+    "gaia.rv_epoch_scatter",
+    "fail",
+    "18.164378954848267",
+    "Ruled out by Gaia: epoch scatter 18.16 km/s vs cut 8.4157"
+   ],
+   [
+    "gaia.variability",
+    "info",
+    "None",
+    "not flagged: phot_variable_flag = NOT_AVAILABLE"
+   ],
+   [
+    "gaia.pm_anomaly",
+    "info",
+    "None",
+    "not measured: not a Hipparcos star (Kervella et al. 2022 lists only those)"
+   ],
+   [
+    "stellar.gaia_radius",
+    "info",
+    "None",
+    "not measured: our star radius was not measured"
+   ],
+   [
+    "stellar.gaia_teff",
+    "info",
+    "None",
+    "not measured: Gaia DR3 publishes no usable temperature for this star"
+   ],
+   [
+    "stellar.lamost_teff",
+    "info",
+    "None",
+    "not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec"
+   ],
+   [
+    "stellar.lamost_logg",
+    "info",
+    "None",
+    "not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec"
+   ],
+   [
+    "stellar.lamost_rv",
+    "info",
+    "None",
+    "not measured: no LAMOST DR5 spectrum with enough signal within 3 arcsec"
+   ],
+   [
+    "kepler.transit",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.secondary",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "kepler.odd_even",
+    "info",
+    "None",
+    "not measured: Kepler and K2 never watched this star"
+   ],
+   [
+    "known.ffi_tce",
+    "info",
+    "0",
+    "no TESS-SPOC full-frame detection report for this star (MAST, fetched 2026-12-18T08:52:54Z)"
+   ]
+  ],
+  "overall": [
+   "fail",
+   "shape fits a V or a large body better (large-k dchi2 -17.4, V-minus-flat 1.5); dip is on Gaia DR3 888282322957045120 (G=16.7, 3.9\" away), not the target; Ruled out by Gaia: epoch scatter 18.16 km/s vs cut 8.4157"
+  ]
+ }
+}
