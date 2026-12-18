@@ -42,3 +42,14 @@ Data sources: ExoFOP TOI list, 8 Dec 2026 (shared cache); Gaia DR4 orbit file fr
 
 ## Suggested test improvements
 none
+
+## Follow-up on the five unexplained leads (Q-0143, 18 Dec 2026)
+**Result: none of the five survives. Three are ruled out, two could not be measured (neither counts as a pass).** DIPLO 0.20.1, own search on each star's light curve, then the cheap gates and `deep_tests_v17` without TRICERATOPS (`scripts/q0143_deep.py`, `data/q0143_deep.json`). The ADS literature look-up and TRICERATOPS were not run: unmeasured.
+| TOI | TIC | Result |
+|---|---|---|
+| 3312.01 | 332314607 | Ruled out: pixel test puts the dip on a faint neighbour (Gaia DR3 4037914126216469888, G=21.0, 4.9" away), not the target |
+| 991.01 | 7561203 | Ruled out: star density test fails (b 0.92) and Gaia radial-velocity scatter 8.65 km/s is above the 8.42 cut |
+| 5458.01 | 367434266 | Ruled out: V-shaped dip, pixel test puts it on a neighbour (G=16.7, 3.9" away), RV scatter 18.2 km/s |
+| 7923.01 | 347030355 | Unmeasured: density fit missing, pixel control not recovered, Gaia RUWE and companion flags raised. Stays a lead only |
+| 6658.01 | 292221593 | Unmeasured: our search finds no peak at 5.65 d (NASA's depth is only ~200 ppm, below what we detect here) |
+Note that 5458.01, called cleanest in the first slice, fails here. Tilt mismatch plus these results fits the earlier finding that mismatch stars are mostly false alarms. No new find.
