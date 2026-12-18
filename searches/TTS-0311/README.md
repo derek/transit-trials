@@ -43,3 +43,12 @@ Hunch, not a finding: if each of the 328 stars had a Jupiter-size companion on G
 
 ## Suggested test improvements
 None.
+
+## Follow-up on TIC 408249197 (Q-0144, 18 Dec 2026): ruled out as a planet-sized companion
+**Result: the dip is real and on this star, but it does not look like a planet crossing it. Two vetting tests fail, so the lead is Ruled out as a planet candidate. Most likely a grazing eclipse by a brown dwarf or small star, in line with Gaia's 46-Jupiter-mass minimum.** (DIPLO 0.20.1, `deep_tests_v17`, `scripts/s10_deep.py`, full output `data/deep_408249197.json`.)
+- **Failed: star density.** The transit shape reads the star as 0.62 of solar density; the star measured from Gaia and 2MASS is 0.17 (3.7 times off), with an impact parameter of 0.98 (a near-miss, edge-of-the-star crossing). A circular orbit does not explain it; an orbit with eccentricity of at least 0.41 would, and Gaia gives 0.70, so this alone is not decisive.
+- **Failed: shape.** A V shape or a large body fits better than a flat-bottomed planet transit (difference in fit -11.8). A V shape is what a grazing eclipse by a larger object looks like.
+- **Passed: pixel test.** The target is the best host (score 29.2), so the dip is not a neighbour's.
+- **Recorded only:** the split-half test passes (the dips repeat in held-out data, S/N 19.9 over 5 dips). LEO-Vetter flags a false positive. Gaia's RUWE is 2.52 (flagged: the star is not a clean single star).
+- **Not run:** TRICERATOPS (not needed once two tests fail; rule 5 covers survivors only) and the literature look-up. Both are unmeasured. Gaia, LAMOST and Kepler give no extra information for this sky position.
+- Tier: Ruled out as a planet candidate (an Unconfirmed signal only as a possible brown-dwarf or low-mass-star eclipse). No case opened.
