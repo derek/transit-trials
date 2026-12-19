@@ -73,8 +73,17 @@ def load_key():
     return key
 
 
+def api_enabled():
+    """Kill switch (Derek, 19 Dec 2026): no Console-credit calls unless PLATFORM_LLM_ON=1 is set."""
+    return os.environ.get('PLATFORM_LLM_ON', '').strip() == '1'
+
+
 def ask(system, user, purpose, max_tokens=8000):
     """One Haiku call. Returns the text. Raises on an API error (never counts an error as an answer)."""
+    if not api_enabled():
+        sys.stderr.write('Platform credit is OFF (Derek, 19 Dec 2026): no API call made. Write the text yourself and say so '
+                         'in the PR body, or set PLATFORM_LLM_ON=1 to turn it back on (docs/PLATFORM_CREDIT.md).\n')
+        sys.exit(5)
     try:
         import anthropic
     except ImportError:

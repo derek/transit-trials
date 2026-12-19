@@ -92,3 +92,11 @@ def test_queue_review_moves_change_only_priority_and_blocked_by(tmp_path):
     assert after['Q-0001']['blocked_by'].endswith('waits for a fix') and after['Q-0002']['blocked_by'] == ''
     assert {k: v['_body'] for k, v in after.items()} == bodies       # no text changed
     assert hq.problems(root) == []
+
+
+def test_api_call_refused_unless_switched_on(monkeypatch):
+    import pytest
+    monkeypatch.delenv('PLATFORM_LLM_ON', raising=False)
+    with pytest.raises(SystemExit) as e:
+        p.ask('s', 'u', 'test')
+    assert e.value.code == 5
