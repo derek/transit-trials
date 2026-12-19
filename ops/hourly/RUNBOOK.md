@@ -83,7 +83,8 @@ Then run `python3 tools/diplo_pin_bump.py nudge` (a few seconds). If a newer off
 open or running, it starts the pin-bump workflow, which GitHub's hourly schedule often skips (6 Dec 2026: 3 runs in
 23 hours). The pin only matters for CI and the scorecard now: this run already used the newest release.
 
-## 0c. Write-ups go through the Platform credit (Derek, 4 Dec 2026)
+## 0c. Write-ups go through the Platform credit (Derek, 4 Dec 2026) - OFF since 19 Dec 2026
+**Off (Derek, 19 Dec 2026):** the tool exits 5 without `PLATFORM_LLM_ON=1`. Skip the commands below, write the three pieces yourself (keep every number from the raw files) and say so in the PR body.
 The searching and judging stay in this session. The three pieces of prose a run writes (topic intro, search README,
 closing message) are drafted by Haiku on the Claude Platform credit, which does not use Derek's plan tokens:
 `pip install anthropic`, put every fact and number the text may use in one or more files (counts, the file each came

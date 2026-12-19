@@ -1,5 +1,9 @@
 # Claude-written text on the Platform credit
 
+> **OFF since 19 Dec 2026 (Derek).** `tools/platform_llm.py` makes no API call unless `PLATFORM_LLM_ON=1` is set; without it
+> it exits 5 and says so. Write-ups and the nightly queue review are then written in the session (plan tokens) or skipped.
+> To turn it back on, set `PLATFORM_LLM_ON=1` in the session's environment (or revert this note's PR).
+
 In plain words: the scheduled jobs used to spend Derek's plan tokens on two kinds of writing. Now Haiku
 (`claude-haiku-5-5`) does that writing through the Claude API, which is paid from the separate Claude Platform
 credit. Searching and vetting did not move: they still run in the scheduled sessions.
