@@ -7710,6 +7710,27 @@
   completeness: "Neighbour light, variable-star lists and literature were not re-checked this hour; 5 stars unmeasured. Source: searches/TTS-0285/data/classify.csv"
   source: searches/TTS-0285/
 
+- id: tts0318-hot-subdwarf-waves-2026-12-19
+  number: TTS-0318
+  name: Hot-subdwarf waves, part 2 (Q-0129)
+  date: 2026-12-19
+  kind: stars
+  status: done
+  intro:
+    what: A second look at six hot, small stars whose light rises and falls smoothly every few hours, this time with light curves we built ourselves from TESS images.
+    why: A wave like this can mean a close companion star, so measuring it shows which stars may be unlisted close pairs.
+    how: We fitted each wave sector by sector against control periods, checked for neighbours in Gaia, and folded one star at twice its period to see whether its two humps are equal; this is a classification run, not a planet search.
+  sample: 5 hot-subdwarf stars TTS-0285 could not measure, plus TIC 30989907 from that run
+  result: "4 of the 5 show a steady wave (TIC 235160288 stays unmeasured, too weak). TIC 30989907's two humps per 0.1477-day orbit are unequal in all 5 sectors, so it looks like a close pair (a lead, not a result). Two stars have bright neighbours and no pixel test was run. No planet candidate."
+  funnel:
+    - {label: Stars searched, n: 6, note: "5 unmeasured stars from TTS-0285 plus TIC 30989907"}
+    - {label: Waves seen steadily in own TESScut or QLP light curves, n: 4, note: "TIC 220490049, 54514785, 93734046, 455370684 (at twice the earlier period)"}
+    - {label: Too weak to measure, n: 1, note: "TIC 235160288"}
+    - {label: Unequal humps at twice the period, n: 1, note: "TIC 30989907, lead only"}
+    - {label: Planet candidates, n: 0, note: "not a planet search"}
+  completeness: "No pixel test for the two stars with bright neighbours (TIC 93734046, 455370684); VSX, ZTF and literature not re-checked. Source: searches/TTS-0318/data/persector.json"
+  source: searches/TTS-0318/
+
 - id: deep-tests-tic446886280-tts0288
   number: TTS-0288
   name: "TIC 446886280: does the 0.611-day dip survive the pixel test and LEO-Vetter?"
