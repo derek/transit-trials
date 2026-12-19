@@ -1,0 +1,38 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": {
+  "git_sha": null,
+  "pinned": "0.20.1",
+  "source": "pypi-latest",
+  "version": "0.21.0"
+ },
+ "git_dirty": true,
+ "git_sha": "99f0eb6972a9822718c408dd97cffbef71be4cb2",
+ "inputs": {
+  "searches/TTS-0318/data/classify.csv": "fb4a164c864186dd293c86f69029687e556a4a726223461aee030adabe3b3be6",
+  "searches/TTS-0318/data/persector.json": "38523d790a9a95ebbc6093bac5c82cab3fc7ae11ea26998cb12cee25634f3673",
+  "searches/TTS-0318/data/sample.csv": "8c4a55d84e73a5552a7acce193c804ca78ba50002000eef89f5005f312efb480"
+ },
+ "model": "claude-sonnet-5-5",
+ "note": "DIPLO 0.21.0 from PyPI (newest official; release commit unknown: derek/diplo unreadable on GitHub). Environment dependencies were upgraded by uv when installing it.",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.12",
+  "batman-package": "2.5.3",
+  "diplo": "0.21.0",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "pyyaml": "6.0.5",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.2"
+ },
+ "python": "3.13.18",
+ "utc": "2026-12-19T13:47:31Z"
+}
