@@ -5990,6 +5990,30 @@
     - {label: Planet candidates, n: 0, note: "the lead is a brown dwarf or small star, tier Unconfirmed signal"}
   completeness: "Fake Jupiter-size crossings lasting as long as Gaia's orbits predict (median 23 hours): 501 of 1,426 found (35%, 95% range 33-38%); 60% under 10 hours, 17% over 24 hours, so the longest orbits are poorly covered. Source: searches/TTS-0229/numbers.json, data/fakes.csv"
   source: searches/TTS-0229/README.md
+- id: gaia-wobble-dips-known-check
+  number: TTS-0320
+  name: "Do the lonely dips of three listed stars fit their Gaia wobble orbits? (Q-0113)"
+  date: 2026-12-19
+  kind: planets
+  sample: "3 stars already on a list (two CTOIs and HD 178911 B) with one lonely TESS dip each and a Gaia DR4 wobble orbit of 71 to 142 days"
+  result: "A labelled check of known objects, not a new claim. CTOI 13344668.01's dip falls 0.8 days from the crossing time our own fit of Gaia's positions allows and lasts as long as predicted (3.4 h seen, 3.8 h predicted); a random date would land that close 2.4% of the time. CTOI 155947147.01 is consistent but not decisive (3.0 days, 14%). HD 178911 B is not measured (the orbit fit hits its limit). Gaia's brightness readings show no second dip but cover only 36-49% of each orbit, so that is no test. No tier changes"
+  intro:
+    what: >-
+      Gaia saw these stars wobble as if an unseen companion tugs them, and TESS saw one lonely dip on each. If the dip is the
+      companion crossing the star, it must come when Gaia's orbit says the companion is in front, and last about as long as the orbit's speed implies.
+    why: >-
+      The stars are already listed, so this tests whether the method of matching a dip to a Gaia orbit gives sensible answers
+      before it is used on unlisted stars.
+    how: >-
+      We fitted Gaia's per-pass positions from scratch without looking at the dip time, then measured how far the dip falls from
+      the two moments per orbit when a crossing is allowed, and compared the crossing length.
+  funnel:
+    - {label: Stars checked, n: 3, note: "two CTOIs and HD 178911 B, all on lists; Gaia per-pass positions and brightness readings from ESA bulk files"}
+    - {label: Dip inside the allowed crossing time, n: 1, note: "CTOI 13344668.01 (0.8 d, random chance 2.4%); CTOI 155947147.01 is 3.0 d (14%): consistent, not decisive"}
+    - {label: Not measured, n: 1, note: "HD 178911 B: orbit fit hits its eccentricity limit and its dip is weak"}
+    - {label: Planet candidates, n: 0, note: "both CTOI companions are 63-76 Jupiter masses: brown dwarf or small star if dark"}
+  completeness: "Not a detection search: three stars chosen because they have a dip. With three looks, one fit at 2.4% happens by luck about 7% of the time. Gaia brightness readings cover 36-49% (CTOIs) and 93-95% (HD 178911 B, no useful limit) of each orbit's crossing times. Source: searches/TTS-0320/numbers.json"
+  source: searches/TTS-0320/README.md
 - id: oasis-which-star-2026-12-06
   number: TTS-0210
   name: "Oasis (TIC 331695337): which star makes the dip, and how deep is it really?"

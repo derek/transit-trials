@@ -1,0 +1,55 @@
+{
+ "calibration": {},
+ "command": [
+  "-"
+ ],
+ "diplo_release": null,
+ "gaia_data": "ESA bulk Parquet files (EpochAstrometryGoldenSample, EpochPhotometry), read 19 Dec 2026",
+ "git_dirty": true,
+ "git_sha": "99f0eb6972a9822718c408dd97cffbef71be4cb2",
+ "inputs": {
+  "searches/TTS-0320/data/epochs_1393703422831117824.parquet": "124cb66f106ea7345a8cd20b4e35dd4ffdcc76c1efd822073404ae45f9286897",
+  "searches/TTS-0320/data/epochs_2044341077844180736.parquet": "5dc75aa0efc69e93047e9688391f8f72b5e71258f50a7794c8b5a7c981b23f8b",
+  "searches/TTS-0320/data/epochs_2954369296952014976.parquet": "30e83a3bbddf2d64fabfb47d5097832ebe9f44c049b665e230f34ca3d3cc1a9c",
+  "searches/TTS-0320/data/fit_13344668.json": "0569e964d666f22e9fd75149552fcaca7468b2dc7c8ebeec167194b11ba19904",
+  "searches/TTS-0320/data/fit_155947147.json": "4ebee497cc82d3669dc44ac58db4092d8ed5316193dd7f1e6f6a106b93f9f154",
+  "searches/TTS-0320/data/fit_42812945.json": "b52f3400cbc87b70001b6804678b3f70845137e8b45c246e0742dec752e42c05",
+  "searches/TTS-0320/data/gaia_ep_1393703422831117824.parquet": "2516d0503e73e8997e7987f2ea5cccc906cab6d53f8dff7a4e53068b41d8d219",
+  "searches/TTS-0320/data/gaia_ep_2044341077844180736.parquet": "c76227f0fe6d231e4e4bca627273215ec467831c7b3373b1a9f26bf36d7518c2",
+  "searches/TTS-0320/data/gaia_ep_2954369296952014976.parquet": "e12227179ec81e02b046de9ad34ca793b1803d2e991f2c18db45e9b19c2ed1ba",
+  "searches/TTS-0320/data/gaia_phot_summary.json": "09b6705b0621b988c98f955acba6516d68d3ab6dbc4596ae67d8da3917b75e75",
+  "searches/TTS-0320/data/lc_13344668.npz": "76ea94de8373223b0d76d47c34690e8a044fb1c19b58b3cd56d454e4c7333ab5",
+  "searches/TTS-0320/data/lc_155947147.npz": "e71a08458fc0685ed331fa90b330d55bb2fe3853e6aeea6d9d6ec9780cb12711",
+  "searches/TTS-0320/data/lc_42812945.npz": "b5f53c8e91918fba1f932d8fed0c0769f0b235519042b5e35a32fd2ca2e43ad6",
+  "searches/TTS-0320/data/pred_t14.json": "e954abf72e954197c84633c149865512cfad8ff286852c4564f7cd6fb4a757a7",
+  "searches/TTS-0320/data/shape_13344668.json": "0c044cee5a91f9c93a0ad3e4933ad852378873bac49bc6f356128acdb70a6c4c",
+  "searches/TTS-0320/data/shape_155947147.json": "55d0ac5ff26b033ded72b108cca4b84ce66587983d4f1806aeaba8089f4fdc22",
+  "searches/TTS-0320/data/shape_42812945.json": "53ef5d1e1a0c3a7b4a98b01ecb15c8aa0495ebc0d1d05b1fecc5e3901463c56d",
+  "searches/TTS-0320/gaia_phot.py": "057ef259e13cde8e07e5e1073b895cfcd3cbe0dc8d62535fe6023ea4d4613f79",
+  "searches/TTS-0320/get_lc.py": "df063fe59dc96c648d1d3e490bc6fe82dcec7cfccfb9677b363ec3615e4096a6",
+  "searches/TTS-0320/pred_t14.py": "893535244a39a8cff9999be1c4d5b9d580b173fb8b41326247c85c633ca82e99",
+  "searches/TTS-0320/shape.py": "7e1572832a0fba02ebde1f7e0d978aadf3ead6c3bc743454bd57e9194facf966"
+ },
+ "model": "claude-sonnet-5-5",
+ "packages": {
+  "astropy": "8.0.3",
+  "astroquery": "0.4.11",
+  "batman-package": "2.5.3",
+  "diplo": "0.20.1",
+  "emcee": "3.1.6",
+  "leo-vetter": "1.2.0",
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.3",
+  "scipy": "1.18.1",
+  "triceratops": "1.1.0",
+  "wotan": "2.1.1"
+ },
+ "python": "3.13.18",
+ "sample": "3 listed stars with a lonely TESS dip and a Gaia DR4 wobble orbit (Q-0113)",
+ "unmeasured": [
+  "HD 178911 B orbit fit: eccentricity at limit 0.98"
+ ],
+ "utc": "2026-12-19T13:46:55Z"
+}
