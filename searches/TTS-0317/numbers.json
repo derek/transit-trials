@@ -1,0 +1,103 @@
+{
+ "source_files": [
+  "data/catalina_csdr2.csv",
+  "data/combined_dimming.csv",
+  "data/dl_EPOCH_PHOTOMETRY.csv",
+  "data/clock_shape.json"
+ ],
+ "dimmed_means": "0.3 magnitudes or more below normal on that night (median of the night)",
+ "surveys": {
+  "Catalina": {
+   "nights": 174,
+   "dimmed_nights": 55,
+   "first_year": 2005,
+   "last_year": 2016,
+   "deepest_night_mag": 5.13,
+   "deepest_light_lost_pct": 99.1
+  },
+  "Gaia": {
+   "nights": 39,
+   "dimmed_nights": 15,
+   "first_year": 2014,
+   "last_year": 2019,
+   "deepest_night_mag": 2.21,
+   "deepest_light_lost_pct": 86.9
+  },
+  "ZTF": {
+   "nights": 97,
+   "dimmed_nights": 24,
+   "first_year": 2018,
+   "last_year": 2025,
+   "deepest_night_mag": 3.17,
+   "deepest_light_lost_pct": 94.6
+  }
+ },
+ "catalina_baseline_mag": 14.829,
+ "nights_total": 310,
+ "dimmed_total": 94,
+ "span_years": 20.5,
+ "window": {
+  "period_days": 108.78,
+  "period_95": [
+   108.51,
+   109.0
+  ],
+  "centre_mjd": 59998.19,
+  "half_width_days": 22,
+  "inside": {
+   "nights": 114,
+   "dimmed": 65,
+   "frac": 0.57,
+   "frac95": [
+    0.478,
+    0.657
+   ]
+  },
+  "outside": {
+   "nights": 196,
+   "dimmed": 29,
+   "frac": 0.148,
+   "frac95": [
+    0.105,
+    0.204
+   ]
+  },
+  "fisher_p_one_sided": 1.1e-14,
+  "caveat": "the period was fitted on these same nights, so this split shows the size of the effect, not an independent test",
+  "cycles_sampled_inside": 41,
+  "cycles_dimmed_inside": 33,
+  "epoch_centre_shift_days": {
+   "2005-2010": 0.0,
+   "2011-2016": 0.5,
+   "2017-2025": -1.5
+  },
+  "next_windows": [
+   [
+    "16 Dec 2026",
+    "29 Jan 2027",
+    "07 Jan 2027"
+   ],
+   [
+    "04 Apr 2027",
+    "18 May 2027",
+    "26 Apr 2027"
+   ],
+   [
+    "21 Jul 2027",
+    "03 Sep 2027",
+    "12 Aug 2027"
+   ],
+   [
+    "07 Nov 2027",
+    "21 Dec 2027",
+    "29 Nov 2027"
+   ]
+  ]
+ },
+ "colour": {
+  "gaia_passes_dimmed": 19,
+  "A_BP_over_A_RP_median": 1.16,
+  "beta": 0.36,
+  "beta_note": "interstellar dust gives about 1.4; 0 is perfectly grey"
+ }
+}

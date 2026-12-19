@@ -8144,3 +8144,27 @@
     - {label: Passed every cheap vetting test, n: 0, note: "both new signals failed (odd-even difference; stray single dips)"}
   completeness: "Realistic fake planets (1-4 Earth radii, 1-30 days): found above the cutoff 10/10 (72-100%), also passed every cheap gate 9/10 (60-98%). Source: searches/TTS-0313/data/injections.json"
   source: searches/TTS-0313/README.md
+- id: veil-dr4-dimming-star-2026-12-10
+  number: TTS-0317
+  name: "Close look at a Sun-like star that fades deeply about every 109 days"
+  date: 2026-12-10
+  kind: stars
+  sample: "One star, Gaia DR4 728670102601913728 = TIC 165281735 (G 14.8, about 777 parsecs away), picked out of Gaia DR4 by the project lead"
+  result: "Deep, irregular fades (up to 99% of the light) on 94 of 310 nights in Catalina, Gaia and ZTF over 20.5 years, crowded into a window that returns every 108.78 days (95% range 108.51-109.00). The dimming is nearly grey and the star has warm infrared dust. No wobble from a heavy companion on that orbit. Case TTC-0046 (Veil), Unconfirmed signal; first forecast window 16 Dec 2026 to 29 Jan 2027"
+  intro:
+    what: >-
+      A close look at one Sun-like star that Gaia's fourth data release flags as variable, using every public survey
+      that has watched it: Gaia, ZTF, Catalina, WISE and TESS.
+    why: >-
+      Sun-like stars normally hold steady. One that loses most of its light for weeks at a time has something large and
+      dusty passing in front of it, and only a handful of such stars are known.
+    how: >-
+      We put the surveys on one brightness scale, night by night, looked for a repeating window in which the fades
+      happen, tested it on each stretch of years separately, measured the colour of the dimming and the infrared glow,
+      and used Gaia's position measurements to look for a heavy companion.
+  funnel:
+    - {label: Stars searched, n: 1, note: "Gaia DR4 728670102601913728, asked about by the project lead"}
+    - {label: Deep fades in more than one survey, n: 1, note: "94 of 310 nights faded by 0.3 magnitudes or more in Catalina, Gaia and ZTF, 2005-2025"}
+    - {label: Cases opened, n: 1, note: "TTC-0046 Veil, Unconfirmed signal"}
+  completeness: "A one-star exploration, not a search: no planted fakes and no upside-down run. The period was fitted on the same nights it is judged on; checks on separate stretches of years and a window chosen elsewhere support it. ASAS-SN and ATLAS light curves not measured. Source: searches/TTS-0317/numbers.json"
+  source: searches/TTS-0317/README.md
