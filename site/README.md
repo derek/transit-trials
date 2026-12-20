@@ -48,8 +48,6 @@ id: TIC 12345678            # the star's catalogue name (the folder is named aft
 name: TIC 12345678.01       # display name; ".01" for a candidate, never a "b"
 aka: HD 12345               # optional
 number: TTC-0007            # case number (Transit Trials Case), 4 digits, never reused; must match the folder name
-code_name: Ember            # one capitalised word, unique across cases; shown next to the catalogue id
-code_name_why: A small, cool red dwarf that glows faintly, like an ember.   # one plain sentence, shown under the name
 history:                    # verdict history, oldest first; the last entry must be the current verdict
   - {date: 2026-11-25, verdict: survives, why: "One plain sentence on what moved it."}
 versions:                   # case versions, oldest first (docs/VERSIONING.md); the build checks every rule
@@ -216,12 +214,12 @@ drifts and scattered light don't show as change. Eclipsing pairs and triples say
 noise, so only events you can see by eye get a movie. Run by hand (it needs MAST through the shared cache);
 the output is committed. The build refuses a `movie.json` whose files are missing.
 
-Planet-type cases (dip too small to see in one image) use `python3 site/tools/make_planet_movie.py <folder>` instead: it stacks every clean transit of one camera orientation and plays the stack with the brightness chart (`movie.json` has `stacked: true`, `detected`, `transits_stacked`, the pixel fade and its error). `--faint` ships the movie even when the stack misses its limits (the caption then says no dip is detectable, unless the stack still shows a fade of 5 sigma or more centred on the star, as for Outsize TTC-0036 with only 3 transits: then it says the dip shows but is not counted as a detection); `--scan-t0` finds a transit time from the images when none is on file. Rules: docs/PROCESS_GUIDE.md, "Case media".
+Planet-type cases (dip too small to see in one image) use `python3 site/tools/make_planet_movie.py <folder>` instead: it stacks every clean transit of one camera orientation and plays the stack with the brightness chart (`movie.json` has `stacked: true`, `detected`, `transits_stacked`, the pixel fade and its error). `--faint` ships the movie even when the stack misses its limits (the caption then says no dip is detectable, unless the stack still shows a fade of 5 sigma or more centred on the star, as for TIC 358943696 TTC-0036 with only 3 transits: then it says the dip shows but is not counted as a detection); `--scan-t0` finds a transit time from the images when none is on file. Rules: docs/PROCESS_GUIDE.md, "Case media".
 
-Movies so far (28 Nov 2026; Derek asked for one wherever possible): Graze, Metronome, Stowaway, Jitter,
-Trinity, Carousel, Waltz, Anchor, Beacon. The commands are in each `movie.json`. Every other case's dip is
-too shallow in a single TESS pixel (Ember's 2.9% transit fades its pixel by about 1%, under the frame noise;
-Mask's eclipse by 1.4%).
+Movies so far (28 Nov 2026; Derek asked for one wherever possible): TIC 53820968, HD 34001, TIC 64143368, EBLM J0629-67,
+TIC 167304040, TIC 300560295, TIC 237290473, BD+70 1123, HD 160861. The commands are in each `movie.json`. Every other case's dip is
+too shallow in a single TESS pixel (TIC 38699429's 2.9% transit fades its pixel by about 1%, under the frame noise;
+TOI-924's eclipse by 1.4%).
 
 ### charts.json
 
@@ -329,4 +327,4 @@ Re-run it with the `ExoMiner second opinion` workflow (Actions tab), which retur
 
 ## Share cards
 
-Links to the site preview with a picture (Open Graph and Twitter cards, 1200 x 630). `site/social.py` draws them at build time with Pillow from the same data as the pages: one default card, one per case (code name, catalogue id, tier, headline) and one per search, written to `social/` in the built site. A new case or search gets its card with no extra step. The meta tags are in `templates/base.html`; the site address they use is `url` in `content/site.yaml`. Fonts are Inter (SIL Open Font License) in `site/social/fonts/`.
+Links to the site preview with a picture (Open Graph and Twitter cards, 1200 x 630). `site/social.py` draws them at build time with Pillow from the same data as the pages: one default card, one per case (catalogue name, case number, tier, headline) and one per search, written to `social/` in the built site. A new case or search gets its card with no extra step. The meta tags are in `templates/base.html`; the site address they use is `url` in `content/site.yaml`. Fonts are Inter (SIL Open Font License) in `site/social/fonts/`.

@@ -17,7 +17,7 @@ The misses cluster on star finds (binaries, triples, subdwarfs), where "already 
 
 - About 1 in 5 citations from the leading deep-research products does not support the claim it is attached to ([DeepResearch Bench, Du et al. 2025](https://arxiv.org/abs/2506.11763)), and 3-13% of cited web addresses never existed ([Rao et al. 2026](https://arxiv.org/abs/2604.03173)).
 - Novelty verdicts from language models flip with the wording of the prompt: up to 52.6 points of accuracy and a quarter to a third of verdicts ([Sternlicht et al. 2026](https://arxiv.org/abs/2610.02022)).
-- An astronomy literature assistant that reads abstracts only found 29% of the relevant papers in its top 50 ([pathfinder, Iyer et al. 2024](https://arxiv.org/abs/2408.01556)); the Carousel prior work was in paper text and tables.
+- An astronomy literature assistant that reads abstracts only found 29% of the relevant papers in its top 50 ([pathfinder, Iyer et al. 2024](https://arxiv.org/abs/2408.01556)); the TIC 300560295 prior work was in paper text and tables.
 - Professional TESS teams (TFOP, Planet Hunters TESS, the T16 Planet Hunt, the TESS eclipsing-binary catalogues) define "new" by catalogue lists and describe no systematic literature search; none uses an AI literature agent as a check. Even the lists miss things: 18 of Planet Hunters TESS's 90 "new" candidates were already NASA detections ([Eisner et al. 2021](https://arxiv.org/abs/2011.13944)).
 - Multi-agent research uses about 15 times the tokens of a chat ([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)).
 

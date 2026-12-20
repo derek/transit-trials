@@ -1,4 +1,4 @@
-# TTC-0032 Chorus: TIC 470124714
+# TTC-0032: TIC 470124714
 
 **Result (Vetted): Vetted. Every test we can run passed: the 2.1-year timing orbit is far above the noise in the star's own data, both kinds of eclipse move together, a fit to the first 70% of the eclipses predicted the rest, Gaia DR3 sees a curving path, and the pixel test puts the eclipses on this star. Nobody has weighed the stars.**
 

@@ -1,4 +1,4 @@
-# TOI-1434.01 (TIC 138588540, case TTC-0040, "Stutter"): an Unconfirmed signal
+# TOI-1434.01 (TIC 138588540, case TTC-0040, "TOI-1434.01"): an Unconfirmed signal
 
 **Result:** the dips are real, but two of the six arrive 3 to 4 hours late. Every test that folds the dips on one
 steady schedule stumbles on that, so our toolkit ruled it out automatically, and we can't vet it properly yet. We call
@@ -73,12 +73,12 @@ that planet is, and we found no dips of its own.
 3. **The dip length now fits the star.** With each dip at its own time, the dip's length reads the star's density as
    2.2 times the Sun's (range 1.1-2.8), matching the 2.4 measured. The earlier density failure came from smearing the
    late dips. This is information only: our frozen density test still runs on the fold.
-4. **No second planet's dips.** With Stutter's dips blanked out, the search finds nothing above this star's chance
+4. **No second planet's dips.** With TOI-1434.01's dips blanked out, the search finds nothing above this star's chance
    level (best: a 3.34-day, about 100 ppm signal at 10.0 against a cutoff of 12.0). Fake planets planted the same way
    were found at 2.5 Earth radii with 15- and 20-day orbits, but not at 45 or 60 days, and not at 1.5 Earth radii.
 5. **Which orbits the timing allows.** A tug from a planet near a simple orbit ratio makes the dip times swing back
    and forth slowly. Many swing lengths fit five or six points, so the second planet could sit near 14-16 days or
-   19-21 days (inside Stutter's orbit), or near 42-48 or 54-64 days (outside), among others. A transiting inside one of
+   19-21 days (inside TOI-1434.01's orbit), or near 42-48 or 54-64 days (outside), among others. A transiting inside one of
    2.5 Earth radii or more would probably have shown its own dips; an outside one, or one that doesn't cross the
    star, is open.
 

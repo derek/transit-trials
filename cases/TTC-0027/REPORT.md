@@ -1,4 +1,4 @@
-# BD+70 1123 (TIC 255921197, "Anchor"): eclipses that run 10 minutes early and late on a 2.8-year cycle
+# BD+70 1123 (TIC 255921197, "BD+70 1123"): eclipses that run 10 minutes early and late on a 2.8-year cycle
 
 **Status: unconfirmed signal.** A third star is the likely cause. The timing orbit is measured and the pixel test puts the eclipses on this star, but the third star's light has not been checked.
 

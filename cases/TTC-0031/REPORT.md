@@ -1,4 +1,4 @@
-# TTC-0031 Cinder: TIC 399694500
+# TTC-0031: TIC 399694500
 
 **Result (Unconfirmed signal): Unconfirmed signal, held back until Gaia DR4 checks it: the timing passed only after a fix to the timing step that we made after seeing the first run. The eclipses keep time with Gaia's independently measured 612-day orbit, and the pixel test puts them on this star. Which object in Gaia's orbit is the eclipsing pair is not settled.**
 

@@ -70,7 +70,7 @@ KINDS = _ENUM['kind']
 # weak = Weak candidate, lead = Unconfirmed signal, convicted = Ruled out.
 VERDICTS = _ENUM['verdict']
 VETTED = ('strong', 'survives')         # passed every vetting test
-# Outside the ladder: a system already measured and published by others, shown for what it is (Quartet, 29 Nov 2026).
+# Outside the ladder: a system already measured and published by others, shown for what it is (TYC 74-1254-1, 29 Nov 2026).
 ESTABLISHED = 'established'
 OUTCOMES = _ENUM['outcome']
 ORIGINS = _ENUM['origin']            # who first reported the signal
@@ -324,13 +324,13 @@ def validate_case(c, path, tests):
         need(pub.get('go_ahead'), 'an archived, submitted or published case needs go_ahead: the date Derek approved sending it out')
     if pub['state'] in ('archived', 'published'):
         need(re.match(r'https://\S+$', str(pub.get('url', ''))), f'a {pub["state"]} case needs an https url')
-    # Case number and code name: every case has both (AGENTS.md, "Where things go").
+    # Case number: every case has one (AGENTS.md, "Where things go").
     # A new case gets them from `python3 site/tools/new_case_ids.py`.
     fix = ' (run: python3 site/tools/new_case_ids.py)'
     need(re.fullmatch(r'TTC-\d{4}', str(c.get('number', ''))), 'number must look like "TTC-0001"' + fix)
-    cn = c.get('code_name')
-    need(isinstance(cn, str) and re.fullmatch(r'[A-Z][a-z]{2,15}', cn),
-         'code_name must be one capitalised word of 3-16 letters, such as "Ember"' + fix)
+    # Nicknames and code names are not used anywhere (Derek, 20 Dec 2026): a case is its catalogue id and case number.
+    need('code_name' not in c and 'code_name_why' not in c,
+         'code_name and code_name_why are retired: refer to a case only by its catalogue id and case number')
     # Verdict history: oldest first, each step dated and explained, ending on the current verdict.
     hist = c.get('history')
     need(isinstance(hist, list) and hist, 'history needs at least one entry: {date, verdict, why}' + fix)
@@ -366,7 +366,7 @@ def validate_case(c, path, tests):
         need(c['kind'] in ('planet-candidate', 'single-transit'), 'a weak candidate must be a planet candidate')
         need(any(t['outcome'] in ('fail', 'caveat') for t in c['tests']),
              'a weak candidate must show the test it fails or only just passes')
-    # The status line must not name a higher step than the verdict (Ember's said "Strong candidate" while Vetted).
+    # The status line must not name a higher step than the verdict (TIC 38699429's said "Strong candidate" while Vetted).
     need(c['verdict'] == 'strong' or 'strong candidate' not in c['status_line'].lower(),
          'status_line says "strong candidate" but the verdict is not strong')
     if c['verdict'] == ESTABLISHED:
@@ -544,7 +544,7 @@ def case_map(groups):
             ra, dec = math.radians(r['ra']), math.radians(r['dec'])
             v = (math.cos(dec) * math.cos(ra), math.cos(dec) * math.sin(ra), math.sin(dec))
             x, y, z = (sum(m * a for m, a in zip(row, v)) * d_ly for row in _ICRS_TO_GAL)
-            stars.append({'n': c['number'], 'name': c['code_name'], 'id': c['id'], 'href': f'cases/{c["slug"]}/',
+            stars.append({'n': c['number'], 'name': c['name'], 'id': c['id'], 'href': f'cases/{c["slug"]}/',
                           'g': g['id'], 'kind': c['kind_label'], 'ly': round(d_ly), 'xyz': [round(x, 1), round(y, 1), round(z, 1)]})
     return {'stars': stars, 'missing': missing}
 
@@ -560,7 +560,7 @@ def load_cases(site, tests):
             raise SchemaError(f'site/content/art.yaml: "{k}" needs a source that is a file in its case folder')
     for path in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml'))):
         c = load_yaml(path)
-        for key in ('code_name', 'number'):
+        for key in ('number',):
             clash = [o['id'] for o in cases if c.get(key) and str(o.get(key, '')).lower() == str(c[key]).lower()]
             if clash:
                 raise SchemaError(f'{path}: {key} "{c[key]}" is already used by {clash[0]}')
@@ -1415,7 +1415,7 @@ def starter_package(c, site):
                 (files.__setitem__(f'case/{rel}', full) if os.path.getsize(full) <= PKG_MAX_FILE else skipped.append(rel))
     for src in (c['tri'] or {}).get('sources', []):          # the score files, wherever they live
         files[f'scores/{os.path.basename(src)}'] = os.path.join(ROOT, src)
-    base = f'{c["number"]}-{c["code_name"]}-{c["id"].replace(" ", "")}'
+    base = f'{c["number"]}-{c["id"].replace(" ", "")}'
     gh = site['repo']
     tri = c['tri']
     score_lines = []
@@ -1425,7 +1425,7 @@ def starter_package(c, site):
         score_lines.append(f'- Last updated: {c["scores_updated"]}. Raw runs are in `scores/`.')
     steps = [f'- ({site["follow_up"][s["who"]]["label"]}) {s["what"]}' for s in c['follow_steps']] or ['- None: this case is ruled out.']
     readme = '\n'.join([
-        f'# {c["number"]} {c["code_name"]}: {c["name"]}',
+        f'# {c["number"]}: {c["name"]}',
         '',
         f'**Status: {c["verdict_info"]["label"]}.** {c["status_line"]}',
         '',
@@ -2249,7 +2249,7 @@ def build():
             t['read'] = t.get('read') or f'{max(1, round(words / 200))} min read'
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(html)
-    index = [{'number': c['number'], 'code_name': c['code_name'], 'id': c['id'], 'name': c['name'], 'kind': c['kind'], 'verdict': c['verdict'],
+    index = [{'number': c['number'], 'id': c['id'], 'name': c['name'], 'kind': c['kind'], 'verdict': c['verdict'],
               'headline': c['headline'], 'url': f'cases/{c["slug"]}/'} for c in cases]
     with open(os.path.join(OUT, 'cases.json'), 'w', encoding='utf-8') as fh:
         json.dump(index, fh, indent=1)

@@ -1,4 +1,4 @@
-# TTC-0045 Encore: TIC 144818726
+# TTC-0045: TIC 144818726
 
 **Result: an Unconfirmed signal, and not a planet. This Sun-like star dimmed by 0.95% for 4.2 hours in TESS (1 March
 2021) and by the same amount in Gaia's own brightness readings 17 orbits earlier (5 September 2017). The spacing,

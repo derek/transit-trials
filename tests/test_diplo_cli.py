@@ -95,4 +95,4 @@ def test_case_yaml_matches_the_site_schema(tmp_path):
     cfg = _config.load(os.path.join(os.path.dirname(__file__), '..', 'rules', 'tt-quick.yaml'))
     cli._case_yaml(str(tmp_path), 278139343, sig, '2026-11-28', cfg)
     probs = site_build.schema_problems(yaml.safe_load(open(tmp_path / 'case.yaml')))
-    assert sorted(probs) == ['missing required field "code_name"', 'missing required field "number"'], probs
+    assert sorted(probs) == ['missing required field "number"'], probs

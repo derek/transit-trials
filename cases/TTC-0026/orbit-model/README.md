@@ -1,6 +1,6 @@
-# Waltz's third star: an orbit from eclipse timing, and forecasts for Gaia DR4 (29 Nov 2026)
+# TIC 237290473's third star: an orbit from eclipse timing, and forecasts for Gaia DR4 (29 Nov 2026)
 
-**Result:** the third star in Waltz (TIC 237290473) circles the eclipsing pair every **1,338 days** (3.66
+**Result:** the third star in TIC 237290473 circles the eclipsing pair every **1,338 days** (3.66
 years; 1,329 to 1,347, 95% range) on a slightly oval orbit (eccentricity 0.27 to 0.32). The light-travel swing is
 ±7.64 minutes, so the third star weighs at least **0.50 to 0.61 Suns** for a pair of 1.0 to 1.35 Suns (not
 weighed). Re-making Gaia DR3's curved path from this orbit matches what Gaia measured if the third star is an
@@ -9,7 +9,7 @@ made from scratch on the eclipses before mid-2023 picked a shorter orbit (840 da
 eclipses by about 25 minutes, so the orbit rests on the full 2020-2024 data. Forecasts for Gaia DR4, written
 before its release on 2 Dec 2026, are in [`../case.yaml`](../case.yaml) (prediction P1).
 
-The same scripts were run for **Beacon** (HD 160861, TIC 233193944): results in
+The same scripts were run for **HD 160861** (HD 160861, TIC 233193944): results in
 [`../../TTC-0028/orbit-model/README.md`](../../TTC-0028/orbit-model/README.md).
 
 Numbers below are recomputed from the files in `data/` (all of them gathered in `data/headline.json` by
@@ -22,18 +22,18 @@ committed): `T3_WORK=/tmp/t3 python3 getlc.py waltz`, and so on. Each script tak
 
 | Step | Script | Output (in each star's `orbit-model/data/`) |
 |---|---|---|
-| 1 | `getlc.py` | every TESS light curve through `lccache`: 2-minute SPOC first, then TESS-SPOC full-frame (Beacon's 2019-20 sectors at 30 minutes), QLP only if nothing else (`lightcurve_sources.json`). Waltz: 25 sectors; Beacon: 28 plus 6 full-frame. No sector after 86 (Dec 2024) exists for either star |
+| 1 | `getlc.py` | every TESS light curve through `lccache`: 2-minute SPOC first, then TESS-SPOC full-frame (HD 160861's 2019-20 sectors at 30 minutes), QLP only if nothing else (`lightcurve_sources.json`). TIC 237290473: 25 sectors; HD 160861: 28 plus 6 full-frame. No sector after 86 (Dec 2024) exists for either star |
 | 2 | `times.py` | the period check first (`period_check.json`: odd against even eclipse depths, and the second eclipse's phase), then a template of each kind of eclipse from the 2-minute data (`template_main.csv`, `template_second.csv`) and one time per eclipse (`eclipse_times.csv`): free time shift, depth scale and straight baseline; 30-minute data smeared by the exposure; two passes; points more than 5 scatters from a running median dropped |
 | 3 | `fit.py` | the light-travel orbit (`ltte.py`, the Irwin model) fitted to every time: schedule, offset of the second eclipses, outer period, closest-pass time, swing, eccentricity and angle, plus an extra error term. Least squares from 40 starting periods x 36 starts, then emcee (40 walkers, 6,000 steps). Also a fixed schedule and a steadily changing period (`fit_full.json`, `posterior_full.csv`) |
 | 4 | `fit.py --before 3100 --tag holdout`, `holdout_eval.py` | hold-out: the same fit from scratch on the eclipses before BTJD 3100 (mid-2023) only, scored on the later ones (`fit_holdout.json`, `posterior_holdout.csv`, `holdout.json`) |
 | 5 | `shape.py` | two-sphere eclipse model fitted to the templates, with extra light held at 0 to 0.8 (`shape.json`) |
-| 6 | `gaia.py` | Gaia DR3 back-check and DR4 forecast (`gaia_forecast.json`); `gaia_p2scan.py` for Beacon (`gaia_dr3_period_scan.csv`). Gaia's look times and scan angles from GOST (`gost_looks_waltz_beacon.csv`) |
+| 6 | `gaia.py` | Gaia DR3 back-check and DR4 forecast (`gaia_forecast.json`); `gaia_p2scan.py` for HD 160861 (`gaia_dr3_period_scan.csv`). Gaia's look times and scan angles from GOST (`gost_looks_waltz_beacon.csv`) |
 | 7 | `figs.py` | `figures/timing_model.png`, and the timing forecast to 2030 (`forecast_timing.csv`, against the schedule in `forecast_schedule.json`) |
 | 8 | `make_sim.py` | the orbit player's data (`../orbit-sim.json`, `best_fit_named.json`) |
 | 9 | `collect.py` | every quoted number (`headline.json`) |
 | 10 | `record.py` | one row per test in the shared verdicts table |
 
-## Waltz in numbers
+## TIC 237290473 in numbers
 
 - **Period check** (`period_check.json`): odd and even eclipses 23.74% and 23.72% deep (0.15 sigma apart); a
   different, 7% deep eclipse sits between them. The 0.8324161-day period stands.

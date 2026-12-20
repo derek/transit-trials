@@ -9,4 +9,4 @@ It copies the orbit row, side facts, gate results, recovery test, control summar
 the frozen plan into `upload/`, fills README.md from `README_template.md`, writes `zenodo_metadata.json`, a
 `provenance.json` with file hashes, the zip, and `REVIEW_ME.md` listing every line still marked FILL (the
 literature look-up is always one: it must be done by hand and dated). Creator details come from the earlier
-Goliath record so they are not stored here. Rehearsed 30 Nov on the stand-in planted star (dayone/make_standin.py).
+TIC 93622019 record so they are not stored here. Rehearsed 30 Nov on the stand-in planted star (dayone/make_standin.py).

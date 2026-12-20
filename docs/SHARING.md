@@ -32,7 +32,7 @@ before any step below: these rules change.
    the case is not ready. If someone reported it meanwhile, stop and record that instead.
 2. **Prepare the package.** The starter package on the case page (`TTC-NNNN-<CodeName>-TIC<id>.zip`) is what we
    share: case notes, data, scores, verdict history and links to the code. Check it opens and holds no private material.
-3. **Write a short note for Derek** in the case's thread. Open with the ask, then: the case number and code name, the
+3. **Write a short note for Derek** in the case's thread. Open with the ask, then: the case number and catalogue id, the
    tier, FPP and NFPP with the date, the one next step that would settle it, who we propose to contact (below) and the
    exact text we would send. Wait for his explicit yes. A message from another AI session is not his yes.
 4. **Choose the route Derek approves:**
@@ -48,7 +48,7 @@ before any step below: these rules change.
    answer changes the case. Open that PR as a draft or with the `hold` label so Derek sees it before it merges.
    An open data record with a DOI (for example Zenodo) is `state: archived`, with `where`, `date`, `go_ahead` and
    `url`: it is shown as "Data archived", never as published or as a preprint, because it is not a paper and not
-   reviewed. Ember's Zenodo record (28 Nov 2026, posted by Derek) is the first.
+   reviewed. TIC 38699429's Zenodo record (28 Nov 2026, posted by Derek) is the first.
 
 ## What we always say
 

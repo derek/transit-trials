@@ -1,4 +1,4 @@
-# TOI-2265.01 (TIC 310231275, Mimic): a NASA candidate whose dip keeps time with the star's own rhythm
+# TOI-2265.01 (TIC 310231275, TOI-2265.01): a NASA candidate whose dip keeps time with the star's own rhythm
 
 *Vetting of public data, 2 December 2026. Done by Claude (model `claude-opus-5-5`) for the project lead, as one of
 five long-undecided NASA candidates taken through the full case process before Gaia's fourth data release.

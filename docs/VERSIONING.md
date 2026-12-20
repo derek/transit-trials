@@ -28,7 +28,7 @@ starts a release even without a method file change).
 archives a release only if this repository is switched on in Zenodo's GitHub settings, and it is off (Derek,
 28 Nov 2026). Switching it on makes every later release a permanent public record that cannot be deleted, so only
 Derek does it, for example just before a release worth citing. Zenodo would read the record's title, authors and
-licence from `.zenodo.json`. Ember's separate Zenodo data record is not affected.
+licence from `.zenodo.json`. TIC 38699429's separate Zenodo data record is not affected.
 
 ## 2. A version on every case: 1.0, 1.1, 2.0 ...
 
@@ -64,6 +64,6 @@ The build refuses a case that breaks any of these rules. `python3 site/tools/new
 its first version, 1.0, with the latest released method version.
 
 A case version is not the same as a release: a case can move from 1.0 to 1.1 between two releases, and many
-releases can pass with a case staying at 1.0. A Zenodo record of one case (Ember's, for example) carries that
+releases can pass with a case staying at 1.0. A Zenodo record of one case (TIC 38699429's, for example) carries that
 case's version, so when the case changes, a new version of the Zenodo record can be uploaded under the same
 record, with Derek's go-ahead.

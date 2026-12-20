@@ -1,4 +1,4 @@
-# Jitter, TIC 167208380 (EBLM J0629-67): a tight triple star
+# EBLM J0629-67, TIC 167208380 (EBLM J0629-67): a tight triple star
 
 **Status: survives. On 28 Nov 2026 we measured the third star's orbit: 907 days, about 0.83 Suns.** The 2017 velocity paper hinted at a third body; this is the first measurement of it.
 

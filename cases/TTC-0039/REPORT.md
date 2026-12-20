@@ -1,4 +1,4 @@
-# Limbo (TOI-173.01, TIC 270341214): Weak candidate
+# TOI-173.01, TIC 270341214: Weak candidate
 
 **Result: TOI-173.01 is a Weak candidate.** The dip is real and on the target. Gaia's speed measurements rule out a
 small star orbiting the target, and the false-positive score is low (TRICERATOPS FPP 0.19%, mean of 20 runs). But
@@ -28,7 +28,7 @@ significant RV variation (Suspected Diluted EB?)". In 2024 NASA added a second, 
    came out outside their cutoffs: size (8.8 Earth radii against 8), flat between dips (7.1 against 3), and one dip
    carrying 47% of the signal (against 30%). DIPLO therefore stopped before its deep tests.
 2. **Deep tests and TRICERATOPS anyway** (`scripts/deep_spoc.py`, output `data/deep_spoc.json`). The 8 Earth radii
-   size cutoff is built for small-planet hunts, so, as for Goliath (TTC-0023) and Outsize (TTC-0036), we ran DIPLO's
+   size cutoff is built for small-planet hunts, so, as for TTC-0023 and TTC-0036, we ran DIPLO's
    unchanged deep tests (`deep_tests_v8`) and 20 TRICERATOPS runs.
 3. **Each dip measured on its own** in the uncleaned light curves (`scripts/per_dip.py`, `data/per_dip.json`).
 4. **LEO-Vetter's own messages** (`scripts/leo_detail.py`, `data/leo_detail.json`), to see which flag it raised.
@@ -76,8 +76,8 @@ but cannot replace them. Unless a test is re-run with a frozen, scorecard-checke
 
 ### Tier
 
-The project's rule file (`rules/gauntlet.yaml`) would call any quick-test failure ruled out. As for Goliath and
-Outsize, we treat the size cutoff as a small-planet triage line and judge the case on all the evidence. A planet on
+The project's rule file (`rules/gauntlet.yaml`) would call any quick-test failure ruled out. As for TIC 93622019 and
+TIC 358943696, we treat the size cutoff as a small-planet triage line and judge the case on all the evidence. A planet on
 the target remains the likeliest explanation. Gaia rules out a star orbiting it, sharp images rule out bright
 neighbours, and the TRICERATOPS score is low. But four standard tests fail, so it is a **Weak candidate**, not
 Vetted. It cannot be a Strong candidate while any test fails, whatever the FPP.

@@ -76,7 +76,7 @@ def test_null_tic_rules():
 
 def test_used_stars_include_repo_cases_and_blind_sample():
     used = fs.union(fs.used_tics(verdicts=None))
-    assert 38699429 in used                                                      # Ember, a case
+    assert 38699429 in used                                                      # TIC 38699429, a case
     blind = [int(r['tic']) for r in csv.DictReader(open(fs.BLIND_SAMPLE))]
     assert set(blind) <= used
     # the answer key itself is the pool, not a use: a held-out TOI named only there stays eligible

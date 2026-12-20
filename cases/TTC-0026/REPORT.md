@@ -1,4 +1,4 @@
-# TIC 237290473 ("Waltz"): an eclipsing pair with a probable third star on a 3.6-year orbit
+# TIC 237290473: an eclipsing pair with a probable third star on a 3.6-year orbit
 
 **Status: vetted.** A third star is the likely cause. Its orbit, fitted to every eclipse time, is 3.66 years, and Gaia's curved path agrees with it; the pixel test puts the eclipses on this star. The pair has not been weighed.
 

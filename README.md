@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://derek.io/transit-trials/"><img src="docs/readme/hero.jpg" alt="Three panels: a ground photo of the faint red dwarf nicknamed Ember, the same patch of sky as NASA's TESS satellite sees it in coarse pixels, and an artist's impression of what the candidate might look like next to Earth (its look is imagined)." width="100%"></a>
+  <a href="https://derek.io/transit-trials/"><img src="docs/readme/hero.jpg" alt="Three panels: a ground photo of the faint red dwarf TIC 38699429, the same patch of sky as NASA's TESS satellite sees it in coarse pixels, and an artist's impression of what the candidate might look like next to Earth (its look is imagined)." width="100%"></a>
 </p>
 
 <h1 align="center">Transit Trials</h1>

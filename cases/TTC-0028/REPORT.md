@@ -1,4 +1,4 @@
-# HD 160861 (TIC 233193944, "Beacon"): a bright, known binary whose eclipses reveal a third star
+# HD 160861 (TIC 233193944, "HD 160861"): a bright, known binary whose eclipses reveal a third star
 
 **Status: vetted.** A third star is the likely cause, and the pixel test puts the eclipses on this star. Its orbit, fitted to every eclipse time, is very oval and about 8.7 years long; Gaia's curved path prefers about 7.5 years.
 

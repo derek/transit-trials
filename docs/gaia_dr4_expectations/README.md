@@ -6,25 +6,25 @@ not write it. Nobody in the project has seen DR4. (Ledger line: Gaia focus A1.)
 
 What was added (each case's `predictions:` block in `case.yaml`; numbers in `cases/TTC-NNNN/predictions/gaia_dr4.json`):
 
-- **Planet candidates** (Duet, Marathon, Scorch, Solo, Pebble, Shadow, Blaze, Coinflip, Dusk, Outpost, Goliath,
-  Sprint): Gaia DR4 should list *no* orbit at the dip's period (or twice it) with a speed swing as large as a
+- **Planet candidates** (TOI-7930.02, TOI-7673.01, TOI-7900.01, TIC 193980106, TOI-7552.01, TOI-7879.01, TOI-7737.01, TOI-7871.01, TOI-7766.01, TIC 402710280, TIC 93622019,
+  TIC 445886244): Gaia DR4 should list *no* orbit at the dip's period (or twice it) with a speed swing as large as a
   companion star of 0.08 Suns would cause. A planet up to 13 Jupiter masses moves its star by at most 44
-  micro-arcseconds (Solo, Outpost) and swings its speed by at most 2.6 km/s, below what Gaia can see. No orbit
+  micro-arcseconds (TIC 193980106, TIC 402710280) and swings its speed by at most 2.6 km/s, below what Gaia can see. No orbit
   fits a planet but does not prove one.
-- **Dimming during a dip** for the four candidates deep enough that one Gaia snapshot can see it (Blaze, Dusk,
-  Goliath, Sprint; Solo's period is unknown so it is left out): the expected depth in Gaia's band and the
+- **Dimming during a dip** for the four candidates deep enough that one Gaia snapshot can see it (TOI-7737.01, TOI-7766.01,
+  TIC 93622019, TIC 445886244; TIC 193980106's period is unknown so it is left out): the expected depth in Gaia's band and the
   per-snapshot noise. Which snapshots fall inside a dip is a separate job (Gaia focus A2,
   `discovery-gaia-dr4/n6_windows.csv` in the project files). The other candidates' dips (0.04% to 0.21%) are
   smaller than one snapshot's noise (0.10% to 0.22%), so no dimming forecast was made for them.
-- **Eclipsing pairs and triples**: Graze and Stowaway (no third star; speed orbit at the eclipse period; for
-  Stowaway, a 0.38-0.50 mag fade in eclipse), Jitter (the 18.3-day speed orbit again plus a non-single-star
-  path), Sway (non-single-star path, RUWE far above 1.4), Mask (the 12.12-day speed orbit again).
-  Graze, Stowaway, Jitter and Solo repeat what `discovery-gaia-dr4/companion_predictions.md` (project files)
+- **Eclipsing pairs and triples**: TIC 53820968 and TIC 64143368 (no third star; speed orbit at the eclipse period; for
+  TIC 64143368, a 0.38-0.50 mag fade in eclipse), EBLM J0629-67 (the 18.3-day speed orbit again plus a non-single-star
+  path), TOI-1425 (non-single-star path, RUWE far above 1.4), TOI-924 (the 12.12-day speed orbit again).
+  TIC 53820968, TIC 64143368, EBLM J0629-67 and TIC 193980106 repeat what `discovery-gaia-dr4/companion_predictions.md` (project files)
   already said on 26 Nov; those carry `first_stated`.
 
-Trinity: the 28 Nov note said no wobble prediction was possible, because the third star's light is not known well
+TIC 167304040: the 28 Nov note said no wobble prediction was possible, because the third star's light is not known well
 enough to forecast a loop size. On 2 Dec 2026 (before the release) a weaker, checkable one was added as case P3: DR4
-again lists an acceleration or long orbit for the star. Metronome, Carousel and Ember already had their Gaia
+again lists an acceleration or long orbit for the star. HD 34001, TIC 300560295 and TIC 38699429 already had their Gaia
 predictions. Older forecasts that a later one replaced are listed in [SUPERSEDED.md](SUPERSEDED.md).
 
 ## How the numbers were made

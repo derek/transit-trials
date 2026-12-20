@@ -56,6 +56,6 @@ Ruled out (docs/PROCESS_GUIDE.md).
 `tests/scorecard_baseline.json`): known TOIs kept, planted fake planets found, false alarms on upside-down light
 curves, and the settled-TOI answer key, including the long-period lines added on 27 Nov 2026.
 
-**Cases.** Every case starts at case version 1.0 with this release as its method version. Ember (TTC-0007) case
+**Cases.** Every case starts at case version 1.0 with this release as its method version. TTC-0007 case
 version 1.0 is the record Derek archived on Zenodo on 28 Nov 2026 (DOI 10.5281/zenodo.24621292); the same day it
 was promoted to Strong candidate with the same numbers, which is its case version 2.0.

@@ -1,4 +1,4 @@
-# TTC-0033 Glare: HD 22220 (TIC 418292424)
+# TTC-0033: HD 22220 (TIC 418292424)
 
 **Result (Vetted): Vetted known triple (Oblak et al. 2007). Our new part is the third star's 3.7-year orbit from eclipse timing, which passed every test we can run, including a hold-out prediction and the pixel test.**
 

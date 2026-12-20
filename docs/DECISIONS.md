@@ -26,11 +26,9 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 - **When in doubt, downgrade** (3 Dec 2026): "Always be pessimistic until all the data is convincing." When a
   test's result depends on a reasonable choice (which data, which method, which copy of a catalogue), judge the
   tier by the less favourable credible result, not only the one the default rule gives. A case moves back up only
-  when all the data is convincing. First applied to Ember (TTC-0007): Strong -> Vetted, because its TRICERATOPS
+  when all the data is convincing. First applied to TTC-0007: Strong -> Vetted, because its TRICERATOPS
   score was about 1% on 2020-21 data but 10-21% on 2023 data ([TTS-0164](../searches/TTS-0164/README.md)).
-- **Case numbers and code names** (27-28 Nov 2026): every case has `number: TTC-NNNN` and a one-word
-  `code_name` in its `case.yaml` (Ember, Carousel, Goliath, ...). Use the code name when talking with
-  Derek, always next to the catalogue id, never instead of it. Searches are `TTS-NNNN`.
+- **Case numbers, no code names** (27-28 Nov 2026; code names dropped 20 Dec 2026): every case has `number: TTC-NNNN`. Cases and stars are referred to only by catalogue id (TIC, TOI, Gaia DR4 ...) and case number, never by a nickname; `code_name` was removed from every `case.yaml` and the build rejects it (Derek: "Don't refer to nickname anywhere. Drop the concept."). DIPLO release code names are a separate thing and stay. Searches are `TTS-NNNN`.
 
 ## Sharing outside the project
 
@@ -44,9 +42,9 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   needs approved upload access (checked 6 Dec 2026), so the route is [SHARING.md](SHARING.md). Each actual
   submission or contact stays Derek's call.
 - **No new papers on a helper's own initiative** (27 Nov 2026). Draft one only when Derek asks for that
-  paper. Existing drafts (including Trinity's) stay untouched in the project folder `papers-private/`,
+  paper. Existing drafts (including TIC 167304040's) stay untouched in the project folder `papers-private/`,
   out of the public repo.
-- **No outreach to astronomers without Derek's go-ahead.** Goliath's radial-velocity outreach is on hold
+- **No outreach to astronomers without Derek's go-ahead.** TIC 93622019's radial-velocity outreach is on hold
   (28 Nov 2026) until its Zenodo record exists; then Derek decides.
 - **Nothing outside the project** (ExoFOP, VSX, journals, e-mail) without Derek's explicit go-ahead.
 
@@ -134,13 +132,13 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
   science change must show every case the same; a science change shows what moved.
 - **DIPLO's slow checks run nightly, not on every release candidate** (30 Nov 2026, Derek: "Yes, make it nightly
   now"). Each release-candidate PR still installs fresh on Linux, Intel Mac and Apple-silicon Mac, runs the test
-  suite and one real star; Ember with all 20 TRICERATOPS runs and the ten known answers run every night on main
+  suite and one real star; TIC 38699429 with all 20 TRICERATOPS runs and the ten known answers run every night on main
   (derek/diplo `nightly.yml`). A release candidate does not merge while the latest nightly run failed; an
   official version (0.1.0 and later) still runs everything on its own release PR before it merges (by Derek until
   2 Dec 2026, then by the release bot below 1.0: see "DIPLO releases itself" below).
 - **Toolkit freeze until the switch to DIPLO** (30 Nov 2026, Derek: "We need to prioritize getting diplo
   integrated, so let's wind down any toolkit improvements"). Only the shape-test fix (with the shape-fit crash
-  fix found on TTC-0014 Shadow) and the single-dip fix finish. Nothing else changes `tools/transit`,
+  fix found on TTC-0014) and the single-dip fix finish. Nothing else changes `tools/transit`,
   `tools/gates.py`, `tools/vetting_gates.py`, `tools/lccache.py` or `calibration/` until DIPLO 0.1.0 is in
   ([SWITCH_TO_DIPLO.md](SWITCH_TO_DIPLO.md)); later improvements are built in derek/diplo first.
 - **Transit Trials runs on DIPLO 0.1.0** (30 Nov 2026, Derek merged DIPLO 0.1.0 after his Mac test). DIPLO matched
@@ -255,7 +253,7 @@ Moved here on 28 Nov 2026 from the project's working memory, so the project does
 ## Lessons Derek asked us to keep
 
 - **"Be more careful"** (28 Nov 2026): a fix pushed to a pull request that had already merged never reached
-  the live site (Whisper's caption). Before saying a fix "is in PR N", check that PR N is still open and
+  the live site (TIC 289623211's caption). Before saying a fix "is in PR N", check that PR N is still open and
   contains the commit; if it merged, open a new PR. Before asking for review of a page, read the **whole
   built page**, including text the build writes itself (artist's-impression captions, cards), and check it
   for contradictions (for example a size word against the measured radius).

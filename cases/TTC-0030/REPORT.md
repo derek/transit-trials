@@ -1,4 +1,4 @@
-# TTC-0030 Pendulum: TIC 324115214
+# TTC-0030: TIC 324115214
 
 **Result (Unconfirmed signal): Unconfirmed signal, held back until Gaia DR4 checks it: the timing passed only after a fix to the timing step that we made after seeing the first run. The eclipses keep time with Gaia's independently measured 261-day orbit, and the pixel test puts them on this star. The swing is less than half the expected size, and which object in Gaia's orbit is the pair is not settled.**
 

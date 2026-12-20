@@ -12,7 +12,7 @@
 {%- endmacro %}
 
 {% macro case_title(c) -%}
-<span class="codename">{{ c.code_name }}</span> <span class="catid">{{ c.name }}</span>
+<span class="catid">{{ c.name }}</span>
 {%- endmacro %}
 
 {% macro figure(ch) %}
@@ -36,7 +36,7 @@
         <div class="cardtop"><span class="kind k-{{ c.kind }}">{{ c.kind_label }}</span>{% if not highlight %}{{ verdict_badge(c) }}{% endif %}{{ meta_badges(c) }}</div>
         <h3><a href="{{ cu }}">{{ case_title(c) }}</a></h3>
       </div>
-      {% if im %}<a class="hl-pics" href="{{ cu }}#see" aria-label="Real pictures of {{ c.code_name }}'s patch of sky">
+      {% if im %}<a class="hl-pics" href="{{ cu }}#see" aria-label="Real pictures of {{ c.name }}'s patch of sky">
         <span class="picbox" title="Sky photo"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="6"/>{% endif %}</svg></span>
         <span class="picbox pix" title="TESS view"><img src="{{ cu }}{{ im.tess.file }}" alt="The same patch through TESS's camera, in large square pixels"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.tess[0] * 100 }}" cy="{{ im.target.tess[1] * 100 }}" r="6"/>{% endif %}</svg></span>
       </a>{% endif %}
@@ -63,7 +63,7 @@
     <li class="card caserow casecard" data-kind="{{ c.kind }}" data-verdict="{{ c.verdict }}" data-origin="{{ c.origin }}" data-publication="{{ c.publication.state }}" data-place="{{ c.interest.place }}" data-num="{{ c.number }}" data-search="{{ c.run.number }}" data-updated="{{ c.updated }}"{% if c.verdict == 'convicted' %} hidden{% endif %}>
       {% if im %}<span class="picbox row-pic" title="Sky photo"><img src="{{ cu }}{{ im.sky.file }}" alt="Sky photo of the patch around {{ c.id }}, with the star ringed"{% if not first %} loading="lazy"{% endif %}><svg viewBox="0 0 100 100" aria-hidden="true">{% if im.target %}<circle class="mk mk-target" cx="{{ im.target.sky[0] * 100 }}" cy="{{ im.target.sky[1] * 100 }}" r="7"/>{% endif %}</svg></span>{% else %}<span class="picbox row-pic" aria-hidden="true"></span>{% endif %}
       <div class="row-main">
-        <h3><a href="{{ cu }}"><span class="codename">{{ c.code_name }}</span></a></h3>
+        <h3><a href="{{ cu }}"><span class="catid">{{ c.name }}</span></a></h3>
         <span class="catid row-id">{{ c.name }}</span>
         <p class="row-why">{{ c.get('why_it_matters') or c.headline }}</p>
         {% set pts = c.interest.points %}<div class="interest" aria-label="Interest score {{ pts|round|int }}"><span class="ibar" style="--w: {{ [3, (100 * pts / top)|round(1)]|max }}%"></span><span class="num">{{ pts|round|int }}</span>

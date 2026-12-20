@@ -163,7 +163,7 @@ def hunts(tt_dir, today):
     cases = []
     for f in sorted(glob.glob(f'{tt_dir}/cases/TTC-*/case.yaml')):
         d = yaml.safe_load(open(f))
-        cases.append(dict(number=d['number'], code=d.get('code_name'), tier=TIER.get(d['verdict'], d['verdict']),
+        cases.append(dict(number=d['number'], name=d.get('name'), tier=TIER.get(d['verdict'], d['verdict']),
                           headline=(d.get('headline') or '')[:140], date=str(d['history'][-1]['date']),
                           url=f'https://github.com/{TT}/blob/main/{f.split(tt_dir + "/")[1]}'))
     tiers = {t: sum(c['tier'] == t for c in cases) for t in TIER_ORDER}

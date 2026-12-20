@@ -3,8 +3,8 @@
 
     python3 site/tools/make_orbit_sim.py TTC-0032
 
-For triples whose third star is known only from eclipse timing (a light-travel-time fit), as Trinity, Waltz
-and Beacon were done by hand (cases/TTC-0005, cases/TTC-0026/orbit-model/scripts/make_sim.py). The file holds
+For triples whose third star is known only from eclipse timing (a light-travel-time fit), as TIC 167304040, TIC 237290473
+and HD 160861 were done by hand (cases/TTC-0005, cases/TTC-0026/orbit-model/scripts/make_sim.py). The file holds
 two fixed ellipses, one row per tenth of a year from 1990 to 2060:
 
 - the outer orbit from the timing fit (period, time of periastron, eccentricity, angle and light-time swing);

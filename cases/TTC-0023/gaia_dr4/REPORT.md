@@ -1,6 +1,6 @@
-# Goliath (TTC-0023, TIC 93622019) against Gaia DR4, 2 Dec 2026
+# TTC-0023, TIC 93622019 against Gaia DR4, 2 Dec 2026
 
-**Result: Gaia's own snapshots see Goliath's dip, deeper than TESS measured it, and Gaia finds no companion star.**
+**Result: Gaia's own snapshots see TIC 93622019's dip, deeper than TESS measured it, and Gaia finds no companion star.**
 
 - DR4 source 5345417757181174144 (same number as DR3).
 - **Frozen test N6 (snapshot dip): pass.** 7 snapshots fall surely inside a predicted dip; all 7 are dimmer, on average by

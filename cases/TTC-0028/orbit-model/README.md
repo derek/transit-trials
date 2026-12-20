@@ -1,6 +1,6 @@
-# Beacon's third star: an orbit from eclipse timing, and forecasts for Gaia DR4 (29 Nov 2026)
+# HD 160861's third star: an orbit from eclipse timing, and forecasts for Gaia DR4 (29 Nov 2026)
 
-**Result:** the third star in Beacon (HD 160861, TIC 233193944) circles the eclipsing pair on a very oval orbit
+**Result:** the third star in HD 160861, TIC 233193944 circles the eclipsing pair on a very oval orbit
 of about **3,170 days** (8.7 years; 2,950 to 3,460, 95% range; eccentricity 0.69 to 0.75). TESS has seen one
 close pass, in about November 2023 (28 October to 5 November): before it the eclipses drifted steadily, and
 within a year and a half they moved back by 10 minutes. The third star weighs at least **0.35 to 0.39 Suns**
@@ -10,12 +10,12 @@ tension that Gaia DR4 should settle. A hold-out fit on the eclipses before mid-2
 because those data hold no curve at all. Forecasts for Gaia DR4, written before its release on 2 Dec 2026, are
 in [`../case.yaml`](../case.yaml) (predictions P1 and P2).
 
-The scripts are shared with Waltz and live in
+The scripts are shared with TIC 237290473 and live in
 [`../../TTC-0026/orbit-model/scripts/`](../../TTC-0026/orbit-model/scripts/); the order of the steps is in
 [`../../TTC-0026/orbit-model/README.md`](../../TTC-0026/orbit-model/README.md). Run each with `beacon`. Every
 number below is in `data/headline.json` (from `collect.py`) or the file named. Ranges are 95%.
 
-## Beacon in numbers
+## HD 160861 in numbers
 
 - **Period check** (`period_check.json`): odd and even eclipses both 6.34% deep (0.02 sigma apart); a 0.49%
   deep second eclipse sits between them. The 2.5055407-day period stands; it is also the 1976 velocity orbit's.

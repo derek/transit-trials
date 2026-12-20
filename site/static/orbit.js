@@ -64,7 +64,7 @@
     var y0 = D.years[0], y1 = D.years[D.years.length - 1];
     var m = D.masses, m12 = m[0] + m[1], mAll = m12 + m[2];
     var R1 = D.radii[0], R2 = D.radii[1], L = D.light, U1 = D.limb[0], U2 = D.limb[1];
-    var mid = rows[Math.floor(rows.length / 2)];   // a long eclipse (Trinity's last about 10 hours) gets a wider window
+    var mid = rows[Math.floor(rows.length / 2)];   // a long eclipse (TIC 167304040's last about 10 hours) gets a wider window
     WIN = Math.max(4, Math.ceil(1.3 * (R1 + R2) / mid[1] * mid[7] / TAU / HOUR));
     var names = D.names || ['larger star of the pair', 'smaller star of the pair', 'third star'];
     var measured = D.measured_years || [y0, y0];
@@ -251,7 +251,7 @@
     function drawSky(o, ecl) {
       var g = setup(el.sky, 210), ctx = g.ctx, pad = 14, band = 46;
       var p = place(o.pair, S.Mpair);
-      // A close pair of big stars (Metronome) is already easy to see to scale: one panel, no magnified strip.
+      // A close pair of big stars (HD 34001) is already easy to see to scale: one panel, no magnified strip.
       var fitW = (g.w - 2 * pad) / (ext.x1 - ext.x0 + 2 * R1), fitH = (g.h - 34) / (2 * ext.y + 2 * R1);
       if (R2 * Math.min(fitW, fitH) >= 6) {
         var k1 = Math.min(fitW, fitH), ox = g.w / 2 - (ext.x0 + ext.x1) / 2 * k1, oy = 22 + (g.h - 22) / 2;
@@ -300,7 +300,7 @@
     }
 
     // brightness panel shows 100% down to 100 - TOP %: 10%, or deeper in 5% steps for a pair whose eclipses
-    // go deeper at any time in the span (Trinity's are about 19%)
+    // go deeper at any time in the span (TIC 167304040's are about 19%)
     var TOP = 10;
     for (var kr = 0; kr < rows.length; kr += 20) {
       eclipses(orbitsAt(rows[kr][0]).pair).forEach(function (e) { TOP = Math.max(TOP, Math.ceil(e.depth * 100 / 5 + 0.1) * 5); });

@@ -246,7 +246,7 @@ def main():
     fig = plt.figure(figsize=(10, 7.2), facecolor='#0e1117')
     gs = fig.add_gridspec(2, 2, height_ratios=[1.7, 1], hspace=0.25, wspace=0.05, left=0.09, right=0.95, top=0.87, bottom=0.14)
     axA, axB, axL = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, :])
-    fig.text(0.5, 0.955, f"{case['code_name']} ({case['id']}, case {case['number']}): the dip, stacked from {ntr} transits of real TESS images",
+    fig.text(0.5, 0.955, f"{case['id']} (case {case['number']}): the dip, stacked from {ntr} transits of real TESS images",
              ha='center', color=txt, fontsize=13, weight='bold')
     fig.text(0.5, 0.915, f'Something passes in front of the star every {P:.2f} days. Each frame is the median of all the images at one '
              'point in that cycle.', ha='center', color='#b0b0b0', fontsize=9.5)
@@ -262,7 +262,7 @@ def main():
         for s in ax.spines.values():
             s.set_color('#444')
         ax.add_patch(Circle((tx, ty), 1.5, fill=False, ec='#ffcc33', lw=1.8))
-        ax.annotate(case['code_name'], (tx + 1.1, ty - 1.1), (tx + 3.0, ty - 3.8), color='#ffcc33', fontsize=10,
+        ax.annotate(case['id'], (tx + 1.1, ty - 1.1), (tx + 3.0, ty - 3.8), color='#ffcc33', fontsize=10,
                     arrowprops=dict(arrowstyle='-', color='#ffcc33', lw=1))
         sc_ = 'white' if ax is axA else '#333333'
         ax.plot([0.5, 0.5 + 60 / 21], [0.6, 0.6], color=sc_, lw=2)

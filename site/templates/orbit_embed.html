@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark light">
-<title>{% set c = case %}{{ c.code_name }} orbits ({{ c.number }}) · Transit Trials</title>
+<title>{% set c = case %}{{ c.name }} orbits ({{ c.number }}) · Transit Trials</title>
 <script>try{var t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 /* The page that frames this one can ask for a theme: ?theme=dark or ?theme=light. */
 var q=location.search.match(/[?&]theme=(dark|light)\b/);if(q)document.documentElement.dataset.theme=q[1];</script>
@@ -14,7 +14,7 @@ var q=location.search.match(/[?&]theme=(dark|light)\b/);if(q)document.documentEl
 <body class="embed">
 {% set c = case %}{% set orbit_src = '../orbit-sim.json' %}
 {% include "orbit_player.html" %}
-<p class="small embedfoot"><a href="../" target="_top">{{ c.code_name }} ({{ c.name }}), {{ c.number }}: the full case page</a></p>
+<p class="small embedfoot"><a href="../" target="_top">{{ c.name }}, {{ c.number }}: the full case page</a></p>
 <script src="{{ root }}{{ asset('orbit.js') }}" defer></script>
 <script>
 /* Tell a page that frames this one how tall it is, so it can size the frame without scrollbars. Measured on the body, not the page: the page is never shorter than its frame, so measuring it would only ever grow. */

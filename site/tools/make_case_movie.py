@@ -131,7 +131,7 @@ def main():
                           left=0.09, right=0.95, top=0.87, bottom=0.14)
     axA, axB, axL = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, :])
     txt = '#e6e6e6'
-    fig.text(0.5, 0.955, f"{case['code_name']} ({case['id']}, case {case['number']}): one {ev} in real TESS images",
+    fig.text(0.5, 0.955, f"{case['id']} (case {case['number']}): one {ev} in real TESS images",
              ha='center', color=txt, fontsize=14, weight='bold')
     fig.text(0.5, 0.915, a.blurb.format(period=a.period) + ' Each square is one TESS pixel, 21 arcseconds across.',
              ha='center', color='#b0b0b0', fontsize=10.5)
@@ -148,7 +148,7 @@ def main():
         for s in ax.spines.values():
             s.set_color('#444')
         ax.add_patch(Circle((tx, ty), 1.1, fill=False, ec='#ffcc33', lw=1.8))
-        ax.annotate(case['code_name'], (tx + 0.8, ty - 0.8), (tx + 3.0, ty - 3.3), color='#ffcc33', fontsize=10,
+        ax.annotate(case['id'], (tx + 0.8, ty - 0.8), (tx + 3.0, ty - 3.3), color='#ffcc33', fontsize=10,
                     arrowprops=dict(arrowstyle='-', color='#ffcc33', lw=1))
         if nbr:
             nx, ny = [float(v) for v in w.all_world2pix(*nbr, 0)]
@@ -169,7 +169,7 @@ def main():
     axL.set_xlim(hrs.min(), hrs.max())
     axL.set_ylim(100 * (1 - depth) - 4, 104)
     axL.set_xlabel(f'hours from the middle of the {ev}', color=txt)
-    axL.set_ylabel(f"brightness of the\n{case['code_name']} pixel (%)", color=txt)
+    axL.set_ylabel(f"brightness of the\n{case['id']} pixel (%)", color=txt)
     axL.tick_params(colors='#b0b0b0')
     for s in axL.spines.values():
         s.set_color('#444')

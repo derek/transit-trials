@@ -64,7 +64,7 @@
     <summary>Every case's points</summary>
     <div class="tablewrap"><table class="order-table">
       <thead><tr><th scope="col">#</th><th scope="col">Case</th><th scope="col">Points</th><th scope="col">Where they come from</th></tr></thead>
-      <tbody>{% for c in ranked %}<tr><td>{{ c.interest.place }}</td><td><a href="{{ root }}cases/{{ c.slug }}/">{{ c.code_name }}</a> <span class="small">{{ c.number }}</span></td><td>{{ c.interest.points|round(1) }}</td><td class="small">{% for pts, why in c.interest.parts %}{{ '%+g'|format(pts) }} {{ why }}{% if not loop.last %}; {% endif %}{% endfor %}{% if c.verdict == 'convicted' %}; ruled out, so listed last{% endif %}</td></tr>{% endfor %}</tbody>
+      <tbody>{% for c in ranked %}<tr><td>{{ c.interest.place }}</td><td><a href="{{ root }}cases/{{ c.slug }}/">{{ c.name }}</a> <span class="small">{{ c.number }}</span></td><td>{{ c.interest.points|round(1) }}</td><td class="small">{% for pts, why in c.interest.parts %}{{ '%+g'|format(pts) }} {{ why }}{% if not loop.last %}; {% endif %}{% endfor %}{% if c.verdict == 'convicted' %}; ruled out, so listed last{% endif %}</td></tr>{% endfor %}</tbody>
     </table></div>
   </details>
 </section>

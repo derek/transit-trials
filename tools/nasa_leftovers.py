@@ -2,7 +2,7 @@
 
 Derek, 2 Dec 2026: "incorporate small batches of these into the hunts". About 109,000 stars have a TESS-SPOC
 full-frame Data Validation (DV) report but are on neither candidate list; a random 300 of them had 9 with a
-planet-like signal on NASA's own numbers (3%, 95% range 1.6-5.6%). Ember (TIC 38699429) was one of these.
+planet-like signal on NASA's own numbers (3%, 95% range 1.6-5.6%). TIC 38699429 was one of these.
 
 This module only CHOOSES stars for a hunt. It never judges a signal: the batch is searched from scratch by the
 pinned DIPLO toolkit (with its upside-down run on the same stars), exactly like any other hunt.

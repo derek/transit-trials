@@ -1,11 +1,11 @@
 # Which Gaia snapshots should catch each dip (Gaia focus A2, 28 Nov 2026)
 
 **Result:** of 24 periodic cases, 7 have Gaia DR4 snapshots that should land inside a dip deeply enough for
-pre-registered test N6 to see the dip if it is on the star: the planet candidates Ember, Goliath and Sprint, and
-the eclipsing or triple stars Graze, Metronome, Stowaway and Trinity. For Goliath and the four stars the test can
-also come out the other way (a missing dip would show). Ember has exactly one such snapshot: Gaia looked at the
+pre-registered test N6 to see the dip if it is on the star: the planet candidates TIC 38699429, TIC 93622019 and TIC 445886244, and
+the eclipsing or triple stars TIC 53820968, HD 34001, TIC 64143368 and TIC 167304040. For TIC 93622019 and the four stars the test can
+also come out the other way (a missing dip would show). TIC 38699429 has exactly one such snapshot: Gaia looked at the
 star on **11 March 2018 at 09:57 UTC, 4 minutes after the predicted middle of a transit** (allowed range ±4.7
-minutes, inside a 1.3-hour dip). If the dip is on Ember's star, that snapshot should be about 2.6% fainter than
+minutes, inside a 1.3-hour dip). If the dip is on TIC 38699429's star, that snapshot should be about 2.6% fainter than
 the others, about 3.9 times one snapshot's noise. The other planet candidates' dips are too shallow for Gaia's
 snapshots, or no snapshot is surely inside a dip, so N6 will say *unmeasured* for them. Nobody in the project has
 seen Gaia DR4 (released 2 Dec 2026).
@@ -37,18 +37,18 @@ look-up. It sets no new threshold and changes no test.
    about one predicted look in sixteen; on release day only snapshots DR4 actually has are used.
 3. **Each dip's schedule and its error** (`ephem.py`, `inputs.yaml`, `ephem.json`): measured the same way for
    every case from the TESS light curves in the shared cache (per sector the best of SPOC 2-minute, SPOC
-   full-frame, QLP; Stowaway and Sprint, which have no pipeline light curve, from cutout photometry as in their
+   full-frame, QLP; TIC 64143368 and TIC 445886244, which have no pipeline light curve, from cutout photometry as in their
    cases). The dip's time is measured in each sector (weak sectors merged until the dip is 7 sigma), a straight
    line through those times gives the period and start time with their errors, and the errors are scaled up
    when the times scatter more than their error bars. Starting values and their sources are in `inputs.yaml`.
 4. **Compared with the catalogue timing**: for TOIs, the ExoFOP TOI list (fetched 2026-11-28 09:47 UTC); for
-   Ember and Decoy, the case's own fit. Both are carried back; each snapshot uses the larger of the two errors,
+   TIC 38699429 and TIC 278139343, the case's own fit. Both are carried back; each snapshot uses the larger of the two errors,
    plus the gap between the two predictions. The period differences, in units of their combined error, are in
-   `n6_summary.csv` (`P_diff_sigma`): 14 comparisons; 7 agree within 1 sigma, 6 within 1 to 2.3 sigma, and Mask differs by -5.6 sigma (a triple-star candidate whose eclipse times swing, which no straight-line schedule follows; the gap between the two schedules is added to its allowed range).
+   `n6_summary.csv` (`P_diff_sigma`): 14 comparisons; 7 agree within 1 sigma, 6 within 1 to 2.3 sigma, and TOI-924 differs by -5.6 sigma (a triple-star candidate whose eclipse times swing, which no straight-line schedule follows; the gap between the two schedules is added to its allowed range).
 5. **Triples and eclipse-timing swings**: a linear schedule cannot follow the eclipse-timing swings caused by a
-   third star, so twice the fitted swing amplitude is added to the allowed range (Metronome 9.8 min, Jitter
-   126 min, Trinity 77 min, Carousel 37 min from `searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json`;
-   Sway 10 and Mask 18 min from their case pages). Carousel's depths come from its three-star model by date
+   third star, so twice the fitted swing amplitude is added to the allowed range (HD 34001 9.8 min, EBLM J0629-67
+   126 min, TIC 167304040 77 min, TIC 300560295 37 min from `searches/TTS-0002/stellar-retest-2026-11-26/data/etv_headline.json`;
+   TOI-1425 10 and TOI-924 18 min from their case pages). TIC 300560295's depths come from its three-star model by date
    (`cases/TTC-0006/orbit-model/data/depth_forecast.csv`): its shallow eclipse had not started before 2016.
 6. **Each snapshot is labelled** (`windows.py`): *in_dip* only if it is inside the dip for every timing the errors
    allow (3 sigma, plus the method gap, plus any timing swing); *out_of_dip* if outside for all of them;
@@ -66,41 +66,41 @@ look-up. It sets no new threshold and changes no test.
 
 | Case | Dip | Gaia looks in DR4 | Surely in a dip | Unsure / window too wide | Allowed timing range (± min) | Dip length (h) | Expected depth in those looks | Signal / noise | N6 forecast |
 |---|---|---|---|---|---|---|---|---|---|
-| Graze (TTC-0001) | primary | 120 | 4 | 1 / 0 | 18 | 3.3 | 2.36% | 14.2 | decisive either way |
-| Graze (TTC-0001) | secondary | 120 | 7 | 0 / 0 | 13 | 3.2 | 1.89% | 14.9 | decisive either way |
-| Metronome (TTC-0002) | primary | 86 | 6 | 2 / 0 | 14 | 3.9 | 3.37% | 69.6 | decisive either way |
-| Metronome (TTC-0002) | secondary | 86 | 2 | 0 / 0 | 14 | 3.9 | 2.96% | 36.2 | decisive either way |
-| Stowaway (TTC-0003) | primary | 133 | 3 | 0 / 0 | 3 | 5.2 | 5.60% | 40.0 | decisive either way |
-| Stowaway (TTC-0003) | secondary | 133 | 5 | 0 / 0 | 2 | 5.2 | 3.95% | 36.1 | decisive either way |
-| Jitter (TTC-0004) | primary | 96 | 0 | 0 / 2 | 196 | 6.2 |  |  | unmeasured: the timing window is wider than the dip |
-| Jitter (TTC-0004) | secondary | 96 | 0 | 0 / 2 | 226 | 6.2 |  |  | unmeasured: the timing window is wider than the dip |
-| Trinity (TTC-0005) | primary | 88 | 1 | 2 / 0 | 94 | 7.7 | 11.27% | 58.3 | decisive either way |
-| Trinity (TTC-0005) | secondary | 88 | 10 | 11 / 0 | 94 | 8.9 | 7.02% | 107.8 | decisive either way |
-| Carousel (TTC-0006) | primary | 85 | 1 | 1 / 0 | 58 | 2.6 | 0.52% | 2.5 | unmeasured expected: even the full dip would be under 3 sigma |
-| Carousel (TTC-0006) | secondary | 85 | 1 | 2 / 0 | 81 | 3.0 | 0.00% | 0.0 | unmeasured expected: even the full dip would be under 3 sigma |
-| Ember (TTC-0007) | transit | 116 | 1 | 0 / 0 | 8 | 1.3 | 2.56% | 3.9 | can pass (full dip above 3 sigma) but a missing dip could not reach the fail line |
-| Duet (TTC-0008) | TOI-7930.01 | 81 | 0 | 0 / 0 | 45 | 1.6 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Duet (TTC-0008) | TOI-7930.02 | 81 | 0 | 1 / 0 | 35 | 2.0 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Marathon (TTC-0009) | transit | 93 | 0 | 1 / 0 | 362 | 12.3 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Swing (TTC-0010) | transit | 102 | 0 | 0 / 0 | 54 | 1.6 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Scorch (TTC-0011) | transit | 149 | 1 | 5 / 0 | 111 | 4.2 | 0.01% | 0.1 | unmeasured expected: even the full dip would be under 3 sigma |
-| Solo (TTC-0012) | - | 102 | - | - | - | - | - | - | not periodic |
-| Pebble (TTC-0013) | transit | 79 | 0 | 1 / 0 | 62 | 3.1 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Shadow (TTC-0014) | transit | 109 | 0 | 0 / 0 | 52 | 2.6 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Blaze (TTC-0015) | transit | 91 | 1 | 4 / 0 | 103 | 5.0 | 0.11% | 1.0 | unmeasured expected: even the full dip would be under 3 sigma |
-| Decoy (TTC-0016) | transit | 88 | 1 | 1 / 0 | 89 | 4.0 | 0.13% | 0.6 | unmeasured expected: even the full dip would be under 3 sigma |
-| Coinflip (TTC-0017) | transit | 84 | 2 | 2 / 0 | 23 | 1.5 | 0.06% | 0.6 | unmeasured expected: even the full dip would be under 3 sigma |
-| Stray (TTC-0018) | transit | 89 | 0 | 5 / 0 | 51 | 3.4 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Sway (TTC-0019) | primary | 93 | 5 | 6 / 0 | 23 | 1.7 | 0.19% | 2.6 | unmeasured expected: even the full dip would be under 3 sigma |
-| Mask (TTC-0020) | primary | 89 | 0 | 0 / 0 | 37 | 2.0 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Dusk (TTC-0021) | transit | 104 | 0 | 4 / 0 | 67 | 4.8 |  |  | unmeasured: no snapshot is surely inside a dip |
-| Outpost (TTC-0022) | transit | 117 | 1 | 1 / 0 | 117 | 5.1 | 0.15% | 1.2 | unmeasured expected: even the full dip would be under 3 sigma |
-| Goliath (TTC-0023) | transit | 135 | 7 | 6 / 0 | 38 | 3.0 | 1.10% | 15.2 | decisive either way |
-| Sprint (TTC-0024) | transit | 110 | 8 | 6 / 0 | 28 | 2.4 | 0.66% | 8.0 | can pass (full dip above 3 sigma) but a missing dip could not reach the fail line |
-| Whisper (TTC-0025) | transit | 72 | 0 | 1 / 1 | 33 | 0.9 |  |  | unmeasured: the timing window is wider than the dip |
+| TTC-0001 | primary | 120 | 4 | 1 / 0 | 18 | 3.3 | 2.36% | 14.2 | decisive either way |
+| TTC-0001 | secondary | 120 | 7 | 0 / 0 | 13 | 3.2 | 1.89% | 14.9 | decisive either way |
+| TTC-0002 | primary | 86 | 6 | 2 / 0 | 14 | 3.9 | 3.37% | 69.6 | decisive either way |
+| TTC-0002 | secondary | 86 | 2 | 0 / 0 | 14 | 3.9 | 2.96% | 36.2 | decisive either way |
+| TTC-0003 | primary | 133 | 3 | 0 / 0 | 3 | 5.2 | 5.60% | 40.0 | decisive either way |
+| TTC-0003 | secondary | 133 | 5 | 0 / 0 | 2 | 5.2 | 3.95% | 36.1 | decisive either way |
+| TTC-0004 | primary | 96 | 0 | 0 / 2 | 196 | 6.2 |  |  | unmeasured: the timing window is wider than the dip |
+| TTC-0004 | secondary | 96 | 0 | 0 / 2 | 226 | 6.2 |  |  | unmeasured: the timing window is wider than the dip |
+| TTC-0005 | primary | 88 | 1 | 2 / 0 | 94 | 7.7 | 11.27% | 58.3 | decisive either way |
+| TTC-0005 | secondary | 88 | 10 | 11 / 0 | 94 | 8.9 | 7.02% | 107.8 | decisive either way |
+| TTC-0006 | primary | 85 | 1 | 1 / 0 | 58 | 2.6 | 0.52% | 2.5 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0006 | secondary | 85 | 1 | 2 / 0 | 81 | 3.0 | 0.00% | 0.0 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0007 | transit | 116 | 1 | 0 / 0 | 8 | 1.3 | 2.56% | 3.9 | can pass (full dip above 3 sigma) but a missing dip could not reach the fail line |
+| TTC-0008 | TOI-7930.01 | 81 | 0 | 0 / 0 | 45 | 1.6 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0008 | TOI-7930.02 | 81 | 0 | 1 / 0 | 35 | 2.0 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0009 | transit | 93 | 0 | 1 / 0 | 362 | 12.3 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0010 | transit | 102 | 0 | 0 / 0 | 54 | 1.6 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0011 | transit | 149 | 1 | 5 / 0 | 111 | 4.2 | 0.01% | 0.1 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0012 | - | 102 | - | - | - | - | - | - | not periodic |
+| TTC-0013 | transit | 79 | 0 | 1 / 0 | 62 | 3.1 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0014 | transit | 109 | 0 | 0 / 0 | 52 | 2.6 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0015 | transit | 91 | 1 | 4 / 0 | 103 | 5.0 | 0.11% | 1.0 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0016 | transit | 88 | 1 | 1 / 0 | 89 | 4.0 | 0.13% | 0.6 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0017 | transit | 84 | 2 | 2 / 0 | 23 | 1.5 | 0.06% | 0.6 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0018 | transit | 89 | 0 | 5 / 0 | 51 | 3.4 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0019 | primary | 93 | 5 | 6 / 0 | 23 | 1.7 | 0.19% | 2.6 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0020 | primary | 89 | 0 | 0 / 0 | 37 | 2.0 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0021 | transit | 104 | 0 | 4 / 0 | 67 | 4.8 |  |  | unmeasured: no snapshot is surely inside a dip |
+| TTC-0022 | transit | 117 | 1 | 1 / 0 | 117 | 5.1 | 0.15% | 1.2 | unmeasured expected: even the full dip would be under 3 sigma |
+| TTC-0023 | transit | 135 | 7 | 6 / 0 | 38 | 3.0 | 1.10% | 15.2 | decisive either way |
+| TTC-0024 | transit | 110 | 8 | 6 / 0 | 28 | 2.4 | 0.66% | 8.0 | can pass (full dip above 3 sigma) but a missing dip could not reach the fail line |
+| TTC-0025 | transit | 72 | 0 | 1 / 1 | 33 | 0.9 |  |  | unmeasured: the timing window is wider than the dip |
 
-Ruled-out cases (Swing, Decoy, Stray) are listed as controls: their dips were traced to other stars, so the target
-itself should not dim. Solo has one dip and no measured period, so no schedule can be carried back.
+Ruled-out cases (TOI-7761.01, TIC 278139343, TOI-7555.01) are listed as controls: their dips were traced to other stars, so the target
+itself should not dim. TIC 193980106 has one dip and no measured period, so no schedule can be carried back.
 
 ## Limits
 
@@ -108,7 +108,7 @@ itself should not dim. Solo has one dip and no measured period, so no schedule c
 - A snapshot lasts under a minute (nine CCD crossings in about 40 s), so it is treated as one instant.
 - Depths are TESS-band depths. Gaia's G band is bluer: for a planet the depth changes little (limb darkening),
   for eclipsing stars it can change a lot.
-- Where only two or three timing groups exist (Duet, Scorch, Dusk, Outpost, Whisper and others, see the `note`
+- Where only two or three timing groups exist (TOI-7930.02, TOI-7900.01, TOI-7766.01, TIC 402710280, TIC 289623211 and others, see the `note`
   column), the error bar cannot be checked against the scatter; for TOIs the catalogue's error is used where larger.
 - The ephemeris is linear. A planet with timing variations would drift; none of the candidates shows them in TESS.
 
@@ -125,9 +125,9 @@ python3 docs/gaia_dr4_n6_windows/case_forecasts.py   # numbers for the case page
 
 ## Forecasts on the case pages (28 Nov 2026)
 
-`case_forecasts.py` turns the two tables into `cases/<case>/predictions/gaia_dr4_snapshots.json` for Graze,
-Metronome, Trinity and Ember, which back their dated "What we expect to see" forecasts (Graze P3, Metronome P2,
-Trinity P2, Ember P2). Goliath (P3), Sprint (P2) and Stowaway (P3) already had a snapshot forecast and were left
+`case_forecasts.py` turns the two tables into `cases/<case>/predictions/gaia_dr4_snapshots.json` for TIC 53820968,
+HD 34001, TIC 167304040 and TIC 38699429, which back their dated "What we expect to see" forecasts (TIC 53820968 P3, HD 34001 P2,
+TIC 167304040 P2, TIC 38699429 P2). TIC 93622019 (P3), TIC 445886244 (P2) and TIC 64143368 (P3) already had a snapshot forecast and were left
 as written. It sets no threshold: the pass and fail lines are N6's. Note that `mean_depth_in_dip_ppm` in
 `n6_summary.csv` is the cautious depth (the smallest the timing range allows); the forecasts quote the
 best-estimate mean next to it.

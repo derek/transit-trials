@@ -1,4 +1,4 @@
-# TTC-0029 Tandem: TIC 54041318
+# TTC-0029: TIC 54041318
 
 **Result (Vetted): Vetted. The eclipses keep time with Gaia's independently measured 288-day orbit, and the pixel test puts them on this star. Which of the two objects in Gaia's orbit is the eclipsing pair is not settled.**
 

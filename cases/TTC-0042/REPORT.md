@@ -1,4 +1,4 @@
-# TTC-0042 Escort: HD 71143 (TIC 271924412), a triple-star candidate
+# TTC-0042: HD 71143 (TIC 271924412), a triple-star candidate
 
 **Result: HD 71143 is very likely three stars: a bright, hot star and a faint pair of stars that eclipse each other every 4.151 days, circling each other every 113 days. Gaia DR4's new orbit for the bright star and our TESS eclipse timing agree on that 113-day period, the pixel test and Gaia's own snapshots put the eclipses on this star, and no vetting test failed. Tier: Vetted (triple-star candidate). The eclipse-timing test we had written in advance came back undecided, because it modelled only the light-travel delay; the closer match uses models chosen after seeing the data, and is reported as such.**
 
@@ -75,7 +75,7 @@ None mentions a third star, an outer orbit or eclipse-timing changes. Nothing fo
 ## What next
 
 - **Spectra** (professional): faint lines of two stars swinging ±75-100 km/s every 4.151 days, their average speed moving opposite to the bright star by 42 ± 3 km/s on the 113-day cycle (prediction P1 in case.yaml).
-- **A full three-body fit** of the eclipse times (and depths), as done for Jitter and Metronome.
+- **A full three-body fit** of the eclipse times (and depths), as done for EBLM J0629-67 and HD 34001.
 - **Zenodo**: worth a record once Derek has looked at this case (flagged in the thread).
 
 ## Data and reruns

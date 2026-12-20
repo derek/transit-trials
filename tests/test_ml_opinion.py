@@ -20,12 +20,12 @@ def test_period_relation():
     assert m.period_relation(11.1827, 11.18258) == 'same'
     assert m.period_relation(11.1827, 22.3654) == 'related'           # NASA found double the period
     assert m.period_relation(11.1827, 5.59135) == 'related'           # half
-    assert m.period_relation(2.30312, 884.91) is None                 # Whisper: an unrelated NASA signal
+    assert m.period_relation(2.30312, 884.91) is None                 # TIC 289623211: an unrelated NASA signal
     assert m.period_relation(None, 3.0) is None
 
 
 def test_single_dip_matches_on_event_time():
-    # Solo: NASA folded our dip (BTJD 3575.8466) at 10.07 days from an epoch 10 days earlier
+    # TIC 193980106: NASA folded our dip (BTJD 3575.8466) at 10.07 days from an epoch 10 days earlier
     assert m.covers_event(10.0721, 3565.7747, 3575.8466)
     assert not m.covers_event(10.0721, 3565.7747, 3580.0)
     case = dict(period=None, event_btjd=3575.8466)
@@ -54,7 +54,7 @@ def test_failed_lookup_is_unmeasured(monkeypatch, tmp_path):
     """An outage is 'not measured', never a pass and never a score."""
     case_dir = tmp_path / 'TTC-9999'
     case_dir.mkdir()
-    (case_dir / 'case.yaml').write_text('number: TTC-9999\ncode_name: Test\nkind: planet-candidate\nname: TIC 1.01\n'
+    (case_dir / 'case.yaml').write_text('number: TTC-9999\nkind: planet-candidate\nname: TIC 1.01\n'
                                         'facts:\n  - {label: Period, value: "3.0 days"}\n')
     def outage(tic):
         raise ConnectionError('MAST down')

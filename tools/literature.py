@@ -139,7 +139,7 @@ def ads_search(term, token=None):
 def vizier_cone(ra, dec, source=None, radius_arcsec=RADIUS_ARCSEC, timeout=TIMEOUT):
     """Rows within radius of (ra, dec) in one VizieR catalogue (source=None: all catalogues).
     Returns {table_name: dict(title, n, nearest_arcsec)}; {} is a real 'no rows'."""
-    p = {'-c': '%.6f %+.6f' % (ra, dec), '-c.rs': '%g' % radius_arcsec, '-out.add': '_r', '-out.max': '500'}   # a low cap undercounts: ExoMiner++ has 54 rows on Carousel
+    p = {'-c': '%.6f %+.6f' % (ra, dec), '-c.rs': '%g' % radius_arcsec, '-out.add': '_r', '-out.max': '500'}   # a low cap undercounts: ExoMiner++ has 54 rows on TIC 300560295
     if source:
         p['-source'] = source
     t = _request('GET', VIZIER_ASU, params=p, timeout=timeout, tries=2 if source else 1).text

@@ -1,6 +1,6 @@
 """Share-card pictures (Open Graph / Twitter cards), 1200x630, drawn at build time with Pillow.
 
-One default card for the whole site, one per case (code name, catalogue id, tier, headline) and one per search,
+One default card for the whole site, one per case (catalogue name, case number, tier, headline) and one per search,
 all from the same data as the pages, so a new case or search gets its card with no extra step. Nothing here
 reads the network. The fonts are Inter (SIL Open Font License, social/fonts/LICENSE.txt).
 """
@@ -135,7 +135,7 @@ def make_all(out_dir, site, cases, runs):
     for c in cases:
         tier = site['verdicts'][c['verdict']]['label']
         card(os.path.join(base, 'cases', f'{c["slug"]}.png'), eyebrow=c['kind_label'] + ' · ' + c['number'],
-             title=c['code_name'], sub=c['id'], tier=tier, tone=TONES.get(c['verdict']), text=c['headline'],
+             title=c['name'], sub=c['number'], tier=tier, tone=TONES.get(c['verdict']), text=c['headline'],
              dips=dips_for(c['kind']), seed=c['slug'])
         n += 1
     for r in runs:

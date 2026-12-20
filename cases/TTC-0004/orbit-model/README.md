@@ -1,6 +1,6 @@
-# Jitter's third star: first orbit from eclipse timing (28 Nov 2026)
+# EBLM J0629-67's third star: first orbit from eclipse timing (28 Nov 2026)
 
-**Result:** the third star in Jitter (EBLM J0629-67, TIC 167208380) circles the eclipsing pair every
+**Result:** the third star in EBLM J0629-67, TIC 167208380 circles the eclipsing pair every
 **907 days** (905.7 to 907.6, 95% range) on an oval orbit (eccentricity 0.51 to 0.53), and weighs about
 **0.83 Suns** (0.76 to 0.88). Each close pass, about every 2.5 years, gives the pair's orbit a kick: that is
 what makes the eclipses jump by more than an hour within a few months. One gravity model of three stars fits all
@@ -88,8 +88,8 @@ start: period 906.5-908.0 d, e 0.515-0.518, mass 0.76-0.85 (planted 907.05, 0.52
 orbit, 700 d, e 0.35, 0.5 Suns, found from scratch with the same recipe: 700.6 d, 0.35, 0.49 (3 of 42 starts
 reached it, chi-square 81 for 108). (C) A longer, rounder orbit, 1,300 d, e 0.2, 1.0 Suns: 12 starts got no
 closer than 1,338 d, e 0.25, 0.90 Suns, with chi-square 410 for 108, so that fit is visibly wrong. Orbits
-much longer than the gaps between TESS seasons are harder to pin down; Jitter's real fit (chi-square 85 for
-108) has no such warning sign. As a control, fits to the plant B and C data started from Jitter's real answer
+much longer than the gaps between TESS seasons are harder to pin down; EBLM J0629-67's real fit (chi-square 85 for
+108) has no such warning sign. As a control, fits to the plant B and C data started from EBLM J0629-67's real answer
 ended at chi-square 8,779 and 5,818: one orbit cannot pass for another on these dates (`injection.csv`).
 
 **The 2017 velocity orbit (not used in the fit).** Triaud et al. (2017, CORALIE, 2008-16) found inner
@@ -114,7 +114,7 @@ some decades; when depends on the tilt numbers flagged below, so no date is quot
 **Gaia DR4 snapshots.** None of Gaia's 96 predicted DR4 looks (2014-20) falls inside a main eclipse. The
 model carries the eclipse times back to 2014 to within 1-7 min (95%), and the closest look, 4 Dec 2014 00:06
 UTC, is 3.0 h from mid-eclipse, just outside that year's shorter, more grazing eclipse
-(`forecast_gaia_looks.csv`). The Gaia snapshot dip test N6 therefore stays *unmeasured* for Jitter, now
+(`forecast_gaia_looks.csv`). The Gaia snapshot dip test N6 therefore stays *unmeasured* for EBLM J0629-67, now
 because Gaia never looked during an eclipse rather than because the timing was too uncertain.
 
 ## Assumptions and limits
@@ -127,7 +127,7 @@ because Gaia never looked during an eclipse rather than because the timing was t
   to the sky, which with these star sizes would be slightly too tilted to eclipse at all. So the inner tilt,
   the tilt between the two orbits (about 30 deg in the fit) and when the eclipses stop are not trusted.
   Period, eccentricity, mass, timing and the Gaia forecasts barely move when the b values are dropped
-  (sensitivity table). A full light-curve model (as for Carousel, TTC-0006) is the fix.
+  (sensitivity table). A full light-curve model (as for TIC 300560295, TTC-0006) is the fix.
 - **Third star's light** for the Gaia light-centre forecast: taken as an ordinary K dwarf, 2.7-8.3% of Gaia's
   light (`light.py`, an approximate dwarf sequence with +-0.4 mag). If it were dark (or a white dwarf) the
   light centre's loop would be about 1.16 mas instead of 0.98.

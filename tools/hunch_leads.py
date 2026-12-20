@@ -12,7 +12,7 @@ ops/hourly/RUNBOOK.md section 3c.
     python3 tools/hunch_leads.py check     # exit 1 if a README hunch has no lead, or a line is malformed
 
 Ledger line formats (one line each, in the "Hunch leads" section of LEDGER.md):
-    - H-0182 [open, small] (TTS-0182, Metronome tilt) HUNCH: ... TEST: ... HELD UP IF: ... (added 2026-12-05)
+    - H-0182 [open, small] (TTS-0182, HD 34001 tilt) HUNCH: ... TEST: ... HELD UP IF: ... (added 2026-12-05)
     - H-0182 [held up] tested in TTS-0190 (2026-12-07): numbers ... Astrobot: pending
 A lead that no TTS run raised (for example the Gaia DR4 scouting of 5 Dec 2026) takes a 6-digit id,\nscouting number + 3 digits (H-184001), so it never collides with a 4-digit TTS number.
 Status after the id is "open, small|large" or one of: held up, did not hold up, inconclusive.

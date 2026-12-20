@@ -1,4 +1,4 @@
-# TTC-0034 Huddle: NLTT 51361 (TIC 427240420)
+# TTC-0034: NLTT 51361 (TIC 427240420)
 
 **Result (Vetted): Vetted known triple (Irwin et al. 2018). Our new part is the third star's 322-day orbit from eclipse timing, which passed every test we can run and also matches the third star's 2013-2016 speeds from Irwin's spectra.**
 

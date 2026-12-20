@@ -1,4 +1,4 @@
-# Ember (TTC-0007, TIC 38699429) against Gaia DR4, 2 Dec 2026
+# TTC-0007, TIC 38699429 against Gaia DR4, 2 Dec 2026
 
 **Result: Gaia's one snapshot taken during a predicted dip is dimmer by about the right amount, and Gaia sees no hidden companion.**
 

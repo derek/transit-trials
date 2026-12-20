@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import hunch_leads as hl  # noqa: E402
 
-OPEN = '- H-0182 [open, small] (TTS-0182, Metronome tilt) HUNCH: x. TEST: fit Jitter. HELD UP IF: tilt misses by >1 deg.'
+OPEN = '- H-0182 [open, small] (TTS-0182, HD 34001 tilt) HUNCH: x. TEST: fit EBLM J0629-67. HELD UP IF: tilt misses by >1 deg.'
 DONE = '- H-0170 [held up] tested in TTS-0190 (2026-12-07): 3 of 4 leads had an orbit. Astrobot: pending'
 
 

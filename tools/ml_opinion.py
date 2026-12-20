@@ -113,7 +113,7 @@ def read_case(case_dir):
         d = yaml.safe_load(fh)
     blob = ' '.join(str(d.get(k, '')) for k in ('name', 'aka', 'star'))
     m = re.search(r'TIC\s*(\d+)', blob)
-    case = dict(dir=case_dir, number=d.get('number'), code_name=d.get('code_name'), kind=d.get('kind'),
+    case = dict(dir=case_dir, number=d.get('number'), kind=d.get('kind'),
                 tic=int(m.group(1)) if m else None, period=None, event_btjd=None)
     for f in d.get('facts') or []:
         lab = str(f.get('label', '')).lower()
@@ -361,8 +361,8 @@ def main(argv=None):
         if a.verdicts:
             record_verdicts(case, res, a.model_id)
         h = res.get('headline') or {}
-        summary.append((case['number'], case['code_name'], res['match'], h.get('score'), h.get('spread')))
-        print(case['number'], case['code_name'], res['status'], res['match'], h.get('score'), h.get('spread'), flush=True)
+        summary.append((case['number'], res['match'], h.get('score'), h.get('spread')))
+        print(case['number'], res['status'], res['match'], h.get('score'), h.get('spread'), flush=True)
     return summary
 
 

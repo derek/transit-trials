@@ -84,9 +84,9 @@ Derek uploads Zenodo records himself; helpers prepare the bundle and flag him
 
 | Case | Bundle folder | State on 28 Nov 2026 |
 | --- | --- | --- |
-| Ember (TTC-0007, TIC 38699429) | `zenodo-ember/` | **Published** by Derek 28 Nov 2026: https://zenodo.org/records/24621292 (DOI 10.5281/zenodo.24621292), version 1.0 (shows "Vetted"; the case became a Strong candidate the same day; a v1.1 waits for new evidence such as Gaia DR4). |
-| Goliath (TTC-0023, TIC 93622019) | `zenodo-goliath/` | **Published** by Derek 30 Nov 2026: https://zenodo.org/records/24694981 (DOI 10.5281/zenodo.24694981), version 1.0 (case version 1.0), two days before Gaia DR4, so its predictions are on record before the data. Radial-velocity outreach: Derek decides next. |
-| Carousel (TTC-0006, TIC 300560295) | `zenodo-carousel/` | **Published** by Derek 30 Nov 2026: https://zenodo.org/records/24675348 (DOI 10.5281/zenodo.24675348), version 1.0, two days before Gaia DR4 (2 Dec 2026), so its forecasts are on record before the data. It matches case version 1.1. |
+| TTC-0007, TIC 38699429 | `zenodo-ember/` | **Published** by Derek 28 Nov 2026: https://zenodo.org/records/24621292 (DOI 10.5281/zenodo.24621292), version 1.0 (shows "Vetted"; the case became a Strong candidate the same day; a v1.1 waits for new evidence such as Gaia DR4). |
+| TTC-0023, TIC 93622019 | `zenodo-goliath/` | **Published** by Derek 30 Nov 2026: https://zenodo.org/records/24694981 (DOI 10.5281/zenodo.24694981), version 1.0 (case version 1.0), two days before Gaia DR4, so its predictions are on record before the data. Radial-velocity outreach: Derek decides next. |
+| TTC-0006, TIC 300560295 | `zenodo-carousel/` | **Published** by Derek 30 Nov 2026: https://zenodo.org/records/24675348 (DOI 10.5281/zenodo.24675348), version 1.0, two days before Gaia DR4 (2 Dec 2026), so its forecasts are on record before the data. It matches case version 1.1. |
 
 If a bundle is lost, it can be rebuilt from the case folder (`cases/TTC-NNNN/`, its `case.yaml` and the search
 folder it links to) plus the light curve from the cache; each bundle's `tools/export_lc.py` was the script used.

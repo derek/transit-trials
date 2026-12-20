@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give every new case its case number, code name, first verdict-history entry and first case version.
+"""Give every new case its case number, first verdict-history entry and first case version.
 
     python3 site/tools/new_case_ids.py --next-case     # print the next free case number (TTC-0025)
     python3 site/tools/new_case_ids.py --next-search   # print the next free search number (TTS-0055)
@@ -12,9 +12,7 @@ named after the number: a new case goes in cases/<next case number>/, a new sear
 searches/<next search number>/ with the same `number:` on its run in site/content/runs.yaml.
 A case.yaml without a number gets the name of its folder when that is a free TTC number, else the next one
 (and the folder then has to be renamed to match; the site build checks).
-A case without a code name gets the first unused word from the list for its kind below: a plain,
-descriptive word, never one that sounds like a confirmed planet. It is a starting point: replace it with
-a better one-word description of the find (a sub-Neptune round a red dwarf: Ember) before the PR, if you can.
+Cases have no nicknames or code names (Derek, 20 Dec 2026): a case is its catalogue id and case number.
 A case without versions gets case version 1.0, scored with the latest released method version
 (docs/VERSIONING.md).
 Lines are appended to the end of case.yaml, so the rest of the file keeps its layout.
@@ -31,16 +29,6 @@ import case_ids  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CODE_ROOT = ROOT          # where this script's code lives (tests point ROOT at a copy of the cases)
-
-WORDS = {
-    'planet-candidate': ['Pinprick', 'Shade', 'Flicker', 'Notch', 'Speck', 'Eclipse', 'Ripple', 'Shimmer', 'Glint',
-                         'Hush', 'Dimmer', 'Wink', 'Murmur', 'Sliver', 'Veil', 'Haze', 'Ash', 'Cinder', 'Frost', 'Drift'],
-    'single-transit': ['Lone', 'Once', 'Single', 'Visitor', 'Passer', 'Wanderer', 'Rarity', 'Oneoff', 'Fleeting', 'Glimpse'],
-    'impostor': ['Lookalike', 'Mimic', 'Imposter', 'Ruse', 'Feint', 'Bluff', 'Masker', 'Trick', 'Dodge', 'Sham'],
-    'eclipsing-binary': ['Twins', 'Couple', 'Pairing', 'Tandem', 'Waltz', 'Mirror', 'Partner', 'Doublet', 'Echo', 'Tango'],
-    'triple-star': ['Tug', 'Tether', 'Orbiter', 'Pull', 'Leash', 'Trio', 'Threesome', 'Triad', 'Third', 'Tow'],
-}
-
 
 def load(path):
     with open(path, encoding='utf-8') as fh:
@@ -63,9 +51,8 @@ def main(check=False):
     files = sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'case.yaml')))
     cases = {f: load(f) for f in files}
     nums = [int(c['number'][4:]) for c in cases.values() if re.fullmatch(r'TTC-\d{4}', str(c.get('number', '')))]
-    used = {str(c.get('code_name', '')).lower() for c in cases.values()}
     nxt = int(case_ids.next_case(ROOT)[4:])
-    todo = [f for f, c in cases.items() if not c.get('number') or not c.get('code_name') or not c.get('history')
+    todo = [f for f, c in cases.items() if not c.get('number') or not c.get('history')
             or not c.get('versions')]
     todo.sort(key=lambda f: (str(cases[f].get('found', {}).get('date', '')), f))
     for f in todo:
@@ -78,12 +65,6 @@ def main(check=False):
                 add.append(f'number: TTC-{nxt:04d}')
                 print(f'{os.path.relpath(os.path.dirname(f), ROOT)}: rename the folder to cases/TTC-{nxt:04d}/ (git mv)')
                 nxt += 1
-        if not c.get('code_name'):
-            word = next((w for w in WORDS.get(c.get('kind'), []) if w.lower() not in used), None)
-            if word is None:
-                sys.exit(f'{f}: no unused code name left for kind {c.get("kind")}; add one by hand')
-            used.add(word.lower())
-            add.append(f'code_name: {word}   # suggested automatically; replace with a better one-word description')
         if not c.get('history'):
             date = (c.get('found') or {}).get('date', '')
             add += ['history:   # verdict history, oldest first; the last entry is the current verdict',
@@ -102,7 +83,7 @@ def main(check=False):
             with open(f, 'w', encoding='utf-8') as fh:
                 fh.write(text + '\n' + '\n'.join(add) + '\n')
     if not todo:
-        print('Every case has a number, a code name, a verdict history and a case version.')
+        print('Every case has a number, a verdict history and a case version.')
     for f, c in cases.items():     # the literature look-up is required too (Derek, 28 Nov 2026; the build checks)
         d = os.path.dirname(f)
         if not os.path.exists(os.path.join(d, 'literature', 'literature_lookup.json')):

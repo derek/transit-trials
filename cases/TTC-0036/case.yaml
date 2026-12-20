@@ -54,7 +54,7 @@ tests:
   - {test: rotation, outcome: pass, result: "The star's strongest brightness cycle is 6.9 days, not the 13.56-day period, twice it or half of it."}
 caveats:
   - "QLP light curves only: NASA made no 2-minute (SPOC) light curves for this star, and DIPLO 0.1.0 reads SPOC only, so we ran its unchanged tests on QLP light curves through a small loader (searches/TTS-0114/scripts/qlp_load.py)."
-  - "The toolkit's single-star run stops at the cheap size cutoff (under 8 Earth radii), which is built for small-planet hunts. As for Goliath, we ran the deep tests anyway."
+  - "The toolkit's single-star run stops at the cheap size cutoff (under 8 Earth radii), which is built for small-planet hunts. As for TIC 93622019, we ran the deep tests anyway."
   - "The 2019 dip (Sector 17, 30-minute images) looks shallower in a quick by-hand measurement (12.5 ppt, 10 points in the dip); the toolkit's fit uses all sectors together."
   - "The star's size is uncertain: 1.39 solar radii from our measurement, 1.56 in the TIC, 1.62 from Gaia. Every choice gives an object bigger than a planet at this orbit."
   - "SIMBAD and VizieR were both down on 1 Dec 2026, so the literature look-up is not complete; ADS full text found nothing."
@@ -78,8 +78,6 @@ art:
 why_it_matters: "An amateur observing campaign asked volunteers to watch this dip. Our tests show the dip is real and on the right star, but it is too big and too long for a planet, so it is most likely a small star."
 lesson: "A deep dip on a faint star needs a size check first: at 1.4% on a star 1.5 times the Sun's size, the object is already bigger than almost any known planet at a 13-day orbit."
 number: TTC-0036
-code_name: Outsize
-code_name_why: "The dip is too big for a planet: the object would be about 1.6 to 1.9 times as wide as Jupiter, the size of a small star."
 history:   # verdict history, oldest first; the last entry is the current verdict
   - {date: 2026-12-01, verdict: convicted, why: "First tested here: ruled out as a planet (star density mismatch, too big for a planet, TRICERATOPS FPP 0.72); most likely a small star."}
 versions:   # case versions, oldest first (docs/VERSIONING.md); the last entry is the current version

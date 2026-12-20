@@ -124,7 +124,7 @@ function draw(S){
     b.appendChild(el('h3',null,'Candidates by tier ('+d.total_cases+' cases)'));
     var tw=el('div');Object.keys(d.tiers).forEach(function(k){var c=el('span','chip',k+' '+d.tiers[k]);tw.appendChild(c)});b.appendChild(tw);
     b.appendChild(el('h3',null,'Most recently updated leads'));
-    d.recent_cases.forEach(function(c){var t=el('div');t.appendChild(link(c.code+' ('+c.number+')',c.url));t.appendChild(document.createTextNode(' '+c.headline));row2(b,t,c.tier)});
+    d.recent_cases.forEach(function(c){var t=el('div');t.appendChild(link(c.name+' ('+c.number+')',c.url));t.appendChild(document.createTextNode(' '+c.headline));row2(b,t,c.tier)});
     b.appendChild(el('div','sm','All of these are candidates or signals, none is confirmed.'));
   },S.hunts);
 

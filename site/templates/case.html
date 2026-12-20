@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% from "macros.html" import verdict_badge, outcome_badge, figure, pred_table, info_icon %}
-{% block title %}{% set c = case %}{{ c.code_name }} ({{ c.name }}), {{ c.number }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
+{% block title %}{% set c = case %}{{ c.name }}, {{ c.number }}: {{ c.kind_label|lower }} · Transit Trials{% endblock %}
 {% block desc %}{% set c = case %}{{ c.headline }}{% endblock %}
 {% block main %}
 {% set c = case %}{% set pv = c.pv %}{% set out = c.verdict == 'convicted' %}
 {# Case page, plain-language layout (Derek, 29 Nov 2026): what it is and how sure we are, at a glance, could it be
    something else, what happens next; everything else sits in "Dig deeper", one click away on the same page. #}
 <script>document.documentElement.classList.add('js')</script>
-<nav class="casebar" aria-label="{{ c.code_name }}: jump to">
-  <div class="wrap casebar-row"><a class="casebar-name" href="#top">{{ c.code_name }}</a>{{ verdict_badge(c) }}
+<nav class="casebar" aria-label="{{ c.name }}: jump to">
+  <div class="wrap casebar-row"><a class="casebar-name" href="#top">{{ c.name }}</a>{{ verdict_badge(c) }}
     <span class="casebar-links"><a href="#glance">At a glance</a><a href="#else">{{ 'How it was ruled out' if out else 'Something else?' }}</a>{% if not out %}<a href="#next">What's next</a>{% endif %}<a href="#deeper">Dig deeper</a></span></div>
 </nav>
 
@@ -16,7 +16,7 @@
   <div class="wrap casehero-grid">
     <div class="casehero-text">
       <p class="crumbs"><a href="{{ root }}cases/">Cases</a> / {{ c.number }}</p>
-      <h1 class="casename"><span class="codename">{{ c.code_name }}</span></h1>
+      <h1 class="casename"><span class="catid">{{ c.name }}</span></h1>
       {# The case's facts as one table of rows (Derek, 1 Dec 2026). #}
       {% set h = c.hero %}
       <dl class="idtable">
@@ -27,8 +27,7 @@
             <div class="tip">From TRICERATOPS, a published tool that weighs a planet against every kind of star that could make the same dip: 100% minus its false-positive probability{% if t.planet_range %}, averaged over {{ t.vals.fpp|length }} runs (they ranged from {{ t.planet_range }}){% endif %}. It assumes the dip is real and the star typical, so it is not a confirmation: only a mass measurement or sharp imaging can do that. Scored {{ c.scores_updated }}. <a href="#fpp">Full scores and how they are worked out</a></div>
           </details></dd></div>{% endif %}
         <div><dt>Transit Trials Case ID</dt><dd>{{ c.number }}</dd></div>
-        {% if c.code_name_why is defined %}<div><dt>Behind the name</dt><dd>{{ c.code_name_why }}</dd></div>{% endif %}
-        <div><dt>Catalogue IDs</dt><dd>{% if h.ids.tic_n %}<a class="catid" href="https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=TIC%20{{ h.ids.tic_n }}" rel="noopener">{{ h.ids.tic }}</a>{% else %}<span class="catid">{{ h.ids.tic }}</span>{% endif %}{% if h.ids.aka %}<small>also {{ h.ids.aka }}</small>{% endif %}{% if h.ids.gaia %}<small>Gaia DR3 {{ h.ids.gaia }}</small>{% endif %}</dd></div>
+                <div><dt>Catalogue IDs</dt><dd>{% if h.ids.tic_n %}<a class="catid" href="https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=TIC%20{{ h.ids.tic_n }}" rel="noopener">{{ h.ids.tic }}</a>{% else %}<span class="catid">{{ h.ids.tic }}</span>{% endif %}{% if h.ids.aka %}<small>also {{ h.ids.aka }}</small>{% endif %}{% if h.ids.gaia %}<small>Gaia DR3 {{ h.ids.gaia }}</small>{% endif %}</dd></div>
         <div><dt>Status</dt><dd class="st v-{{ c.verdict }}">{{ c.verdict_info.label }}
           <details class="infotip"><summary aria-label="What this status means">{{ info_icon() }}</summary>
             <div class="tip">{{ pv.tier_text }} <a href="{{ root }}learn/tiers/{% if not pv.ladder %}#tier-established{% endif %}">How the levels work</a></div>
@@ -44,7 +43,7 @@
     </div>
 
 {% if c.images %}{% set im = c.images %}
-    <figure class="casepic" aria-label="Pictures of {{ c.code_name }}'s patch of sky">
+    <figure class="casepic" aria-label="Pictures of {{ c.name }}'s patch of sky">
       <div class="picswitch" role="group" aria-label="Choose a picture" hidden>
         <button type="button" data-pic="sky" aria-pressed="true">Sky photo</button><button type="button" data-pic="tess" aria-pressed="false">What TESS saw</button>{% if c.movie %}<button type="button" data-pic="movie" aria-pressed="false">Movie</button>{% endif %}
       </div>
@@ -57,7 +56,7 @@
             <text x="{{ 6 + 21 / (im.sky.fov_arcmin * 60) * 100 }}" y="95">one TESS pixel</text>
             <text x="96" y="6" text-anchor="end">N ↑  E ←</text>
           </svg></div>
-        <figcaption><strong>Through a telescope.</strong> A photographic plate from the Digitized Sky Survey (1980s-90s), {{ im.sky.fov_arcmin|int }}′ across. The ringed star is {{ c.code_name or c.id }}{% if im.culprit %}; the <span class="key-bad">red ring</span> is the faint star the dip really comes from{% endif %}; small rings are catalogued neighbours.</figcaption>
+        <figcaption><strong>Through a telescope.</strong> A photographic plate from the Digitized Sky Survey (1980s-90s), {{ im.sky.fov_arcmin|int }}′ across. The ringed star is {{ c.name }}{% if im.culprit %}; the <span class="key-bad">red ring</span> is the faint star the dip really comes from{% endif %}; small rings are catalogued neighbours.</figcaption>
       </div>
       <div class="picpanel" data-pic="tess">
         <div class="picbox pix"><img src="{{ im.tess.file }}" width="440" height="440" alt="What the TESS camera recorded for the same patch of sky: an 11 by 11 grid of large square pixels.">
@@ -66,7 +65,7 @@
             <circle class="mk mk-{{ s.role }}" cx="{{ x * 100 }}" cy="{{ y * 100 }}" r="{{ 3.6 if s.role != 'neighbour' else 2.2 }}"/>{% endif %}{% endfor %}
             <g class="compass" transform="translate(90 90)"><line x1="0" y1="0" x2="{{ 7 * cos(im.tess.north_deg) }}" y2="{{ -7 * sin(im.tess.north_deg) }}"/><text x="{{ 10 * cos(im.tess.north_deg) }}" y="{{ -10 * sin(im.tess.north_deg) + 2 }}">N</text><line x1="0" y1="0" x2="{{ 7 * cos(im.tess.east_deg) }}" y2="{{ -7 * sin(im.tess.east_deg) }}"/><text x="{{ 10 * cos(im.tess.east_deg) }}" y="{{ -10 * sin(im.tess.east_deg) + 2 }}">E</text></g>
           </svg></div>
-        <figcaption><strong>Through TESS's camera.</strong> The same patch as TESS saw it in sector {{ im.tess.sector }} (median of {{ im.tess.frames }} images). Each square is one 21″ pixel, so neighbouring stars share pixels with {{ c.code_name or c.id }}: that is why every find gets the pixel tests.</figcaption>
+        <figcaption><strong>Through TESS's camera.</strong> The same patch as TESS saw it in sector {{ im.tess.sector }} (median of {{ im.tess.frames }} images). Each square is one 21″ pixel, so neighbouring stars share pixels with {{ c.name }}: that is why every find gets the pixel tests.</figcaption>
       </div>
 {% if c.movie %}{% set mv = c.movie %}
       <div class="picpanel casemovie" data-pic="movie">
@@ -74,9 +73,9 @@
           <source src="{{ mv.file }}" type="video/mp4">
           <a href="{{ mv.file }}">Download the movie (MP4)</a>
         </video>
-        {% if mv.get('animation') %}<figcaption id="casemovie-cap"><strong>No eclipse to film, so here are the stars in motion.</strong> TESS sees no dip or eclipse on {{ c.code_name }}, so a movie of its images would show an unchanging star. Instead this is a {{ mv.seconds }}-second recording of the orbit player lower on this page, with time speeding up from one day a second so the slow orbits, up to the two groups circling each other, finally move. Only the 17.4-day and 505-day orbits are fitted from Gaia; the others are estimates with arbitrary starting positions.</figcaption>
-        {% elif mv.get('stacked') %}<figcaption id="casemovie-cap"><strong>The dip, stacked from {{ mv.transits_stacked }} transits.</strong> A dip this small can't be seen in a single TESS image, so this lines up the {{ mv.transits_stacked }} transits TESS caught in sector {{ mv.sector }} ({{ mv.images_used }} real images, {{ mv.cadence_s }} seconds apart) and plays the median image at each point of the {{ mv.ephemeris.period_days|round(2) }}-day cycle, {{ mv.hours_shown|round|int }} hours in all, in about {{ mv.seconds|int }} seconds. Left: what the camera recorded; the star does not visibly change. Right: how much light each pixel lost (red) or gained (blue) compared with normal{% if (mv.get('loss_offset_pixels') if mv.get('loss_offset_pixels') is not none else 0) <= 1.5 %}; the red patch is centred on {{ c.code_name }}{% else %}; here the biggest loss is {{ mv.loss_offset_pixels }} pixels from {{ c.code_name }}, not on it{% endif %}. Below: the star's brightness in the 3&times;3 pixels around it, with a marker that follows the movie. {% if mv.get('detected') is false and (mv.get('pixel_fade_sigma') or 0) >= 5 and (mv.get('loss_offset_pixels') if mv.get('loss_offset_pixels') is not none else 9) <= 1.5 %}Those pixels fade by {{ mv.pixel_fade_percent }}% (&plusmn;{{ mv.pixel_fade_error_percent }}%), centred on the star, so the dip shows here; it is not counted as a detection by this check ({{ mv.not_detected_because|join('; ') }}).{% if mv.own_depth %} Neighbouring light shares these pixels, so the fade is smaller than the star's own dip ({{ mv.own_depth }}).{% endif %}{% elif mv.get('detected') is false %}Those pixels change by {{ mv.pixel_fade_percent }}% (&plusmn;{{ mv.pixel_fade_error_percent }}%): <strong>no dip is detectable here</strong> ({{ mv.not_detected_because|join('; ') }}). {{ c.code_name }}'s dip was found in cleaner light curves{% if mv.own_depth %} ({{ mv.own_depth }}){% endif %} and is too small, or the star too faint, for TESS's full-frame pixels to show it. The movie is here so every case can be checked the same way.{% else %}Those pixels fade by {{ mv.pixel_fade_percent }}% (&plusmn;{{ mv.pixel_fade_error_percent }}%){% if mv.own_depth %}; neighbouring light shares them, so this is smaller than the star's own dip ({{ mv.own_depth }}){% endif %}.{% endif %}</figcaption>
-        {% else %}<figcaption id="casemovie-cap"><strong>One {{ mv.event }}, frame by frame.</strong> {{ mv.images_used }} real TESS images taken {{ mv.cadence_s }} seconds apart over {{ mv.hours_shown|round|int }} hours on {{ mv.mid_eclipse_utc[:10] }} (sector {{ mv.sector }}), played in about {{ mv.seconds|int }} seconds. Left: what the camera recorded. Right: how much light each pixel lost (red) or gained (blue) compared with normal; the red patch is centred on {{ c.code_name }}{% if mv.neighbour_tic %}, not on its brighter neighbours{% endif %}. Below: the brightness of {{ c.code_name }}'s pixel, with a marker that follows the movie. {% if mv.own_depth %}Neighbouring light shares that pixel, so it fades by about {{ mv.pixel_fade_percent|round|int }}%, less than the star's own fade ({{ mv.own_depth }}).{% else %}That pixel fades by about {{ mv.pixel_fade_percent|round|int }}%; each frame averages three exposures to calm the noise.{% endif %}</figcaption>{% endif %}
+        {% if mv.get('animation') %}<figcaption id="casemovie-cap"><strong>No eclipse to film, so here are the stars in motion.</strong> TESS sees no dip or eclipse on {{ c.name }}, so a movie of its images would show an unchanging star. Instead this is a {{ mv.seconds }}-second recording of the orbit player lower on this page, with time speeding up from one day a second so the slow orbits, up to the two groups circling each other, finally move. Only the 17.4-day and 505-day orbits are fitted from Gaia; the others are estimates with arbitrary starting positions.</figcaption>
+        {% elif mv.get('stacked') %}<figcaption id="casemovie-cap"><strong>The dip, stacked from {{ mv.transits_stacked }} transits.</strong> A dip this small can't be seen in a single TESS image, so this lines up the {{ mv.transits_stacked }} transits TESS caught in sector {{ mv.sector }} ({{ mv.images_used }} real images, {{ mv.cadence_s }} seconds apart) and plays the median image at each point of the {{ mv.ephemeris.period_days|round(2) }}-day cycle, {{ mv.hours_shown|round|int }} hours in all, in about {{ mv.seconds|int }} seconds. Left: what the camera recorded; the star does not visibly change. Right: how much light each pixel lost (red) or gained (blue) compared with normal{% if (mv.get('loss_offset_pixels') if mv.get('loss_offset_pixels') is not none else 0) <= 1.5 %}; the red patch is centred on {{ c.name }}{% else %}; here the biggest loss is {{ mv.loss_offset_pixels }} pixels from {{ c.name }}, not on it{% endif %}. Below: the star's brightness in the 3&times;3 pixels around it, with a marker that follows the movie. {% if mv.get('detected') is false and (mv.get('pixel_fade_sigma') or 0) >= 5 and (mv.get('loss_offset_pixels') if mv.get('loss_offset_pixels') is not none else 9) <= 1.5 %}Those pixels fade by {{ mv.pixel_fade_percent }}% (&plusmn;{{ mv.pixel_fade_error_percent }}%), centred on the star, so the dip shows here; it is not counted as a detection by this check ({{ mv.not_detected_because|join('; ') }}).{% if mv.own_depth %} Neighbouring light shares these pixels, so the fade is smaller than the star's own dip ({{ mv.own_depth }}).{% endif %}{% elif mv.get('detected') is false %}Those pixels change by {{ mv.pixel_fade_percent }}% (&plusmn;{{ mv.pixel_fade_error_percent }}%): <strong>no dip is detectable here</strong> ({{ mv.not_detected_because|join('; ') }}). {{ c.name }}'s dip was found in cleaner light curves{% if mv.own_depth %} ({{ mv.own_depth }}){% endif %} and is too small, or the star too faint, for TESS's full-frame pixels to show it. The movie is here so every case can be checked the same way.{% else %}Those pixels fade by {{ mv.pixel_fade_percent }}% (&plusmn;{{ mv.pixel_fade_error_percent }}%){% if mv.own_depth %}; neighbouring light shares them, so this is smaller than the star's own dip ({{ mv.own_depth }}){% endif %}.{% endif %}</figcaption>
+        {% else %}<figcaption id="casemovie-cap"><strong>One {{ mv.event }}, frame by frame.</strong> {{ mv.images_used }} real TESS images taken {{ mv.cadence_s }} seconds apart over {{ mv.hours_shown|round|int }} hours on {{ mv.mid_eclipse_utc[:10] }} (sector {{ mv.sector }}), played in about {{ mv.seconds|int }} seconds. Left: what the camera recorded. Right: how much light each pixel lost (red) or gained (blue) compared with normal; the red patch is centred on {{ c.name }}{% if mv.neighbour_tic %}, not on its brighter neighbours{% endif %}. Below: the brightness of {{ c.name }}'s pixel, with a marker that follows the movie. {% if mv.own_depth %}Neighbouring light shares that pixel, so it fades by about {{ mv.pixel_fade_percent|round|int }}%, less than the star's own fade ({{ mv.own_depth }}).{% else %}That pixel fades by about {{ mv.pixel_fade_percent|round|int }}%; each frame averages three exposures to calm the noise.{% endif %}</figcaption>{% endif %}
       </div>
 {% endif %}
     </figure>

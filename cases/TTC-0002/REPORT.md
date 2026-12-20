@@ -1,4 +1,4 @@
-# TIC 55369219 (HD 34001, Metronome): eclipsing pair with a third star on a 623-day orbit, fully modelled
+# TIC 55369219 (HD 34001): eclipsing pair with a third star on a 623-day orbit, fully modelled
 
 **Status: survives (vetted). The third star is not reported anywhere. Updated 28 Nov 2026 with a full three-star gravity model (below); the earlier tests follow.**
 

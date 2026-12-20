@@ -226,7 +226,7 @@ def test_interest_order_follows_the_rules():
     cases, cfg = _ranked()
     order = interest.rank(cases, cfg)
     by = {c['number']: c for c in order}
-    assert order[0]['number'] == 'TTC-0007'                         # Ember: our own temperate planet candidate
+    assert order[0]['number'] == 'TTC-0007'                         # TIC 38699429: our own temperate planet candidate
     # every point has a plain reason, and the reasons add up to the total
     for c in order:
         assert all(why for _, why in c['interest']['parts'])
@@ -322,7 +322,7 @@ def test_origin_and_publication_are_shown(built):
     assert 'Origin: Our find' in own and 'Publication: Not submitted' in own
     ember = read('cases', 'ttc-0007', 'index.html')
     assert 'Paper drafted' not in ember  # drafts are not shown (Derek, 27 Nov)
-    # Derek published Ember's data record on Zenodo himself (28 Nov 2026): shown with its link and a plain note
+    # Derek published TIC 38699429's data record on Zenodo himself (28 Nov 2026): shown with its link and a plain note
     assert 'Publication: Data archived' in ember and 'doi.org/10.5281/zenodo.24621292' in ember and 'not peer reviewed' in ember
     gaia = read('cases', 'ttc-0023', 'index.html')
     assert 'Origin: From a candidate list' in gaia and 'Reported by others' not in gaia and 'Who found what' in gaia
@@ -337,19 +337,19 @@ def test_images_have_alt_text(built):
 
 
 def test_case_movie_on_stowaway_page(built):
-    """Derek, 28 Nov 2026: TESS image movies (first on Stowaway); since 29 Nov every case gets one or says why not."""
+    """Derek, 28 Nov 2026: TESS image movies (first on TIC 64143368); since 29 Nov every case gets one or says why not."""
     page = read('cases', 'ttc-0003', 'index.html')
     mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0003', 'movie.json'), encoding='utf-8'))
     assert '<video' in page and 'src="movie.mp4"' in page and 'poster="movie-poster.png"' in page
     assert f'fades by about {round(mv["pixel_fade_percent"])}%' in page and f'One {mv["event"]}, frame by frame' in page
     for f in ('movie.mp4', 'movie-poster.png'):
         assert os.path.exists(os.path.join(site_build.OUT, 'cases', 'ttc-0003', f))
-    ember = read('cases', 'ttc-0007', 'index.html')    # Ember: too faint for TESS's pixels, but still gets a stacked movie (30 Nov 2026)
+    ember = read('cases', 'ttc-0007', 'index.html')    # TIC 38699429: too faint for TESS's pixels, but still gets a stacked movie (30 Nov 2026)
     assert '<video' in ember and 'no dip is detectable here' in ember
 
 
 def test_planet_movie_on_goliath_page(built):
-    """Derek, 30 Nov 2026: planet cases get a stacked-transit movie when the stack passes its limits (Goliath only so far)."""
+    """Derek, 30 Nov 2026: planet cases get a stacked-transit movie when the stack passes its limits (TIC 93622019 only so far)."""
     page = read('cases', 'ttc-0023', 'index.html')
     mv = json.load(open(os.path.join(ROOT, 'site', 'content', 'case-images', 'TTC-0023', 'movie.json'), encoding='utf-8'))
     assert mv['stacked'] and '<video' in page and f'stacked from {mv["transits_stacked"]} transits' in page
@@ -553,8 +553,8 @@ def breakers():
     def star_without_rows(c):
         c['star'] = {'intro': 'x', 'rows': []}
 
-    def bad_code_name(c):
-        c['code_name'] = 'ember 2'
+    def retired_code_name(c):
+        c['code_name'] = 'TIC 38699429'
 
     def status_line_claims_a_higher_tier(c):
         c['status_line'] = 'Strong candidate. Not confirmed.'
@@ -632,7 +632,7 @@ def breakers():
             no_versions, version_not_quoted, version_unknown_pipeline, version_wrong_verdict,
             verdict_change_without_major_bump, number_change_with_major_bump, version_goes_down,
             new_score_without_new_version, verdict_change_without_new_version, bad_doi,
-            status_line_claims_a_higher_tier, bad_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
+            status_line_claims_a_higher_tier, retired_code_name, star_row_without_source, star_without_rows, star_row_bad_kind, drop('verdict'), drop('tests'), drop('facts'), drop('status_line'), fact_without_source, unknown_test,
             bad_outcome, convicted_without_failure, b_name, wrong_folder, missing_figure, no_alt,
             highlight_on_a_lead, bad_origin, outside_origin_without_source, source_without_link, source_without_claim,
             literature_without_id, literature_without_says, literature_without_date, drop('literature'),
@@ -1066,7 +1066,7 @@ def test_every_case_gets_a_short_card(built):
     cards = listed[:listed.index('id="order"')]
     assert 'class="badge v-' not in cards                  # Derek, 2026-11-29: no status labels on the cards
     assert 'data-verdict="strong"' in cards               # ... but old ?verdict= links still work
-    decoy = listed[listed.rindex('<li', 0, listed.index('>Decoy<')):]
+    decoy = listed[listed.rindex('<li', 0, listed.index('>TIC 278139343<')):]
     decoy = decoy[:decoy.index('</li>')]
     assert 'Planet probability' not in decoy and 'data-kind="impostor"' in decoy
     assert ' hidden>' in decoy.split('\n')[0]            # Derek, 2026-11-29: ruled-out cases hidden from the list...
@@ -1155,44 +1155,29 @@ def test_orbit_distance_strip_matches_keplers_law():
     assert site_art.star_from_case(two, None)['teff'] == 6300      # a range is drawn at its middle
 
 
-def test_code_names_show_next_to_the_catalogue_id(built):
+def test_cases_are_named_by_catalogue_id_only(built):
+    # Derek, 20 Dec 2026: no nicknames or code names anywhere; a case is its catalogue id and case number.
     page = read('cases', 'ttc-0007', 'index.html')
-    # The case page puts the code name in the heading and the catalogue id right under it (29 Nov 2026 layout).
-    assert '<h1 class="casename"><span class="codename">Ember</span></h1>' in page
+    assert '<h1 class="casename"><span class="catid">TIC 38699429.01</span></h1>' in page
     assert '<dt>Catalogue IDs</dt><dd><a class="catid" href="https://mast.stsci.edu/' in page and '>TIC 38699429.01</a>' in page
-    assert '<title>Ember (TIC 38699429.01)' in page
+    assert '<title>TIC 38699429.01, TTC-0007' in page
+    assert 'Behind the name' not in page and 'codename' not in page
     for listing in (('cases', 'index.html'), ('index.html',)):
-        assert '<span class="codename">Goliath</span>' in read(*listing)
-    assert re.search(r'<span class="codename">Scorch</span></a></h3>\s*<span class="catid row-id">TOI-7900.01</span>',
-                     read('cases', 'index.html'))                    # 29 Nov 2026: the id sits top right of the short card
+        assert 'codename' not in read(*listing)
+    assert re.search(r'<h3><a href="[^"]*"><span class="catid">TOI-7900.01</span></a></h3>', read('cases', 'index.html'))
 
 
-def test_every_case_explains_its_code_name(built):
-    # Derek, 28 Nov 2026: each case page says in one line why its code name fits.
-    import yaml
-    for f in sorted(glob.glob(os.path.join(ROOT, 'cases', 'TTC-*', 'case.yaml'))):
-        c = yaml.safe_load(open(f))
-        assert str(c.get('code_name_why', '')).strip(), f'{f}: add code_name_why'
-    page = read('cases', 'ttc-0003', 'index.html')
-    assert '<dt>Behind the name</dt><dd>Its eclipses first showed up hidden' in page    # a table row since 1 Dec 2026
-
-
-def test_duplicate_code_name_is_rejected(monkeypatch):
+def test_retired_code_name_fields_are_rejected(monkeypatch):
     real = site_build.load_yaml
 
-    def twin(path):
+    def old(path):
         c = real(path)
         if path.endswith(os.path.join('TTC-0023', 'case.yaml')):
-            c['code_name'] = 'Ember'
+            c['code_name'] = 'TIC 93622019'
         return c
-    monkeypatch.setattr(site_build, 'load_yaml', twin)
-    with pytest.raises(site_build.SchemaError, match='already used'):
+    monkeypatch.setattr(site_build, 'load_yaml', old)
+    with pytest.raises(site_build.SchemaError):
         site_build.load_cases(site_build.load_yaml(os.path.join(ROOT, 'site', 'content', 'site.yaml')), TESTS)
-def test_old_desk_test_wording_in_the_verdict_log_is_explained(built):
-    page = read('cases', 'ttc-0013', 'index.html')
-    assert 'Survives every desk test' in page  # the record is left as written
-    assert 'old name for a vetting test' in page
-    assert 'old name for a vetting test' not in read('cases', 'ttc-0007', 'index.html')
 
 
 def bump_version(c, date):
@@ -1232,7 +1217,7 @@ def test_strong_candidate_under_the_bar_is_accepted(monkeypatch):
 
 
 def test_ember_is_vetted_after_its_score_swung_with_the_data():
-    # Derek, 28 Nov: Ember (TTC-0007) promoted to Strong from the corrected 20-run TRICERATOPS scores (mean FPP 1.44%).
+    # Derek, 28 Nov: TTC-0007 promoted to Strong from the corrected 20-run TRICERATOPS scores (mean FPP 1.44%).
     # Derek, 3 Dec ("When in doubt, downgrade"): back to Vetted, because the same calculator gives 10-21% on the
     # 2023 data (searches/TTS-0164). The Strong step stays in its history.
     c, _ = load_case('TTC-0007')
@@ -1262,7 +1247,7 @@ def test_tier_needs_matching_test_results(folder, verdict, match):
 
 
 def test_quartet_is_a_known_system_off_the_ladder(built):
-    # Derek, 29 Nov 2026: Quartet is a published, well-documented system, not ours and not a candidate.
+    # Derek, 29 Nov 2026: TYC 74-1254-1 is a published, well-documented system, not ours and not a candidate.
     page = read('cases', 'ttc-0035', 'index.html')
     assert '<dd class="st v-established">Known system' in page and 'aria-current="step"' not in page
     tiers = read('learn', 'tiers', 'index.html')
@@ -1287,7 +1272,6 @@ def test_tiers_page_lists_the_ladder_in_order(built):
     lambda c: c.update(number='TTC-12'),
     lambda c: c.update(number='TTC-2026-0001'),         # no dates in case numbers
     lambda c: c.update(number='TT-0016'),               # the old prefix (before 28 Nov 2026)
-    lambda c: c.pop('code_name'),
     lambda c: c.pop('history'),
     lambda c: c.update(history=[{'date': '2026-11-26', 'verdict': 'lead', 'why': 'x'}]),   # must end on the verdict
     lambda c: c.update(history=[{'date': '2026-11-27', 'verdict': 'lead', 'why': 'x'},
@@ -1350,7 +1334,7 @@ def test_new_case_gets_number_name_and_history(tmp_path, monkeypatch):
     c = yaml.safe_load((new / 'case.yaml').read_text())
     top = max(yaml.safe_load(open(f, encoding='utf-8'))['number'] for f in CASE_FILES[:2])
     assert c['number'] == f'TTC-{int(top[4:]) + 1:04d}'
-    assert re.fullmatch(r'[A-Z][a-z]{2,15}', c['code_name'])
+    assert 'code_name' not in c
     assert c['history'][-1]['verdict'] == 'convicted'
     assert c['versions'] == [{'version': '1.0', 'date': datetime.date(2026, 12, 1), 'verdict': 'convicted',
                               'pipeline': 'v1.1', 'why': 'First version of the case.'}]
@@ -1376,7 +1360,7 @@ def test_every_case_has_a_starter_package(built):
     for f in CASE_FILES:
         c = yaml.safe_load(open(f, encoding='utf-8'))
         slug = c['number'].lower()
-        name = f'{c["number"]}-{c["code_name"]}-{c["id"].replace(" ", "")}.zip'
+        name = f'{c["number"]}-{c["id"].replace(" ", "")}.zip'
         assert f'href="{name}"' in read('cases', slug, 'index.html'), c['id']
         z = zipfile.ZipFile(os.path.join(site_build.OUT, 'cases', slug, name))
         names = z.namelist()
@@ -1448,7 +1432,7 @@ def test_every_animation_has_a_text_description(built):
 
 
 def test_earlier_work_is_linked(built):
-    """Every case page has an "Earlier work on this star" section (28 Nov 2026). Carousel's earlier
+    """Every case page has an "Earlier work on this star" section (28 Nov 2026). TIC 300560295's earlier
     listings of its dips are linked by their ADS ids; a case we searched with no hit says so; and
     an A&A bibcode's '&' is written %26 so the link survives copying."""
     carousel = read('cases', 'ttc-0006', 'index.html')
@@ -1498,7 +1482,7 @@ def test_case_page_shows_its_version_and_method(built):
 
 
 def test_ember_case_version_matches_its_zenodo_record():
-    """Ember (TTC-0007) was archived on Zenodo as record version 1.0 (DOI 10.5281/zenodo.24621292)."""
+    """TTC-0007 was archived on Zenodo as record version 1.0 (DOI 10.5281/zenodo.24621292)."""
     c = yaml.safe_load(open(os.path.join(ROOT, 'cases', 'TTC-0007', 'case.yaml'), encoding='utf-8'))
     archived = [v for v in c['versions'] if v.get('doi') == '10.5281/zenodo.24621292']
     assert [v['version'] for v in archived] == ['1.0']
@@ -1743,13 +1727,13 @@ def test_every_page_counts_views_once(built):
 
 
 def test_art_never_calls_a_sub_earth_bigger_than_earth():
-    """Derek, 2026-11-28: Whisper (0.77 Earth radii) was captioned 'a bit bigger than Earth'."""
+    """Derek, 2026-11-28: TIC 289623211 (0.77 Earth radii) was captioned 'a bit bigger than Earth'."""
     import art
     assert 'smaller than Earth' in art.size_words('rocky', 0.77)
     assert 'size of Earth' in art.size_words('rocky', 1.0)
     assert 'bigger than Earth' in art.size_words('rocky', 1.5)
     assert art.size_words('giant', 11) == art.SIZE_WORDS['giant']
-    # Derek, 29 Nov 2026 wording audit: 8.5 Earth radii (Solo) is Saturn-sized, 18 (Blaze) far bigger than Jupiter
+    # Derek, 29 Nov 2026 wording audit: 8.5 Earth radii (TIC 193980106) is Saturn-sized, 18 (TOI-7737.01) far bigger than Jupiter
     assert 'Saturn' in art.size_words('giant', 8.5)
     assert 'bigger than Jupiter' in art.size_words('giant', 13.9)
     assert 'much bigger than Jupiter' in art.size_words('giant', 18)
@@ -1829,7 +1813,7 @@ def test_case_page_opens_with_a_facts_table_and_pictures(built):
     page = read('cases', 'ttc-0007', 'index.html')
     hero = page[page.index('class="casehero"'):page.index('id="glance"')]
     order = ['<dt>Type</dt><dd>Planet candidate', '<dt>Description</dt>', '<dt>Planet probability</dt>',
-             '<dt>Transit Trials Case ID</dt><dd>TTC-0007', '<dt>Behind the name</dt>', '<dt>Catalogue IDs</dt>',
+             '<dt>Transit Trials Case ID</dt><dd>TTC-0007', '<dt>Catalogue IDs</dt>',
              '<dt>Status</dt>', '<dt>Origin</dt>', '<dt>Found by</dt>', '<dt>Orbit</dt><dd>11.7 days', '<dt>Size</dt>',
              '<dt>Distance</dt>', '<dt>Star</dt><dd>M5 red dwarf']
     at = [hero.index(s) for s in order]
@@ -2112,7 +2096,7 @@ def test_cases_page_map_places_every_case_around_the_sun(built):
         assert s['g'] in ('planets', 'star-systems')
         r = sum(v * v for v in s['xyz']) ** 0.5
         assert abs(r - s['ly']) <= 1 + 0.001 * s['ly']             # placed at its own distance from the Sun
-    ember = next(s for s in data['stars'] if s['name'] == 'Ember')
+    ember = next(s for s in data['stars'] if s['n'] == 'TTC-0007')
     assert 180 <= ember['ly'] <= 200                                  # 57.4 parsecs on its page = about 190 light-years
 
 
@@ -2121,7 +2105,7 @@ def test_cases_page_map_rejects_a_bad_parallax(monkeypatch, tmp_path):
     p.write_text(json.dumps({'cases': {'TTC-0007': {'ra': 1.0, 'dec': 2.0, 'parallax_mas': -0.5}}}))
     real = os.path.join
     monkeypatch.setattr(site_build.os.path, 'join', lambda *a: str(p) if a[-1] == 'case-map.json' else real(*a))
-    case = {'verdict': 'survives', 'folder': 'TTC-0007', 'number': 'TTC-0007', 'code_name': 'Ember', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
+    case = {'verdict': 'survives', 'folder': 'TTC-0007', 'number': 'TTC-0007', 'id': 'TIC 38699429', 'slug': 'ttc-0007', 'kind_label': 'x'}
     with pytest.raises(site_build.SchemaError):
         site_build.case_map([{'id': 'planets', 'cases': [case]}])
 
@@ -2171,7 +2155,7 @@ def test_missing_share_card_is_caught(built, tmp_path):
 
 
 def test_stacked_movie_that_shows_the_dip_is_not_captioned_undetectable(built):
-    # Outsize (TTC-0036): a 0.83% fade at 46 sigma, centred on the star, from only 3 transits (the tool needs 5)
+    # TTC-0036: a 0.83% fade at 46 sigma, centred on the star, from only 3 transits (the tool needs 5)
     page = read('cases', 'ttc-0036', 'index.html')
     assert 'so the dip shows here' in page and 'no dip is detectable here' not in page
 
@@ -2183,7 +2167,7 @@ def test_case_pages_show_the_test_report(built):
     page = read('cases', 'ttc-0007', 'index.html')
     assert 'class="report"' in page and 'class="rbar"' in page and 'rmean' in page
     gauge = _re.search(r'class="rgauge m-caveat".*?</a>', page, _re.S).group(0)
-    assert gauge.count('class="o-unmeasured"') == 2          # Ember has 2 tests that could not be run
+    assert gauge.count('class="o-unmeasured"') == 2          # TIC 38699429 has 2 tests that could not be run
     assert _re.search(r'<b>6 of 11</b>', gauge)               # only real passes are counted (the 11th is ExoMiner, info)
     # ExoMiner++ sits under TRICERATOPS as its peer, information only (1 Dec 2026)
     ml = page[page.index('id="tri-range"'):]

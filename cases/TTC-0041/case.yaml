@@ -2,8 +2,6 @@ schema: 1
 id: TIC 150299840
 name: TOI-4505.01
 number: TTC-0041
-code_name: Tremor
-code_name_why: "The light trembles: Gaia classes the star as a pulsating star, its neighbours pulsate too, and that constant quiver in TESS's pixels is what keeps two of our tests from giving a clean answer on the giant-sized dip."
 aka: TIC 150299840.01
 kind: planet-candidate
 verdict: lead
@@ -70,7 +68,7 @@ tests:
   - {test: gaia_rv_scatter, outcome: pass, result: "Gaia's measured speed scatters by 7.1 km/s per visit; the cutoff is 8.4 km/s. Gaia also flags the speeds as more variable than its noise model (p = 7e-7), but its speeds for hot, fast-spinning, pulsating stars are noisy. (source: searches/TTS-0142/data/deep.json, predictions/gaia_dr4.json)"}
   - {test: gaia_eb_neighbour, outcome: pass, result: "No Gaia eclipsing binary within 2 arcminutes; the star itself is not in Gaia's eclipsing-binary list. (source: searches/TTS-0142/data/deep.json)"}
 caveats:
-  - "The toolkit's single-star run stops after its quick tests here (size over 8 Earth radii, light not flat between dips). As for Goliath and Outsize, we ran the unchanged deep tests anyway (searches/TTS-0142/scripts/deep.py)."
+  - "The toolkit's single-star run stops after its quick tests here (size over 8 Earth radii, light not flat between dips). As for TIC 93622019 and TIC 358943696, we ran the unchanged deep tests anyway (searches/TTS-0142/scripts/deep.py)."
   - "Both failed tests are driven by pulsations (the star's own, and its neighbours' in TESS's 21-arcsecond pixels), a known weakness of DIPLO 0.2.0 on pulsating stars. We have not changed any test or cutoff for this star; the fix is planned for DIPLO 0.6 and will be judged on the deep scorecard, not on this star."
   - "The TRICERATOPS score (FPP 0.072, mean of 20 runs) is above the 1.5% line and scatters widely between runs (0.0001 to 0.20). About 30% of its weight is a planet orbiting an unseen companion star, which would make the object bigger than 13 Earth radii."
   - "Gaia's acceleration solution means a second star (or more) is present. Its light could make the dip look shallower than it is, so the object could be somewhat larger than 13 Earth radii. Speckle images exclude bright companions beyond about 0.5 arcseconds only."

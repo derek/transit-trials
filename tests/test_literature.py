@@ -1,6 +1,6 @@
 """tools/literature.py: the scripted literature look-up (novelty.literature, information only).
 
-Offline: every source is a fake. The Carousel fake (TIC 300560295) is built from the answers the real archives
+Offline: every source is a fake. The TIC 300560295 fake (TIC 300560295) is built from the answers the real archives
 gave on 28 Nov 2026 (cases/TTC-0006/literature/literature_lookup.json): ADS full text on the bare TIC number
 finds Chakraborty+2020 and Melton+2024, and the TESS eclipsing-binary catalogue (Prsa+2022) has a row at the
 star. Fail on purpose: the case is not new, so the look-up must say 'found' and name those three."""

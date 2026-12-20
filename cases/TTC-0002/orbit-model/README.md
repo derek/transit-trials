@@ -1,22 +1,22 @@
-# Three-star model of Metronome (TIC 55369219, HD 34001), 28 Nov 2026
+# Three-star model of TIC 55369219, HD 34001, 28 Nov 2026
 
 Plain-language result: [`../REPORT.md`](../REPORT.md). Every number quoted on the case page is recomputed from the
 raw outputs here by `scripts/collect.py` into `data/headline.json`.
 
 ## What the model does
-It is Carousel's model ([`../../TTC-0006/orbit-model/`](../../TTC-0006/orbit-model/README.md)), imported unchanged
+It is TIC 300560295's model ([`../../TTC-0006/orbit-model/`](../../TTC-0006/orbit-model/README.md)), imported unchanged
 (`photodyn.py`, `ecl.py`). It integrates three point masses with rebound (WHFast, 0.1-day steps), takes the
 eclipsing pair's positions and speeds at each eclipse, moves them along their orbit inside the eclipse window,
 corrects for light-travel time, and computes the light lost with two limb-darkened discs. The timing shifts are
 therefore not fitted as "light-travel time plus a correction": both the light-travel part and the third star's
 pull on the pair come out of the same gravity calculation.
 
-What is new for Metronome:
+What is new for HD 34001:
 - **Gaia's double-lined orbit as a prior** (`common.py`): Gaia DR3 measured both stars' speeds (97.4 and 83.2
   km/s), which weighs the pair directly: (m1 + m2) sin^3 i = 2.416 Suns and a mass ratio of 0.854. The errors are
   doubled because Gaia assumed the pair's average speed was constant while the third star swings it by about
   11 km/s.
-- **No brightness prior on the third star in the main fit.** Carousel's fit tied each star's light to its mass.
+- **No brightness prior on the third star in the main fit.** TIC 300560295's fit tied each star's light to its mass.
   Here that assumption fights the eclipse shapes (about 6 sigma), so it is only a sensitivity test.
 - **Pulsation check** (`pulsation.py`, `prep.py ... prewhiten`). See below.
 - **Gaia DR3 back-check with Gaia's real viewing pattern** (`gaia_scan.py`), using the look times and scan
@@ -27,7 +27,7 @@ Set `T3_WORK` to a scratch folder. Bulk inputs are re-made, not stored.
 
 | Step | Script | Output |
 |---|---|---|
-| 1 | `getlc_alt.py` | 30 sectors of SPOC 2-minute data (archive.stsci.edu refused connections on 28 Nov, so this reads the same files through MAST's download service, as Carousel's `getlc_alt.py` did) |
+| 1 | `getlc_alt.py` | 30 sectors of SPOC 2-minute data (archive.stsci.edu refused connections on 28 Nov, so this reads the same files through MAST's download service, as TIC 300560295's `getlc_alt.py` did) |
 | 2 | `prep.py` (also `prep.py 1`, `prep.py 3`, `prep.py 2 prewhiten`) | 327 eclipse windows (166 primary, 161 secondary), 6-minute bins |
 | 3 | `pulsation.py` | `data/pulsation.json` |
 | 4 | `inner.py` | the pair alone, fitted to sectors 29-33 (start values only) |

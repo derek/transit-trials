@@ -9,7 +9,7 @@ the Sun; there the fakes were the wrong size, and the toolkit's cleaning also at
 **17 of 42 (27-56%)** on the leftover stars that do have a size, against **19 of 20 (76-99%)** on the quiet red
 dwarfs of the hourly red-dwarf hunts. The stars in this pool were picked *because* NASA saw something in them, so many
 are restless (spots, pulsations, eclipses); the misses sit on stars whose light wanders on the hours-long scale of a
-transit. That is the same family of weakness as Limbo and the young stars: cleaning does not remove that slow wander,
+transit. That is the same family of weakness as TOI-173.01 and the young stars: cleaning does not remove that slow wander,
 so small dips drown in it. Fixing it is a toolkit (DIPLO) science change with the deep scorecard.
 
 Run 3 December 2026 (UTC) by Claude (model `claude-opus-5-5`) for Derek, thread "Fix weak fake-planet recovery in
@@ -70,7 +70,7 @@ leaves in, but is not proven: the factor is only measured on part of the stars a
 - `tools/nasa_leftovers.py screen` now skips a star when NASA's report has no star radius (`provenance="Solar"`), when
   the star is larger than 1.5 Suns, or when its strongest NASA signal is over 6 Earth radii (an eclipse). On the
   66 stars batches 1-4 searched it keeps 34 (skips 22 unsized, 6 large, 4 eclipses; `data/screen_check.json`).
-  Ember's star, an M dwarf with a TIC radius, would be kept, and so would the open lead TIC 178534327. To keep about
+  TIC 38699429's star, an M dwarf with a TIC radius, would be kept, and so would the open lead TIC 178534327. To keep about
   13 stars a batch, a batch now takes 600 pool rows instead of 400.
 - `tools/snr_fakes.py`: fakes sized to each star's noise, as described above, with a run and a summary command.
   A batch reports this found fraction next to the old 1-4 Earth-radius one, never instead of it.
@@ -79,5 +79,5 @@ leaves in, but is not proven: the factor is only measured on part of the stars a
 
 With fair fakes the toolkit finds well under half of clearly visible planets on these stars, so a clean batch is still
 weak evidence. The fix that would help is in DIPLO (cleaning or noise estimate on restless stars), the third time this
-weakness shows up (young stars TTS-0077/0087, Limbo TTC-0039, now here); it needs its own release and deep scorecard.
+weakness shows up (young stars TTS-0077/0087, TOI-173.01 TTC-0039, now here); it needs its own release and deep scorecard.
 Until then the batches stay paused unless Derek chooses to run them with the honest, low sensitivity stated.

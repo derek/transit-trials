@@ -1,4 +1,4 @@
-# TOI-4505.01 (TIC 150299840), code name Tremor: Unconfirmed signal
+# TOI-4505.01 (TIC 150299840), code name TOI-4505.01: Unconfirmed signal
 
 **Result:** an Unconfirmed signal. The dip every 19.47 days is real and comes from the target star, and its size
 and length fit a giant planet. But two of our vetting tests fail, both because the light in TESS's pixels is
@@ -29,7 +29,7 @@ taken through the full case process before Gaia DR4. Nothing has been sent anywh
 DIPLO 0.2.0, the project's toolkit, config `full` (`diplo TIC150299840 --period 19.472 --config full`, output in
 [searches/TTS-0142/diplo/](../../searches/TTS-0142/diplo/REPORT.md)), on NASA's TESS-SPOC and SPOC light curves. That run stops after the quick tests,
 because two of them are outside their cutoffs (see below). This case asks whether a giant-sized dip is a planet
-or a star, so, as for Goliath and Outsize, we then ran the toolkit's unchanged deep tests and TRICERATOPS anyway
+or a star, so, as for TIC 93622019 and TIC 358943696, we then ran the toolkit's unchanged deep tests and TRICERATOPS anyway
 ([scripts/deep.py](../../searches/TTS-0142/scripts/deep.py), output [data/deep.json](../../searches/TTS-0142/data/deep.json), in search folder [TTS-0142](../../searches/TTS-0142/README.md)). No test or cutoff was changed.
 
 ## What passed
@@ -65,7 +65,7 @@ correlated noise is allowed for), and is smaller than an upward bump it also fin
 half-orbit sees nothing. So this flag also comes mostly from pulsation noise, not from a clear second eclipse.
 
 **Planet-sized: outside the triage cutoff.** 13 to 15 Earth radii against the toolkit's 8. That cutoff is built for
-small-planet hunts; giant planets are bigger, as Goliath is.
+small-planet hunts; giant planets are bigger, as TIC 93622019 is.
 
 We report all three as they are. DIPLO 0.2.0 is known to struggle with pulsating stars; a fix is planned for
 DIPLO 0.6 and will be judged on the deep scorecard, not on this star. Until then the two pulsation-driven failures

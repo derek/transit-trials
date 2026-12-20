@@ -122,7 +122,7 @@ LEDGER = """# Hourly search ledger
 
 ## Hunch leads (started)
 ### Open hunches (oldest first)
-- H-0168 [open, large] (TTS-0168, Trinity) HUNCH: a. TEST: b. HELD UP IF: c. (added 2026-12-04 by TTS-0168)
+- H-0168 [open, large] (TTS-0168, TIC 167304040) HUNCH: a. TEST: b. HELD UP IF: c. (added 2026-12-04 by TTS-0168)
 ### Settled hunches (newest last)
 - H-0170/0174 [did not hold up] tested in TTS-0189 (2026-12-05, PR #474): numbers. Astrobot: pending
 

@@ -1,4 +1,4 @@
-# TIC 289623211.01 "Whisper" (TTC-0025)
+# TIC 289623211.01 "TIC 289623211" (TTC-0025)
 
 **Result:** a faint dip every 2.3 days on a nearby red dwarf passes every vetting test we could measure, but its false-positive probability is 9.5% and two checks are open, so it is an unconfirmed signal, not a candidate.
 

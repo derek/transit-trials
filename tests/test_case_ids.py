@@ -15,7 +15,7 @@ def test_every_case_folder_is_named_after_its_number():
     for tic, folder in case_ids.cases().items():
         c = yaml.safe_load(open(os.path.join(ROOT, 'cases', folder, 'case.yaml'), encoding='utf-8'))
         assert c['number'] == folder and case_ids.CASE_RE.fullmatch(folder), folder
-    assert case_ids.case_dir(38699429).endswith(os.path.join('cases', 'TTC-0007'))     # Ember
+    assert case_ids.case_dir(38699429).endswith(os.path.join('cases', 'TTC-0007'))     # TIC 38699429
     assert case_ids.case_dir(1) is None
 
 

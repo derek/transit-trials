@@ -1,4 +1,4 @@
-# TOI-2670.01 (TIC 190721237, case TTC-0037, "Sidecar"): an Unconfirmed signal
+# TOI-2670.01 (TIC 190721237, case TTC-0037, "TOI-2670.01"): an Unconfirmed signal
 
 **Result:** the 12.93-day dip is real and is not a star orbiting the bright star, but it could belong to a near-twin
 star only 0.19 arcseconds away, and three of our standard tests could not run because the TESS catalogue gives the
